@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Proses Manajemen Kualitas Proyek — Panduan Interaktif Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic tokens */
+      --positive: #1b6b3a;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.8vw, 4.4rem);
+      --headline-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      font-style: normal;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 28ch;
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .big-figure {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Bauhaus Structural Blocks */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--blue h3,
+    .block--blue p,
+    .block--blue .label-voice {
+      color: var(--on-primary);
+    }
+
+    .block--panel {
+      background: var(--surface-container);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-xl) 0 0 0;
+    }
+
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    /* Teacher Callout Strip */
+    .teacher-note {
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .teacher-note--blue {
+      border-left-color: var(--tertiary);
+    }
+
+    .teacher-note--red {
+      border-left-color: var(--secondary);
+    }
+
+    .teacher-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tag */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .tag--dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Asymmetric Layout Helpers */
+    .grid-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .grid-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .grid-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stack-sm { display: grid; gap: var(--space-sm); }
+    .stack-md { display: grid; gap: var(--space-md); }
+    .stack-lg { display: grid; gap: var(--space-lg); }
+
+    /* Class Navigation Strip */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) 0;
+    }
+
+    .lesson-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lesson-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      text-decoration: none;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+      color: var(--on-surface);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Interactive SVG & Visualization containers */
+    .viz-frame {
+      min-height: 260px;
+      width: 100%;
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .viz-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Inputs & Sliders */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .input-pair {
+      display: flex;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--tertiary);
+      height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 110px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"]:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Checklist & Stepper Items */
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .step-item.is-done {
+      background: var(--primary-container);
+    }
+
+    .step-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      min-width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-medium);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item.is-done .step-num {
+      background: var(--on-primary-container);
+      color: var(--primary-container);
+    }
+
+    /* Cost bars */
+    .bar-track {
+      height: 36px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .bar-seg--prev { background: var(--tertiary); border-right: 2px solid var(--outline); }
+    .bar-seg--appr { background: var(--primary-container); border-right: 2px solid var(--outline); }
+    .bar-seg--int { background: var(--data-4); border-right: 2px solid var(--outline); }
+    .bar-seg--ext { background: var(--secondary); }
+
+    /* Container query wrapper */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 440px) {
+      .card-inner--split { grid-template-columns: 1fr 1fr; }
+    }
+    @container (max-width: 439px) {
+      .card-inner--split { grid-template-columns: 1fr; }
+    }
+
+    /* Quiz styles */
+    .quiz-opt {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .status-msg {
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+
+    .status-msg--good {
+      border-left: 8px solid var(--positive);
+    }
+
+    .status-msg--bad {
+      border-left: 8px solid var(--error);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Accordion / Details */
+    details.mistake-item {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    details.mistake-item summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    details.mistake-item summary::-webkit-details-marker { display: none; }
+
+    details.mistake-item[open] {
+      background: var(--primary-container);
+    }
+
+    details.mistake-item p {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 2px solid var(--outline);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .grid-hero,
+      .grid-2-1,
+      .grid-1-2,
+      .grid-2-equal {
+        grid-template-columns: 1fr;
+      }
+      .input-pair {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      input[type="number"] {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / CLASS OPENING -->
+    <header class="stack-lg">
+      <div class="btn-row" style="justify-content: space-between;">
+        <span class="kicker">Modul Kelas Interaktif · Manajemen Proyek</span>
+        <span class="label-voice">3 Tahap Utama · 7 Alat Dasar · Simulasi Langsung</span>
+      </div>
+
+      <div class="grid-hero">
+        <div class="stack-md">
+          <h1 class="title">Menguasai Proses <mark>Manajemen Kualitas</mark> Proyek</h1>
+          <p class="subhead" style="color: var(--on-surface-variant);">
+            Panduan langkah demi langkah dengan pendekatan ruang kelas: dari menyusun kriteria di awal, menjaga proses di tengah, hingga membuktikan hasil dengan data.
+          </p>
+          <div class="teacher-note">
+            <span class="teacher-badge">Catatan Pembuka Guru</span>
+            <p>
+              Bayangkan Anda memesan rumah impian. Apakah Anda baru memeriksa kekuatan pondasinya setelah atapnya terpasang? Tentu tidak. Dalam manajemen proyek, kesalahan paling mahal adalah menganggap kualitas sebagai inspeksi di hari terakhir. Hari ini kita belajar merancang kualitas sejak baris pertama rencana.
+            </p>
+          </div>
+          <nav class="lesson-nav" aria-label="Navigasi Bab Pembelajaran">
+            <a class="lesson-link" href="#fondasi">00 Fondasi</a>
+            <a class="lesson-link" href="#langkah-1">01 Rencana</a>
+            <a class="lesson-link" href="#langkah-2">02 Penjaminan</a>
+            <a class="lesson-link" href="#langkah-3">03 Pengendalian</a>
+            <a class="lesson-link" href="#perkakas">04 Biaya &amp; 7 Alat</a>
+            <a class="lesson-link" href="#studi-terpadu">05 Kasus &amp; PDCA</a>
+            <a class="lesson-link" href="#kuis">06 Uji Kelas</a>
+          </nav>
+        </div>
+
+        <!-- VISUAL 1: INTERACTIVE PROCESS MAP -->
+        <aside class="block stack-md" aria-label="Peta Alur Proses Manajemen Kualitas">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="kicker kicker--yellow">Peta Besar Sistem Kualitas</span>
+            <span class="label-voice">Klik Tahap</span>
+          </div>
+          <div class="viz-frame" style="min-height: 280px;">
+            <svg viewBox="0 0 480 280" role="img" aria-label="Diagram alur 3 langkah manajemen kualitas proyek dan siklus perbaikan berkelanjutan">
+              <!-- Connecting Lines -->
+              <line x1="140" y1="75" x2="175" y2="75" stroke="var(--outline)" stroke-width="3" />
+              <polygon points="175,69 187,75 175,81" fill="var(--outline)" />
+              <line x1="305" y1="75" x2="340" y2="75" stroke="var(--outline)" stroke-width="3" />
+              <polygon points="340,69 352,75 340,81" fill="var(--outline)" />
+
+              <!-- Feedback PDCA Loop -->
+              <path d="M 410 125 L 410 215 L 78 215 L 78 135" fill="none" stroke="var(--outline)" stroke-width="3" stroke-dasharray="6 4" />
+              <polygon points="72,137 78,125 84,137" fill="var(--outline)" />
+
+              <!-- Node 1: Plan -->
+              <g id="map-node-1" onclick="selectProcessNode(1)" style="cursor: pointer;">
+                <rect x="16" y="26" width="124" height="98" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text x="28" y="50" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">TAHAP 01</text>
+                <text x="28" y="74" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-primary-container)">Rencanakan</text>
+                <text x="28" y="94" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Standar &amp; Kriteria</text>
+                <text x="28" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Metrik &amp; Peran</text>
+              </g>
+
+              <!-- Node 2: Assure -->
+              <g id="map-node-2" onclick="selectProcessNode(2)" style="cursor: pointer;">
+                <rect x="188" y="26" width="118" height="98" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                <text x="200" y="50" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">TAHAP 02</text>
+                <text x="200" y="74" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">Jamin (QA)</text>
+                <text x="200" y="94" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Audit Proses</text>
+                <text x="200" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Cegah Cacat</text>
+              </g>
+
+              <!-- Node 3: Control -->
+              <g id="map-node-3" onclick="selectProcessNode(3)" style="cursor: pointer;">
+                <rect x="352" y="26" width="114" height="98" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                <text x="364" y="50" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">TAHAP 03</text>
+                <text x="364" y="74" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-surface)">Kendali (QC)</text>
+                <text x="364" y="94" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Inspeksi &amp; Uji</text>
+                <text x="364" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Verifikasi Hasil</text>
+              </g>
+
+              <!-- PDCA Bar -->
+              <g id="map-node-4" onclick="selectProcessNode(4)" style="cursor: pointer;">
+                <rect x="128" y="192" width="232" height="46" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+                <text x="244" y="220" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary)">UMPAN BALIK: SIKLUS PDCA</text>
+              </g>
+
+              <text x="16" y="266" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">KLIK KOTAK MANA SAJA UNTUK MEMBACA PENJELASAN GURU</text>
+            </svg>
+          </div>
+          <div id="process-node-readout" class="block block--panel" style="box-shadow: none; padding: var(--space-md);">
+            <p class="label-voice" id="pn-label">Tahap 01 · Quality Planning</p>
+            <p id="pn-desc" style="margin-top: var(--space-xs);">
+              <strong>Pertanyaan inti:</strong> "Seperti apa hasil yang dianggap memenuhi syarat, dan bagaimana cara membuktikannya?" Di sini tim menerjemahkan harapan pemangku kepentingan menjadi standar tertulis, ambang batas terukur, serta pembagian tanggung jawab.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- LESSON 00: FONDASI KONSEP -->
+    <section id="fondasi" class="section-open section-open--blue reveal">
+      <div class="stack-sm">
+        <span class="kicker kicker--blue">Pelajaran 00 · Meluruskan Istilah Dasar</span>
+        <h2 class="section-title">Dua Kesalahpahaman yang Sering Membuat Proyek Gagal Kualitas</h2>
+        <p>
+          Manajemen kualitas proyek adalah pengelolaan sistematis atas kebijakan, sasaran, standar, proses, dan pengendalian mutu di sepanjang siklus proyek. Tujuannya bukan membuat setiap hasil menjadi mahal atau penuh fitur mewah, melainkan memastikan setiap hasil <strong>sesuai dengan persyaratan yang telah divalidasi</strong> dan bekerja andal di konteks pemakaiannya.
+        </p>
+      </div>
+
+      <!-- Kualitas Proyek vs Produk & Kualitas vs Grade -->
+      <div class="grid-2-equal">
+        <article class="block stack-md">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag tag--dark">Konsep A</span>
+            <span class="label-voice">Dua Dimensi Mutu</span>
+          </div>
+          <h3 class="subhead">Kualitas Proses Proyek vs. Kualitas Produk</h3>
+          <p>
+            Seorang guru selalu meminta muridnya membedakan dua hal ini: proyek yang selesai tepat waktu belum tentu menghasilkan produk yang andal. Sebaliknya, produk yang akhirnya bagus bisa saja lahir dari proses kerja penuh lembur liar dan pengerjaan ulang berulang kali.
+          </p>
+          <div class="stack-sm">
+            <div class="teacher-note teacher-note--blue">
+              <span class="teacher-badge">Kualitas Manajemen Proyek</span>
+              <p>Mengukur apakah perencanaan, komunikasi, kendali perubahan, dan respons risiko berjalan efektif serta konsisten.</p>
+            </div>
+            <div class="teacher-note">
+              <span class="teacher-badge">Kualitas Produk / Deliverable</span>
+              <p>Mengukur apakah produk, sistem, dokumen, atau layanan yang diserahkan benar-benar memenuhi spesifikasi teknis dan fungsionalnya.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="block stack-md">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag">Konsep B</span>
+            <span class="label-voice">Jangan Tertukar</span>
+          </div>
+          <h3 class="subhead">Kualitas (Quality) Tidak Sama dengan Kelas (Grade)</h3>
+          <p>
+            <strong>Kualitas</strong> adalah tingkat kesesuaian terhadap persyaratan yang disepakati. <strong>Kelas (grade)</strong> adalah kategori berdasarkan kelengkapan fitur atau level teknis. Produk kelas sederhana tetap berkualitas tinggi selama bekerja persis sesuai janjinya.
+          </p>
+          <div class="btn-row" role="group" aria-label="Bandingkan contoh Kualitas vs Kelas">
+            <button type="button" class="btn is-active" id="btn-qg-low" onclick="setQGMode('low')">Kualitas Tinggi, Kelas Sederhana</button>
+            <button type="button" class="btn" id="btn-qg-high" onclick="setQGMode('high')">Kelas Tinggi, Kualitas Rendah</button>
+          </div>
+          <div id="qg-panel" class="block block--yellow" style="box-shadow: none;">
+            <p class="label-voice" id="qg-tag">Dapat Diterima dan Sehat</p>
+            <p id="qg-text" style="margin-top: var(--space-xs);">
+              <strong>Contoh Proyek:</strong> Aplikasi penjadwalan seluler sederhana tanpa analitik canggih, tetapi menjalankan seluruh fungsi jadwal yang dijanjikan secara akurat dan bebas cacat kritis. Setiap proyek wajib mencapai kualitas yang disyaratkan, apa pun kelas fiturnya.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Laboratorium Interaktif: Akurasi vs Presisi -->
+      <article class="block stack-lg">
+        <div class="grid-2-1">
+          <div class="stack-md">
+            <div class="btn-row">
+              <span class="kicker kicker--yellow">Lab Interaktif 01</span>
+              <span class="label-voice">Studi Kasus Pabrikasi Batang Logam</span>
+            </div>
+            <h3 class="subhead">Akurasi vs. Presisi: Mengapa Hasil yang Rapi Tetap Bisa Salah?</h3>
+            <p>
+              <strong>Akurasi</strong> berarti kedekatan hasil terhadap nilai target. <strong>Presisi</strong> berarti kedekatan antar-pengukuran yang diulang. Perhatikan contoh nyata di kelas ini: sebuah tim fabrikasi harus memotong batang logam dengan target panjang tepat <strong>10,000 meter</strong>.
+            </p>
+            <p>
+              Sampel pertama menghasilkan ukuran: <strong>10,490 m; 10,495 m; 10,500 m; 10,505 m; dan 10,510 m</strong>. Perhatikan! Kelima angka itu sangat berdekatan satu sama lain (presisi tinggi), tetapi semuanya meleset jauh dari target 10,000 m (tidak akurat). Jika tim hanya mengulang metode produksi yang sama tanpa <strong>mengkalibrasi ulang mesin</strong>, mereka hanya akan memproduksi kesalahan yang sangat konsisten.
+            </p>
+            <div class="btn-row" role="group" aria-label="Pilih skenario papan target">
+              <button type="button" class="btn" id="ap-btn-1" onclick="setAPMode(1)">1. Akurat &amp; Presisi</button>
+              <button type="button" class="btn" id="ap-btn-2" onclick="setAPMode(2)">2. Akurat, Tidak Presisi</button>
+              <button type="button" class="btn is-active" id="ap-btn-3" onclick="setAPMode(3)">3. Kasus Batang Logam (Presisi, Tidak Akurat)</button>
+              <button type="button" class="btn" id="ap-btn-4" onclick="setAPMode(4)">4. Tidak Keduanya</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--blue" id="ap-calibrate-btn" onclick="calibrateMachine()">Kalibrasi Mesin ke Target 10,000 m</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="viz-frame" style="min-height: 280px;">
+              <svg id="ap-svg" viewBox="0 0 280 280" role="img" aria-label="Papan target interaktif akurasi dan presisi">
+                <!-- Target Rings -->
+                <circle cx="140" cy="140" r="115" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                <circle cx="140" cy="140" r="80" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="140" cy="140" r="45" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="140" cy="140" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <!-- Crosshairs -->
+                <line x1="15" y1="140" x2="265" y2="140" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="140" y1="15" x2="140" y2="265" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="140" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">TARGET: 10,000 M</text>
+                <!-- Sample dots updated by JS -->
+                <g id="ap-dots"></g>
+              </svg>
+            </div>
+            <div id="ap-verdict" class="block block--panel" style="box-shadow: none; padding: var(--space-md);">
+              <p class="label-voice" id="ap-status">Kondisi: Presisi Tinggi, Akurasi Rendah</p>
+              <p id="ap-note" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                Rata-rata sampel berada di 10,500 m (meleset +0,500 m). Mesin konsisten tetapi tergeser. Klik tombol biru untuk kalibrasi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 01: PLAN QUALITY MANAGEMENT -->
+    <section id="langkah-1" class="section-open section-open--yellow reveal">
+      <div class="stack-sm">
+        <span class="kicker kicker--yellow">Langkah 01 · Plan Quality Management</span>
+        <h2 class="section-title">Merencanakan Kualitas: Mengubah Harapan Samar Menjadi Bukti Objektif</h2>
+        <p>
+          Perencanaan kualitas adalah proses mengidentifikasi standar serta persyaratan yang berlaku, lalu mendokumentasikan cara proyek akan memenuhi dan membuktikannya. Mengapa langkah ini krusial? Karena mencegah cacat sejak awal hampir selalu jauh lebih hemat biaya dan risiko daripada memperbaiki kegagalan setelah barang diserahkan.
+        </p>
+      </div>
+
+      <!-- 6 Inputs + Acceptance Criteria Case -->
+      <div class="grid-1-2">
+        <aside class="block block--panel stack-md">
+          <span class="label-voice">6 Bahan Masukan Perencanaan</span>
+          <h3 class="subhead">Apa yang Harus Dibaca Tim Sebelum Menulis Rencana?</h3>
+          <ul class="stack-sm" style="padding-left: var(--space-lg); margin: 0;">
+            <li><strong>Baseline Lingkup (Scope):</strong> Menjelaskan apa yang harus diserahkan beserta ciri teknisnya.</li>
+            <li><strong>Dokumentasi Persyaratan:</strong> Menerjemahkan kebutuhan pemangku kepentingan menjadi syarat terukur.</li>
+            <li><strong>Informasi Pemangku Kepentingan:</strong> Menentukan siapa yang memengaruhi mutu dan siapa yang berwenang menyetujui hasil.</li>
+            <li><strong>Informasi Risiko:</strong> Ancaman risiko mengubah intensitas inspeksi, toleransi, dan kontrol pemasok.</li>
+            <li><strong>Kondisi Perusahaan:</strong> Hukum, regulasi industri, kondisi kerja, dan standar teknis yang mengikat.</li>
+            <li><strong>Pengetahuan Organisasi:</strong> Kebijakan, templat, data historis, dan pelajaran dari proyek terdahulu.</li>
+          </ul>
+        </aside>
+
+        <article class="block stack-md">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag tag--blue">Contoh Kasus Guru</span>
+            <span class="label-voice">Portal Layanan Pelanggan</span>
+          </div>
+          <h3 class="subhead">Standar Kualitas vs. Kriteria Penerimaan (Acceptance Criteria)</h3>
+          <p>
+            Jangan pernah menulis kriteria dengan kata samar seperti <strong>"portal harus cepat dan aman"</strong>. Guru selalu menuntut angka dan bukti nyata. Perhatikan bagaimana tim menerjemahkan standar ke kriteria penerimaan:
+          </p>
+          <div class="card-grid">
+            <div class="teacher-note teacher-note--blue">
+              <span class="teacher-badge">Kinerja (Performance)</span>
+              <p>95% halaman umum harus termuat dalam waktu kurang dari 2 detik di bawah beban uji yang disepakati.</p>
+            </div>
+            <div class="teacher-note teacher-note--red">
+              <span class="teacher-badge">Keandalan (Reliability)</span>
+              <p>Tidak boleh ada satu pun cacat kritis terbuka (unresolved critical defects) sebelum rilis.</p>
+            </div>
+            <div class="teacher-note">
+              <span class="teacher-badge">Penerimaan Pengguna (UAT)</span>
+              <p>Persetujuan resmi dari perwakilan bisnis yang ditunjuk setelah menyelesaikan skenario uji tertulis.</p>
+            </div>
+            <div class="teacher-note">
+              <span class="teacher-badge">Bukti Objektif</span>
+              <p>Laporan uji otomatis, catatan tinjauan keamanan, log cacat, dan dokumen persetujuan bertanda tangan.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive 8-Step Quality Plan Blueprint -->
+      <article class="block stack-md">
+        <div class="btn-row" style="justify-content: space-between;">
+          <div class="stack-xs">
+            <span class="kicker">Latihan Kelas · 8 Tahap Menyusun Rencana</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Cetak Biru Interaktif Rencana Manajemen Kualitas</h3>
+          </div>
+          <div class="stack-xs" style="text-align: right;">
+            <span class="label-voice">Kemajuan Tinjauan</span>
+            <span class="big-figure" id="plan-progress-text" style="font-size: 1.75rem;">1 / 8</span>
+          </div>
+        </div>
+        <p>
+          Klik setiap langkah di bawah ini untuk menandai bahwa Anda telah memahaminya dan melihat komponen wajib apa yang masuk ke dalam dokumen Rencana Kualitas:
+        </p>
+        <div class="grid-2-equal" id="plan-steps-grid">
+          <button type="button" class="step-item is-done" onclick="togglePlanStep(0, this)">
+            <span class="step-num">01</span>
+            <span><strong>Konfirmasi Lingkup &amp; Hasil Akhir:</strong> Pastikan semua pihak sepakat soal apa yang dibangun, cara pemakaiannya, dan dampak jika gagal.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(1, this)">
+            <span class="step-num">02</span>
+            <span><strong>Identifikasi Standar &amp; Regulasi:</strong> Tinjau kontrak, aturan pemerintah, spesifikasi teknis, dan kebijakan internal.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(2, this)">
+            <span class="step-num">03</span>
+            <span><strong>Tetapkan Kriteria Penerimaan:</strong> Cantumkan ambang batas terukur, toleransi, aturan lulus/gagal, dan pejabat penandatangan.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(3, this)">
+            <span class="step-num">04</span>
+            <span><strong>Pilih Metrik Kualitas:</strong> Tentukan apa yang diukur (misal kepadatan cacat, persentase rework), sumber data, dan frekuensinya.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(4, this)">
+            <span class="step-num">05</span>
+            <span><strong>Tetapkan Peran &amp; Wewenang:</strong> Jelaskan siapa mengerjakan, meninjau proses, menguji, menyetujui, dan mengeskalasi masalah.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(5, this)">
+            <span class="step-num">06</span>
+            <span><strong>Jadwalkan Aktivitas QA &amp; QC:</strong> Masukkan jadwal audit proses, tinjauan sejawat, inspeksi, sampling, dan uji coba ke jadwal proyek.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(6, this)">
+            <span class="step-num">07</span>
+            <span><strong>Atur Prosedur Ketidaksesuaian &amp; Eskalasi:</strong> Rancang cara mencatat, mengklasifikasi, memperbaiki, dan menguji ulang cacat.</span>
+          </button>
+          <button type="button" class="step-item" onclick="togglePlanStep(7, this)">
+            <span class="step-num">08</span>
+            <span><strong>Rencanakan Perbaikan Berkelanjutan:</strong> Tentukan mekanisme analisis akar masalah dan penerapan pelajaran yang dipetik.</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 02: QUALITY ASSURANCE -->
+    <section id="langkah-2" class="section-open section-open--red reveal">
+      <div class="stack-sm">
+        <span class="kicker">Langkah 02 · Quality Assurance (Manage Quality)</span>
+        <h2 class="section-title">Penjaminan Kualitas: Memperbaiki Cara Kerja Sebelum Cacat Lahir</h2>
+        <p>
+          Jika Langkah 01 adalah menulis aturan main, maka Langkah 02 adalah memastikan tim benar-benar menggunakan proses yang sehat dan mampu menghasilkan mutu. Penjaminan Kualitas (QA) berorientasi pada <strong>pencegahan dan perbaikan proses</strong>—bukan sekadar memeriksa barang yang sudah terlanjur rusak.
+        </p>
+      </div>
+
+      <div class="grid-2-1">
+        <article class="block stack-md">
+          <div class="btn-row" style="justify-content: space-between;">
+            <span class="tag tag--dark">Contoh Audit Kualitas</span>
+            <span class="label-voice">Proyek Pemasok Kemasan Baru</span>
+          </div>
+          <h3 class="subhead">Bagaimana Audit Proses Menyelamatkan Ribuan Unit Produksi?</h3>
+          <p>
+            Sebuah perusahaan hendak meluncurkan produk dengan pemasok kemasan baru. Sebelum produksi massal dimulai, tim proyek melakukan <strong>audit kualitas</strong> terhadap alur persetujuan desain pemasok.
+          </p>
+          <div class="viz-frame" style="min-height: 210px;">
+            <svg viewBox="0 0 560 200" role="img" aria-label="Ilustrasi perbandingan alur proses sebelum dan sesudah audit penjaminan kualitas">
+              <!-- Before row -->
+              <text x="12" y="28" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--error)">SEBELUM AUDIT (RAWAN SALAH CETAK)</text>
+              <rect x="12" y="40" width="150" height="46" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <text x="87" y="67" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Revisi via Email Terpisah</text>
+              <line x1="162" y1="63" x2="196" y2="63" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="196,58 206,63 196,68" fill="var(--outline)" />
+              <rect x="206" y="40" width="156" height="46" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <text x="284" y="67" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Tanpa Master Version</text>
+              <line x1="362" y1="63" x2="396" y2="63" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="396,58 406,63 396,68" fill="var(--outline)" />
+              <rect x="406" y="40" width="142" height="46" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+              <text x="477" y="67" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">RISIKO RIBUAN CACAT</text>
+
+              <!-- After row -->
+              <text x="12" y="122" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--positive)">SESUDAH PERBAIKAN QA (TERKENDALI)</text>
+              <rect x="12" y="134" width="150" height="46" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+              <text x="87" y="161" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-primary-container)">1 Register Spesifikasi</text>
+              <line x1="162" y1="157" x2="196" y2="157" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="196,152 206,157 196,162" fill="var(--outline)" />
+              <rect x="206" y="134" width="156" height="46" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+              <text x="284" y="161" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-primary-container)">Tanda Tangan Tiap Revisi</text>
+              <line x1="362" y1="157" x2="396" y2="157" stroke="var(--outline)" stroke-width="2" />
+              <polygon points="396,152 406,157 396,162" fill="var(--outline)" />
+              <rect x="406" y="134" width="142" height="46" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+              <text x="477" y="161" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">BATCH PILOT AKURAT</text>
+            </svg>
+          </div>
+          <p>
+            Audit menemukan bahwa revisi desain tersimpan di utas email terpisah tanpa versi induk yang terkendali. Tim segera membuat satu daftar spesifikasi resmi dengan persetujuan formal lalu memverifikasinya lewat batch percontohan. Hasilnya: ketidakcocokan kemasan dicegah <strong>sebelum</strong> ribuan unit telanjur dicetak.
+          </p>
+        </article>
+
+        <aside class="block block--yellow stack-md">
+          <span class="kicker">4 Prinsip Penopang Mutu</span>
+          <h3 class="subhead">Pegangan Utama Selama Proyek Berjalan</h3>
+          <ol class="stack-sm" style="padding-left: var(--space-lg); margin: 0;">
+            <li><strong>Kepuasan Pemangku Kepentingan:</strong> Pahami syarat tertulis maupun kebutuhan tersirat agar produk benar-benar layak pakai.</li>
+            <li><strong>Pencegahan di Atas Inspeksi:</strong> Rancang proses yang mencegah kesalahan, bukan bergantung pada tes akhir.</li>
+            <li><strong>Tanggung Jawab Manajemen:</strong> Tim menjalankan aktivitas mutu, tetapi pimpinan wajib menyediakan wewenang, sistem, dan sumber daya.</li>
+            <li><strong>Perbaikan Berkelanjutan:</strong> Gunakan data audit dan analisis cacat untuk memperbaiki proses sekarang dan proyek mendatang.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 03: QUALITY CONTROL & QA VS QC -->
+    <section id="langkah-3" class="section-open section-open--black reveal">
+      <div class="stack-sm">
+        <span class="kicker kicker--blue">Langkah 03 · Control Quality</span>
+        <h2 class="section-title">Pengendalian Kualitas: Menguji Hasil Nyata &amp; Membedakan QA vs. QC</h2>
+        <p>
+          Pengendalian kualitas (QC) adalah kegiatan inspeksi, pengukuran, pengujian, dan pencatatan hasil kerja terhadap kriteria penerimaan yang telah ditetapkan. Ingat pesan guru: <strong>pengujian saja tidak cukup menjadi sistem kualitas</strong>—ia bekerja berpasangan dengan Perencanaan (Langkah 01) dan Penjaminan (Langkah 02).
+        </p>
+      </div>
+
+      <!-- Concrete Example + Comparison Table -->
+      <div class="grid-1-2">
+        <article class="block stack-md">
+          <span class="tag tag--blue">Contoh Lapangan</span>
+          <h3 class="subhead">Uji Kuat Tekan Beton Konstruksi</h3>
+          <p>
+            Dalam proyek konstruksi, beton diwajibkan mencapai kuat tekan tertentu. Rencana kualitas mendefinisikan metode uji. Sampel diambil dari pengecoran terpilih sesuai prosedur sampling, lalu diuji di laboratorium setelah masa perawatan selesai.
+          </p>
+          <p>
+            Jika hasil uji gagal melampaui ambang penerimaan, proses QC memicu investigasi struktural, tindakan perbaikan, serta pengujian verifikasi tambahan—memberikan bukti objektif untuk menerima atau menolak pekerjaan.
+          </p>
+        </article>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Penjaminan Kualitas (QA)</th>
+                <th>Pengendalian Kualitas (QC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fokus Utama</strong></td>
+                <td>Kelayakan &amp; efektivitas <strong>proses</strong> kerja.</td>
+                <td>Kesesuaian <strong>hasil kerja / produk</strong> akhir.</td>
+              </tr>
+              <tr>
+                <td><strong>Orientasi</strong></td>
+                <td>Pencegahan dan perbaikan sistem.</td>
+                <td>Deteksi, verifikasi, dan koreksi cacat.</td>
+              </tr>
+              <tr>
+                <td><strong>Waktu Pelaksanaan</strong></td>
+                <td>Sepanjang perencanaan &amp; eksekusi, sebelum cacat berulang.</td>
+                <td>Selama produksi, di titik kontrol, dan sebelum serah terima.</td>
+              </tr>
+              <tr>
+                <td><strong>Metode Khas</strong></td>
+                <td>Audit proses, analisis akar masalah, tinjauan sejawat.</td>
+                <td>Inspeksi, pengukuran, pengujian, sampling, daftar periksa.</td>
+              </tr>
+              <tr>
+                <td><strong>Pertanyaan Kunci</strong></td>
+                <td>"Apakah kita memakai proses yang tepat?"</td>
+                <td>"Apakah hasil ini memenuhi syarat yang disepakati?"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator: Control Limits vs Specification Limits -->
+      <article class="block stack-lg">
+        <div class="grid-2-1">
+          <div class="stack-md">
+            <div class="btn-row">
+              <span class="kicker kicker--yellow">Lab Interaktif 02</span>
+              <span class="label-voice">Pengukuran &amp; Peta Kendali</span>
+            </div>
+            <h3 class="subhead">Batas Kendali (Control Limits) vs. Batas Spesifikasi (Specification Limits)</h3>
+            <p>
+              Banyak praktisi mengira jika semua hasil masih masuk batas spesifikasi pelanggan, berarti prosesnya aman. Padahal tidak selalu! <strong>Batas Spesifikasi</strong> berasal dari suara pelanggan atau kontrak, sedangkan <strong>Batas Kendali</strong> berasal dari perilaku statistik proses kita sendiri.
+            </p>
+            <div class="btn-row" role="group" aria-label="Pilih skenario peta kendali">
+              <button type="button" class="btn is-active" id="cc-btn-1" onclick="setCCMode(1)">A. Stabil &amp; Memenuhi Syarat</button>
+              <button type="button" class="btn" id="cc-btn-2" onclick="setCCMode(2)">B. Stabil, Tapi Gagal Spesifikasi</button>
+              <button type="button" class="btn" id="cc-btn-3" onclick="setCCMode(3)">C. Masuk Spesifikasi, Tapi Bergeser</button>
+            </div>
+            <div id="cc-readout" class="teacher-note teacher-note--blue">
+              <span class="teacher-badge" id="cc-badge">Diagnosis Guru · Skenario A</span>
+              <p id="cc-desc">
+                Semua titik bergerak wajar di sekitar garis tengah, berada di dalam Batas Kendali (UCL/LCL) dan jauh di dalam Batas Spesifikasi pelanggan (USL/LSL). Proses terkendali dan siap diterima.
+              </p>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="min-height: 290px;">
+            <svg viewBox="0 0 420 260" role="img" aria-label="Simulasi grafik peta kendali membandingkan batas kendali dan batas spesifikasi">
+              <!-- Specification zone lines -->
+              <line x1="42" y1="26" x2="404" y2="26" stroke="var(--secondary)" stroke-width="3" />
+              <text x="46" y="20" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">BATAS SPESIFIKASI ATAS (USL)</text>
+
+              <line x1="42" y1="234" x2="404" y2="234" stroke="var(--secondary)" stroke-width="3" />
+              <text x="46" y="250" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">BATAS SPESIFIKASI BAWAH (LSL)</text>
+
+              <!-- Control limit lines (dynamically positioned in JS) -->
+              <line id="cc-ucl" x1="42" y1="62" x2="404" y2="62" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4" />
+              <text id="cc-ucl-lbl" x="340" y="56" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--tertiary)">UCL</text>
+
+              <line id="cc-cl" x1="42" y1="130" x2="404" y2="130" stroke="var(--outline)" stroke-width="2" />
+              <text id="cc-cl-lbl" x="340" y="124" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">RATA-RATA</text>
+
+              <line id="cc-lcl" x1="42" y1="198" x2="404" y2="198" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4" />
+              <text id="cc-lcl-lbl" x="340" y="192" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--tertiary)">LCL</text>
+
+              <!-- Left axis -->
+              <line x1="42" y1="20" x2="42" y2="240" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Series path and square points -->
+              <polyline id="cc-line" fill="none" stroke="var(--on-surface)" stroke-width="3" points="" />
+              <g id="cc-points"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="teacher-note">
+            <span class="teacher-badge">Data Atribut vs. Data Variabel</span>
+            <p><strong>Pengukuran Atribut</strong> mengklasifikasikan hasil secara biner (lulus/gagal, sesuai/tidak). <strong>Pengukuran Variabel</strong> mencatat angka kontinu (waktu respons 1,4 detik, kuat tekan 32 MPa) sehingga memberi informasi jauh lebih kaya tentang arah variasi.</p>
+          </div>
+          <div class="teacher-note">
+            <span class="teacher-badge">Contoh Metrik Kualitas Proyek</span>
+            <p>Kepadatan cacat per rilis, tingkat penerimaan lulus pertama (first-pass acceptance), cakupan tes terverifikasi, rasio jam rework terhadap total usaha, MTBF/MTTR, dan temuan audit yang ditutup tepat waktu.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 04: COST OF QUALITY & 7 BASIC QUALITY TOOLS -->
+    <section id="perkakas" class="section-open section-open--blue reveal">
+      <div class="stack-sm">
+        <span class="kicker">Pelajaran 04 · Perkakas Manajemen Kualitas</span>
+        <h2 class="section-title">Menghitung Biaya Kualitas &amp; Menguasai 7 Alat Analisis Dasar</h2>
+        <p>
+          Bagaimana meyakinkan sponsor proyek agar mau berinvestasi pada pencegahan? Gunakan bahasa uang lewat <strong>Biaya Kualitas (Cost of Quality)</strong> dan analisis biaya-manfaat. Setelah itu, gunakan <strong>7 Alat Kualitas Dasar</strong> untuk membaca data di lapangan.
+        </p>
+      </div>
+
+      <!-- Cost of Quality Interactive Calculator -->
+      <article class="block stack-lg">
+        <div class="grid-2-1">
+          <div class="stack-md">
+            <div class="btn-row" style="justify-content: space-between;">
+              <span class="kicker kicker--yellow">Lab Interaktif 03 · Biaya Kualitas</span>
+              <button type="button" class="btn" onclick="loadAutomationPreset()">Muat Kasus Otomatisasi Tes (GBP)</button>
+            </div>
+            <h3 class="subhead">Simulasi Trade-Off: Biaya Kesesuaian vs. Biaya Kegagalan</h3>
+            <p>
+              <strong>Biaya Kualitas (CoQ)</strong> terbagi dua kubu: <strong>Biaya Kesesuaian</strong> (Pencegahan + Penilaian) untuk memastikan mutu tercapai, dan <strong>Biaya Ketidaksesuaian</strong> (Kegagalan Internal seperti rework + Kegagalan Eksternal seperti garansi, penalti, dan hilangnya kepercayaan klien). Geser pengatur di bawah untuk melihat dampaknya!
+            </p>
+
+            <div class="grid-2-equal">
+              <div class="field-group">
+                <label class="field-label" for="input-prev">Biaya Pencegahan (Pelatihan, Review, Standar)</label>
+                <div class="input-pair">
+                  <input type="range" id="slider-prev" min="10" max="100" value="30" aria-label="Slider Biaya Pencegahan" oninput="syncPrevFromSlider(this.value)">
+                  <input type="number" id="input-prev" min="10" max="100" value="30" oninput="syncPrevFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-appr">Biaya Penilaian (Tes, Inspeksi, Audit)</label>
+                <div class="input-pair">
+                  <input type="range" id="slider-appr" min="10" max="100" value="35" aria-label="Slider Biaya Penilaian" oninput="syncApprFromSlider(this.value)">
+                  <input type="number" id="input-appr" min="10" max="100" value="35" oninput="syncApprFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="btn-row" style="justify-content: space-between;">
+                <span class="label-voice">Komposisi Total Biaya Kualitas (Unit Indeks Biaya)</span>
+                <span class="label-voice" id="coq-total-label">Total: 155 Unit</span>
+              </div>
+              <div class="bar-track" role="img" aria-label="Bilah proporsi biaya pencegahan, penilaian, kegagalan internal, dan kegagalan eksternal">
+                <div class="bar-seg bar-seg--prev" id="bar-prev" style="width: 19%;"></div>
+                <div class="bar-seg bar-seg--appr" id="bar-appr" style="width: 23%;"></div>
+                <div class="bar-seg bar-seg--int" id="bar-int" style="width: 28%;"></div>
+                <div class="bar-seg bar-seg--ext" id="bar-ext" style="width: 30%;"></div>
+              </div>
+              <div class="btn-row" style="gap: var(--space-md); font-size: 0.875rem;">
+                <span><strong>Biru:</strong> Pencegahan (<span id="val-prev">30</span>)</span>
+                <span><strong>Kuning:</strong> Penilaian (<span id="val-appr">35</span>)</span>
+                <span><strong>Oker:</strong> Gagal Internal (<span id="val-int">44</span>)</span>
+                <span><strong>Merah:</strong> Gagal Eksternal (<span id="val-ext">46</span>)</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="block block--panel stack-md" style="box-shadow: none;">
+            <span class="label-voice">Ringkasan Analisis Guru</span>
+            <div>
+              <span class="label-voice">Biaya Kesesuaian</span>
+              <div class="big-figure" id="coq-conformance">65</div>
+            </div>
+            <div>
+              <span class="label-voice">Biaya Kualitas Buruk (Kegagalan)</span>
+              <div class="big-figure" id="coq-failure" style="color: var(--error);">90</div>
+            </div>
+            <div id="coq-advice" class="teacher-note" style="padding: var(--space-sm) var(--space-md);">
+              <p style="font-size: 0.95rem;">
+                Investasi pencegahan masih moderat. Meningkatkan pelatihan dan tinjauan desain biasanya menekan biaya kegagalan jauh lebih cepat daripada biaya pencegahannya sendiri.
+              </p>
+            </div>
+            <div id="coq-case-box" class="block block--yellow" style="box-shadow: none; padding: var(--space-sm) var(--space-md); display: none;">
+              <p class="label-voice">Contoh Analisis Biaya-Manfaat</p>
+              <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+                Otomatisasi tes regresi software menelan <strong>GBP 4.000</strong>. Tes manual memakan <strong>GBP 1.200 × 8 rilis = GBP 9.600</strong>. Penghematan langsung mencapai <strong>GBP 5.600</strong> sebelum menghitung manfaat deteksi cacat lebih dini!
+              </p>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 7 Basic Quality Tools Interactive Explorer -->
+      <article class="block stack-lg">
+        <div class="stack-sm">
+          <span class="kicker kicker--blue">Lab Interaktif 04 · 7 Alat Kualitas Dasar</span>
+          <h3 class="subhead">Eksplorator Visual Tujuh Alat Kualitas Dasar</h3>
+          <p>
+            Tim proyek tidak selalu membutuhkan pemodelan statistik rumit. Ketujuh alat visual ini dapat langsung dipakai di ruang rapat untuk mengumpulkan data, memetakan alur, dan menemukan akar masalah. Klik setiap alat untuk melihat skema gambar dan contoh penggunaannya:
+          </p>
+        </div>
+
+        <div class="btn-row" role="tablist" aria-label="Pilih satu dari tujuh alat kualitas dasar">
+          <button type="button" class="btn is-active" id="tool-btn-0" onclick="selectQualityTool(0)">1. Sebab-Akibat</button>
+          <button type="button" class="btn" id="tool-btn-1" onclick="selectQualityTool(1)">2. Flowchart</button>
+          <button type="button" class="btn" id="tool-btn-2" onclick="selectQualityTool(2)">3. Check Sheet</button>
+          <button type="button" class="btn" id="tool-btn-3" onclick="selectQualityTool(3)">4. Pareto Chart</button>
+          <button type="button" class="btn" id="tool-btn-4" onclick="selectQualityTool(4)">5. Histogram</button>
+          <button type="button" class="btn" id="tool-btn-5" onclick="selectQualityTool(5)">6. Control Chart</button>
+          <button type="button" class="btn" id="tool-btn-6" onclick="selectQualityTool(6)">7. Scatter Diagram</button>
+        </div>
+
+        <div class="grid-2-equal" style="align-items: center;">
+          <div class="viz-frame" style="min-height: 250px;" id="tool-svg-wrap">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="stack-md">
+            <span class="tag" id="tool-category-tag">Analisis Akar Masalah</span>
+            <h4 class="subhead" id="tool-title">Diagram Sebab-Akibat (Cause-and-Effect / Fishbone)</h4>
+            <p id="tool-use">
+              <strong>Kegunaan Utama:</strong> Mengelompokkan berbagai kemungkinan penyebab masalah ke dalam kategori logis (seperti metode, keahlian, alat, lingkungan, data, dan persyaratan) untuk mendukung analisis akar masalah.
+            </p>
+            <div class="teacher-note teacher-note--blue">
+              <span class="teacher-badge">Contoh Proyek</span>
+              <p id="tool-example">Menelusuri apakah cacat perangkat lunak yang berulang berasal dari celah persyaratan, lingkungan uji yang berbeda, atau kurangnya tinjauan kode.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teacher-note">
+          <span class="teacher-badge">Alat Pendukung Tambahan</span>
+          <p>
+            Selain tujuh alat di atas dan teknik <strong>Benchmarking</strong>, <strong>Design of Experiments</strong>, serta <strong>Statistical Sampling</strong>, manajer proyek juga memakai <strong>Brainstorming</strong>, <strong>Affinity Diagram</strong> (mengelompokkan gagasan), <strong>Nominal Group Technique</strong> (pemeringkatan terstruktur agar diskusi tidak didominasi segelintir orang), <strong>Force-Field Analysis</strong> (menimbang gaya pendorong vs. penghambat perubahan), serta <strong>Analisis Akar Masalah &amp; Proses</strong>.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 05: INTEGRATED CASE, AGILE VS TRADITIONAL, ROLES, ISO 10006, PDCA, MISTAKES -->
+    <section id="studi-terpadu" class="section-open section-open--yellow reveal">
+      <div class="stack-sm">
+        <span class="kicker kicker--yellow">Pelajaran 05 · Praktik Terpadu di Dunia Nyata</span>
+        <h2 class="section-title">Dari Platform 8.000 Pelajar hingga Siklus PDCA &amp; Konteks Agile</h2>
+        <p>
+          Sekarang mari kita satukan seluruh potongan pelajaran hari ini ke dalam satu alur proyek nyata, lalu melihat bagaimana peran tim, pendekatan Agile, panduan ISO 10006, dan siklus perbaikan PDCA menjaga kualitas tetap hidup.
+        </p>
+      </div>
+
+      <!-- Worked Example: 8,000 Learners Platform -->
+      <article class="block stack-md">
+        <div class="btn-row" style="justify-content: space-between;">
+          <span class="tag tag--dark">Studi Kasus Terpadu</span>
+          <span class="label-voice">Platform Pelatihan Online 8.000 Pelajar</span>
+        </div>
+        <h3 class="subhead">Bagaimana Perencanaan, QA, dan QC Bekerja Bersama dalam Satu Proyek?</h3>
+        <div class="btn-row" role="group" aria-label="Pilih fase studi kasus platform pelatihan">
+          <button type="button" class="btn is-active" id="case-btn-1" onclick="selectWorkedStep(1)">Langkah 1: Plan Quality</button>
+          <button type="button" class="btn" id="case-btn-2" onclick="selectWorkedStep(2)">Langkah 2: Assure &amp; Improve (QA)</button>
+          <button type="button" class="btn" id="case-btn-3" onclick="selectWorkedStep(3)">Langkah 3: Control Quality (QC)</button>
+        </div>
+        <div id="worked-case-panel" class="block block--panel" style="box-shadow: none;">
+          <span class="kicker kicker--yellow" id="wc-badge">Tahap Perencanaan</span>
+          <h4 class="subhead" id="wc-title" style="margin-top: var(--space-sm);">Menetapkan Kriteria &amp; Metrik Sebelum Baris Kode Pertama</h4>
+          <ul id="wc-list" class="stack-xs" style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-lg);">
+            <li>Menentukan persyaratan fungsional untuk pendaftaran, akses kursus, asesmen, pelacakan progres, dan penerbitan sertifikat.</li>
+            <li>Kriteria penerimaan mewajibkan alur pengguna kritis berjalan mulus, nol cacat keamanan kritis terbuka, serta pencatatan nilai akurat.</li>
+            <li>Metrik ditetapkan: jumlah cacat kritis, rasio tes lulus, cakupan persyaratan, waktu respons halaman di beban puncak, dan kegagalan pembuatan sertifikat.</li>
+            <li>Peran dibagi jelas untuk peninjau kode, penguji, tinjauan keamanan, UAT bisnis, dan otorisasi rilis.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Agile vs Traditional + PDCA Interactive Wheel -->
+      <div class="grid-2-equal">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Area Mutu</th>
+                <th>Proyek Tradisional</th>
+                <th>Proyek Agile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Perencanaan</strong></td>
+                <td>Persyaratan, tinjauan, dan tahap uji didokumentasikan rinci di awal.</td>
+                <td>Kriteria mutu ditetapkan di tingkat produk &amp; iterasi, lalu disempurnakan seiring belajar.</td>
+              </tr>
+              <tr>
+                <td><strong>Verifikasi</strong></td>
+                <td>Inspeksi formal dan fase uji pada tonggak (milestone) tertentu.</td>
+                <td>Pengujian, tinjauan, integrasi, dan umpan balik berlangsung terus dalam siklus pendek.</td>
+              </tr>
+              <tr>
+                <td><strong>Penerimaan</strong></td>
+                <td>Berpusat di akhir fase atau serah terima deliverable besar.</td>
+                <td>Tiap inkremen harus memenuhi kriteria penerimaan dan <strong>Definition of Done</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Perbaikan</strong></td>
+                <td>Pelajaran ditinjau di gerbang fase, audit, atau penutupan proyek.</td>
+                <td>Retrospektif berkala memberi ruang berulang untuk perbaikan proses.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="block stack-md">
+          <span class="kicker">Siklus Perbaikan Berkelanjutan</span>
+          <h3 class="subhead">Roda Interaktif Plan–Do–Check–Act (PDCA)</h3>
+          <p>Klik kuadran PDCA untuk melihat contoh nyata perbaikan templat dokumen proyek:</p>
+          <div class="card-wrapper">
+            <div class="card-inner card-inner--split" style="align-items: center;">
+              <div class="viz-frame" style="min-height: 200px; padding: var(--space-sm);">
+                <svg viewBox="0 0 220 220" role="img" aria-label="Diagram interaktif siklus Plan Do Check Act">
+                  <g onclick="selectPDCA('P')" style="cursor: pointer;">
+                    <rect id="pdca-P" x="14" y="14" width="90" height="90" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                    <text x="59" y="55" text-anchor="middle" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-primary-container)">PLAN</text>
+                    <text x="59" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary-container)">01</text>
+                  </g>
+                  <g onclick="selectPDCA('D')" style="cursor: pointer;">
+                    <rect id="pdca-D" x="116" y="14" width="90" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                    <text x="161" y="55" text-anchor="middle" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-surface)">DO</text>
+                    <text x="161" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">02</text>
+                  </g>
+                  <g onclick="selectPDCA('C')" style="cursor: pointer;">
+                    <rect id="pdca-C" x="116" y="116" width="90" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                    <text x="161" y="157" text-anchor="middle" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-surface)">CHECK</text>
+                    <text x="161" y="177" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">03</text>
+                  </g>
+                  <g onclick="selectPDCA('A')" style="cursor: pointer;">
+                    <rect id="pdca-A" x="14" y="116" width="90" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                    <text x="59" y="157" text-anchor="middle" font-family="var(--font-headline)" font-size="18" font-weight="700" fill="var(--on-surface)">ACT</text>
+                    <text x="59" y="177" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">04</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="stack-sm">
+                <span class="label-voice" id="pdca-label">01 · PLAN (Rencanakan)</span>
+                <p id="pdca-text" style="font-size: 0.95rem;">
+                  Proyek mencatat penolakan dokumen berulang karena kolom persetujuan wajib sering kosong. Analisis menemukan kontributor memakai berbagai templat tidak terkendali. Solusi: rancang satu templat resmi dengan kolom wajib tervalidasi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Shared Responsibility & ISO 10006 -->
+      <div class="grid-2-1">
+        <article class="block stack-md">
+          <span class="label-voice">Siapa yang Bertanggung Jawab?</span>
+          <h3 class="subhead">Kualitas Adalah Tanggung Jawab Bersama—Bukan Satu Penguji</h3>
+          <div class="card-grid">
+            <div class="teacher-note">
+              <span class="teacher-badge">Manajemen Senior &amp; Sponsor</span>
+              <p>Menyediakan kebijakan, sumber daya, tata kelola, serta menyetujui nilai dan penerimaan akhir.</p>
+            </div>
+            <div class="teacher-note teacher-note--blue">
+              <span class="teacher-badge">Manajer Proyek &amp; Tim Teknis</span>
+              <p>Mengintegrasikan mutu ke jadwal dan biaya, lalu membangun kualitas langsung ke pekerjaan harian.</p>
+            </div>
+            <div class="teacher-note">
+              <span class="teacher-badge">Spesialis Mutu / Auditor &amp; Pemasok</span>
+              <p>Memberi tinjauan independen, menjaga standar kontrak pemasok, dan memvalidasi kecocokan pakai bersama pengguna.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="block block--blue stack-sm">
+          <span class="kicker kicker--yellow">Standar Internasional</span>
+          <h3 class="subhead">Peran ISO 10006</h3>
+          <p>
+            <strong>ISO 10006</strong> memberi panduan penerapan manajemen mutu pada proyek lintas ukuran, durasi, dan sektor. Standar ini menyelaraskan rencana mutu proyek dengan sistem mutu organisasi secara fleksibel, tanpa menggantikan regulasi atau penilaian teknis profesional.
+          </p>
+        </aside>
+      </div>
+
+      <!-- 10 Common Mistakes Accordion -->
+      <article class="block stack-md">
+        <span class="kicker">Daftar Waspada Guru</span>
+        <h3 class="subhead">8 Jebakan Kualitas yang Paling Sering Terjadi (Klik untuk Membuka)</h3>
+        <div class="grid-2-equal">
+          <details class="mistake-item">
+            <summary><span>1. Menyamakan kualitas dengan fitur mewah</span><span>+</span></summary>
+            <p>Produk sederhana tetap berkualitas tinggi selama konsisten memenuhi persyaratan yang dijanjikan.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>2. Mengira testing adalah seluruh sistem kualitas</span><span>+</span></summary>
+            <p>Inspeksi hanya mendeteksi sebagian cacat; perencanaan dan penjaminanlah yang mencegah kegagalan berulang.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>3. Memakai kriteria penerimaan yang kabur</span><span>+</span></summary>
+            <p>Kata seperti "cepat" atau "ramah pengguna" tidak bisa diuji sebelum diubah menjadi angka dan bukti terukur.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>4. Mengabaikan variasi di balik nilai rata-rata</span><span>+</span></summary>
+            <p>Target rata-rata yang tercapai sering menyembunyikan proses yang tidak stabil atau hasil individual yang gagal.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>5. Menginspeksi terlalu terlambat</span><span>+</span></summary>
+            <p>Menemukan masalah di tahap akhir melipatgandakan biaya pengerjaan ulang, penundaan jadwal, dan biaya kegagalan.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>6. Melempar mutu ke satu orang saja</span><span>+</span></summary>
+            <p>Auditor atau penguji hanya memandu dan memverifikasi; setiap anggota tim memengaruhi mutu hasil.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>7. Mengobati gejala tanpa mencari akar masalah</span><span>+</span></summary>
+            <p>Memperbaiki cacat yang sama berulang kali membuang sumber daya bila proses penyebabnya dibiarkan.</p>
+          </details>
+          <details class="mistake-item">
+            <summary><span>8. Memaksakan lembur berlebihan demi kejar syarat</span><span>+</span></summary>
+            <p>Kelelahan kronis tim memicu kesalahan manusia, pergantian staf, dan lonjakan pengerjaan ulang.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <hr class="divider">
+
+    <!-- LESSON 06: TEACHER QUIZ -->
+    <section id="kuis" class="section-open section-open--red reveal">
+      <div class="grid-2-1">
+        <div class="stack-sm">
+          <span class="kicker">Pelajaran 06 · Uji Pemahaman Kelas</span>
+          <h2 class="section-title">Evaluasi Singkat Bersama Guru</h2>
+          <p>
+            Jawab keempat skenario praktis berikut untuk menguji apakah Anda sudah bisa membedakan konsep inti, alat ukur, dan langkah proses manajemen kualitas proyek.
+          </p>
+        </div>
+        <div class="block block--yellow stack-xs" style="align-self: start;">
+          <span class="label-voice">Skor Kelas Anda</span>
+          <div class="big-figure" id="quiz-score">0 / 4</div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+        </div>
+      </div>
+
+      <div class="grid-2-equal" id="quiz-container">
+        <!-- Rendered cleanly by JS -->
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="stack-sm" style="padding-bottom: var(--space-xl);">
+      <span class="label-voice">Sumber Materi &amp; Penutup Kelas</span>
+      <p>
+        Sistem kualitas paling kuat adalah yang proporsional dengan tingkat risiko dan kompleksitas proyek: tidak menambah birokrasi dokumen tanpa tujuan, melainkan menekan ketidakpastian dan menghadirkan bukti objektif bahwa hasil proyek layak pakai.
+      </p>
+      <p style="color: var(--on-surface-variant); font-size: 0.92rem;">
+        Sumber rujukan: Materi pembelajaran "Project Quality Management Process: Plan, Control Tools &amp; Examples" oleh Academy for International Modern Studies (AIMS), disusun ulang sebagai modul ajar interaktif berbahasa Indonesia.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* ----------------------------------------------------
+       1. HERO PROCESS MAP NODE SELECTION
+    ---------------------------------------------------- */
+    var processNodes = {
+      1: {
+        label: `Tahap 01 · Quality Planning`,
+        desc: `<strong>Pertanyaan inti:</strong> "Seperti apa hasil yang dianggap memenuhi syarat, dan bagaimana cara membuktikannya?" Di sini tim menerjemahkan harapan pemangku kepentingan menjadi standar tertulis, ambang batas terukur, serta pembagian tanggung jawab.`
+      },
+      2: {
+        label: `Tahap 02 · Quality Assurance (Manage Quality)`,
+        desc: `<strong>Pertanyaan inti:</strong> "Apakah tim menggunakan proses yang sehat dan mampu mencegah cacat?" Fokusnya pada audit proses, analisis akar masalah, fasilitasi, dan perbaikan alur kerja sebelum kesalahan berulang.`
+      },
+      3: {
+        label: `Tahap 03 · Quality Control`,
+        desc: `<strong>Pertanyaan inti:</strong> "Apakah hasil kerja nyata ini sesuai dengan persyaratan dan kriteria penerimaan?" Aktivitasnya meliputi inspeksi, pengukuran, pengujian, sampling, pencatatan cacat, dan verifikasi perbaikan.`
+      },
+      4: {
+        label: `Siklus Perbaikan Berkelanjutan (PDCA)`,
+        desc: `<strong>Jembatan pembelajaran:</strong> Temuan dari Pengendalian (QC) dan Audit (QA) tidak berhenti di laporan, tetapi diumpankan kembali melalui siklus Plan–Do–Check–Act untuk menyempurnakan proses proyek saat ini maupun berikutnya.`
+      }
+    };
+
+    function selectProcessNode(id) {
+      var info = processNodes[id];
+      if (!info) return;
+
+      for (var i = 1; i <= 4; i++) {
+        var g = document.getElementById('map-node-' + i);
+        if (!g) continue;
+        var rect = g.querySelector('rect');
+        var texts = g.querySelectorAll('text');
+        if (!rect) continue;
+
+        if (i === id) {
+          rect.setAttribute('fill', i === 4 ? 'var(--tertiary)' : 'var(--primary-container)');
+          for (var t = 0; t < texts.length; t++) {
+            texts[t].setAttribute('fill', i === 4 ? 'var(--on-primary)' : 'var(--on-primary-container)');
+          }
+        } else {
+          rect.setAttribute('fill', i === 4 ? 'var(--primary)' : 'var(--surface-container-low)');
+          for (var t = 0; t < texts.length; t++) {
+            texts[t].setAttribute('fill', i === 4 ? 'var(--on-primary)' : 'var(--on-surface)');
+          }
+        }
+      }
+
+      var lbl = document.getElementById('pn-label');
+      var desc = document.getElementById('pn-desc');
+      if (lbl) lbl.textContent = info.label;
+      if (desc) desc.innerHTML = info.desc;
+    }
+
+    /* ----------------------------------------------------
+       2. QUALITY VS GRADE TOGGLE
+    ---------------------------------------------------- */
+    function setQGMode(mode) {
+      var btnLow = document.getElementById('btn-qg-low');
+      var btnHigh = document.getElementById('btn-qg-high');
+      var panel = document.getElementById('qg-panel');
+      var tag = document.getElementById('qg-tag');
+      var text = document.getElementById('qg-text');
+
+      if (!btnLow || !btnHigh || !panel || !tag || !text) return;
+
+      if (mode === 'low') {
+        btnLow.classList.add('is-active');
+        btnHigh.classList.remove('is-active');
+        panel.className = 'block block--yellow';
+        tag.textContent = `Dapat Diterima dan Sehat`;
+        text.innerHTML = `<strong>Contoh Proyek:</strong> Aplikasi penjadwalan seluler sederhana tanpa analitik canggih, tetapi menjalankan seluruh fungsi jadwal yang dijanjikan secara akurat dan bebas cacat kritis. Setiap proyek wajib mencapai kualitas yang disyaratkan, apa pun kelas fiturnya.`;
+      } else {
+        btnHigh.classList.add('is-active');
+        btnLow.classList.remove('is-active');
+        panel.className = 'block block--blue';
+        tag.textContent = `Masalah Serius — Gagal Memenuhi Persyaratan`;
+        text.innerHTML = `<strong>Contoh Proyek:</strong> Platform penjadwalan premium dengan fitur analitik, otomatisasi, dan portofolio lengkap, tetapi sering mengalami crash dan menghasilkan laporan yang keliru. Fitur mewah tidak pernah bisa menebus kualitas yang rendah.`;
+      }
+    }
+
+    /* ----------------------------------------------------
+       3. ACCURACY VS PRECISION TARGET BOARD
+    ---------------------------------------------------- */
+    var apData = {
+      1: {
+        dots: [
+          [137, 138], [142, 141], [139, 143], [143, 137], [140, 140]
+        ],
+        status: `Kondisi: Akurat dan Presisi (Target 10,000 m)`,
+        note: `Seluruh sampel (9,998 – 10,002 m) mengelompok rapat tepat di titik tengah target. Mesin sudah terkalibrasi dan prosesnya stabil.`
+      },
+      2: {
+        dots: [
+          [110, 108], [168, 114], [116, 172], [174, 162], [138, 134]
+        ],
+        status: `Kondisi: Akurat secara Rata-rata, Tidak Presisi`,
+        note: `Rata-ratanya mendekati 10,000 m, tetapi variasi antar potongan terlalu lebar. Tim perlu mengurangi sumber variasi acak pada alat atau metode.`
+      },
+      3: {
+        dots: [
+          [202, 74], [206, 77], [209, 80], [204, 83], [211, 75]
+        ],
+        status: `Kondisi: Presisi Tinggi, Akurasi Rendah (10,490 – 10,510 m)`,
+        note: `Kelima batang logam sangat seragam, tetapi meleset +0,500 m dari target 10,000 m. Mengulang metode yang sama hanya mengulang kesalahan; lakukan kalibrasi!`
+      },
+      4: {
+        dots: [
+          [66, 72], [212, 88], [84, 210], [205, 198], [156, 56]
+        ],
+        status: `Kondisi: Tidak Akurat dan Tidak Presisi`,
+        note: `Pengukuran tersebar acak dan jauh dari pusat target. Proses belum stabil dan belum terkalibrasi.`
+      }
+    };
+
+    function renderAPMode(mode) {
+      var info = apData[mode];
+      var dotsGroup = document.getElementById('ap-dots');
+      var statusEl = document.getElementById('ap-status');
+      var noteEl = document.getElementById('ap-note');
+      if (!info || !dotsGroup || !statusEl || !noteEl) return;
+
+      var html = '';
+      for (var i = 0; i < info.dots.length; i++) {
+        var cx = info.dots[i][0];
+        var cy = info.dots[i][1];
+        html += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />`;
+      }
+      dotsGroup.innerHTML = html;
+      statusEl.textContent = info.status;
+      noteEl.textContent = info.note;
+
+      for (var b = 1; b <= 4; b++) {
+        var btn = document.getElementById('ap-btn-' + b);
+        if (btn) {
+          if (b === mode) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    function setAPMode(mode) {
+      renderAPMode(mode);
+    }
+
+    function calibrateMachine() {
+      renderAPMode(1);
+      var statusEl = document.getElementById('ap-status');
+      var noteEl = document.getElementById('ap-note');
+      if (statusEl) statusEl.textContent = `Mesin Dikalibrasi: Sekarang Akurat & Presisi!`;
+      if (noteEl) noteEl.textContent = `Dengan mengkalibrasi alat ukur potong, klaster sampel yang tadinya terkumpul di 10,500 m kini bergeser tepat ke pusat target 10,000 m.`;
+    }
+
+    /* ----------------------------------------------------
+       4. PLAN QUALITY 8-STEP PROGRESS
+    ---------------------------------------------------- */
+    var planStepsState = [true, false, false, false, false, false, false, false];
+
+    function togglePlanStep(idx, btnEl) {
+      planStepsState[idx] = !planStepsState[idx];
+      if (btnEl) {
+        if (planStepsState[idx]) btnEl.classList.add('is-done');
+        else btnEl.classList.remove('is-done');
+      }
+      var count = 0;
+      for (var i = 0; i < planStepsState.length; i++) {
+        if (planStepsState[i]) count++;
+      }
+      var out = document.getElementById('plan-progress-text');
+      if (out) out.textContent = count + ` / 8`;
+    }
+
+    /* ----------------------------------------------------
+       5. CONTROL CHART: CONTROL LIMITS VS SPEC LIMITS
+    ---------------------------------------------------- */
+    var ccScenarios = {
+      1: {
+        ucl: 62, cl: 130, lcl: 198,
+        pts: [122, 142, 118, 138, 126, 148, 114, 134, 128, 140, 120, 132],
+        badge: `Diagnosis Guru · Skenario A`,
+        desc: `Semua titik bergerak wajar di sekitar garis tengah, berada di dalam Batas Kendali (UCL/LCL) dan jauh di dalam Batas Spesifikasi pelanggan (USL/LSL). Proses terkendali dan siap diterima.`
+      },
+      2: {
+        ucl: 18, cl: 54, lcl: 90,
+        pts: [50, 58, 46, 62, 52, 60, 48, 64, 54, 58, 44, 56],
+        badge: `Diagnosis Guru · Skenario B (Peringatan Desain)`,
+        desc: `Perhatikan: prosesnya sangat stabil (semua titik rapi di dalam UCL & LCL), TETAPI posisinya terlalu tinggi hingga melampaui Batas Spesifikasi Atas (USL)! Artinya proses konsisten memproduksi barang yang ditolak pelanggan—desain atau setelan harus diubah.`
+      },
+      3: {
+        ucl: 62, cl: 130, lcl: 198,
+        pts: [138, 144, 124, 112, 108, 104, 96, 92, 86, 82, 78, 74],
+        badge: `Diagnosis Guru · Skenario C (Sinyal Pergeseran)`,
+        desc: `Meskipun belum ada titik yang menabrak Batas Spesifikasi (USL), terdapat rentetan berurutan titik-titik di atas garis tengah yang terus menanjak! Ini adalah sinyal non-acak dalam aturan peta kendali yang wajib diinvestigasi sebelum cacat terjadi.`
+      }
+    };
+
+    function setCCMode(mode) {
+      var s = ccScenarios[mode];
+      if (!s) return;
+
+      var ucl = document.getElementById('cc-ucl');
+      var uclLbl = document.getElementById('cc-ucl-lbl');
+      var cl = document.getElementById('cc-cl');
+      var clLbl = document.getElementById('cc-cl-lbl');
+      var lcl = document.getElementById('cc-lcl');
+      var lclLbl = document.getElementById('cc-lcl-lbl');
+      var poly = document.getElementById('cc-line');
+      var ptsGroup = document.getElementById('cc-points');
+
+      if (ucl) { ucl.setAttribute('y1', s.ucl); ucl.setAttribute('y2', s.ucl); }
+      if (uclLbl) uclLbl.setAttribute('y', s.ucl - 5);
+      if (cl) { cl.setAttribute('y1', s.cl); cl.setAttribute('y2', s.cl); }
+      if (clLbl) clLbl.setAttribute('y', s.cl - 5);
+      if (lcl) { lcl.setAttribute('y1', s.lcl); lcl.setAttribute('y2', s.lcl); }
+      if (lclLbl) lclLbl.setAttribute('y', s.lcl - 5);
+
+      var coords = [];
+      var ptsHtml = '';
+      for (var i = 0; i < s.pts.length; i++) {
+        var x = 62 + i * 30;
+        var y = s.pts[i];
+        coords.push(x + ',' + y);
+        var outOfSpec = y <= 26 || y >= 234;
+        var fill = outOfSpec ? 'var(--secondary)' : (mode === 3 && i >= 4 ? 'var(--primary-container)' : 'var(--tertiary)');
+        ptsHtml += `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="${fill}" stroke="var(--outline)" stroke-width="2" />`;
+      }
+      if (poly) poly.setAttribute('points', coords.join(' '));
+      if (ptsGroup) ptsGroup.innerHTML = ptsHtml;
+
+      var badge = document.getElementById('cc-badge');
+      var desc = document.getElementById('cc-desc');
+      if (badge) badge.textContent = s.badge;
+      if (desc) desc.textContent = s.desc;
+
+      for (var b = 1; b <= 3; b++) {
+        var btn = document.getElementById('cc-btn-' + b);
+        if (btn) {
+          if (b === mode) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* ----------------------------------------------------
+       6. COST OF QUALITY DUAL-INPUT SYNC & CALCULATOR
+    ---------------------------------------------------- */
+    function updateCOQ() {
+      var prevEl = document.getElementById('input-prev');
+      var apprEl = document.getElementById('input-appr');
+      if (!prevEl || !apprEl) return;
+
+      var prev = Math.max(10, Math.min(100, Number(prevEl.value) || 10));
+      var appr = Math.max(10, Math.min(100, Number(apprEl.value) || 10));
+
+      /* Model inverse relationship: higher prevention drastically reduces internal & external failures */
+      var prevFactor = Math.max(0.12, 1 - (prev - 10) / 105);
+      var apprFactor = Math.max(0.25, 1 - (appr - 10) / 130);
+
+      var internalFail = Math.round(62 * prevFactor * (0.7 + 0.3 * apprFactor));
+      var externalFail = Math.round(74 * prevFactor * apprFactor);
+
+      var conformance = prev + appr;
+      var nonConformance = internalFail + externalFail;
+      var total = conformance + nonConformance;
+
+      var pPct = (prev / total) * 100;
+      var aPct = (appr / total) * 100;
+      var iPct = (internalFail / total) * 100;
+      var ePct = (externalFail / total) * 100;
+
+      var bp = document.getElementById('bar-prev');
+      var ba = document.getElementById('bar-appr');
+      var bi = document.getElementById('bar-int');
+      var be = document.getElementById('bar-ext');
+      if (bp) bp.style.width = pPct.toFixed(1) + '%';
+      if (ba) ba.style.width = aPct.toFixed(1) + '%';
+      if (bi) bi.style.width = iPct.toFixed(1) + '%';
+      if (be) be.style.width = ePct.toFixed(1) + '%';
+
+      var vp = document.getElementById('val-prev');
+      var va = document.getElementById('val-appr');
+      var vi = document.getElementById('val-int');
+      var ve = document.getElementById('val-ext');
+      var tot = document.getElementById('coq-total-label');
+      var confEl = document.getElementById('coq-conformance');
+      var failEl = document.getElementById('coq-failure');
+      var advEl = document.getElementById('coq-advice');
+
+      if (vp) vp.textContent = prev;
+      if (va) va.textContent = appr;
+      if (vi) vi.textContent = internalFail;
+      if (ve) ve.textContent = externalFail;
+      if (tot) tot.textContent = `Total: ` + total + ` Unit`;
+      if (confEl) confEl.textContent = conformance;
+      if (failEl) failEl.textContent = nonConformance;
+
+      if (advEl) {
+        if (prev < 25) {
+          advEl.innerHTML = `<p style="font-size: 0.95rem;"><strong>Peringatan Biaya Kualitas Buruk!</strong> Pencegahan terlalu rendah membuat tim menghabiskan energi besar untuk rework dan menanggung kegagalan eksternal di tangan pelanggan.</p>`;
+        } else if (prev >= 50 && nonConformance <= 35) {
+          advEl.innerHTML = `<p style="font-size: 0.95rem;"><strong>Titik Optimal Pencegahan:</strong> Investasi pelatihan, tinjauan desain, dan otomatisasi menekan tajam kegagalan internal maupun eksternal sehingga total biaya lebih sehat.</p>`;
+        } else {
+          advEl.innerHTML = `<p style="font-size: 0.95rem;">Investasi pencegahan masih moderat. Coba naikkan Biaya Pencegahan untuk melihat seberapa cepat kegagalan eksternal menyusut.</p>`;
+        }
+      }
+    }
+
+    function syncPrevFromSlider(val) {
+      var el = document.getElementById('input-prev');
+      if (el) el.value = val;
+      updateCOQ();
+    }
+    function syncPrevFromNumber(val) {
+      var el = document.getElementById('slider-prev');
+      if (el) el.value = val;
+      updateCOQ();
+    }
+    function syncApprFromSlider(val) {
+      var el = document.getElementById('input-appr');
+      if (el) el.value = val;
+      updateCOQ();
+    }
+    function syncApprFromNumber(val) {
+      var el = document.getElementById('slider-appr');
+      if (el) el.value = val;
+      updateCOQ();
+    }
+
+    function loadAutomationPreset() {
+      var sp = document.getElementById('slider-prev');
+      var ip = document.getElementById('input-prev');
+      var sa = document.getElementById('slider-appr');
+      var ia = document.getElementById('input-appr');
+      var box = document.getElementById('coq-case-box');
+      if (sp) sp.value = 60;
+      if (ip) ip.value = 60;
+      if (sa) sa.value = 40;
+      if (ia) ia.value = 40;
+      if (box) box.style.display = 'block';
+      updateCOQ();
+    }
+
+    /* ----------------------------------------------------
+       7. SEVEN BASIC QUALITY TOOLS EXPLORER
+    ---------------------------------------------------- */
+    var qualityTools = [
+      {
+        cat: `Analisis Akar Masalah`,
+        title: `1. Diagram Sebab-Akibat (Fishbone / Ishikawa)`,
+        use: `Mengelompokkan berbagai kemungkinan penyebab masalah ke dalam kategori logis (metode, keahlian, alat, lingkungan, data, dan persyaratan) untuk mendukung analisis akar masalah.`,
+        example: `Menelusuri apakah cacat perangkat lunak yang berulang berasal dari celah persyaratan, lingkungan uji yang berbeda, atau kurangnya tinjauan kode.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema diagram tulang ikan sebab akibat">
+          <line x1="30" y1="110" x2="255" y2="110" stroke="var(--outline)" stroke-width="4" />
+          <polygon points="255,102 270,110 255,118" fill="var(--outline)" />
+          <rect x="272" y="84" width="76" height="52" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+          <text x="310" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">CACAT</text>
+          <line x1="80" y1="40" x2="120" y2="110" stroke="var(--tertiary)" stroke-width="3" />
+          <line x1="170" y1="40" x2="210" y2="110" stroke="var(--tertiary)" stroke-width="3" />
+          <line x1="80" y1="180" x2="120" y2="110" stroke="var(--outline)" stroke-width="3" />
+          <line x1="170" y1="180" x2="210" y2="110" stroke="var(--outline)" stroke-width="3" />
+          <rect x="44" y="18" width="74" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="81" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary-container)">METODE</text>
+          <rect x="136" y="18" width="74" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="173" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-primary-container)">ALAT</text>
+          <rect x="44" y="178" width="74" height="24" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="81" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">KEAHLIAN</text>
+          <rect x="136" y="178" width="74" height="24" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="173" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">DATA</text>
+        </svg>`
+      },
+      {
+        cat: `Pemetaan Alur Proses`,
+        title: `2. Diagram Alir (Flowchart)`,
+        use: `Menampilkan urutan langkah proses, titik keputusan, serah terima antar tim, pengulangan, serta titik rawan kegagalan.`,
+        example: `Memetakan alur persetujuan perubahan (change-approval) untuk menemukan tahap tinjauan ganda dan tanggung jawab yang tumpang tindih.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema diagram alir proses">
+          <rect x="20" y="86" width="82" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+          <text x="61" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">AJUKAN</text>
+          <line x1="102" y1="110" x2="132" y2="110" stroke="var(--outline)" stroke-width="3" />
+          <polygon points="180,68 228,110 180,152 132,110" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <text x="180" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">VALID?</text>
+          <line x1="228" y1="110" x2="262" y2="110" stroke="var(--outline)" stroke-width="3" />
+          <rect x="262" y="86" width="78" height="48" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+          <text x="301" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">SETUJUI</text>
+          <path d="M 180 152 L 180 186 L 61 186 L 61 134" fill="none" stroke="var(--secondary)" stroke-width="3" />
+          <text x="120" y="178" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">TIDAK: REVISI</text>
+        </svg>`
+      },
+      {
+        cat: `Pengumpulan Data Lapangan`,
+        title: `3. Lembar Periksa (Check Sheet)`,
+        use: `Mengumpulkan dan menata data frekuensi kejadian secara seragam tepat di titik pengamatan lapangan.`,
+        example: `Mencatat jenis cacat komponen yang ditemukan selama inspeksi harian di lini manufaktur.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema lembar periksa check sheet">
+          <rect x="40" y="24" width="280" height="172" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+          <rect x="40" y="24" width="280" height="36" fill="var(--primary)" />
+          <text x="58" y="47" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">JENIS CACAT</text>
+          <text x="230" y="47" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary)">TURUS HARIAN</text>
+          <line x1="40" y1="104" x2="320" y2="104" stroke="var(--outline)" stroke-width="2" />
+          <line x1="40" y1="150" x2="320" y2="150" stroke="var(--outline)" stroke-width="2" />
+          <text x="58" y="86" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Goresan</text>
+          <text x="230" y="86" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--tertiary)">||||  |||  (8)</text>
+          <text x="58" y="132" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Dimensi</text>
+          <text x="230" y="132" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">||||  (4)</text>
+          <text x="58" y="178" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Label Salah</text>
+          <text x="230" y="178" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">||  (2)</text>
+        </svg>`
+      },
+      {
+        cat: `Penentuan Prioritas`,
+        title: `4. Diagram Pareto (Pareto Chart)`,
+        use: `Mengurutkan kategori berdasarkan frekuensi atau dampak terbesar agar tim memprioritaskan penyumbang masalah paling dominan.`,
+        example: `Menunjukkan dua kategori bug teratas yang menyumbang sebagian besar keluhan pelanggan setelah rilis.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema diagram pareto batang berurutan dan garis kumulatif">
+          <line x1="44" y1="186" x2="324" y2="186" stroke="var(--outline)" stroke-width="3" />
+          <line x1="44" y1="26" x2="44" y2="186" stroke="var(--outline)" stroke-width="3" />
+          <rect x="64" y="48" width="46" height="138" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="122" y="96" width="46" height="90" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="180" y="144" width="46" height="42" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="238" y="164" width="46" height="22" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2" />
+          <polyline points="87,88 145,56 203,38 261,32" fill="none" stroke="var(--outline)" stroke-width="3" />
+          <rect x="82" y="83" width="10" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="140" y="51" width="10" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="198" y="33" width="10" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="256" y="27" width="10" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="160" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">PRIORITAS TERBESAR DI KIRI</text>
+        </svg>`
+      },
+      {
+        cat: `Sebaran Data`,
+        title: `5. Histogram`,
+        use: `Menampilkan distribusi, pemusatan, rentang sebaran, dan bentuk pola data yang diukur.`,
+        example: `Memeriksa sebaran durasi penyelesaian paket pekerjaan berulang untuk melihat apakah ada keterlambatan ekstrem.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema histogram sebaran data">
+          <line x1="40" y1="186" x2="320" y2="186" stroke="var(--outline)" stroke-width="3" />
+          <line x1="40" y1="30" x2="40" y2="186" stroke="var(--outline)" stroke-width="3" />
+          <rect x="56" y="150" width="42" height="36" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="98" y="102" width="42" height="84" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="140" y="46" width="42" height="140" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="182" y="86" width="42" height="100" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="224" y="138" width="42" height="48" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="266" y="166" width="42" height="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+          <text x="180" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">DISTRIBUSI WAKTU PENYELESAIAN</text>
+        </svg>`
+      },
+      {
+        cat: `Stabilitas Proses`,
+        title: `6. Peta Kendali (Control Chart)`,
+        use: `Memantau kinerja proses dari waktu ke waktu serta membedakan variasi normal dari sinyal penyimpangan yang perlu diinvestigasi.`,
+        example: `Memantau tingkat cacat mingguan guna mendeteksi pergeseran tak wajar setelah ada perubahan alur kerja.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema peta kendali">
+          <line x1="36" y1="48" x2="328" y2="48" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="36" y1="110" x2="328" y2="110" stroke="var(--outline)" stroke-width="2" />
+          <line x1="36" y1="172" x2="328" y2="172" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+          <polyline points="50,118 95,94 140,126 185,102 230,84 275,32 315,96" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+          <rect x="270" y="27" width="10" height="10" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+          <text x="275" y="20" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--error)">SINYAL DI LUAR UCL</text>
+        </svg>`
+      },
+      {
+        cat: `Hubungan Dua Variabel`,
+        title: `7. Diagram Tebar (Scatter Diagram)`,
+        use: `Mengeksplorasi apakah dua variabel tampak memiliki hubungan (korelasi), tanpa otomatis menyimpulkan sebab-akibat.`,
+        example: `Membandingkan jumlah jam pelatihan tim dengan tingkat akurasi inspeksi untuk melihat pola keterkaitan.`,
+        svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Skema diagram tebar korelasi">
+          <line x1="44" y1="184" x2="320" y2="184" stroke="var(--outline)" stroke-width="3" />
+          <line x1="44" y1="30" x2="44" y2="184" stroke="var(--outline)" stroke-width="3" />
+          <line x1="60" y1="168" x2="306" y2="44" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+          <circle cx="76" cy="158" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="110" cy="144" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="144" cy="122" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="182" cy="112" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="220" cy="88" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="256" cy="74" r="6" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="292" cy="54" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="182" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">JAM PELATIHAN VS AKURASI INSPEKSI</text>
+        </svg>`
+      }
+    ];
+
+    function selectQualityTool(idx) {
+      var t = qualityTools[idx];
+      if (!t) return;
+
+      var wrap = document.getElementById('tool-svg-wrap');
+      var tag = document.getElementById('tool-category-tag');
+      var title = document.getElementById('tool-title');
+      var useEl = document.getElementById('tool-use');
+      var exEl = document.getElementById('tool-example');
+
+      if (wrap) wrap.innerHTML = t.svg;
+      if (tag) tag.textContent = t.cat;
+      if (title) title.textContent = t.title;
+      if (useEl) useEl.innerHTML = `<strong>Kegunaan Utama:</strong> ` + t.use;
+      if (exEl) exEl.textContent = t.example;
+
+      for (var i = 0; i < qualityTools.length; i++) {
+        var btn = document.getElementById('tool-btn-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* ----------------------------------------------------
+       8. WORKED CASE STUDY (8,000 LEARNERS)
+    ---------------------------------------------------- */
+    var workedSteps = {
+      1: {
+        badge: `Langkah 1 · Plan Quality`,
+        title: `Menetapkan Kriteria & Metrik Sebelum Baris Kode Pertama`,
+        items: [
+          `Menentukan persyaratan fungsional untuk pendaftaran, akses kursus, asesmen, pelacakan progres, dan penerbitan sertifikat.`,
+          `Kriteria penerimaan mewajibkan alur pengguna kritis berjalan mulus, nol cacat keamanan kritis terbuka, serta pencatatan nilai akurat.`,
+          `Metrik ditetapkan: jumlah cacat kritis, rasio tes lulus, cakupan persyaratan, waktu respons halaman di beban puncak, dan kegagalan pembuatan sertifikat.`,
+          `Peran dibagi jelas untuk peninjau kode, penguji, tinjauan keamanan, UAT bisnis, dan otorisasi rilis.`
+        ]
+      },
+      2: {
+        badge: `Langkah 2 · Assure & Improve (QA)`,
+        title: `Audit Alur Kerja & Menutup Celah Interpretasi Aturan`,
+        items: [
+          `Audit proses menemukan pengembang dapat menggabungkan (merge) kode tanpa bukti tinjauan sejawat (peer review).`,
+          `Tim memperbarui alur kerja sehingga setiap perubahan wajib melalui tinjauan sejawat dan pemeriksaan otomatis sebelum integrasi.`,
+          `Analisis akar masalah mengungkap kesalahan nilai asesmen berulang muncul akibat interpretasi berbeda atas aturan penilaian.`,
+          `Pemilik produk membuat satu dokumen spesifikasi penilaian resmi lengkap dengan contoh soal dan persetujuan versi.`
+        ]
+      },
+      3: {
+        badge: `Langkah 3 · Control Quality (QC)`,
+        title: `Verifikasi Beban Puncak, Perbaikan Query, dan Persetujuan Rilis`,
+        items: [
+          `Tim penguji menjalankan tes fungsional, integrasi, kinerja, aksesibilitas, dan keamanan terhadap kriteria penerimaan.`,
+          `Tes kinerja mengungkap halaman asesmen melampaui batas waktu respons yang diizinkan saat beban puncak 8.000 pelajar.`,
+          `Tim memperbaiki kueri basis data yang tidak efisien, mengulang pengujian, dan mencatat hasil tervalidasi.`,
+          `Perwakilan bisnis menyelesaikan User Acceptance Testing (UAT) dan menyetujui rilis berdasarkan bukti objektif.`
+        ]
+      }
+    };
+
+    function selectWorkedStep(step) {
+      var data = workedSteps[step];
+      if (!data) return;
+
+      var badge = document.getElementById('wc-badge');
+      var title = document.getElementById('wc-title');
+      var list = document.getElementById('wc-list');
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (list) {
+        var html = '';
+        for (var i = 0; i < data.items.length; i++) {
+          html += `<li>` + data.items[i] + `</li>`;
+        }
+        list.innerHTML = html;
+      }
+
+      for (var b = 1; b <= 3; b++) {
+        var btn = document.getElementById('case-btn-' + b);
+        if (btn) {
+          if (b === step) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* ----------------------------------------------------
+       9. PDCA INTERACTIVE WHEEL
+    ---------------------------------------------------- */
+    var pdcaContent = {
+      P: {
+        label: `01 · PLAN (Rencanakan)`,
+        text: `Proyek mencatat penolakan dokumen berulang karena kolom persetujuan wajib sering kosong. Analisis menemukan kontributor memakai berbagai templat tidak terkendali. Solusi: rancang satu templat resmi dengan kolom wajib tervalidasi.`
+      },
+      D: {
+        label: `02 · DO (Laksanakan Terbatas)`,
+        text: `Templat tunggal resmi diterapkan secara terkendali ke dalam alur kerja dokumen pada kelompok uji coba terlebih dahulu sebelum diberlakukan menyeluruh.`
+      },
+      C: {
+        label: `03 · CHECK (Periksa Hasilnya)`,
+        text: `Tim mengukur rasio penolakan dokumen selama empat siklus pelaporan berikutnya dan membandingkannya dengan angka awal sebelum perbaikan.`
+      },
+      A: {
+        label: `04 · ACT (Standarkan atau Sesuaikan)`,
+        text: `Ketika rasio penolakan turun dan tetap stabil, templat baru distandarkan menjadi prosedur resmi organisasi—menghapus akar penyebab ketimbang menambal dokumen yang sama berulang kali.`
+      }
+    };
+
+    function selectPDCA(key) {
+      var info = pdcaContent[key];
+      if (!info) return;
+
+      var keys = ['P', 'D', 'C', 'A'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var box = document.getElementById('pdca-' + k);
+        if (!box) continue;
+        var parent = box.parentNode;
+        var texts = parent ? parent.querySelectorAll('text') : [];
+        if (k === key) {
+          box.setAttribute('fill', 'var(--primary-container)');
+          for (var t = 0; t < texts.length; t++) texts[t].setAttribute('fill', 'var(--on-primary-container)');
+        } else {
+          box.setAttribute('fill', 'var(--surface-container-low)');
+          for (var t = 0; t < texts.length; t++) texts[t].setAttribute('fill', 'var(--on-surface)');
+        }
+      }
+
+      var lbl = document.getElementById('pdca-label');
+      var txt = document.getElementById('pdca-text');
+      if (lbl) lbl.textContent = info.label;
+      if (txt) txt.textContent = info.text;
+    }
+
+    /* ----------------------------------------------------
+       10. INTERACTIVE TEACHER QUIZ (NO ALERT / CONFIRM)
+    ---------------------------------------------------- */
+    var quizQuestions = [
+      {
+        q: `1. Mesin pemotong menghasilkan 5 batang logam berukuran 10,490 m hingga 10,510 m padahal targetnya 10,000 m. Apa langkah paling tepat?`,
+        opts: [
+          `Menambah jumlah sampel dengan metode yang sama karena mesinnya sudah konsisten.`,
+          `Mengkalibrasi ulang peralatan karena proses presisi tinggi tetapi tidak akurat.`,
+          `Menurunkan kriteria penerimaan proyek agar ukuran 10,500 m dianggap lulus.`
+        ],
+        ans: 1,
+        explain: `Benar! Angka yang rapat menunjukkan presisi tinggi, tetapi melenceng jauh dari 10,000 m berarti akurasi rendah. Kalibrasi ulang memperbaiki posisi targetnya.`
+      },
+      {
+        q: `2. Sebelum produksi massal kemasan, tim mengaudit proses persetujuan revisi pemasok dan menemukan file tersebar di email. Aktivitas ini termasuk:`,
+        opts: [
+          `Quality Control (QC), karena memeriksa produk jadi sebelum dikirim.`,
+          `Quality Assurance (QA), karena mengevaluasi dan memperbaiki proses agar cacat tercegah.`,
+          `Biaya Kegagalan Eksternal, karena pemasok adalah pihak luar.`
+        ],
+        ans: 1,
+        explain: `Tepat! Audit alur kerja untuk mencegah ribuan kemasan salah cetak adalah inti Penjaminan Kualitas (QA) yang berfokus pada pencegahan proses.`
+      },
+      {
+        q: `3. Biaya pengerjaan ulang (rework) dan pengujian ulang akibat cacat yang ditemukan tim sebelum produk diserahkan ke klien masuk kategori:`,
+        opts: [
+          `Biaya Kegagalan Internal (Internal Failure Cost).`,
+          `Biaya Penilaian (Appraisal Cost).`,
+          `Biaya Pencegahan (Prevention Cost).`
+        ],
+        ans: 0,
+        explain: `Benar! Kegagalan yang ditemukan dan diperbaiki sebelum produk diterima pelanggan merupakan Biaya Kegagalan Internal (bagian dari biaya ketidaksesuaian).`
+      },
+      {
+        q: `4. Manakah pernyataan yang paling tepat mengenai hubungan antara Kualitas dan Kelas (Grade) produk?`,
+        opts: [
+          `Produk berkelas sederhana tidak mungkin mencapai kualitas tinggi.`,
+          `Produk berfitur canggih dan mahal otomatis berkualitas tinggi.`,
+          `Produk sederhana berkualitas tinggi jika memenuhi seluruh persyaratannya tanpa cacat kritis.`
+        ],
+        ans: 2,
+        explain: `Tepat sekali! Kualitas diukur dari kesesuaian terhadap persyaratan yang disepakati, bukan banyaknya fitur mewah.`
+      }
+    ];
+
+    var quizAnswers = [null, null, null, null];
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var html = '';
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var item = quizQuestions[i];
+        var chosen = quizAnswers[i];
+        html += `<article class="block stack-md">`;
+        html += `<span class="label-voice">Pertanyaan 0` + (i + 1) + `</span>`;
+        html += `<h3 class="subhead" style="font-size: 1.125rem;">` + item.q + `</h3>`;
+        html += `<div class="stack-sm">`;
+
+        for (var j = 0; j < item.opts.length; j++) {
+          var cls = 'quiz-opt';
+          var disabledAttr = chosen !== null ? 'disabled' : '';
+          if (chosen !== null) {
+            if (j === item.ans) cls += ' is-correct';
+            else if (j === chosen) cls += ' is-wrong';
+          }
+          var letter = ['A', 'B', 'C'][j];
+          html += `<button type="button" class="` + cls + `" ` + disabledAttr + ` onclick="answerQuiz(` + i + `, ` + j + `)">`;
+          html += `<strong>` + letter + `.</strong> <span>` + item.opts[j] + `</span>`;
+          html += `</button>`;
+        }
+
+        html += `</div>`;
+        if (chosen !== null) {
+          var isRight = chosen === item.ans;
+          html += `<div class="status-msg ` + (isRight ? 'status-msg--good' : 'status-msg--bad') + `">`;
+          html += (isRight ? item.explain : `Kurang tepat. ` + item.explain);
+          html += `</div>`;
+        }
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+
+      var score = 0;
+      for (var k = 0; k < quizAnswers.length; k++) {
+        if (quizAnswers[k] === quizQuestions[k].ans) score++;
+      }
+      var scoreEl = document.getElementById('quiz-score');
+      if (scoreEl) scoreEl.textContent = score + ` / 4`;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      quizAnswers = [null, null, null, null];
+      renderQuiz();
+    }
+
+    /* ----------------------------------------------------
+       11. INITIALIZE INTERACTIVE COMPONENTS & SCROLL REVEAL
+    ---------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderAPMode(3);
+      setCCMode(1);
+      updateCOQ();
+      selectQualityTool(0);
+      renderQuiz();
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.1 });
+
+        for (var r = 0; r < reveals.length; r++) {
+          obs.observe(reveals[r]);
+        }
+      } else {
+        for (var r = 0; r < reveals.length; r++) {
+          reveals[r].classList.add('is-visible');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

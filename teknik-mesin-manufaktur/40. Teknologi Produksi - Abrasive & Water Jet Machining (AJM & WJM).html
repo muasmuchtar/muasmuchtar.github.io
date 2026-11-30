@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Kuliah Teknik Mesin: Abrasive Jet &amp; Water Jet Machining (AJM &amp; WJM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --tint-warn: color-mix(in srgb, var(--data-1) 9%, var(--background));
+      --tint-ok: color-mix(in srgb, var(--data-3) 10%, var(--background));
+      --tint-err: color-mix(in srgb, var(--error) 8%, var(--background));
+      --tint-info: color-mix(in srgb, var(--data-2) 9%, var(--background));
+
+      /* Shared semantic tokens */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.35rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose column constraint (60-68ch flush-left) */
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography roles */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker-muted {
+      color: var(--on-surface-variant);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 30ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.325rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.15em;
+    }
+
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container);
+      padding: 0.08em 0.35em;
+      border-radius: var(--rounded);
+    }
+
+    /* Section header & dividers */
+    .section-block {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-block {
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Lecturer Aside / Analogy Callout */
+    .lecturer-note {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 66ch;
+    }
+
+    .lecturer-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .lecturer-note p {
+      margin: 0;
+    }
+
+    .lecturer-note.is-warning {
+      border-left-color: var(--tertiary);
+      background: var(--tint-warn);
+    }
+
+    .lecturer-note.is-warning .lecturer-note-label {
+      color: var(--tertiary);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta.is-blue {
+      color: var(--secondary);
+    }
+
+    .stat-delta.is-muted {
+      color: var(--on-surface-variant);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Interactive Section 1: 4 Workshop Problems */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .specimen-list {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--ink-rule);
+    }
+
+    .specimen-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .specimen-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .specimen-btn.is-active {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--data-1);
+    }
+
+    .specimen-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding-top: 0.15rem;
+    }
+
+    .specimen-btn.is-active .specimen-idx {
+      color: var(--tertiary);
+    }
+
+    .specimen-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .specimen-brief {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .specimen-stage {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons (Figure style) */
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.is-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-sm);
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Comparison Table (Figure style: no vertical lines, no zebra fills) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      vertical-align: bottom;
+    }
+
+    table.data-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .td-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      width: 22%;
+      color: var(--on-surface);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .badge-tag.is-orange {
+      background: var(--tint-warn);
+      color: var(--tertiary);
+    }
+
+    .badge-tag.is-blue {
+      background: var(--tint-info);
+      color: var(--secondary);
+    }
+
+    .badge-tag.is-err {
+      background: var(--tint-err);
+      color: var(--error);
+    }
+
+    .badge-tag.is-ok {
+      background: var(--tint-ok);
+      color: var(--positive);
+    }
+
+    /* Interactive Lab 1: Nozzle & Material Physics Simulator */
+    .lab-shell {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .controls-panel {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--data-1);
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .lab-visual-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-canvas-wrap {
+      min-height: 330px;
+      background: var(--background);
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+      position: relative;
+    }
+
+    .sim-canvas-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 320px;
+    }
+
+    .status-banner {
+      padding: var(--space-md);
+      border-left: 3px solid var(--positive);
+      background: var(--tint-ok);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .status-banner.is-warn {
+      border-left-color: var(--tertiary);
+      background: var(--tint-warn);
+    }
+
+    .status-banner.is-danger {
+      border-left-color: var(--error);
+      background: var(--tint-err);
+    }
+
+    .status-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .status-banner p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .metrics-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section 4: 4-Curve GATE Explorer */
+    .gate-controls-bar {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .curves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2xl) var(--space-xl);
+    }
+
+    .chart-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .chart-plot-box {
+      min-height: 250px;
+      width: 100%;
+    }
+
+    .chart-plot-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 240px;
+    }
+
+    /* SVG chart classes per Figure style */
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .series-story-end {
+      fill: var(--data-1);
+    }
+    .series-compare-end {
+      fill: var(--data-2);
+    }
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .label-anno {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 10.5px;
+    }
+    .leader-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .guide-line {
+      stroke: var(--tertiary);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+
+    .chart-prose {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Section 5: Lecturer Quiz */
+    .quiz-wrap {
+      display: grid;
+      gap: var(--space-xl);
+      max-width: 78ch;
+    }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+    }
+
+    .quiz-item {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-q-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.38;
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1.8rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding-top: 0.15rem;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--tint-ok);
+      box-shadow: inset 3px 0 0 var(--positive), inset 0 0 0 1px var(--positive);
+    }
+
+    .quiz-opt.is-correct .quiz-opt-key {
+      color: var(--positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--tint-err);
+      box-shadow: inset 3px 0 0 var(--error), inset 0 0 0 1px var(--error);
+    }
+
+    .quiz-opt.is-wrong .quiz-opt-key {
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      font-size: 0.97rem;
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .footer-block {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .specimen-grid,
+      .lab-shell,
+      .curves-grid,
+      .gate-controls-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .stats-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / PEMBUKAAN KULIAH -->
+    <header class="hero-block">
+      <div class="prose-col">
+        <p class="kicker">
+          <span>Kuliah Teknik Mesin · Production Technology 18</span>
+          <span class="kicker-muted">Pemesinan Non-Konvensional</span>
+        </p>
+        <h1>Abrasive Jet &amp; Water Jet Machining: Ketika Aliran Fluida Menggantikan Mata Pahat</h1>
+        <p class="deck">
+          Catatan kuliah langkah demi langkah tentang bagaimana semprotan air murni dan serbuk abrasif berkecepatan supersonik memotong, membersihkan cetakan, hingga merapikan pinggiran logam tanpa menyentuh benda kerja secara mekanis.
+        </p>
+      </div>
+
+      <div class="lecturer-note">
+        <div class="lecturer-note-label">
+          <i data-lucide="mic" width="14" height="14" aria-hidden="true"></i>
+          <span>Sapaan Pembuka Dosen</span>
+        </div>
+        <p>
+          Selamat malam rekan-rekan mahasiswa. Hari ini kuliah kita ringkas tetapi padat konsep—kita bahas prinsip dasar (<em>funda</em>) demi prinsip dasar tentang <strong>Abrasive Jet Machining (AJM)</strong> dan <strong>Water Jet Machining (WJM)</strong>. Pada kuliah sebelumnya kita sudah melihat bagaimana lubang mikro dibuat memakai berkas elektron (EBM) dan laser (LBM). Namun jujur saja di industri: mesin EBM dan LBM itu sangat mahal sehingga otomatis mengerek harga produk. Di sinilah AJM dan WJM hadir sebagai solusi cerdas dan ekonomis. Mari kita bedah mekanismenya satu per satu!
+        </p>
+      </div>
+
+      <!-- 3 Ink-Ruled Benchmark Stats -->
+      <div class="stats-row" aria-label="Parameter Kunci Kuliah">
+        <div class="stat">
+          <div class="stat-label">Kecepatan Jet AJM</div>
+          <div class="figure-value">~900 m/s</div>
+          <div class="stat-delta">≈ Mach 3 · Wajib di atas Mach 1 (supersonik)</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 88%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Stand-Off Distance AJM</div>
+          <div class="figure-value">15–20×</div>
+          <div class="stat-delta is-blue">Lebih lebar dibanding celah Ultrasonic Machining</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 72%; background: var(--data-2);"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pasangan Material Utama</div>
+          <div class="figure-value">Getas vs Lunak</div>
+          <div class="stat-delta is-muted">AJM untuk keras-getas · WJM untuk busa, kulit, kertas</div>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 100%; background: var(--on-surface);"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BAB 1: APLIKASI NYATA & MASALAH BENGKEL -->
+    <section class="section-block" aria-labelledby="sec-1-title">
+      <div class="prose-col">
+        <p class="kicker">Bagian 01 · Mengapa Industri Membutuhkannya?</p>
+        <h2 id="sec-1-title">Empat Masalah Bengkel yang Diselesaikan Tanpa Mata Pahat</h2>
+        <p>
+          Sebelum menyalakan mesin, mahasiswa teknik harus tahu dulu: <em>masalah apa yang sebenarnya sedang kita selesaikan?</em> Dalam manufaktur konvensional, produk hasil pengecoran, pemotongan pelat, dan penempaan sering menyisakan cacat tepi atau kerak di sudut yang sempit—tempat yang sulit dijangkau kikir atau mata pahat biasa. Klik keempat kasus di bawah ini untuk membandingkan kondisi benda kerja sebelum dan sesudah ditembak jet AJM.
+        </p>
+      </div>
+
+      <div class="specimen-grid">
+        <div class="specimen-list" role="tablist" aria-label="Pilih Kasus Aplikasi AJM">
+          <button type="button" class="specimen-btn is-active" id="spec-btn-0" onclick="selectSpecimen(0)" role="tab" aria-selected="true">
+            <span class="specimen-idx">01</span>
+            <span>
+              <span class="specimen-title">Die &amp; Mould Cleaning (Pembersihan Cetakan)</span>
+              <span class="specimen-brief">Mencegah kerak coran menempel dan merusak kehalusan produk berikutnya.</span>
+            </span>
+          </button>
+          <button type="button" class="specimen-btn" id="spec-btn-1" onclick="selectSpecimen(1)" role="tab" aria-selected="false">
+            <span class="specimen-idx">02</span>
+            <span>
+              <span class="specimen-title">Deburring (Menghilangkan Burr Sisa Guntingan)</span>
+              <span class="specimen-brief">Merapikan tonjolan tajam akibat patahan miring saat proses shearing pelat.</span>
+            </span>
+          </button>
+          <button type="button" class="specimen-btn" id="spec-btn-2" onclick="selectSpecimen(2)" role="tab" aria-selected="false">
+            <span class="specimen-idx">03</span>
+            <span>
+              <span class="specimen-title">Flash Removal pada Proses Forging</span>
+              <span class="specimen-brief">Memangkas kelebihan logam yang merembes keluar celah cetakan tempa.</span>
+            </span>
+          </button>
+          <button type="button" class="specimen-btn" id="spec-btn-3" onclick="selectSpecimen(3)" role="tab" aria-selected="false">
+            <span class="specimen-idx">04</span>
+            <span>
+              <span class="specimen-title">Micro-hole &amp; Bentuk Rumit Ekonomis</span>
+              <span class="specimen-brief">Membuat lubang kecil pada pahat potong tanpa biaya mahal mesin EBM/LBM.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="specimen-stage">
+          <div class="stage-header">
+            <div>
+              <h3 class="chart-title" id="spec-stage-title">Die &amp; Mould Cleaning</h3>
+              <p class="chart-sub" id="spec-stage-sub">Penampang rongga cetakan pengecoran berulang</p>
+            </div>
+            <div class="toggle-group" role="group" aria-label="Status Benda Kerja">
+              <button type="button" class="btn is-selected" id="btn-before" onclick="setSpecimenMode('before')">Sebelum AJM</button>
+              <button type="button" class="btn" id="btn-after" onclick="setSpecimenMode('after')">Sesudah AJM</button>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="min-height: 210px;">
+            <svg id="specimen-svg" viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi penampang aplikasi AJM"></svg>
+          </div>
+
+          <div class="lecturer-note" id="spec-analogy-box">
+            <div class="lecturer-note-label">
+              <i data-lucide="lightbulb" width="14" height="14" aria-hidden="true"></i>
+              <span>Analogi Dosen</span>
+            </div>
+            <p id="spec-analogy-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 2: PERBANDINGAN WJM VS AJM & JEBAKAN LOGAM ULET -->
+    <section class="section-block" aria-labelledby="sec-2-title">
+      <div class="prose-col">
+        <p class="kicker">Bagian 02 · Pemilihan Fluida &amp; Batas Material</p>
+        <h2 id="sec-2-title">Air Murni Memotong Busa Hotel, Tetapi Logam Ulet Melarang Abrasif</h2>
+        <p>
+          Secara tampilan, instalasi <strong>Water Jet Machining (WJM)</strong> dan <strong>Abrasive Jet Machining (AJM)</strong> terlihat saudara kembar: keduanya menembakkan aliran berkecepatan sangat tinggi dari sebuah nosel menuju benda kerja. Di WJM murni, semburan air menghantam permukaan dengan energi kinetik (<span class="mono-inline">½ m v²</span>) dan memotong material tepat di garis tumbukan.
+        </p>
+        <p>
+          Mengapa WJM murni dipakai di pabrik sepatu olahraga seperti pemotongan kulit sepatu (<em>leather</em>), pemotongan kertas industri, hingga busa kasur hotel setebal 1 sampai 1,5 kaki (<em>memory foam</em>)? Karena material-material lunak tersebut tidak perlu dicabik dengan butiran keras—aliran air berkecepatan tinggi sudah cukup menghasilkan tepi potongan yang sangat halus tanpa merusak atau menekan bentuk busa. Sebaliknya, jika air murni ditembakkan ke logam keras, hasil permukaannya (<em>surface finish</em>) akan buruk karena air tidak memiliki kekerasan pemotong; maka untuk logam keras kita perlu menambahkan partikel abrasif (baik lewat AJM berbasis gas maupun Abrasive Water Jet).
+        </p>
+      </div>
+
+      <div class="lecturer-note is-warning">
+        <div class="lecturer-note-label">
+          <i data-lucide="alert-triangle" width="14" height="14" aria-hidden="true"></i>
+          <span>Aturan Emas Kuliah: Jangan Pernah Pakai AJM pada Logam Ulet (Ductile)</span>
+        </div>
+        <p>
+          Sering mahasiswa bertanya: <em>“Pak, kalau abrasif bisa memotong material keras, berarti untuk aluminium atau tembaga yang lebih lunak pasti lebih mudah dong?”</em> <strong>Justru terbalik!</strong> Pada material ulet (<em>ductile</em>), butiran abrasif yang menabrak dengan kecepatan tinggi tidak membuat retakan bersih lalu memantul—melainkan <strong>tertanam (<em>embedding</em>)</strong> masuk ke dalam permukaan logam yang lunak itu. Akibatnya, setelah selesai dipotong, Anda terpaksa melakukan proses pembersihan terpisah untuk mencabut partikel-partikel yang menancap. Karena itu, AJM hanya digunakan untuk <strong>material keras dan getas (<em>hard &amp; brittle</em>)</strong>.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Aspek Pemesinan</th>
+              <th>Water Jet Machining (WJM Murni)</th>
+              <th>Abrasive Jet Machining (AJM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-label">Media Pembawa &amp; Pemotong</td>
+              <td><span class="badge-tag is-blue">Air Murni Bertekanan</span><br>Air dipaksa keluar dari nosel dengan kecepatan sangat tinggi; murni mengandalkan energi kinetik air (<span class="mono-inline">½ m v²</span>).</td>
+              <td><span class="badge-tag is-orange">Udara/Gas + Serbuk Abrasif</span><br>Gas kering dicampur serbuk abrasif di ruang pencampur (<em>mixing chamber</em>), ditembakkan hingga <span class="mono-inline">~900 m/s</span> (<span class="mono-inline">Mach ≈ 3</span>).</td>
+            </tr>
+            <tr>
+              <td class="td-label">Mekanisme Pelepasan Material</td>
+              <td>Tumbukan langsung energi kinetik air memutus ikatan serat atau struktur material lunak secara lokal.</td>
+              <td><strong>2 tahap:</strong> (1) <em>Kinetic impact</em> abrasif menciptakan retakan mikro lokal; (2) Tiupan angin berkecepatan tinggi menerbangkan serpihan keluar.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Material Ideal</td>
+              <td><span class="badge-tag is-ok">Material Lunak &amp; Non-Logam</span><br>Kertas, kulit sepatu olahraga (<em>finish</em> sangat halus), dan <em>memory foam</em> tebal (1–1,5 kaki).</td>
+              <td><span class="badge-tag is-ok">Keras &amp; Getas (Hard &amp; Brittle)</span><br>Kaca, keramik, silika, karbida, serta pembersihan cetakan, <em>deburring</em>, dan <em>flash removal</em>.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Larangan &amp; Risiko</td>
+              <td><span class="badge-tag is-err">Tidak untuk Logam Keras</span><br>Tanpa abrasif, air murni tidak mampu memberi <em>finishing</em> yang baik pada logam keras.</td>
+              <td><span class="badge-tag is-err">Dilarang untuk Logam Ulet (Ductile)</span><br>Risiko <strong>embedding</strong>: partikel abrasif menancap di area potong dan butuh pembersihan tambahan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAB 3: SIMULATOR FISIKA NOSSEL, MACH NUMBER & SOD -->
+    <section class="section-block" aria-labelledby="sec-3-title">
+      <div class="prose-col">
+        <p class="kicker">Bagian 03 · Laboratorium Virtual Anatomi &amp; Fisika Jet</p>
+        <h2 id="sec-3-title">Uji Sendiri: Kecepatan Supersonik, Stand-Off Distance, dan Efek Jamur</h2>
+        <p>
+          Mari kita masuk ke jantung mesin AJM. Udara bertekanan melewati katup pengatur (<em>control valve</em>) lalu masuk ke <strong>mixing chamber</strong> untuk bercampur dengan serbuk abrasif sebelum melesat keluar melalui nosel. Ada dua syarat fisika mutlak yang wajib diingat untuk ujian:
+        </p>
+        <p>
+          Pertama, jika kecepatan campuran berada di bawah kecepatan suara (<span class="mono-inline">Mach &lt; 1</span> atau subsonik), <strong>tidak ada pemesinan yang terjadi</strong>. Kedua, jarak antara ujung nosel dan permukaan benda kerja disebut <strong>Stand-Off Distance (SOD)</strong>. Jika terlalu dekat, partikel belum sempat berakselerasi penuh; jika terlalu jauh, semburan jet mekar seperti tudung jamur (<strong>mushrooming effect</strong>) dan melambat karena gesekan udara (<strong>drag effect</strong>). Silakan eksperimen dengan kontrol di bawah ini!
+        </p>
+      </div>
+
+      <div class="lab-shell">
+        <div class="controls-panel" aria-label="Panel Kontrol Simulator Jet">
+          <div class="control-group">
+            <span class="control-label">Metode Pemesinan</span>
+            <div class="toggle-group" style="display: grid; grid-template-columns: 1fr 1fr;">
+              <button type="button" class="btn is-selected" id="lab-btn-ajm" onclick="setLabMode('AJM')">AJM (Gas + Abrasif)</button>
+              <button type="button" class="btn" id="lab-btn-wjm" onclick="setLabMode('WJM')">WJM (Air Murni)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="lab-material">Material Benda Kerja</label>
+            <select id="lab-material" class="select-input" onchange="setLabMaterial(this.value)">
+              <option value="brittle">Kaca / Keramik (Keras &amp; Getas)</option>
+              <option value="soft">Kulit Sepatu / Memory Foam (Lunak)</option>
+              <option value="hardmetal">Pahat Karbida / Logam Keras</option>
+              <option value="ductile">Aluminium / Tembaga (Logam Ulet)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="lab-sod">
+              <span>Stand-Off Distance (SOD)</span>
+              <span class="control-val" id="lab-sod-val">9.0 mm</span>
+            </label>
+            <input type="range" id="lab-sod" min="1" max="24" step="0.5" value="9" oninput="setLabSod(this.value)">
+            <div class="range-ticks">
+              <span>1 mm (Rapat)</span>
+              <span>9 mm (Optimum)</span>
+              <span>24 mm (Jauh)</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="lab-mach">
+              <span>Kecepatan Jet (Mach)</span>
+              <span class="control-val" id="lab-mach-val">Mach 3.0 (900 m/s)</span>
+            </label>
+            <input type="range" id="lab-mach" min="0.5" max="3.2" step="0.1" value="3.0" oninput="setLabMach(this.value)">
+            <div class="range-ticks">
+              <span>0.5 (Subsonik)</span>
+              <span>1.0 (Batas)</span>
+              <span>3.0+ (Supersonik)</span>
+            </div>
+          </div>
+
+          <div class="lecturer-note" style="padding: var(--space-sm) var(--space-md);">
+            <div class="lecturer-note-label">Analogi Stand-Off Distance</div>
+            <p style="font-size: 0.92rem;">
+              Bayangkan menyemprot debu dengan selang bertekanan: jika ujung selang ditempelkan terlalu rapat, air belum menyebar dan alirannya terhambat. Jika berdiri 5 meter jauhnya, semburan pecah mengembang seperti payung (<em>mushrooming</em>) dan tenaganya habis ditahan udara (<em>drag</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-visual-col">
+          <div class="sim-canvas-wrap">
+            <svg id="sim-svg" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulasi Penampang Nosel AJM dan WJM">
+              <g id="sim-static-layer"></g>
+              <g id="sim-particles-layer"></g>
+              <g id="sim-workpiece-layer"></g>
+            </svg>
+          </div>
+
+          <div class="status-banner" id="lab-status-banner">
+            <div class="status-banner-title" id="lab-status-title">Pemesinan Optimal (Supersonik)</div>
+            <p id="lab-status-desc"></p>
+          </div>
+
+          <div class="metrics-4">
+            <div class="stat">
+              <div class="stat-label">Laju Erosi (MRR)</div>
+              <div class="figure-value" id="lab-mrr-out">98%</div>
+              <div class="stat-delta" id="lab-mrr-note">Puncak momentum</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Akurasi Geometri</div>
+              <div class="figure-value" id="lab-acc-out">62%</div>
+              <div class="stat-delta is-blue" id="lab-acc-note">Hiperbola 1/SOD</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Efek Mushrooming</div>
+              <div class="figure-value" id="lab-mush-out">Sedang</div>
+              <div class="stat-delta is-muted" id="lab-mush-note">Kerf melebar</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Energi Impak</div>
+              <div class="figure-value" id="lab-ke-out">Mach 3.0</div>
+              <div class="stat-delta" id="lab-ke-note">Tumbukan kinetik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 4: 4 KURVA KARAKTERISTIK KHAS GATE -->
+    <section class="section-block" aria-labelledby="sec-4-title">
+      <div class="prose-col">
+        <p class="kicker">Bagian 04 · Kurva Karakteristik Ujian GATE</p>
+        <h2 id="sec-4-title">Empat Grafik Penentu di Ujian: Dari Akselerasi hingga Tabrakan Antarpartikel</h2>
+        <p>
+          Di banyak ujian teknik mesin seperti GATE, keempat grafik di bawah ini adalah langganan soal konsep—terutama grafik hubungan antara <em>Material Removal Rate</em> (MRR) dengan <em>Stand-Off Distance</em> yang sudah keluar berkali-kali. Geser ketiga tuas parameter berikut untuk mengamati bagaimana titik kerja (<span class="hl-1">garis oranye</span>) bergerak melintasi setiap kurva secara serentak!
+        </p>
+      </div>
+
+      <div class="gate-controls-bar" aria-label="Pengontrol Titik Kerja Kurva GATE">
+        <div class="control-group">
+          <label class="control-label" for="gate-sod">
+            <span>Stand-Off Distance (SOD)</span>
+            <span class="control-val" id="gate-sod-val">9.0 mm</span>
+          </label>
+          <input type="range" id="gate-sod" min="1" max="24" step="0.5" value="9" oninput="setGateSod(this.value)">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="gate-grain">
+            <span>Ukuran Butir Abrasif</span>
+            <span class="control-val" id="gate-grain-val">40 µm</span>
+          </label>
+          <input type="range" id="gate-grain" min="10" max="80" step="2" value="40" oninput="setGateGrain(this.value)">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="gate-conc">
+            <span>Konsentrasi Abrasif (%)</span>
+            <span class="control-val" id="gate-conc-val">30%</span>
+          </label>
+          <input type="range" id="gate-conc" min="5" max="60" step="1" value="30" oninput="setGateConc(this.value)">
+        </div>
+      </div>
+
+      <div class="curves-grid">
+        <!-- Curve 1: MRR vs SOD -->
+        <article class="chart-card">
+          <div>
+            <h3 class="chart-title">1. MRR vs Stand-Off Distance (SOD)</h3>
+            <p class="chart-sub">Laju pelepasan material (relatif) terhadap jarak nosel (mm) · 3 Zona Fisika</p>
+          </div>
+          <div class="chart-plot-box">
+            <svg id="chart-mrr-sod" viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva MRR terhadap Stand-Off Distance"></svg>
+          </div>
+          <p class="chart-prose">
+            <strong>Penjelasan 3 Zona:</strong> Pada jarak sangat dekat (Zona 1), partikel baru keluar dari nosel dan belum sempat mencapai kecepatan maksimal. Begitu SOD bertambah, <span class="hl-1">waktu akselerasi lebih panjang</span> sehingga momentum tumbukan meningkat dan MRR naik ke puncak optimum (Zona 2). Namun jika SOD melewati batas optimum (Zona 3), hambatan udara sekitar (<strong>drag effect</strong>) mengerem partikel sehingga momentum jatuh dan MRR menurun.
+          </p>
+        </article>
+
+        <!-- Curve 2: Accuracy vs SOD -->
+        <article class="chart-card">
+          <div>
+            <h3 class="chart-title">2. Akurasi Pemesinan vs Stand-Off Distance</h3>
+            <p class="chart-sub">Akurasi geometri (%) terhadap jarak nosel (mm) · Hiperbola Persegi Panjang</p>
+          </div>
+          <div class="chart-plot-box">
+            <svg id="chart-acc-sod" viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva Akurasi terhadap Stand-Off Distance"></svg>
+          </div>
+          <p class="chart-prose">
+            <strong>Fenomena Mushrooming Effect:</strong> Kurva ini berbentuk <em>rectangular hyperbola</em> (<span class="mono-inline">Akurasi ∝ 1/SOD</span>). Semakin jauh nosel dari benda kerja, jet tidak tetap lurus melainkan mengembang melebar seperti payung jamur—disebut <strong>mushrooming effect</strong>. Akibatnya lubang atau alur menjadi melebar tak terkendali dan akurasi turun drastis. Analogi: menyemprot cat semprot terlalu jauh membuat tepian gambar kabur.
+          </p>
+        </article>
+
+        <!-- Curve 3: MRR vs Grain Size (AJM vs USM) -->
+        <article class="chart-card">
+          <div>
+            <h3 class="chart-title">3. MRR vs Ukuran Butir Abrasif (AJM vs USM)</h3>
+            <p class="chart-sub">Laju pelepasan material terhadap diameter butir (µm) · Perbandingan celah kerja</p>
+          </div>
+          <div class="chart-plot-box">
+            <svg id="chart-mrr-grain" viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva MRR terhadap Ukuran Butir Abrasif membandingkan AJM dan USM"></svg>
+          </div>
+          <p class="chart-prose">
+            <strong>Perbandingan Khas Ujian:</strong> Pada <span class="hl-1">proses AJM (oranye)</span>, kurva terus naik tanpa berbalik turun di rentang kerja normal—butir lebih besar membawa massa lebih besar sehingga energi impak makin kuat. Mengapa tidak turun seperti <span class="hl-2">Ultrasonic Machining / USM (biru/abu-abu)</span>? Karena pada USM celah pahat–benda kerja sangat sempit sehingga butir raksasa tersangkut dan gagal masuk; sedangkan pada AJM, <em>Stand-Off Distance</em> <strong>15–20 kali lebih besar</strong>!
+          </p>
+        </article>
+
+        <!-- Curve 4: MRR vs Concentration -->
+        <article class="chart-card">
+          <div>
+            <h3 class="chart-title">4. MRR vs Konsentrasi Abrasif (% Massa)</h3>
+            <p class="chart-sub">Laju pelepasan material terhadap persentase abrasif dalam aliran gas (%)</p>
+          </div>
+          <div class="chart-plot-box">
+            <svg id="chart-mrr-conc" viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva MRR terhadap Konsentrasi Abrasif"></svg>
+          </div>
+          <p class="chart-prose">
+            <strong>Analogi Jalan Tol Macet:</strong> Menambah konsentrasi serbuk awalnya memperbanyak jumlah tumbukan di permukaan per detik sehingga <span class="hl-1">MRR naik cepat</span>. Namun setelah melewati titik jenuh optimum, aliran jet terlalu sesak: butiran saling menabrak satu sama lain di udara (<strong>inter-particle collision</strong>) dan kehilangan sebagian momentumnya sebelum menyentuh benda kerja, sehingga MRR justru turun.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAB 5: KUIS PEMAHAMAN KONSEP DOSEN -->
+    <section class="section-block" aria-labelledby="sec-5-title">
+      <div class="prose-col">
+        <p class="kicker">Bagian 05 · Evaluasi Akhir Kuliah</p>
+        <h2 id="sec-5-title">Kuis Pemahaman Konsep: Uji Intuisi Fisika Sebelum Ujian</h2>
+        <p>
+          Sebelum kelas kita tutup, mari uji apakah <em>funda</em> inti dari kuliah hari ini sudah benar-benar menempel. Pilih jawaban yang paling tepat pada enam pertanyaan gaya ujian GATE berikut—jawaban dan penjelasan dosen akan muncul seketika di bawah setiap soal, dan progres Anda tersimpan otomatis.
+        </p>
+      </div>
+
+      <div class="quiz-wrap">
+        <div class="quiz-summary-bar">
+          <div>
+            <div class="stat-label">Skor Pemahaman Anda</div>
+            <div class="figure-value" id="quiz-score-display">0 / 6 Benar</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+            <span class="chart-sub" id="quiz-progress-text">0 dari 6 soal terjawab</span>
+            <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="footer-block">
+      <p class="source">
+        Sumber materi: Transkrip kuliah <em>Production Technology 18 | Abrasive and Water Jet Machining | Mechanical Engineering | GATE 2024</em>.
+      </p>
+      <p class="source">
+        Semua kurva karakteristik menggambarkan hubungan fungsional konseptual untuk pembelajaran teknik mesin (akselerasi partikel, <em>drag effect</em>, <em>mushrooming effect</em>, perbandingan celah 15–20× terhadap USM, dan <em>inter-particle collision</em>).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       STATE & DATA DEFINITIONS (Backticks used for all text strings)
+       ========================================================================= */
+    const APP_STATE = {
+      specimenIdx: 0,
+      specimenMode: `before`,
+      labMode: `AJM`,
+      labMaterial: `brittle`,
+      labSod: 9,
+      labMach: 3.0,
+      gateSod: 9,
+      gateGrain: 40,
+      gateConc: 30,
+      quizAnswers: {}
+    };
+
+    const SPECIMENS = [
+      {
+        title: `Die & Mould Cleaning (Pembersihan Cetakan)`,
+        sub: `Rongga cetakan pengecoran yang dipakai berulang`,
+        analogy: `Bayangkan Anda memanggang kue wafel berkali-kali di loyang yang sama tanpa dicuci. Sisa adonan gosong yang menempel akan membuat permukaan kue berikutnya rusak total. Di pabrik pengecoran, jika kerak logam yang menempel di cetakan tidak dibersihkan dengan AJM, kehalusan permukaan (surface finish) produk coran langsung hancur.`
+      },
+      {
+        title: `Deburring (Menghilangkan Burr Sisa Pemotongan)`,
+        sub: `Tepian tajam pelat logam setelah proses shearing`,
+        analogy: `Saat menggunting pelat seng atau kertas tebal, patahan sering terjadi miring sehingga meninggalkan bibir tajam tak diinginkan di pinggir potongan—itulah burr. AJM bekerja seperti penghapus presisi bertekanan angin untuk membersihkan burr di sudut rumit tanpa merusak dimensi pelat.`
+      },
+      {
+        title: `Flash Removal pada Proses Forging`,
+        sub: `Kelebihan material tempa di garis sambungan cetakan`,
+        analogy: `Saat cetakan tempa (forging) ditekan keras, kelebihan bahan baku yang terlalu banyak akan memaksa keluar dan terjepit di celah sambungan cetakan—itulah flash (persis adonan yang meleber keluar tutup cetakan kue). Jet abrasif memangkas kelebihan flash ini dengan cepat.`
+      },
+      {
+        title: `Micro-hole & Bentuk Rumit Biaya Terjangkau`,
+        sub: `Saluran pendingin mikro pada pahat potong`,
+        analogy: `Laser (LBM) atau berkas elektron (EBM) memang bisa membuat lubang super kecil, tetapi harga mesinnya selangit sehingga ongkos produksi per komponen melonjak. Untuk lubang kecil pada material keras-getas atau saluran pendingin pahat, AJM jauh lebih hemat biaya.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `1. Dalam kuliah dijelaskan bahwa kecepatan campuran udara-abrasif pada AJM bisa mencapai ~900 m/s (Mach ≈ 3). Apa yang terjadi jika kecepatan aliran diturunkan hingga bersifat subsonik (Mach < 1)?`,
+        options: [
+          `Laju pelepasan material (MRR) hanya berkurang sedikit, pemotongan tetap berlangsung halus.`,
+          `Tidak terjadi proses pemesinan AJM karena energi kinetik partikel tidak mencukupi untuk memicu retakan.`,
+          `Partikel abrasif akan mencair akibat gesekan udara sebelum menyentuh benda kerja.`,
+          `Jet berubah menjadi Water Jet Machining murni secara otomatis.`
+        ],
+        correct: 1,
+        explanation: `Kata Dosen: Poin pertama yang wajib dicatat! Jika angka Mach campuran kurang dari 1 (subsonik), AJM tidak dapat melakukan pemesinan. Partikel membutuhkan kecepatan supersonik agar energi impak kinetiknya sanggup membuat retakan mikro lokal pada permukaan benda kerja.`
+      },
+      {
+        id: `q2`,
+        question: `2. Mengapa Abrasive Jet Machining (AJM) TIDAK pernah disarankan untuk memotong atau memesin logam ulet (ductile material) seperti aluminium atau tembaga lunak?`,
+        options: [
+          `Karena logam ulet akan memantulkan seluruh udara tekan kembali ke dalam ruang pencampur.`,
+          `Karena logam ulet terlalu keras sehingga menghancurkan ujung nosel.`,
+          `Karena partikel abrasif akan tertanam (embedding) di permukaan area pemesinan sehingga butuh proses pembersihan terpisah.`,
+          `Karena logam ulet langsung meleleh akibat tumbukan partikel.`
+        ],
+        correct: 2,
+        explanation: `Kata Dosen: Ini jebakan klasik! Alih-alih retak bersih seperti kaca, permukaan logam ulet yang lunak justru membuat butiran abrasif menancap dan tertanam (embedding). Anda harus menambah satu proses terpisah lagi hanya untuk membersihkan butiran yang tertinggal.`
+      },
+      {
+        id: `q3`,
+        question: `3. Untuk memotong kasur memory foam hotel setebal 1,5 kaki, kulit sepatu olahraga, dan kertas, metode mana yang paling tepat dan mengapa?`,
+        options: [
+          `Water Jet Machining (WJM) murni, karena tumbukan energi kinetik air (½ m v²) memotong material lunak dengan hasil tepi sangat halus.`,
+          `AJM dengan konsentrasi abrasif tinggi agar busa tidak membal.`,
+          `WJM murni, tetapi hanya jika dicampur serbuk keramik kasar terlebih dahulu.`,
+          `AJM subsonik (Mach 0,5) agar serat kulit sepatu tidak terbakar.`
+        ],
+        correct: 0,
+        explanation: `Kata Dosen: Kulit sepatu olahraga (seperti sepatu lari bermerek), kertas, dan memory foam tebal 1–1,5 kaki adalah contoh klasik aplikasi WJM murni. Air berkecepatan tinggi menghasilkan potongan yang luar biasa mulus pada material lunak tanpa perlu partikel abrasif.`
+      },
+      {
+        id: `q4`,
+        question: `4. Pada kurva MRR vs Stand-Off Distance (SOD) yang sering keluar di ujian GATE, mengapa MRR mula-mula NAIK lalu akhirnya TURUN setelah melewati jarak optimum?`,
+        options: [
+          `Naik karena nozzle meleleh; turun karena serbuk abrasif habis di tangki.`,
+          `Naik karena partikel mendapat waktu akselerasi lebih lama sehingga momentum bertambah; turun di jarak jauh karena hambatan udara (drag effect) memperlambat partikel.`,
+          `Naik karena efek mushrooming memfokuskan jet; turun karena partikel saling menempel.`,
+          `Naik karena suhu udara turun; turun karena tekanan pompa air berkurang.`
+        ],
+        correct: 1,
+        explanation: `Kata Dosen: Ingat analogi pelari sprint dan lemparan pasir! Awalnya semakin besar SOD, partikel punya waktu lebih panjang untuk dipercepat arus gas sehingga momentum impaknya naik (MRR naik). Namun jika SOD terlalu jauh, drag udara mengerem partikel sehingga momentum jatuh (MRR turun).`
+      },
+      {
+        id: `q5`,
+        question: `5. Bagaimana bentuk kurva Akurasi Pemesinan terhadap Stand-Off Distance (SOD), dan fenomena apa yang menyebabkannya?`,
+        options: [
+          `Garis lurus menanjak karena aliran makin terfokus seiring jarak.`,
+          `Parabolik naik-turun, disebabkan oleh inter-particle collision.`,
+          `Hiperbola persegi panjang (akurasi menurun drastis saat SOD membesar), disebabkan oleh mushrooming effect (penyebaran jet melebar).`,
+          `Konstan mendatar karena diameter nosel tidak berubah.`
+        ],
+        correct: 2,
+        explanation: `Kata Dosen: Kurva Akurasi vs SOD berbentuk rectangular hyperbola. Semakin besar SOD, pancaran jet tidak tetap lurus melainkan mengembang melebar menyerupai tudung jamur (mushrooming effect), sehingga potongan melebar dan akurasi turun.`
+      },
+      {
+        id: `q6`,
+        question: `6. Mengapa pada kurva MRR vs Ukuran Butir Abrasif di AJM grafiknya tidak berbalik turun di ukuran butir besar seperti pada Ultrasonic Machining (USM)? Dan mengapa MRR turun pada konsentrasi abrasif terlalu tinggi?`,
+        options: [
+          `Di AJM grafik tidak turun karena SOD 15–20× lebih besar daripada celah USM; sedangkan pada konsentrasi berlebih MRR turun akibat tabrakan antarpartikel (inter-particle collision).`,
+          `Di AJM butiran otomatis mengecil di nosel; sedangkan pada konsentrasi tinggi MRR turun karena efek jamur.`,
+          `Di AJM partikel terbuat dari air; sedangkan di USM partikel terbuat dari baja.`,
+          `Kedua kurva sebenarnya identik sama dengan USM tanpa ada perbedaan jarak celah.`
+        ],
+        correct: 0,
+        explanation: `Kata Dosen: Tepat sekali! Di USM celah pahat ke benda kerja sangat sempit sehingga butir besar tersangkut; di AJM Stand-Off Distance 15–20 kali lebih lebar sehingga kurva tetap naik. Sebaliknya, jika konsentrasi (%) terlalu padat, partikel saling bertabrakan di udara (inter-particle collision) dan kehilangan momentumnya!`
+      }
+    ];
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ========================================================================= */
+    function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          window.notebookAppApi.setAppState(APP_STATE);
+        }
+      } catch (e) {
+        /* ignore outside host */
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.specimenIdx === 'number') APP_STATE.specimenIdx = saved.specimenIdx;
+            if (typeof saved.specimenMode === 'string') APP_STATE.specimenMode = saved.specimenMode;
+            if (typeof saved.labMode === 'string') APP_STATE.labMode = saved.labMode;
+            if (typeof saved.labMaterial === 'string') APP_STATE.labMaterial = saved.labMaterial;
+            if (typeof saved.labSod === 'number') APP_STATE.labSod = saved.labSod;
+            if (typeof saved.labMach === 'number') APP_STATE.labMach = saved.labMach;
+            if (typeof saved.gateSod === 'number') APP_STATE.gateSod = saved.gateSod;
+            if (typeof saved.gateGrain === 'number') APP_STATE.gateGrain = saved.gateGrain;
+            if (typeof saved.gateConc === 'number') APP_STATE.gateConc = saved.gateConc;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') APP_STATE.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* fallback to default state */
+      }
+
+      syncControlsFromState();
+      renderSpecimen();
+      updateLabUI();
+      renderGateCharts();
+      renderQuiz();
+      startNozzleAnimLoop();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* ignore outside host */
+      }
+    }
+
+    function syncControlsFromState() {
+      const matEl = document.getElementById('lab-material');
+      if (matEl) matEl.value = APP_STATE.labMaterial;
+      const sodEl = document.getElementById('lab-sod');
+      if (sodEl) sodEl.value = APP_STATE.labSod;
+      const machEl = document.getElementById('lab-mach');
+      if (machEl) machEl.value = APP_STATE.labMach;
+
+      const gSodEl = document.getElementById('gate-sod');
+      if (gSodEl) gSodEl.value = APP_STATE.gateSod;
+      const gGrainEl = document.getElementById('gate-grain');
+      if (gGrainEl) gGrainEl.value = APP_STATE.gateGrain;
+      const gConcEl = document.getElementById('gate-conc');
+      if (gConcEl) gConcEl.value = APP_STATE.gateConc;
+    }
+
+    /* =========================================================================
+       SECTION 1: 4 WORKSHOP SPECIMENS (Die Cleaning, Burr, Flash, Micro-hole)
+       ========================================================================= */
+    function selectSpecimen(idx) {
+      APP_STATE.specimenIdx = idx;
+      renderSpecimen();
+      persistState();
+    }
+
+    function setSpecimenMode(mode) {
+      APP_STATE.specimenMode = mode;
+      renderSpecimen();
+      persistState();
+    }
+
+    function renderSpecimen() {
+      const idx = APP_STATE.specimenIdx;
+      const mode = APP_STATE.specimenMode;
+      const spec = SPECIMENS[idx] || SPECIMENS[0];
+
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById('spec-btn-' + i);
+        if (b) {
+          b.classList.toggle('is-active', i === idx);
+          b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        }
+      }
+
+      const btnBefore = document.getElementById('btn-before');
+      const btnAfter = document.getElementById('btn-after');
+      if (btnBefore) btnBefore.classList.toggle('is-selected', mode === 'before');
+      if (btnAfter) btnAfter.classList.toggle('is-selected', mode === 'after');
+
+      const tEl = document.getElementById('spec-stage-title');
+      if (tEl) tEl.textContent = spec.title;
+      const sEl = document.getElementById('spec-stage-sub');
+      if (sEl) sEl.textContent = spec.sub;
+      const aEl = document.getElementById('spec-analogy-text');
+      if (aEl) aEl.textContent = spec.analogy;
+
+      const svg = document.getElementById('specimen-svg');
+      if (!svg) return;
+
+      const isAfter = mode === 'after';
+      let content = ``;
+
+      if (idx === 0) {
+        /* Die & Mould Cleaning */
+        content = `
+          <rect x="40" y="95" width="440" height="80" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M 120 95 L 140 150 L 380 150 L 400 95" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          ${isAfter ? `
+            <path d="M 248 20 L 272 20 L 266 52 L 254 52 Z" fill="var(--on-surface)"/>
+            <line x1="260" y1="54" x2="260" y2="146" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="254" y1="54" x2="232" y2="146" stroke="var(--data-1)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <line x1="266" y1="54" x2="288" y2="146" stroke="var(--data-1)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <text x="260" y="168" text-anchor="middle" class="label-story">RONGGA CETAKAN BERSIH · SIAP COR ULANG</text>
+          ` : `
+            <path d="M 142 150 Q 175 135 205 148 Q 240 132 275 147 Q 315 136 355 148 L 380 150 L 380 150 L 140 150 Z" fill="var(--data-1)" opacity="0.85"/>
+            <circle cx="132" cy="126" r="6" fill="var(--data-1)"/>
+            <circle cx="388" cy="122" r="5" fill="var(--data-1)"/>
+            <line x1="240" y1="138" x2="260" y2="62" class="leader-line"/>
+            <text x="260" y="55" text-anchor="middle" class="label-story">KERAK MATERIAL COR MENEMPEL (MERUSAK FINISH)</text>
+          `}
+          <text x="52" y="188" class="axis-tick">CETAKAN LOGAM (DIE)</text>
+        `;
+      } else if (idx === 1) {
+        /* Deburring */
+        content = `
+          <rect x="60" y="110" width="320" height="45" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="60" y1="110" x2="380" y2="110" stroke="var(--on-surface)" stroke-width="1.5"/>
+          ${isAfter ? `
+            <path d="M 380 110 L 392 125 L 380 155" fill="none" stroke="var(--positive)" stroke-width="2"/>
+            <path d="M 378 24 L 402 24 L 395 55 L 385 55 Z" fill="var(--on-surface)"/>
+            <line x1="390" y1="56" x2="386" y2="114" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="220" y="178" text-anchor="middle" class="label-story">TEPIAN PELAT HALUS &amp; AMAN (BURR TERHAPUS)</text>
+          ` : `
+            <path d="M 380 110 L 414 96 L 398 118 L 420 128 L 390 140 L 380 155 Z" fill="var(--data-1)"/>
+            <line x1="406" y1="100" x2="406" y2="60" class="leader-line"/>
+            <text x="360" y="52" text-anchor="middle" class="label-story">BURR TAJAM AKIBAT PATAHAN MIRING (SHEARING)</text>
+          `}
+          <text x="72" y="137" class="axis-tick">PELAT LOGAM (SHEET METAL)</text>
+        `;
+      } else if (idx === 2) {
+        /* Flash Removal */
+        content = `
+          <path d="M 110 130 L 170 130 L 195 92 L 325 92 L 350 130 L 410 130 L 410 158 L 110 158 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          ${isAfter ? `
+            <path d="M 152 24 L 174 24 L 168 54 L 158 54 Z" fill="var(--on-surface)"/>
+            <line x1="163" y1="56" x2="163" y2="128" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 346 24 L 368 24 L 362 54 L 352 54 Z" fill="var(--on-surface)"/>
+            <line x1="357" y1="56" x2="357" y2="128" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="260" y="182" text-anchor="middle" class="label-story">PRODUK FORGING BERSIH TANPA FLASH SISA</text>
+          ` : `
+            <path d="M 110 124 L 170 124 L 170 130 L 110 130 Z" fill="var(--data-1)"/>
+            <path d="M 350 124 L 410 124 L 410 130 L 350 130 Z" fill="var(--data-1)"/>
+            <line x1="140" y1="124" x2="140" y2="66" class="leader-line"/>
+            <line x1="380" y1="124" x2="380" y2="66" class="leader-line"/>
+            <text x="140" y="56" text-anchor="middle" class="label-story">FLASH (KELEBIHAN LOGAM)</text>
+            <text x="380" y="56" text-anchor="middle" class="label-story">FLASH DI GARIS CETAKAN</text>
+          `}
+          <text x="260" y="138" text-anchor="middle" class="axis-tick">KOMPONEN HASIL FORGING</text>
+        `;
+      } else {
+        /* Micro-hole */
+        content = `
+          <rect x="90" y="96" width="340" height="72" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          ${isAfter ? `
+            <rect x="249" y="96" width="22" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <path d="M 248 20 L 272 20 L 265 52 L 255 52 Z" fill="var(--on-surface)"/>
+            <line x1="260" y1="54" x2="260" y2="178" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="260" y="190" text-anchor="middle" class="label-story">LUBANG MIKRO PRESISI · BIAYA JAUH LEBIH HEMAT DARI EBM/LBM</text>
+          ` : `
+            <path d="M 248 20 L 272 20 L 265 52 L 255 52 Z" fill="var(--on-surface)"/>
+            <text x="260" y="76" text-anchor="middle" class="label-anno">TARGET LUBANG MIKRO PADA PAHAT KERAS</text>
+            <line x1="260" y1="82" x2="260" y2="96" stroke="var(--data-1)" stroke-width="2"/>
+            <text x="260" y="190" text-anchor="middle" class="axis-tick">TANPA MESIN EBM / LBM YANG MAHAL</text>
+          `}
+          <text x="165" y="136" text-anchor="middle" class="axis-tick">MATERIAL KERAS</text>
+        `;
+      }
+      svg.innerHTML = content;
+    }
+
+    /* =========================================================================
+       SECTION 3: INTERACTIVE NOZZLE, SOD & MATERIAL LAB
+       ========================================================================= */
+    let animFrameId = null;
+    const particles = [];
+    for (let i = 0; i < 34; i++) {
+      particles.push({
+        t: i / 34,
+        lane: ((i * 37) % 100) / 100 - 0.5,
+        size: 2.2 + ((i * 13) % 3) * 0.65
+      });
+    }
+
+    function setLabMode(mode) {
+      APP_STATE.labMode = mode;
+      updateLabUI();
+      persistState();
+    }
+
+    function setLabMaterial(val) {
+      APP_STATE.labMaterial = val;
+      updateLabUI();
+      persistState();
+    }
+
+    function setLabSod(val) {
+      APP_STATE.labSod = parseFloat(val);
+      updateLabUI();
+      persistState();
+    }
+
+    function setLabMach(val) {
+      APP_STATE.labMach = parseFloat(val);
+      updateLabUI();
+      persistState();
+    }
+
+    function computePhysics(sod, mach, mode, material) {
+      /* MRR vs SOD curve shape: peak around 9 mm (Region 1 rise, Region 2 peak, Region 3 drag decay) */
+      const sodFactor = (sod / 9) * Math.exp(1 - sod / 9);
+      /* Accuracy vs SOD: Rectangular Hyperbola ~ 1 / SOD */
+      const accPct = Math.round(Math.min(98, Math.max(12, (115 / (sod + 1.2)))));
+      /* Mach effect: zero cutting if Mach < 1 in AJM */
+      let effectiveMrr = 0;
+      let statusType = 'ok';
+      let statusTitle = `Pemesinan Optimal`;
+      let statusDesc = ``;
+
+      if (mode === 'AJM') {
+        if (mach < 1.0) {
+          effectiveMrr = 0;
+          statusType = 'danger';
+          statusTitle = `Subsonik (Mach ${mach.toFixed(1)} < 1): Tidak Ada Pemotongan!`;
+          statusDesc = `Sesuai prinsip fisika AJM: jika kecepatan campuran udara-abrasif di bawah kecepatan suara (subsonik), energi impak tidak sanggup memecah ikatan material. Naikkan kecepatan menuju Mach 3 (~900 m/s).`;
+        } else if (material === 'ductile') {
+          effectiveMrr = Math.round(sodFactor * (mach / 3.0) * 42);
+          statusType = 'danger';
+          statusTitle = `Bahaya Embedding! AJM Dilarang pada Logam Ulet`;
+          statusDesc = `Butiran abrasif keras menancap dan tertanam (embedding) ke dalam permukaan logam ulet yang lunak! Setelah pemesinan selesai, Anda wajib menambah proses pembersihan terpisah.`;
+        } else if (material === 'soft') {
+          effectiveMrr = Math.round(sodFactor * (mach / 3.0) * 68);
+          statusType = 'warn';
+          statusTitle = `Kurang Tepat: Serbuk Abrasif Mengotori Material Lunak`;
+          statusDesc = `Untuk kulit sepatu, kertas, atau memory foam, lebih baik beralih ke WJM (Air Murni) agar tidak ada residu serbuk abrasif dan tepi potongan tetap mulus.`;
+        } else {
+          const machScale = Math.min(1.05, (mach - 0.8) / 2.2);
+          effectiveMrr = Math.round(Math.min(100, sodFactor * machScale * 100));
+          if (sod < 5) {
+            statusType = 'warn';
+            statusTitle = `Zona 1 (SOD Terlalu Dekat: ${sod.toFixed(1)} mm) — Akselerasi Belum Penuh`;
+            statusDesc = `Partikel baru keluar nosel dan belum sempat berakselerasi penuh di arus gas, sehingga momentum tumbukan belum maksimal. Namun akurasi sangat tinggi karena semburan belum menyebar.`;
+          } else if (sod <= 12) {
+            statusType = 'ok';
+            statusTitle = `Zona 2 (SOD Optimum: ${sod.toFixed(1)} mm) — Puncak Kinetic Impact`;
+            statusDesc = `Partikel abrasif mencapai momentum puncak: tumbukan kinetik menciptakan retakan mikro lokal, lalu aliran angin kencang menerbangkan serpihan material getas keluar dari zona potong.`;
+          } else {
+            statusType = 'warn';
+            statusTitle = `Zona 3 (SOD Terlalu Jauh: ${sod.toFixed(1)} mm) — Drag Effect & Mushrooming`;
+            statusDesc = `Hambatan udara sekitar (drag effect) mengerem partikel sehingga MRR turun, sementara jet mengembang lebar (mushrooming effect) sehingga akurasi ikut merosot.`;
+          }
+        }
+      } else {
+        /* WJM mode */
+        const machScale = Math.min(1.0, mach / 3.0);
+        if (material === 'soft') {
+          effectiveMrr = Math.round(sodFactor * machScale * 96);
+          statusType = 'ok';
+          statusTitle = `Ideal! WJM Murni untuk Material Lunak`;
+          statusDesc = `Energi kinetik semprotan air murni (½ m v²) memotong kulit sepatu, kertas, atau memory foam hotel tebal 1–1,5 kaki secara bersih dengan tepi potongan yang sangat halus.`;
+        } else if (material === 'brittle' || material === 'hardmetal') {
+          effectiveMrr = Math.round(sodFactor * machScale * 18);
+          statusType = 'danger';
+          statusTitle = `Tidak Efektif: Air Murni Gagal Memberi Finishing pada Material Keras`;
+          statusDesc = `Tanpa butiran abrasif, air murni tidak memiliki daya kikis untuk memotong kaca keras atau baja karbida dengan hasil permukaan yang baik. Pindah ke mode AJM atau tambahkan abrasif!`;
+        } else {
+          effectiveMrr = Math.round(sodFactor * machScale * 30);
+          statusType = 'warn';
+          statusTitle = `Terbatas pada Logam Ulet`;
+          statusDesc = `Air murni tanpa abrasif kesulitan menembus pelat logam dengan cepat dan rapi; industri biasanya memakai AWJM (air + abrasif) untuk logam tebal, bukan air murni ataupun AJM gas.`;
+        }
+      }
+
+      const mushText = sod <= 5 ? `Minimal` : (sod <= 12 ? `Sedang` : `Tinggi (Melebar)`);
+      return { effectiveMrr, accPct, mushText, statusType, statusTitle, statusDesc };
+    }
+
+    function updateLabUI() {
+      const btnAjm = document.getElementById('lab-btn-ajm');
+      const btnWjm = document.getElementById('lab-btn-wjm');
+      if (btnAjm) btnAjm.classList.toggle('is-selected', APP_STATE.labMode === 'AJM');
+      if (btnWjm) btnWjm.classList.toggle('is-selected', APP_STATE.labMode === 'WJM');
+
+      const sodVal = document.getElementById('lab-sod-val');
+      if (sodVal) sodVal.textContent = APP_STATE.labSod.toFixed(1) + ` mm`;
+      const machVal = document.getElementById('lab-mach-val');
+      if (machVal) {
+        const ms = Math.round(APP_STATE.labMach * 300);
+        machVal.textContent = `Mach ` + APP_STATE.labMach.toFixed(1) + ` (~` + ms + ` m/s)`;
+      }
+
+      const phys = computePhysics(APP_STATE.labSod, APP_STATE.labMach, APP_STATE.labMode, APP_STATE.labMaterial);
+
+      const banner = document.getElementById('lab-status-banner');
+      if (banner) {
+        banner.classList.remove('is-warn', 'is-danger');
+        if (phys.statusType === 'warn') banner.classList.add('is-warn');
+        if (phys.statusType === 'danger') banner.classList.add('is-danger');
+      }
+
+      const stTitle = document.getElementById('lab-status-title');
+      if (stTitle) stTitle.textContent = phys.statusTitle;
+      const stDesc = document.getElementById('lab-status-desc');
+      if (stDesc) stDesc.textContent = phys.statusDesc;
+
+      const mrrOut = document.getElementById('lab-mrr-out');
+      if (mrrOut) mrrOut.textContent = phys.effectiveMrr + `%`;
+      const accOut = document.getElementById('lab-acc-out');
+      if (accOut) accOut.textContent = phys.accPct + `%`;
+      const mushOut = document.getElementById('lab-mush-out');
+      if (mushOut) mushOut.textContent = phys.mushText;
+      const keOut = document.getElementById('lab-ke-out');
+      if (keOut) keOut.textContent = `Mach ` + APP_STATE.labMach.toFixed(1);
+
+      const mrrNote = document.getElementById('lab-mrr-note');
+      if (mrrNote) {
+        mrrNote.textContent = APP_STATE.labMode === 'AJM' && APP_STATE.labMach < 1
+          ? `Terhenti (Subsonik)`
+          : (APP_STATE.labSod < 5 ? `Zona Akselerasi` : (APP_STATE.labSod <= 12 ? `Puncak Optimum` : `Terhambat Drag`));
+      }
+
+      renderNozzleSvgStaticLayer();
+    }
+
+    function renderNozzleSvgStaticLayer() {
+      const staticLayer = document.getElementById('sim-static-layer');
+      const workLayer = document.getElementById('sim-workpiece-layer');
+      if (!staticLayer || !workLayer) return;
+
+      const sod = APP_STATE.labSod;
+      const mode = APP_STATE.labMode;
+      const mat = APP_STATE.labMaterial;
+      const mach = APP_STATE.labMach;
+
+      /* Geometry in viewBox 640x330 */
+      const nozzleTipY = 104;
+      /* Map SOD 1..24 mm to pixel gap 26..145 px */
+      const gapPx = 26 + ((sod - 1) / 23) * 119;
+      const workTopY = nozzleTipY + gapPx;
+      const spreadPx = 6 + ((sod - 1) / 23) * 44; /* Mushrooming cone half-width */
+      const jetColor = mode === 'AJM' ? 'var(--data-1)' : 'var(--data-2)';
+      const workFill = mat === 'soft'
+        ? 'var(--surface-container)'
+        : (mat === 'ductile' ? 'var(--surface-container-high)' : 'var(--surface-container-low)');
+
+      const matLabelMap = {
+        brittle: `BENDA KERJA: KACA / KERAMIK (GETAS)`,
+        soft: `BENDA KERJA: KULIT / MEMORY FOAM (LUNAK)`,
+        hardmetal: `BENDA KERJA: BAJA KARBIDA (KERAS)`,
+        ductile: `BENDA KERJA: ALUMINIUM / TEMBAGA (ULET)`
+      };
+
+      const isSubsonicBlocked = mode === 'AJM' && mach < 1.0;
+      const isEmbedding = mode === 'AJM' && mat === 'ductile' && mach >= 1.0;
+      const isCutting = (mode === 'AJM' && (mat === 'brittle' || mat === 'hardmetal') && mach >= 1.0)
+                     || (mode === 'WJM' && mat === 'soft');
+
+      const kerfDepth = isCutting ? Math.max(12, Math.min(34, (36 - (sod - 9) * 0.9))) : (isEmbedding ? 10 : 0);
+      const kerfHalfW = Math.min(48, 8 + spreadPx * 0.72);
+
+      let workPath = `M 80 ${workTopY} L 560 ${workTopY} L 560 306 L 80 306 Z`;
+      if (kerfDepth > 0) {
+        workPath = `M 80 ${workTopY} L ${320 - kerfHalfW} ${workTopY} Q 320 ${workTopY + kerfDepth * 1.4} ${320 + kerfHalfW} ${workTopY} L 560 ${workTopY} L 560 306 L 80 306 Z`;
+      }
+
+      /* Embedded particles if ductile + AJM */
+      let embeddedMarks = ``;
+      if (isEmbedding) {
+        embeddedMarks = `
+          <circle cx="${320 - kerfHalfW * 0.45}" cy="${workTopY + 7}" r="3.5" fill="var(--error)"/>
+          <circle cx="316" cy="${workTopY + 11}" r="3.8" fill="var(--error)"/>
+          <circle cx="${320 + kerfHalfW * 0.4}" cy="${workTopY + 8}" r="3.2" fill="var(--error)"/>
+          <text x="320" y="${workTopY + 34}" text-anchor="middle" class="label-story" style="fill: var(--error);">PARTIKEL TERTANAM (EMBEDDING) DI LOGAM ULET!</text>
+        `;
+      }
+
+      /* Chipped debris flying away if cutting AJM */
+      let debrisMarks = ``;
+      if (mode === 'AJM' && isCutting) {
+        debrisMarks = `
+          <path d="M ${320 - kerfHalfW - 6} ${workTopY - 4} Q ${320 - kerfHalfW - 35} ${workTopY - 26} ${320 - kerfHalfW - 58} ${workTopY - 18}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <path d="M ${320 + kerfHalfW + 6} ${workTopY - 4} Q ${320 + kerfHalfW + 35} ${workTopY - 26} ${320 + kerfHalfW + 58} ${workTopY - 18}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <polygon points="${320 - kerfHalfW - 60},${workTopY - 18} ${320 - kerfHalfW - 52},${workTopY - 22} ${320 - kerfHalfW - 54},${workTopY - 13}" fill="var(--on-surface-variant)"/>
+          <polygon points="${320 + kerfHalfW + 60},${workTopY - 18} ${320 + kerfHalfW + 52},${workTopY - 22} ${320 + kerfHalfW + 54},${workTopY - 13}" fill="var(--on-surface-variant)"/>
+          <text x="485" y="${workTopY - 24}" text-anchor="middle" class="axis-tick">ANGIN MENERBANGKAN SERPIHAN</text>
+        `;
+      }
+
+      /* Micro-crack lines for brittle AJM */
+      let crackMarks = ``;
+      if (mode === 'AJM' && mat === 'brittle' && mach >= 1.0) {
+        crackMarks = `
+          <path d="M 320 ${workTopY + kerfDepth} L 312 ${workTopY + kerfDepth + 12} L 318 ${workTopY + kerfDepth + 18}" fill="none" stroke="var(--tertiary)" stroke-width="1.4"/>
+          <path d="M 324 ${workTopY + kerfDepth - 2} L 334 ${workTopY + kerfDepth + 9}" fill="none" stroke="var(--tertiary)" stroke-width="1.4"/>
+        `;
+      }
+
+      staticLayer.innerHTML = `
+        <!-- Mixing Chamber & Supply Schematic -->
+        <rect x="275" y="12" width="90" height="44" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <text x="320" y="31" text-anchor="middle" class="axis-tick" style="font-weight: 500;">${mode === 'AJM' ? 'MIXING CHAMBER' : 'POMPA TEKAN TINGGI'}</text>
+        <text x="320" y="46" text-anchor="middle" class="axis-tick">${mode === 'AJM' ? 'Udara + Abrasif' : 'Air Murni'}</text>
+
+        <!-- Supply arrow -->
+        <line x1="170" y1="34" x2="270" y2="34" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <polygon points="274,34 266,30 266,38" fill="var(--on-surface)"/>
+        <text x="162" y="38" text-anchor="end" class="axis-tick">${mode === 'AJM' ? 'SUPLAI GAS + KATUP' : 'SUPLAI AIR'}</text>
+
+        <!-- Nozzle body -->
+        <path d="M 294 56 L 346 56 L 330 104 L 310 104 Z" fill="var(--on-surface)"/>
+        <text x="356" y="84" class="axis-tick">NOSEL</text>
+
+        <!-- Jet Cone (Mushrooming envelope) -->
+        <polygon points="311,${nozzleTipY} 329,${nozzleTipY} ${320 + spreadPx},${workTopY} ${320 - spreadPx},${workTopY}"
+                 fill="${jetColor}" opacity="${isSubsonicBlocked ? '0.07' : '0.13'}"/>
+        <line x1="311" y1="${nozzleTipY}" x2="${320 - spreadPx}" y2="${workTopY}" stroke="${jetColor}" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="329" y1="${nozzleTipY}" x2="${320 + spreadPx}" y2="${workTopY}" stroke="${jetColor}" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+        <!-- SOD dimension indicator on left -->
+        <line x1="190" y1="${nozzleTipY}" x2="306" y2="${nozzleTipY}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="2 2"/>
+        <line x1="190" y1="${workTopY}" x2="265" y2="${workTopY}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="2 2"/>
+        <line x1="198" y1="${nozzleTipY + 2}" x2="198" y2="${workTopY - 2}" stroke="var(--on-surface)" stroke-width="1.2"/>
+        <text x="188" y="${(nozzleTipY + workTopY) / 2 + 4}" text-anchor="end" class="label-anno">SOD = ${sod.toFixed(1)} mm</text>
+
+        <!-- Mushrooming / Drag Callout on right -->
+        ${sod > 12 ? `
+          <text x="${320 + spreadPx + 12}" y="${(nozzleTipY + workTopY) / 2}" class="label-story">MUSHROOMING &amp; DRAG EFFECT</text>
+        ` : `
+          <text x="${320 + spreadPx + 12}" y="${(nozzleTipY + workTopY) / 2}" class="axis-tick">LEBAR JET: ${(spreadPx * 2).toFixed(0)} px</text>
+        `}
+      `;
+
+      workLayer.innerHTML = `
+        <path d="${workPath}" fill="${workFill}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        ${crackMarks}
+        ${embeddedMarks}
+        ${debrisMarks}
+        <text x="320" y="294" text-anchor="middle" class="axis-tick">${matLabelMap[mat]}</text>
+      `;
+
+      renderParticlesFrame(0);
+    }
+
+    function renderParticlesFrame(dtSec) {
+      const layer = document.getElementById('sim-particles-layer');
+      if (!layer) return;
+
+      const sod = APP_STATE.labSod;
+      const mach = APP_STATE.labMach;
+      const mode = APP_STATE.labMode;
+      const nozzleTipY = 104;
+      const gapPx = 26 + ((sod - 1) / 23) * 119;
+      const spreadPx = 6 + ((sod - 1) / 23) * 44;
+
+      /* Particle travel speed modulated by Mach & drag decay at large SOD */
+      const dragSlow = sod > 12 ? Math.max(0.45, 1 - (sod - 12) * 0.03) : 1;
+      const speedFactor = (0.35 + mach * 0.55) * dragSlow;
+
+      let circlesHtml = ``;
+      const fillCol = mode === 'AJM' ? 'var(--data-1)' : 'var(--data-2)';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.t = (p.t + dtSec * speedFactor) % 1;
+        const y = nozzleTipY + p.t * gapPx;
+        /* Flare outward proportionally with t */
+        const currentHalfW = 7 + p.t * (spreadPx - 7);
+        const x = 320 + p.lane * 2 * currentHalfW;
+        const r = mode === 'AJM' ? p.size : p.size * 0.85;
+        circlesHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fillCol}" opacity="0.88"/>`;
+      }
+      layer.innerHTML = circlesHtml;
+    }
+
+    let lastTs = 0;
+    function startNozzleAnimLoop() {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        renderParticlesFrame(0);
+        return;
+      }
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        renderParticlesFrame(dt);
+        animFrameId = requestAnimationFrame(tick);
+      }
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    /* =========================================================================
+       SECTION 4: 4-CURVE GATE EXPLORER (Figure SVG Rules)
+       ========================================================================= */
+    function setGateSod(val) {
+      APP_STATE.gateSod = parseFloat(val);
+      renderGateCharts();
+      persistState();
+    }
+
+    function setGateGrain(val) {
+      APP_STATE.gateGrain = parseFloat(val);
+      renderGateCharts();
+      persistState();
+    }
+
+    function setGateConc(val) {
+      APP_STATE.gateConc = parseFloat(val);
+      renderGateCharts();
+      persistState();
+    }
+
+    /* Curve mathematical models grounded in lecture physics */
+    function mrrVsSodModel(sod) {
+      /* Peaks at sod = 9 mm with normalized value 100 */
+      return 100 * (sod / 9) * Math.exp(1 - sod / 9);
+    }
+
+    function accVsSodModel(sod) {
+      /* Rectangular hyperbola: 100 at sod=1 -> drops asymptotically */
+      return Math.min(100, 125 / (sod + 0.25));
+    }
+
+    function mrrVsGrainAjm(g) {
+      /* Monotonically increasing in AJM (15-20x larger SOD than USM) */
+      return 15 + 80 * Math.pow((g - 10) / 70, 0.72);
+    }
+
+    function mrrVsGrainUsm(g) {
+      /* Context USM: rises then drops when grain approaches narrow tool gap */
+      const x = (g - 10) / 70;
+      return 12 + 175 * x * Math.exp(-2.1 * x);
+    }
+
+    function mrrVsConcModel(c) {
+      /* Peaks around 30% then drops due to inter-particle collision */
+      return 100 * (c / 30) * Math.exp(1 - c / 30);
+    }
+
+    function buildChartSkeleton(xMin, xMax, xTicks, yLabel, xLabel) {
+      /* Plot area: x from 54 to 422, y from 26 to 206 */
+      let gridHtml = ``;
+      const ySteps = [0, 25, 50, 75, 100];
+      for (let i = 0; i < ySteps.length; i++) {
+        const val = ySteps[i];
+        const y = 206 - (val / 100) * 174;
+        if (val === 0) {
+          gridHtml += `<line x1="54" y1="${y}" x2="424" y2="${y}" class="baseline"/>`;
+        } else {
+          gridHtml += `<line x1="54" y1="${y}" x2="424" y2="${y}" class="gridline"/>`;
+        }
+        gridHtml += `<text x="46" y="${y + 4}" text-anchor="end" class="axis-tick">${val}</text>`;
+      }
+
+      for (let i = 0; i < xTicks.length; i++) {
+        const t = xTicks[i];
+        const x = 54 + ((t - xMin) / (xMax - xMin)) * 370;
+        gridHtml += `<line x1="${x.toFixed(1)}" y1="206" x2="${x.toFixed(1)}" y2="211" stroke="var(--on-surface)" stroke-width="1"/>`;
+        gridHtml += `<text x="${x.toFixed(1)}" y="225" text-anchor="middle" class="axis-tick">${t}</text>`;
+      }
+
+      gridHtml += `<text x="54" y="16" class="axis-tick">${yLabel}</text>`;
+      gridHtml += `<text x="239" y="243" text-anchor="middle" class="axis-tick">${xLabel}</text>`;
+      return gridHtml;
+    }
+
+    function samplePath(fn, xMin, xMax, steps) {
+      let d = ``;
+      for (let i = 0; i <= steps; i++) {
+        const xv = xMin + (i / steps) * (xMax - xMin);
+        const yv = Math.max(0, Math.min(100, fn(xv)));
+        const px = 54 + ((xv - xMin) / (xMax - xMin)) * 370;
+        const py = 206 - (yv / 100) * 174;
+        d += (i === 0 ? `M ` : ` L `) + px.toFixed(1) + ` ` + py.toFixed(1);
+      }
+      return d;
+    }
+
+    function renderGateCharts() {
+      const gSodEl = document.getElementById('gate-sod-val');
+      if (gSodEl) gSodEl.textContent = APP_STATE.gateSod.toFixed(1) + ` mm`;
+      const gGrainEl = document.getElementById('gate-grain-val');
+      if (gGrainEl) gGrainEl.textContent = APP_STATE.gateGrain.toFixed(0) + ` µm`;
+      const gConcEl = document.getElementById('gate-conc-val');
+      if (gConcEl) gConcEl.textContent = APP_STATE.gateConc.toFixed(0) + `%`;
+
+      const sod = APP_STATE.gateSod;
+      const grain = APP_STATE.gateGrain;
+      const conc = APP_STATE.gateConc;
+
+      /* 1. MRR vs SOD */
+      const c1 = document.getElementById('chart-mrr-sod');
+      if (c1) {
+        const d1 = samplePath(mrrVsSodModel, 1, 24, 60);
+        const curY = mrrVsSodModel(sod);
+        const px = 54 + ((sod - 1) / 23) * 370;
+        const py = 206 - (curY / 100) * 174;
+        const peakX = 54 + ((9 - 1) / 23) * 370;
+        const peakY = 206 - (100 / 100) * 174;
+
+        c1.innerHTML = buildChartSkeleton(1, 24, [1, 5, 9, 15, 20, 24], `MRR RELATIF (%)`, `Stand-Off Distance (mm)`) + `
+          <line x1="${peakX.toFixed(1)}" y1="${peakY.toFixed(1)}" x2="${peakX.toFixed(1)}" y2="206" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="${d1}" class="series-story"/>
+          <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="206" class="guide-line"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" class="series-story-end"/>
+          <text x="${peakX.toFixed(1)}" y="24" text-anchor="middle" class="label-anno">PUNCAK OPTIMUM</text>
+          <text x="86" y="138" class="label-anno">Z1: Akselerasi</text>
+          <text x="336" y="96" class="label-story">Z3: Drag Effect</text>
+          <text x="424" y="${(206 - (mrrVsSodModel(24) / 100) * 174 - 8).toFixed(1)}" text-anchor="end" class="label-story">MRR = ${curY.toFixed(0)}%</text>
+        `;
+      }
+
+      /* 2. Accuracy vs SOD (Rectangular Hyperbola) */
+      const c2 = document.getElementById('chart-acc-sod');
+      if (c2) {
+        const d2 = samplePath(accVsSodModel, 1, 24, 60);
+        const curY = accVsSodModel(sod);
+        const px = 54 + ((sod - 1) / 23) * 370;
+        const py = 206 - (curY / 100) * 174;
+
+        c2.innerHTML = buildChartSkeleton(1, 24, [1, 5, 9, 15, 20, 24], `AKURASI (%)`, `Stand-Off Distance (mm)`) + `
+          <path d="${d2}" class="series-story"/>
+          <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="206" class="guide-line"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" class="series-story-end"/>
+          <text x="235" y="70" class="label-anno">Hiperbola Persegi Panjang (∝ 1/SOD)</text>
+          <text x="285" y="120" class="label-story">Efek Mushrooming Meningkat</text>
+          <text x="420" y="${(py - 10).toFixed(1)}" text-anchor="end" class="label-story">Akurasi = ${curY.toFixed(0)}%</text>
+        `;
+      }
+
+      /* 3. MRR vs Grain Size (AJM vs USM gray/blue context) */
+      const c3 = document.getElementById('chart-mrr-grain');
+      if (c3) {
+        const dAjm = samplePath(mrrVsGrainAjm, 10, 80, 50);
+        const dUsm = samplePath(mrrVsGrainUsm, 10, 80, 50);
+        const curAjm = mrrVsGrainAjm(grain);
+        const curUsm = mrrVsGrainUsm(grain);
+        const px = 54 + ((grain - 10) / 70) * 370;
+        const pyAjm = 206 - (curAjm / 100) * 174;
+        const pyUsm = 206 - (curUsm / 100) * 174;
+
+        c3.innerHTML = buildChartSkeleton(10, 80, [10, 25, 40, 55, 70, 80], `MRR RELATIF (%)`, `Ukuran Butir Abrasif (µm)`) + `
+          <path d="${dUsm}" class="series-compare"/>
+          <path d="${dAjm}" class="series-story"/>
+          <line x1="${px.toFixed(1)}" y1="${pyAjm.toFixed(1)}" x2="${px.toFixed(1)}" y2="206" class="guide-line"/>
+          <circle cx="${px.toFixed(1)}" cy="${pyUsm.toFixed(1)}" r="4.5" class="series-compare-end"/>
+          <circle cx="${px.toFixed(1)}" cy="${pyAjm.toFixed(1)}" r="5.5" class="series-story-end"/>
+          <text x="422" y="42" text-anchor="end" class="label-story">AJM (SOD 15–20× lebih lebar): ${curAjm.toFixed(0)}%</text>
+          <text x="422" y="170" text-anchor="end" class="label-compare">USM (celah sempit, turun): ${curUsm.toFixed(0)}%</text>
+        `;
+      }
+
+      /* 4. MRR vs Abrasive Concentration */
+      const c4 = document.getElementById('chart-mrr-conc');
+      if (c4) {
+        const d4 = samplePath(mrrVsConcModel, 5, 60, 55);
+        const curY = mrrVsConcModel(conc);
+        const px = 54 + ((conc - 5) / 55) * 370;
+        const py = 206 - (curY / 100) * 174;
+        const peakX = 54 + ((30 - 5) / 55) * 370;
+
+        c4.innerHTML = buildChartSkeleton(5, 60, [5, 15, 30, 45, 60], `MRR RELATIF (%)`, `Konsentrasi Abrasif (%)`) + `
+          <line x1="${peakX.toFixed(1)}" y1="32" x2="${peakX.toFixed(1)}" y2="206" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="${d4}" class="series-story"/>
+          <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="206" class="guide-line"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" class="series-story-end"/>
+          <text x="${peakX.toFixed(1)}" y="24" text-anchor="middle" class="label-anno">KONSENTRASI OPTIMUM (~30%)</text>
+          <text x="348" y="88" text-anchor="middle" class="label-story">Inter-particle Collision</text>
+          <text x="422" y="${(py - 10).toFixed(1)}" text-anchor="end" class="label-story">MRR = ${curY.toFixed(0)}%</text>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 5: LECTURER QUIZ
+       ========================================================================= */
+    function selectQuizOption(qId, optIdx) {
+      APP_STATE.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik sekali lagi untuk mengulang`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      APP_STATE.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answeredCount = 0;
+      let correctCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const chosen = APP_STATE.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === q.correct) correctCount++;
+        }
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (j === q.correct) cls += ` is-correct`;
+            else if (j === chosen) cls += ` is-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${j})" ${isAnswered ? `aria-pressed="${j === chosen}"` : ``}>
+              <span class="quiz-opt-key">${letters[j]}.</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        let fbHtml = ``;
+        if (isAnswered) {
+          const ok = chosen === q.correct;
+          fbHtml = `
+            <div class="quiz-feedback ${ok ? `is-correct` : `is-wrong`}">
+              <strong>${ok ? `Benar.` : `Belum tepat.`}</strong> ${q.explanation}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="quiz-item">
+            <div class="quiz-q-head">
+              <span class="quiz-q-num">Soal ${i + 1} dari ${QUIZ_DATA.length}</span>
+              <p class="quiz-q-text">${q.question}</p>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_DATA.length} Benar`;
+      const progEl = document.getElementById('quiz-progress-text');
+      if (progEl) progEl.textContent = `${answeredCount} dari ${QUIZ_DATA.length} soal terjawab`;
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Enam Prinsip Dasar Manajemen Proyek — Panduan Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Moderne style palette & setup */
+      --background: #f4ecdc;               /* warm cream stock */
+      --surface-container-low: #fbf6ea;    /* lighter cream, for inset panels and inputs */
+      --surface-container: #e9dcc0;        /* sand, for a filled panel or tertiary button */
+      --surface-container-high: #e0cfaa;   /* toasted sand, for hover on sand */
+
+      --on-surface: #2b2a26;               /* warm near-black ink */
+      --on-surface-variant: #55524a;       /* soft ink: captions, labels, secondary text */
+
+      --outline: #2b2a26;                  /* ink: the 2px borders on leaves and inputs */
+      --outline-variant: #d9cdb3;          /* pale sand: hairline dividers, never text */
+
+      --primary: #1f6f6b;                  /* deep teal: primary action, links */
+      --on-primary: #ffffff;
+      --primary-hover: #175451;            /* deepened teal for button hover */
+      --primary-container: #bcd9d2;        /* sage: the second leaf's fill */
+      --on-primary-container: #17504d;     /* deep teal text on sage */
+      --secondary: #ad431b;                /* burnt orange, deepened for text: accent word, secondary button */
+      --secondary-hover: #8d3514;          /* deepened burnt orange for button hover */
+      --tertiary: #e0a526;                 /* mustard: fills and orbs only, never text */
+      --error: #9a1f3a;                    /* raspberry */
+      --on-error: #ffffff;
+
+      /* Derived spot washes (all tokenized in :root) */
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --sage-soft: color-mix(in srgb, var(--primary-container) 55%, var(--background));
+      --orange-soft: color-mix(in srgb, var(--secondary) 12%, var(--background));
+      --error-soft: color-mix(in srgb, var(--error) 12%, var(--background));
+
+      /* Data series */
+      --data-1: #1f6f6b;                   /* teal */
+      --data-2: #d9572b;                   /* bright burnt orange: marks and orbs only */
+      --data-3: #a87710;                   /* deep mustard, dark enough for marks */
+      --data-4: #6b4a2e;                   /* walnut */
+      --data-context: #a39880;             /* context series and gridlines */
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* 3. Shared tokens */
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Narrative type scale */
+      --display-size:  clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size:  clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size:     clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size:    0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;  --space-sm: 0.5rem;
+      --space-md: 1rem;     --space-lg: 1.5rem;
+      --space-xl: 2.5rem;   --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;  --dur-short: 220ms;  --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.05;
+      max-width: 16ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      max-width: 24ch;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      max-width: 64ch;
+    }
+    .accent-word {
+      color: var(--secondary);
+    }
+    .lead-line {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 500;
+      color: var(--primary);
+      max-width: 58ch;
+      line-height: 1.5;
+    }
+    .kicker-stamp {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .label-uppercase {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .quote-editorial {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      max-width: 48ch;
+    }
+
+    /* Title block with Moderne multiplied orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      border-bottom: var(--ink-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+    .roadmap-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Sections & spacing */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Moderne Leaf cards */
+    .leaf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .leaf-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+    }
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-color: var(--mustard-wash);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background-color: var(--primary-container);
+    }
+    .leaf--cream {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .leaf--sand {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Key figures inside leaves */
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Teacher note callout (on cream/low) */
+    .teacher-note {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      width: fit-content;
+    }
+
+    /* Buttons & Pill Tabs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background-color: var(--secondary-hover); }
+    .btn-tertiary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tertiary:hover { background-color: var(--surface-container-high); }
+    .btn-pill-toggle {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-pill-toggle:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-pill-toggle[aria-pressed="true"],
+    .btn-pill-toggle.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .chip {
+      display: inline-block;
+      border-radius: var(--rounded-full);
+      background-color: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .chip--teal {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .chip--orange {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Table styling (Moderne) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--outline);
+    }
+    td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.row-highlight td {
+      background-color: var(--mustard-soft);
+    }
+    .td-strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Principle Module Layout (Container queries) */
+    .principle-block {
+      container-type: inline-size;
+      border-top: var(--ink-border);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .principle-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 760px) {
+      .principle-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      }
+      .principle-split--reverse {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+    }
+
+    .example-box {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 62ch;
+    }
+
+    /* Visual Diagram Panel */
+    .viz-panel {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .viz-panel--alt {
+      border-radius: var(--rounded-lg);
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .viz-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .viz-readout {
+      background-color: var(--mustard-soft);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* SVG interactive styles */
+    .svg-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      fill: var(--on-surface);
+    }
+    .svg-label-sm {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+    }
+    .svg-title {
+      font-family: var(--font-headline);
+      font-size: 19px;
+      fill: var(--on-surface);
+    }
+    .svg-num {
+      font-family: var(--font-headline);
+      font-size: 24px;
+      fill: var(--on-surface);
+    }
+    .svg-path {
+      transition: opacity var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .svg-node {
+      transition: opacity var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+
+    /* Interactive 7-step Checklist */
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      min-height: 54px;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .checklist-item:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .checklist-item:hover {
+      background-color: var(--surface-container);
+    }
+    .checklist-item.is-checked {
+      background-color: var(--sage-soft);
+    }
+    .check-box {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background-color: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-weight: 600;
+      color: var(--on-primary);
+    }
+    .checklist-item.is-checked .check-box {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .progress-bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      width: 100%;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Quiz / Scenario Clinic */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--ink-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background-color: var(--surface-container);
+    }
+    .quiz-option.is-selected-correct {
+      background-color: var(--primary-container);
+    }
+    .quiz-option.is-selected-wrong {
+      background-color: var(--error-soft);
+    }
+    .quiz-feedback {
+      border-radius: var(--leaf-mirror);
+      border: var(--ink-border);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--mustard-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--sage-soft);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--orange-soft);
+    }
+
+    /* FAQ Details */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1.05rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-answer {
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--ink-border);
+      padding: var(--space-xl) 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-lg);
+        background-position: top right;
+      }
+      .title-block > * {
+        padding-inline-end: 0;
+      }
+      .title-block h1 {
+        padding-top: 4.5rem;
+      }
+      .leaf-grid-asymmetric {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO / TITLE BLOCK -->
+    <header class="title-block">
+      <span class="kicker-stamp">Kelas Terbuka Manajemen Proyek</span>
+      <h1>Enam Prinsip Dasar <span class="accent-word">Manajemen</span> Proyek</h1>
+      <p class="lead-line">
+        Mari belajar bersama langkah demi langkah: mengapa proyek yang sukses tidak hanya digerakkan oleh jadwal dan daftar tugas, melainkan oleh enam kompas keputusan yang membimbing cara berpikir Anda.
+      </p>
+      <p>
+        Bayangkan Anda sedang memimpin proyek nyata—lalu di tengah jalan, anggaran tertekan, kebutuhan pengguna berubah, atau tim di zona waktu berbeda menunggu keputusan. Pada saat prosedur tertulis tidak memberi jawaban tunggal, <strong>prinsip manajemen proyek</strong> menjadi penuntun penilaian Anda.
+      </p>
+      <nav class="roadmap-nav" aria-label="Peta pelajaran">
+        <a class="nav-pill" href="#fondasi">1. Fondasi &amp; Istilah</a>
+        <a class="nav-pill" href="#pola-pikir">2. Tiga Pola Pikir</a>
+        <a class="nav-pill" href="#enam-prinsip">3. Enam Prinsip Inti</a>
+        <a class="nav-pill" href="#penerapan">4. Praktik &amp; Skenario</a>
+        <a class="nav-pill" href="#klinik-keputusan">5. Klinik Keputusan</a>
+      </nav>
+    </header>
+
+    <!-- BAB 1: FONDASI -->
+    <section id="fondasi" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="label-uppercase">Bab 01 · Sebelum Memulai</span>
+        <h2>Mengapa Kita Membutuhkan Prinsip, Bukan Sekadar Aturan <span class="accent-word">Kaku?</span></h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Banyak pemula mengira manajemen proyek hanya soal mengisi bagan jadwal, menghitung anggaran, dan mencentang daftar pekerjaan. Padahal, proyek di dunia nyata selalu bergerak dinamis. Satu perubahan pada jadwal bisa langsung memengaruhi biaya, kualitas hasil, risiko, pemangku kepentingan, hingga nilai akhir yang dirasakan pengguna.
+        </p>
+        <p>
+          Prinsip bukanlah prosedur kaku yang memaksa Anda bekerja dengan satu cara. Prinsip adalah <strong>pedoman dasar</strong> yang membentuk cara seorang profesional berpikir, memutuskan, memimpin, dan beradaptasi saat kondisi berubah.
+        </p>
+      </div>
+
+      <div class="leaf-grid">
+        <article class="leaf">
+          <span class="chip">Fungsi 01</span>
+          <h3>Membimbing Penilaian</h3>
+          <p>Ketika buku panduan atau aturan standar tidak sepenuhnya mampu menjawab situasi pelik di lapangan, prinsip membantu Anda menimbang pilihan terbaik.</p>
+        </article>
+        <article class="leaf">
+          <span class="chip chip--teal">Fungsi 02</span>
+          <h3>Menghubungkan ke Hasil</h3>
+          <p>Tim tidak berhenti pada "tugas sudah beres", melainkan memastikan pekerjaan sungguh melahirkan nilai, kualitas, keberlanjutan, dan dampak positif.</p>
+        </article>
+        <article class="leaf">
+          <span class="chip chip--orange">Fungsi 03</span>
+          <h3>Mendukung Penyesuaian</h3>
+          <p>Prinsip yang sama dapat diterapkan dengan cara berbeda pada proyek prediktif (Waterfall), adaptif (Agile), maupun campuran (Hibrida).</p>
+        </article>
+        <article class="leaf">
+          <span class="chip">Fungsi 04</span>
+          <h3>Membentuk Perilaku</h3>
+          <p>Akuntabilitas, kepemimpinan etis, kolaborasi terbuka, dan budaya tim yang sehat tumbuh menjadi kebiasaan kerja sehari-hari.</p>
+        </article>
+      </div>
+
+      <div class="prose-stack">
+        <h3>Jangan Tertukar: Prinsip, Proses, Metodologi, dan Praktik Terbaik</h3>
+        <p>
+          Dalam diskusi tim, keempat istilah ini sering dicampuradukkan. Jika tertukar, kita bisa terjebak memakai alat kerja secara mekanis tanpa memahami tujuannya. Mari kita bedakan secara jernih melalui tabel ringkas berikut:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Konsep</th>
+              <th>Tujuan Utama</th>
+              <th>Pertanyaan Kunci</th>
+              <th>Contoh Nyata</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td class="td-strong">Prinsip</td>
+              <td>Membimbing perilaku, cara berpikir, dan keputusan.</td>
+              <td>Apa yang seharusnya menuntun penilaian kita?</td>
+              <td>Berfokus pada nilai sebelum menambah ruang lingkup baru.</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Proses</td>
+              <td>Mengatur serangkaian aktivitas yang dapat diulang.</td>
+              <td>Pekerjaan apa yang harus dilakukan dan bagaimana urutannya?</td>
+              <td>Mengidentifikasi, menganalisis, merencanakan respons, dan memantau risiko.</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Metodologi</td>
+              <td>Menyediakan pendekatan pengiriman kerja yang terstruktur.</td>
+              <td>Bagaimana proyek ini akan dikelola dan diserahkan?</td>
+              <td>Menggunakan sistem pengiriman prediktif, Agile, atau hibrida.</td>
+            </tr>
+            <tr>
+              <td class="td-strong">Praktik Terbaik</td>
+              <td>Menawarkan teknik yang terbukti efektif pada situasi serupa.</td>
+              <td>Praktik apa yang berhasil baik di kondisi sebanding?</td>
+              <td>Melakukan tinjauan awal untuk mendeteksi cacat sebelum serah terima akhir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="teacher-note">
+        <span class="teacher-badge">Catatan Guru</span>
+        <p>
+          <strong>Mengapa ada sumber yang menyebut 12 prinsip, sementara di sini ada 6?</strong>
+          Kerangka <em>PMBOK Guide</em> Edisi ke-7 memang merumuskan 12 prinsip. Namun, pada <em>PMBOK Guide</em> Edisi ke-8, kerangka tersebut diringkas agar lebih fokus menjadi <strong>6 prinsip inti</strong> yang terhubung dengan <strong>7 domain kinerja</strong> (Tata Kelola, Ruang Lingkup termasuk Kualitas, Jadwal, Keuangan, Pemangku Kepentingan, Sumber Daya, dan Risiko). Selalu periksa edisi rujukan saat membandingkan literatur.
+        </p>
+      </aside>
+    </section>
+
+    <!-- BAB 2: TIGA POLA PIKIR -->
+    <section id="pola-pikir" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="label-uppercase">Bab 02 · Mesin Penggerak di Balik Prinsip</span>
+        <h2>Tiga Dimensi Pola <span class="accent-word">Pikir</span> Manajer Proyek</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Sebelum kita membedah keenam prinsip satu per satu, mari lihat bagaimana prinsip-prinsip itu bekerja bersama. Keenamnya digerakkan oleh tiga dimensi pola pikir yang saling terhubung: <strong>Proaktif</strong>, <strong>Kepemilikan</strong> (<em>Ownership</em>), dan <strong>Berbasis Nilai</strong> (<em>Value-Driven</em>). Pola pikir menentukan cara kita membaca situasi; mekanisme kerja (jadwal, anggaran, alat) menerjemahkan pola pikir itu menjadi tindakan.
+        </p>
+      </div>
+
+      <div class="viz-panel viz-panel--alt">
+        <div class="btn-row" role="group" aria-label="Pilih dimensi pola pikir untuk melihat koneksinya">
+          <button type="button" class="btn btn-pill-toggle is-active" id="btn-mindset-all" onclick="selectMindset('all')">Semua Koneksi (6 Prinsip)</button>
+          <button type="button" class="btn btn-pill-toggle" id="btn-mindset-proaktif" onclick="selectMindset('proaktif')">1. Pola Pikir Proaktif</button>
+          <button type="button" class="btn btn-pill-toggle" id="btn-mindset-ownership" onclick="selectMindset('ownership')">2. Pola Pikir Kepemilikan</button>
+          <button type="button" class="btn btn-pill-toggle" id="btn-mindset-nilai" onclick="selectMindset('nilai')">3. Pola Pikir Berbasis Nilai</button>
+        </div>
+
+        <svg id="mindset-diagram" class="viz-svg" viewBox="0 0 820 330" role="img" aria-label="Diagram hubungan tiga pola pikir dengan enam prinsip manajemen proyek">
+          <!-- Column Headers -->
+          <text x="30" y="28" class="svg-label-sm">DIMENSI POLA PIKIR</text>
+          <text x="480" y="28" class="svg-label-sm">ENAM PRINSIP INTI YANG TERHUBUNG</text>
+
+          <!-- Connector Lines (rendered behind nodes) -->
+          <path id="path-p1" class="svg-path" d="M 270 90 C 370 90, 380 65, 480 65" fill="none" stroke="var(--primary)" stroke-width="3"/>
+          <path id="path-p3" class="svg-path" d="M 270 90 C 370 90, 380 115, 480 115" fill="none" stroke="var(--primary)" stroke-width="3"/>
+
+          <path id="path-p4" class="svg-path" d="M 270 180 C 370 180, 380 165, 480 165" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+          <path id="path-p6" class="svg-path" d="M 270 180 C 370 180, 380 215, 480 215" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+
+          <path id="path-p2" class="svg-path" d="M 270 270 C 370 270, 380 265, 480 265" fill="none" stroke="var(--data-3)" stroke-width="3"/>
+          <path id="path-p5" class="svg-path" d="M 270 270 C 370 270, 380 308, 480 308" fill="none" stroke="var(--data-3)" stroke-width="3"/>
+
+          <!-- Mindset Nodes (Left) -->
+          <g id="node-m-proaktif" class="svg-node">
+            <rect x="30" y="55" width="240" height="70" rx="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="50" y="84" class="svg-label" style="font-weight:600">1. Pola Pikir Proaktif</text>
+            <text x="50" y="106" class="svg-label-sm">Antisipasi masalah &amp; berpikir sistem</text>
+          </g>
+
+          <g id="node-m-ownership" class="svg-node">
+            <rect x="30" y="145" width="240" height="70" rx="18" fill="var(--orange-soft)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="50" y="174" class="svg-label" style="font-weight:600">2. Pola Pikir Kepemilikan</text>
+            <text x="50" y="196" class="svg-label-sm">Tanggung jawab &amp; ruang kolaborasi</text>
+          </g>
+
+          <g id="node-m-nilai" class="svg-node">
+            <rect x="30" y="235" width="240" height="70" rx="18" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="50" y="264" class="svg-label" style="font-weight:600">3. Pola Pikir Berbasis Nilai</text>
+            <text x="50" y="286" class="svg-label-sm">Manfaat jangka pendek &amp; panjang</text>
+          </g>
+
+          <!-- Principle Nodes (Right) -->
+          <g id="node-p1" class="svg-node">
+            <rect x="480" y="45" width="310" height="40" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="70" class="svg-label">01. Mengadopsi Pandangan Holistik</text>
+          </g>
+          <g id="node-p3" class="svg-node">
+            <rect x="480" y="95" width="310" height="40" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="120" class="svg-label">03. Menanamkan Kualitas Sejak Awal</text>
+          </g>
+          <g id="node-p4" class="svg-node">
+            <rect x="480" y="145" width="310" height="40" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="170" class="svg-label">04. Menjadi Pemimpin yang Akuntabel</text>
+          </g>
+          <g id="node-p6" class="svg-node">
+            <rect x="480" y="195" width="310" height="40" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="220" class="svg-label">06. Membangun Budaya yang Berdaya</text>
+          </g>
+          <g id="node-p2" class="svg-node">
+            <rect x="480" y="245" width="310" height="40" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="270" class="svg-label">02. Berfokus pada Nilai (Outcome)</text>
+          </g>
+          <g id="node-p5" class="svg-node">
+            <rect x="480" y="290" width="310" height="36" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="498" y="313" class="svg-label">05. Mengintegrasikan Keberlanjutan</text>
+          </g>
+        </svg>
+
+        <div id="mindset-readout" class="viz-readout">
+          <strong>Peta Lengkap:</strong> Ketiga pola pikir bekerja serempak. Klik tombol di atas untuk melihat bagaimana masing-masing pola pikir menyalakan dua prinsip inti yang saling melengkapi.
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 3: ENAM PRINSIP INTI -->
+    <section id="enam-prinsip" class="lesson-section">
+      <div class="section-header">
+        <span class="label-uppercase">Bab 03 · Pembelajaran Inti Langkah demi Langkah</span>
+        <h2>Membedah Enam Prinsip Dasar Manajemen <span class="accent-word">Proyek</span></h2>
+        <p>Mari kita pelajari satu per satu dengan tenang. Untuk setiap prinsip, Anda akan melihat makna praktisnya, ilustrasi atau simulasi interaktifnya, serta contoh nyata di lapangan.</p>
+      </div>
+
+      <!-- PRINSIP 1 -->
+      <article class="principle-block reveal-item" id="prinsip-1">
+        <div class="prose-stack">
+          <span class="chip chip--teal">Langkah 01 dari 06</span>
+          <h2>1. Mengadopsi Pandangan <span class="accent-word">Holistik</span></h2>
+          <p class="lead-line">Kelola proyek sebagai satu sistem yang saling terhubung, bukan kumpulan aktivitas yang berdiri sendiri-sendiri.</p>
+        </div>
+
+        <div class="principle-split">
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Bayangkan proyek seperti tubuh manusia. Jika Anda mengubah jadwal kerja (kaki berlari lebih cepat), napas dan detak jantung (biaya, risiko, kualitas, dan kelelahan tim) ikut berubah. Berpikir holistik berarti mencari pola, melacak akar masalah, dan menjaga agar usaha memperbaiki satu bagian tidak justru merusak keseluruhan hasil.
+            </p>
+            <ul class="bullet-list">
+              <li>Menyelaraskan pekerjaan dengan strategi organisasi, bukan sekadar mengejar hasil kerja terpisah.</li>
+              <li>Mempertimbangkan perspektif pemangku kepentingan, ketergantungan antartugas, dan dampak lintas fungsi.</li>
+              <li>Menilai risiko (baik ancaman maupun peluang) di seluruh sistem proyek.</li>
+              <li>Menimbang akibat jangka panjang berdampingan dengan kebutuhan pengiriman jangka pendek.</li>
+            </ul>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Kampanye Kesehatan Masyarakat</span>
+              <p>Sebuah organisasi nirlaba merencanakan kampanye kesadaran kesehatan dengan relawan dan materi cetak lokal. Di tengah jalan, tim mengetahui ada program kesehatan pemerintah yang menawarkan hibah untuk kampanye sejalan.</p>
+              <ol class="example-steps">
+                <li>Alih-alih mempertahankan rencana awal secara kaku, tim mengevaluasi dana hibah, aturan komunikasi, jadwal, dan potensi jangkauan secara menyeluruh.</li>
+                <li>Tim menyesuaikan rencana kampanye agar lolos syarat hibah, sambil tetap menjaga hasil kesehatan publik yang diinginkan.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE SIMULATOR: 7 DOMAIN -->
+          <div class="viz-panel">
+            <span class="label-uppercase">Simulasi Interaktif · Efek Sistem 7 Domain</span>
+            <h3>Apa yang Terjadi Jika Satu Bagian Berubah?</h3>
+            <p>Pilih salah satu keputusan di bawah ini untuk melihat bagaimana gelombang dampaknya merambat ke tujuh domain kinerja proyek:</p>
+
+            <div class="btn-row" role="group" aria-label="Pilih skenario perubahan proyek">
+              <button type="button" class="btn btn-pill-toggle is-active" id="hol-btn-schedule" onclick="selectHolistic('schedule')">Percepat Jadwal</button>
+              <button type="button" class="btn btn-pill-toggle" id="hol-btn-scope" onclick="selectHolistic('scope')">Tambah Fitur</button>
+              <button type="button" class="btn btn-pill-toggle" id="hol-btn-grant" onclick="selectHolistic('grant')">Ambil Peluang Hibah</button>
+            </div>
+
+            <svg id="holistic-diagram" class="viz-svg" viewBox="0 0 460 320" role="img" aria-label="Diagram jaringan hubungan tujuh domain kinerja proyek">
+              <!-- Lines from Center (230,160) to 7 domains -->
+              <line id="hol-line-gov" x1="230" y1="160" x2="230" y2="42" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-scope" x1="230" y1="160" x2="365" y2="78" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-sched" x1="230" y1="160" x2="385" y2="178" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-fin" x1="230" y1="160" x2="325" y2="268" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-stake" x1="230" y1="160" x2="135" y2="268" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-res" x1="230" y1="160" x2="75" y2="178" stroke="var(--outline-variant)" stroke-width="2.5"/>
+              <line id="hol-line-risk" x1="230" y1="160" x2="95" y2="78" stroke="var(--outline-variant)" stroke-width="2.5"/>
+
+              <!-- Center Node -->
+              <rect x="160" y="130" width="140" height="60" rx="16" fill="var(--on-surface)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="230" y="156" text-anchor="middle" class="svg-label" style="fill:var(--background);font-weight:600">KEPUTUSAN</text>
+              <text x="230" y="176" text-anchor="middle" class="svg-label-sm" style="fill:var(--mustard-wash)" id="hol-center-sub">Jadwal Cepat</text>
+
+              <!-- 7 Domain Nodes -->
+              <g id="hol-node-gov">
+                <rect x="165" y="16" width="130" height="36" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="230" y="39" text-anchor="middle" class="svg-label">Tata Kelola</text>
+              </g>
+              <g id="hol-node-scope">
+                <rect x="295" y="54" width="145" height="38" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="367" y="78" text-anchor="middle" class="svg-label">Lingkup &amp; Kualitas</text>
+              </g>
+              <g id="hol-node-sched">
+                <rect x="318" y="158" width="126" height="36" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="381" y="181" text-anchor="middle" class="svg-label">Jadwal</text>
+              </g>
+              <g id="hol-node-fin">
+                <rect x="258" y="252" width="130" height="36" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="323" y="275" text-anchor="middle" class="svg-label">Keuangan</text>
+              </g>
+              <g id="hol-node-stake">
+                <rect x="52" y="252" width="166" height="36" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="135" y="275" text-anchor="middle" class="svg-label">Pemangku Kepentingan</text>
+              </g>
+              <g id="hol-node-res">
+                <rect x="14" y="158" width="128" height="36" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="78" y="181" text-anchor="middle" class="svg-label">Sumber Daya</text>
+              </g>
+              <g id="hol-node-risk">
+                <rect x="28" y="54" width="124" height="38" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="90" y="78" text-anchor="middle" class="svg-label">Risiko</text>
+              </g>
+            </svg>
+
+            <div id="holistic-readout" class="viz-readout"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRINSIP 2 -->
+      <article class="principle-block reveal-item" id="prinsip-2">
+        <div class="prose-stack">
+          <span class="chip chip--orange">Langkah 02 dari 06</span>
+          <h2>2. Berfokus pada <span class="accent-word">Nilai</span></h2>
+          <p class="lead-line">Ukur keberhasilan proyek dari manfaat hasil (<em>outcome</em>) bagi pemangku kepentingan, bukan sekadar banyaknya keluaran (<em>output</em>) yang selesai dibuat.</p>
+        </div>
+
+        <div class="principle-split principle-split--reverse">
+          <!-- VISUAL DIAGRAM: OUTPUT VS OUTCOME -->
+          <div class="viz-panel viz-panel--alt">
+            <span class="label-uppercase">Visualisasi · Perangkap Output vs Fokus Nilai</span>
+            <h3>Lebih Banyak Fitur Belum Tentu Lebih Bernilai</h3>
+
+            <svg class="viz-svg" viewBox="0 0 460 250" role="img" aria-label="Grafik perbandingan pendekatan banyak fitur dengan fokus nilai pengguna">
+              <!-- Baseline -->
+              <line x1="30" y1="205" x2="430" y2="205" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Left Group: Banyak Fitur -->
+              <rect x="40" y="25" width="175" height="162" rx="14" fill="var(--orange-soft)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="127" y="48" text-anchor="middle" class="svg-label" style="font-weight:600">Fokus Output</text>
+              <text x="127" y="65" text-anchor="middle" class="svg-label-sm">20 Fitur &amp; Kustomisasi Rumit</text>
+              <!-- Bars -->
+              <rect x="65" y="138" width="50" height="49" rx="6" fill="var(--data-context)"/>
+              <text x="90" y="130" text-anchor="middle" class="svg-label-sm">Beban Kerja</text>
+              <rect x="135" y="152" width="50" height="35" rx="6" fill="var(--data-2)"/>
+              <text x="160" y="144" text-anchor="middle" class="svg-label" style="font-weight:600">Rendah</text>
+              <text x="160" y="226" text-anchor="middle" class="svg-label-sm">Adopsi Pengguna</text>
+
+              <!-- Right Group: Fokus Nilai -->
+              <rect x="245" y="25" width="175" height="162" rx="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="332" y="48" text-anchor="middle" class="svg-label" style="font-weight:600">Fokus Nilai (Outcome)</text>
+              <text x="332" y="65" text-anchor="middle" class="svg-label-sm">Antarmuka Sederhana + Pelatihan</text>
+              <!-- Bars -->
+              <rect x="270" y="148" width="50" height="39" rx="6" fill="var(--data-context)"/>
+              <text x="295" y="140" text-anchor="middle" class="svg-label-sm">Fitur Inti</text>
+              <rect x="340" y="84" width="50" height="103" rx="6" fill="var(--data-1)"/>
+              <text x="365" y="77" text-anchor="middle" class="svg-label" style="font-weight:600">Tinggi</text>
+              <text x="365" y="226" text-anchor="middle" class="svg-label-sm">Adopsi &amp; Manfaat</text>
+            </svg>
+
+            <p class="viz-caption">
+              Memangkas fitur bernilai rendah memberi ruang untuk berinvestasi pada kegunaan dan pendampingan—di situlah nilai sesungguhnya tercipta.
+            </p>
+          </div>
+
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Sebuah aplikasi atau gedung yang selesai dibangun tepat waktu belum otomatis bernilai jika tidak ada yang mau menggunakannya. Nilai bisa berbentuk finansial, efisiensi operasional, pencapaian strategis, manfaat sosial, atau kepuasan pengguna—dan harus dievaluasi sepanjang siklus hidup proyek, bukan hanya saat penutupan.
+            </p>
+            <ul class="bullet-list">
+              <li>Pastikan hasil akhir yang dituju jelas sebelum memoles fitur tambahan.</li>
+              <li>Tinjau ulang prioritas bila asumsi atau kebutuhan pemangku kepentingan berubah.</li>
+              <li>Hindari pekerjaan yang tidak perlu dan fitur berdaya guna lemah.</li>
+              <li>Uji setiap pilihan anggaran, jadwal, dan risiko terhadap nilai yang diharapkan.</li>
+            </ul>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Platform Teknologi Internal</span>
+              <p>Sebuah perusahaan meluncurkan platform digital internal. Awalnya tim berasumsi produk dengan daftar fitur paling banyak akan paling bernilai.</p>
+              <ol class="example-steps">
+                <li>Riset pengguna menunjukkan karyawan bekerja di lingkungan serba cepat dan justru menginginkan antarmuka ringkas dengan konfigurasi minimal.</li>
+                <li>Tim memangkas kustomisasi bernilai rendah dan mengalihkan upaya ke kemudahan pakai, panduan awal (<em>onboarding</em>), serta adopsi pengguna.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRINSIP 3 -->
+      <article class="principle-block reveal-item" id="prinsip-3">
+        <div class="prose-stack">
+          <span class="chip chip--teal">Langkah 03 dari 06</span>
+          <h2>3. Menanamkan Kualitas ke dalam Proses dan <span class="accent-word">Hasil</span></h2>
+          <p class="lead-line">Bangun kualitas sejak hari pertama di dalam cara tim bekerja maupun di dalam produknya—bukan baru memeriksanya di garis finis.</p>
+        </div>
+
+        <div class="principle-split">
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Menemukan cacat di akhir proyek ibarat baru mencicipi kue setelah gosong di oven: bahan terbuang, jadwal mundur, dan biaya perbaikan melonjak. Kualitas meliputi kinerja, keandalan, kesesuaian fungsi, efisiensi, kepatuhan, dan kepuasan pengguna.
+            </p>
+            <p>
+              Pelatihan, peninjauan sejawat, pengujian rutin, kriteria penerimaan yang jelas, serta umpan balik dini mencegah pengerjaan ulang (<em>rework</em>) yang mahal.
+            </p>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Ekspansi Logistik Grosir</span>
+              <p>Sebuah perusahaan logistik memperluas layanan pengiriman grosir ke wilayah baru. Awalnya tim mendefinisikan kualitas sebatas lolos regulasi pengiriman pemerintah.</p>
+              <ol class="example-steps">
+                <li>Analisis pemangku kepentingan mengungkap distributor besar ternyata menuntut standar pengemasan, penanganan, dan pengiriman yang jauh lebih ketat daripada aturan regulator.</li>
+                <li>Tim segera memperbarui kriteria penerimaan, pengujian, dan prosedur operasi sejak awal agar hasil akhir memenuhi ekspektasi pasar.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE QUALITY CURVE -->
+          <div class="viz-panel">
+            <span class="label-uppercase">Simulasi Interaktif · Waktu Deteksi Kualitas</span>
+            <h3>Periksa di Akhir vs Tanamkan Sejak Awal</h3>
+
+            <div class="btn-row" role="group" aria-label="Pilih pendekatan kualitas">
+              <button type="button" class="btn btn-pill-toggle is-active" id="qual-btn-early" onclick="selectQuality('early')">Tanamkan Sejak Awal</button>
+              <button type="button" class="btn btn-pill-toggle" id="qual-btn-late" onclick="selectQuality('late')">Inspeksi di Akhir Saja</button>
+            </div>
+
+            <svg id="quality-diagram" class="viz-svg" viewBox="0 0 460 240" role="img" aria-label="Kurva perbandingan biaya pengerjaan ulang antara kualitas sejak awal dan inspeksi akhir">
+              <!-- Gridlines -->
+              <line x1="48" y1="45" x2="430" y2="45" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="48" y1="95" x2="430" y2="95" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="48" y1="145" x2="430" y2="145" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Baseline -->
+              <line x1="48" y1="190" x2="430" y2="190" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Y-axis label -->
+              <text x="16" y="120" transform="rotate(-90 16 120)" text-anchor="middle" class="svg-label-sm">Risiko &amp; Biaya Rework</text>
+
+              <!-- X-axis labels -->
+              <text x="72" y="212" text-anchor="middle" class="svg-label-sm">Inisiasi</text>
+              <text x="180" y="212" text-anchor="middle" class="svg-label-sm">Perencanaan</text>
+              <text x="292" y="212" text-anchor="middle" class="svg-label-sm">Eksekusi</text>
+              <text x="400" y="212" text-anchor="middle" class="svg-label-sm">Penyerahan</text>
+
+              <!-- Late curve (Rework spike) -->
+              <path id="qual-path-late" d="M 72 175 L 180 168 L 292 140 L 400 38" fill="none" stroke="var(--data-2)" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Early curve (Controlled & steady) -->
+              <path id="qual-path-early" d="M 72 152 L 180 144 L 292 150 L 400 162" fill="none" stroke="var(--data-1)" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Direct Annotations -->
+              <text id="qual-tag-late" x="312" y="42" class="svg-label-sm" style="fill:var(--secondary);font-weight:600">Lonjakan Cacat &amp; Rework</text>
+              <text id="qual-tag-early" x="255" y="176" class="svg-label-sm" style="fill:var(--primary);font-weight:600">Umpan Balik Dini &amp; Stabil</text>
+            </svg>
+
+            <div id="quality-readout" class="viz-readout"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRINSIP 4 -->
+      <article class="principle-block reveal-item" id="prinsip-4">
+        <div class="prose-stack">
+          <span class="chip chip--orange">Langkah 04 dari 06</span>
+          <h2>4. Menjadi Pemimpin yang <span class="accent-word">Akuntabel</span></h2>
+          <p class="lead-line">Ambil tanggung jawab penuh atas tujuan, keputusan, dan konsekuensinya—sambil membangun kepercayaan dan membuka ruang kepemimpinan bersama.</p>
+        </div>
+
+        <div class="principle-split principle-split--reverse">
+          <!-- SVG ILLUSTRATION: CONTRACT AUTHORITY VS ACCOUNTABLE LEADERSHIP -->
+          <div class="viz-panel viz-panel--alt">
+            <span class="label-uppercase">Ilustrasi · Otoritas Jabatan vs Kepemimpinan Akuntabel</span>
+            <h3>Mengubah Konflik Menjadi Kepercayaan</h3>
+
+            <svg class="viz-svg" viewBox="0 0 460 250" role="img" aria-label="Perbandingan pemimpin yang hanya menekan kontrak dengan pemimpin akuntabel yang memfasilitasi kolaborasi vendor">
+              <!-- Top Panel: Otoritas Kaku -->
+              <rect x="16" y="16" width="428" height="96" rx="16" fill="var(--orange-soft)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="34" y="42" class="svg-label" style="font-weight:600">Hanya Mengandalkan Wewenang Kontrak</text>
+              <rect x="34" y="58" width="120" height="36" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="94" y="81" text-anchor="middle" class="svg-label-sm">Perintah Satu Arah</text>
+              <line x1="160" y1="76" x2="196" y2="76" stroke="var(--secondary)" stroke-width="2.5"/>
+              <rect x="200" y="58" width="110" height="36" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="255" y="81" text-anchor="middle" class="svg-label-sm">Konflik Terpendam</text>
+              <line x1="316" y1="76" x2="342" y2="76" stroke="var(--secondary)" stroke-width="2.5"/>
+              <rect x="346" y="58" width="82" height="36" rx="10" fill="var(--secondary)"/>
+              <text x="387" y="81" text-anchor="middle" class="svg-label-sm" style="fill:var(--on-primary)">Kinerja Turun</text>
+
+              <!-- Bottom Panel: Pemimpin Akuntabel -->
+              <rect x="16" y="132" width="428" height="102" rx="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="34" y="158" class="svg-label" style="font-weight:600">Kepemimpinan Akuntabel &amp; Kolaboratif</text>
+              <rect x="34" y="176" width="120" height="38" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="94" y="200" text-anchor="middle" class="svg-label-sm">Dialog Akar Masalah</text>
+              <line x1="160" y1="195" x2="196" y2="195" stroke="var(--primary)" stroke-width="2.5"/>
+              <rect x="200" y="176" width="110" height="38" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="255" y="200" text-anchor="middle" class="svg-label-sm">Rotasi Shift Adil</text>
+              <line x1="316" y1="195" x2="342" y2="195" stroke="var(--primary)" stroke-width="2.5"/>
+              <rect x="346" y="176" width="82" height="38" rx="10" fill="var(--primary)"/>
+              <text x="387" y="200" text-anchor="middle" class="svg-label-sm" style="fill:var(--on-primary)">Kepercayaan Kuat</text>
+            </svg>
+
+            <p class="viz-caption">
+              Wewenang formal hanya memberi hak memerintah; akuntabilitas dan kecerdasan emosional-lah yang menggerakkan orang lintas organisasi secara sukarela.
+            </p>
+          </div>
+
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Proyek kerap melibatkan lintas departemen, vendor luar, dan beragam disiplin ilmu yang tidak semuanya berada di bawah garis komando formal Anda. Karena itu, kepemimpinan proyek membutuhkan integritas, keadilan, kesadaran diri, kerendahan hati, dan kemampuan beradaptasi.
+            </p>
+            <ul class="bullet-list">
+              <li>Berani menghadapi keputusan sulit dan menjelaskannya secara transparan.</li>
+              <li>Bertanggung jawab atas konsekuensi keputusan tanpa mengorbankan standar etika.</li>
+              <li>Menghilangkan hambatan agar spesialis lain dapat memimpin saat keahlian mereka paling dibutuhkan (<em>shared leadership</em>).</li>
+            </ul>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Infrastruktur Publik Multivendor</span>
+              <p>Pada proyek infrastruktur publik, beberapa vendor bekerja di bawah pengawas berbeda. Perselisihan soal rotasi shift membuat produktivitas menurun.</p>
+              <ol class="example-steps">
+                <li>Alih-alih hanya menekan kontrak, pemimpin proyek mempertemukan tim-tim vendor yang terdampak untuk menelisik sumber masalah.</li>
+                <li>Semua pihak menyepakati jadwal rotasi baru yang menjaga target operasional sekaligus menghormati kebutuhan tenaga kerja.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRINSIP 5 -->
+      <article class="principle-block reveal-item" id="prinsip-5">
+        <div class="prose-stack">
+          <span class="chip chip--teal">Langkah 05 dari 06</span>
+          <h2>5. Mengintegrasikan Keberlanjutan di Seluruh <span class="accent-word">Area</span> Proyek</h2>
+          <p class="lead-line">Penuhi kebutuhan proyek hari ini tanpa mengabaikan dampak ekonomi, sosial, dan lingkungan yang akan memengaruhi masa depan.</p>
+        </div>
+
+        <div class="principle-split">
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Keberlanjutan bukan sekadar daftar periksa humas di akhir proyek. Prinsip ini harus masuk sejak penyusunan kasus bisnis, piagam proyek, ruang lingkup, kontrak, pengelolaan risiko, hingga ukuran kinerja.
+            </p>
+            <p>
+              Terkadang pilihan berkelanjutan membutuhkan biaya awal sedikit lebih tinggi, namun menekan ancaman jangka panjang, limbah, dan biaya siklus hidup jauh lebih besar.
+            </p>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Pemilihan Material Konstruksi Perkotaan</span>
+              <p>Sebuah tim konstruksi harus memilih material untuk fasilitas besar di kawasan urban. Opsi termurah memenuhi syarat teknis minimal, tetapi berdampak besar terhadap limbah dan lingkungan jangka panjang.</p>
+              <ol class="example-steps">
+                <li>Tim menilai beton daur ulang, material bersumber etis, daya tahan, ketersediaan lokal, dampak kesehatan, dan biaya siklus hidup.</li>
+                <li>Solusi terpilih menyeimbangkan keekonomian proyek dengan kinerja lingkungan dan harapan masyarakat sekitar.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- SVG ILLUSTRATION: TRIPLE BOTTOM LINE BALANCE -->
+          <div class="viz-panel">
+            <span class="label-uppercase">Ilustrasi · Keseimbangan Tiga Pilar Keberlanjutan</span>
+            <h3>Ekonomi, Sosial, dan Lingkungan dalam Satu Siklus</h3>
+
+            <svg class="viz-svg" viewBox="0 0 460 250" role="img" aria-label="Ilustrasi keseimbangan tiga pilar keberlanjutan yaitu manusia, kemakmuran ekonomi, dan planet">
+              <!-- Foundation Bar -->
+              <rect x="30" y="198" width="400" height="32" rx="16" fill="var(--on-surface)"/>
+              <text x="230" y="219" text-anchor="middle" class="svg-label" style="fill:var(--background);font-weight:500">Siklus Hidup Proyek &amp; Manajemen Risiko Proaktif</text>
+
+              <!-- Center Fulcrum Triangle -->
+              <polygon points="230,148 205,198 255,198" fill="var(--primary)"/>
+              <!-- Balance Beam -->
+              <rect x="52" y="136" width="356" height="12" rx="6" fill="var(--outline)"/>
+
+              <!-- Pillar 1: Manusia / Sosial -->
+              <rect x="36" y="42" width="118" height="86" rx="16" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="95" y="72" text-anchor="middle" class="svg-label" style="font-weight:600">Manusia</text>
+              <text x="95" y="92" text-anchor="middle" class="svg-label-sm">Kesehatan &amp;</text>
+              <text x="95" y="108" text-anchor="middle" class="svg-label-sm">Dampak Komunitas</text>
+
+              <!-- Pillar 2: Kemakmuran Ekonomi -->
+              <rect x="171" y="24" width="118" height="104" rx="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="230" y="56" text-anchor="middle" class="svg-label" style="font-weight:600">Kemakmuran</text>
+              <text x="230" y="78" text-anchor="middle" class="svg-label-sm">Biaya Siklus Hidup</text>
+              <text x="230" y="94" text-anchor="middle" class="svg-label-sm">&amp; Daya Tahan</text>
+              <text x="230" y="110" text-anchor="middle" class="svg-label-sm">Ekonomi</text>
+
+              <!-- Pillar 3: Planet / Lingkungan -->
+              <rect x="306" y="42" width="118" height="86" rx="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="365" y="72" text-anchor="middle" class="svg-label" style="font-weight:600">Planet</text>
+              <text x="365" y="92" text-anchor="middle" class="svg-label-sm">Material Daur Ulang</text>
+              <text x="365" y="108" text-anchor="middle" class="svg-label-sm">&amp; Minim Limbah</text>
+            </svg>
+
+            <p class="viz-caption">
+              Mengintegrasikan keberlanjutan memperluas arti sukses proyek: dari sekadar selesai dibangun menjadi nilai bertanggung jawab yang bertahan melampaui penutupan proyek.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRINSIP 6 -->
+      <article class="principle-block reveal-item" id="prinsip-6">
+        <div class="prose-stack">
+          <span class="chip chip--orange">Langkah 06 dari 06</span>
+          <h2>6. Membangun Budaya yang <span class="accent-word">Berdaya</span></h2>
+          <p class="lead-line">Ciptakan lingkungan kerja berbasis rasa saling percaya, kejelasan peran, kesepakatan tim, dan wewenang pengambilan keputusan yang tepat.</p>
+        </div>
+
+        <div class="principle-split principle-split--reverse">
+          <!-- INTERACTIVE DECISION PATH SIMULATOR -->
+          <div class="viz-panel viz-panel--alt">
+            <span class="label-uppercase">Simulasi Interaktif · Jalur Keputusan Tim Global</span>
+            <h3>Sentralisasi Penuh vs Budaya Berdaya</h3>
+
+            <div class="btn-row" role="group" aria-label="Pilih model pengambilan keputusan">
+              <button type="button" class="btn btn-pill-toggle is-active" id="cul-btn-empowered" onclick="selectCulture('empowered')">Budaya Berdaya (Batas Jelas)</button>
+              <button type="button" class="btn btn-pill-toggle" id="cul-btn-central" onclick="selectCulture('central')">Tersentralisasi Penuh</button>
+            </div>
+
+            <svg id="culture-diagram" class="viz-svg" viewBox="0 0 460 245" role="img" aria-label="Perbandingan alur keputusan tersentralisasi dengan budaya tim yang berdaya">
+              <!-- Team nodes left -->
+              <rect x="20" y="24" width="120" height="44" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="80" y="45" text-anchor="middle" class="svg-label-sm">Zona Waktu A</text>
+              <text x="80" y="60" text-anchor="middle" class="svg-label" style="font-weight:600">Isu Teknis Rutin</text>
+
+              <rect x="20" y="96" width="120" height="44" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="80" y="117" text-anchor="middle" class="svg-label-sm">Zona Waktu B</text>
+              <text x="80" y="132" text-anchor="middle" class="svg-label" style="font-weight:600">Isu Integrasi</text>
+
+              <rect x="20" y="168" width="120" height="44" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="80" y="189" text-anchor="middle" class="svg-label-sm">Zona Waktu C</text>
+              <text x="80" y="204" text-anchor="middle" class="svg-label" style="font-weight:600">Isu Strategis</text>
+
+              <!-- Middle Boundary -->
+              <rect id="cul-mid-1" x="180" y="24" width="125" height="44" rx="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text id="cul-mid-1-txt" x="242" y="51" text-anchor="middle" class="svg-label-sm" style="font-weight:600">Spesialis Berwenang</text>
+
+              <rect id="cul-mid-2" x="180" y="96" width="125" height="44" rx="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text id="cul-mid-2-txt" x="242" y="123" text-anchor="middle" class="svg-label-sm" style="font-weight:600">Disepakati Tim</text>
+
+              <!-- PM / Outcome Right -->
+              <rect id="cul-pm-box" x="335" y="156" width="108" height="68" rx="16" fill="var(--on-surface)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="389" y="186" text-anchor="middle" class="svg-label" style="fill:var(--background);font-weight:600">Manajer</text>
+              <text x="389" y="204" text-anchor="middle" class="svg-label-sm" style="fill:var(--mustard-wash)" id="cul-pm-sub">Fokus Strategis</text>
+
+              <!-- Resolved Badges -->
+              <rect id="cul-res-1" x="335" y="24" width="108" height="44" rx="22" fill="var(--primary)"/>
+              <text id="cul-res-1-txt" x="389" y="51" text-anchor="middle" class="svg-label-sm" style="fill:var(--on-primary);font-weight:600">Selesai Cepat</text>
+
+              <rect id="cul-res-2" x="335" y="96" width="108" height="44" rx="22" fill="var(--primary)"/>
+              <text id="cul-res-2-txt" x="389" y="123" text-anchor="middle" class="svg-label-sm" style="fill:var(--on-primary);font-weight:600">Selesai Cepat</text>
+
+              <!-- Arrows -->
+              <line id="cul-arr-1" x1="140" y1="46" x2="180" y2="46" stroke="var(--primary)" stroke-width="2.5"/>
+              <line id="cul-arr-1b" x1="305" y1="46" x2="335" y2="46" stroke="var(--primary)" stroke-width="2.5"/>
+              <line id="cul-arr-2" x1="140" y1="118" x2="180" y2="118" stroke="var(--primary)" stroke-width="2.5"/>
+              <line id="cul-arr-2b" x1="305" y1="118" x2="335" y2="118" stroke="var(--primary)" stroke-width="2.5"/>
+              <line id="cul-arr-3" x1="140" y1="190" x2="335" y2="190" stroke="var(--outline)" stroke-width="2.5"/>
+            </svg>
+
+            <div id="culture-readout" class="viz-readout"></div>
+          </div>
+
+          <div class="prose-stack">
+            <p>
+              <strong>Penjelasan Guru:</strong> Memberdayakan tim <em>bukan</em> berarti meniadakan struktur atau membiarkan orang bekerja semaunya. Pemberdayaan berarti memberi kejelasan peran, batas wewenang, serta rasa aman untuk mengangkat masalah lebih dini tanpa harus selalu menunggu izin atasan untuk urusan rutin.
+            </p>
+            <p>
+              Keterlibatan pemangku kepentingan yang terstruktur juga menjadi bagian dari budaya ini—terutama ketika proyek melibatkan banyak organisasi, budaya kerja, maupun zona waktu yang berbeda.
+            </p>
+
+            <div class="example-box">
+              <span class="label-uppercase">Kisah Nyata · Proyek Digital Lintas Zona Waktu</span>
+              <p>Sebuah proyek digital global melibatkan tim dan pemangku kepentingan di beberapa negara. Awalnya semua keputusan dipusatkan sehingga masalah rutin tersendat menunggu manajer proyek daring.</p>
+              <ol class="example-steps">
+                <li>Tim menyusun kesepakatan kerja, memperjelas peran, menetapkan ambang eskalasi, dan memberi wewenang kepada spesialis untuk menuntaskan kategori masalah tertentu.</li>
+                <li>Sesi kolaborasi virtual berkala membantu tim mendeteksi hambatan sebelum masalah membesar.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- BAB 4: PENERAPAN DI PROYEK NYATA -->
+    <section id="penerapan" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="label-uppercase">Bab 04 · Dari Teori ke Meja Kerja</span>
+        <h2>Menerapkan Prinsip di Waterfall, Agile, dan <span class="accent-word">Proyek</span> Nyata</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Murid saya sering bertanya: <em>"Bu/Pak, kalau tim kami memakai metode Agile, apakah prinsipnya berbeda dengan tim konstruksi yang memakai Waterfall?"</em> Jawabannya: <strong>prinsip dasarnya sama</strong>, hanya mekanisme pelaksanaannya yang disesuaikan (<em>tailoring</em>) dengan konteks proyek.
+        </p>
+      </div>
+
+      <div class="leaf-grid-asymmetric">
+        <div class="leaf">
+          <span class="chip chip--teal">Pendekatan Prediktif (Waterfall)</span>
+          <h3>Terstruktur di Awal, Verifikasi Bertahap</h3>
+          <p><strong>Prinsip Kualitas:</strong> Diterapkan lewat spesifikasi rinci, tinjauan dokumen formal, dan titik verifikasi terencana sebelum fase bergeser.</p>
+          <p><strong>Prinsip Nilai:</strong> Divalidasi pada gerbang tata kelola (<em>governance gates</em>) dan persetujuan tahapan utama.</p>
+        </div>
+        <div class="leaf">
+          <span class="chip chip--orange">Pendekatan Adaptif (Agile)</span>
+          <h3>Iteratif, Cepat, dan Umpan Balik Rutin</h3>
+          <p><strong>Prinsip Kualitas:</strong> Diterapkan lewat <em>Definition of Done</em>, pengujian otomatis/berkala, dan penerimaan inkremental tiap iterasi.</p>
+          <p><strong>Prinsip Nilai:</strong> Divalidasi lewat umpan balik pengguna yang sering dan penataan ulang prioritas backlog.</p>
+        </div>
+      </div>
+
+      <div class="prose-stack">
+        <h3>Checklist Saku: 7 Langkah Menyaring Keputusan Proyek</h3>
+        <p>
+          Jadikan prinsip sebagai "saringan keputusan" dari fase inisiasi hingga penutupan proyek. Anda bisa menandai langkah mana yang sudah biasa Anda terapkan saat berlatih memimpin proyek:
+        </p>
+      </div>
+
+      <div class="viz-panel viz-panel--alt">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+          <div>
+            <span class="label-uppercase">Progres Refleksi Pribadi</span>
+            <h3 id="checklist-status-text">0 dari 7 langkah penyaring keputusan ditandai</h3>
+          </div>
+          <button type="button" class="btn btn-tertiary" id="btn-reset-checklist" onclick="resetChecklist(this)">Atur Ulang</button>
+        </div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="checklist-progress-bar"></div>
+        </div>
+        <div class="checklist-grid" id="checklist-container"></div>
+      </div>
+
+      <div class="prose-stack">
+        <h3>Hati-Hati! Enam Kesalahan Umum Saat Menerapkan Prinsip</h3>
+        <p>Kesalahan paling sering adalah memperlakukan prinsip sekadar slogan pajangan dinding, bukan pengubah cara tim menimbang pilihan nyata:</p>
+      </div>
+
+      <div class="leaf-grid">
+        <div class="leaf--cream">
+          <span class="label-uppercase">Jebakan 01</span>
+          <h3>Menganggap Prinsip Sebagai Daftar Centang</h3>
+          <p>Mengklaim patuh di atas kertas tanpa mengubah kualitas keputusan atau perilaku tim.</p>
+        </div>
+        <div class="leaf--sand">
+          <span class="label-uppercase">Jebakan 02</span>
+          <h3>Mengoptimalkan Satu Domain Saja</h3>
+          <p>Memangkas waktu secara paksa hingga menciptakan lonjakan biaya, cacat kualitas, dan kelelahan tim.</p>
+        </div>
+        <div class="leaf--cream">
+          <span class="label-uppercase">Jebakan 03</span>
+          <h3>Menyamakan Output dengan Nilai</h3>
+          <p>Merayakan selesainya seluruh fitur padahal hasil nyatanya tidak dipakai pemangku kepentingan.</p>
+        </div>
+        <div class="leaf--sand">
+          <span class="label-uppercase">Jebakan 04</span>
+          <h3>Baru Memeriksa Kualitas di Akhir</h3>
+          <p>Menunda pengujian sampai akhir hanya memperbesar pemborosan, keterlambatan, dan pengerjaan ulang.</p>
+        </div>
+        <div class="leaf--cream">
+          <span class="label-uppercase">Jebakan 05</span>
+          <h3>Menyamakan Kepemimpinan dengan Wewenang</h3>
+          <p>Jabatan formal semata tidak otomatis melahirkan kepercayaan, pengaruh, maupun akuntabilitas.</p>
+        </div>
+        <div class="leaf--sand">
+          <span class="label-uppercase">Jebakan 06</span>
+          <h3>Memberdayakan Tanpa Kejelasan Batas</h3>
+          <p>Mendelegasikan wewenang tanpa kejelasan peran dan batas eskalasi justru memicu kebingungan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 5: KLINIK KEPUTUSAN & FAQ -->
+    <section id="klinik-keputusan" class="lesson-section reveal-item">
+      <div class="section-header">
+        <span class="label-uppercase">Bab 05 · Latihan Praktik Interaktif</span>
+        <h2>Klinik Keputusan: Uji <span class="accent-word">Naluri</span> Manajer Proyek Anda</h2>
+        <p>Sekarang giliran Anda mengambil keputusan. Pilih langkah terbaik pada 4 studi kasus di bawah ini, lalu baca umpan balik langsung dari guru.</p>
+      </div>
+
+      <div class="viz-panel" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+        <div>
+          <span class="label-uppercase">Skor Pemahaman Skenario</span>
+          <div class="figure-value" id="quiz-score-display">0 / 4</div>
+        </div>
+        <button type="button" class="btn btn-tertiary" id="btn-reset-quiz" onclick="resetQuiz(this)">Ulangi Semua Skenario</button>
+      </div>
+
+      <div id="quiz-container" class="prose-stack" style="gap:var(--space-lg);max-width:none;"></div>
+
+      <div class="prose-stack" style="margin-top:var(--space-lg);">
+        <h3>Pertanyaan yang Sering Diajukan (FAQ)</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Apa yang dimaksud dengan prinsip manajemen proyek? <span>+</span></summary>
+            <p class="faq-answer">Prinsip manajemen proyek adalah pedoman dasar bagi perilaku profesional, penilaian, dan pengambilan keputusan. Alih-alih menjadi prosedur kaku, prinsip membantu tim membaca situasi, menimbang kompromi, dan memilih tindakan yang tepat.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apa saja 6 prinsip manajemen proyek dalam PMBOK 8? <span>+</span></summary>
+            <p class="faq-answer">Keenam prinsip tersebut adalah: Mengadopsi Pandangan Holistik; Berfokus pada Nilai; Menanamkan Kualitas ke dalam Proses dan Hasil; Menjadi Pemimpin yang Akuntabel; Mengintegrasikan Keberlanjutan di Seluruh Area Proyek; serta Membangun Budaya yang Berdaya.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apa perbedaan prinsip dan proses manajemen proyek? <span>+</span></summary>
+            <p class="faq-answer">Prinsip menuntun cara berpikir dan penilaian, sedangkan proses mengatur rangkaian aktivitas manajemen yang terkait. Prinsip membantu memastikan bahwa aktivitas proses dan hasilnya tetap relevan dengan konteks proyek.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah prinsip proyek Agile dan tradisional sama? <span>+</span></summary>
+            <p class="faq-answer">Ya, enam prinsip intinya berlaku untuk proyek prediktif, adaptif (Agile), maupun hibrida. Cara penerapannya yang menyesuaikan konteks—misalnya gerbang kualitas formal di proyek tradisional versus pengujian dan umpan balik berulang di proyek Agile.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mengapa ada literatur yang menyebut 12 prinsip alih-alih 6? <span>+</span></summary>
+            <p class="faq-answer"><em>PMBOK Guide</em> Edisi ke-7 mengidentifikasi 12 prinsip, sedangkan Edisi ke-8 memadatkannya menjadi 6 prinsip inti yang berpasangan dengan 7 domain kinerja. Perhatikan selalu edisi rujukan saat membandingkan kerangka kerja.</p>
+          </details>
+        </div>
+      </div>
+
+      <blockquote class="quote-editorial">
+        “Praktisi terkuat tidak memilih antara prinsip atau mekanisme kerja—mereka menggunakan prinsip agar setiap mekanisme kerja memiliki tujuan yang bermakna.”
+      </blockquote>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Sumber &amp; Landasan Materi</strong>
+      <span>Disusun untuk pembelajaran mandiri berbahasa Indonesia berdasarkan panduan <em>6 Basic Project Management Principles for Best Practices</em> (Academy for International Modern Studies / AIMS) serta kerangka prinsip dan domain kinerja <em>PMBOK Guide</em> Edisi ke-8.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Data strings using template literals for defensive JS
+    var MINDSET_DATA = {
+      all: {
+        title: `Peta Lengkap:`,
+        body: `Ketiga pola pikir bekerja serempak. Klik tombol di atas untuk melihat bagaimana masing-masing pola pikir menyalakan dua prinsip inti yang saling melengkapi.`
+      },
+      proaktif: {
+        title: `1. Pola Pikir Proaktif:`,
+        body: `Tim mengantisipasi risiko sebelum meledak, memakai cara pandang sistemik, dan merancang kriteria kualitas sejak hari pertama. Menghubungkan Prinsip 01 (Pandangan Holistik) dan Prinsip 03 (Kualitas Terpadu).`
+      },
+      ownership: {
+        title: `2. Pola Pikir Kepemilikan (Ownership):`,
+        body: `Pemimpin dan anggota tim sama-sama berani memikul tanggung jawab atas keputusan sekaligus menciptakan ruang aman agar orang lain ikut berkontribusi. Menghubungkan Prinsip 04 (Pemimpin Akuntabel) dan Prinsip 06 (Budaya Berdaya).`
+      },
+      nilai: {
+        title: `3. Pola Pikir Berbasis Nilai (Value-Driven):`,
+        body: `Setiap keputusan anggaran, jadwal, dan material tetap lurus pada manfaat yang ingin dicapai serta dampak jangka panjang bagi manusia, ekonomi, dan lingkungan. Menghubungkan Prinsip 02 (Fokus Nilai) dan Prinsip 05 (Keberlanjutan).`
+      }
+    };
+
+    var HOLISTIC_DATA = {
+      schedule: {
+        center: `Jadwal Cepat`,
+        active: [`sched`, `fin`, `res`, `risk`, `scope`],
+        title: `Efek Domino Mempercepat Jadwal:`,
+        body: `Memadatkan jadwal kerja tidak pernah berdiri sendiri. Keuangan terpengaruh (biaya lembur/tambahan tenaga), Sumber Daya tertekan, Risiko cacat meningkat, dan Ruang Lingkup & Kualitas harus dijaga ketat agar tidak dikorbankan.`
+      },
+      scope: {
+        center: `Tambah Fitur`,
+        active: [`scope`, `sched`, `fin`, `stake`, `risk`],
+        title: `Efek Domino Menambah Fitur di Tengah Jalan:`,
+        body: `Menambah fitur memengaruhi Ruang Lingkup, langsung menarik mundur Jadwal, menambah beban Keuangan, mengubah ekspektasi Pemangku Kepentingan, dan memunculkan Risiko integrasi baru.`
+      },
+      grant: {
+        center: `Peluang Hibah`,
+        active: [`gov`, `fin`, `stake`, `sched`, `scope`],
+        title: `Kasus Nyata · Peluang Hibah Kampanye Kesehatan:`,
+        body: `Ketika ada peluang hibah pemerintah, tim mengevaluasi Tata Kelola (aturan komunikasi hibah), Keuangan (dana baru), Jadwal, Ruang Lingkup, dan Pemangku Kepentingan bersama-sama—lalu beradaptasi demi dampak kesehatan publik yang jauh lebih luas.`
+      }
+    };
+
+    var QUALITY_DATA = {
+      early: {
+        title: `Kualitas Ditanamkan Sejak Awal:`,
+        body: `Dengan menyepakati kriteria penerimaan lebih dini (seperti menyesuaikan standar pengemasan distributor sejak awal) dan pengujian berkala, risiko pengerjaan ulang tetap datar dan biaya tetap terkendali hingga penyerahan.`
+      },
+      late: {
+        title: `Hanya Mengandalkan Inspeksi Akhir:`,
+        body: `Kesalahan desain atau ketidakcocokan ekspektasi pemangku kepentingan baru ketahuan di ujung proyek. Biaya pengerjaan ulang, pemborosan bahan, dan keterlambatan penyerahan melonjak tajam.`
+      }
+    };
+
+    var CULTURE_DATA = {
+      empowered: {
+        title: `Budaya Berdaya dengan Batas Wewenang Jelas:`,
+        body: `Spesialis di zona waktu berbeda memiliki kesepakatan kerja dan ambang eskalasi yang disepakati. Isu rutin dan teknis tuntas seketika di lapangan, sementara Manajer Proyek dapat memusatkan perhatian pada keputusan strategis.`
+      },
+      central: {
+        title: `Pola Tersentralisasi Penuh (Jebakan Umum):`,
+        body: `Semua persoalan rutin maupun teknis harus menunggu persetujuan satu orang di pusat. Antrean menumpuk, tim lintas negara kehilangan momentum, dan manajer proyek kewalahan mengurus hal kecil.`
+      }
+    };
+
+    var CHECKLIST_STEPS = [
+      { id: 1, title: `1. Pastikan nilai yang ingin dicapai`, desc: `Definisikan manfaat hasil (outcome) proyek dan siapa yang akan merasakannya.` },
+      { id: 2, title: `2. Petakan sistem proyek`, desc: `Kenali pemangku kepentingan utama, ketergantungan antartugas, batasan, dan dampak eksternal.` },
+      { id: 3, title: `3. Tetapkan kualitas sejak dini`, desc: `Sepakati kriteria penerimaan dan mekanisme umpan balik sebelum cacat menjadi mahal.` },
+      { id: 4, title: `4. Bangun akuntabilitas dan pemberdayaan bersamaan`, desc: `Perjelas siapa pemilik keputusan, wewenang yang didelegasikan, dan batas eskalasinya.` },
+      { id: 5, title: `5. Masukkan keberlanjutan ke keputusan rutin`, desc: `Tinjau dampak ekonomi, sosial, dan lingkungan di mana hal tersebut relevan.` },
+      { id: 6, title: `6. Tinjau perubahan lintas tujuh domain`, desc: `Sebelum menyetujui perubahan besar, cek dampaknya pada tata kelola, lingkup, jadwal, biaya, pemangku kepentingan, sumber daya, dan risiko.` },
+      { id: 7, title: `7. Beradaptasi tanpa melepas prinsip`, desc: `Ubah rencana atau alat kerja saat bukti baru muncul, sambil tetap menjaga keenam prinsip.` }
+    ];
+
+    var QUIZ_SCENARIOS = [
+      {
+        id: `q1`,
+        label: `Skenario 01 · Tekanan Jadwal`,
+        question: `Klien meminta tanggal peluncuran proyek dimajukan 3 minggu. Sebagai manajer proyek yang memegang prinsip dasar, apa langkah pertama terbaik Anda?`,
+        options: [
+          `Langsung menyetujui agar klien senang, lalu menyuruh tim lembur tanpa membahas ulang ruang lingkup.`,
+          `Mengevaluasi dampak percepatan tersebut terhadap biaya, kualitas, risiko, kapasitas tim, dan nilai proyek bersama pemangku kepentingan.`,
+          `Menolak mentah-mentah dengan alasan kontrak awal tidak boleh disentuh.`
+        ],
+        correct: 1,
+        explanation: `Tepat sekali! Ini menerapkan Prinsip 1 (Pandangan Holistik) dan Prinsip 4 (Kepemimpinan Akuntabel): keputusan jadwal selalu terhubung dengan biaya, risiko, kualitas, dan tim, serta perlu dikomunikasikan secara transparan.`
+      },
+      {
+        id: `q2`,
+        label: `Skenario 02 · Prioritas Fitur Platform`,
+        question: `Tim pengembang bersemangat menambahkan 10 fitur kustomisasi canggih, padahal riset menunjukkan pengguna hanya butuh alur kerja cepat dan sederhana. Apa keputusan Anda?`,
+        options: [
+          `Tetap membangun ke-10 fitur agar proyek terlihat lengkap dan mengesankan secara teknis.`,
+          `Memangkas kustomisasi bernilai rendah dan mengalihkan sumber daya pada kemudahan pakai serta pendampingan pengguna.`,
+          `Menunda proyek sampai seluruh pengguna setuju memakai ke-10 fitur tersebut.`
+        ],
+        correct: 1,
+        explanation: `Benar! Prinsip 2 (Berfokus pada Nilai) mengingatkan bahwa banyak fitur (output) tidak otomatis menghasilkan manfaat (outcome). Adopsi pengguna lebih berharga daripada tumpukan fitur yang jarang dipakai.`
+      },
+      {
+        id: `q3`,
+        label: `Skenario 03 · Standar Kualitas Pengiriman`,
+        question: `Dalam ekspansi layanan logistik, prosedur Anda sudah lolos aturan minimum pemerintah, namun distributor utama menuntut standar pengemasan lebih tinggi. Apa tindakan Anda?`,
+        options: [
+          `Menggunakan standar minimum pemerintah karena secara hukum sudah aman, lalu menunggu komplain bila ada.`,
+          `Memperbarui kriteria penerimaan, pengujian, dan prosedur operasi sejak awal agar sesuai kebutuhan nyata distributor.`,
+          `Menyerahkan pemeriksaan kemasan sepenuhnya ke bagian gudang di hari pengiriman terakhir.`
+        ],
+        correct: 1,
+        explanation: `Luar biasa! Sesuai Prinsip 3 (Menanamkan Kualitas Sejak Awal), kualitas berarti memenuhi ekspektasi kelayakan pakai pemangku kepentingan sejak proses berjalan, bukan sekadar lolos regulasi minimal atau inspeksi di ujung.`
+      },
+      {
+        id: `q4`,
+        label: `Skenario 04 · Tim Terhambat Zona Waktu`,
+        question: `Tim lintas negara sering terhenti pekerjaannya karena masalah teknis kecil selalu harus menunggu persetujuan Anda di zona waktu berbeda. Bagaimana Anda mengatasinya?`,
+        options: [
+          `Menyusun kesepakatan kerja, memperjelas peran, dan memberi wewenang kepada spesialis untuk memutus masalah rutin sesuai batas eskalasi.`,
+          `Meminta seluruh anggota tim bekerja mengikuti jam kantor pusat agar semua tetap tersentralisasi.`,
+          `Menghapus seluruh aturan dan membebaskan setiap anggota mengambil keputusan anggaran tanpa batas.`
+        ],
+        correct: 0,
+        explanation: `Tepat! Prinsip 6 (Membangun Budaya yang Berdaya) bukan berarti tanpa aturan—melainkan memberi kejelasan peran, kepercayaan, dan batas eskalasi agar tim bergerak cepat sekaligus tetap akuntabel.`
+      }
+    ];
+
+    var appState = {
+      mindset: `all`,
+      holistic: `schedule`,
+      quality: `early`,
+      culture: `empowered`,
+      checkedSteps: [],
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function selectMindset(key) {
+      if (!MINDSET_DATA[key]) return;
+      appState.mindset = key;
+
+      var keys = [`all`, `proaktif`, `ownership`, `nilai`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`btn-mindset-` + keys[i]);
+        if (btn) {
+          btn.classList.toggle(`is-active`, keys[i] === key);
+        }
+      }
+
+      var map = {
+        proaktif: { nodes: [`m-proaktif`, `p1`, `p3`], paths: [`p1`, `p3`] },
+        ownership: { nodes: [`m-ownership`, `p4`, `p6`], paths: [`p4`, `p6`] },
+        nilai: { nodes: [`m-nilai`, `p2`, `p5`], paths: [`p2`, `p5`] }
+      };
+
+      var allNodes = [`m-proaktif`, `m-ownership`, `m-nilai`, `p1`, `p2`, `p3`, `p4`, `p5`, `p6`];
+      var allPaths = [`p1`, `p2`, `p3`, `p4`, `p5`, `p6`];
+
+      for (var n = 0; n < allNodes.length; n++) {
+        var nodeEl = document.getElementById(`node-` + allNodes[n]);
+        if (nodeEl) {
+          var isOn = key === `all` || (map[key] && map[key].nodes.indexOf(allNodes[n]) !== -1);
+          nodeEl.style.opacity = isOn ? `1` : `0.26`;
+        }
+      }
+
+      for (var p = 0; p < allPaths.length; p++) {
+        var pathEl = document.getElementById(`path-` + allPaths[p]);
+        if (pathEl) {
+          var pathOn = key === `all` || (map[key] && map[key].paths.indexOf(allPaths[p]) !== -1);
+          pathEl.style.opacity = pathOn ? `1` : `0.15`;
+          pathEl.setAttribute(`stroke-width`, pathOn && key !== `all` ? `4.5` : `3`);
+        }
+      }
+
+      var readout = document.getElementById(`mindset-readout`);
+      if (readout) {
+        readout.innerHTML = `<strong>` + MINDSET_DATA[key].title + `</strong> ` + MINDSET_DATA[key].body;
+      }
+      persistState();
+    }
+
+    function selectHolistic(key) {
+      if (!HOLISTIC_DATA[key]) return;
+      appState.holistic = key;
+
+      var keys = [`schedule`, `scope`, `grant`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`hol-btn-` + keys[i]);
+        if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+      }
+
+      var centerSub = document.getElementById(`hol-center-sub`);
+      if (centerSub) centerSub.textContent = HOLISTIC_DATA[key].center;
+
+      var domains = [`gov`, `scope`, `sched`, `fin`, `stake`, `res`, `risk`];
+      var activeList = HOLISTIC_DATA[key].active;
+
+      for (var d = 0; d < domains.length; d++) {
+        var dom = domains[d];
+        var isActive = activeList.indexOf(dom) !== -1;
+        var lineEl = document.getElementById(`hol-line-` + dom);
+        var nodeGroup = document.getElementById(`hol-node-` + dom);
+
+        if (lineEl) {
+          lineEl.setAttribute(`stroke`, isActive ? `var(--secondary)` : `var(--outline-variant)`);
+          lineEl.setAttribute(`stroke-width`, isActive ? `3.5` : `2`);
+        }
+        if (nodeGroup) {
+          var rect = nodeGroup.querySelector(`rect`);
+          if (rect) {
+            rect.setAttribute(`fill`, isActive ? `var(--mustard-wash)` : `var(--surface-container-low)`);
+          }
+          nodeGroup.style.opacity = isActive ? `1` : `0.55`;
+        }
+      }
+
+      var readout = document.getElementById(`holistic-readout`);
+      if (readout) {
+        readout.innerHTML = `<strong>` + HOLISTIC_DATA[key].title + `</strong> ` + HOLISTIC_DATA[key].body;
+      }
+      persistState();
+    }
+
+    function selectQuality(mode) {
+      if (!QUALITY_DATA[mode]) return;
+      appState.quality = mode;
+
+      var btnEarly = document.getElementById(`qual-btn-early`);
+      var btnLate = document.getElementById(`qual-btn-late`);
+      if (btnEarly) btnEarly.classList.toggle(`is-active`, mode === `early`);
+      if (btnLate) btnLate.classList.toggle(`is-active`, mode === `late`);
+
+      var pathEarly = document.getElementById(`qual-path-early`);
+      var pathLate = document.getElementById(`qual-path-late`);
+      var tagEarly = document.getElementById(`qual-tag-early`);
+      var tagLate = document.getElementById(`qual-tag-late`);
+
+      if (pathEarly) pathEarly.style.opacity = mode === `early` ? `1` : `0.28`;
+      if (tagEarly) tagEarly.style.opacity = mode === `early` ? `1` : `0.35`;
+      if (pathLate) pathLate.style.opacity = mode === `late` ? `1` : `0.28`;
+      if (tagLate) tagLate.style.opacity = mode === `late` ? `1` : `0.35`;
+
+      var readout = document.getElementById(`quality-readout`);
+      if (readout) {
+        readout.innerHTML = `<strong>` + QUALITY_DATA[mode].title + `</strong> ` + QUALITY_DATA[mode].body;
+      }
+      persistState();
+    }
+
+    function selectCulture(mode) {
+      if (!CULTURE_DATA[mode]) return;
+      appState.culture = mode;
+
+      var btnEmp = document.getElementById(`cul-btn-empowered`);
+      var btnCen = document.getElementById(`cul-btn-central`);
+      if (btnEmp) btnEmp.classList.toggle(`is-active`, mode === `empowered`);
+      if (btnCen) btnCen.classList.toggle(`is-active`, mode === `central`);
+
+      var mid1 = document.getElementById(`cul-mid-1`);
+      var mid1Txt = document.getElementById(`cul-mid-1-txt`);
+      var mid2 = document.getElementById(`cul-mid-2`);
+      var mid2Txt = document.getElementById(`cul-mid-2-txt`);
+      var res1 = document.getElementById(`cul-res-1`);
+      var res1Txt = document.getElementById(`cul-res-1-txt`);
+      var res2 = document.getElementById(`cul-res-2`);
+      var res2Txt = document.getElementById(`cul-res-2-txt`);
+      var pmSub = document.getElementById(`cul-pm-sub`);
+
+      if (mode === `empowered`) {
+        if (mid1) mid1.setAttribute(`fill`, `var(--primary-container)`);
+        if (mid1Txt) mid1Txt.textContent = `Spesialis Berwenang`;
+        if (mid2) mid2.setAttribute(`fill`, `var(--primary-container)`);
+        if (mid2Txt) mid2Txt.textContent = `Disepakati Tim`;
+        if (res1) res1.setAttribute(`fill`, `var(--primary)`);
+        if (res1Txt) res1Txt.textContent = `Selesai Cepat`;
+        if (res2) res2.setAttribute(`fill`, `var(--primary)`);
+        if (res2Txt) res2Txt.textContent = `Selesai Cepat`;
+        if (pmSub) pmSub.textContent = `Fokus Strategis`;
+      } else {
+        if (mid1) mid1.setAttribute(`fill`, `var(--orange-soft)`);
+        if (mid1Txt) mid1Txt.textContent = `Menunggu Izin Pusat`;
+        if (mid2) mid2.setAttribute(`fill`, `var(--orange-soft)`);
+        if (mid2Txt) mid2Txt.textContent = `Eskalasi Bertumpuk`;
+        if (res1) res1.setAttribute(`fill`, `var(--secondary)`);
+        if (res1Txt) res1Txt.textContent = `Tertunda Lama`;
+        if (res2) res2.setAttribute(`fill`, `var(--secondary)`);
+        if (res2Txt) res2Txt.textContent = `Macet Antrean`;
+        if (pmSub) pmSub.textContent = `Terbebani Isu Rutin`;
+      }
+
+      var readout = document.getElementById(`culture-readout`);
+      if (readout) {
+        readout.innerHTML = `<strong>` + CULTURE_DATA[mode].title + `</strong> ` + CULTURE_DATA[mode].body;
+      }
+      persistState();
+    }
+
+    function renderChecklist() {
+      var container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      var html = ``;
+      for (var i = 0; i < CHECKLIST_STEPS.length; i++) {
+        var item = CHECKLIST_STEPS[i];
+        var isChecked = appState.checkedSteps.indexOf(item.id) !== -1;
+        html += `<button type="button" class="checklist-item ` + (isChecked ? `is-checked` : ``) + `" onclick="toggleCheckStep(` + item.id + `)" aria-pressed="` + (isChecked ? `true` : `false`) + `">` +
+          `<span class="check-box" aria-hidden="true">` + (isChecked ? `✓` : ``) + `</span>` +
+          `<div><strong>` + item.title + `</strong><br><span style="color:var(--on-surface-variant);font-size:0.95rem;">` + item.desc + `</span></div>` +
+          `</button>`;
+      }
+      container.innerHTML = html;
+
+      var count = appState.checkedSteps.length;
+      var statusEl = document.getElementById(`checklist-status-text`);
+      if (statusEl) {
+        statusEl.textContent = count + ` dari 7 langkah penyaring keputusan ditandai`;
+      }
+      var barEl = document.getElementById(`checklist-progress-bar`);
+      if (barEl) {
+        barEl.style.width = Math.round((count / CHECKLIST_STEPS.length) * 100) + `%`;
+      }
+    }
+
+    function toggleCheckStep(stepId) {
+      var idx = appState.checkedSteps.indexOf(stepId);
+      if (idx === -1) {
+        appState.checkedSteps.push(stepId);
+      } else {
+        appState.checkedSteps.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (appState.checkedSteps.length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Atur Ulang`;
+      appState.checkedSteps = [];
+      renderChecklist();
+      persistState();
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      var score = 0;
+      var html = ``;
+
+      for (var i = 0; i < QUIZ_SCENARIOS.length; i++) {
+        var q = QUIZ_SCENARIOS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var hasAnswered = typeof chosen === `number`;
+        if (hasAnswered && chosen === q.correct) {
+          score += 1;
+        }
+
+        html += `<article class="quiz-card">`;
+        html += `<span class="label-uppercase">` + q.label + `</span>`;
+        html += `<h3>` + q.question + `</h3>`;
+        html += `<div class="quiz-options">`;
+
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = `quiz-option`;
+          if (hasAnswered) {
+            if (j === q.correct) {
+              cls += ` is-selected-correct`;
+            } else if (j === chosen) {
+              cls += ` is-selected-wrong`;
+            }
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerQuiz('` + q.id + `', ` + j + `)">` +
+            `<span style="font-weight:600;">` + String.fromCharCode(65 + j) + `.</span>` +
+            `<span>` + q.options[j] + `</span>` +
+            `</button>`;
+        }
+        html += `</div>`;
+
+        if (hasAnswered) {
+          var isRight = chosen === q.correct;
+          html += `<div class="quiz-feedback ` + (isRight ? `is-correct` : `is-wrong`) + `">` +
+            `<strong>` + (isRight ? `Tanggapan Guru · Pilihan Tepat!` : `Tanggapan Guru · Mari Tinjau Ulang`) + `</strong>` +
+            `<span>` + q.explanation + `</span>` +
+            `</div>`;
+        }
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+      var scoreEl = document.getElementById(`quiz-score-display`);
+      if (scoreEl) {
+        scoreEl.textContent = score + ` / ` + QUIZ_SCENARIOS.length;
+      }
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (Object.keys(appState.quizAnswers).length === 0) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengulang`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Semua Skenario`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function setupScrollReveal() {
+      var items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        for (var i = 0; i < items.length; i++) {
+          items[i].classList.add(`is-visible`);
+        }
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add(`is-visible`);
+            observer.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var k = 0; k < items.length; k++) {
+        observer.observe(items[k]);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mindset) appState.mindset = saved.mindset;
+            if (saved.holistic) appState.holistic = saved.holistic;
+            if (saved.quality) appState.quality = saved.quality;
+            if (saved.culture) appState.culture = saved.culture;
+            if (Array.isArray(saved.checkedSteps)) appState.checkedSteps = saved.checkedSteps;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Proceed with default initial state
+        }
+      }
+
+      selectMindset(appState.mindset);
+      selectHolistic(appState.holistic);
+      selectQuality(appState.quality);
+      selectCulture(appState.culture);
+      renderChecklist();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

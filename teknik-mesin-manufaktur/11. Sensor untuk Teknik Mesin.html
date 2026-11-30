@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Panduan Sensor Teknik Mesin — Modul Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & focus tokens */
+      --positive: #11633d;
+      --on-positive: #ffffff;
+      --warning: #805b00;
+      --focus: #0055ff;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.65rem, 1.5rem + 4.4vw, 5.25rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bauhaus Defining Treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block-blue h3, .block-blue h4, .block-blue p, .block-blue .kicker-muted {
+      color: var(--on-primary);
+    }
+
+    .hero-header {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      width: fit-content;
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      max-width: 18ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+
+    /* Asymmetric Layout Grids */
+    .asym-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asym-lesson {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asym-lesson-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Section Openings with Single Accent */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .accent-blue { --accent: var(--tertiary); }
+    .accent-red { --accent: var(--secondary); }
+    .accent-yellow { --accent: var(--primary-container); }
+    .accent-black { --accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .section-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Lesson Index Roadmap */
+    .roadmap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding-block: var(--space-sm);
+      border-top: var(--border-medium);
+    }
+    .roadmap-item:last-child {
+      border-bottom: var(--border-medium);
+    }
+    .step-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 2.6rem;
+      text-align: center;
+    }
+    .roadmap-btn {
+      background: transparent;
+      border: 0;
+      text-align: left;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .status-tag.done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+    .btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Teacher Callouts & Workshop Cards */
+    .teacher-pitfall {
+      border-left: var(--space-sm) solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .workshop-box {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mentor-note {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Lab Panels */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border: var(--border-medium);
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--tertiary);
+      height: 36px;
+      cursor: pointer;
+    }
+    .select-input {
+      height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--border-thick);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .metric-tile {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-val.is-ok { color: var(--positive); }
+    .metric-val.is-err { color: var(--error); }
+    .metric-sub {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    .svg-stage {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .lab-feedback {
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .lab-feedback.state-ok {
+      border-left: 6px solid var(--positive);
+      background: var(--background);
+    }
+    .lab-feedback.state-warn {
+      border-left: 6px solid var(--primary-container);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .lab-feedback.state-err {
+      border-left: 6px solid var(--error);
+      background: var(--background);
+      color: var(--error);
+    }
+
+    /* Bullet lists */
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .clean-list li::marker {
+      font-weight: 700;
+    }
+
+    /* Summary Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Quiz / Design Review */
+    .quiz-card {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-block: var(--space-xl);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container queries for labs */
+    @container (min-width: 560px) {
+      .lab-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .lab-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal animation */
+    .reveal-section {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .reveal-pending {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .asym-hero,
+      .asym-lesson,
+      .asym-lesson-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .block, .lab-panel {
+        padding: var(--space-md);
+      }
+      .roadmap-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .roadmap-item .status-tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-pending {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- OPENING HEADER & TEACHER HOOK -->
+    <header class="hero-header">
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+        <span class="kicker kicker-yellow">Kurikulum Bengkel Teknik Mesin</span>
+        <span class="kicker">7 Modul Interaktif</span>
+      </div>
+
+      <h1 class="title">Cara Mesin <mark>Merasakan</mark> Dunia Fisik</h1>
+
+      <p class="hero-lede">
+        Banyak lulusan teknik mesin memahami roda gigi dan tegangan bahan, tetapi buntu saat ditanya bagaimana robot tahu posisi lengannya, bagaimana mobil otonom tahu kapan membelok, atau bagaimana ponselmu langsung memutar layar. Rahasianya bukan motor atau komputer—melainkan <strong>sensor</strong>.
+      </p>
+
+      <div class="asym-hero">
+        <div class="block">
+          <div class="prose-stack">
+            <span class="kicker kicker-blue">Peta Belajar (7 Pertanyaan Mesin)</span>
+            <p>
+              Mari belajar langkah demi langkah. Setiap mesin cerdas selalu dimulai dari tujuh pertanyaan fisik berikut. Klik bab mana saja untuk melompat ke penjelasannya, atau gulir ke bawah secara berurutan.
+            </p>
+            <ul class="roadmap-list" id="roadmap-list">
+              <li class="roadmap-item">
+                <span class="step-num">01</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-1')">Sensor Posisi — “Di mana posisi saya?”</button>
+                <span class="status-tag" id="badge-bab-1">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">02</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-2')">Sensor Gaya — “Seberapa besar gaya yang bekerja?”</button>
+                <span class="status-tag" id="badge-bab-2">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">03</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-3')">Sensor Tekanan — “Berapa tekanan fluida?”</button>
+                <span class="status-tag" id="badge-bab-3">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">04</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-4')">Sensor Suhu — “Berapa suhu komponen ini?”</button>
+                <span class="status-tag" id="badge-bab-4">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">05</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-5')">Sensor Kedekatan — “Apa yang ada di dekat saya?”</button>
+                <span class="status-tag" id="badge-bab-5">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">06</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-6')">Sensor Gerak &amp; Getaran — “Bagaimana saya bergerak?”</button>
+                <span class="status-tag" id="badge-bab-6">Belum Selesai</span>
+              </li>
+              <li class="roadmap-item">
+                <span class="step-num">07</span>
+                <button type="button" class="roadmap-btn" onclick="jumpToSection('bab-7')">Sensor Visi — “Apa yang sedang saya lihat?”</button>
+                <span class="status-tag" id="badge-bab-7">Belum Selesai</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="block block-blue">
+          <div class="prose-stack">
+            <span class="kicker kicker-yellow">Pesan Utama Guru</span>
+            <h3>Sensor Bukan Sekadar Kabel Tambahan</h3>
+            <p>
+              Bagi insinyur teknik mesin, sensor bukan lagi komponen listrik yang disembunyikan di akhir proyek. Sensor langsung menentukan <strong>arsitektur mekanis, pemilihan material, toleransi rakitan, pengemasan (packaging), dan keandalan produk</strong>.
+            </p>
+            <div style="border-top: 2px solid var(--on-primary); padding-top: var(--space-md); margin-top: var(--space-sm);">
+              <span class="label-voice kicker-muted">Progres Belajar Kamu</span>
+              <div class="metric-val tabular" id="progress-counter" style="color: var(--on-primary); font-size: 2.25rem; margin-top: var(--space-xs);">0 / 7 Bab</div>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">
+                Uji setiap simulasi laboratorium dan tandai pemahamanmu di tiap akhir bab.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main id="lesson-main">
+
+      <!-- ==================== BAB 1: SENSOR POSISI ==================== -->
+      <section id="bab-1" class="section-open accent-blue reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker kicker-blue">Bab 01 · Penginderaan Posisi</span>
+            <h2 class="section-title">Sensor Posisi: Potensiometer vs Rotary Encoder</h2>
+            <p class="section-question">Pertanyaan Mesin: “Di mana posisi saya saat ini?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-1" onclick="toggleBabDone(1)">Tandai Bab 01 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson">
+          <div class="prose-stack">
+            <p>
+              Bayangkan pahat potong pada mesin CNC. Mesin tidak mungkin membuat gerakan presisi di banyak sumbu jika ia tidak tahu posisinya sekarang. Mari kita bandingkan dua cara paling umum untuk mengukur posisi mekanis:
+            </p>
+
+            <div class="card-grid-2">
+              <div class="mentor-note">
+                <span class="label-voice">1. Potensiometer (Kontak Fisik)</span>
+                <p>
+                  Mengubah gerak mekanis menjadi perubahan <strong>hambatan listrik</strong>. Di dalamnya ada jalur resistif dan kontak geser bernama <em>wiper</em>. Saat poros berputar, <em>wiper</em> bergeser dan memberi tegangan analog sebanding posisi.
+                </p>
+                <ul class="clean-list">
+                  <li><strong>Plus:</strong> Murah dan ringkas.</li>
+                  <li><strong>Minus:</strong> Kontak fisik aus setelah banyak siklus.</li>
+                  <li><strong>Contoh:</strong> Knob volume, joystick, pedal gas, kursi elektrik.</li>
+                </ul>
+              </div>
+
+              <div class="mentor-note">
+                <span class="label-voice">2. Rotary Encoder (Non-Kontak)</span>
+                <p>
+                  Untuk presisi tinggi tanpa aus. Bekerja secara <strong>optik</strong> (cakram bercelah memutus cahaya ke fotodioda) atau <strong>magnetik</strong> (sensor Hall membaca magnet berputar).
+                </p>
+                <ul class="clean-list">
+                  <li><strong>Incremental:</strong> Menghitung pulsa (posisi relatif, hilang saat listrik padam).</li>
+                  <li><strong>Absolute:</strong> Membaca kode sudut unik seketika setelah daya menyala kembali.</li>
+                  <li><strong>Contoh:</strong> Mesin mobil, mesin cuci, bor <em>cordless</em>, drone, printer.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 01</span>
+              <p>
+                Hubungkan modul <em>incremental encoder</em> murah dan potensiometer ke satu poros berputar yang sama, lalu catat kedua sinyalnya. Kamu akan merasakan langsung trade-off antara <strong>resolusi vs keausan</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker kicker-blue">Lab Interaktif 01</span>
+                <span class="label-voice">Uji Poros: Resolusi, Keausan &amp; Power Cycle</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="shaft-angle">Putar Poros Mekanis (<span id="shaft-deg-label">135</span>°)</label>
+                  <input type="range" id="shaft-angle" class="range-input" min="0" max="359" value="135" oninput="updatePositionLab()">
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary" id="wear-toggle-btn" onclick="togglePotWear()">Simulasi Aus: Mati</button>
+                  <button type="button" class="btn btn-primary" onclick="triggerPowerCycle()">Matikan &amp; Nyalakan Daya</button>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 220" aria-label="Perbandingan visual potensiometer dan rotary encoder">
+                  <!-- Potentiometer side -->
+                  <rect x="12" y="14" width="234" height="192" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="24" y="34" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">POTENSIOMETER (KONTAK WIPER)</text>
+                  <circle cx="129" cy="118" r="56" fill="none" stroke="var(--outline-variant)" stroke-width="14"></circle>
+                  <path d="M 85 153 A 56 56 0 1 1 173 153" fill="none" stroke="var(--outline)" stroke-width="10"></path>
+                  <circle cx="129" cy="118" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <line id="pot-wiper-line" x1="129" y1="118" x2="129" y2="62" stroke="var(--secondary)" stroke-width="5" stroke-linecap="square"></line>
+                  <circle id="pot-wiper-tip" cx="129" cy="62" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <text x="24" y="194" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" id="pot-status-svg">Jalur resistif bersih</text>
+
+                  <!-- Encoder side -->
+                  <rect x="274" y="14" width="234" height="192" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="286" y="34" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">ROTARY ENCODER (NON-KONTAK)</text>
+                  <g id="enc-disc-group" transform="rotate(135 391 118)">
+                    <circle cx="391" cy="118" r="56" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"></circle>
+                    <circle cx="391" cy="118" r="40" fill="none" stroke="var(--tertiary)" stroke-width="8" stroke-dasharray="10 8"></circle>
+                    <circle cx="391" cy="118" r="22" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></circle>
+                    <line x1="391" y1="118" x2="391" y2="64" stroke="var(--outline)" stroke-width="3"></line>
+                  </g>
+                  <rect x="442" y="108" width="20" height="20" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="286" y="194" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Pembacaan optik / Hall tanpa gesekan</text>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Potensiometer</span>
+                  <span class="metric-val" id="pot-volt-val">1.88 V</span>
+                  <span class="metric-sub" id="pot-sub-val">Sinyal analog stabil</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Incremental</span>
+                  <span class="metric-val" id="inc-angle-val">+135°</span>
+                  <span class="metric-sub" id="inc-sub-val">Relatif dari titik start</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Absolute</span>
+                  <span class="metric-val is-ok" id="abs-angle-val">135°</span>
+                  <span class="metric-sub">Sudut nyata absolut</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="pos-feedback">
+                Coba geser poros lalu tekan "Matikan &amp; Nyalakan Daya" untuk melihat mengapa mesin CNC wajib memakai Absolute Encoder atau melakukan homing ulang pada Incremental Encoder.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 2: SENSOR GAYA ==================== -->
+      <section id="bab-2" class="section-open accent-red reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">Bab 02 · Penginderaan Gaya</span>
+            <h2 class="section-title">Load Cell &amp; Strain Gauge: Sensor sebagai Struktur</h2>
+            <p class="section-question">Pertanyaan Mesin: “Seberapa besar gaya yang bekerja pada saya?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-2" onclick="toggleBabDone(2)">Tandai Bab 02 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson-reverse">
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker">Lab Interaktif 02</span>
+                <span class="label-voice">Simulator Load Cell Balok Kantilever</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="force-load">Beban Uji (<span id="force-val-label">40</span> N)</label>
+                  <input type="range" id="force-load" class="range-input" min="0" max="100" value="40" oninput="updateForceLab()">
+                </div>
+                <div class="control-field">
+                  <label for="mount-stiffness">Kekakuan Dudukan Mekanis</label>
+                  <select id="mount-stiffness" class="select-input" onchange="updateForceLab()">
+                    <option value="rigid">Kaku Ideal (Seluruh Gaya ke Sensor)</option>
+                    <option value="flex">Terlalu Fleksibel (Sebagian Gaya Terserap)</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="load-dir">Arah Pembebanan</label>
+                  <select id="load-dir" class="select-input" onchange="updateForceLab()">
+                    <option value="axial">Vertikal Murni (Sesuai Sumbu Desain)</option>
+                    <option value="sideload">Miring / Terkena Gaya Samping</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 220" aria-label="Simulasi balok kantilever load cell dan kurva kalibrasi">
+                  <!-- Left: Cantilever Beam -->
+                  <rect x="14" y="40" width="26" height="145" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <rect x="40" y="96" width="180" height="22" id="beam-rect" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <!-- Strain gauge on beam -->
+                  <rect x="58" y="90" width="38" height="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="52" y="82" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">STRAIN GAUGE</text>
+                  <!-- Applied load arrow -->
+                  <g id="load-arrow-group" transform="translate(200, 48)">
+                    <line x1="0" y1="0" x2="0" y2="38" stroke="var(--secondary)" stroke-width="4"></line>
+                    <polygon points="-7,34 7,34 0,46" fill="var(--secondary)"></polygon>
+                    <text x="-18" y="-6" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)" id="svg-load-txt">40 N</text>
+                  </g>
+                  <text x="14" y="206" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" id="mount-caption-svg">Dudukan kaku · Deformasi elastis presisi</text>
+
+                  <!-- Right: Calibration Curve -->
+                  <rect x="275" y="18" width="230" height="170" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="286" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">KURVA KALIBRASI (mV vs NEWTON)</text>
+                  <line x1="305" y1="168" x2="490" y2="168" stroke="var(--outline)" stroke-width="2"></line>
+                  <line x1="305" y1="50" x2="305" y2="168" stroke="var(--outline)" stroke-width="2"></line>
+                  <!-- Ideal line -->
+                  <line x1="305" y1="168" x2="480" y2="58" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"></line>
+                  <!-- Actual reading point -->
+                  <line id="actual-cal-line" x1="305" y1="168" x2="480" y2="58" stroke="var(--data-1)" stroke-width="3"></line>
+                  <circle id="cal-dot" cx="375" cy="124" r="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2"></circle>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Tegangan Wheatstone</span>
+                  <span class="metric-val" id="bridge-mv">8.0 mV</span>
+                  <span class="metric-sub">Keluaran jembatan</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Gaya Terbaca</span>
+                  <span class="metric-val" id="measured-n">40.0 N</span>
+                  <span class="metric-sub">Beban asli: <span id="true-n-sub">40</span> N</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Galat Mekanis</span>
+                  <span class="metric-val is-ok" id="force-err-pct">0.0%</span>
+                  <span class="metric-sub" id="force-err-sub">Sesuai kalibrasi</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="force-feedback">
+                Pembacaan akurat! Beban bekerja searah sumbu desain dan dudukan kaku meneruskan seluruh gaya ke balok load cell.
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <p>
+              Cara paling umum mengukur gaya di teknik mesin adalah dengan <strong>load cell</strong>. Di dalamnya terdapat badan logam yang dirancang secara presisi agar mengalami <strong>deformasi elastis</strong> saat dibebani.
+            </p>
+            <p>
+              Pada permukaan logam tersebut ditempelkan <strong>strain gauge</strong> yang berubah hambatan listriknya saat ikut meregang. Karena perubahan hambatannya sangat kecil, <em>strain gauge</em> dirangkai dalam <strong>jembatan Wheatstone</strong> untuk mengubahnya menjadi sinyal tegangan yang mudah dibaca oleh kontroler.
+            </p>
+            <p>
+              Di kehidupan nyata, prinsip ini bekerja mulai dari <strong>timbangan dapur digital</strong> hingga <strong>mesin uji tarik material</strong> untuk mencari kekuatan patah logam.
+            </p>
+
+            <div class="teacher-pitfall">
+              <span class="label-voice">Jebakan Desain Mekanis (Wajib Diingat!)</span>
+              <p>
+                <strong>Kita harus memandang sensor sebagai bagian dari struktur.</strong> Load cell hanya akurat bila dibebani searah sumbu rancangannya. Gaya samping (<em>side load</em>), momen lentur, dan kontak tidak rata akan merusak akurasi. Jika dudukanmu terlalu fleksibel, dudukan itu akan menyerap sebagian gaya sebelum mencapai sensor!
+              </p>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 02</span>
+              <p>
+                Bangun <em>load cell</em> balok kantilever sederhana dengan <em>strain gauge</em> dan beberapa anak timbangan yang sudah diketahui massanya, lalu plot kurva kalibrasimu sendiri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 3: SENSOR TEKANAN ==================== -->
+      <section id="bab-3" class="section-open accent-yellow reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker kicker-yellow">Bab 03 · Penginderaan Tekanan</span>
+            <h2 class="section-title">Diafragma &amp; MEMS: Gaya yang Tersebar di Luas Bidang</h2>
+            <p class="section-question">Pertanyaan Mesin: “Berapa tekanan fluida di sistem ini?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-3" onclick="toggleBabDone(3)">Tandai Bab 03 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson">
+          <div class="prose-stack">
+            <p>
+              Bagaimana mesin mobil memastikan tekanan oli cukup untuk melumasi piston, atau bagaimana ventilator medis mengatur aliran udara yang masuk ke paru-paru pasien?
+            </p>
+            <p>
+              Secara fisika, <strong>sensor tekanan sebenarnya adalah sensor gaya yang tersebar di atas suatu luas permukaan</strong>, bukan di satu titik. Sebagian besar memakai <strong>diafragma tipis</strong> yang melendut ketika ditekan fluida.
+            </p>
+            <p>
+              Pada diafragma itu direkatkan atau dietsa elemen piezoresistif. Pada sensor <strong>MEMS</strong> modern, lendutan diafragma diubah menjadi sinyal listrik dengan prinsip regangan yang sama persis seperti pada <em>load cell</em>. Contoh pemakaiannya meliputi sistem pemantau tekanan ban (<strong>TPMS</strong>), diagnostik hidrolik, dan sakelar tekanan oli mesin.
+            </p>
+
+            <div class="teacher-pitfall">
+              <span class="label-voice">Peringatan Guru: Material Diafragma</span>
+              <p>
+                Material diafragma harus bertahan di lingkungan kerjanya! Pastikan kamu mempertimbangkan suhu tinggi, sifat fluida yang korosif, serta ketahanan terhadap <strong>jutaan siklus tekanan</strong> berulang.
+              </p>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 03</span>
+              <p>
+                Pasangkan <em>pressure transducer</em> murah dengan pompa tangan dan manometer mekanis, lalu bandingkan pembacaan sensor elektronikmu dengan jarum manometer saat tekanan dinaikkan.
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker kicker-yellow">Lab Interaktif 03</span>
+                <span class="label-voice">Uji Lendutan Diafragma &amp; Ketahanan Material</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="pressure-kpa">Tekanan Pompa (<span id="press-kpa-label">220</span> kPa)</label>
+                  <input type="range" id="pressure-kpa" class="range-input" min="0" max="500" value="220" oninput="updatePressureLab()">
+                </div>
+                <div class="control-field">
+                  <label for="fluid-env">Lingkungan Fluida</label>
+                  <select id="fluid-env" class="select-input" onchange="updatePressureLab()">
+                    <option value="air">Udara Bersih (Ventilator / Ban)</option>
+                    <option value="oil">Oli Mesin Panas (135 °C)</option>
+                    <option value="corrosive">Fluida Kimia Korosif</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="diaphragm-mat">Material Diafragma</label>
+                  <select id="diaphragm-mat" class="select-input" onchange="updatePressureLab()">
+                    <option value="stainless">Baja Tahan Karat 316L (Isolasi)</option>
+                    <option value="silicon">Silikon MEMS Terbuka</option>
+                    <option value="polymer">Polimer Standar</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 210" aria-label="Penampang diafragma tekanan dan manometer pembanding">
+                  <!-- Fluid chamber -->
+                  <rect x="20" y="30" width="240" height="150" fill="var(--background)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <rect x="23" y="95" width="234" height="82" id="fluid-fill-rect" fill="var(--surface-container-high)"></rect>
+                  <!-- Diaphragm curve -->
+                  <path id="diaphragm-path" d="M 23 95 Q 140 65 257 95" fill="none" stroke="var(--tertiary)" stroke-width="6"></path>
+                  <!-- Strain piezoresistive blocks -->
+                  <rect x="122" y="68" width="36" height="8" id="piezo-pad" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="34" y="52" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">DIAFRAGMA PIEZORESISTIF</text>
+                  <text x="34" y="160" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" id="fluid-label-svg">FLUIDA: UDARA BERSIH</text>
+
+                  <!-- Mechanical Gauge Dial -->
+                  <circle cx="395" cy="105" r="72" fill="var(--background)" stroke="var(--outline)" stroke-width="3"></circle>
+                  <circle cx="395" cy="105" r="56" fill="none" stroke="var(--outline-variant)" stroke-width="4" stroke-dasharray="4 6"></circle>
+                  <line id="gauge-needle" x1="395" y1="105" x2="395" y2="48" stroke="var(--secondary)" stroke-width="4" stroke-linecap="square" transform="rotate(-10 395 105)"></line>
+                  <circle cx="395" cy="105" r="8" fill="var(--primary)"></circle>
+                  <text x="351" y="155" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">MANOMETER (kPa)</text>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Transducer</span>
+                  <span class="metric-val" id="press-readout">220 kPa</span>
+                  <span class="metric-sub" id="press-volt-sub">2.20 V sinyal</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Lendutan Maks</span>
+                  <span class="metric-val" id="diaphragm-deflect">17.6 µm</span>
+                  <span class="metric-sub">Deformasi elastis</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Status Diafragma</span>
+                  <span class="metric-val is-ok" id="mat-status">AMAN</span>
+                  <span class="metric-sub" id="mat-sub">Tahan jutaan siklus</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="press-feedback">
+                Kombinasi material aman. Diafragma melendut secara elastis dan cocok dengan fluida kerja.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 4: SENSOR SUHU ==================== -->
+      <section id="bab-4" class="section-open accent-black reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">Bab 04 · Penginderaan Suhu</span>
+            <h2 class="section-title">Tiga Sensor Suhu Utama &amp; Pengaruh Massa Termal</h2>
+            <p class="section-question">Pertanyaan Mesin: “Berapa suhu komponen ini?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-4" onclick="toggleBabDone(4)">Tandai Bab 04 Dipahami</button>
+        </div>
+
+        <div class="prose-stack" style="max-width: 100%;">
+          <p>
+            Pengukuran suhu adalah salah satu masalah penginderaan paling krusial dalam teknik mesin. Ada tiga teknologi utama yang harus kamu kenali karakternya agar tidak salah memilih:
+          </p>
+
+          <div class="card-grid-3">
+            <div class="block">
+              <span class="kicker" style="margin-bottom: var(--space-sm);">1. Termokopel (Thermocouple)</span>
+              <p>
+                Menghasilkan tegangan kecil langsung dari sambungan dua logam berbeda berkat <strong>efek Seebeck</strong>—<strong>tidak butuh catu daya eksternal</strong>.
+              </p>
+              <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.95rem;">
+                <strong>Dipakai di:</strong> Tungku peleburan, mesin pembakaran, dan sistem knalpot karena tahan panas ekstrem dan lingkungan kasar.
+              </p>
+            </div>
+
+            <div class="block">
+              <span class="kicker kicker-blue" style="margin-bottom: var(--space-sm);">2. RTD (Resistance Temp. Detector)</span>
+              <p>
+                Mengukur perubahan hambatan listrik suatu material—<strong>hampir selalu platina</strong>—alih-alih tegangan yang dibangkitkan.
+              </p>
+              <p style="margin-top: var(--space-sm); color: var(--on-surface-variant); font-size: 0.95rem;">
+                <strong>Dipakai di:</strong> Peralatan laboratorium dan kontrol proses industri presisi karena akurasi serta stabilitas jangka panjangnya.
+              </p>
+            </div>
+
+            <div class="block block-yellow">
+              <span class="kicker" style="margin-bottom: var(--space-sm);">3. Termistor (Thermistor)</span>
+              <p>
+                Memakai material semikonduktor yang hambatannya berubah sangat tajam terhadap suhu. Murah dan amat sensitif pada <strong>rentang suhu sempit</strong>.
+              </p>
+              <p style="margin-top: var(--space-sm); font-size: 0.95rem;">
+                <strong>Dipakai di:</strong> Elektronik konsumen, paket baterai, dan <em>hotend</em> printer 3D.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="asym-lesson-reverse" style="margin-top: var(--space-md);">
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker">Lab Interaktif 04</span>
+                <span class="label-voice">Seleksi Sensor &amp; Simulasi Massa Termal</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="temp-target">Suhu Target Proses (<span id="temp-c-label">220</span> °C)</label>
+                  <input type="range" id="temp-target" class="range-input" min="-40" max="950" value="220" oninput="updateTempLab()">
+                </div>
+                <div class="control-field">
+                  <label for="temp-mount">Lokasi Pemasangan Sensor</label>
+                  <select id="temp-mount" class="select-input" onchange="updateTempLab()">
+                    <option value="buried">Ditanam di Dalam Blok (Kontak Termal Baik)</option>
+                    <option value="surface">Di Permukaan Luar (Terkena Udara &amp; Lag)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 205" aria-label="Grafik respons waktu termal dan perbandingan sensor suhu">
+                  <text x="18" y="24" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">KURVA RESPONS TERMAL (WAKTU MENUJU SUHU AKTUAL)</text>
+                  <!-- Axes -->
+                  <line x1="48" y1="170" x2="495" y2="170" stroke="var(--outline)" stroke-width="2"></line>
+                  <line x1="48" y1="38" x2="48" y2="170" stroke="var(--outline)" stroke-width="2"></line>
+                  <!-- Target dashed line -->
+                  <line x1="48" y1="58" x2="495" y2="58" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="6 4"></line>
+                  <text x="380" y="50" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">SUHU KOMPONEN ASLI</text>
+                  <!-- Curves -->
+                  <path id="curve-fast" d="M 48 170 Q 115 62 490 59" fill="none" stroke="var(--data-2)" stroke-width="3"></path>
+                  <path id="curve-slow" d="M 48 170 Q 220 135 490 92" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+                  <text x="155" y="76" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)" id="curve-label-fast">TERTANAM DALAM BLOK</text>
+                  <text x="275" y="142" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)" id="curve-label-slow">PERMUKAAN LUAR</text>
+                  <text x="240" y="192" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">WAKTU (DETIK)</text>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Termokopel</span>
+                  <span class="metric-val is-ok" id="tc-status">COCOK</span>
+                  <span class="metric-sub" id="tc-sub">Toleran hingga ~1200 °C</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">RTD Platina</span>
+                  <span class="metric-val is-ok" id="rtd-status">COCOK</span>
+                  <span class="metric-sub" id="rtd-sub">Akurasi &amp; stabilitas tinggi</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Termistor</span>
+                  <span class="metric-val is-ok" id="thm-status">COCOK</span>
+                  <span class="metric-sub" id="thm-sub">Rentang optimal -40 s.d. 250 °C</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="temp-feedback">
+                Pemasangan tertanam memberi massa termal seimbang dan pembacaan mendekati suhu inti komponen sebenarnya.
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <div class="teacher-pitfall">
+              <span class="label-voice">Kunci Akurasi: Massa Termal &amp; Pemasangan</span>
+              <p>
+                Hal yang menentukan kualitas bacaan suhu adalah <strong>massa termal</strong> dan <strong>cara pemasangan (mounting)</strong>. Menempelkan sensor di permukaan luar versus menanamnya ke dalam badan komponen dapat menghasilkan angka yang sangat berbeda untuk komponen yang sama persis!
+              </p>
+            </div>
+            <p>
+              Pada simulasi di samping, geser suhu hingga di atas <code>300 °C</code> untuk melihat bagaimana termistor mulai keluar dari batas kerjanya, sementara termokopel tetap bertahan jauh menuju zona knalpot dan tungku.
+            </p>
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 04</span>
+              <p>
+                Rangkai pembagi tegangan termistor dan modul penguat termokopel, lalu celupkan keduanya ke dalam air panas secara bersamaan untuk membandingkan waktu responsnya secara langsung.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 5: SENSOR KEDEKATAN ==================== -->
+      <section id="bab-5" class="section-open accent-blue reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker kicker-blue">Bab 05 · Sensor Kedekatan (Proximity)</span>
+            <h2 class="section-title">Sensor Induktif &amp; Bahaya Akumulasi Toleransi</h2>
+            <p class="section-question">Pertanyaan Mesin: “Apa yang ada di sekitar saya?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-5" onclick="toggleBabDone(5)">Tandai Bab 05 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson">
+          <div class="prose-stack">
+            <p>
+              Mesin industri terus-menerus perlu tahu apakah sebuah pintu sudah tertutup atau sumbu gerak sudah mencapai ujung langkahnya (<em>end-of-travel &amp; limit detection</em>) tanpa harus bertabrakan secara fisik.
+            </p>
+            <p>
+              <strong>Sensor proksimitas induktif</strong> bekerja menggunakan sebuah kumparan yang memancarkan <strong>medan magnet berosilasi</strong>. Ketika target logam mendekat, medan magnet menginduksi <strong>arus eddy (<em>eddy currents</em>)</strong> di permukaan logam tersebut. Arus eddy menyerap energi medan magnet; rangkaian sensor mendeteksi penurunan energi ini dan menyimpulkan bahwa logam berada di dekatnya.
+            </p>
+
+            <div class="teacher-pitfall">
+              <span class="label-voice">Jebakan Mekanis: Tolerance Stack-Up</span>
+              <p>
+                Jarak deteksi sensor induktif sangat pendek (sering kali hanya beberapa milimeter)! Pilih lokasi dudukannya dengan cermat. Jika <strong>akumulasi toleransi (<em>tolerance stack-up</em>)</strong> dari seluruh rakitan membuat celah meleset keluar dari spesifikasi, sensor berhenti bekerja secara andal.
+              </p>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 05</span>
+              <p>
+                Buat sistem deteksi objek mini memakai sensor induktif untuk mendeteksi saat benda logam lewat, lalu gunakan sinyalnya untuk menyalakan LED atau mengendalikan motor.
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker kicker-blue">Lab Interaktif 05</span>
+                <span class="label-voice">Uji Celah Target &amp; Tolerance Stack-Up</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="prox-gap">Jarak Target Nominal (<span id="prox-gap-label">2.5</span> mm)</label>
+                  <input type="range" id="prox-gap" class="range-input" min="0.5" max="8.0" step="0.5" value="2.5" oninput="updateProxLab()">
+                </div>
+                <div class="control-field">
+                  <label for="prox-tol">Akumulasi Toleransi (±<span id="prox-tol-label">0.5</span> mm)</label>
+                  <input type="range" id="prox-tol" class="range-input" min="0.2" max="2.5" step="0.1" value="0.5" oninput="updateProxLab()">
+                </div>
+                <div class="control-field">
+                  <label for="prox-mat">Material Target</label>
+                  <select id="prox-mat" class="select-input" onchange="updateProxLab()">
+                    <option value="metal">Target Logam (Baja / Aluminium)</option>
+                    <option value="plastic">Target Non-Logam (Plastik / Kayu)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 195" aria-label="Simulasi medan magnet sensor induktif dan arus eddy">
+                  <!-- Sensor housing -->
+                  <rect x="24" y="62" width="130" height="72" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <rect x="134" y="68" width="24" height="60" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="34" y="92" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">KOIL OSILATOR</text>
+                  <text x="34" y="110" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Batas Deteksi: 4.0 mm</text>
+                  <!-- LED indicator -->
+                  <circle id="prox-led" cx="46" cy="122" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <text x="58" y="126" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)" id="prox-led-txt">OUTPUT: ON</text>
+
+                  <!-- Detection range zone -->
+                  <rect x="158" y="55" width="120" height="86" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 4"></rect>
+                  <text x="166" y="47" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">ZONA AKTIF (0–4 mm)</text>
+
+                  <!-- Magnetic field arcs -->
+                  <path d="M 158 78 Q 210 70 210 98 Q 210 126 158 118" fill="none" stroke="var(--tertiary)" stroke-width="2" id="mag-arc-1"></path>
+                  <path d="M 158 68 Q 245 55 245 98 Q 245 141 158 128" fill="none" stroke="var(--tertiary)" stroke-width="2" id="mag-arc-2"></path>
+
+                  <!-- Target block -->
+                  <g id="prox-target-group" transform="translate(233, 0)">
+                    <rect x="0" y="52" width="54" height="92" id="prox-target-rect" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"></rect>
+                    <circle cx="27" cy="98" r="14" id="eddy-ring" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5 3"></circle>
+                    <text x="8" y="164" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">TARGET</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Rentang Celah Aktual</span>
+                  <span class="metric-val" id="prox-range-val">2.0 – 3.0 mm</span>
+                  <span class="metric-sub">Akibat toleransi rakitan</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Arus Eddy</span>
+                  <span class="metric-val" id="eddy-val">KUAT</span>
+                  <span class="metric-sub" id="eddy-sub">Menyerap energi medan</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Keandalan Rakitan</span>
+                  <span class="metric-val is-ok" id="prox-rel-val">ANDAL</span>
+                  <span class="metric-sub" id="prox-rel-sub">Masuk batas 4.0 mm</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="prox-feedback">
+                Mantap! Celah terburuk (3.0 mm) masih berada di dalam batas deteksi 4.0 mm sensor induktif.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 6: SENSOR GERAK & GETARAN ==================== -->
+      <section id="bab-6" class="section-open accent-red reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">Bab 06 · Gerak &amp; Getaran (Akselerometer &amp; IMU)</span>
+            <h2 class="section-title">Akselerometer MEMS &amp; Rahasia Kekakuan Dudukan</h2>
+            <p class="section-question">Pertanyaan Mesin: “Bagaimana saya bergerak dan bergetar di ruang 3D?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-6" onclick="toggleBabDone(6)">Tandai Bab 06 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson-reverse">
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker">Lab Interaktif 06</span>
+                <span class="label-voice">Monitor Getaran Motor &amp; Coupling Stiffness</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="motor-state">Kondisi Mekanis Motor</label>
+                  <select id="motor-state" class="select-input" onchange="updateVibrationLab()">
+                    <option value="normal">Normal Seimbang (Getaran Rendah)</option>
+                    <option value="imbalance">Rotor Tidak Seimbang (Imbalance)</option>
+                    <option value="misalign">Poros Tidak Sejajar (Misalignment)</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="vib-mount">Metode Pemasangan Akselerometer</label>
+                  <select id="vib-mount" class="select-input" onchange="updateVibrationLab()">
+                    <option value="stiff">Dibaut Kaku Langsung ke Rangka</option>
+                    <option value="soft">Pakai Gasket Karet Lunak / Braket Longgar</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 210" aria-label="Skema akselerometer MEMS dan gelombang osiloskop getaran">
+                  <!-- Left: MEMS Mass-Spring schematic -->
+                  <rect x="14" y="18" width="190" height="174" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="24" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">CHIP MEMS KAPASITIF</text>
+                  <!-- Fixed electrodes -->
+                  <rect x="34" y="64" width="16" height="82" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <rect x="168" y="64" width="16" height="82" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <!-- Silicon springs & suspended mass -->
+                  <polyline points="56,105 64,95 72,115 80,105" fill="none" stroke="var(--outline)" stroke-width="2"></polyline>
+                  <polyline points="138,105 146,95 154,115 162,105" fill="none" stroke="var(--outline)" stroke-width="2"></polyline>
+                  <rect id="mems-mass" x="84" y="78" width="50" height="54" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="90" y="109" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">MASSA</text>
+                  <text x="24" y="180" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Pegas silikon + Perubahan kapasitansi</text>
+
+                  <!-- Right: Vibration waveform -->
+                  <rect x="220" y="18" width="286" height="174" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="232" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">SINYAL GETARAN TERBACA</text>
+                  <line x1="232" y1="108" x2="494" y2="108" stroke="var(--outline-variant)" stroke-width="1"></line>
+                  <path id="vib-wave-true" d="M 232 108 L 494 108" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"></path>
+                  <path id="vib-wave-read" d="M 232 108 L 494 108" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+                  <text x="232" y="180" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)" id="vib-wave-caption">Merah: Bacaan sensor · Abu-abu: Getaran asli rangka</text>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Amplitudo Asli</span>
+                  <span class="metric-val" id="vib-true-amp">0.4 g</span>
+                  <span class="metric-sub">Struktur motor</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Terbaca Sensor</span>
+                  <span class="metric-val" id="vib-read-amp">0.4 g</span>
+                  <span class="metric-sub" id="vib-freq-sub">Sinkron struktur</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Kualitas Sinyal</span>
+                  <span class="metric-val is-ok" id="vib-qual-val">VALID</span>
+                  <span class="metric-sub" id="vib-qual-sub">Kopling mekanis kaku</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="vib-feedback">
+                Kopling kaku diverifikasi! Akselerometer mengukur getaran motor yang sebenarnya tanpa gangguan resonansi braket.
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <p>
+              Bagaimana ponselmu tahu orientasi layar dan bagaimana drone tetap stabil di udara? Jawabannya adalah <strong>akselerometer MEMS</strong>. Di dalam chipnya terdapat <strong>massa mikroskopis yang digantung pada pegas silikon fleksibel</strong>. Saat percepatan terjadi, massa itu bergeser dan jaraknya terhadap elektroda tetap diukur secara <strong>kapasitif</strong>.
+            </p>
+            <p>
+              Ketika akselerometer digabungkan dengan <strong>giroskop</strong> dalam satu unit bernama <strong>IMU (Inertial Measurement Unit)</strong>, mesin dapat menghitung percepatan linear sekaligus rotasi untuk memperkirakan posisi dan orientasinya di ruang 3D.
+            </p>
+
+            <div class="teacher-pitfall">
+              <span class="label-voice">Jebakan Mekanis: Kekakuan Kopling (Coupling Stiffness)</span>
+              <p>
+                Akselerometer yang dibaut di atas <strong>gasket lunak atau braket yang longgar</strong> akan dengan setia mengukur <strong>resonansi dudukannya sendiri</strong>, bukan getaran struktur mesin yang sebenarnya ingin kamu pantau! Kekakuan kopling wajib diverifikasi.
+              </p>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 06</span>
+              <p>
+                Pasang akselerometer pada motor kecil, lalu ukur bagaimana getaran berubah saat kamu sengaja menambahkan ketidakseimbangan (<em>imbalance</em>), ketidaksejajaran poros (<em>misalignment</em>), atau mengubah kecepatan putar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAB 7: SENSOR VISI ==================== -->
+      <section id="bab-7" class="section-open accent-yellow reveal-section">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker kicker-yellow">Bab 07 · Sensor Visi</span>
+            <h2 class="section-title">Kamera &amp; AI Tetap Membutuhkan Struktur Fisik yang Kokoh</h2>
+            <p class="section-question">Pertanyaan Mesin: “Apa sebenarnya yang sedang saya lihat?”</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-7" onclick="toggleBabDone(7)">Tandai Bab 07 Dipahami</button>
+        </div>
+
+        <div class="asym-lesson">
+          <div class="prose-stack">
+            <p>
+              Jika sensor proksimitas hanya bisa menjawab <em>“ada atau tidak ada benda”</em>, kamera mewakili tingkat kecerdasan mesin berikutnya. Di era AI, kamera memberi informasi lengkap tentang <strong>bentuk, warna, lokasi tepat, dan cacat permukaan</strong>.
+            </p>
+            <p>
+              Di lini manufaktur, sistem visi memeriksa ribuan produk pada kecepatan yang tidak mungkin ditandingi mata manusia. Pada kendaraan otonom, kamera mengenali marka jalan, pejalan kaki, rambu lalu lintas, dan objek di sekelilingnya.
+            </p>
+
+            <div class="teacher-pitfall">
+              <span class="label-voice">Pelajaran Terakhir: AI Tidak Menggantikan Desain Mekanis</span>
+              <p>
+                Kamera hanya berguna jika posisinya benar. Struktur dudukan kamera harus menjaga <strong>kelurusan (<em>alignment</em>)</strong> meskipun diguncang <strong>getaran mesin</strong> dan mengalami <strong>perubahan suhu (pemuaian termal)</strong>. Kecerdasan buatan tidak pernah menghapus kebutuhan desain fisik yang solid!
+              </p>
+            </div>
+
+            <div class="workshop-box">
+              <span class="label-voice">Proyek Bengkel Bab 07</span>
+              <p>
+                Bangun sistem pengenalan objek sederhana menggunakan modul kamera kecil dan mikrokontroler atau komputer papan tunggal (<em>single-board computer</em>).
+              </p>
+            </div>
+          </div>
+
+          <div class="lab-wrapper">
+            <div class="lab-panel">
+              <div class="lab-header">
+                <span class="kicker kicker-yellow">Lab Interaktif 07</span>
+                <span class="label-voice">Stabilitas Alignment Kamera: Getaran &amp; Termal</span>
+              </div>
+
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="vis-vib">Getaran Lantai Mesin (<span id="vis-vib-label">3</span> / 10)</label>
+                  <input type="range" id="vis-vib" class="range-input" min="0" max="10" value="3" oninput="updateVisionLab()">
+                </div>
+                <div class="control-field">
+                  <label for="vis-temp">Kenaikan Suhu ΔT (+<span id="vis-temp-label">15</span> °C)</label>
+                  <input type="range" id="vis-temp" class="range-input" min="0" max="45" value="15" oninput="updateVisionLab()">
+                </div>
+                <div class="control-field">
+                  <label for="vis-bracket">Desain Braket Kamera</label>
+                  <select id="vis-bracket" class="select-input" onchange="updateVisionLab()">
+                    <option value="rigid">Braket Kaku Teredam &amp; Simetris</option>
+                    <option value="flimsy">Braket Pelat L Tipis (Rawan Lendut)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 520 205" aria-label="Simulasi bidang pandang kamera inspeksi cacat komponen">
+                  <!-- Camera viewport frame -->
+                  <rect x="20" y="18" width="480" height="168" fill="var(--background)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="34" y="38" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TAMPILAN KAMERA INSPEKSI LINI PRODUKSI</text>
+                  <!-- Part on conveyor -->
+                  <rect x="170" y="64" width="180" height="92" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <circle cx="260" cy="110" r="24" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <rect x="296" y="88" width="16" height="16" fill="var(--secondary)"></rect>
+                  <text x="180" y="148" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">PART TARGET + CACAT MERAH</text>
+                  <!-- Camera ROI Crosshair that drifts -->
+                  <g id="vision-roi-group" transform="translate(0, 0)">
+                    <rect x="164" y="58" width="192" height="104" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="8 4"></rect>
+                    <line x1="260" y1="48" x2="260" y2="172" stroke="var(--tertiary)" stroke-width="1.5"></line>
+                    <line x1="154" y1="110" x2="366" y2="110" stroke="var(--tertiary)" stroke-width="1.5"></line>
+                    <rect x="164" y="42" width="110" height="16" fill="var(--tertiary)"></rect>
+                    <text x="170" y="54" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)" id="roi-tag-txt">ROI TERKUNCI</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="readout-strip">
+                <div class="metric-tile">
+                  <span class="label-voice">Pergeseran Alignment</span>
+                  <span class="metric-val" id="vis-drift-mm">0.4 mm</span>
+                  <span class="metric-sub">Akibat getaran + muai</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-voice">Akurasi Deteksi AI</span>
+                  <span class="metric-val is-ok" id="vis-acc-pct">99%</span>
+                  <span class="metric-sub" id="vis-acc-sub">Cacat terbaca jelas</span>
+                </div>
+              </div>
+
+              <div class="lab-feedback state-ok" id="vis-feedback">
+                Braket kaku menjaga kelurusan kamera terhadap benda kerja meskipun suhu ruang naik dan mesin bergetar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ==================== MATRIKS RINGKASAN & UJIAN MENTOR ==================== -->
+      <section class="reveal-section" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div>
+          <span class="kicker kicker-blue">Ringkasan Desain Mekanis</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">Matriks Referensi Cepat 7 Sensor Wajib</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori</th>
+                <th>Pertanyaan Mesin</th>
+                <th>Prinsip Fisika Utama</th>
+                <th>Jebakan Desain Mekanis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Posisi</strong></td>
+                <td>Di mana posisi saya?</td>
+                <td>Perubahan resistansi <em>wiper</em> (potensiometer) atau pulsa/kode optik &amp; magnetik (encoder).</td>
+                <td>Keausan kontak fisik pada potensiometer; lupa posisi saat mati daya pada <em>incremental encoder</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Gaya</strong></td>
+                <td>Seberapa besar gaya?</td>
+                <td>Deformasi elastis logam + <em>strain gauge</em> dalam jembatan Wheatstone.</td>
+                <td>Gaya samping, momen lentur, dan dudukan fleksibel yang menyerap gaya sebelum mencapai sensor.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Tekanan</strong></td>
+                <td>Berapa tekanan fluida?</td>
+                <td>Lendutan diafragma di bawah beban fluida + elemen piezoresistif / MEMS.</td>
+                <td>Kegagalan material diafragma akibat suhu ekstrem, korosi fluida, atau jutaan siklus beban.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Suhu</strong></td>
+                <td>Berapa suhu komponen?</td>
+                <td>Efek Seebeck (termokopel), hambatan platina (RTD), atau semikonduktor (termistor).</td>
+                <td>Perbedaan massa termal dan lokasi pemasangan (permukaan vs tertanam di dalam komponen).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Kedekatan</strong></td>
+                <td>Apa yang ada di dekat saya?</td>
+                <td>Medan magnet berosilasi yang menginduksi arus eddy pada target logam.</td>
+                <td>Jarak deteksi pendek yang gagal saat <em>tolerance stack-up</em> rakitan menggeser celah.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Gerak &amp; Getaran</strong></td>
+                <td>Bagaimana saya bergerak?</td>
+                <td>Massa mikroskopis di atas pegas silikon MEMS yang dibaca secara kapasitif (+ giroskop pada IMU).</td>
+                <td>Gasket lunak atau braket longgar membuat sensor membaca resonansi dudukan, bukan mesin asli.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Visi</strong></td>
+                <td>Apa yang sedang saya lihat?</td>
+                <td>Pencitraan optik untuk membaca bentuk, warna, posisi, dan cacat permukaan.</td>
+                <td>Dudukan kamera kehilangan kelurusan (<em>alignment</em>) akibat getaran mesin dan pemuaian termal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MENTOR REVIEW QUIZ -->
+      <section class="reveal-section" style="margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker kicker-yellow">Ulasan Desain bersama Guru</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">Uji Insting Teknik Mesinmu (4 Studi Kasus)</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md);">
+            <span class="label-voice tabular" id="quiz-score-label">Skor: 0 / 4</span>
+            <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Ulangi Latihan</button>
+          </div>
+        </div>
+
+        <div class="card-grid-2" id="quiz-container">
+          <!-- Kasus 1 -->
+          <div class="quiz-card" id="qcard-0">
+            <span class="label-voice">Kasus 01 · Sistem Knalpot 800 °C</span>
+            <p><strong>Kamu merancang sensor suhu untuk pipa knalpot mesin yang mencapai 800 °C dan penuh getaran. Mana pilihan paling tepat?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(0, 0, this)">Termistor semikonduktor murah</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(0, 1, this)">Termokopel (efek Seebeck)</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(0, 2, this)">Potensiometer geser</button>
+            </div>
+            <div class="lab-feedback" id="qfb-0">Pilih salah satu jawaban di atas untuk melihat evaluasi guru.</div>
+          </div>
+
+          <!-- Kasus 2 -->
+          <div class="quiz-card" id="qcard-1">
+            <span class="label-voice">Kasus 02 · Lengan Robot setelah Mati Listrik</span>
+            <p><strong>Sebuah lengan robot industri tidak boleh kehilangan sudut posisinya sedetik pun setelah listrik padam dan menyala kembali. Sensor apa yang wajib dipakai?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(1, 0, this)">Incremental encoder</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(1, 1, this)">Absolute encoder</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(1, 2, this)">Sensor proksimitas induktif</button>
+            </div>
+            <div class="lab-feedback" id="qfb-1">Pilih salah satu jawaban di atas untuk melihat evaluasi guru.</div>
+          </div>
+
+          <!-- Kasus 3 -->
+          <div class="quiz-card" id="qcard-2">
+            <span class="label-voice">Kasus 03 · Timbangan Terbaca Terlalu Kecil</span>
+            <p><strong>Saat menguji load cell kantilever, nilai gaya yang terbaca selalu 20% lebih kecil dari beban asli padahal kabel jembatan Wheatstone normal. Apa penyebab mekanis paling mungkin?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(2, 0, this)">Dudukan terlalu fleksibel / menyerap gaya</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(2, 1, this)">Massa termal terlalu tinggi</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(2, 2, this)">Arus eddy pada aluminium terlalu kuat</button>
+            </div>
+            <div class="lab-feedback" id="qfb-2">Pilih salah satu jawaban di atas untuk melihat evaluasi guru.</div>
+          </div>
+
+          <!-- Kasus 4 -->
+          <div class="quiz-card" id="qcard-3">
+            <span class="label-voice">Kasus 04 · Sinyal Getaran Motor Aneh</span>
+            <p><strong>Teknisi memasang akselerometer di atas gasket karet tebal untuk meredam benturan, namun grafik getaran malah memunculkan puncak frekuensi aneh. Mengapa?</strong></p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(3, 0, this)">Kamera kehilangan fokus akibat pemuaian</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(3, 1, this)">Sensor membaca resonansi gasket lunaknya sendiri</button>
+              <button type="button" class="btn btn-secondary quiz-opt-btn" onclick="answerQuiz(3, 2, this)">Efek Seebeck terganggu medan magnet</button>
+            </div>
+            <div class="lab-feedback" id="qfb-3">Pilih salah satu jawaban di atas untuk melihat evaluasi guru.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Panduan Sensor Penting untuk Teknik Mesin</strong> · Disusun dengan pendekatan bimbingan langkah demi langkah.
+      </div>
+      <div>
+        Sumber materi: Disarikan dari transkrip video “Every Sensor Mechanical Engineers Should Know” oleh Engineering Gone Wild.
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // State tracking
+    const babCompleted = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false };
+    let potWearOn = false;
+    let incOffsetAngle = 0;
+    const quizCorrectIdx = [1, 1, 0, 1];
+    const quizExplanations = [
+      `Tepat! Termokopel memanfaatkan efek Seebeck dan tahan suhu ekstrem hingga ribuan derajat serta getaran knalpot, sedangkan termistor hanya bekerja di rentang sempit.`,
+      `Benar sekali! Absolute encoder membaca kode sudut unik seketika saat daya kembali menyala, tanpa harus mencari titik nol ulang seperti incremental encoder.`,
+      `Tepat! Jika dudukan terlalu fleksibel atau ada gaya samping, sebagian energi gaya terserap oleh struktur sebelum sempat melendutkan badan load cell.`,
+      `Betul! Kopling mekanis yang lunak seperti gasket karet memiliki frekuensi resonansinya sendiri yang akhirnya mengaburkan getaran struktur motor asli.`
+    ];
+    const quizWrongHints = [
+      `Kurang tepat. Di suhu 800 °C, termistor akan rusak karena rentangnya sempit, dan potensiometer tidak mengukur suhu.`,
+      `Belum tepat. Incremental encoder lupa posisi setelah daya padam, sedangkan sensor induktif hanya mendeteksi ada atau tidaknya logam.`,
+      `Belum tepat. Masalah ini terkait langsung dengan kekakuan struktur penumpu load cell yang menyerap sebagian beban.`,
+      `Kurang pas. Akselerometer butuh kopling mekanis kaku ke rangka; gasket lunak justru menciptakan resonansi palsu.`
+    ];
+    const quizScores = [null, null, null, null];
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleBabDone(num) {
+      babCompleted[num] = !babCompleted[num];
+      const badge = document.getElementById(`badge-bab-${num}`);
+      const btn = document.getElementById(`done-btn-${num}`);
+      if (badge) {
+        if (babCompleted[num]) {
+          badge.textContent = `Selesai`;
+          badge.classList.add(`done`);
+        } else {
+          badge.textContent = `Belum Selesai`;
+          badge.classList.remove(`done`);
+        }
+      }
+      if (btn) {
+        if (babCompleted[num]) {
+          btn.textContent = `Bab 0${num} Selesai`;
+          btn.classList.add(`is-selected`);
+        } else {
+          btn.textContent = `Tandai Bab 0${num} Dipahami`;
+          btn.classList.remove(`is-selected`);
+        }
+      }
+      const totalDone = Object.values(babCompleted).filter(Boolean).length;
+      const counter = document.getElementById(`progress-counter`);
+      if (counter) {
+        counter.textContent = `${totalDone} / 7 Bab`;
+      }
+    }
+
+    // Lab 1: Position
+    function updatePositionLab() {
+      const slider = document.getElementById(`shaft-angle`);
+      if (!slider) return;
+      const deg = Number(slider.value);
+      const degLabel = document.getElementById(`shaft-deg-label`);
+      if (degLabel) degLabel.textContent = `${deg}`;
+
+      // Rotate Potentiometer wiper (-135 to +135 visual sweep)
+      const rad = ((deg - 180) * 0.75 - 90) * (Math.PI / 180);
+      const cx = 129;
+      const cy = 118;
+      const r = 56;
+      const wx = cx + r * Math.cos(rad);
+      const wy = cy + r * Math.sin(rad);
+      const wiperLine = document.getElementById(`pot-wiper-line`);
+      const wiperTip = document.getElementById(`pot-wiper-tip`);
+      if (wiperLine) {
+        wiperLine.setAttribute(`x2`, wx.toFixed(1));
+        wiperLine.setAttribute(`y2`, wy.toFixed(1));
+      }
+      if (wiperTip) {
+        wiperTip.setAttribute(`cx`, wx.toFixed(1));
+        wiperTip.setAttribute(`cy`, wy.toFixed(1));
+      }
+
+      // Rotate encoder disc
+      const encDisc = document.getElementById(`enc-disc-group`);
+      if (encDisc) {
+        encDisc.setAttribute(`transform`, `rotate(${deg} 391 118)`);
+      }
+
+      // Voltage calculation
+      const baseVolt = (deg / 359) * 5.0;
+      const noise = potWearOn ? (((deg % 17) - 8) * 0.09) : 0;
+      const finalVolt = Math.max(0, Math.min(5.0, baseVolt + noise));
+      const potVoltEl = document.getElementById(`pot-volt-val`);
+      const potSubEl = document.getElementById(`pot-sub-val`);
+      const potSvgTxt = document.getElementById(`pot-status-svg`);
+      if (potVoltEl) {
+        potVoltEl.textContent = `${finalVolt.toFixed(2)} V`;
+        potVoltEl.classList.toggle(`is-err`, potWearOn);
+      }
+      if (potSubEl) {
+        potSubEl.textContent = potWearOn ? `Derau kontak wiper (±0.7 V)` : `Sinyal analog stabil`;
+      }
+      if (potSvgTxt) {
+        potSvgTxt.textContent = potWearOn ? `Jalur aus · Kontak melompat!` : `Jalur resistif bersih`;
+      }
+
+      // Incremental vs Absolute
+      const relDeg = (deg - incOffsetAngle + 360) % 360;
+      const incEl = document.getElementById(`inc-angle-val`);
+      const absEl = document.getElementById(`abs-angle-val`);
+      if (incEl) incEl.textContent = `+${relDeg}°`;
+      if (absEl) absEl.textContent = `${deg}°`;
+    }
+
+    function togglePotWear() {
+      potWearOn = !potWearOn;
+      const btn = document.getElementById(`wear-toggle-btn`);
+      const fb = document.getElementById(`pos-feedback`);
+      if (btn) {
+        btn.textContent = potWearOn ? `Simulasi Aus: Aktif` : `Simulasi Aus: Mati`;
+        btn.classList.toggle(`is-selected`, potWearOn);
+      }
+      if (fb) {
+        if (potWearOn) {
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Jalur potensiometer mulai aus! Tegangan analognya bergetar tak stabil, sedangkan encoder non-kontak tetap bersih tanpa gesekan.`;
+        } else {
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Jalur potensiometer bersih. Coba tekan "Matikan & Nyalakan Daya" untuk membandingkan perilaku Incremental vs Absolute Encoder.`;
+        }
+      }
+      updatePositionLab();
+    }
+
+    function triggerPowerCycle() {
+      const slider = document.getElementById(`shaft-angle`);
+      if (!slider) return;
+      incOffsetAngle = Number(slider.value);
+      const incSub = document.getElementById(`inc-sub-val`);
+      const incEl = document.getElementById(`inc-angle-val`);
+      const fb = document.getElementById(`pos-feedback`);
+      if (incEl) incEl.classList.add(`is-err`);
+      if (incSub) incSub.textContent = `Reset ke 0° setelah power cycle!`;
+      if (fb) {
+        fb.className = `lab-feedback state-err`;
+        fb.textContent = `Daya baru saja dinyalakan kembali: Incremental Encoder lupa posisi sebelumnya dan menganggap titik sekarang sebagai 0°. Absolute Encoder langsung melaporkan sudut nyata ${incOffsetAngle}°!`;
+      }
+      updatePositionLab();
+    }
+
+    // Lab 2: Force / Load Cell
+    function updateForceLab() {
+      const loadInput = document.getElementById(`force-load`);
+      const mountSel = document.getElementById(`mount-stiffness`);
+      const dirSel = document.getElementById(`load-dir`);
+      if (!loadInput || !mountSel || !dirSel) return;
+
+      const loadN = Number(loadInput.value);
+      const stiff = mountSel.value;
+      const dir = dirSel.value;
+
+      const loadLbl = document.getElementById(`force-val-label`);
+      const trueSub = document.getElementById(`true-n-sub`);
+      const svgLoadTxt = document.getElementById(`svg-load-txt`);
+      if (loadLbl) loadLbl.textContent = `${loadN}`;
+      if (trueSub) trueSub.textContent = `${loadN}`;
+      if (svgLoadTxt) svgLoadTxt.textContent = `${loadN} N`;
+
+      let factor = 1.0;
+      if (stiff === `flex`) factor *= 0.78;
+      if (dir === `sideload`) factor *= 0.86;
+
+      const measuredN = loadN * factor;
+      const bridgeMv = measuredN * 0.2;
+      const errPct = loadN === 0 ? 0 : Math.abs(1 - factor) * 100;
+
+      // Beam visual deflection
+      const beam = document.getElementById(`beam-rect`);
+      const arrowGroup = document.getElementById(`load-arrow-group`);
+      const bendDeg = (measuredN / 100) * 6.5;
+      if (beam) beam.setAttribute(`transform`, `rotate(${bendDeg.toFixed(2)} 40 107)`);
+      if (arrowGroup) {
+        const tilt = dir === `sideload` ? -22 : 0;
+        const yOff = 48 + (bendDeg * 2.5);
+        arrowGroup.setAttribute(`transform`, `translate(200, ${yOff.toFixed(1)}) rotate(${tilt})`);
+      }
+
+      // Calibration dot & line
+      const calLine = document.getElementById(`actual-cal-line`);
+      const calDot = document.getElementById(`cal-dot`);
+      const endY = 168 - (110 * factor);
+      const dotX = 305 + (loadN / 100) * 175;
+      const dotY = 168 - (measuredN / 100) * 110;
+      if (calLine) calLine.setAttribute(`y2`, endY.toFixed(1));
+      if (calDot) {
+        calDot.setAttribute(`cx`, dotX.toFixed(1));
+        calDot.setAttribute(`cy`, dotY.toFixed(1));
+      }
+
+      const mvEl = document.getElementById(`bridge-mv`);
+      const measEl = document.getElementById(`measured-n`);
+      const errEl = document.getElementById(`force-err-pct`);
+      const errSub = document.getElementById(`force-err-sub`);
+      const mountCap = document.getElementById(`mount-caption-svg`);
+      const fb = document.getElementById(`force-feedback`);
+
+      if (mvEl) mvEl.textContent = `${bridgeMv.toFixed(1)} mV`;
+      if (measEl) measEl.textContent = `${measuredN.toFixed(1)} N`;
+      if (errEl) {
+        errEl.textContent = `${errPct.toFixed(1)}%`;
+        errEl.classList.toggle(`is-ok`, errPct === 0);
+        errEl.classList.toggle(`is-err`, errPct > 0);
+      }
+      if (errSub) {
+        errSub.textContent = errPct === 0 ? `Sesuai kalibrasi` : `Pembacaan meleset`;
+      }
+
+      if (fb && mountCap) {
+        if (stiff === `rigid` && dir === `axial`) {
+          mountCap.textContent = `Dudukan kaku · Deformasi elastis presisi`;
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Pembacaan akurat! Beban bekerja searah sumbu desain dan dudukan kaku meneruskan seluruh gaya ke balok load cell.`;
+        } else if (stiff === `flex` && dir === `sideload`) {
+          mountCap.textContent = `Dudukan lentur + gaya samping merusak bacaan!`;
+          fb.className = `lab-feedback state-err`;
+          fb.textContent = `Galat besar (${errPct.toFixed(1)}%)! Dudukan fleksibel menyerap sebagian gaya dan gaya samping menimbulkan momen lentur yang mengacaukan strain gauge.`;
+        } else if (stiff === `flex`) {
+          mountCap.textContent = `Dudukan terlalu fleksibel menyerap gaya`;
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Hati-hati: dudukan terlalu lentur sehingga menyerap ~22% beban sebelum mencapai sensor. Ingat, sensor adalah bagian dari struktur!`;
+        } else {
+          mountCap.textContent = `Gaya samping (side load) memutar arah regangan`;
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Peringatan: pembebanan miring menciptakan gaya samping dan momen lentur yang membiaskan bacaan jembatan Wheatstone.`;
+        }
+      }
+    }
+
+    // Lab 3: Pressure
+    function updatePressureLab() {
+      const pEl = document.getElementById(`pressure-kpa`);
+      const envEl = document.getElementById(`fluid-env`);
+      const matEl = document.getElementById(`diaphragm-mat`);
+      if (!pEl || !envEl || !matEl) return;
+
+      const kpa = Number(pEl.value);
+      const env = envEl.value;
+      const mat = matEl.value;
+
+      const kpaLbl = document.getElementById(`press-kpa-label`);
+      if (kpaLbl) kpaLbl.textContent = `${kpa}`;
+
+      // Diaphragm curve bend
+      const bendY = 95 - (kpa / 500) * 34;
+      const dPath = document.getElementById(`diaphragm-path`);
+      const piezo = document.getElementById(`piezo-pad`);
+      if (dPath) dPath.setAttribute(`d`, `M 23 95 Q 140 ${bendY.toFixed(1)} 257 95`);
+      if (piezo) piezo.setAttribute(`y`, (bendY + 13).toFixed(1));
+
+      // Needle rotation (-120 to +120 deg)
+      const needleDeg = -120 + (kpa / 500) * 240;
+      const needle = document.getElementById(`gauge-needle`);
+      if (needle) needle.setAttribute(`transform`, `rotate(${needleDeg.toFixed(1)} 395 105)`);
+
+      const envNames = {
+        air: `FLUIDA: UDARA BERSIH`,
+        oil: `FLUIDA: OLI PANAS 135 °C`,
+        corrosive: `FLUIDA: KIMIA KOROSIF`
+      };
+      const fluidSvg = document.getElementById(`fluid-label-svg`);
+      if (fluidSvg) fluidSvg.textContent = envNames[env] || `FLUIDA`;
+
+      // Material durability logic
+      let status = `AMAN`;
+      let statusType = `ok`;
+      let fbText = `Kombinasi material aman. Diafragma melendut secara elastis dan cocok dengan fluida kerja.`;
+
+      if (mat === `polymer` && (env === `oil` || env === `corrosive` || kpa > 320)) {
+        status = `GAGAL`;
+        statusType = `err`;
+        fbText = `Bahaya kegagalan diafragma! Polimer biasa melunak pada suhu oli 135 °C, rapuh terhadap fluida korosif, atau robek pada tekanan tinggi.`;
+      } else if (mat === `silicon` && env === `corrosive`) {
+        status = `TERKIKIS`;
+        statusType = `err`;
+        fbText = `Silikon MEMS tanpa pelindung langsung terkorosi oleh fluida kimia! Gunakan isolasi diafragma Baja Tahan Karat 316L.`;
+      } else if (mat === `silicon` && env === `oil` && kpa > 380) {
+        status = `WASPADA`;
+        statusType = `warn`;
+        fbText = `Oli panas bertekanan tinggi mendekati batas kemasan silikon MEMS standar; pertimbangkan isolasi diafragma baja tahan karat.`;
+      }
+
+      const pressRead = document.getElementById(`press-readout`);
+      const pressVolt = document.getElementById(`press-volt-sub`);
+      const deflEl = document.getElementById(`diaphragm-deflect`);
+      const matStatEl = document.getElementById(`mat-status`);
+      const matSubEl = document.getElementById(`mat-sub`);
+      const fb = document.getElementById(`press-feedback`);
+
+      if (pressRead) pressRead.textContent = `${kpa} kPa`;
+      if (pressVolt) pressVolt.textContent = `${((kpa / 500) * 5).toFixed(2)} V sinyal`;
+      if (deflEl) deflEl.textContent = `${(kpa * 0.08).toFixed(1)} µm`;
+
+      if (matStatEl) {
+        matStatEl.textContent = status;
+        matStatEl.classList.toggle(`is-ok`, statusType === `ok`);
+        matStatEl.classList.toggle(`is-err`, statusType === `err`);
+      }
+      if (matSubEl) {
+        matSubEl.textContent = statusType === `ok` ? `Tahan jutaan siklus` : `Risiko kerusakan lingkungan`;
+      }
+      if (fb) {
+        fb.className = `lab-feedback state-${statusType}`;
+        fb.textContent = fbText;
+      }
+    }
+
+    // Lab 4: Temperature
+    function updateTempLab() {
+      const tInput = document.getElementById(`temp-target`);
+      const mountSel = document.getElementById(`temp-mount`);
+      if (!tInput || !mountSel) return;
+
+      const tempC = Number(tInput.value);
+      const mount = mountSel.value;
+
+      const tLbl = document.getElementById(`temp-c-label`);
+      if (tLbl) tLbl.textContent = `${tempC}`;
+
+      // Highlight selected thermal curve
+      const cFast = document.getElementById(`curve-fast`);
+      const cSlow = document.getElementById(`curve-slow`);
+      if (cFast && cSlow) {
+        cFast.setAttribute(`stroke-width`, mount === `buried` ? `5` : `2`);
+        cSlow.setAttribute(`stroke-width`, mount === `surface` ? `5` : `2`);
+      }
+
+      const tcEl = document.getElementById(`tc-status`);
+      const tcSub = document.getElementById(`tc-sub`);
+      const rtdEl = document.getElementById(`rtd-status`);
+      const rtdSub = document.getElementById(`rtd-sub`);
+      const thmEl = document.getElementById(`thm-status`);
+      const thmSub = document.getElementById(`thm-sub`);
+      const fb = document.getElementById(`temp-feedback`);
+
+      // Evaluate suitability
+      if (tcEl && tcSub) {
+        tcEl.textContent = `COCOK`;
+        tcEl.className = `metric-val is-ok`;
+        tcSub.textContent = tempC > 500 ? `Unggul di panas ekstrem` : `Tanpa catu daya eksternal`;
+      }
+      if (rtdEl && rtdSub) {
+        const rtdOk = tempC <= 650;
+        rtdEl.textContent = rtdOk ? `COCOK` : `BATAS ATAS`;
+        rtdEl.className = `metric-val ${rtdOk ? `is-ok` : `is-err`}`;
+        rtdSub.textContent = rtdOk ? `Akurasi & stabilitas tinggi` : `Melebihi rentang platina standar`;
+      }
+      if (thmEl && thmSub) {
+        const thmOk = tempC <= 260;
+        thmEl.textContent = thmOk ? `COCOK` : `RUSAK`;
+        thmEl.className = `metric-val ${thmOk ? `is-ok` : `is-err`}`;
+        thmSub.textContent = thmOk ? `Sensitif di rentang sempit` : `Terlalu panas untuk semikonduktor`;
+      }
+
+      if (fb) {
+        if (mount === `surface`) {
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Pemasangan di permukaan luar! Aliran udara luar dan hambatan kontak membuat sensor terlambat merespons dan membaca jauh lebih rendah dari suhu inti komponen (${tempC} °C).`;
+        } else if (tempC > 650) {
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Pada suhu ekstrem ${tempC} °C (seperti knalpot atau tungku), Termokopel adalah pilihan paling andal. Pemasangan tertanam memberi akurasi inti.`;
+        } else {
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Pemasangan tertanam memberi kontak massa termal terbaik sehingga bacaan cepat menyusul suhu asli (${tempC} °C).`;
+        }
+      }
+    }
+
+    // Lab 5: Proximity
+    function updateProxLab() {
+      const gapEl = document.getElementById(`prox-gap`);
+      const tolEl = document.getElementById(`prox-tol`);
+      const matEl = document.getElementById(`prox-mat`);
+      if (!gapEl || !tolEl || !matEl) return;
+
+      const gap = Number(gapEl.value);
+      const tol = Number(tolEl.value);
+      const mat = matEl.value;
+
+      const gapLbl = document.getElementById(`prox-gap-label`);
+      const tolLbl = document.getElementById(`prox-tol-label`);
+      if (gapLbl) gapLbl.textContent = gap.toFixed(1);
+      if (tolLbl) tolLbl.textContent = tol.toFixed(1);
+
+      const minGap = Math.max(0.1, gap - tol);
+      const maxGap = gap + tol;
+      const maxSpec = 4.0;
+
+      // Visual position of target (158px is sensor tip, 30px per mm)
+      const targetX = 158 + gap * 30;
+      const targetGroup = document.getElementById(`prox-target-group`);
+      const targetRect = document.getElementById(`prox-target-rect`);
+      const eddyRing = document.getElementById(`eddy-ring`);
+      const led = document.getElementById(`prox-led`);
+      const ledTxt = document.getElementById(`prox-led-txt`);
+
+      if (targetGroup) targetGroup.setAttribute(`transform`, `translate(${targetX.toFixed(1)}, 0)`);
+      if (targetRect) {
+        targetRect.setAttribute(`fill`, mat === `metal` ? `var(--primary-container)` : `var(--surface-container)`);
+      }
+
+      const detectedNominal = mat === `metal` && gap <= maxSpec;
+      const alwaysReliable = mat === `metal` && maxGap <= maxSpec;
+
+      if (eddyRing) {
+        eddyRing.style.opacity = detectedNominal ? `1` : `0.15`;
+      }
+      if (led && ledTxt) {
+        led.setAttribute(`fill`, detectedNominal ? `var(--primary-container)` : `var(--surface-container-low)`);
+        ledTxt.textContent = detectedNominal ? `OUTPUT: ON` : `OUTPUT: OFF`;
+      }
+
+      const rangeEl = document.getElementById(`prox-range-val`);
+      const eddyVal = document.getElementById(`eddy-val`);
+      const eddySub = document.getElementById(`eddy-sub`);
+      const relVal = document.getElementById(`prox-rel-val`);
+      const relSub = document.getElementById(`prox-rel-sub`);
+      const fb = document.getElementById(`prox-feedback`);
+
+      if (rangeEl) rangeEl.textContent = `${minGap.toFixed(1)} – ${maxGap.toFixed(1)} mm`;
+      if (eddyVal && eddySub) {
+        if (mat === `plastic`) {
+          eddyVal.textContent = `TIDAK ADA`;
+          eddyVal.className = `metric-val is-err`;
+          eddySub.textContent = `Target bukan logam`;
+        } else if (detectedNominal) {
+          eddyVal.textContent = `KUAT`;
+          eddyVal.className = `metric-val is-ok`;
+          eddySub.textContent = `Menyerap energi medan`;
+        } else {
+          eddyVal.textContent = `LEMAH`;
+          eddyVal.className = `metric-val is-err`;
+          eddySub.textContent = `Target terlalu jauh (> 4 mm)`;
+        }
+      }
+
+      if (relVal && relSub && fb) {
+        if (mat === `plastic`) {
+          relVal.textContent = `BUTA`;
+          relVal.className = `metric-val is-err`;
+          relSub.textContent = `Non-logam tak terdeteksi`;
+          fb.className = `lab-feedback state-err`;
+          fb.textContent = `Sensor induktif hanya mendeteksi logam karena butuh arus eddy! Untuk target plastik/kayu, gunakan sensor kapasitif atau optik.`;
+        } else if (alwaysReliable) {
+          relVal.textContent = `ANDAL`;
+          relVal.className = `metric-val is-ok`;
+          relSub.textContent = `Masuk batas 4.0 mm`;
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Mantap! Celah terburuk (${maxGap.toFixed(1)} mm) tetap berada di dalam batas deteksi 4.0 mm sensor induktif.`;
+        } else if (detectedNominal) {
+          relVal.textContent = `RAWAN GAGAL`;
+          relVal.className = `metric-val is-err`;
+          relSub.textContent = `Bisa meleset ke ${maxGap.toFixed(1)} mm`;
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Jebakan tolerance stack-up! Secara nominal jaraknya ${gap.toFixed(1)} mm, tetapi toleransi ±${tol.toFixed(1)} mm bisa membuat celah melebar hingga ${maxGap.toFixed(1)} mm dan sensor berhenti membaca!`;
+        } else {
+          relVal.textContent = `TERLEWAT`;
+          relVal.className = `metric-val is-err`;
+          relSub.textContent = `Di luar batas 4.0 mm`;
+          fb.className = `lab-feedback state-err`;
+          fb.textContent = `Target berada di luar jarak deteksi 4.0 mm. Dekatkan dudukan sensor pada rancangan mekanis.`;
+        }
+      }
+    }
+
+    // Lab 6: Vibration / Accelerometer
+    function buildWavePath(amp, freq, distortAmp, distortFreq) {
+      let d = ``;
+      for (let i = 0; i <= 52; i++) {
+        const x = 232 + i * 5.0;
+        const t = i / 52;
+        const yVal = Math.sin(t * Math.PI * 2 * freq) * amp + Math.sin(t * Math.PI * 2 * distortFreq + 0.7) * distortAmp;
+        const y = 108 - Math.max(-56, Math.min(56, yVal));
+        d += (i === 0 ? `M ` : ` L `) + `${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function updateVibrationLab() {
+      const mEl = document.getElementById(`motor-state`);
+      const vEl = document.getElementById(`vib-mount`);
+      if (!mEl || !vEl) return;
+
+      const state = mEl.value;
+      const mount = vEl.value;
+
+      let trueAmpPx = 8;
+      let trueFreq = 3;
+      let trueG = 0.4;
+      if (state === `imbalance`) {
+        trueAmpPx = 28;
+        trueFreq = 3;
+        trueG = 2.4;
+      } else if (state === `misalign`) {
+        trueAmpPx = 24;
+        trueFreq = 6;
+        trueG = 2.1;
+      }
+
+      const distortAmpPx = mount === `soft` ? 26 : 0;
+      const distortFreq = mount === `soft` ? 9 : 0;
+      const readG = mount === `soft` ? (trueG + 2.8) : trueG;
+
+      const waveTrue = document.getElementById(`vib-wave-true`);
+      const waveRead = document.getElementById(`vib-wave-read`);
+      const memsMass = document.getElementById(`mems-mass`);
+
+      if (waveTrue) waveTrue.setAttribute(`d`, buildWavePath(trueAmpPx, trueFreq, 0, 0));
+      if (waveRead) waveRead.setAttribute(`d`, buildWavePath(trueAmpPx, trueFreq, distortAmpPx, distortFreq));
+      if (memsMass) {
+        const shiftX = mount === `soft` ? 11 : (state === `normal` ? 2 : 8);
+        memsMass.setAttribute(`x`, `${84 + shiftX}`);
+      }
+
+      const trueEl = document.getElementById(`vib-true-amp`);
+      const readEl = document.getElementById(`vib-read-amp`);
+      const freqSub = document.getElementById(`vib-freq-sub`);
+      const qualEl = document.getElementById(`vib-qual-val`);
+      const qualSub = document.getElementById(`vib-qual-sub`);
+      const fb = document.getElementById(`vib-feedback`);
+
+      if (trueEl) trueEl.textContent = `${trueG.toFixed(1)} g`;
+      if (readEl) {
+        readEl.textContent = `${readG.toFixed(1)} g`;
+        readEl.classList.toggle(`is-err`, mount === `soft`);
+      }
+      if (freqSub) {
+        freqSub.textContent = mount === `soft` ? `Resonansi dudukan palsu!` : `Sinkron getaran struktur`;
+      }
+      if (qualEl && qualSub && fb) {
+        if (mount === `soft`) {
+          qualEl.textContent = `TERDISTORSI`;
+          qualEl.className = `metric-val is-err`;
+          qualSub.textContent = `Gasket lunak beresonansi`;
+          fb.className = `lab-feedback state-err`;
+          fb.textContent = `Sinyal rusak oleh resonansi dudukan! Karena dipasang di atas gasket karet/braket longgar, akselerometer merekam getaran karet itu sendiri, bukan kondisi motor sebenarnya.`;
+        } else {
+          qualEl.textContent = `VALID`;
+          qualEl.className = `metric-val is-ok`;
+          qualSub.textContent = `Kopling mekanis kaku`;
+          fb.className = `lab-feedback state-ok`;
+          if (state === `normal`) {
+            fb.textContent = `Kopling kaku diverifikasi! Motor berjalan mulus dengan amplitudo getaran rendah.`;
+          } else if (state === `imbalance`) {
+            fb.textContent = `Terdeteksi ketidakseimbangan rotor (imbalance) pada frekuensi putar utama berkat pemasangan braket yang kaku!`;
+          } else {
+            fb.textContent = `Terdeteksi ketidaksejajaran poros (misalignment) dari harmonik getaran frekuensi tinggi yang terekam bersih!`;
+          }
+        }
+      }
+    }
+
+    // Lab 7: Vision Alignment
+    function updateVisionLab() {
+      const vibEl = document.getElementById(`vis-vib`);
+      const tempEl = document.getElementById(`vis-temp`);
+      const brkEl = document.getElementById(`vis-bracket`);
+      if (!vibEl || !tempEl || !brkEl) return;
+
+      const vib = Number(vibEl.value);
+      const dt = Number(tempEl.value);
+      const brk = brkEl.value;
+
+      const vibLbl = document.getElementById(`vis-vib-label`);
+      const tempLbl = document.getElementById(`vis-temp-label`);
+      if (vibLbl) vibLbl.textContent = `${vib}`;
+      if (tempLbl) tempLbl.textContent = `${dt}`;
+
+      const mult = brk === `flimsy` ? 1.0 : 0.14;
+      const driftMm = (vib * 0.65 + dt * 0.12) * mult;
+      const shiftX = driftMm * 4.2;
+      const shiftY = driftMm * 2.1;
+
+      const roiGroup = document.getElementById(`vision-roi-group`);
+      const roiTag = document.getElementById(`roi-tag-txt`);
+      if (roiGroup) {
+        roiGroup.setAttribute(`transform`, `translate(${shiftX.toFixed(1)}, ${shiftY.toFixed(1)})`);
+      }
+
+      const acc = Math.max(28, Math.round(100 - driftMm * 8.5));
+      const driftEl = document.getElementById(`vis-drift-mm`);
+      const accEl = document.getElementById(`vis-acc-pct`);
+      const accSub = document.getElementById(`vis-acc-sub`);
+      const fb = document.getElementById(`vis-feedback`);
+
+      if (driftEl) driftEl.textContent = `${driftMm.toFixed(1)} mm`;
+      if (accEl) {
+        accEl.textContent = `${acc}%`;
+        accEl.className = `metric-val ${acc >= 88 ? `is-ok` : `is-err`}`;
+      }
+      if (roiTag) {
+        roiTag.textContent = acc >= 88 ? `ROI TERKUNCI` : `ROI MELESET!`;
+      }
+      if (accSub) {
+        accSub.textContent = acc >= 88 ? `Cacat terbaca jelas` : `Target terpotong`;
+      }
+      if (fb) {
+        if (brk === `flimsy` && acc < 88) {
+          fb.className = `lab-feedback state-err`;
+          fb.textContent = `Alignment kamera bergeser ${driftMm.toFixed(1)} mm! Braket tipis bergetar dan memuai saat suhu naik, membuat model AI gagal mendeteksi cacat.`;
+        } else if (brk === `flimsy`) {
+          fb.className = `lab-feedback state-warn`;
+          fb.textContent = `Braket L tipis masih terbaca pada beban ringan, tetapi sangat rentan meleset begitu getaran mesin atau suhu pabrik meningkat.`;
+        } else {
+          fb.className = `lab-feedback state-ok`;
+          fb.textContent = `Braket kaku dan simetris menjaga posisi kamera tetap stabil—membuktikan bahwa AI tetap butuh desain mekanis yang solid.`;
+        }
+      }
+    }
+
+    // Mentor Design Review Quiz
+    function answerQuiz(qIdx, optIdx, btn) {
+      const card = document.getElementById(`qcard-${qIdx}`);
+      const fb = document.getElementById(`qfb-${qIdx}`);
+      if (!card || !fb) return;
+
+      const buttons = card.querySelectorAll(`.quiz-opt-btn`);
+      buttons.forEach(function (b) {
+        b.classList.remove(`opt-correct`, `opt-wrong`);
+      });
+
+      const isCorrect = optIdx === quizCorrectIdx[qIdx];
+      quizScores[qIdx] = isCorrect ? 1 : 0;
+
+      if (isCorrect) {
+        btn.classList.add(`opt-correct`);
+        fb.className = `lab-feedback state-ok`;
+        fb.textContent = quizExplanations[qIdx];
+      } else {
+        btn.classList.add(`opt-wrong`);
+        fb.className = `lab-feedback state-err`;
+        fb.textContent = quizWrongHints[qIdx];
+      }
+
+      const totalScore = quizScores.reduce(function (sum, v) {
+        return sum + (v === 1 ? 1 : 0);
+      }, 0);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      if (scoreLabel) {
+        scoreLabel.textContent = `Skor: ${totalScore} / 4`;
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < 4; i++) {
+        quizScores[i] = null;
+        const card = document.getElementById(`qcard-${i}`);
+        const fb = document.getElementById(`qfb-${i}`);
+        if (card) {
+          const buttons = card.querySelectorAll(`.quiz-opt-btn`);
+          buttons.forEach(function (b) {
+            b.classList.remove(`opt-correct`, `opt-wrong`);
+          });
+        }
+        if (fb) {
+          fb.className = `lab-feedback`;
+          fb.textContent = `Pilih salah satu jawaban di atas untuk melihat evaluasi guru.`;
+        }
+      }
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      if (scoreLabel) {
+        scoreLabel.textContent = `Skor: 0 / 4`;
+      }
+    }
+
+    // Initialize everything on load
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updatePositionLab();
+      updateForceLab();
+      updatePressureLab();
+      updateTempLab();
+      updateProxLab();
+      updateVibrationLab();
+      updateVisionLab();
+
+      // Scroll reveal with safe threshold
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (`IntersectionObserver` in window) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove(`reveal-pending`);
+              entry.target.classList.add(`reveal-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        sections.forEach(function (sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            sec.classList.add(`reveal-pending`);
+            observer.observe(sec);
+          } else {
+            sec.classList.add(`reveal-visible`);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

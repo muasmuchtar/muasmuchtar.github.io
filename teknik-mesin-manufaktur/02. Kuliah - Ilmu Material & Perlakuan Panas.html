@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliah Interaktif: Ilmu Material & Perlakuan Panas (Material Science)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Chart.js for Interactive Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .nav-btn.active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-left: 4px solid #3b82f6;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .analogy-box {
+            background-color: #eff6ff;
+            border-left: 5px solid #2563eb;
+        }
+        .prof-quote {
+            background-color: #f0fdf4;
+            border-left: 5px solid #16a34a;
+        }
+        .warn-box {
+            background-color: #fff7ed;
+            border-left: 5px solid #ea580c;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Navbar Top -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-atom text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Ruang Kuliah Dosen: Ilmu Material</h1>
+                    <p class="text-xs text-blue-300">Konsep Dasar, Diagram Fase, TTT, & Laku Panas (Material Science)</p>
+                </div>
+            </div>
+            <div class="text-right hidden sm:block">
+                <span class="inline-flex items-center gap-x-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                    <i class="fa-solid fa-graduation-cap"></i> Modul Pembelajaran Interaktif
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-6 flex-grow grid grid-cols-1 lg:grid-cols-4 gap-6 w-full">
+
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-1 bg-white rounded-xl shadow-md p-4 h-fit sticky top-20">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2">Daftar Modul Kuliah</h2>
+            <nav class="space-y-1">
+                <button onclick="switchTab('modul1')" id="btn-modul1" class="nav-btn active w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-cubes w-6 text-blue-500"></i> 1. Paduan & Gibbs Rule</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul2')" id="btn-modul2" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-diagram-project w-6 text-blue-500"></i> 2. Diagram Fase Binary</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul3')" id="btn-modul3" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-scale-balanced w-6 text-blue-500"></i> 3. Lever Rule & Butir</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul4')" id="btn-modul4" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-fire-burner w-6 text-blue-500"></i> 4. Diagram Besi-Karbon</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul5')" id="btn-modul5" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-clock-rotate-left w-6 text-blue-500"></i> 5. Diagram TTT & Martensite</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul6')" id="btn-modul6" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-temperature-arrow-up w-6 text-blue-500"></i> 6. Process Heat Treatment</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('modul7')" id="btn-modul7" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-shield-halved w-6 text-blue-500"></i> 7. Case Hardening</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('lab')" id="btn-lab" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-calculator w-6 text-indigo-600"></i> Lab & Kalkulator Praktikum</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="switchTab('quiz')" id="btn-quiz" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition flex items-center justify-between">
+                    <span><i class="fa-solid fa-list-check w-6 text-emerald-600"></i> Kuis Evaluasi Ujian</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </nav>
+
+            <div class="mt-6 p-3 bg-slate-100 rounded-lg text-xs text-slate-500 border border-slate-200">
+                <p><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> <strong>Tips Belajar:</strong> Pelajari setiap bab secara berurutan. Gunakan simulator di tab Praktikum untuk memperdalam pemahaman numerik.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="lg:col-span-3 space-y-6">
+
+            <!-- MODUL 1 -->
+            <div id="modul1" class="tab-content active bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 1</span>
+                    <h2 class="text-xl font-bold text-slate-800">Mengapa Logam Paduan (Alloy) Lebih Kuat & Aturan Fase Gibbs</h2>
+                </div>
+
+                <div class="prof-quote p-4 rounded-xl mb-5">
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-user-tie text-2xl text-emerald-600 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-emerald-900">Catatan Dosen di Kelas:</h4>
+                            <p class="text-sm text-emerald-800 mt-1">
+                                "Selamat datang mahasiswa sekalian! Tahukah Anda mengapa perhiasan tidak pernah dibuat dari emas murni 24 karat? Logam murni itu sangat lemah [3, 4]! Untuk membuatnya kuat, kita wajib menambahkan unsur pengotor (impurity) sehingga terbentuk <em>Alloy</em> [4, 5]."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Analogi Dosen: Roti Kering vs Roti Kismis
+                    </h3>
+                    <div class="analogy-box p-4 rounded-xl text-sm leading-relaxed text-slate-700 space-y-2">
+                        <p>Bayangkan Anda membuat roti dari adonan tepung murni. Saat dipanggang, roti murni sangat empuk dan lunak; jika ditekan sedikit saja langsung mampat dan koyak. Logam murni (seperti Emas 24 Karat atau Besi murni) persis seperti itu [3, 4]—atom-atomnya mudah sekali bergeser (dislokasi).</p>
+                        <p>Namun, jika Anda memasukkan butiran kismis atau kacang keras (unsur pengotor/impurity seperti Tembaga atau Cadmium) ke dalam adonan, butiran kismis tersebut akan <strong>mengunci pergeseran lapisan adonan</strong> [4, 5]. Hasilnya? Roti paduan (Alloy / Emas 22 Karat) menjadi jauh lebih kokoh dan tahan tekanan!</p>
+                    </div>
+
+                    <div class="warn-box p-4 rounded-xl text-sm text-amber-900 my-4">
+                        <h4 class="font-bold flex items-center gap-2 text-amber-950">
+                            <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Mitos Salah Mahasiswa (Mata Ujian GATE/Teknik):
+                        </h4>
+                        <p class="mt-1">
+                            Banyak mahasiswa mengira karena Alloy lebih kuat dari logam murni, maka titik leburnya (<em>melting point</em>) pasti lebih tinggi. <strong>Ini SALAH BESAR [7]!</strong> Titik lebur dan kekuatan mekanis adalah dua sifat fisik yang sama sekali tidak berhubungan [7]. Titik lebur paduan tidak pernah lebih tinggi dari komponen penyusunnya yang paling tinggi; nilainya berada di antaranya atau justru lebih rendah [7, 8].
+                        </p>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-lg mt-6">Aturan Fase Gibbs (Gibbs Phase Rule)</h3>
+                    <p class="text-sm text-slate-600">
+                        Untuk sistem termodinamika umum, Aturan Fase Gibbs dinyatakan dengan rumus [9]:
+                    </p>
+                    <div class="bg-slate-100 p-4 rounded-xl text-center my-2 font-mono text-base font-bold text-slate-800">
+                        $$C + 2 = F + P$$
+                    </div>
+                    <ul class="list-disc list-inside text-sm text-slate-600 space-y-1 ml-2">
+                        <li><strong>C (Components):</strong> Jumlah komponen kimia independen [9].</li>
+                        <li><strong>F (Degrees of Freedom):</strong> Jumlah variabel bebas (suhu, tekanan, konsentrasi) [9].</li>
+                        <li><strong>P (Phases):</strong> Jumlah fasa yang berada dalam kesetimbangan [9].</li>
+                    </ul>
+
+                    <p class="text-sm text-slate-600 mt-4">
+                        Namun, dalam metalurgi, <strong>Diagram Fase Binary</strong> dibuat pada <em>tekanan atmosfer konstan</em> (satu derajat kebebasan sengaja dibatasi) [9, 10]. Maka rumus Gibbs yang dimodifikasi menjadi [10]:
+                    </p>
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-center my-2 font-mono text-lg font-bold text-blue-900">
+                        $$C + 1 = F^* + P$$
+                    </div>
+                    <p class="text-xs text-slate-500 italic text-center">di mana $F^*$ adalah derajat kebebasan bebas yang tersisa (suhu & komposisi) [10].</p>
+                </div>
+            </div>
+
+            <!-- MODUL 2 -->
+            <div id="modul2" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 2</span>
+                    <h2 class="text-xl font-bold text-slate-800">3 Tipe Diagram Fase Binary (Isomorphous, Eutectic, & Insolubility)</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">
+                        Saat dua logam dicampur, terbentuk Diagram Fase Binary berdasarkan kelarutannya di fasa cair dan fasa padat [10, 15]:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded font-bold">Tipe 1</span>
+                            <h4 class="font-bold text-slate-800 mt-2">Isomorphous System</h4>
+                            <p class="text-xs text-slate-600 mt-1">Larut sempurna dalam fasa cair dan padat (fasa tunggal/solid solution) [14, 16]. Contoh klasik: <strong>Cu-Ni (Tembaga-Nikel)</strong> [16].</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <span class="bg-emerald-600 text-white text-xs px-2 py-1 rounded font-bold">Tipe 2</span>
+                            <h4 class="font-bold text-slate-800 mt-2">Eutectic System</h4>
+                            <p class="text-xs text-slate-600 mt-1">Larut sempurna dalam cair, tetapi <em>terbatas/parsial</em> dalam fasa padat [36]. Contoh: <strong>Pb-Sn (Timbal-Timah)</strong> [34].</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded font-bold">Tipe 3</span>
+                            <h4 class="font-bold text-slate-800 mt-2">Complete Insolubility</h4>
+                            <p class="text-xs text-slate-600 mt-1">Larut dalam cair, namun sama sekali <em>tidak larut</em> di fasa padat [38]. Contoh: Paduan Bismuth [38].</p>
+                        </div>
+                    </div>
+
+                    <div class="prof-quote p-4 rounded-xl">
+                        <h4 class="font-bold text-emerald-900 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Konsep Isomorphous & Meshi Zone (Cu-Ni System)
+                        </h4>
+                        <p class="text-sm text-emerald-800 mt-2">
+                            Pada sistem Isomorphous Cu-Ni (Titik lebur Cu = 1085°C, Ni = 1452°C) [16], pembekuan alloy tidak terjadi pada satu titik suhu tunggal, melainkan pada <strong>rentang suhu</strong> antara garis <em>Liquidus</em> dan garis <em>Solidus</em> [17, 18]. Daerah campuran antara fasa cair dan padat ini disebut daerah bubur / <strong>Mushy Zone</strong> [17].
+                        </p>
+                    </div>
+
+                    <div class="analogy-box p-4 rounded-xl text-sm text-slate-700 mt-4">
+                        <h4 class="font-bold text-blue-900"><i class="fa-solid fa-flask"></i> Analogi Reaksi Eutectic:</h4>
+                        <p class="mt-1">
+                            Reaksi Eutectic terjadi pada suhu konstan terendah tempat cairan langsung membeku menjadi dua fasa padat sekaligus tanpa melalui daerah bubur mushy zone ($	ext{Liquid} ightarrow lpha + eta$) [37]. Ini mirip seperti larutan sirup gula pekat yang mendadak membeku secara instan menjadi campuran kristal gula murni dan es kristal saat suhu mencapai titik eutektik [37].
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUL 3 -->
+            <div id="modul3" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 3</span>
+                    <h2 class="text-xl font-bold text-slate-800">Aturan Lever (Lever Rule) & Pembentukan Batas Butir</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-800 text-lg">1. Aturan Lever (Lever Rule)</h3>
+                    <p class="text-sm text-slate-600">
+                        Aturan Lever digunakan khusus pada daerah fasa ganda (mushy zone) untuk menghitung fraksi massa fasa padat ($m_S$) dan fasa cair ($m_L$) [22, 25]:
+                    </p>
+
+                    <div class="bg-slate-100 p-4 rounded-xl text-center space-y-2 font-mono text-sm font-bold text-slate-800">
+                        <div>$$m_S = rac{C_O - C_L}{C_S - C_L}$$</div>
+                        <div>$$m_L = rac{C_S - C_O}{C_S - C_L}$$</div>
+                    </div>
+
+                    <div class="analogy-box p-4 rounded-xl text-sm text-slate-700">
+                        <h4 class="font-bold text-blue-900"><i class="fa-solid fa-scale-balanced"></i> Trik Dosen Momen Jungkat-Jungkit:</h4>
+                        <p class="mt-1">
+                            Untuk mencari fraksi massa <strong>Fasa Padat ($m_S$)</strong> yang berada di sebelah kanan fulcrum, ambillah <strong>panjang lengan di sebelah kiri</strong> ($C_O - C_L$) dibagi total panjang garis tie-line ($C_S - C_L$) [25]. Begitu juga sebaliknya! Selalu ambil sisi yang berlawanan [25].
+                        </p>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-lg mt-6">2. Pembentukan Batas Butir (Grain Boundary)</h3>
+                    <p class="text-sm text-slate-600">
+                        Saat logam cair mendingin, inti padat (<em>nucleation</em>) mulai tumbuh membentuk front solidifikasi dengan susunan atom berorientasi tertentu [27]. Saat front-front solidifikasi yang berbeda orientasi tersebut bertemu dan menyatu (<em>fuse together</em>), terjadilah ketidakcocokan orientasi atom (<em>mismatch angle</em> $	heta$) [28, 29]. Daerah perbatasan itulah yang disebut <strong>Grain Boundary</strong> [29].
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-thumbs-up"></i> Kapan Grain Boundary Menguntungkan?</h4>
+                            <p class="text-xs text-emerald-800 mt-1">Untuk <strong>Kekuatan Mekanis (Strength)</strong> [30]! Batas butir bertindak sebagai "tembok perintang" yang menghambat pergerakan dislokasi atom.</p>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-rose-900 text-sm"><i class="fa-solid fa-thumbs-down"></i> Kapan Grain Boundary Merugikan?</h4>
+                            <p class="text-xs text-rose-800 mt-1">Untuk <strong>Korosi & Creep suhu tinggi</strong> [30, 31]! Di batas butir, ikatan atom melenggang jauh sehingga oksigen menyerang duluan [30], dan pada suhu tinggi material batas butir cenderung melumer/mengalir (creep) [31].</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-sm text-amber-900 mt-4">
+                        <h4 class="font-bold flex items-center gap-2"><i class="fa-solid fa-plane text-amber-600"></i> Studi Kasus Kedirgantaraan (Kalpana Chawla & Superalloys):</h4>
+                        <p class="mt-1 text-xs leading-relaxed">
+                            Pada sudu turbin mesin jet atau space shuttle yang mengalami gesekan udara ekstrem, material ber-batas butir akan mengalami <em>creep failure</em> (meleleh/deformasi berlanjut) [31-33]. Oleh karena itu, industri kedirgantaraan menggunakan <strong>Single Crystal Superalloys</strong> (paduan kristal tunggal murni tanpa batas butir sama sekali) agar tahan panas tinggi tanpa deformasi [32, 33].
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUL 4 -->
+            <div id="modul4" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 4</span>
+                    <h2 class="text-xl font-bold text-slate-800">Diagram Fase Besi-Karbon ($Fe-Fe_3C$) & Allotropi Besi</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">
+                        Besi murni memiliki sifat unik yang disebut <strong>Allotropi</strong>, yaitu kemampuan memiliki struktur kristal berlainan pada rentang suhu berbeda [46]:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
+                        <div class="bg-slate-100 p-3 rounded-lg text-center">
+                            <div class="font-bold text-blue-900 text-sm font-mono">$lpha$-Ferrite (BCC)</div>
+                            <div class="text-xs text-slate-500 mt-1">Stabil < 910°C, melarutkan karbon sangat sedikit ($\le 0.02\%$) [45, 46, 51].</div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg text-center">
+                            <div class="font-bold text-emerald-900 text-sm font-mono">$\gamma$-Austenite (FCC)</div>
+                            <div class="text-xs text-slate-500 mt-1">Stabil 910°C - 1410°C, melarutkan karbon hingga $2.1\%$ [45, 46, 51].</div>
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-lg text-center">
+                            <div class="font-bold text-purple-900 text-sm font-mono">$\delta$-Ferrite (BCC)</div>
+                            <div class="text-xs text-slate-500 mt-1">Stabil 1410°C - 1535°C (titik lebur) [44-46].</div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-lg mt-6">3 Reaksi Invariant Utama Diagram Fe-C</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-2">Reaksi Invariant</th>
+                                    <th class="px-4 py-2">Suhu & Komposisi %C</th>
+                                    <th class="px-4 py-2">Persamaan Reaksi Termal</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-blue-900">Eutectic</td>
+                                    <td class="px-4 py-3 font-mono">1150°C, 4.3% C [51]</td>
+                                    <td class="px-4 py-3 font-mono">$	ext{Liquid} ightleftharpoons \gamma + Fe_3C$ (Ledeburite) [51]</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-emerald-900">Eutectoid</td>
+                                    <td class="px-4 py-3 font-mono">725°C, 0.8% C [52]</td>
+                                    <td class="px-4 py-3 font-mono">$\gamma 	ext{ (Solid)} ightleftharpoons lpha + Fe_3C$ (Pearlite) [52, 55]</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold text-purple-900">Peritectic</td>
+                                    <td class="px-4 py-3 font-mono">1493°C, 0.18% C [52]</td>
+                                    <td class="px-4 py-3 font-mono">$\delta + 	ext{Liquid} ightleftharpoons \gamma$ [52]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="analogy-box p-4 rounded-xl text-sm text-slate-700 mt-4">
+                        <h4 class="font-bold text-blue-900"><i class="fa-solid fa-layer-group"></i> Struktur Pearlite (Analogi Buku Tumpuk):</h4>
+                        <p class="mt-1">
+                            Pearlite hasil reaksi eutektoid bukanlah fasa tunggal, melainkan <strong>campuran fasa berselingan (lamellar structure)</strong> antara lapisan tipis Ferrite ($lpha$) dan Cementite ($Fe_3C$) [55]. Pembawaannya seperti tumpukan lembaran buku kertas tipis berseling lembaran mika keras—memberikan kombinasi kekuatan dan ketangguhan yang seimbang [55].
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUL 5 -->
+            <div id="modul5" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 5</span>
+                    <h2 class="text-xl font-bold text-slate-800">Diagram TTT, Kecepatan Pendinginan Kritis, & Martensite</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">
+                        Diagram <strong>TTT (Time-Temperature-Transformation)</strong> atau Kurva Bain (S-Curve) menggambarkan transformasi isotermal dari Austenite pendinginan cepat ke berbagai suhu bawah [64, 69].
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-3">
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-blue-900 text-sm">Di Atas Hidung (Nose > 550°C)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Menghasilkan <strong>Pearlite</strong>. Pendinginan sangat lambat = Coarse Pearlite; Pendinginan agak cepat = Fine Pearlite [71].</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-amber-900 text-sm">Di Bawah Hidung (350°C - 550°C)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Menghasilkan <strong>Bainite</strong> (struktur feathery/acicular yang lebih tangguh dibanding Pearlite) [71, 77].</p>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-rose-900 text-sm">Melintasi Garis $M_s$ (< 220°C)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Menghasilkan <strong>Martensite</strong> (BCT, fasa paling keras dan paling getas) [70, 71, 74].</p>
+                        </div>
+                    </div>
+
+                    <div class="prof-quote p-4 rounded-xl">
+                        <h4 class="font-bold text-emerald-900"><i class="fa-solid fa-bolt"></i> Critical Cooling Rate (Kecepatan Pendinginan Kritis):</h4>
+                        <p class="text-sm text-emerald-800 mt-1">
+                            Laju pendinginan minimum dari daerah Austenite yang tepat menyenggol "hidung" TTT (pada 550°C, waktu inkubasi hanya 1 detik) [67, 70] tanpa menyentuh garis dekomposisi Pearlite/Bainite. Setiap pendinginan yang sama atau lebih cepat dari laju kritis ini akan mengubah 100% Austenite menjadi <strong>Martensite</strong> [70, 71].
+                        </p>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-lg mt-6">Mengapa Terjadi Retak Quenching (Quenching Cracks)?</h3>
+                    <div class="warn-box p-4 rounded-xl text-sm text-amber-900 space-y-2">
+                        <p class="font-bold text-amber-950"><i class="fa-solid fa-circle-exclamation text-red-600"></i> Jawaban Ujian Satu Baris Dosen:</p>
+                        <p>
+                            Retak quenching <strong>BUKAN disebabkan oleh tegangan termal biasa (thermal stresses) [73]</strong>, melainkan disebabkan oleh <strong>Perbedaan Massa Jenis (Density Difference)</strong> antara permukaan dan inti spesimen [74, 75]!
+                        </p>
+                        <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-amber-200 space-y-1">
+                            <p>1. Permukaan menyentuh fluida celup duluan $ightarrow$ mendingin cepat jadi <strong>Martensite (BCT)</strong> berpembawaan massa jenis rendah/volume mengembang dan kaku [74, 75].</p>
+                            <p>2. Inti masih dalam fase <strong>Austenite (FCC)</strong> yang bermassa jenis tinggi/rapat [74].</p>
+                            <p>3. Saat inti menyusul berubah jadi Martensite dan mengembang belakangan, permukaan yang sudah kaku tidak sanggup menahan dorongan ekspansi inti $ightarrow$ TERJADILAH RETAK KULIT (QUENCHING CRACK) [75]!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUL 6 -->
+            <div id="modul6" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 6</span>
+                    <h2 class="text-xl font-bold text-slate-800">Proses Heat Treatment Utama (Annealing, Normalizing, Tempering)</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-600 border border-slate-200 rounded-lg">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-3 py-2">Proses</th>
+                                    <th class="px-3 py-2">Suhu Pemanasan</th>
+                                    <th class="px-3 py-2">Laju Pendinginan</th>
+                                    <th class="px-3 py-2">Hasil Mikrostruktur & Tujuan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="px-3 py-3 font-semibold text-blue-900">Full Annealing</td>
+                                    <td class="px-3 py-3 text-xs">$50^\circ C$ di atas upper/lower critical [79]</td>
+                                    <td class="px-3 py-3 text-xs">Sangat lambat di dalam tungku ($20^\circ C - 200^\circ C$/jam) [79, 82]</td>
+                                    <td class="px-3 py-3 text-xs">Coarse Pearlite; meningkatkan ketangguhan (toughness) [79, 80].</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-3 font-semibold text-indigo-900">Process Annealing</td>
+                                    <td class="px-3 py-3 text-xs">Suhu rekristalisasi ($0.5 T_m$) [80]</td>
+                                    <td class="px-3 py-3 text-xs">Lambat</td>
+                                    <td class="px-3 py-3 text-xs">Stress relieving; menghilangkan efek pengerjaan dingin (work hardening) [80, 81].</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-3 font-semibold text-emerald-900">Spheroidizing Annealing</td>
+                                    <td class="px-3 py-3 text-xs">Di sekitar $725^\circ C$ [81]</td>
+                                    <td class="px-3 py-3 text-xs">Sangat lambat ($20^\circ C$/jam) [82]</td>
+                                    <td class="px-3 py-3 text-xs">Sferoid sementit; meningkatkan <em>machinability</em> baja karbon tinggi [81, 82].</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-3 font-semibold text-purple-900">Normalizing</td>
+                                    <td class="px-3 py-3 text-xs">$50^\circ C$ di atas daerah Austenite stabil [84]</td>
+                                    <td class="px-3 py-3 text-xs">Pendinginan di udara terbuka (cold air) [84]</td>
+                                    <td class="px-3 py-3 text-xs">Permukaan halus (fine pearlite = keras) & inti kasar (tangguh). Disebut <strong>Final Heat Treatment</strong> [84, 85]!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-lg mt-6">Proses Tempering (Mengurangi Kerapuhan Martensite)</h3>
+                    <p class="text-sm text-slate-600">
+                        Martensite murni sangat getas seperti biskuit sehingga jarang dipakai langsung [86, 89]. Tempering dipanaskan ulang di bawah $725^\circ C$ untuk mengurangi getas [86, 87]:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-50 border p-3 rounded-lg text-xs">
+                            <span class="font-bold text-red-600">High-Temp Tempering (~550°C):</span> Menghasilkan fasa <strong>Sorbite</strong> (sangat tangguh) [87].
+                        </div>
+                        <div class="bg-slate-50 border p-3 rounded-lg text-xs">
+                            <span class="font-bold text-amber-600">Medium-Temp Tempering (~400°C):</span> Menghasilkan fasa <strong>Troostite</strong> [87, 88].
+                        </div>
+                        <div class="bg-slate-50 border p-3 rounded-lg text-xs">
+                            <span class="font-bold text-blue-600">Low-Temp Tempering (~250°C):</span> Hanya menghilangkan tegangan sisa [88, 89].
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUL 7 -->
+            <div id="modul7" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-md text-sm">Modul 7</span>
+                    <h2 class="text-xl font-bold text-slate-800">Teknik Case Hardening (Pengerasan Permukaan)</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="prof-quote p-4 rounded-xl">
+                        <h4 class="font-bold text-emerald-900"><i class="fa-solid fa-question text-emerald-600"></i> Mengapa Membutuhkan Case Hardening?</h4>
+                        <p class="text-sm text-emerald-800 mt-1">
+                            Baja Karbon Rendah (Low Carbon Steel $< 0.3\% C$) tidak mampu merespons pencelupan cepat (quenching) untuk membentuk Martensite karena kandungan karbonnya terlalu kecil [90]. Oleh karena itu, kita harus memasukkan karbon/nitrogen ke permukaan kulitnya saja (<strong>Case Hardening</strong>) [90, 91]!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-fire-flame-curved text-orange-500"></i> Carburizing ($950^\circ C$)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Mendiffusikan Karbon ke permukaan mild steel (Pack, Liquid, atau Gas CH4) [91-93].</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-bolt text-amber-500"></i> Nitriding ($650^\circ C$)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Mendiffusikan Nitrogen memakai gas $NH_3$ [94]. Menghasilkan permukaan <strong>PALING KERAS & PALING KUAT</strong> melampaui Carburizing [94, 96]!</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-purple-900 text-sm"><i class="fa-solid fa-industry text-purple-500"></i> Induction Hardening</h4>
+                            <p class="text-xs text-slate-600 mt-1">Khusus Baja Paduan (Alloy Steel) seperti Crankshaft memakai arus Eddy frekuensi tinggi [96, 97]. Paling cepat [97]!</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                            <h4 class="font-bold text-red-900 text-sm"><i class="fa-solid fa-gears text-red-500"></i> Flame Hardening</h4>
+                            <p class="text-xs text-slate-600 mt-1">Khusus Baja Karbon Menengah (Medium Carbon Steel) untuk mengeras permukaan landasan mesin (machine beds) [98, 99].</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAB & KALKULATOR -->
+            <div id="lab" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1 rounded-md text-sm">Laboratorium Digital</span>
+                    <h2 class="text-xl font-bold text-slate-800">Kalkulator Praktikum Ilmu Material</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kalkulator 1: Lever Rule -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-indigo-600"></i> 1. Kalkulator Lever Rule (Mushy Zone)
+                        </h3>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-600">Komposisi Sampel ($C_O$ %B):</label>
+                            <input type="number" id="input-co" value="40" class="w-full text-sm border p-2 rounded mt-1">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-600">Batas Cair ($C_L$ %B):</label>
+                                <input type="number" id="input-cl" value="19" class="w-full text-sm border p-2 rounded mt-1">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-600">Batas Padat ($C_S$ %B):</label>
+                                <input type="number" id="input-cs" value="97.5" class="w-full text-sm border p-2 rounded mt-1">
+                            </div>
+                        </div>
+                        <button onclick="hitungLeverRule()" class="w-full bg-indigo-600 text-white font-bold py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                            Hitung Fraksi Massa ($m_S$ & $m_L$)
+                        </button>
+                        <div id="res-lever" class="bg-white p-3 rounded-lg border text-xs space-y-1 font-mono">
+                            <div>Fraksi Padat ($m_S$): <strong>-</strong></div>
+                            <div>Fraksi Cair ($m_L$): <strong>-</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Kalkulator 2: Gibbs Rule -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-atom text-blue-600"></i> 2. Kalkulator Gibbs Phase Rule
+                        </h3>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-600">Jumlah Komponen ($C$):</label>
+                            <input type="number" id="input-c" value="2" class="w-full text-sm border p-2 rounded mt-1">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-600">Jumlah Fasa dalam Kesetimbangan ($P$):</label>
+                            <input type="number" id="input-p" value="3" class="w-full text-sm border p-2 rounded mt-1">
+                        </div>
+                        <button onclick="hitungGibbs()" class="w-full bg-blue-600 text-white font-bold py-2 rounded-lg text-sm hover:bg-blue-700 transition">
+                            Hitung Derajat Kebebasan ($F^*$)
+                        </button>
+                        <div id="res-gibbs" class="bg-white p-3 rounded-lg border text-xs space-y-1 font-mono">
+                            <div>Derajat Kebebasan ($F^*$): <strong>-</strong></div>
+                            <div class="text-slate-500 italic">Rumus: $F^* = C + 1 - P$</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KUIS EVALUASI -->
+            <div id="quiz" class="tab-content bg-white rounded-xl shadow-md p-6 border border-slate-200">
+                <div class="flex items-center space-x-3 mb-4 pb-3 border-b border-slate-100">
+                    <span class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-md text-sm">Kuis Evaluasi</span>
+                    <h2 class="text-xl font-bold text-slate-800">Uji Pemahaman Konsep (Standar GATE / Ujian Teknik)</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Soal 1 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h4 class="font-bold text-sm text-slate-800">
+                            1. Penyebab utama terjadinya retak pada permukaan logam saat pencelupan cepat (Quenching Cracks) adalah:
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q1" value="A"> A. Tegangan termal biasa (thermal stresses) akibat perbedaan suhu
+                            </label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q1" value="B"> B. Perbedaan massa jenis (density difference) antara martensite di permukaan dan austenite di inti
+                            </label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q1" value="C"> C. Keberadaan gas hidrogen terlarut di dalam tungku pemanas
+                            </label>
+                        </div>
+                        <button onclick="checkQ1()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-1.5 rounded hover:bg-emerald-700">Periksa Jawaban</button>
+                        <div id="ans-q1" class="hidden text-xs p-3 rounded-lg"></div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h4 class="font-bold text-sm text-slate-800">
+                            2. Manakah teknik case hardening yang menghasilkan permukaan PALING KERAS dan PALING KUAT?
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q2" value="A"> A. Pack Carburizing
+                            </label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q2" value="B"> B. Nitriding (menggunakan gas Ammonia $NH_3$)
+                            </label>
+                            <label class="flex items-center gap-2 p-2 bg-white rounded border hover:bg-slate-100 cursor-pointer">
+                                <input type="radio" name="q2" value="C"> C. Flame Hardening
+                            </label>
+                        </div>
+                        <button onclick="checkQ2()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-1.5 rounded hover:bg-emerald-700">Periksa Jawaban</button>
+                        <div id="ans-q2" class="hidden text-xs p-3 rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script Tab & Interaktivitas -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('text-slate-600');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-slate-600');
+            }
+        }
+
+        function hitungLeverRule() {
+            const co = parseFloat(document.getElementById('input-co').value);
+            const cl = parseFloat(document.getElementById('input-cl').value);
+            const cs = parseFloat(document.getElementById('input-cs').value);
+
+            if (co < cl || co > cs) {
+                alert("Nilai Co harus berada di antara Cl dan Cs!");
+                return;
+            }
+
+            const ms = (co - cl) / (cs - cl);
+            const ml = (cs - co) / (cs - cl);
+
+            document.getElementById('res-lever').innerHTML = `
+                <div>Fraksi Padat ($m_S$): <strong>${ms.toFixed(3)}</strong> (${(ms*100).toFixed(1)}%)</div>
+                <div>Fraksi Cair ($m_L$): <strong>${ml.toFixed(3)}</strong> (${(ml*100).toFixed(1)}%)</div>
+            `;
+            if (window.renderMathInElement) renderMathInElement(document.getElementById('res-lever'));
+        }
+
+        function hitungGibbs() {
+            const c = parseInt(document.getElementById('input-c').value);
+            const p = parseInt(document.getElementById('input-p').value);
+
+            const f_star = c + 1 - p;
+
+            document.getElementById('res-gibbs').innerHTML = `
+                <div>Derajat Kebebasan ($F^*$): <strong>${f_star}</strong></div>
+                <div class="text-slate-500 italic">${f_star === 0 ? 'Titik Invariant (0 Derajat Kebebasan)' : 'Sistem memiliki ' + f_star + ' variabel bebas'}</div>
+            `;
+        }
+
+        function checkQ1() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            const div = document.getElementById('ans-q1');
+            div.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-100', 'text-emerald-800');
+
+            if (!selected) {
+                alert("Pilih salah satu jawaban terlebih dahulu!");
+                return;
+            }
+
+            if (selected.value === 'B') {
+                div.classList.add('bg-emerald-100', 'text-emerald-800');
+                div.innerHTML = "<strong>Benar!</strong> Retak quenching terjadi akibat perbedaan massa jenis (density difference) antara Martensite mengembang di permukaan dan Austenite rapat di inti [74, 75].";
+            } else {
+                div.classList.add('bg-red-100', 'text-red-800');
+                div.innerHTML = "<strong>Kurang Tepat.</strong> Jawaban yang benar adalah B. Dosen menekankan bahwa tegangan termal biasa bukanlah penyebab utamanya, melainkan perbedaan massa jenis fasa [73-75]!";
+            }
+        }
+
+        function checkQ2() {
+            const selected = document.querySelector('input[name="q2"]:checked');
+            const div = document.getElementById('ans-q2');
+            div.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-100', 'text-emerald-800');
+
+            if (!selected) {
+                alert("Pilih salah satu jawaban terlebih dahulu!");
+                return;
+            }
+
+            if (selected.value === 'B') {
+                div.classList.add('bg-emerald-100', 'text-emerald-800');
+                div.innerHTML = "<strong>Benar!</strong> Nitriding menghasilkan lapisan paling keras & kuat karena difusi Nitrogen menciptakan medan regangan (strain field) yang sangat kuat [94, 95].";
+            } else {
+                div.classList.add('bg-red-100', 'text-red-800');
+                div.innerHTML = "<strong>Kurang Tepat.</strong> Jawaban yang benar adalah B (Nitriding) [94, 95].";
+            }
+        }
+    </script>
+</body>
+</html>

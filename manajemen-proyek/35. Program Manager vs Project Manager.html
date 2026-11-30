@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Project Manager vs. Program Manager — Panduan Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted soft fills derived from style palette */
+      --tag-warm-bg: #f5e6c4;
+      --pm-tint: #eef5f7;
+      --pgm-tint: #fdf6e3;
+      --pine-tint: #ecf5f0;
+      --error-tint: #fdf1f0;
+      --border-soft: #c8c4b8;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 68ch;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Teacher Note Callout */
+    .teacher-note {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin-top: var(--space-md);
+    }
+    .teacher-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Chips & Role Badges */
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .role-badge--pm {
+      background: var(--pm-tint);
+      color: var(--secondary);
+      border: 1px solid var(--data-1);
+    }
+    .role-badge--pgm {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      border: 1px solid var(--data-2);
+    }
+    .role-badge--pine {
+      background: var(--pine-tint);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-gold:hover { background: var(--tag-warm-bg); }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Step Roadbar (Inline Anchor Navigator) */
+    .roadmap-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .roadmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .roadmap-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .roadmap-step-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .roadmap-step-btn:hover {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .roadmap-step-btn.is-done {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+    }
+    .roadmap-step-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      display: block;
+    }
+
+    /* Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid--rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Hero Question Cards */
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .question-card--pm { border-top: 3px solid var(--data-1); }
+    .question-card--pgm { border-top: 3px solid var(--data-2); }
+    .quote-serif {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* Interactive SVG Frame */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover { opacity: 0.88; }
+    .svg-node:focus-visible { outline: 2px solid var(--focus); }
+
+    /* Step Check Toggle */
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .check-pill[aria-pressed="true"] {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Domino Simulator Switches */
+    .sim-switch {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sim-switch:hover { background: var(--surface-container); }
+    .sim-switch[aria-pressed="true"] {
+      background: var(--pm-tint);
+      box-shadow: inset 3px 0 0 var(--data-1);
+    }
+    .sim-switch-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .status-on {
+      background: var(--pine-tint);
+      color: var(--positive);
+    }
+    .status-off {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* 13-Area Matrix Table */
+    .matrix-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.briefing-table tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.briefing-table tbody tr:last-child { border-bottom: none; }
+    table.briefing-table tbody tr:hover { background: var(--surface-container); }
+    table.briefing-table tbody tr.is-selected {
+      background: var(--pgm-tint);
+    }
+    table.briefing-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+    .area-cell-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .area-cell-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-top: var(--space-xs);
+      display: inline-block;
+    }
+
+    /* Interactive Decision Diagnostic */
+    .diag-question {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .diag-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .diag-result-box {
+      border-top: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Quiz Component */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback--ok { border-left-color: var(--positive); background: var(--pine-tint); }
+    .quiz-feedback--err { border-left-color: var(--error); background: var(--error-tint); }
+
+    /* Collapsible FAQ */
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] summary {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .inner-split { grid-template-columns: 1fr !important; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .split-grid,
+      .asymmetric-grid,
+      .asymmetric-grid--rev {
+        grid-template-columns: 1fr;
+      }
+      .figure-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header id="top">
+      <div class="dossier-bar">
+        <span class="dossier-pill">
+          <i data-lucide="graduation-cap" width="14" height="14" aria-hidden="true"></i>
+          Panduan Bertahap
+        </span>
+        <span class="dossier-meta">Manajemen Proyek &amp; Program</span>
+        <span class="dossier-meta">· 6 Langkah Belajar</span>
+        <span class="dossier-meta">· ~10 Menit Interaktif</span>
+      </div>
+      <h1 class="title">Project Manager vs. Program Manager: Memahami Perbedaan Inti Langkah demi Langkah</h1>
+      <p class="standfirst">
+        Mengapa dua peran yang terdengar hampir sama ini memiliki cakupan kerja, ukuran keberhasilan, dan cara berpikir yang sangat berbeda? Mari kita bedah layaknya di ruang kelas—mulai dari konsep unit kerja hingga simulasi kasus nyata.
+      </p>
+    </header>
+
+    <!-- LEARNING PROGRESS & STEP NAVIGATOR -->
+    <nav class="roadmap-strip" aria-label="Peta Langkah Belajar">
+      <div class="roadmap-header">
+        <span class="dossier-meta">Peta Perjalanan Belajar</span>
+        <span class="dossier-meta" id="progress-label">0 dari 6 Langkah Selesai</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="roadmap-links">
+        <button type="button" class="roadmap-step-btn" data-step-nav="1" onclick="jumpToSection('langkah-1')">
+          <span class="index-num">01</span>
+          <span class="roadmap-step-title">Proyek vs. Program</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" data-step-nav="2" onclick="jumpToSection('langkah-2')">
+          <span class="index-num">02</span>
+          <span class="roadmap-step-title">Keluaran vs. Manfaat</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" data-step-nav="3" onclick="jumpToSection('langkah-3')">
+          <span class="index-num">03</span>
+          <span class="roadmap-step-title">13 Area Perbandingan</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" data-step-nav="4" onclick="jumpToSection('langkah-4')">
+          <span class="index-num">04</span>
+          <span class="roadmap-step-title">4 Studi Kasus Nyata</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" data-step-nav="5" onclick="jumpToSection('langkah-5')">
+          <span class="index-num">05</span>
+          <span class="roadmap-step-title">Portofolio &amp; PMO</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" data-step-nav="6" onclick="jumpToSection('langkah-6')">
+          <span class="index-num">06</span>
+          <span class="roadmap-step-title">Keputusan &amp; Kuis</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- OPENING HOOK: PERTANYAAN HARIAN -->
+    <section aria-label="Ringkasan Inti">
+      <div class="split-grid">
+        <article class="question-card question-card--pm">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="role-badge role-badge--pm">Project Manager</span>
+            <span class="dossier-meta">Fokus Eksekusi</span>
+          </div>
+          <p class="quote-serif">“Apakah kita menyelesaikan cakupan yang disepakati tepat waktu, sesuai anggaran, dan memenuhi standar kualitas?”</p>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            Bertanggung jawab menghasilkan <strong>keluaran spesifik (deliverable)</strong>—seperti sistem baru, gedung, atau modul pelatihan—dalam batas waktu dan biaya yang ditentukan.
+          </p>
+        </article>
+
+        <article class="question-card question-card--pgm">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="role-badge role-badge--pgm">Program Manager</span>
+            <span class="dossier-meta">Fokus Nilai Strategis</span>
+          </div>
+          <p class="quote-serif">“Apakah seluruh inisiatif yang saling terkait masih selaras dengan strategi, dan apakah manfaat yang diharapkan benar-benar terwujud?”</p>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            Bertanggung jawab mengoordinasikan <strong>berbagai proyek terkait</strong> agar organisasi memperoleh <strong>manfaat (benefits)</strong> dan nilai jangka panjang yang tidak mungkin tercapai jika dikelola terpisah.
+          </p>
+        </article>
+      </div>
+
+      <div class="teacher-note">
+        <div class="teacher-note-label">
+          <i data-lucide="lightbulb" width="15" height="15" aria-hidden="true"></i>
+          Catatan Guru Sebelum Mulai
+        </div>
+        <p style="font-size:0.95rem;">
+          Banyak orang mengira <em>Program Manager</em> hanyalah “Project Manager yang menangani proyek lebih besar” atau sekadar jabatan yang lebih senior. <strong>Anggapan itu keliru.</strong> Keduanya bekerja pada lapisan keputusan yang berbeda. Mari kita pelajari langkah demi langkah mengapa perbedaan ini sangat penting.
+        </p>
+      </div>
+    </section>
+
+    <!-- LANGKAH 01 -->
+    <section id="langkah-1" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 01</span>
+        <span class="dossier-meta">Fondasi Dasar · Memahami Wadah Kerja</span>
+      </div>
+      <h2 class="section-title">Pahami Wadahnya Terlebih Dahulu: Satu Proyek vs. Sekumpulan Program</h2>
+      <p style="margin-top:var(--space-sm);">
+        Sebelum membandingkan manajernya, seorang guru selalu mengajak muridnya memahami objek yang dikelola. Dalam manajemen modern, <strong>Proyek</strong> adalah unit eksekusi terfokus, sedangkan <strong>Program</strong> adalah payung koordinasi dari beberapa proyek yang saling berhubungan.
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="subhead">Ilustrasi Interaktif: Bandingkan Struktur Kerja</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">
+              Pilih mode di sebelah kanan, lalu klik elemen di dalam diagram untuk membaca penjelasan guru.
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih mode diagram">
+            <button type="button" class="btn btn-secondary btn-tab" id="btn-mode-project" aria-pressed="true" onclick="setStep1Mode('project')">
+              Mode 1: Proyek Tunggal
+            </button>
+            <button type="button" class="btn btn-secondary btn-tab" id="btn-mode-program" aria-pressed="false" onclick="setStep1Mode('program')">
+              Mode 2: Program Terkoordinasi
+            </button>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div class="svg-stage">
+            <!-- SVG Mode 1: Single Project -->
+            <svg id="svg-step1-project" viewBox="0 0 560 300" role="img" aria-label="Diagram struktur proyek tunggal">
+              <rect x="10" y="10" width="540" height="280" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">BATAS PROYEK TUNGGAL (AWAL &amp; AKHIR JELAS)</text>
+
+              <!-- Node: PM -->
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('pm')" onkeydown="if(event.key==='Enter')selectStep1Node('pm')">
+                <rect x="28" y="68" width="150" height="76" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="2"/>
+                <text x="42" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--secondary)">Project Manager</text>
+                <text x="42" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">1 Pemimpin Proyek</text>
+                <text x="42" y="132" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">[Klik untuk detail]</text>
+              </g>
+
+              <!-- Arrow -->
+              <line x1="178" y1="106" x2="218" y2="106" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="218,101 228,106 218,111" fill="var(--outline)"/>
+
+              <!-- Node: Team & Constraints -->
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('team')" onkeydown="if(event.key==='Enter')selectStep1Node('team')">
+                <rect x="228" y="56" width="144" height="100" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="242" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Tim &amp; Batasan</text>
+                <text x="242" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Ruang lingkup tetap</text>
+                <text x="242" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Anggaran proyek</text>
+                <text x="242" y="134" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Jadwal selesai pasti</text>
+              </g>
+
+              <!-- Arrow -->
+              <line x1="372" y1="106" x2="404" y2="106" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="404,101 414,106 404,111" fill="var(--outline)"/>
+
+              <!-- Node: Deliverable -->
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('deliverable')" onkeydown="if(event.key==='Enter')selectStep1Node('deliverable')">
+                <rect x="414" y="64" width="120" height="84" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="426" y="92" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-primary)">DELIVERABLE</text>
+                <text x="426" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">Portal Pelanggan</text>
+                <text x="426" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--pm-tint)">Selesai &amp; Ditutup</text>
+              </g>
+
+              <!-- Timeline bar -->
+              <line x1="28" y1="226" x2="534" y2="226" stroke="var(--outline-variant)" stroke-width="2"/>
+              <circle cx="48" cy="226" r="6" fill="var(--data-1)"/>
+              <circle cx="514" cy="226" r="6" fill="var(--data-1)"/>
+              <text x="34" y="252" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">MULAI PROYEK</text>
+              <text x="434" y="252" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SELESAI (GO-LIVE)</text>
+              <text x="190" y="214" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Siklus: Inisiasi → Rencana → Eksekusi → Tutup</text>
+            </svg>
+
+            <!-- SVG Mode 2: Program -->
+            <svg id="svg-step1-program" viewBox="0 0 560 300" style="display:none;" role="img" aria-label="Diagram struktur program terkoordinasi">
+              <rect x="10" y="10" width="540" height="280" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="26" y="34" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">PAYUNG PROGRAM TRANSFORMASI DIGITAL (MULTI-FASE)</text>
+
+              <!-- Program Manager Umbrella -->
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('pgm')" onkeydown="if(event.key==='Enter')selectStep1Node('pgm')">
+                <rect x="26" y="50" width="508" height="54" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="42" y="74" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Program Manager — Pengarah Strategis &amp; Pengelola Ketergantungan</text>
+                <text x="42" y="92" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary-container)">MENYELARASKAN JADWAL, ANGGARAN LINTAS PROYEK, RISIKO &amp; REALISASI MANFAAT [KLIK]</text>
+              </g>
+
+              <!-- Connector lines to 4 projects -->
+              <line x1="90" y1="104" x2="90" y2="128" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="216" y1="104" x2="216" y2="128" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="342" y1="104" x2="342" y2="128" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="468" y1="104" x2="468" y2="128" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- 4 component projects -->
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('comp_portal')" onkeydown="if(event.key==='Enter')selectStep1Node('comp_portal')">
+                <rect x="28" y="128" width="120" height="66" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="38" y="148" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">PROYEK A</text>
+                <text x="38" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Portal Pelanggan</text>
+                <text x="38" y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">PM Proyek A</text>
+              </g>
+
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('comp_crm')" onkeydown="if(event.key==='Enter')selectStep1Node('comp_crm')">
+                <rect x="156" y="128" width="120" height="66" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="166" y="148" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">PROYEK B</text>
+                <text x="166" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Migrasi CRM</text>
+                <text x="166" y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">PM Proyek B</text>
+              </g>
+
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('comp_train')" onkeydown="if(event.key==='Enter')selectStep1Node('comp_train')">
+                <rect x="284" y="128" width="120" height="66" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="294" y="148" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">PROYEK C</text>
+                <text x="294" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Pelatihan 600 Staf</text>
+                <text x="294" y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">PM Proyek C</text>
+              </g>
+
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('comp_sec')" onkeydown="if(event.key==='Enter')selectStep1Node('comp_sec')">
+                <rect x="412" y="128" width="120" height="66" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="422" y="148" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">PROYEK D</text>
+                <text x="422" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Keamanan Siber</text>
+                <text x="422" y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">PM Proyek D</text>
+              </g>
+
+              <!-- Interdependency lines -->
+              <line x1="148" y1="162" x2="156" y2="162" stroke="var(--data-4)" stroke-width="2"/>
+              <line x1="276" y1="162" x2="284" y2="162" stroke="var(--data-4)" stroke-width="2"/>
+              <line x1="404" y1="162" x2="412" y2="162" stroke="var(--data-4)" stroke-width="2"/>
+
+              <!-- Converge to Strategic Outcomes -->
+              <line x1="88" y1="194" x2="280" y2="220" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="216" y1="194" x2="280" y2="220" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="344" y1="194" x2="280" y2="220" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="472" y1="194" x2="280" y2="220" stroke="var(--data-3)" stroke-width="1.5"/>
+
+              <g class="svg-node" tabindex="0" onclick="selectStep1Node('outcome')" onkeydown="if(event.key==='Enter')selectStep1Node('outcome')">
+                <rect x="76" y="220" width="408" height="54" rx="4" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="94" y="244" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-primary)">OUTCOME &amp; MANFAAT STRATEGIS BERKELANJUTAN</text>
+                <text x="94" y="262" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary)">Layanan Digital Terpadu · Tata Kelola Data Kuat · Adopsi Nyata [KLIK]</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Adjacent Teacher Explanation Panel (Spatial Contiguity) -->
+          <div class="aside-box" id="step1-inspector" aria-live="polite">
+            <span class="role-badge role-badge--pm" id="step1-badge">Penjelasan Elemen</span>
+            <h4 class="subhead" style="margin-top:var(--space-sm);" id="step1-node-title">Project Manager (Proyek Tunggal)</h4>
+            <p style="margin-top:var(--space-sm); font-size:0.95rem;" id="step1-node-desc">
+              Dalam sebuah proyek tunggal seperti meluncurkan <strong>portal pelanggan baru</strong>, Project Manager memimpin satu tim khusus untuk menyelesaikan pekerjaan yang batas awal dan akhirnya jelas.
+            </p>
+            <div style="margin-top:var(--space-md); padding-top:var(--space-sm); border-top:1px solid var(--outline-variant); font-size:0.875rem; color:var(--on-surface-variant);" id="step1-node-tip">
+              <strong>Aturan emas:</strong> Proyek adalah unit eksekusi terfokus. Begitu portal pelanggan selesai dan diterima, proyek ditutup.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 01: Proyek = unit keluaran · Program = koordinasi lintas proyek</span>
+          <button type="button" class="check-pill" data-step-check="1" aria-pressed="false" onclick="toggleStepDone(1)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 01 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 02 -->
+    <section id="langkah-2" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 02</span>
+        <span class="dossier-meta">Perbedaan Terpenting · Deliverables vs. Outcomes</span>
+      </div>
+      <h2 class="section-title">Mengapa Proyek Bisa “Sukses”, Namun Program Tetap Gagal?</h2>
+      <p style="margin-top:var(--space-sm);">
+        Bayangkan sebuah bank atau perusahaan ingin mempercepat respons keluhan pelanggan dari <strong>3 hari menjadi 1 hari</strong>. Untuk mewujudkannya, mereka menjalankan tiga proyek sekaligus: <em>Migrasi Cloud CRM</em>, <em>Pelatihan 600 Staf</em>, dan <em>Relaunch Form Website</em>.
+      </p>
+      <p>
+        Coba ubah sakelar di bawah ini layaknya eksperimen kelas untuk melihat perbedaan antara <strong>Deliverable Proyek</strong> (output teknis) dan <strong>Outcome Program</strong> (manfaat bisnis nyata).
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div class="asymmetric-grid--rev">
+          <!-- Left: 3 Interactive Switches -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <span class="dossier-meta" style="margin-bottom:var(--space-xs);">Kontrol Komponen Program</span>
+
+            <button type="button" class="sim-switch" id="sim-crm" aria-pressed="true" onclick="toggleSim('crm')">
+              <div>
+                <strong style="display:block; font-size:0.95rem;">1. Proyek Migrasi Cloud CRM</strong>
+                <span style="font-size:0.85rem; color:var(--on-surface-variant);">Membersihkan data lama, konfigurasi alur kerja, dan meluncurkan sistem CRM baru.</span>
+              </div>
+              <span class="sim-switch-status status-on" id="sim-crm-status">Selesai</span>
+            </button>
+
+            <button type="button" class="sim-switch" id="sim-training" aria-pressed="false" onclick="toggleSim('training')">
+              <div>
+                <strong style="display:block; font-size:0.95rem;">2. Proyek Pelatihan 600 Staf</strong>
+                <span style="font-size:0.85rem; color:var(--on-surface-variant);">Melatih tim layanan pelanggan, penjualan, dan operasional agar berhenti memakai spreadsheet.</span>
+              </div>
+              <span class="sim-switch-status status-off" id="sim-training-status">Belum Aktif</span>
+            </button>
+
+            <button type="button" class="sim-switch" id="sim-website" aria-pressed="false" onclick="toggleSim('website')">
+              <div>
+                <strong style="display:block; font-size:0.95rem;">3. Proyek Integrasi Website Self-Service</strong>
+                <span style="font-size:0.85rem; color:var(--on-surface-variant);">Menghubungkan formulir pertanyaan pelanggan di situs web langsung ke catatan CRM.</span>
+              </div>
+              <span class="sim-switch-status status-off" id="sim-website-status">Belum Aktif</span>
+            </button>
+          </div>
+
+          <!-- Right: Live Bridge Visualization + Outcome Readout -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="svg-stage">
+              <svg id="svg-domino" viewBox="0 0 520 210" role="img" aria-label="Simulasi jembatan proyek menuju manfaat program">
+                <text x="16" y="24" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">ALUR PENCAPAIAN MANFAAT PROGRAM</text>
+
+                <!-- Box 1: CRM -->
+                <rect id="dom-box-crm" x="16" y="42" width="136" height="62" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="2"/>
+                <text x="26" y="64" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">DELIVERABLE 1</text>
+                <text x="26" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Sistem CRM</text>
+                <text id="dom-txt-crm" x="26" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--positive)">Go-Live (Sukses)</text>
+
+                <!-- Link 1->2 -->
+                <line id="dom-line-1" x1="152" y1="73" x2="188" y2="73" stroke="var(--data-context)" stroke-width="3" stroke-dasharray="4 4"/>
+
+                <!-- Box 2: Training -->
+                <rect id="dom-box-train" x="188" y="42" width="136" height="62" rx="4" fill="var(--surface-container)" stroke="var(--data-context)" stroke-width="1.5"/>
+                <text x="198" y="64" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface-variant)">ADOPSI MANUSIA</text>
+                <text x="198" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">600 Staf Terlatih</text>
+                <text id="dom-txt-train" x="198" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--error)">Masih pakai spreadsheet</text>
+
+                <!-- Link 2->3 -->
+                <line id="dom-line-2" x1="324" y1="73" x2="360" y2="73" stroke="var(--data-context)" stroke-width="3" stroke-dasharray="4 4"/>
+
+                <!-- Box 3: Website -->
+                <rect id="dom-box-web" x="360" y="42" width="144" height="62" rx="4" fill="var(--surface-container)" stroke="var(--data-context)" stroke-width="1.5"/>
+                <text x="370" y="64" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--on-surface-variant)">INTEGRASI ALUR</text>
+                <text x="370" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Website → CRM</text>
+                <text id="dom-txt-web" x="370" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--error)">Data tidak tersambung</text>
+
+                <!-- Outcome Meter Bar -->
+                <rect x="16" y="130" width="488" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="28" y="150" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">HASIL NYATA (PROGRAM OUTCOME): WAKTU RESPONS PELANGGAN</text>
+                <text id="dom-outcome-metric" x="28" y="176" font-family="Source Serif 4, serif" font-size="20" font-weight="700" fill="var(--error)">Tetap 3 Hari — Manfaat Belum Terwujud</text>
+              </svg>
+            </div>
+
+            <div class="aside-box" id="sim-explanation" aria-live="polite">
+              <strong style="color:var(--secondary); display:block; margin-bottom:var(--space-xs);" id="sim-exp-title">
+                Pelajaran Penting: Deliverable Selesai ≠ Outcome Tercapai
+              </strong>
+              <p style="font-size:0.9375rem;" id="sim-exp-text">
+                Project Manager CRM sudah berhasil meluncurkan sistem baru tepat waktu. Namun karena pelatihan 600 staf dan integrasi website belum berjalan, karyawan masih bekerja di spreadsheet dan waktu respons tetap 3 hari. Di sinilah peran Program Manager: menyambungkan ketiga proyek agar nilai bisnisnya terwujud.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 02: Project Manager jaga output · Program Manager jaga manfaat</span>
+          <button type="button" class="check-pill" data-step-check="2" aria-pressed="false" onclick="toggleStepDone(2)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 02 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 03 -->
+    <section id="langkah-3" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 03</span>
+        <span class="dossier-meta">Bedah Tugas Harian · 13 Dimensi Perbandingan</span>
+      </div>
+      <h2 class="section-title">Membedah Ruang Kerja Harian: Taktis vs. Strategis-Integratif</h2>
+      <p style="margin-top:var(--space-sm);">
+        Project Manager membuat keputusan <strong>taktis</strong> (mengatur urutan tugas, membagi beban tim, menjaga jadwal baseline), sedangkan Program Manager mengambil keputusan <strong>strategis-integratif</strong> (menggeser sumber daya antar proyek, meredam risiko ketergantungan, dan menyesuaikan peta jalan jika strategi berubah).
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="subhead">Eksplorasi 13 Area Perbedaan Utama</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">
+              Saring berdasarkan tema atau klik baris mana saja untuk membaca contoh penerapan praktisnya.
+            </p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Filter tema perbandingan">
+            <button type="button" class="btn btn-secondary btn-tab" data-matrix-filter="all" aria-pressed="true" onclick="filterMatrix('all')">Semua (13)</button>
+            <button type="button" class="btn btn-secondary btn-tab" data-matrix-filter="fokus" aria-pressed="false" onclick="filterMatrix('fokus')">Fokus &amp; Waktu</button>
+            <button type="button" class="btn btn-secondary btn-tab" data-matrix-filter="eksekusi" aria-pressed="false" onclick="filterMatrix('eksekusi')">Eksekusi &amp; Tim</button>
+            <button type="button" class="btn btn-secondary btn-tab" data-matrix-filter="risiko" aria-pressed="false" onclick="filterMatrix('risiko')">Anggaran &amp; Risiko</button>
+            <button type="button" class="btn btn-secondary btn-tab" data-matrix-filter="sukses" aria-pressed="false" onclick="filterMatrix('sukses')">Tata Kelola &amp; Sukses</button>
+          </div>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">Area Perbandingan</th>
+                <th style="width:39%;">Project Manager</th>
+                <th style="width:39%;">Program Manager</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="teacher-note" id="matrix-detail-box" aria-live="polite">
+          <div class="teacher-note-label">
+            <i data-lucide="book-open" width="15" height="15" aria-hidden="true"></i>
+            Bedah Guru: <span id="matrix-detail-title">Fokus Inti (Core Focus)</span>
+          </div>
+          <p style="font-size:0.95rem;" id="matrix-detail-body">
+            Dalam kerja sehari-hari, Project Manager menjaga agar satu proyek tidak melenceng dari rencana yang disetujui. Sebaliknya, Program Manager memantau beberapa proyek sekaligus agar semuanya bergerak sinkron menciptakan nilai organisasi yang lebih besar.
+          </p>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 03: Beda lapisan keputusan, bukan sekadar gelar senioritas</span>
+          <button type="button" class="check-pill" data-step-check="3" aria-pressed="false" onclick="toggleStepDone(3)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 03 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 04 -->
+    <section id="langkah-4" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 04</span>
+        <span class="dossier-meta">Dari Teori ke Lapangan · 4 Studi Kasus Nyata</span>
+      </div>
+      <h2 class="section-title">Bagaimana Keduanya Bekerja Bersama (dan Kapan Sekumpulan Proyek BUKAN Program)</h2>
+      <p style="margin-top:var(--space-sm);">
+        Program tidak hanya ada di perusahaan teknologi komersial. Sektor konstruksi hingga layanan publik juga memakainya. Namun hati-hati: memiliki banyak proyek di tahun yang sama belum tentu berarti Anda memiliki sebuah program! Telusuri keempat skenario berikut.
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div class="btn-row" role="group" aria-label="Pilih studi kasus" style="margin-bottom:var(--space-md);">
+          <button type="button" class="btn btn-secondary btn-tab" data-case-btn="0" aria-pressed="true" onclick="selectCase(0)">Kasus 1: Transformasi Digital</button>
+          <button type="button" class="btn btn-secondary btn-tab" data-case-btn="1" aria-pressed="false" onclick="selectCase(1)">Kasus 2: Konstruksi Mal</button>
+          <button type="button" class="btn btn-secondary btn-tab" data-case-btn="2" aria-pressed="false" onclick="selectCase(2)">Kasus 3: Kesehatan Anak</button>
+          <button type="button" class="btn btn-secondary btn-tab" data-case-btn="3" aria-pressed="false" onclick="selectCase(3)">Kasus 4: Jebakan Anti-Contoh</button>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div class="svg-stage">
+            <svg id="svg-case" viewBox="0 0 540 260" role="img" aria-label="Visualisasi studi kasus program vs proyek"></svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);" aria-live="polite">
+            <span class="role-badge role-badge--pgm" id="case-badge">Sektor Teknologi · Komersial</span>
+            <h3 class="subhead" id="case-title">Program Transformasi Digital Bank</h3>
+            <p style="font-size:0.95rem;" id="case-summary"></p>
+            <div class="aside-box" style="margin-top:var(--space-xs);">
+              <strong style="font-size:0.875rem; color:var(--secondary); display:block;">Peran Project Manager:</strong>
+              <p style="font-size:0.9rem; margin-top:var(--space-xs);" id="case-pm-role"></p>
+              <strong style="font-size:0.875rem; color:var(--tertiary); display:block; margin-top:var(--space-sm);">Peran Program Manager:</strong>
+              <p style="font-size:0.9rem; margin-top:var(--space-xs);" id="case-pgm-role"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 04: Program butuh ketergantungan &amp; manfaat gabungan</span>
+          <button type="button" class="check-pill" data-step-check="4" aria-pressed="false" onclick="toggleStepDone(4)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 04 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 05 -->
+    <section id="langkah-5" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 05</span>
+        <span class="dossier-meta">Peta Besar Organisasi · Portofolio &amp; PMO</span>
+      </div>
+      <h2 class="section-title">Di Mana Posisi Portfolio Manager dan PMO?</h2>
+      <p style="margin-top:var(--space-sm);">
+        Sering kali peserta didik bingung membedakan antara <strong>Program Manager</strong>, <strong>Portfolio Manager</strong>, dan <strong>PMO (Project Management Office)</strong>. Ketiganya punya fungsi tata kelola yang saling melengkapi—tidak saling menggantikan. Klik setiap lapisan pada diagram di bawah ini untuk membedah logika keputusannya.
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <div class="asymmetric-grid">
+          <div class="svg-stage">
+            <svg viewBox="0 0 540 310" role="img" aria-label="Piramida tata kelola Portofolio, Program, Proyek, dan pilar PMO">
+              <text x="20" y="26" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">KLIK SALAH SATU LAPISAN TATA KELOLA</text>
+
+              <!-- Tier 1: Portfolio -->
+              <g class="svg-node" tabindex="0" onclick="selectGovLayer('portfolio')" onkeydown="if(event.key==='Enter')selectGovLayer('portfolio')">
+                <rect id="gov-rect-portfolio" x="20" y="44" width="350" height="72" rx="4" fill="var(--pine-tint)" stroke="var(--data-3)" stroke-width="2"/>
+                <text x="36" y="70" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--positive)">LAPISAN 1 · PORTOFOLIO</text>
+                <text x="36" y="90" font-family="Source Serif 4, serif" font-size="16" font-weight="600" fill="var(--on-surface)">Portfolio Management</text>
+                <text x="36" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">“Apakah kita memilih &amp; mendanai inisiatif yang tepat?”</text>
+              </g>
+
+              <!-- Tier 2: Program -->
+              <g class="svg-node" tabindex="0" onclick="selectGovLayer('program')" onkeydown="if(event.key==='Enter')selectGovLayer('program')">
+                <rect id="gov-rect-program" x="20" y="130" width="350" height="72" rx="4" fill="var(--pgm-tint)" stroke="var(--data-2)" stroke-width="2"/>
+                <text x="36" y="156" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--tertiary)">LAPISAN 2 · PROGRAM</text>
+                <text x="36" y="176" font-family="Source Serif 4, serif" font-size="16" font-weight="600" fill="var(--on-surface)">Program Management</text>
+                <text x="36" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">“Apakah inisiatif terkait terkoordinasi menghasilkan nilai?”</text>
+              </g>
+
+              <!-- Tier 3: Project -->
+              <g class="svg-node" tabindex="0" onclick="selectGovLayer('project')" onkeydown="if(event.key==='Enter')selectGovLayer('project')">
+                <rect id="gov-rect-project" x="20" y="216" width="350" height="72" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="2"/>
+                <text x="36" y="242" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">LAPISAN 3 · PROYEK</text>
+                <text x="36" y="262" font-family="Source Serif 4, serif" font-size="16" font-weight="600" fill="var(--on-surface)">Project Management</text>
+                <text x="36" y="278" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">“Apakah keluaran selesai tepat waktu, biaya &amp; kualitas?”</text>
+              </g>
+
+              <!-- Vertical Pillar: PMO -->
+              <g class="svg-node" tabindex="0" onclick="selectGovLayer('pmo')" onkeydown="if(event.key==='Enter')selectGovLayer('pmo')">
+                <rect id="gov-rect-pmo" x="392" y="44" width="128" height="244" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="406" y="72" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">PILAR PENDUKUNG</text>
+                <text x="406" y="96" font-family="Source Serif 4, serif" font-size="18" font-weight="700" fill="var(--on-surface)">PMO</text>
+                <text x="406" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Standar &amp; metode</text>
+                <text x="406" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Templat pelaporan</text>
+                <text x="406" y="160" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Visibilitas risiko</text>
+                <text x="406" y="180" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Berbagi sumber daya</text>
+                <text x="406" y="200" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Coaching tim</text>
+                <text x="406" y="268" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">[Klik untuk detail]</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="aside-box" id="gov-inspector" aria-live="polite">
+            <span class="role-badge role-badge--pine" id="gov-badge">Lapisan 1 · Investasi Strategis</span>
+            <h3 class="subhead" style="margin-top:var(--space-sm);" id="gov-title">Portfolio Management</h3>
+            <p style="font-size:0.95rem; margin-top:var(--space-sm);" id="gov-desc">
+              Portofolio adalah kumpulan proyek, program, sub-portofolio, dan operasi yang dikelola sebagai satu kelompok untuk mencapai tujuan strategis. Manajer Portofolio memutuskan inisiatif mana yang layak didanai, mana yang harus dijeda, dan bagaimana menyeimbangkan investasi.
+            </p>
+            <div style="margin-top:var(--space-md); padding-top:var(--space-sm); border-top:1px solid var(--outline-variant);">
+              <strong style="font-size:0.875rem; color:var(--on-surface); display:block;">Pembeda Kritis:</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:var(--space-xs);" id="gov-distinction">
+                Program Manager bertanya: “Apakah inisiatif terkait ini menghasilkan nilai bersama?” Portfolio Manager bertanya: “Apakah kita mengerjakan portofolio inisiatif yang tepat?”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 05: Portofolio memilih · Program menyelaraskan · Proyek mengeksekusi · PMO mendukung</span>
+          <button type="button" class="check-pill" data-step-check="5" aria-pressed="false" onclick="toggleStepDone(5)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 05 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 06: ASISTEN KEPUTUSAN + KUIS -->
+    <section id="langkah-6" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Langkah 06</span>
+        <span class="dossier-meta">Praktik &amp; Evaluasi · Asisten Keputusan &amp; Uji Pemahaman</span>
+      </div>
+      <h2 class="section-title">Kapan Menggunakan Pendekatan Proyek vs. Program?</h2>
+      <p style="margin-top:var(--space-sm);">
+        Aturan praktisnya sederhana: pilih struktur sesuai sifat pekerjaannya, bukan gengsi jabatan. Manajemen proyek bisa terlalu sempit jika mengabaikan nilai bisnis, sedangkan manajemen program terlalu berat jika dipaksakan pada proyek-proyek yang tidak saling berhubungan.
+      </p>
+
+      <!-- Interactive Decision Helper -->
+      <div class="figure-card" style="margin-top:var(--space-md);">
+        <h3 class="subhead">Alat Bantu 1: Asisten Penentu Pendekatan Organisasi</h3>
+        <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 var(--space-md);">
+          Jawab kondisi pekerjaan Anda di bawah ini untuk melihat rekomendasi struktur manajemen yang tepat.
+        </p>
+
+        <div class="asymmetric-grid">
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div class="diag-question">
+              <label for="diag-q1" class="diag-label">1. Seberapa jelas keluaran (deliverable) dan titik selesainya?</label>
+              <select id="diag-q1" onchange="updateDiagnostic()" style="min-height:44px; padding:var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm); border:1px solid var(--outline); border-radius:var(--rounded); background:var(--surface-container-low); color:var(--on-surface);">
+                <option value="single">Satu keluaran terukur dengan tanggal selesai pasti</option>
+                <option value="multi">Banyak keluaran berbeda yang berevolusi bertahap</option>
+              </select>
+            </div>
+
+            <div class="diag-question">
+              <label for="diag-q2" class="diag-label">2. Apakah manfaat hanya terwujud jika beberapa inisiatif digabungkan?</label>
+              <select id="diag-q2" onchange="updateDiagnostic()" style="min-height:44px; padding:var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm); border:1px solid var(--outline); border-radius:var(--rounded); background:var(--surface-container-low); color:var(--on-surface);">
+                <option value="no">Tidak — berdiri sendiri sudah memberi hasil</option>
+                <option value="yes">Ya — butuh koordinasi lintas inisiatif &amp; adopsi perubahan</option>
+              </select>
+            </div>
+
+            <div class="diag-question">
+              <label for="diag-q3" class="diag-label">3. Bagaimana pola ketergantungan antar tim dan sumber dayanya?</label>
+              <select id="diag-q3" onchange="updateDiagnostic()" style="min-height:44px; padding:var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm); border:1px solid var(--outline); border-radius:var(--rounded); background:var(--surface-container-low); color:var(--on-surface);">
+                <option value="low">Terbatas di dalam satu tim proyek</option>
+                <option value="shared_only">Berbagi anggaran/departemen, tapi tujuannya terpisah</option>
+                <option value="high">Tinggi — keterlambatan satu proyek menggagalkan proyek lain</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="diag-result-box" id="diag-result" aria-live="polite">
+            <span class="role-badge role-badge--pm" id="diag-badge">Rekomendasi Struktur</span>
+            <h4 class="subhead" style="margin-top:var(--space-sm);" id="diag-title">Gunakan Project Manager</h4>
+            <p style="font-size:0.95rem; margin-top:var(--space-sm);" id="diag-reason"></p>
+            <div class="teacher-note" style="margin-top:var(--space-md);">
+              <div class="teacher-note-label">Peringatan Trade-Off</div>
+              <p style="font-size:0.875rem;" id="diag-tradeoff"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 6-Question Teacher Quiz -->
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="subhead">Alat Bantu 2: Kuis Skenario Guru (6 Pertanyaan)</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 0;">
+              Uji ketajaman Anda membedakan peran Project Manager, Program Manager, dan Portfolio Manager.
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span class="index-num" id="quiz-score-badge">Skor: 0 / 6</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="dossier-meta" id="quiz-q-counter">Pertanyaan 1 dari 6</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuiz(-1)" disabled>Sebelumnya</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">Berikutnya</button>
+            </div>
+          </div>
+
+          <h4 class="subhead" id="quiz-question-text"></h4>
+          <div id="quiz-options-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+          <div id="quiz-feedback-area" aria-live="polite"></div>
+        </div>
+
+        <div class="step-footer">
+          <span class="dossier-meta">Inti Langkah 06: Cocokkan metode manajemen dengan sifat ketergantungan kerja</span>
+          <button type="button" class="check-pill" data-step-check="6" aria-pressed="false" onclick="toggleStepDone(6)">
+            <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Tandai Langkah 06 Dipahami</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ COLLAPSIBLE REFERENCE -->
+    <section id="faq" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Referensi Cepat</span>
+        <span class="dossier-meta">Pertanyaan yang Sering Muncul di Kelas</span>
+      </div>
+      <h2 class="section-title">Meluruskan Miskonsepsi Umum</h2>
+
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm); margin-top:var(--space-md);">
+        <details class="faq-item">
+          <summary>
+            <span>Apakah Program hanyalah sebuah Proyek yang berukuran sangat besar?</span>
+            <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          </summary>
+          <p style="font-size:0.95rem;">
+            <strong>Tidak.</strong> Ukuran besar memang menambah kompleksitas, tetapi ciri penentu sebuah Program bukanlah ukurannya, melainkan <em>hubungan ketergantungan antar-komponennya</em> dan kebutuhan untuk mengoordinasikan proyek-proyek tersebut demi mewujudkan manfaat bersama serta nilai jangka panjang.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Apakah sebuah Proyek bisa berdiri sendiri tanpa Program?</span>
+            <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          </summary>
+          <p style="font-size:0.95rem;">
+            <strong>Ya, tentu saja.</strong> Banyak proyek merupakan upaya mandiri dengan tujuan, anggaran, pemangku kepentingan, dan keluaran sendiri. Program hanya diperlukan ketika beberapa proyek terkait harus dikoordinasikan untuk memperoleh manfaat yang tidak akan tercapai jika dikelola terpisah.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Apakah ada perbedaan makna antara “Programme Manager” dan “Program Manager”?</span>
+            <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          </summary>
+          <p style="font-size:0.95rem;">
+            Keduanya merujuk pada peran yang sama; perbedaannya hanya pada ejaan regional. Istilah <em>“Programme”</em> lazim digunakan dalam bahasa Inggris Britania dan negara Persemakmuran, sedangkan <em>“Program”</em> umum digunakan dalam bahasa Inggris Amerika Serikat. Fokus intinya tetap koordinasi manfaat lintas proyek.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Mengapa seorang Program Manager tidak otomatis sekadar “Project Manager Senior”?</span>
+            <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          </summary>
+          <p style="font-size:0.95rem;">
+            Meski banyak Program Manager berpengalaman sebagai Project Manager, peran ini menuntut sudut pandang berbeda. Project Manager mengoptimalkan penyelesaian kerja di dalam batas lingkup, biaya, dan jadwal. Program Manager mengoptimalkan <em>realisasi manfaat</em> lintas komponen—dan harus berani menggeser rencana atau menghentikan proyek komponen jika strategi berubah.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCE ATTRIBUTION -->
+    <footer class="aside-box" style="margin-top:var(--space-lg);">
+      <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Catatan Sumber &amp; Referensi Materi</div>
+      <p style="font-size:0.875rem; color:var(--on-surface-variant);">
+        Disusun dan diadaptasi ke dalam pengalaman belajar interaktif berdasarkan materi: Academy for International Modern Studies (AIMS), <em>“Program Manager vs Project Manager: Key Differences, Roles, and Examples”</em>. Seluruh definisi, tabel perbandingan 13 dimensi, studi kasus transformasi digital, konstruksi mal, layanan kesehatan anak, serta lapisan tata kelola Portofolio dan PMO bersumber dari teks referensi tersebut.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (All strings in backtick template literals for defensive JS safety)
+    // =========================================================================
+
+    const STEP1_NODES = {
+      pm: {
+        badge: `Project Manager`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Project Manager (Pemimpin Eksekusi Proyek)`,
+        desc: `Memimpin tim proyek yang lebih kecil untuk menyelesaikan paket kerja yang sudah disepakati. Setiap hari, fokusnya menjaga lingkup, jadwal, biaya, risiko proyek, dan kualitas keluaran.`,
+        tip: `Pertanyaan utama: “Apakah portal pelanggan ini selesai tepat waktu, sesuai anggaran, dan memenuhi spesifikasi?”`
+      },
+      team: {
+        badge: `Batas Proyek`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Tim Proyek & Tiga Batasan Utama`,
+        desc: `Bekerja dalam batas lingkup (scope), waktu (schedule), dan anggaran (budget) yang ditetapkan khusus untuk proyek tersebut. Ketergantungan dikelola terutama di dalam batas proyek.`,
+        tip: `Jika ada hambatan di luar kendali proyek, Project Manager melakukan eskalasi ke sponsor atau Program Manager.`
+      },
+      deliverable: {
+        badge: `Output / Keluaran`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Deliverable: Portal Pelanggan Baru`,
+        desc: `Proyek menghasilkan keluaran yang nyata dan dapat diverifikasi—seperti sistem perangkat lunak, gedung, laporan, atau kursus pelatihan. Begitu diserahterimakan, proyek selesai.`,
+        tip: `Ukuran keberhasilan: tepat waktu, sesuai anggaran, dan diterima pemangku kepentingan.`
+      },
+      pgm: {
+        badge: `Program Manager`,
+        badgeClass: `role-badge role-badge--pgm`,
+        title: `Program Manager (Orkestrator Nilai Strategis)`,
+        desc: `Mengawasi beberapa Project Manager, tim lintas fungsi, vendor, hingga pemimpin operasional. Ia tidak mengatur tugas harian tiap tim proyek, melainkan mengintegrasikan jadwal, anggaran program, risiko antar-proyek, dan penyelarasan strategi.`,
+        tip: `Pertanyaan utama: “Apakah seluruh proyek komponen ini berjalan sinkron untuk menghasilkan manfaat bisnis yang ditargetkan?”`
+      },
+      comp_portal: {
+        badge: `Komponen A`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Proyek A: Peluncuran Portal Pelanggan`,
+        desc: `Berfokus membangun antarmuka portal bagi pelanggan. Dikelola oleh seorang Project Manager tersendiri dengan jadwal rilis dan kriteria kualitas teknis.`,
+        tip: `Dalam program digital, portal tidak bisa berdiri sendiri tanpa tersambung ke CRM dan kesiapan staf.`
+      },
+      comp_crm: {
+        badge: `Komponen B`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Proyek B: Migrasi Database ke Cloud CRM`,
+        desc: `Berfokus membersihkan data lama, memindahkan basis data ke cloud CRM, dan menguji alur kerja. Sukses proyek diukur saat sistem go-live dan bebas bug kritis.`,
+        tip: `Keterlambatan di Proyek B langsung memengaruhi jadwal Proyek A dan Proyek C (ketergantungan lintas proyek).`
+      },
+      comp_train: {
+        badge: `Komponen C`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Proyek C: Pelatihan & Adopsi 600 Karyawan`,
+        desc: `Menyiapkan tim layanan pelanggan, penjualan, dan operasional. Program Manager memicu proyek ini agar teknologi baru benar-benar dipakai dan tidak kembali ke spreadsheet.`,
+        tip: `Ini bukti bagaimana Program Manager menautkan hasil teknis dengan kesiapan manusia dan operasional.`
+      },
+      comp_sec: {
+        badge: `Komponen D`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Proyek D: Keamanan Siber & Tata Kelola Data`,
+        desc: `Menjalankan pengujian keamanan, kontrol akses, dan kepatuhan regulasi agar layanan baru aman secara hukum dan operasional.`,
+        tip: `Program Manager memastikan pengujian keamanan selesai sebelum peluncuran ke publik.`
+      },
+      outcome: {
+        badge: `Hasil Program`,
+        badgeClass: `role-badge role-badge--pine`,
+        title: `Outcome: Manfaat Strategis Berkelanjutan`,
+        desc: `Program berjalan lebih panjang dan berevolusi lintas fase hingga manfaat benar-benar terwujud—seperti peningkatan kapabilitas organisasi, perubahan cara kerja, dan kepuasan pelanggan yang bertahan lama.`,
+        tip: `Manfaat program bisa muncul bertahap (inkremental) atau menyeluruh setelah semua komponen terhubung.`
+      }
+    };
+
+    const MATRIX_ROWS = [
+      {
+        cat: `fokus`,
+        catLabel: `Fokus & Waktu`,
+        area: `Fokus Inti`,
+        pm: `Menyelesaikan satu proyek tertentu sesuai lingkup, jadwal, biaya, kualitas, dan sumber daya yang disepakati.`,
+        pgm: `Mengoordinasikan beberapa proyek terkait dan aktivitas pendukung untuk mencapai manfaat strategis dan nilai organisasi.`,
+        insight: `Project Manager menjaga kedalaman eksekusi satu inisiatif; Program Manager menjaga keselarasan antar-inisiatif agar tidak saling melemahkan.`
+      },
+      {
+        cat: `fokus`,
+        catLabel: `Fokus & Waktu`,
+        area: `Cakupan Kerja`,
+        pm: `Terbatas pada satu proyek beserta keluaran (deliverable) spesifiknya.`,
+        pgm: `Mencakup beberapa proyek terkait, sub-program, serta aktivitas program pendukung.`,
+        insight: `Jika lingkup proyek diperluas sembarangan (scope creep), itu masalah. Dalam program, komponen proyek bahkan bisa ditambah atau dihentikan sesuai perubahan strategi.`
+      },
+      {
+        cat: `fokus`,
+        catLabel: `Fokus & Waktu`,
+        area: `Tujuan Utama`,
+        pm: `Menyelesaikan proyek dengan sukses sesuai persyaratan dan batasan yang telah disetujui.`,
+        pgm: `Memastikan seluruh inisiatif terkait secara kolektif menghasilkan manfaat yang mendukung strategi organisasi.`,
+        insight: `Tujuan proyek bersifat selesai-dan-tutup; tujuan program bersifat realisasi nilai bisnis.`
+      },
+      {
+        cat: `fokus`,
+        catLabel: `Fokus & Waktu`,
+        area: `Rentang Waktu`,
+        pm: `Memiliki tanggal mulai, tanggal selesai, dan titik penutupan yang jelas.`,
+        pgm: `Berjalan lebih lama dan dapat berevolusi lintas fase hingga manfaat terwujud dan berkelanjutan.`,
+        insight: `Proyek memiliki garis finis pasti. Program terus berlanjut melewati peluncuran proyek hingga adopsi operasional stabil.`
+      },
+      {
+        cat: `risiko`,
+        catLabel: `Anggaran & Risiko`,
+        area: `Deliverables vs Outcomes`,
+        pm: `Bertanggung jawab atas keluaran nyata seperti sistem, fasilitas, layanan, laporan, atau implementasi selesai.`,
+        pgm: `Bertanggung jawab atas hasil akhir seperti peningkatan kapabilitas, perubahan bisnis, nilai publik, atau kinerja strategis.`,
+        insight: `Deliverable adalah “apa yang dibangun”. Outcome adalah “perubahan positif apa yang terjadi setelah hal itu dipakai”.`
+      },
+      {
+        cat: `eksekusi`,
+        catLabel: `Eksekusi & Tim`,
+        area: `Perencanaan & Eksekusi`,
+        pm: `Menyusun rencana proyek dan mengelola eksekusi harian di dalam tim proyek.`,
+        pgm: `Mengintegrasikan rencana komponen, memantau peta jalan program, dan menyesuaikan strategi bila hasil komponen berubah.`,
+        insight: `Program Manager menyatukan berbagai jadwal proyek ke dalam satu peta jalan (roadmap) terpadu.`
+      },
+      {
+        cat: `risiko`,
+        catLabel: `Anggaran & Risiko`,
+        area: `Tanggung Jawab Anggaran`,
+        pm: `Mengendalikan anggaran yang dialokasikan untuk satu proyek dan menjaga biaya di dalam batas itu.`,
+        pgm: `Mengelola atau mengoordinasikan anggaran program yang lebih luas dan mengalokasikan sumber daya lintas proyek.`,
+        insight: `Jika Proyek A lebih krusial untuk menyelamatkan manfaat program dibanding Proyek B, Program Manager dapat menggeser dana atau staf antar-proyek.`
+      },
+      {
+        cat: `risiko`,
+        catLabel: `Anggaran & Risiko`,
+        area: `Manajemen Risiko`,
+        pm: `Mengelola risiko yang mengancam lingkup, jadwal, biaya, kualitas, dan kinerja pengiriman proyek tunggal.`,
+        pgm: `Mengelola risiko lintas proyek, risiko strategis, risiko ketergantungan, risiko operasional, serta ancaman terhadap realisasi manfaat.`,
+        insight: `Risiko terbesar di tingkat program sering terjadi di celah antara dua proyek yang seharusnya saling terhubung.`
+      },
+      {
+        cat: `sukses`,
+        catLabel: `Tata Kelola & Sukses`,
+        area: `Komunikasi Pemangku Kepentingan`,
+        pm: `Menyampaikan pembaruan rinci proyek kepada anggota tim, klien, sponsor, dan pemangku kepentingan proyek.`,
+        pgm: `Mengomunikasikan kemajuan strategis kepada eksekutif, sponsor, dewan pengarah, pemimpin operasional, dan banyak tim proyek.`,
+        insight: `Komunikasi program tidak hanya menjelaskan “apa yang sedang dikerjakan”, tetapi “mengapa pekerjaan ini masih relevan dengan manfaat bisnis”.`
+      },
+      {
+        cat: `eksekusi`,
+        catLabel: `Eksekusi & Tim`,
+        area: `Struktur Tim`,
+        pm: `Umumnya memimpin tim proyek yang lebih kecil dan spesifik untuk menuntaskan paket kerja.`,
+        pgm: `Membawahi atau mengoordinasikan beberapa Project Manager, tim lintas fungsi, vendor, dan pemangku kepentingan operasional.`,
+        insight: `Project Manager melatih dan memotivasi anggota tim teknis; Program Manager menyelaraskan para pemimpin proyek dan unit bisnis.`
+      },
+      {
+        cat: `eksekusi`,
+        catLabel: `Eksekusi & Tim`,
+        area: `Manajemen Ketergantungan`,
+        pm: `Mengelola ketergantungan di dalam proyek dan mengeskalasi isu yang mengganggu pengiriman.`,
+        pgm: `Mengelola ketergantungan antar-proyek agar keterlambatan satu komponen tidak merusak keseluruhan program.`,
+        insight: `Contoh nyata: pada konstruksi mal, utilitas listrik dan air harus selesai sebelum proyek interior fit-out penyewa boleh dimulai.`
+      },
+      {
+        cat: `sukses`,
+        catLabel: `Tata Kelola & Sukses`,
+        area: `Tata Kelola & Kontrol`,
+        pm: `Mengontrol persetujuan, perubahan lingkup, pelaporan, dan keputusan eksekusi di batas proyek.`,
+        pgm: `Mengontrol keselarasan strategis, koordinasi komponen, pelacakan manfaat, keterlibatan pemangku kepentingan, dan penyampaian nilai.`,
+        insight: `Kontrol perubahan (change control) pada level program menjaga agar perubahan satu komponen tidak merusak jadwal komponen lainnya.`
+      },
+      {
+        cat: `sukses`,
+        catLabel: `Tata Kelola & Sukses`,
+        area: `Ukuran Keberhasilan`,
+        pm: `Diukur dari ketepatan waktu, kesesuaian anggaran, pemenuhan lingkup, dan kualitas yang disyaratkan.`,
+        pgm: `Diukur dari terwujudnya manfaat yang ditargetkan, hasil strategis, adopsi operasional, dan nilai jangka panjang.`,
+        insight: `Kesuksesan proyek dihitung saat serah terima barang; kesuksesan program baru dihitung setelah organisasi memetik manfaatnya.`
+      }
+    ];
+
+    const CASES = [
+      {
+        badge: `Kasus 1 · Teknologi & Perbankan`,
+        badgeClass: `role-badge role-badge--pgm`,
+        title: `Program Transformasi Digital Terpadu`,
+        summary: `Sebuah perusahaan ingin meningkatkan pengalaman pelanggan, memangkas proses manual, dan memperkuat tata kelola data. Upaya ini bukan satu proyek tunggal karena manfaatnya bergantung pada sinkronisasi beberapa proyek berbeda.`,
+        pmRole: `PM Migrasi CRM memindahkan data ke cloud CRM dan menguji alur kerja; PM Website merancang ulang halaman layanan mandiri; PM Pelatihan melatih 600 karyawan.`,
+        pgmRole: `Memastikan pertanyaan dari situs web mengalir ke CRM dan staf benar-benar meninggalkan spreadsheet sehingga waktu respons pelanggan turun dari 3 hari menjadi 1 hari.`,
+        nodes: [
+          { title: `Migrasi Cloud CRM`, sub: `PM CRM · Go-Live` },
+          { title: `Pelatihan 600 Staf`, sub: `PM Adopsi · Operasional` },
+          { title: `Relaunch Website`, sub: `PM Web · Form Terintegrasi` }
+        ],
+        outcome: `Waktu respons pelanggan turun 3 hari → 1 hari`,
+        isProgram: true
+      },
+      {
+        badge: `Kasus 2 · Infrastruktur & Konstruksi`,
+        badgeClass: `role-badge role-badge--pgm`,
+        title: `Program Ekspansi Mal Perbelanjaan`,
+        summary: `Pembangunan pusat perbelanjaan baru mencakup konstruksi struktur, interior fit-out, area parkir, sambungan utilitas, koordinasi penyewa, izin keselamatan, hingga peluncuran pemasaran.`,
+        pmRole: `Masing-masing paket kerja memiliki Project Manager tersendiri dengan jadwal, anggaran, risiko lapangan, dan pemasok spesifik.`,
+        pgmRole: `Mengatur ketergantungan lintas paket—misalnya memastikan jaringan utilitas selesai sebelum interior fit-out dimulai, dan tanggal pemasaran selaras dengan kesiapan bangunan.`,
+        nodes: [
+          { title: `Struktur & Utilitas`, sub: `PM Sipil · Harus duluan` },
+          { title: `Interior Fit-Out`, sub: `PM Interior · Bergantung utilitas` },
+          { title: `Tenants & Pemasaran`, sub: `PM Komersial · Peluncuran` }
+        ],
+        outcome: `Mal beroperasi aman, penyewa siap buka serentak`,
+        isProgram: true
+      },
+      {
+        badge: `Kasus 3 · Layanan Publik & Sosial`,
+        badgeClass: `role-badge role-badge--pine`,
+        title: `Program Layanan Kesehatan Anak Pemerintah`,
+        summary: `Tidak semua program bersifat komersial. Program layanan anak mencakup perawatan prenatal, imunisasi bayi baru lahir, tes perkembangan anak usia dini, kampanye kesadaran orang tua, dan penjangkauan komunitas.`,
+        pmRole: `Setiap lini layanan berjalan sebagai proyek terpisah dengan target jangkauan, pelaporan data, dan anggaran klinisnya masing-masing.`,
+        pgmRole: `Memastikan intervensi prenatal, imunisasi, dan edukasi orang tua terhubung lintas wilayah sehingga menghasilkan nilai publik berupa peningkatan kesehatan anak secara menyeluruh.`,
+        nodes: [
+          { title: `Perawatan Prenatal`, sub: `PM Klinis · Tahap Awal` },
+          { title: `Imunisasi & Tes Dini`, sub: `PM Medis · Tindak Lanjut` },
+          { title: `Edukasi Orang Tua`, sub: `PM Komunitas · Adopsi` }
+        ],
+        outcome: `Nilai publik: kesehatan & deteksi dini anak meningkat`,
+        isProgram: true
+      },
+      {
+        badge: `Kasus 4 · Anti-Contoh (Bukan Program!)`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Kapan Sekumpulan Proyek BUKAN Sebuah Program?`,
+        summary: `Misalkan dalam setahun yang sama perusahaan menjalankan 4 proyek: redesain situs web, pembaruan gudang, pindahan kantor, dan kampanye rekrutmen. Meski dikerjakan di perusahaan dan tahun yang sama, keempatnya tidak saling bergantung untuk satu manfaat gabungan.`,
+        pmRole: `Setiap Project Manager menjalankan proyeknya secara independen sesuai jadwal dan anggaran masing-masing.`,
+        pgmRole: `Tidak perlu Program Manager! Memaksakan tata kelola program di sini hanya menambah birokrasi. Kumpulan ini lebih tepat dikelola sebagai Portofolio yang berbagi prioritas anggaran.`,
+        nodes: [
+          { title: `Redesain Website`, sub: `Independen` },
+          { title: `Upgrade Gudang`, sub: `Independen` },
+          { title: `Pindah Kantor & Rekrutmen`, sub: `Independen` }
+        ],
+        outcome: `Tanpa ketergantungan = Kelola sebagai Portofolio, bukan Program`,
+        isProgram: false
+      }
+    ];
+
+    const GOV_LAYERS = {
+      portfolio: {
+        badge: `Lapisan 1 · Investasi Strategis`,
+        badgeClass: `role-badge role-badge--pine`,
+        title: `Portfolio Management`,
+        desc: `Portofolio adalah kumpulan proyek, program, sub-portofolio, dan operasi yang dikelola bersama untuk mencapai sasaran strategis. Fokusnya menyeleksi inisiatif mana yang layak didanai, mana yang harus ditunda, dan menyeimbangkan investasi organisasi.`,
+        distinction: `Portfolio Manager bertanya: “Apakah kita berinvestasi pada inisiatif yang tepat?” Ia tidak mengatur tugas harian proyek, melainkan menentukan prioritas pendanaan.`
+      },
+      program: {
+        badge: `Lapisan 2 · Koordinasi Manfaat`,
+        badgeClass: `role-badge role-badge--pgm`,
+        title: `Program Management`,
+        desc: `Berada di dalam sistem nilai organisasi ketika proyek-proyek terkait harus disinkronkan untuk menghasilkan manfaat bersama. Mengelola ketergantungan lintas proyek, perubahan operasional, dan penyelarasan strategi.`,
+        distinction: `Program Manager bukanlah Portfolio Manager dengan proyek lebih sedikit. Portfolio memilih portofolionya; Program mengoordinasikan hubungan antar-komponen di satu program agar manfaat terwujud.`
+      },
+      project: {
+        badge: `Lapisan 3 · Eksekusi Keluaran`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `Project Management`,
+        desc: `Lapisan eksekusi terstruktur untuk menciptakan produk, layanan, atau hasil unik di dalam batas ruang lingkup, waktu, biaya, dan kualitas yang disetujui.`,
+        distinction: `Sebuah proyek bisa dikelola dengan sangat baik secara teknis namun tetap kurang berdampak strategis bila tidak selaras dengan lapisan program dan portofolio.`
+      },
+      pmo: {
+        badge: `Pilar Pendukung · Tata Kelola & Standar`,
+        badgeClass: `role-badge role-badge--pm`,
+        title: `PMO (Project Management Office)`,
+        desc: `PMO memperkuat lingkungan kerja Project Manager dan Program Manager dengan menyediakan metodologi, templat, rutinitas pelaporan yang seragam, visibilitas risiko bersama, standar, dan pembinaan (coaching).`,
+        distinction: `PMO tidak menggantikan peran Project Manager maupun Program Manager—melainkan menjadi tulang punggung standar dan konsistensi pelaporan bagi mereka.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Sebuah bank baru saja menyelesaikan proyek migrasi ke sistem Cloud CRM tepat waktu dan sesuai anggaran. Namun 3 bulan kemudian, staf layanan pelanggan masih memakai spreadsheet karena tidak ada proyek pelatihan, sehingga layanan tetap lambat. Apa kesimpulan paling tepat?`,
+        options: [
+          `Project Manager CRM gagal total karena tidak memahami kebutuhan bisnis.`,
+          `Proyek CRM berhasil menghasilkan deliverable, tetapi Program gagal mewujudkan outcome karena komponen adopsi staf tidak terkoordinasi.`,
+          `Seharusnya perusahaan cukup menunjuk Portfolio Manager untuk melatih staf.`
+        ],
+        correct: 1,
+        explain: `Tepat! Proyek menghasilkan deliverable (sistem CRM go-live). Namun outcome bisnis (layanan lebih cepat) membutuhkan koordinasi lintas komponen seperti pelatihan staf dan perubahan proses—itulah tanggung jawab Program Management.`
+      },
+      {
+        q: `2. Dalam proyek konstruksi mal baru, siapa yang memastikan jaringan utilitas (listrik dan air) harus selesai sebelum proyek interior fit-out penyewa dimulai?`,
+        options: [
+          `Project Manager bagian interior fit-out.`,
+          `Program Manager yang mengelola ketergantungan antar-proyek komponen.`,
+          `PMO melalui templat laporan mingguan.`
+        ],
+        correct: 1,
+        explain: `Benar! Mengelola ketergantungan (dependency management) antar-proyek agar keterlambatan satu paket tidak melumpuhkan paket lainnya adalah tugas inti Program Manager.`
+      },
+      {
+        q: `3. Dalam satu tahun anggaran, sebuah perusahaan menjalankan proyek pindah kantor, pembaruan gudang, dan kampanye rekrutmen. Ketiganya tidak saling bergantung dan memiliki hasil masing-masing. Bagaimana sebaiknya ketiganya dikelola?`,
+        options: [
+          `Sebagai satu Program besar agar terlihat strategis.`,
+          `Sebagai satu Proyek raksasa di bawah satu Project Manager.`,
+          `Sebagai bagian dari Portofolio (proyek independen), bukan Program.`
+        ],
+        correct: 2,
+        explain: `Tepat sekali! Kumpulan proyek yang hanya berbagi departemen atau tahun anggaran tanpa ketergantungan dan tanpa manfaat gabungan bukan merupakan Program—lebih tepat dikelola sebagai Portofolio agar tidak menciptakan birokrasi yang tidak perlu.`
+      },
+      {
+        q: `4. Manakah pertanyaan harian yang paling mencerminkan cara berpikir seorang Portfolio Manager dibandingkan Program Manager?`,
+        options: [
+          `“Apakah kita mendanai dan memprioritaskan bauran inisiatif yang tepat sesuai strategi perusahaan?”`,
+          `“Apakah proyek A dan proyek B ini terhubung untuk menghasilkan manfaat yang diharapkan?”`,
+          `“Apakah paket kerja minggu ini selesai sesuai jadwal dan anggaran?”`
+        ],
+        correct: 0,
+        explain: `Benar! Portfolio Manager memutuskan “apakah kita mengerjakan inisiatif yang tepat” (seleksi & investasi). Program Manager memastikan “inisiatif terkait menghasilkan nilai bersama”, sedangkan Project Manager menjaga penyelesaian lingkup proyek.`
+      },
+      {
+        q: `5. Benar atau Salah: “Program Manager hanyalah sebutan bagi Project Manager senior yang menangani satu proyek dengan anggaran sangat besar.”`,
+        options: [
+          `Benar, karena ukuran anggaran yang besar otomatis menjadikan proyek sebagai program.`,
+          `Salah, karena pembeda program bukan ukuran proyeknya, melainkan adanya beberapa komponen terkait yang harus dikoordinasikan untuk manfaat bersama.`
+        ],
+        correct: 1,
+        explain: `Tepat! Proyek raksasa bernilai besar sekalipun tetaplah proyek jika hanya menghasilkan satu keluaran tunggal. Program didefinisikan oleh hubungan ketergantungan antar-komponen dan orientasi pada realisasi manfaat.`
+      },
+      {
+        q: `6. Apa peran utama PMO (Project Management Office) dalam mendukung proyek dan program?`,
+        options: [
+          `Mengambil alih tanggung jawab harian Project Manager dan Program Manager.`,
+          `Menyediakan standar, metode, templat, visibilitas risiko, pelaporan konsisten, dan pembinaan agar tim bekerja lebih efektif.`,
+          `Menggantikan fungsi dewan direksi dalam menyetujui anggaran perusahaan.`
+        ],
+        correct: 1,
+        explain: `Sempurna! PMO tidak menggantikan manajer proyek atau program, melainkan menyediakan kerangka standar, tata kelola, templat, dan visibilitas risiko bersama.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      completedSteps: [],
+      step1Mode: `project`,
+      step1Node: `pm`,
+      sim: { crm: true, training: false, website: false },
+      matrixFilter: `all`,
+      selectedMatrixIdx: 0,
+      selectedCaseIdx: 0,
+      selectedGovLayer: `portfolio`,
+      diag: { q1: `single`, q2: `no`, q3: `low` },
+      quizIdx: 0,
+      quizAnswers: {}
+    };
+
+    // =========================================================================
+    // PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback inside preview/non-host contexts
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              sim: { ...appState.sim, ...(saved.sim || {}) },
+              diag: { ...appState.diag, ...(saved.diag || {}) },
+              quizAnswers: saved.quizAnswers || {},
+              completedSteps: Array.isArray(saved.completedSteps) ? saved.completedSteps : []
+            };
+          }
+        }
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & PROGRESS
+    // =========================================================================
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleStepDone(stepNum) {
+      const idx = appState.completedSteps.indexOf(stepNum);
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      renderProgress();
+      persistState();
+    }
+
+    function renderProgress() {
+      const total = 6;
+      const count = appState.completedSteps.length;
+      const pct = Math.round((count / total) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      if (labelEl) labelEl.textContent = `${count} dari ${total} Langkah Selesai`;
+
+      const fillEl = document.getElementById(`progress-fill`);
+      if (fillEl) fillEl.style.width = `${Math.max(8, pct)}%`;
+
+      const barEl = document.getElementById(`progress-bar`);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      document.querySelectorAll(`[data-step-nav]`).forEach(function (btn) {
+        const s = Number(btn.getAttribute(`data-step-nav`));
+        if (appState.completedSteps.includes(s)) {
+          btn.classList.add(`is-done`);
+        } else {
+          btn.classList.remove(`is-done`);
+        }
+      });
+
+      document.querySelectorAll(`[data-step-check]`).forEach(function (btn) {
+        const s = Number(btn.getAttribute(`data-step-check`));
+        const done = appState.completedSteps.includes(s);
+        btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) {
+          span.textContent = done ? `Langkah 0${s} Sudah Dipahami` : `Tandai Langkah 0${s} Dipahami`;
+        }
+      });
+    }
+
+    // =========================================================================
+    // STEP 1: PROJECT VS PROGRAM DIAGRAM
+    // =========================================================================
+    function setStep1Mode(mode) {
+      appState.step1Mode = mode;
+      appState.step1Node = mode === `project` ? `pm` : `pgm`;
+      renderStep1();
+      persistState();
+    }
+
+    function selectStep1Node(nodeKey) {
+      appState.step1Node = nodeKey;
+      renderStep1Inspector();
+      persistState();
+    }
+
+    function renderStep1() {
+      const btnProj = document.getElementById(`btn-mode-project`);
+      const btnProg = document.getElementById(`btn-mode-program`);
+      const svgProj = document.getElementById(`svg-step1-project`);
+      const svgProg = document.getElementById(`svg-step1-program`);
+
+      const isProj = appState.step1Mode === `project`;
+      if (btnProj) btnProj.setAttribute(`aria-pressed`, isProj ? `true` : `false`);
+      if (btnProg) btnProg.setAttribute(`aria-pressed`, !isProj ? `true` : `false`);
+      if (svgProj) svgProj.style.display = isProj ? `block` : `none`;
+      if (svgProg) svgProg.style.display = !isProj ? `block` : `none`;
+
+      renderStep1Inspector();
+    }
+
+    function renderStep1Inspector() {
+      const data = STEP1_NODES[appState.step1Node] || STEP1_NODES.pm;
+      const badgeEl = document.getElementById(`step1-badge`);
+      const titleEl = document.getElementById(`step1-node-title`);
+      const descEl = document.getElementById(`step1-node-desc`);
+      const tipEl = document.getElementById(`step1-node-tip`);
+
+      if (badgeEl) {
+        badgeEl.className = data.badgeClass;
+        badgeEl.textContent = data.badge;
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (tipEl) tipEl.innerHTML = `<strong>Catatan Guru:</strong> ${data.tip}`;
+    }
+
+    // =========================================================================
+    // STEP 2: DOMINO DELIVERABLE VS OUTCOME SIMULATOR
+    // =========================================================================
+    function toggleSim(key) {
+      appState.sim[key] = !appState.sim[key];
+      renderSim();
+      persistState();
+    }
+
+    function renderSim() {
+      const { crm, training, website } = appState.sim;
+
+      const updateSwitch = function (id, active, onLabel, offLabel) {
+        const btn = document.getElementById(`sim-${id}`);
+        const st = document.getElementById(`sim-${id}-status`);
+        if (btn) btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        if (st) {
+          st.textContent = active ? onLabel : offLabel;
+          st.className = `sim-switch-status ${active ? `status-on` : `status-off`}`;
+        }
+      };
+
+      updateSwitch(`crm`, crm, `Selesai`, `Tertunda`);
+      updateSwitch(`training`, training, `Aktif`, `Belum Aktif`);
+      updateSwitch(`website`, website, `Tersambung`, `Belum Aktif`);
+
+      // Update SVG visuals
+      const boxCrm = document.getElementById(`dom-box-crm`);
+      const txtCrm = document.getElementById(`dom-txt-crm`);
+      const boxTrain = document.getElementById(`dom-box-train`);
+      const txtTrain = document.getElementById(`dom-txt-train`);
+      const boxWeb = document.getElementById(`dom-box-web`);
+      const txtWeb = document.getElementById(`dom-txt-web`);
+      const line1 = document.getElementById(`dom-line-1`);
+      const line2 = document.getElementById(`dom-line-2`);
+      const metric = document.getElementById(`dom-outcome-metric`);
+
+      if (boxCrm && txtCrm) {
+        boxCrm.setAttribute(`fill`, crm ? `var(--pm-tint)` : `var(--surface-container)`);
+        boxCrm.setAttribute(`stroke`, crm ? `var(--data-1)` : `var(--data-context)`);
+        txtCrm.textContent = crm ? `Go-Live (Sukses)` : `Proyek Tertunda`;
+        txtCrm.setAttribute(`fill`, crm ? `var(--positive)` : `var(--error)`);
+      }
+
+      if (boxTrain && txtTrain) {
+        boxTrain.setAttribute(`fill`, training ? `var(--pm-tint)` : `var(--surface-container)`);
+        boxTrain.setAttribute(`stroke`, training ? `var(--data-1)` : `var(--data-context)`);
+        txtTrain.textContent = training ? `Menggunakan CRM` : `Masih pakai spreadsheet`;
+        txtTrain.setAttribute(`fill`, training ? `var(--positive)` : `var(--error)`);
+      }
+
+      if (boxWeb && txtWeb) {
+        boxWeb.setAttribute(`fill`, website ? `var(--pm-tint)` : `var(--surface-container)`);
+        boxWeb.setAttribute(`stroke`, website ? `var(--data-1)` : `var(--data-context)`);
+        txtWeb.textContent = website ? `Terintegrasi ke CRM` : `Data tidak tersambung`;
+        txtWeb.setAttribute(`fill`, website ? `var(--positive)` : `var(--error)`);
+      }
+
+      if (line1) {
+        const l1Ok = crm && training;
+        line1.setAttribute(`stroke`, l1Ok ? `var(--data-3)` : `var(--data-context)`);
+        line1.setAttribute(`stroke-dasharray`, l1Ok ? `none` : `4 4`);
+      }
+      if (line2) {
+        const l2Ok = training && website;
+        line2.setAttribute(`stroke`, l2Ok ? `var(--data-3)` : `var(--data-context)`);
+        line2.setAttribute(`stroke-dasharray`, l2Ok ? `none` : `4 4`);
+      }
+
+      const expTitle = document.getElementById(`sim-exp-title`);
+      const expText = document.getElementById(`sim-exp-text`);
+
+      const activeCount = (crm ? 1 : 0) + (training ? 1 : 0) + (website ? 1 : 0);
+
+      if (metric && expTitle && expText) {
+        if (crm && training && website) {
+          metric.textContent = `Turun ke 1 Hari — Manfaat Program Terwujud`;
+          metric.setAttribute(`fill`, `var(--positive)`);
+          expTitle.textContent = `Sinergi Lengkap: Deliverable + Adopsi + Integrasi = Outcome`;
+          expText.textContent = `Inilah keberhasilan Program Management: ketiga proyek selesai dan saling terhubung. Sistem CRM aktif, 600 staf menggunakannya, dan form website mengalir otomatis—sehingga waktu respons turun dari 3 hari menjadi 1 hari.`;
+        } else if (crm && !training && !website) {
+          metric.textContent = `Tetap 3 Hari — Manfaat Belum Terwujud`;
+          metric.setAttribute(`fill`, `var(--error)`);
+          expTitle.textContent = `Pelajaran Penting: Deliverable Selesai ≠ Outcome Tercapai`;
+          expText.textContent = `Project Manager CRM sudah berhasil meluncurkan sistem baru tepat waktu. Namun karena pelatihan 600 staf dan integrasi website belum berjalan, karyawan masih bekerja di spreadsheet dan waktu respons tetap 3 hari.`;
+        } else if (activeCount === 2 && crm) {
+          metric.textContent = `Baru Turun ke 2 Hari — Manfaat Parsial`;
+          metric.setAttribute(`fill`, `var(--tertiary)`);
+          expTitle.textContent = `Hampir Terwujud, Masih Ada Celah Ketergantungan`;
+          expText.textContent = training
+            ? `CRM sudah dipakai oleh 600 staf, tetapi pertanyaan dari situs web belum masuk otomatis ke CRM sehingga staf masih harus menyalin data secara manual.`
+            : `Website sudah tersambung ke CRM, tetapi staf belum dilatih menggunakannya sehingga proses penanganan keluhan belum optimal.`;
+        } else {
+          metric.textContent = `Mandek di 3 Hari — Fondasi Proyek Utama Belum Siap`;
+          metric.setAttribute(`fill`, `var(--error)`);
+          expTitle.textContent = `Ketergantungan Terputus pada Komponen Inti`;
+          expText.textContent = `Tanpa selesainya proyek inti (Migrasi Cloud CRM), pelatihan staf dan integrasi website kehilangan landasan utamanya. Program Manager harus mengelola urutan ketergantungan ini.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // STEP 3: 13-AREA COMPARISON MATRIX
+    // =========================================================================
+    function filterMatrix(cat) {
+      appState.matrixFilter = cat;
+      const visible = MATRIX_ROWS.filter(function (r) {
+        return cat === `all` || r.cat === cat;
+      });
+      if (visible.length > 0) {
+        appState.selectedMatrixIdx = MATRIX_ROWS.indexOf(visible[0]);
+      }
+      renderMatrix();
+      persistState();
+    }
+
+    function selectMatrixRow(idx) {
+      appState.selectedMatrixIdx = idx;
+      renderMatrix();
+      persistState();
+    }
+
+    function renderMatrix() {
+      document.querySelectorAll(`[data-matrix-filter]`).forEach(function (btn) {
+        const f = btn.getAttribute(`data-matrix-filter`);
+        btn.setAttribute(`aria-pressed`, f === appState.matrixFilter ? `true` : `false`);
+      });
+
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      MATRIX_ROWS.forEach(function (row, idx) {
+        if (appState.matrixFilter !== `all` && row.cat !== appState.matrixFilter) return;
+
+        const tr = document.createElement(`tr`);
+        if (idx === appState.selectedMatrixIdx) tr.classList.add(`is-selected`);
+        tr.setAttribute(`tabindex`, `0`);
+        tr.onclick = function () { selectMatrixRow(idx); };
+        tr.onkeydown = function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectMatrixRow(idx);
+          }
+        };
+
+        tr.innerHTML = `
+          <td>
+            <span class="area-cell-title">${row.area}</span>
+            <span class="area-cell-tag">${row.catLabel}</span>
+          </td>
+          <td>${row.pm}</td>
+          <td>${row.pgm}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const activeRow = MATRIX_ROWS[appState.selectedMatrixIdx] || MATRIX_ROWS[0];
+      const titleEl = document.getElementById(`matrix-detail-title`);
+      const bodyEl = document.getElementById(`matrix-detail-body`);
+      if (titleEl) titleEl.textContent = activeRow.area;
+      if (bodyEl) bodyEl.textContent = activeRow.insight;
+    }
+
+    // =========================================================================
+    // STEP 4: REAL-WORLD CASE STUDIES
+    // =========================================================================
+    function selectCase(idx) {
+      appState.selectedCaseIdx = idx;
+      renderCase();
+      persistState();
+    }
+
+    function renderCase() {
+      document.querySelectorAll(`[data-case-btn]`).forEach(function (btn) {
+        const i = Number(btn.getAttribute(`data-case-btn`));
+        btn.setAttribute(`aria-pressed`, i === appState.selectedCaseIdx ? `true` : `false`);
+      });
+
+      const c = CASES[appState.selectedCaseIdx] || CASES[0];
+      const badgeEl = document.getElementById(`case-badge`);
+      const titleEl = document.getElementById(`case-title`);
+      const sumEl = document.getElementById(`case-summary`);
+      const pmEl = document.getElementById(`case-pm-role`);
+      const pgmEl = document.getElementById(`case-pgm-role`);
+      const svgEl = document.getElementById(`svg-case`);
+
+      if (badgeEl) {
+        badgeEl.className = c.badgeClass;
+        badgeEl.textContent = c.badge;
+      }
+      if (titleEl) titleEl.textContent = c.title;
+      if (sumEl) sumEl.textContent = c.summary;
+      if (pmEl) pmEl.textContent = c.pmRole;
+      if (pgmEl) pgmEl.textContent = c.pgmRole;
+
+      if (svgEl) {
+        const borderStroke = c.isProgram ? `var(--data-2)` : `var(--error)`;
+        const outcomeFill = c.isProgram ? `var(--data-3)` : `var(--surface-container-high)`;
+        const outcomeTextFill = c.isProgram ? `var(--on-primary)` : `var(--on-surface)`;
+        const topLabel = c.isProgram
+          ? `KOORDINASI PROGRAM MANAGER (TERHUBUNG)`
+          : `TANPA PAYUNG PROGRAM (PROYEK INDEPENDEN)`;
+        const lineDash = c.isProgram ? `` : `stroke-dasharray="5 4"`;
+        const lineColor = c.isProgram ? `var(--data-3)` : `var(--error)`;
+
+        svgEl.innerHTML = `
+          <rect x="8" y="8" width="524" height="244" rx="6" fill="var(--surface-container-low)" stroke="${borderStroke}" stroke-width="1.5" ${lineDash}/>
+          <text x="24" y="34" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface-variant)">${topLabel}</text>
+
+          <rect x="24" y="52" width="154" height="72" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+          <text x="34" y="74" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">KOMPONEN 1</text>
+          <text x="34" y="94" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${c.nodes[0].title}</text>
+          <text x="34" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">${c.nodes[0].sub}</text>
+
+          <rect x="193" y="52" width="154" height="72" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+          <text x="203" y="74" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">KOMPONEN 2</text>
+          <text x="203" y="94" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${c.nodes[1].title}</text>
+          <text x="203" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">${c.nodes[1].sub}</text>
+
+          <rect x="362" y="52" width="154" height="72" rx="4" fill="var(--pm-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+          <text x="372" y="74" font-family="Geist Mono, monospace" font-size="9" font-weight="600" fill="var(--secondary)">KOMPONEN 3</text>
+          <text x="372" y="94" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${c.nodes[2].title}</text>
+          <text x="372" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">${c.nodes[2].sub}</text>
+
+          <line x1="178" y1="88" x2="193" y2="88" stroke="${lineColor}" stroke-width="2" ${lineDash}/>
+          <line x1="347" y1="88" x2="362" y2="88" stroke="${lineColor}" stroke-width="2" ${lineDash}/>
+
+          <line x1="101" y1="124" x2="270" y2="176" stroke="${lineColor}" stroke-width="1.5" ${lineDash}/>
+          <line x1="270" y1="124" x2="270" y2="176" stroke="${lineColor}" stroke-width="1.5" ${lineDash}/>
+          <line x1="439" y1="124" x2="270" y2="176" stroke="${lineColor}" stroke-width="1.5" ${lineDash}/>
+
+          <rect x="44" y="176" width="452" height="58" rx="4" fill="${outcomeFill}" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="62" y="198" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="${outcomeTextFill}">${c.isProgram ? `HASIL GABUNGAN PROGRAM` : `KESIMPULAN STRUKTUR`}</text>
+          <text x="62" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="${outcomeTextFill}">${c.outcome}</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // STEP 5: GOVERNANCE LAYERS (PORTFOLIO / PROGRAM / PROJECT / PMO)
+    // =========================================================================
+    function selectGovLayer(layer) {
+      appState.selectedGovLayer = layer;
+      renderGovLayer();
+      persistState();
+    }
+
+    function renderGovLayer() {
+      const layers = [`portfolio`, `program`, `project`, `pmo`];
+      layers.forEach(function (l) {
+        const rect = document.getElementById(`gov-rect-${l}`);
+        if (rect) {
+          rect.setAttribute(`stroke-width`, l === appState.selectedGovLayer ? `3` : `1.5`);
+        }
+      });
+
+      const d = GOV_LAYERS[appState.selectedGovLayer] || GOV_LAYERS.portfolio;
+      const badgeEl = document.getElementById(`gov-badge`);
+      const titleEl = document.getElementById(`gov-title`);
+      const descEl = document.getElementById(`gov-desc`);
+      const distEl = document.getElementById(`gov-distinction`);
+
+      if (badgeEl) {
+        badgeEl.className = d.badgeClass;
+        badgeEl.textContent = d.badge;
+      }
+      if (titleEl) titleEl.textContent = d.title;
+      if (descEl) descEl.textContent = d.desc;
+      if (distEl) distEl.textContent = d.distinction;
+    }
+
+    // =========================================================================
+    // STEP 6A: DIAGNOSTIC DECISION HELPER
+    // =========================================================================
+    function updateDiagnostic() {
+      const q1El = document.getElementById(`diag-q1`);
+      const q2El = document.getElementById(`diag-q2`);
+      const q3El = document.getElementById(`diag-q3`);
+
+      if (q1El) appState.diag.q1 = q1El.value;
+      if (q2El) appState.diag.q2 = q2El.value;
+      if (q3El) appState.diag.q3 = q3El.value;
+
+      renderDiagnostic();
+      persistState();
+    }
+
+    function renderDiagnostic() {
+      const q1El = document.getElementById(`diag-q1`);
+      const q2El = document.getElementById(`diag-q2`);
+      const q3El = document.getElementById(`diag-q3`);
+      if (q1El) q1El.value = appState.diag.q1;
+      if (q2El) q2El.value = appState.diag.q2;
+      if (q3El) q3El.value = appState.diag.q3;
+
+      const { q1, q2, q3 } = appState.diag;
+
+      const badge = document.getElementById(`diag-badge`);
+      const title = document.getElementById(`diag-title`);
+      const reason = document.getElementById(`diag-reason`);
+      const tradeoff = document.getElementById(`diag-tradeoff`);
+      const box = document.getElementById(`diag-result`);
+
+      if (!badge || !title || !reason || !tradeoff || !box) return;
+
+      if (q2 === `yes` || q3 === `high`) {
+        badge.className = `role-badge role-badge--pgm`;
+        badge.textContent = `Rekomendasi: Struktur Program`;
+        title.textContent = `Gunakan Program Manager (+ Project Manager per Komponen)`;
+        reason.textContent = `Karena manfaat hanya tercapai lewat integrasi beberapa inisiatif dan ada ketergantungan tinggi lintas tim atau adopsi perubahan, Anda memerlukan Program Manager untuk menjaga sinkronisasi dan realisasi manfaat.`;
+        tradeoff.textContent = `Jangan hanya membebankan koordinasi lintas komponen ini kepada satu Project Manager. Namun pastikan pula tiap proyek komponen tetap memiliki Project Manager agar eksekusi teknis tidak terabaikan.`;
+        box.style.borderTopColor = `var(--data-2)`;
+      } else if (q3 === `shared_only` && q1 === `multi`) {
+        badge.className = `role-badge role-badge--pine`;
+        badge.textContent = `Rekomendasi: Struktur Portofolio`;
+        title.textContent = `Kelola sebagai Portofolio Proyek Independen`;
+        reason.textContent = `Inisiatif Anda memang banyak dan berbagi anggaran atau departemen yang sama, tetapi tidak bergantung satu sama lain untuk satu manfaat gabungan. Kelola masing-masing dengan Project Manager dan atur prioritas dananya di tingkat Portofolio.`;
+        tradeoff.textContent = `Menjadikan proyek-proyek terpisah ini sebagai “Program” hanya akan menciptakan birokrasi dan lapisan rapat tata kelola yang berat tanpa nilai tambah.`;
+        box.style.borderTopColor = `var(--data-3)`;
+      } else {
+        badge.className = `role-badge role-badge--pm`;
+        badge.textContent = `Rekomendasi: Proyek Mandiri`;
+        title.textContent = `Cukup Gunakan Project Manager`;
+        reason.textContent = `Pekerjaan memiliki keluaran yang jelas, batas penyelesaian pasti, dan ketergantungan terbatas. Pendekatan manajemen proyek memberi disiplin jadwal, kontrol biaya, dan kejelasan pemilik tugas tanpa beban koordinasi berlebih.`;
+        tradeoff.textContent = `Tetap awasi agar tim tidak terpaku pada keluaran teknis semata hingga lupa apakah hasil akhirnya nanti benar-benar dipakai oleh pengguna.`;
+        box.style.borderTopColor = `var(--data-1)`;
+      }
+    }
+
+    // =========================================================================
+    // STEP 6B: INTERACTIVE QUIZ
+    // =========================================================================
+    function selectQuizOption(optIdx) {
+      if (appState.quizAnswers[appState.quizIdx] !== undefined) return;
+      appState.quizAnswers[appState.quizIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuiz(delta) {
+      const next = appState.quizIdx + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIdx = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[appState.quizIdx];
+      if (!q) return;
+
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const textEl = document.getElementById(`quiz-question-text`);
+      const listEl = document.getElementById(`quiz-options-list`);
+      const fbEl = document.getElementById(`quiz-feedback-area`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const scoreEl = document.getElementById(`quiz-score-badge`);
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (item, i) {
+        if (appState.quizAnswers[i] === item.correct) score += 1;
+      });
+      if (scoreEl) scoreEl.textContent = `Skor: ${score} / ${QUIZ_QUESTIONS.length}`;
+
+      if (counterEl) counterEl.textContent = `Pertanyaan ${appState.quizIdx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      if (textEl) textEl.textContent = q.q;
+      if (prevBtn) prevBtn.disabled = appState.quizIdx === 0;
+      if (nextBtn) nextBtn.disabled = appState.quizIdx === QUIZ_QUESTIONS.length - 1;
+
+      const userChoice = appState.quizAnswers[appState.quizIdx];
+      const answered = userChoice !== undefined;
+
+      if (listEl) {
+        listEl.innerHTML = ``;
+        const letters = [`A`, `B`, `C`];
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option`;
+          btn.disabled = answered;
+
+          if (answered) {
+            if (idx === q.correct) btn.classList.add(`is-correct`);
+            else if (idx === userChoice) btn.classList.add(`is-wrong`);
+          }
+
+          btn.onclick = function () { selectQuizOption(idx); };
+          btn.innerHTML = `<span class="index-num">${letters[idx]}</span><span>${optText}</span>`;
+          listEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (!answered) {
+          fbEl.innerHTML = ``;
+        } else {
+          const isRight = userChoice === q.correct;
+          fbEl.innerHTML = `
+            <div class="quiz-feedback ${isRight ? `quiz-feedback--ok` : `quiz-feedback--err`}">
+              <strong style="display:block; margin-bottom:var(--space-xs);">
+                ${isRight ? `Jawaban Benar!` : `Kurang Tepat — Mari Kita Luruskan:`}
+              </strong>
+              <p style="font-size:0.9375rem;">${q.explain}</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderProgress();
+      renderStep1();
+      renderSim();
+      renderMatrix();
+      renderCase();
+      renderGovLayer();
+      renderDiagnostic();
+      renderQuiz();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

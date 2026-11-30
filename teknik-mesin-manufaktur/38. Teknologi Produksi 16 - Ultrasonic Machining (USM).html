@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Kuliah Interaktif: Ultrasonic Machining (USM) — Teknologi Produksi 16</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Core Tokens adapted to Engineering Blue, Slate & Amber */
+      --background: #f8fafc;               /* cool stone-slate paper */
+      --surface-container-low: #ffffff;    /* crisp white figure cards */
+      --surface-container: #f1f5f9;        /* slate 100 callout bands */
+      --surface-container-high: #e2e8f0;   /* slate 200 hover / header fills */
+
+      /* Ink */
+      --on-surface: #0f172a;               /* deep slate ink */
+      --on-surface-variant: #475569;       /* slate 600 captions & secondary */
+
+      /* Rules */
+      --outline: #0f172a;                  /* crisp section rules */
+      --outline-variant: #cbd5e1;          /* slate 300 borders & dividers */
+
+      /* Accents: Engineering Blue + Signal Amber */
+      --primary: #0f4c81;                  /* engineering blue */
+      --on-primary: #ffffff;
+      --primary-container: #f59e0b;        /* signal amber badge & highlight */
+      --on-primary-container: #0f172a;
+      --secondary: #1e3a5f;                /* deep slate-navy standfirst & subheads */
+      --tertiary: #92400e;                 /* text-safe dark amber on light grounds */
+      --error: #b91c1c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f4c81;                   /* engineering blue */
+      --data-2: #d97706;                   /* amber */
+      --data-3: #0f766e;                   /* engineering teal */
+      --data-4: #b91c1c;                   /* alert crimson */
+      --data-context: #94a3b8;             /* slate context */
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --shadow-popover: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error-bg: #fee2e2;
+      --blue-tint: #eff6ff;
+      --focus: #0f4c81;
+
+      /* Narrative Type Scale */
+      --display-size:  clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size:  clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Dossier Header & Section Bar (Briefing Treatment #1 & #2) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-pill--blue {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-header {
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    /* Lecturer Welcome Card */
+    .lecturer-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Stepped Lecture Navigator */
+    .lecture-nav-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .lecture-nav-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .step-pill-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .step-pill-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .step-pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-pill-btn.is-done {
+      border-color: var(--positive);
+    }
+    .step-pill-btn.is-done:not(.is-active) .step-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .step-pill-btn.is-active .step-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Major Lecture Sections */
+    .lecture-section {
+      margin-bottom: var(--space-3xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-amber {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-amber:hover {
+      box-shadow: var(--shadow-popover);
+    }
+    .btn-done {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      font-size: 0.875rem;
+    }
+    .btn-done.is-completed {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Analogy Box */
+    .analogy-callout {
+      background: var(--blue-tint);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-md) 0;
+    }
+    .analogy-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .amber-callout {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-md) 0;
+    }
+    .amber-callout .analogy-label {
+      color: var(--tertiary);
+    }
+
+    /* Grids for Interactive Modules */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .curves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Demo Stage */
+    .demo-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-btn:hover { background: var(--surface-container-high); }
+    .toggle-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .svg-frame {
+      width: 100%;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Material Comparison Table */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      background: var(--surface-container-low);
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Step Cards inside Module 3 */
+    .step-walk-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-walk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-walk-item:hover {
+      background: var(--surface-container);
+    }
+    .step-walk-item.is-active {
+      background: var(--blue-tint);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 4px 8px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .step-walk-item.is-active .index-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Simulator Panel */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+    .slider-group {
+      margin-bottom: var(--space-md);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .slider-label-row label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--primary);
+      background: var(--surface-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 24px;
+    }
+    .slider-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* KPI Readout Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-tile--hero {
+      border-top: 3px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-xs);
+    }
+    .status-chip--ok { background: var(--positive-bg); color: var(--positive); }
+    .status-chip--warn { background: var(--warning-bg); color: var(--tertiary); }
+    .status-chip--err { background: var(--error-bg); color: var(--error); }
+
+    /* Chart Container Heights (Required by defensive_js.md) */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chart-card.is-highlighted {
+      border-color: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 2px 0;
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      height: 210px;
+    }
+    .chart-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* GATE Exam Tips Cards */
+    .gate-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .gate-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+    }
+    .gate-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Interactive Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q-card {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+    }
+    .quiz-q-card:last-of-type {
+      border-bottom: none;
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-ok {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .lecture-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries for adaptive split cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 580px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 820px) {
+      .lecturer-intro,
+      .split-grid,
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .figure-card,
+      .demo-stage,
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- OPENING DOSSIER HEADER -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">KULIAH INTERAKTIF • TEKNOLOGI PRODUKSI 16</span>
+        <span class="dossier-meta">TEKNIK MESIN • PEMESINAN NON-KONVENSIONAL</span>
+      </div>
+      <span class="dossier-meta" id="saved-status-badge">PROGRES OTOMATIS TERSIMPAN</span>
+    </div>
+
+    <h1 class="hero-title">Ultrasonic Machining (USM): Rahasia Memotong Kaca &amp; Keramik Tanpa Pecah</h1>
+    <p class="hero-standfirst">
+      Bagaimana pahat berbahan ulet yang bergetar puluhan ribu kali per detik mampu menumbuk partikel abrasif mikro untuk mengikis material paling keras dan getas di dunia.
+    </p>
+
+    <div class="lecturer-intro">
+      <div class="figure-card prose-col">
+        <div class="analogy-label">
+          <i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i>
+          Sapaan Pengantar Dosen
+        </div>
+        <p>
+          Selamat datang di sesi kuliah Teknologi Produksi ke-16! Pada kuliah sebelumnya, kita sudah membahas proses seperti EDM dan ECM yang sangat hebat memotong logam keras—tetapi keduanya punya satu syarat mutlak: <strong>benda kerja harus menghantarkan listrik (konduktif)</strong>.
+        </p>
+        <p>
+          Lalu, bagaimana jika industri dirgantara, optik, atau semikonduktor meminta kita membuat lubang presisi pada <strong>kaca, keramik alumina, karbida tungsten, atau material refraktori</strong>? Semua bahan itu isolator (non-konduktif) dan sangat getas. Di sinilah <strong>Ultrasonic Machining (USM)</strong> mengambil peran utama! Mari kita bedah mekanisme fisika, analogi sehari-hari, hingga kurva karakteristik ujian GATE langkah demi langkah.
+        </p>
+      </div>
+
+      <aside class="aside-box">
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">RINGKASAN KULIAH HARI INI</div>
+        <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-xs); font-size: 0.9375rem;">
+          <li><strong>Benda Kerja:</strong> Keras, getas (brittle), &amp; non-konduktif.</li>
+          <li><strong>Penggerak:</strong> Transduser piezoelektrik &amp; magnetostriktif.</li>
+          <li><strong>Mekanisme Inti:</strong> <em>Hammering</em> partikel abrasif dalam <em>slurry</em>.</li>
+          <li><strong>Cairan Pembawa:</strong> Benzena (viskositas rendah, pembilasan optimal).</li>
+          <li><strong>Analisis:</strong> 6 Kurva Karakteristik GATE + Simulator Lab.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- STEPPED LECTURE NAVIGATOR -->
+    <nav class="lecture-nav-card" aria-label="Navigator Modul Kuliah">
+      <div class="lecture-nav-top">
+        <div>
+          <span class="dossier-meta">NAVIGATOR KULIAH LANGKAH-DEMI-LANGKAH</span>
+          <div style="font-weight: 700; font-size: 1rem; margin-top: 2px;">
+            Progres Pemahaman Anda: <span id="progress-text">0 dari 6 modul selesai</span>
+          </div>
+        </div>
+        <span class="dossier-meta" id="quiz-score-pill">SKOR KUIS: BELUM DIKERJAKAN</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="step-pills">
+        <button type="button" class="step-pill-btn is-active" data-nav="mod-1" onclick="jumpToModule('mod-1', this)">
+          <span class="step-num">01</span>
+          <span>Prinsip &amp; Material</span>
+        </button>
+        <button type="button" class="step-pill-btn" data-nav="mod-2" onclick="jumpToModule('mod-2', this)">
+          <span class="step-num">02</span>
+          <span>Transduser Otot Mikro</span>
+        </button>
+        <button type="button" class="step-pill-btn" data-nav="mod-3" onclick="jumpToModule('mod-3', this)">
+          <span class="step-num">03</span>
+          <span>Mekanisme Hammering</span>
+        </button>
+        <button type="button" class="step-pill-btn" data-nav="mod-4" onclick="jumpToModule('mod-4', this)">
+          <span class="step-num">04</span>
+          <span>Simulator &amp; 6 Kurva</span>
+        </button>
+        <button type="button" class="step-pill-btn" data-nav="mod-5" onclick="jumpToModule('mod-5', this)">
+          <span class="step-num">05</span>
+          <span>Tips Ujian GATE</span>
+        </button>
+        <button type="button" class="step-pill-btn" data-nav="mod-6" onclick="jumpToModule('mod-6', this)">
+          <span class="step-num">06</span>
+          <span>Kuis Pemahaman</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 01: PRINSIP DASAR & MATERIAL                        -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-1">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 01</span>
+          <span class="dossier-meta">PRINSIP DASAR &amp; SELEKSI MATERIAL</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-1" onclick="toggleModuleComplete('mod-1')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Mengapa USM Membutuhkan Benda Kerja Getas, Tetapi Pahat yang Ulet?</h2>
+          <p class="section-deck">Keramik, kaca, dan karbida justru mudah dikikis tumbukan, sedangkan logam ulet hanya penyok mengalami work hardening.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card prose-col">
+          <p>
+            Dalam ilmu material, definisi klasik <strong>keramik</strong> sangat sederhana: <em>segala sesuatu yang bukan logam murni dan bukan polimer organik adalah keramik</em>. Contohnya adalah <strong>kaca, karbida titanium (TiC), karbida tungsten (WC), alumina (Al₂O₃), dan material refraktori</strong>. Karakter mereka seragam: sangat keras, getas (<em>brittle</em>), dan umumnya non-konduktif.
+          </p>
+
+          <div class="analogy-callout">
+            <div class="analogy-label">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              Analogi Dosen: Kerupuk Kaca vs Lempeng Tanah Liat
+            </div>
+            <p>
+              Bayangkan Anda mengetuk <strong>kerupuk kering atau lempeng kaca</strong> berulang-ulang dengan palu kecil. Setiap ketukan langsung menghasilkan retakan mikro dan merontokkan kepingan kecil (<em>micro-pits</em>). Itulah yang terjadi pada material getas di USM!
+            </p>
+            <p>
+              Sekarang bayangkan mengetuk <strong>lempeng tanah liat atau karet</strong> (material ulet/<em>ductile</em>). Apakah serpihannya terlepas? Tidak! Permukaannya hanya penyok, terdeformasi plastis, dan pada logam ulet justru terjadi <strong>work hardening</strong> (pengerasan regangan permukaan) tanpa terpotong. Akibatnya laju pemotongan nyaris nol.
+            </p>
+          </div>
+
+          <div class="amber-callout">
+            <div class="analogy-label">
+              <i data-lucide="wrench" width="16" height="16" aria-hidden="true"></i>
+              Rahasia Material Pahat (Tool)
+            </div>
+            <p>
+              Karena sifat <em>work hardening</em> itulah, <strong>pahat (tool) USM justru dibuat dari material ulet</strong> (seperti baja lunak atau paduan ulet). Saat bergetar dan memukul ribuan kali per detik, permukaan pahat sedikit mengeras akibat <em>work hardening</em> namun <strong>tidak patah</strong>—sementara benda kerja yang getas terkikis habis!
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 01: Material Impact Tester -->
+        <div class="demo-stage">
+          <div class="stage-header">
+            <h3 class="stage-title">Simulasi Uji Respon Material Terhadap Tumbukan</h3>
+            <span class="dossier-meta">PILIH MATERIAL &amp; UJI</span>
+          </div>
+
+          <div class="control-row">
+            <button type="button" class="toggle-btn is-selected" id="mat-btn-brittle" onclick="selectMaterialDemo('brittle')">
+              Material Getas (Kaca / Keramik / WC)
+            </button>
+            <button type="button" class="toggle-btn" id="mat-btn-ductile" onclick="selectMaterialDemo('ductile')">
+              Material Ulet (Baja Lunak / Karet)
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-mat-demo" viewBox="0 0 520 230" role="img" aria-label="Simulasi respon material getas vs ulet saat ditumbuk partikel abrasif">
+              <rect x="0" y="0" width="520" height="230" fill="var(--surface-container)" />
+              <!-- Tool upper block -->
+              <g id="mat-tool-group">
+                <rect x="160" y="18" width="200" height="44" rx="3" fill="var(--primary)" />
+                <text x="260" y="45" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="12" font-weight="600">PAHAT ULET (DUCTILE TOOL)</text>
+              </g>
+              <!-- Abrasive particle -->
+              <polygon id="mat-abrasive" points="260,82 272,100 260,118 248,100" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5" />
+              <!-- Workpiece block -->
+              <rect id="mat-workpiece" x="70" y="135" width="380" height="75" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text id="mat-wp-label" x="260" y="192" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">BENDA KERJA GETAS (KACA / KERAMIK)</text>
+              <!-- Micro-pits / fracture chips (shown for brittle) -->
+              <g id="mat-brittle-fx">
+                <path d="M232,135 L245,152 L260,145 L275,154 L288,135 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <polygon points="222,126 230,120 235,129" fill="var(--data-4)" />
+                <polygon points="288,124 297,118 295,129" fill="var(--data-4)" />
+                <path d="M248,150 L240,164 M272,152 L281,166" stroke="var(--data-4)" stroke-width="1.5" />
+              </g>
+              <!-- Work-hardened dent (shown for ductile) -->
+              <g id="mat-ductile-fx" style="display: none;">
+                <path d="M220,135 Q260,152 300,135" fill="var(--surface-container-high)" stroke="var(--data-2)" stroke-width="3" />
+                <text x="260" y="166" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">DEFORMASI PLASTIS + WORK HARDENING (TIDAK TERPOTONG)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn-amber" onclick="triggerMaterialImpact()">
+              <i data-lucide="hammer" width="16" height="16" aria-hidden="true"></i>
+              <span>Simulasikan Tumbukan</span>
+            </button>
+            <span class="dossier-meta" id="mat-impact-counter">JUMLAH TUMBUKAN: 0 KALI</span>
+          </div>
+
+          <div id="mat-demo-readout" class="aside-box" style="margin-top: var(--space-md); border-radius: var(--rounded);">
+            <strong>Diagnosis Dosen:</strong> Material getas seperti kaca atau keramik langsung mengalami retakan mikro lokal (<em>micro-pitting</em>) di bawah ujung tajam partikel abrasif. Kepingan kecil terlepas bersih tanpa memanaskan benda kerja!
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table: USM vs EDM vs ECM -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-meta" style="margin-bottom: var(--space-xs);">PERBANDINGAN PROSES NON-KONVENSIONAL (KONTEKS KULIAH GATE)</div>
+        <div class="data-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Proses</th>
+                <th>Syarat Benda Kerja</th>
+                <th>Media Kerja (Working Fluid)</th>
+                <th>Mekanisme Pelepasan Material</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>USM (Ultrasonic Machining)</strong></td>
+                <td>Keras &amp; Getas (boleh non-konduktif: kaca, keramik, refraktori)</td>
+                <td><em>Abrasive Slurry</em> (butiran abrasif + cairan pembawa Benzena)</td>
+                <td><strong>Hammering</strong> (tumbukan mekanis berfrekuensi tinggi)</td>
+              </tr>
+              <tr>
+                <td><strong>EDM (Electric Discharge)</strong></td>
+                <td>Harus Konduktif Listrik</td>
+                <td><em>Dielectric Fluid</em></td>
+                <td>Erosi Termal / Peleburan akibat loncatan bunga api</td>
+              </tr>
+              <tr>
+                <td><strong>ECM (Electrochemical)</strong></td>
+                <td>Harus Konduktif Listrik</td>
+                <td><em>Electrolyte</em> (penghantar arus)</td>
+                <td>Pelarutan Anodik / Perpindahan Ion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 02: TRANSDUSER ("OTOT MIKRO")                       -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-2">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 02</span>
+          <span class="dossier-meta">TRANSDUSER ULTRASONIK</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-2" onclick="toggleModuleComplete('mod-2')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Transduser: "Otot Mikro" yang Bergetar Puluhan Ribu Kali per Detik</h2>
+          <p class="section-deck">Bagaimana energi listrik atau magnet diubah menjadi getaran mekanik pada rentang frekuensi ultrasonik.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="demo-stage">
+          <div class="stage-header">
+            <h3 class="stage-title">Lab Eksperimen: Piezoelektrik vs Magnetostriktif</h3>
+            <span class="dossier-meta">PILIH JENIS TRANSDUSER</span>
+          </div>
+
+          <div class="control-row">
+            <button type="button" class="toggle-btn is-selected" id="tr-btn-piezo" onclick="selectTransducer('piezo')">
+              Piezoelectric Transducer
+            </button>
+            <button type="button" class="toggle-btn" id="tr-btn-magneto" onclick="selectTransducer('magneto')">
+              Magnetostrictive Transducer
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-transducer" viewBox="0 0 520 220" role="img" aria-label="Diagram interaktif transduser piezoelektrik dan magnetostriktif">
+              <rect x="0" y="0" width="520" height="220" fill="var(--surface-container)" />
+              <!-- Power generator -->
+              <rect x="20" y="72" width="110" height="76" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="75" y="102" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">GENERATOR</text>
+              <text id="tr-gen-sub" x="75" y="120" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary)">MEDAN LISTRIK AC</text>
+              <line x1="130" y1="95" x2="185" y2="95" stroke="var(--primary)" stroke-width="2" />
+              <line x1="130" y1="125" x2="185" y2="125" stroke="var(--primary)" stroke-width="2" />
+
+              <!-- Transducer body ("Otot Mikro") -->
+              <g id="tr-muscle-group">
+                <rect id="tr-core-rect" x="185" y="55" width="120" height="110" rx="4" fill="var(--primary)" />
+                <text x="245" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-primary)">TRANSDUSER</text>
+                <text id="tr-core-type" x="245" y="124" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary-container)">KRISTAL PIEZO</text>
+              </g>
+              <!-- Coil overlay for Magnetostrictive -->
+              <g id="tr-coil-fx" style="display: none;">
+                <rect x="178" y="48" width="134" height="124" rx="6" fill="none" stroke="var(--primary-container)" stroke-width="3" stroke-dasharray="6 4" />
+                <text x="245" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)">KUMPARAN MEDAN MAGNET</text>
+              </g>
+
+              <!-- Concentrator / Horn -->
+              <polygon points="305,78 395,98 395,122 305,142" fill="var(--secondary)" />
+              <text x="348" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">HORN</text>
+
+              <!-- Tool Tip oscillating -->
+              <g id="tr-osc-tip">
+                <rect x="395" y="101" width="52" height="18" fill="var(--on-surface)" />
+                <path d="M462,92 L475,110 L462,128" fill="none" stroke="var(--data-2)" stroke-width="2.5" />
+                <path d="M474,92 L487,110 L474,128" fill="none" stroke="var(--data-2)" stroke-width="2.5" />
+              </g>
+              <text x="435" y="152" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">GETARAN ULTRASONIK</text>
+              <text x="435" y="166" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">(~20.000 Hz)</text>
+            </svg>
+          </div>
+
+          <div id="tr-explanation" class="aside-box" style="border-radius: var(--rounded);">
+            <strong>Piezoelectric Transducer:</strong> Material kristal khusus yang langsung mengubah dimensinya (memanjang dan memendek) pada frekuensi sangat tinggi ketika berada di dalam <strong>medan listrik (electric field)</strong>. Efisiensinya tinggi dan responnya sangat cepat!
+          </div>
+        </div>
+
+        <div class="figure-card prose-col">
+          <div class="analogy-label">
+            <i data-lucide="activity" width="16" height="16" aria-hidden="true"></i>
+            Analogi Dosen: "Otot Mikro" Berkecepatan Super
+          </div>
+          <p>
+            Agar pahat bisa memukul puluhan ribu kali dalam satu detik, kita tidak mungkin menggunakan engkol atau motor biasa. Kita membutuhkan <strong>Transduser</strong>—komponen pintar yang berfungsi seperti <strong>"otot mikro"</strong>.
+          </p>
+          <p>
+            Sama seperti otot tubuh kita yang memendek dan memanjang ketika menerima impuls saraf, material transduser akan <strong>mengubah dimensinya</strong> (memanjang-memendek dalam ukuran mikrometer) pada frekuensi ultrasonik ketika dirangsang medan energi:
+          </p>
+          <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li>
+              <strong>1. Piezoelectric Transducer:</strong> Kristal berubah dimensi saat ditempatkan dalam <strong>medan listrik</strong> bolak-balik berfrekuensi tinggi.
+            </li>
+            <li>
+              <strong>2. Magnetostrictive Transducer:</strong> Inti material khusus berubah dimensi secara periodik saat ditempatkan di dalam <strong>medan magnet</strong> bolak-balik.
+            </li>
+          </ul>
+          <p style="margin-top: var(--space-md);">
+            Getaran kecil dari "otot mikro" ini kemudian diperkuat amplitudonya oleh corong penguat (<em>horn/concentrator</em>) dan diteruskan ke pahat di ujung bawah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 03: MEKANISME PELEPASAN MATERIAL (HAMMERING)        -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-3">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 03</span>
+          <span class="dossier-meta">MEKANISME ABRASIVE SLURRY &amp; HAMMERING</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-3" onclick="toggleModuleComplete('mod-3')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Mekanisme Inti: "Palu Raksasa" dan Ribuan "Peluru Tajam Mikro"</h2>
+          <p class="section-deck">Pahat tidak menyentuh langsung benda kerja—ia mengakselerasi butiran abrasif di dalam slurry untuk menghantam permukaan getas.</p>
+        </div>
+      </div>
+
+      <div class="analogy-callout" style="margin-bottom: var(--space-lg);">
+        <div class="analogy-label">
+          <i data-lucide="crosshair" width="16" height="16" aria-hidden="true"></i>
+          Analogi Kunci Kuliah: Jangan Sampai Tertukar!
+        </div>
+        <p style="margin: 0;">
+          Bayangkan pahat USM sebagai <strong>palu raksasa</strong> yang bergerak naik-turun sangat cepat, namun <strong>tidak pernah memotong langsung</strong> benda kerja. Di antara pahat dan benda kerja mengalir cairan <em>slurry</em> (campuran butiran abrasif + cairan pembawa Benzena). Setiap kali palu turun, ia menghantam ribuan <strong>"peluru tajam mikro"</strong> (partikel abrasif) hingga melesat menancap dan meretakkan permukaan benda kerja yang getas. Di ujian objektif GATE, kata kunci mekanisme USM adalah <strong>HAMMERING</strong>!
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <!-- Interactive 4-Step Walkthrough -->
+        <div class="demo-stage">
+          <div class="stage-header">
+            <h3 class="stage-title">Visualisasi Siklus 4 Langkah Hammering</h3>
+            <button type="button" class="btn btn-secondary" id="btn-autoplay-step" onclick="toggleStepAutoplay()" style="min-height: 36px; padding: 4px 12px; font-size: 0.8125rem;">
+              <i data-lucide="play" width="14" height="14" aria-hidden="true"></i>
+              <span>Putar Otomatis</span>
+            </button>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-hammer-cycle" viewBox="0 0 520 260" role="img" aria-label="Animasi 4 langkah siklus hammering USM">
+              <rect x="0" y="0" width="520" height="260" fill="var(--surface-container)" />
+              <!-- Slurry channel background -->
+              <rect x="60" y="95" width="400" height="90" fill="var(--blue-tint)" />
+              <!-- Tool (Hammer) -->
+              <g id="cyc-tool">
+                <rect x="160" y="20" width="200" height="75" rx="3" fill="var(--primary)" />
+                <text x="260" y="62" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-primary)">PAHAT (PALU RAKSASA)</text>
+              </g>
+              <!-- Flow arrow -->
+              <g id="cyc-flow-arrows" opacity="0.85">
+                <line x1="75" y1="145" x2="135" y2="145" stroke="var(--data-3)" stroke-width="2.5" />
+                <polygon points="135,140 145,145 135,150" fill="var(--data-3)" />
+                <line x1="375" y1="145" x2="435" y2="145" stroke="var(--data-3)" stroke-width="2.5" />
+                <polygon points="435,140 445,145 435,150" fill="var(--data-3)" />
+              </g>
+              <!-- Abrasive particles ("Peluru tajam mikro") -->
+              <g id="cyc-particles">
+                <polygon points="185,132 195,142 185,152 175,142" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1" />
+                <polygon points="235,135 245,145 235,155 225,145" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1" />
+                <polygon points="285,132 295,142 285,152 275,142" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1" />
+                <polygon points="335,135 345,145 335,155 325,145" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1" />
+              </g>
+              <!-- Workpiece -->
+              <rect x="60" y="185" width="400" height="58" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="260" y="222" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">BENDA KERJA GETAS (KACA / KERAMIK)</text>
+              <!-- Impact micro-chips -->
+              <g id="cyc-impact-sparks" opacity="0">
+                <circle cx="185" cy="184" r="5" fill="var(--data-4)" />
+                <circle cx="235" cy="184" r="5" fill="var(--data-4)" />
+                <circle cx="285" cy="184" r="5" fill="var(--data-4)" />
+                <circle cx="335" cy="184" r="5" fill="var(--data-4)" />
+              </g>
+              <!-- Stage label pill inside SVG -->
+              <rect x="16" y="12" width="132" height="24" rx="3" fill="var(--primary-container)" />
+              <text id="cyc-badge-text" x="82" y="28" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">LANGKAH 1 / 4</text>
+            </svg>
+          </div>
+
+          <div id="cyc-caption" class="aside-box" style="border-radius: var(--rounded);">
+            <strong>Langkah 1 — Pengisian Slurry Segar:</strong> Pahat terangkat ke atas sehingga celah kerja terbuka. Campuran <em>abrasive slurry</em> (peluru abrasif + cairan Benzena) mengalir masuk memenuhi ruang di bawah pahat.
+          </div>
+        </div>
+
+        <div class="step-walk-list" role="group" aria-label="Langkah siklus hammering">
+          <button type="button" class="step-walk-item is-active" id="walk-step-1" onclick="setHammerStep(1)">
+            <span class="index-badge">01</span>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Pahat Terangkat &amp; Slurry Mengalir Masuk</div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);">Celah terbuka memberi ruang bagi ribuan "peluru tajam mikro" dan cairan pembawa Benzena untuk mengisi zona kerja.</div>
+            </div>
+          </button>
+
+          <button type="button" class="step-walk-item" id="walk-step-2" onclick="setHammerStep(2)">
+            <span class="index-badge">02</span>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Palu Turun Mengakselerasi Partikel</div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);">Pahat berosilasi turun dengan cepat, mendorong dan mempercepat partikel abrasif menuju permukaan benda kerja.</div>
+            </div>
+          </button>
+
+          <button type="button" class="step-walk-item" id="walk-step-3" onclick="setHammerStep(3)">
+            <span class="index-badge">03</span>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Tumbukan &amp; Retak Mikro (Hammering)</div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);">Partikel abrasif menghujam benda kerja getas, menciptakan retak mikro dan melepas serpihan kecil tanpa melelehkan material.</div>
+            </div>
+          </button>
+
+          <button type="button" class="step-walk-item" id="walk-step-4" onclick="setHammerStep(4)">
+            <span class="index-badge">04</span>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Pembilasan Serpihan (Flushing)</div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);">Pahat naik kembali; cairan Benzena berviskositas rendah menyapu serpihan bekas kikisan keluar agar tumbukan berikutnya tetap bersih!</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 04: SIMULATOR PARAMETER & 6 KURVA KARAKTERISTIK GATE -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-4">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 04</span>
+          <span class="dossier-meta">SIMULATOR LAB &amp; 6 KURVA KARAKTERISTIK GATE</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-4" onclick="toggleModuleComplete('mod-4')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Simulator Parameter USM &amp; 6 Kurva Karakteristik Ujian GATE</h2>
+          <p class="section-deck">Ubah tiap slider untuk mengamati respon laju pelepasan material (MRR), melihat kondisi partikel di celah pahat, serta memantau titik kerja pada keenam kurva GATE.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATOR -->
+      <div class="sim-layout">
+        <!-- Left: Sliders & Presets -->
+        <div class="figure-card">
+          <div class="stage-header">
+            <h3 class="stage-title">Panel Kendali 6 Parameter USM</h3>
+            <span class="dossier-meta">UBAH SLIDER</span>
+          </div>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="toggle-btn" onclick="applySimPreset('optimal')">Preset Optimal</button>
+            <button type="button" class="toggle-btn" onclick="applySimPreset('crushed')">Butiran Terlalu Besar</button>
+            <button type="button" class="toggle-btn" onclick="applySimPreset('dense')">Slurry Terlalu Padat</button>
+            <button type="button" class="toggle-btn" onclick="applySimPreset('viscous')">Cairan Kental (Sirup)</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-freq">1. Frekuensi Getaran (f)</label>
+              <span class="slider-val" id="val-freq">22 kHz</span>
+            </div>
+            <input type="range" id="sl-freq" min="15" max="40" step="1" value="22" oninput="onSliderInput('freq', this.value)">
+            <div class="slider-hint">Semakin tinggi frekuensi, semakin banyak jumlah tumbukan per detik.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-amp">2. Amplitudo Getaran (A)</label>
+              <span class="slider-val" id="val-amp">32 µm</span>
+            </div>
+            <input type="range" id="sl-amp" min="10" max="60" step="2" value="32" oninput="onSliderInput('amp', this.value)">
+            <div class="slider-hint">Jarak ayunan palu; memberi waktu akselerasi lebih panjang untuk momentum tinggi.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-grain">3. Ukuran Butiran Abrasif (Grain Size)</label>
+              <span class="slider-val" id="val-grain">28 µm</span>
+            </div>
+            <input type="range" id="sl-grain" min="5" max="80" step="1" value="28" oninput="onSliderInput('grain', this.value)">
+            <div class="slider-hint">Waspada puncak optimum! Melewati celah kerja, butiran akan terjepit &amp; hancur remuk.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-force">4. Gaya Tekan Statis (Feed Force)</label>
+              <span class="slider-val" id="val-force">24 N</span>
+            </div>
+            <input type="range" id="sl-force" min="5" max="60" step="1" value="24" oninput="onSliderInput('force', this.value)">
+            <div class="slider-hint">Tekanan berlebih menutup celah gerak sehingga abrasif terjepit &amp; remuk.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-conc">5. Konsentrasi Slurry (% Abrasif)</label>
+              <span class="slider-val" id="val-conc">32 %</span>
+            </div>
+            <input type="range" id="sl-conc" min="5" max="60" step="1" value="32" oninput="onSliderInput('conc', this.value)">
+            <div class="slider-hint">Terlalu encer tumbukan jarang; terlalu padat partikel saling tabrak di jalan.</div>
+          </div>
+
+          <div class="slider-group" style="margin-bottom: 0;">
+            <div class="slider-label-row">
+              <label for="sl-visc">6. Viskositas Cairan Pembawa (Carrier Fluid)</label>
+              <span class="slider-val" id="val-visc">0.6 cP (Benzena)</span>
+            </div>
+            <input type="range" id="sl-visc" min="0.5" max="10" step="0.1" value="0.6" oninput="onSliderInput('visc', this.value)">
+            <div class="slider-hint">Viskositas rendah (Benzena) menjamin pembilasan serpihan bersih.</div>
+          </div>
+        </div>
+
+        <!-- Right: Live Output, Gap Visualizer & Lecturer Diagnosis -->
+        <div class="demo-stage card-wrapper">
+          <div class="stage-header">
+            <h3 class="stage-title">Respon Proses &amp; Kondisi Celah Kerja</h3>
+            <span class="dossier-meta">OUTPUT REAL-TIME</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile kpi-tile--hero">
+              <div class="kpi-label">INDEKS MRR RELATIF</div>
+              <div class="kpi-value" id="sim-mrr-val">82</div>
+              <div class="status-chip status-chip--ok" id="sim-status-chip">OPTIMAL • TUMBUKAN EFEKTIF</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">STATUS BUTIRAN &amp; SLURRY</div>
+              <div style="font-weight: 700; font-size: 1.05rem; margin-top: 4px;" id="sim-gap-state">Akselerasi Bebas</div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 4px;" id="sim-flush-state">Flushing Benzena Lancar</div>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Gap Inspector -->
+          <div class="svg-frame">
+            <svg id="svg-sim-gap" viewBox="0 0 520 205" role="img" aria-label="Visualisasi mikro celah pahat, butiran abrasif, dan cairan pembawa">
+              <rect x="0" y="0" width="520" height="205" fill="var(--surface-container)" />
+              <!-- Fluid background whose opacity/tint changes with viscosity -->
+              <rect id="sim-fluid-bg" x="30" y="65" width="460" height="90" fill="var(--blue-tint)" opacity="0.7" />
+              <!-- Tool top -->
+              <rect id="sim-tool-rect" x="110" y="18" width="300" height="52" rx="3" fill="var(--primary)" />
+              <text x="260" y="48" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary)">PAHAT (AMPLITUDO &amp; FREKUENSI AKTIF)</text>
+              <!-- Dynamic particles container populated by JS -->
+              <g id="sim-particles-layer"></g>
+              <!-- Workpiece bottom -->
+              <rect x="30" y="152" width="460" height="40" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="260" y="177" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">BENDA KERJA GETAS</text>
+              <!-- Crushing warning banner inside SVG -->
+              <g id="sim-crush-banner" style="display: none;">
+                <rect x="130" y="96" width="260" height="26" rx="3" fill="var(--error)" />
+                <text x="260" y="113" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-error)">PERINGATAN: PARTIKEL TERJEPIT &amp; REMUK!</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="sim-diagnosis" class="aside-box" style="border-radius: var(--rounded);">
+            <strong>Komentar Dosen:</strong> Setelan saat ini seimbang! Partikel abrasif memiliki ruang akselerasi yang cukup di celah pahat, tumbukan terjadi di lokasi ideal tanpa saling tabrak berlebih, dan viskositas Benzena menjaga pembilasan serpihan tetap bersih.
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 CHARACTERISTIC CURVES GALLERY -->
+      <div style="margin-bottom: var(--space-md);">
+        <h3 style="font-family: var(--font-headline); font-size: 1.45rem; margin: 0 0 var(--space-xs) 0;">
+          Peta Lengkap 6 Kurva Karakteristik USM (Dengan Titik Kerja Live Anda)
+        </h3>
+        <p style="margin: 0; color: var(--on-surface-variant); max-width: 65ch;">
+          Titik kuning-amber pada setiap grafik bergerak secara otomatis mengikuti nilai slider Anda di atas. Perhatikan mana kurva yang terus naik dan mana yang memiliki titik puncak!
+        </p>
+      </div>
+
+      <div class="curves-grid">
+        <!-- Curve 1: Frequency -->
+        <article class="chart-card" id="card-curve-freq">
+          <h4 class="chart-title">1. Frekuensi (f) vs MRR</h4>
+          <div class="chart-sub">HUBUNGAN MONOTON NAIK • TIDAK ADA PUNCAK TURUN</div>
+          <div class="chart-wrap">
+            <canvas id="chart-freq" aria-label="Grafik Frekuensi vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Analogi Palu:</strong> Jika palu memukul dari 10 kali/detik menjadi 100 kali/detik, jumlah tumbukan per satuan waktu berlipat ganda sehingga MRR terus naik.
+          </div>
+        </article>
+
+        <!-- Curve 2: Amplitude -->
+        <article class="chart-card" id="card-curve-amp">
+          <h4 class="chart-title">2. Amplitudo (A) vs MRR</h4>
+          <div class="chart-sub">HUBUNGAN NAIK TAJAM • WAKTU AKSELERASI LEBIH PANJANG</div>
+          <div class="chart-wrap">
+            <canvas id="chart-amp" aria-label="Grafik Amplitudo vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Analogi Ayunan Palu:</strong> Semakin jauh jarak ayunan palu, semakin lama waktu partikel abrasif berakselerasi sebelum menghantam benda kerja—momentum tumbukan melonjak!
+          </div>
+        </article>
+
+        <!-- Curve 3: Grain Size -->
+        <article class="chart-card" id="card-curve-grain">
+          <h4 class="chart-title">3. Ukuran Butiran (Grain Size) vs MRR</h4>
+          <div class="chart-sub">MEMILIKI TITIK OPTIMUM • ANJLOK AKIBAT CRUSHING</div>
+          <div class="chart-wrap">
+            <canvas id="chart-grain" aria-label="Grafik Grain Size vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Mengapa Turun?</strong> Awalnya area indentasi membesar sehingga MRR naik. Namun jika ukuran butiran melebihi celah pahat–benda kerja, partikel terjepit tanpa ruang akselerasi dan <strong>hancur remuk (crushed)</strong>.
+          </div>
+        </article>
+
+        <!-- Curve 4: Feed Force -->
+        <article class="chart-card" id="card-curve-force">
+          <h4 class="chart-title">4. Gaya Tekan Statis (Force) vs MRR</h4>
+          <div class="chart-sub">MEMILIKI TITIK OPTIMUM • JEBAKAN KLASIK UJIAN GATE</div>
+          <div class="chart-wrap">
+            <canvas id="chart-force" aria-label="Grafik Gaya Tekan vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Penjelasan:</strong> Menambah tekanan awalnya memperkuat kontak tumbukan. Tetapi jika ditekan terlalu keras, ruang gerak hilang dan butiran remuk terjepit sehingga MRR langsung merosot!
+          </div>
+        </article>
+
+        <!-- Curve 5: Concentration -->
+        <article class="chart-card" id="card-curve-conc">
+          <h4 class="chart-title">5. Konsentrasi Slurry vs MRR</h4>
+          <div class="chart-sub">MEMILIKI TITIK OPTIMUM • TABRAKAN ANTAR PARTIKEL</div>
+          <div class="chart-wrap">
+            <canvas id="chart-conc" aria-label="Grafik Konsentrasi Slurry vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Penjelasan:</strong> Terlalu encer berarti titik tumbukan sedikit. Terlalu padat membuat partikel abrasif saling bertabrakan di tengah jalan dan kehilangan momentum sebelum mengenai benda kerja.
+          </div>
+        </article>
+
+        <!-- Curve 6: Viscosity -->
+        <article class="chart-card" id="card-curve-visc">
+          <h4 class="chart-title">6. Viskositas Carrier Fluid vs MRR</h4>
+          <div class="chart-sub">HUBUNGAN TERBALIK • PEMBILASAN (FLUSHING) TERHAMBAT</div>
+          <div class="chart-wrap">
+            <canvas id="chart-visc" aria-label="Grafik Viskositas vs MRR"></canvas>
+          </div>
+          <div class="chart-note">
+            <strong>Analogi Lari di Sirup:</strong> Cairan kental mengerem peluru mikro dan membuat <em>flushing</em> gagal. Serpihan lama menumpuk dan terkena tumbukan ulang! Itu sebabnya <strong>Benzena</strong> dipilih: viskositas paling rendah dan tidak semudah <strong>spiritus</strong> menangkap api.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 05: CATATAN KHUSUS UJIAN GATE                       -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-5">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 05</span>
+          <span class="dossier-meta">CATATAN KHUSUS UJIAN GATE &amp; TIPS DOSEN</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-5" onclick="toggleModuleComplete('mod-5')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Rangkuman Jebakan Soal GATE &amp; Poin Wajib Hafal Konsep</h2>
+          <p class="section-deck">Empat poin yang paling sering muncul di soal objektif pilihan ganda dan menjodohkan (Match the Following).</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="gate-card">
+          <div class="gate-num">TIP GATE #01 • MATCH THE FOLLOWING</div>
+          <h3>Mekanisme Pemesinan Jangan Tertukar</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Dalam soal menjodohkan proses non-konvensional: selalu pasangkan <strong>USM dengan Hammering</strong> (tumbukan abrasif), EDM dengan peleburan bunga api, dan ECM dengan pelarutan ionik.
+          </p>
+        </article>
+
+        <article class="gate-card">
+          <div class="gate-num">TIP GATE #02 • JEBAKAN KURVA GAYA TEKAN</div>
+          <h3>Apakah Gaya Tekan Naik Selalu Menaikkan MRR?</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            <strong>Salah!</strong> Hanya <em>Frekuensi</em> dan <em>Amplitudo</em> yang menaikkan MRR terus-menerus. <em>Feed Force, Grain Size, dan Slurry Concentration</em> naik sampai titik puncak lalu <strong>turun</strong> akibat butiran remuk atau saling bertabrakan.
+          </p>
+        </article>
+
+        <article class="gate-card">
+          <div class="gate-num">TIP GATE #03 • PEMILIHAN FLUIDA PEMBAWA</div>
+          <h3>Mengapa Benzena, Bukan Spiritus?</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Keduanya berviskositas rendah untuk <em>flushing</em> yang cepat. Namun <strong>spiritus sangat mudah menyambar api</strong> jika timbul percikan kecil, sedangkan <strong>Benzena</strong> jauh lebih aman dan viskositasnya sangat rendah.
+          </p>
+        </article>
+
+        <article class="gate-card">
+          <div class="gate-num">TIP GATE #04 • MATERIAL PAHAT VS BENDA KERJA</div>
+          <h3>Benda Kerja Getas, Pahat Ulet</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Jika soal menanyakan pemesinan kaca, kuarsa, karbida, atau keramik non-konduktif: jawabannya USM. Dan ingat, pahatnya justru berbahan <strong>ulet (ductile)</strong> agar mengalami <em>work hardening</em>, bukan pecah.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUL 06: KUIS PEMAHAMAN MAHASISWA                        -->
+    <!-- ========================================================= -->
+    <section class="lecture-section" id="mod-6">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL 06</span>
+          <span class="dossier-meta">KUIS PEMAHAMAN MAHASISWA INTERAKTIF</span>
+        </div>
+        <button type="button" class="btn btn-done" data-complete-btn="mod-6" onclick="toggleModuleComplete('mod-6')">
+          <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Dipahami</span>
+        </button>
+      </div>
+
+      <div class="section-heading-row">
+        <div>
+          <h2 class="section-title">Uji Pemahaman Kuliah: 5 Soal Evaluasi Berbasis Konsep GATE</h2>
+          <p class="section-deck">Pilih jawaban terbaik Anda untuk setiap pertanyaan. Dosen akan langsung memberikan pembahasan langkah demi langkah.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Reset Kuis</span>
+        </button>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <!-- Questions rendered dynamically by JS -->
+      </div>
+
+      <div class="aside-box" id="quiz-summary-box" style="margin-top: var(--space-lg); border-radius: var(--rounded-lg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <div class="dossier-meta">HASIL EVALUASI ANDA</div>
+          <div style="font-family: var(--font-headline); font-weight: 600; font-size: 1.35rem;" id="quiz-summary-headline">
+            Belum ada soal yang dijawab.
+          </div>
+        </div>
+        <div id="quiz-summary-note" style="color: var(--on-surface-variant); font-size: 0.9375rem; max-width: 48ch;">
+          Jawab kelima soal di atas untuk melihat evaluasi penguasaan materi Ultrasonic Machining Anda.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lecture-footer">
+    <div>
+      <strong>Sumber Materi Kuliah:</strong> Disarikan &amp; diadaptasi secara pedagogis dari kuliah <em>Production Technology 16 | Ultrasonic Machining (USM)</em> (Seri Kuliah Teknik Mesin GATE).
+    </div>
+    <div class="dossier-meta">
+      MODUL INTERAKTIF TEKNIK MESIN • BAHASA INDONESIA
+    </div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+   * 1. STATE & PERSISTENCE MODEL
+   * ========================================================= */
+  const DEFAULT_STATE = {
+    completedModules: [],
+    activeModule: 'mod-1',
+    simParams: {
+      freq: 22,
+      amp: 32,
+      grain: 28,
+      force: 24,
+      conc: 32,
+      visc: 0.6
+    },
+    quizAnswers: {}
+  };
+
+  let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  let matDemoMode = 'brittle';
+  let matImpactCount = 0;
+  let transducerMode = 'piezo';
+  let currentHammerStep = 1;
+  let stepAutoplayTimer = null;
+  let trAnimTimer = null;
+  let gapAnimTimer = null;
+  let chartInstances = {};
+
+  /* Read CSS token helper for Chart.js */
+  function cssToken(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  async function saveState() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (e) {
+        /* Fail silently in standalone mode */
+      }
+    }
+  }
+
+  /* =========================================================
+   * 2. LECTURE NAVIGATION & PROGRESS
+   * ========================================================= */
+  window.jumpToModule = function jumpToModule(modId, btnEl) {
+    appState.activeModule = modId;
+    document.querySelectorAll('.step-pill-btn').forEach(function (b) {
+      b.classList.remove('is-active');
+    });
+    if (btnEl) btnEl.classList.add('is-active');
+    const target = document.getElementById(modId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    saveState();
+  };
+
+  window.toggleModuleComplete = function toggleModuleComplete(modId) {
+    const idx = appState.completedModules.indexOf(modId);
+    if (idx === -1) {
+      appState.completedModules.push(modId);
+    } else {
+      appState.completedModules.splice(idx, 1);
+    }
+    renderProgressUI();
+    saveState();
+  };
+
+  function renderProgressUI() {
+    const total = 6;
+    const doneCount = appState.completedModules.length;
+    const pct = Math.round((doneCount / total) * 100);
+
+    const txt = document.getElementById('progress-text');
+    if (txt) txt.textContent = `${doneCount} dari ${total} modul selesai (${pct}%)`;
+
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = `${pct}%`;
+
+    const bar = document.getElementById('progress-bar-el');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+    document.querySelectorAll('[data-complete-btn]').forEach(function (btn) {
+      const mId = btn.getAttribute('data-complete-btn');
+      const isDone = appState.completedModules.indexOf(mId) !== -1;
+      btn.classList.toggle('is-completed', isDone);
+      const span = btn.querySelector('span');
+      if (span) span.textContent = isDone ? 'Sudah Dipahami' : 'Tandai Dipahami';
+    });
+
+    document.querySelectorAll('.step-pill-btn').forEach(function (pill) {
+      const mId = pill.getAttribute('data-nav');
+      const isDone = appState.completedModules.indexOf(mId) !== -1;
+      pill.classList.toggle('is-done', isDone);
+      pill.classList.toggle('is-active', mId === appState.activeModule);
+    });
+  }
+
+  /* =========================================================
+   * 3. MODUL 01: MATERIAL RESPONSE DEMO
+   * ========================================================= */
+  window.selectMaterialDemo = function selectMaterialDemo(mode) {
+    matDemoMode = mode;
+    const btnB = document.getElementById('mat-btn-brittle');
+    const btnD = document.getElementById('mat-btn-ductile');
+    if (btnB) btnB.classList.toggle('is-selected', mode === 'brittle');
+    if (btnD) btnD.classList.toggle('is-selected', mode === 'ductile');
+
+    const wpLabel = document.getElementById('mat-wp-label');
+    const fxB = document.getElementById('mat-brittle-fx');
+    const fxD = document.getElementById('mat-ductile-fx');
+    const readout = document.getElementById('mat-demo-readout');
+
+    if (mode === 'brittle') {
+      if (wpLabel) wpLabel.textContent = `BENDA KERJA GETAS (KACA / KERAMIK)`;
+      if (fxB) fxB.style.display = 'block';
+      if (fxD) fxD.style.display = 'none';
+      if (readout) {
+        readout.innerHTML = `<strong>Diagnosis Dosen:</strong> Material getas seperti kaca atau keramik langsung mengalami retakan mikro lokal (<em>micro-pitting</em>) di bawah ujung tajam partikel abrasif. Kepingan kecil terlepas bersih seperti mengetuk kerupuk kering!`;
+      }
+    } else {
+      if (wpLabel) wpLabel.textContent = `BENDA KERJA ULET (BAJA LUNAK / KARET)`;
+      if (fxB) fxB.style.display = 'none';
+      if (fxD) fxD.style.display = 'block';
+      if (readout) {
+        readout.innerHTML = `<strong>Diagnosis Dosen:</strong> Material ulet (seperti tanah liat atau karet) menyerap tumbukan dengan deformasi plastis dan mengalami <em>work hardening</em> di permukaan. Tidak ada serpihan yang pecah—USM tidak cocok di sini!`;
+      }
+    }
+  };
+
+  window.triggerMaterialImpact = function triggerMaterialImpact() {
+    matImpactCount += 1;
+    const cnt = document.getElementById('mat-impact-counter');
+    if (cnt) cnt.textContent = `JUMLAH TUMBUKAN: ${matImpactCount} KALI`;
+
+    const toolGrp = document.getElementById('mat-tool-group');
+    const abr = document.getElementById('mat-abrasive');
+    if (toolGrp && abr) {
+      toolGrp.setAttribute('transform', 'translate(0, 14)');
+      abr.setAttribute('transform', 'translate(0, 16)');
+      setTimeout(function () {
+        toolGrp.setAttribute('transform', 'translate(0, 0)');
+        abr.setAttribute('transform', 'translate(0, 0)');
+      }, 140);
+    }
+  };
+
+  /* =========================================================
+   * 4. MODUL 02: TRANSDUCER ("OTOT MIKRO")
+   * ========================================================= */
+  window.selectTransducer = function selectTransducer(type) {
+    transducerMode = type;
+    const btnP = document.getElementById('tr-btn-piezo');
+    const btnM = document.getElementById('tr-btn-magneto');
+    if (btnP) btnP.classList.toggle('is-selected', type === 'piezo');
+    if (btnM) btnM.classList.toggle('is-selected', type === 'magneto');
+
+    const genSub = document.getElementById('tr-gen-sub');
+    const coreType = document.getElementById('tr-core-type');
+    const coilFx = document.getElementById('tr-coil-fx');
+    const exp = document.getElementById('tr-explanation');
+
+    if (type === 'piezo') {
+      if (genSub) genSub.textContent = `MEDAN LISTRIK AC`;
+      if (coreType) coreType.textContent = `KRISTAL PIEZO`;
+      if (coilFx) coilFx.style.display = 'none';
+      if (exp) {
+        exp.innerHTML = `<strong>Piezoelectric Transducer:</strong> Material kristal khusus yang langsung mengubah dimensinya (memanjang dan memendek) pada frekuensi sangat tinggi ketika berada di dalam <strong>medan listrik (electric field)</strong>. Efisiensinya tinggi dan responnya sangat cepat!`;
+      }
+    } else {
+      if (genSub) genSub.textContent = `ARUS KUMPARAN`;
+      if (coreType) coreType.textContent = `INTI MAGNETOSTRIKTIF`;
+      if (coilFx) coilFx.style.display = 'block';
+      if (exp) {
+        exp.innerHTML = `<strong>Magnetostrictive Transducer:</strong> Material feromagnetik khusus yang dibelit kumparan sehingga berubah panjang secara periodik ketika ditempatkan di dalam <strong>medan magnet (magnetic field)</strong> berfrekuensi ultrasonik.`;
+      }
+    }
+  };
+
+  function startTransducerOscillation() {
+    if (trAnimTimer) clearInterval(trAnimTimer);
+    let phase = 0;
+    trAnimTimer = setInterval(function () {
+      phase = (phase + 1) % 2;
+      const muscle = document.getElementById('tr-core-rect');
+      const tip = document.getElementById('tr-osc-tip');
+      if (muscle && tip) {
+        if (phase === 0) {
+          muscle.setAttribute('width', '124');
+          tip.setAttribute('transform', 'translate(5, 0)');
+        } else {
+          muscle.setAttribute('width', '116');
+          tip.setAttribute('transform', 'translate(-3, 0)');
+        }
+      }
+    }, 260);
+  }
+
+  /* =========================================================
+   * 5. MODUL 03: 4-STEP HAMMERING WALKTHROUGH
+   * ========================================================= */
+  const HAMMER_CAPTIONS = {
+    1: `<strong>Langkah 1 — Pengisian Slurry Segar:</strong> Pahat terangkat ke atas sehingga celah kerja terbuka. Campuran <em>abrasive slurry</em> (peluru tajam mikro + cairan pembawa Benzena) mengalir masuk memenuhi zona kerja.`,
+    2: `<strong>Langkah 2 — Pahat Turun Mengakselerasi Partikel:</strong> Transduser mendorong pahat turun cepat seperti palu raksasa. Partikel abrasif di bawah pahat mulai mendapat akselerasi ke arah benda kerja.`,
+    3: `<strong>Langkah 3 — Tumbukan &amp; Retak Mikro (Hammering):</strong> Ribuan peluru abrasif menghantam permukaan getas benda kerja, menancap sesaat, dan meretakkan material menjadi serpihan mikro tanpa melelehkan benda kerja.`,
+    4: `<strong>Langkah 4 — Pembilasan Serpihan (Flushing):</strong> Pahat kembali terangkat; cairan pembawa berviskositas rendah (Benzena) menyapu serpihan lama keluar celah agar tumbukan siklus berikutnya selalu mengenai permukaan segar.`
+  };
+
+  window.setHammerStep = function setHammerStep(step) {
+    currentHammerStep = step;
+    for (let i = 1; i <= 4; i++) {
+      const btn = document.getElementById(`walk-step-${i}`);
+      if (btn) btn.classList.toggle('is-active', i === step);
+    }
+
+    const badge = document.getElementById('cyc-badge-text');
+    if (badge) badge.textContent = `LANGKAH ${step} / 4`;
+
+    const cap = document.getElementById('cyc-caption');
+    if (cap) cap.innerHTML = HAMMER_CAPTIONS[step];
+
+    const tool = document.getElementById('cyc-tool');
+    const parts = document.getElementById('cyc-particles');
+    const sparks = document.getElementById('cyc-impact-sparks');
+    const arrows = document.getElementById('cyc-flow-arrows');
+
+    if (tool && parts && sparks && arrows) {
+      if (step === 1) {
+        tool.setAttribute('transform', 'translate(0, -10)');
+        parts.setAttribute('transform', 'translate(0, -4)');
+        sparks.setAttribute('opacity', '0');
+        arrows.setAttribute('opacity', '0.9');
+      } else if (step === 2) {
+        tool.setAttribute('transform', 'translate(0, 14)');
+        parts.setAttribute('transform', 'translate(0, 16)');
+        sparks.setAttribute('opacity', '0');
+        arrows.setAttribute('opacity', '0.3');
+      } else if (step === 3) {
+        tool.setAttribute('transform', 'translate(0, 26)');
+        parts.setAttribute('transform', 'translate(0, 32)');
+        sparks.setAttribute('opacity', '1');
+        arrows.setAttribute('opacity', '0.15');
+      } else {
+        tool.setAttribute('transform', 'translate(0, -8)');
+        parts.setAttribute('transform', 'translate(18, -2)');
+        sparks.setAttribute('opacity', '0');
+        arrows.setAttribute('opacity', '1');
+      }
+    }
+  };
+
+  window.toggleStepAutoplay = function toggleStepAutoplay() {
+    const btn = document.getElementById('btn-autoplay-step');
+    if (stepAutoplayTimer) {
+      clearInterval(stepAutoplayTimer);
+      stepAutoplayTimer = null;
+      if (btn) btn.innerHTML = `<i data-lucide="play" width="14" height="14" aria-hidden="true"></i><span>Putar Otomatis</span>`;
+      if (window.lucide) lucide.createIcons();
+    } else {
+      stepAutoplayTimer = setInterval(function () {
+        const next = currentHammerStep >= 4 ? 1 : currentHammerStep + 1;
+        setHammerStep(next);
+      }, 1500);
+      if (btn) btn.innerHTML = `<i data-lucide="pause" width="14" height="14" aria-hidden="true"></i><span>Hentikan</span>`;
+      if (window.lucide) lucide.createIcons();
+    }
+  };
+
+  /* =========================================================
+   * 6. MODUL 04: USM PHYSICS MODEL, SIMULATOR & 6 GATE CURVES
+   * ========================================================= */
+  function factorFreq(f) {
+    return 0.45 + 0.75 * ((f - 15) / 25);
+  }
+  function factorAmp(a) {
+    return 0.42 + 0.78 * Math.pow((a - 10) / 50, 1.15);
+  }
+  function factorGrain(g) {
+    /* Peak at 28 um; drops sharply > 34 um due to gap crushing */
+    if (g <= 28) {
+      return 0.35 + 0.65 * Math.sin(((g - 5) / 23) * (Math.PI / 2));
+    }
+    const over = (g - 28) / 52;
+    return Math.max(0.14, 1.0 - 0.86 * Math.pow(over, 1.1));
+  }
+  function factorForce(f) {
+    /* Peak at 24 N; drops sharply > 28 N due to abrasive crushing */
+    if (f <= 24) {
+      return 0.40 + 0.60 * Math.sin(((f - 5) / 19) * (Math.PI / 2));
+    }
+    const over = (f - 24) / 36;
+    return Math.max(0.18, 1.0 - 0.82 * Math.pow(over, 1.15));
+  }
+  function factorConc(c) {
+    /* Peak at 32%; drops > 35% due to inter-particle collisions */
+    if (c <= 32) {
+      return 0.35 + 0.65 * Math.sin(((c - 5) / 27) * (Math.PI / 2));
+    }
+    const over = (c - 32) / 28;
+    return Math.max(0.24, 1.0 - 0.76 * Math.pow(over, 1.15));
+  }
+  function factorVisc(v) {
+    /* Inversely related: Benzena ~0.6 cP -> ~0.97 */
+    return 1.0 / (1.0 + 0.36 * (v - 0.5));
+  }
+
+  function computeMRR(p) {
+    const raw = factorFreq(p.freq) * factorAmp(p.amp) * factorGrain(p.grain) *
+                factorForce(p.force) * factorConc(p.conc) * factorVisc(p.visc);
+    /* Calibrate so default optimal (~0.68 raw) shows ~80 and theoretical high freq/amp ~100 */
+    return Math.min(100, Math.max(4, Math.round(raw * 116)));
+  }
+
+  window.onSliderInput = function onSliderInput(key, rawVal) {
+    const val = parseFloat(rawVal);
+    appState.simParams[key] = val;
+    updateSimulatorUI(key);
+    saveState();
+  };
+
+  window.applySimPreset = function applySimPreset(preset) {
+    if (preset === 'optimal') {
+      appState.simParams = { freq: 26, amp: 38, grain: 28, force: 24, conc: 32, visc: 0.6 };
+    } else if (preset === 'crushed') {
+      appState.simParams = { freq: 22, amp: 24, grain: 70, force: 52, conc: 30, visc: 0.6 };
+    } else if (preset === 'dense') {
+      appState.simParams = { freq: 22, amp: 32, grain: 26, force: 24, conc: 58, visc: 0.8 };
+    } else if (preset === 'viscous') {
+      appState.simParams = { freq: 22, amp: 32, grain: 26, force: 24, conc: 32, visc: 8.5 };
+    }
+    syncSlidersFromState();
+    updateSimulatorUI(null);
+    saveState();
+  };
+
+  function syncSlidersFromState() {
+    const p = appState.simParams;
+    const map = {
+      'sl-freq': p.freq,
+      'sl-amp': p.amp,
+      'sl-grain': p.grain,
+      'sl-force': p.force,
+      'sl-conc': p.conc,
+      'sl-visc': p.visc
+    };
+    Object.keys(map).forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.value = map[id];
+    });
+  }
+
+  function updateSimulatorUI(changedKey) {
+    const p = appState.simParams;
+
+    const vFreq = document.getElementById('val-freq');
+    if (vFreq) vFreq.textContent = `${p.freq} kHz`;
+    const vAmp = document.getElementById('val-amp');
+    if (vAmp) vAmp.textContent = `${p.amp} µm`;
+    const vGrain = document.getElementById('val-grain');
+    if (vGrain) vGrain.textContent = `${p.grain} µm`;
+    const vForce = document.getElementById('val-force');
+    if (vForce) vForce.textContent = `${p.force} N`;
+    const vConc = document.getElementById('val-conc');
+    if (vConc) vConc.textContent = `${p.conc} %`;
+    const vVisc = document.getElementById('val-visc');
+    if (vVisc) {
+      const fluidLabel = p.visc <= 1.0 ? ` (Benzena)` : (p.visc <= 3.5 ? ` (Encer)` : ` (Kental)`);
+      vVisc.textContent = `${p.visc.toFixed(1)} cP${fluidLabel}`;
+    }
+
+    const mrr = computeMRR(p);
+    const mrrEl = document.getElementById('sim-mrr-val');
+    if (mrrEl) mrrEl.textContent = `${mrr}`;
+
+    const isCrushed = p.grain > 42 || p.force > 38;
+    const isDense = p.conc > 44;
+    const isViscous = p.visc > 3.2;
+
+    const chip = document.getElementById('sim-status-chip');
+    const gapState = document.getElementById('sim-gap-state');
+    const flushState = document.getElementById('sim-flush-state');
+    const diag = document.getElementById('sim-diagnosis');
+    const crushBanner = document.getElementById('sim-crush-banner');
+
+    if (crushBanner) crushBanner.style.display = isCrushed ? 'block' : 'none';
+
+    if (chip) {
+      chip.className = 'status-chip';
+      if (isCrushed) {
+        chip.classList.add('status-chip--err');
+        chip.textContent = `CRUSHED • PARTIKEL REMUK`;
+      } else if (isDense || isViscous || p.grain < 12 || p.conc < 12) {
+        chip.classList.add('status-chip--warn');
+        chip.textContent = `SUB-OPTIMAL • PERLU PENYESUAIAN`;
+      } else {
+        chip.classList.add('status-chip--ok');
+        chip.textContent = `OPTIMAL • TUMBUKAN EFEKTIF`;
+      }
+    }
+
+    if (gapState) {
+      if (isCrushed) gapState.textContent = `Terjepit & Remuk (Crushed)`;
+      else if (isDense) gapState.textContent = `Padat • Saling Tabrak`;
+      else if (p.conc < 12) gapState.textContent = `Terlalu Encer • Tumbukan Jarang`;
+      else gapState.textContent = `Akselerasi Bebas & Tajam`;
+    }
+
+    if (flushState) {
+      if (isViscous) flushState.textContent = `Flushing Macet • Serpihan Menumpuk`;
+      else if (p.visc <= 1.0) flushState.textContent = `Flushing Benzena Sangat Bersih`;
+      else flushState.textContent = `Flushing Cukup Baik`;
+    }
+
+    if (diag) {
+      if (p.grain > 42) {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Ukuran butiran (${p.grain} µm) terlalu besar dibanding ruang gerak di celah pahat! Tidak ada jarak akselerasi sehingga partikel terjepit dan <strong>hancur remuk (crushed)</strong>. Turunkan ukuran butiran ke kisaran 22–32 µm.`;
+      } else if (p.force > 38) {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Gaya tekan statis (${p.force} N) terlalu besar! Pahat menekan terlalu rapat ke benda kerja, ruang akselerasi hilang, dan partikel abrasif langsung remuk terjepit. Ingat jebakan soal GATE ini!`;
+      } else if (isDense) {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Konsentrasi slurry (${p.conc}%) terlalu pekat! Partikel abrasif saling bertabrakan satu sama lain di celah kerja sehingga kehilangan momentum sebelum menghantam benda kerja.`;
+      } else if (isViscous) {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Viskositas cairan (${p.visc.toFixed(1)} cP) terlalu kental—ibarat berlari di dalam sirup! Gerak peluru melambat dan pembilasan (<em>flushing</em>) terhambat sehingga serpihan lama membombardir celah.`;
+      } else if (p.conc < 12) {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Konsentrasi slurry (${p.conc}%) terlalu encer. Terlalu sedikit "peluru tajam mikro" di zona kerja sehingga jumlah tumbukan per detik rendah.`;
+      } else {
+        diag.innerHTML = `<strong>Komentar Dosen:</strong> Kombinasi sangat mantap! Amplitudo memberi ruang akselerasi memadai, butiran bekerja di puncak optimum tanpa <em>crushing</em>, dan cairan berviskositas rendah menyapu serpihan dengan bersih.`;
+      }
+    }
+
+    renderSimGapSVG(p, isCrushed);
+    updateChartMarkers(p);
+    highlightChartCard(changedKey);
+  }
+
+  function highlightChartCard(key) {
+    document.querySelectorAll('.chart-card').forEach(function (c) {
+      c.classList.remove('is-highlighted');
+    });
+    if (!key) return;
+    const card = document.getElementById(`card-curve-${key}`);
+    if (card) card.classList.add('is-highlighted');
+  }
+
+  function renderSimGapSVG(p, isCrushed) {
+    const layer = document.getElementById('sim-particles-layer');
+    const fluidBg = document.getElementById('sim-fluid-bg');
+    const toolRect = document.getElementById('sim-tool-rect');
+    if (!layer) return;
+
+    if (fluidBg) {
+      const op = Math.min(0.95, 0.35 + (p.visc / 10) * 0.6);
+      fluidBg.setAttribute('opacity', op.toFixed(2));
+    }
+
+    if (toolRect) {
+      /* Lower gap when force is high */
+      const toolY = p.force > 38 ? 38 : (p.force > 26 ? 26 : 18);
+      toolRect.setAttribute('y', String(toolY));
+    }
+
+    /* Count & size of particles */
+    const count = Math.max(4, Math.min(26, Math.round(p.conc * 0.42)));
+    const radius = Math.max(3, Math.min(13, Math.round(p.grain * 0.16)));
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      const x = 55 + ((i * 410) / count) + (i % 2 === 0 ? 8 : -5);
+      const y = isCrushed ? 136 : (95 + ((i * 19) % 45));
+      const fill = isCrushed ? 'var(--error)' : 'var(--primary-container)';
+      html += `<polygon points="${x},${y - radius} ${x + radius},${y} ${x},${y + radius} ${x - radius},${y}" fill="${fill}" stroke="var(--on-surface)" stroke-width="1" />`;
+    }
+    layer.innerHTML = html;
+  }
+
+  /* Build the 6 Chart.js curves */
+  function buildSingleChart(canvasId, xValues, yFn, unitX, currentX) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas || typeof Chart === 'undefined') return null;
+
+    const blue = cssToken('--data-1');
+    const amber = cssToken('--data-2');
+    const slate = cssToken('--data-context');
+    const gridColor = cssToken('--outline-variant');
+    const ink = cssToken('--on-surface-variant');
+
+    const curvePoints = xValues.map(function (x) {
+      return { x: x, y: Math.round(yFn(x) * 100) };
+    });
+
+    const curPoint = [{ x: currentX, y: Math.round(yFn(currentX) * 100) }];
+
+    return new Chart(canvas.getContext('2d'), {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'Kurva GATE',
+            data: curvePoints,
+            borderColor: blue,
+            backgroundColor: blue,
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.32,
+            fill: false
+          },
+          {
+            label: 'Titik Anda',
+            data: curPoint,
+            borderColor: ink,
+            backgroundColor: amber,
+            borderWidth: 2,
+            pointRadius: 7,
+            pointHoverRadius: 8,
+            showLine: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 150 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return `Nilai: ${ctx.parsed.x}${unitX} → Respon MRR: ${ctx.parsed.y}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: xValues[0],
+            max: xValues[xValues.length - 1],
+            grid: { color: gridColor },
+            ticks: {
+              color: ink,
+              maxTicksLimit: 5,
+              callback: function (v) { return `${v}${unitX}`; }
+            }
+          },
+          y: {
+            min: 0,
+            max: 125,
+            grid: { color: gridColor },
+            ticks: {
+              color: ink,
+              maxTicksLimit: 5,
+              callback: function (v) { return `${v}%`; }
+            },
+            title: {
+              display: true,
+              text: 'MRR Relatif',
+              color: slate,
+              font: { size: 11 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function rangeArr(start, end, step) {
+    const arr = [];
+    for (let v = start; v <= end + 0.0001; v += step) {
+      arr.push(Number(v.toFixed(1)));
+    }
+    return arr;
+  }
+
+  function initAllCharts() {
+    const p = appState.simParams;
+    chartInstances.freq = buildSingleChart('chart-freq', rangeArr(15, 40, 2.5), factorFreq, 'kHz', p.freq);
+    chartInstances.amp = buildSingleChart('chart-amp', rangeArr(10, 60, 5), factorAmp, 'µm', p.amp);
+    chartInstances.grain = buildSingleChart('chart-grain', rangeArr(5, 80, 5), factorGrain, 'µm', p.grain);
+    chartInstances.force = buildSingleChart('chart-force', rangeArr(5, 60, 5), factorForce, 'N', p.force);
+    chartInstances.conc = buildSingleChart('chart-conc', rangeArr(5, 60, 5), factorConc, '%', p.conc);
+    chartInstances.visc = buildSingleChart('chart-visc', rangeArr(0.5, 10, 0.5), factorVisc, 'cP', p.visc);
+  }
+
+  function updateChartMarkers(p) {
+    const map = [
+      { key: 'freq', val: p.freq, fn: factorFreq },
+      { key: 'amp', val: p.amp, fn: factorAmp },
+      { key: 'grain', val: p.grain, fn: factorGrain },
+      { key: 'force', val: p.force, fn: factorForce },
+      { key: 'conc', val: p.conc, fn: factorConc },
+      { key: 'visc', val: p.visc, fn: factorVisc }
+    ];
+    map.forEach(function (item) {
+      const ch = chartInstances[item.key];
+      if (ch && ch.data && ch.data.datasets[1]) {
+        ch.data.datasets[1].data = [{ x: item.val, y: Math.round(item.fn(item.val) * 100) }];
+        ch.update('none');
+      }
+    });
+  }
+
+  /* =========================================================
+   * 7. MODUL 06: INTERACTIVE STUDENT QUIZ
+   * ========================================================= */
+  const QUIZ_DATA = [
+    {
+      id: 'q1',
+      question: `1. Mengapa Ultrasonic Machining (USM) sangat cocok untuk kaca, keramik, dan karbida tungsten, namun TIDAK cocok untuk material ulet seperti baja lunak?`,
+      options: [
+        `Material ulet menyerap tumbukan lewat deformasi plastis dan mengalami work hardening tanpa terpotong`,
+        `Material ulet langsung meleleh akibat bunga api listrik dari transduser`,
+        `Material ulet tidak bisa dialiri cairan Benzena karena bersifat konduktif`,
+        `Partikel abrasif menempel secara kimiawi pada kaca dan keramik`
+      ],
+      correctIndex: 0,
+      explanation: `Tepat seperti analogi memukul kerupuk vs tanah liat! Material getas langsung retak mikro (micro-pitting) saat ditumbuk partikel abrasif, sedangkan material ulet hanya penyok dan mengalami work hardening tanpa melepas serpihan.`
+    },
+    {
+      id: 'q2',
+      question: `2. Dalam soal ujian GATE, mekanisme utama pelepasan material (material removal mechanism) pada USM adalah…`,
+      options: [
+        `Peleburan termal akibat loncatan bunga api`,
+        `Pelarutan anodik melalui perpindahan ion`,
+        `Hammering (penumbukan partikel abrasif berfrekuensi tinggi)`,
+        `Gesekan langsung antara pahat keras dan benda kerja tanpa cairan`
+      ],
+      correctIndex: 2,
+      explanation: `Kata kunci wajib hafal GATE: USM = Hammering! Pahat berperan sebagai palu raksasa yang memukul "peluru tajam mikro" (partikel abrasif dalam slurry) ke permukaan benda kerja getas.`
+    },
+    {
+      id: 'q3',
+      question: `3. Jika ukuran butiran abrasif (grain size) atau gaya tekan statis (feed force) terus dinaikkan melewati nilai optimumnya, apa yang terjadi pada MRR dan mengapa?`,
+      options: [
+        `MRR terus naik secara linear karena energi tumbukan makin besar`,
+        `MRR turun drastis karena ruang akselerasi hilang dan partikel abrasif terjepit hingga hancur remuk (crushed)`,
+        `MRR tetap konstan karena dikendalikan penuh oleh frekuensi transduser`,
+        `MRR menjadi nol karena transduser magnetostriktif berhenti bergetar`
+      ],
+      correctIndex: 1,
+      explanation: `Ini adalah jebakan klasik GATE! Baik Grain Size maupun Feed Force memiliki titik optimum. Jika terlalu besar, tidak ada celah akselerasi dan butiran remuk (crushed) terjepit di antara pahat dan benda kerja.`
+    },
+    {
+      id: 'q4',
+      question: `4. Mengapa Benzena lebih dipilih sebagai cairan pembawa (carrier fluid) dalam slurry USM dibandingkan minyak kental atau spiritus?`,
+      options: [
+        `Benzena memiliki viskositas tinggi agar partikel melayang lebih lama`,
+        `Benzena bertindak sebagai elektrolit penghantar arus listrik searah`,
+        `Benzena memiliki viskositas sangat rendah (flushing bersih) dan tidak semudah spiritus menyambar api`,
+        `Benzena melarutkan kaca dan keramik secara kimiawi`
+      ],
+      correctIndex: 2,
+      explanation: `Viskositas rendah mutlak diperlukan agar "peluru mikro" bergerak cepat dan pembilasan (flushing) serpihan sempurna. Spiritus memang encer tetapi sangat mudah terbakar bila ada percikan kecil—sehingga Benzena lebih dipilih.`
+    },
+    {
+      id: 'q5',
+      question: `5. Apa perbedaan utama antara Piezoelectric Transducer dan Magnetostrictive Transducer dalam menghasilkan getaran ultrasonik?`,
+      options: [
+        `Piezoelektrik menggunakan medan listrik untuk mengubah dimensi kristal; magnetostriktif menggunakan medan magnet`,
+        `Piezoelektrik hanya bekerja pada material konduktif; magnetostriktif untuk isolator`,
+        `Piezoelektrik menghasilkan putaran; magnetostriktif menghasilkan gerak lurus`,
+        `Tidak ada perbedaan prinsip, hanya berbeda merek dagang`
+      ],
+      correctIndex: 0,
+      explanation: `Keduanya adalah "otot mikro" yang mengubah dimensi pada frekuensi ultrasonik: Piezoelektrik merespon medan listrik (electric field), sedangkan Magnetostriktif merespon medan magnet (magnetic field).`
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    if (!container) return;
+
+    let html = '';
+    QUIZ_DATA.forEach(function (q, qIdx) {
+      const userChoice = appState.quizAnswers[q.id];
+      const hasAnswered = typeof userChoice === 'number';
+      const isCorrect = hasAnswered && userChoice === q.correctIndex;
+
+      html += `<div class="quiz-q-card">`;
+      html += `<div class="dossier-meta">SOAL ${qIdx + 1} DARI ${QUIZ_DATA.length}</div>`;
+      html += `<div class="quiz-q-title">${q.question}</div>`;
+      html += `<div class="quiz-options">`;
+
+      q.options.forEach(function (optText, optIdx) {
+        let cls = 'quiz-opt-btn';
+        if (hasAnswered) {
+          if (optIdx === q.correctIndex) cls += ' is-correct';
+          else if (optIdx === userChoice) cls += ' is-wrong';
+        }
+        const letter = String.fromCharCode(65 + optIdx);
+        html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">
+          <span class="index-badge">${letter}</span>
+          <span>${optText}</span>
+        </button>`;
+      });
+
+      html += `</div>`;
+      const fbCls = hasAnswered ? (isCorrect ? 'quiz-feedback is-visible is-ok' : 'quiz-feedback is-visible is-bad') : 'quiz-feedback';
+      const fbLead = isCorrect ? 'Benar sekali! ' : 'Kurang tepat. ';
+      html += `<div class="${fbCls}"><strong>${fbLead}Penjelasan Dosen:</strong> ${q.explanation}</div>`;
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+    updateQuizSummary();
+  }
+
+  window.answerQuiz = function answerQuiz(qId, optIdx) {
+    appState.quizAnswers[qId] = optIdx;
+    renderQuiz();
+    saveState();
+  };
+
+  function updateQuizSummary() {
+    let answered = 0;
+    let correct = 0;
+    QUIZ_DATA.forEach(function (q) {
+      const ans = appState.quizAnswers[q.id];
+      if (typeof ans === 'number') {
+        answered += 1;
+        if (ans === q.correctIndex) correct += 1;
+      }
+    });
+
+    const pill = document.getElementById('quiz-score-pill');
+    const head = document.getElementById('quiz-summary-headline');
+    const note = document.getElementById('quiz-summary-note');
+
+    if (answered === 0) {
+      if (pill) pill.textContent = `SKOR KUIS: BELUM DIKERJAKAN`;
+      if (head) head.textContent = `Belum ada soal yang dijawab.`;
+      if (note) note.textContent = `Jawab kelima soal di atas untuk melihat evaluasi penguasaan materi Ultrasonic Machining Anda.`;
+      return;
+    }
+
+    const scorePct = Math.round((correct / QUIZ_DATA.length) * 100);
+    if (pill) pill.textContent = `SKOR KUIS: ${correct}/${QUIZ_DATA.length} (${scorePct}%)`;
+    if (head) head.textContent = `Skor Anda: ${correct} Benar dari ${answered} Terjawab (${scorePct}%)`;
+
+    if (note) {
+      if (answered < QUIZ_DATA.length) {
+        note.textContent = `Bagus! Masih ada ${QUIZ_DATA.length - answered} soal lagi untuk diselesaikan.`;
+      } else if (correct === QUIZ_DATA.length) {
+        note.textContent = `Sempurna! Anda telah menguasai seluruh konsep inti, analogi, dan jebakan kurva GATE untuk Ultrasonic Machining.`;
+      } else if (correct >= 3) {
+        note.textContent = `Pemahaman Anda sudah kuat! Coba tinjau ulang penjelasan dosen pada soal yang masih keliru.`;
+      } else {
+        note.textContent = `Mari ulangi simulasi di Modul 03 dan Modul 04 agar mekanisme hammering dan bentuk kurva makin melekat.`;
+      }
+    }
+  }
+
+  window.handleResetQuiz = function handleResetQuiz(btn) {
+    if (!btn) return;
+    if (btn.dataset.armed !== 'true') {
+      btn.dataset.armed = 'true';
+      const sp = btn.querySelector('span');
+      if (sp) sp.textContent = 'Klik lagi untuk konfirmasi reset';
+      setTimeout(function () {
+        btn.dataset.armed = 'false';
+        const sp2 = btn.querySelector('span');
+        if (sp2) sp2.textContent = 'Reset Kuis';
+      }, 3500);
+      return;
+    }
+    btn.dataset.armed = 'false';
+    const sp = btn.querySelector('span');
+    if (sp) sp.textContent = 'Reset Kuis';
+    appState.quizAnswers = {};
+    renderQuiz();
+    saveState();
+  };
+
+  /* =========================================================
+   * 8. BOOTSTRAP & APP READY
+   * ========================================================= */
+  async function bootstrap() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === 'object') {
+          if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+          if (typeof saved.activeModule === 'string') appState.activeModule = saved.activeModule;
+          if (saved.simParams && typeof saved.simParams === 'object') {
+            appState.simParams = Object.assign({}, DEFAULT_STATE.simParams, saved.simParams);
+          }
+          if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+            appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        /* Fallback to default state */
+      }
+    }
+
+    syncSlidersFromState();
+    initAllCharts();
+    updateSimulatorUI(null);
+    renderProgressUI();
+    renderQuiz();
+    setHammerStep(1);
+    startTransducerOscillation();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Manajemen Pemangku Kepentingan Proyek — Panduan Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b86a00;
+      --warning-soft: #fdf2e0;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 64ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .index-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--badge-radius);
+      padding: var(--space-xs) var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .teacher-note {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .teacher-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Lesson Progress Ribbon */
+    .lesson-roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .roadmap-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .roadmap-chip.is-done {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-amber { background: var(--tertiary-soft); color: var(--tertiary); }
+    .tag-slate { background: var(--secondary-soft); color: var(--secondary); }
+    .tag-pine { background: var(--positive-soft); color: var(--positive); }
+    .tag-brick { background: var(--error-soft); color: var(--error); }
+
+    /* Layout Grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-visual-first {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Ecosystem SVG */
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover .node-circle {
+      stroke: var(--primary-container);
+      stroke-width: 3px;
+    }
+    .svg-node.is-selected .node-circle {
+      stroke: var(--primary-container);
+      stroke-width: 3.5px;
+    }
+
+    /* 5-Stage Cycle Navigation */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .stage-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .stage-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .stage-btn.is-active .index-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    /* Lab 2: Power-Interest 2x2 Matrix */
+    .matrix-container {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .y-axis-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      text-align: center;
+    }
+    .pi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pi-quadrant {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pi-quadrant:hover {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .pi-quadrant.q-manage { border-top: 4px solid var(--data-4); }
+    .pi-quadrant.q-satisfy { border-top: 4px solid var(--data-2); }
+    .pi-quadrant.q-inform { border-top: 4px solid var(--data-1); }
+    .pi-quadrant.q-monitor { border-top: 4px solid var(--data-context); }
+
+    .pi-quadrant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .pi-quadrant-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .x-axis-label {
+      grid-column: 2;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      padding-top: var(--space-xs);
+    }
+
+    .stakeholder-token {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Lab 3: Engagement Matrix */
+    .eng-cell {
+      text-align: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+    .eng-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+    .eng-c {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .eng-d {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .eng-cd {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    /* Lab 4 & Quiz Options */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .choice-btn.is-selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+
+    .feedback-panel {
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-positive {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+    .feedback-panel.is-warning {
+      background: var(--warning-soft);
+      border-left-color: var(--warning);
+    }
+    .feedback-panel.is-error {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-item.is-checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    details.inline-drawer summary {
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Inputs with visible labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Container queries for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .pi-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-asymmetric,
+      .split-visual-first,
+      .cycle-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .pi-grid {
+        grid-template-columns: 1fr;
+      }
+      .y-axis-label {
+        writing-mode: horizontal-tb;
+        transform: none;
+        text-align: left;
+      }
+      .matrix-container {
+        grid-template-columns: 1fr;
+      }
+      .x-axis-label {
+        grid-column: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ============================================================
+         HERO & ORIENTASI PENGAJAR
+         ============================================================ -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL AJAR INTERAKTIF</span>
+          <span class="dossier-meta">MANAJEMEN PROYEK • SIKLUS 5 TAHAP • STUDI KASUS ATLAS RETAIL</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-meta">PROGRES BELAJAR: 0%</span>
+      </div>
+
+      <h1 class="hero-title">Manajemen Pemangku Kepentingan Proyek: Panduan Langkah demi Langkah</h1>
+      <p class="standfirst">
+        Sebuah proyek yang sempurna di atas kertas tetap bisa gagal ketika pihak yang berpengaruh diabaikan, harapan dibiarkan kabur, atau penolakan baru terdeteksi terlambat. Mari kita pelajari cara mengidentifikasi, memetakan, melibatkan, dan memantau setiap pihak secara terstruktur.
+      </p>
+
+      <nav class="lesson-roadmap" aria-label="Peta Alur Pembelajaran">
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-fondasi')">
+          <span class="index-badge">00</span>
+          <span>Fondasi &amp; Ekosistem</span>
+        </button>
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-tahap-1')">
+          <span class="index-badge">01</span>
+          <span>Tahap 1: Identifikasi</span>
+        </button>
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-tahap-2')">
+          <span class="index-badge">02</span>
+          <span>Tahap 2: Analisis</span>
+        </button>
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-tahap-3')">
+          <span class="index-badge">03</span>
+          <span>Tahap 3: Rencanakan</span>
+        </button>
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-tahap-4')">
+          <span class="index-badge">04</span>
+          <span>Tahap 4: Libatkan</span>
+        </button>
+        <button type="button" class="roadmap-chip" onclick="jumpToSection('sec-tahap-5')">
+          <span class="index-badge">05</span>
+          <span>Tahap 5: Pantau</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         BAGIAN 00: FONDASI KONSEP & EKOSISTEM PEMANGKU KEPENTINGAN
+         ============================================================ -->
+    <section id="sec-fondasi" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">KONSEP DASAR</span>
+          <span class="dossier-meta">SIAPA SAJA MEREKA DAN MENGAPA INI MENENTUKAN KEBERHASILAN</span>
+        </div>
+        <span class="index-num">BAGIAN 00</span>
+      </div>
+
+      <h2 class="section-title">Manajer Proyek Tidak Mengendalikan Pemangku Kepentingan sebagai Sumber Daya—Melainkan Membangun Relasi yang Selaras</h2>
+
+      <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+        <div class="prose-stack">
+          <p>
+            Bayangkan Anda sedang memimpin proyek besar di perusahaan. Jadwal rapi, anggaran cukup, tim teknis sangat ahli. Namun saat sistem siap diluncurkan, para staf cabang menolak memakainya dan direktur keuangan menunda persetujuan karena merasa kebutuhannya tidak terakomodasi. Di sinilah letak pelajaran pertamanya: <strong>proyek bergantung pada keputusan, persetujuan, sumber daya, informasi, dan penerimaan manusia</strong>.
+          </p>
+          <p>
+            <strong>Manajemen Pemangku Kepentingan Proyek</strong> (<em>Project Stakeholder Management</em>) adalah proses berkelanjutan untuk mengidentifikasi, menganalisis, merencanakan, melibatkan, dan memantau individu, kelompok, atau organisasi yang dapat memengaruhi proyek atau terdampak oleh aktivitas maupun hasilnya.
+          </p>
+
+          <div class="teacher-note">
+            <span class="teacher-note-label"><i data-lucide="graduation-cap" width="16" height="16"></i> Catatan Pengajar</span>
+            <p>
+              Jangan menyamakan manajemen pemangku kepentingan dengan sekadar mengirim laporan progres mingguan. Ini adalah sistem manajemen hubungan yang menyatukan negosiasi, manajemen ekspektasi, resolusi konflik, dan keterbukaan sejak hari pertama hingga proyek ditutup.
+            </p>
+          </div>
+
+          <h3 class="subhead-title" style="margin-top: var(--space-sm);">Mengapa Pengelolaan yang Efektif Mengubah Hasil Proyek?</h3>
+          <div class="two-col-grid">
+            <div class="figure-card">
+              <div class="index-num">01 • EKSPETASI</div>
+              <strong>Menyelaraskan Harapan</strong>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Semua pihak memiliki pemahaman realistis mengenai cakupan, manfaat, batasan, dan tanggung jawab proyek.</p>
+            </div>
+            <div class="figure-card">
+              <div class="index-num">02 • KEPUTUSAN</div>
+              <strong>Memperkuat Keputusan</strong>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Tim memperoleh masukan tepat waktu dari sponsor, pengguna, pemasok, regulator, dan manajer operasional.</p>
+            </div>
+            <div class="figure-card">
+              <div class="index-num">03 • RISIKO</div>
+              <strong>Mengurangi Ketidakpastian</strong>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Kekhawatiran pemangku kepentingan sering kali mengungkap asumsi keliru, ketergantungan tersembunyi, atau ancaman dini.</p>
+            </div>
+            <div class="figure-card">
+              <div class="index-num">04 • ADOPSI</div>
+              <strong>Mendorong Penerimaan Perubahan</strong>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Pengguna jauh lebih siap mengadopsi sistem atau proses baru ketika mereka dilibatkan secara bermakna sejak pengembangan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual 1: Interactive Stakeholder Ecosystem Diagram -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag tag-slate">DIAGRAM INTERAKTIF</span>
+              <h3 class="subhead-title" style="margin-top: var(--space-xs);">Peta Ekosistem Pemangku Kepentingan</h3>
+            </div>
+            <span class="index-num">KLIK SIMPUL</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Pilih salah satu simpul pada lingkaran Internal (dalam organisasi) atau Eksternal (luar organisasi) untuk melihat peran dan fokus pengelolaannya.
+          </p>
+
+          <svg class="svg-stage" viewBox="0 0 460 390" role="img" aria-label="Diagram Ekosistem Pemangku Kepentingan Internal dan Eksternal">
+            <!-- Outer ring (External) -->
+            <circle cx="230" cy="195" r="165" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="230" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">LINGKARAN EKSTERNAL (LUAR ORGANISASI)</text>
+
+            <!-- Inner ring (Internal) -->
+            <circle cx="230" cy="195" r="102" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="230" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">LINGKARAN INTERNAL</text>
+
+            <!-- Center Project Core -->
+            <circle cx="230" cy="195" r="42" fill="var(--primary)" stroke="var(--primary-container)" stroke-width="3"/>
+            <text x="230" y="191" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary)">PROYEK</text>
+            <text x="230" y="207" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--primary-container)">INTI HASIL</text>
+
+            <!-- Connection lines -->
+            <g stroke="var(--outline-variant)" stroke-width="1.2" aria-hidden="true">
+              <line x1="230" y1="153" x2="230" y2="128"/>
+              <line x1="194" y1="215" x2="144" y2="242"/>
+              <line x1="266" y1="215" x2="316" y2="242"/>
+              <line x1="230" y1="195" x2="82" y2="95"/>
+              <line x1="230" y1="195" x2="378" y2="95"/>
+              <line x1="230" y1="195" x2="82" y2="295"/>
+              <line x1="230" y1="195" x2="378" y2="295"/>
+              <line x1="230" y1="237" x2="230" y2="342"/>
+            </g>
+
+            <!-- Clickable Nodes -->
+            <g class="svg-node is-selected" id="eco-node-sponsor" tabindex="0" role="button" aria-label="Sponsor dan Eksekutif" onclick="selectEcosystemNode('sponsor')" onkeydown="handleSvgKey(event, 'eco', 'sponsor')">
+              <circle class="node-circle" cx="230" cy="126" r="24" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="230" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Sponsor</text>
+              <text x="230" y="136" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--secondary)">INTERNAL</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-tim" tabindex="0" role="button" aria-label="Tim Proyek dan Manajer Fungsional" onclick="selectEcosystemNode('tim')" onkeydown="handleSvgKey(event, 'eco', 'tim')">
+              <circle class="node-circle" cx="142" cy="242" r="26" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="142" y="239" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Tim &amp;</text>
+              <text x="142" y="250" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Manajer</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-pengguna" tabindex="0" role="button" aria-label="Pengguna Operasional" onclick="selectEcosystemNode('pengguna')" onkeydown="handleSvgKey(event, 'eco', 'pengguna')">
+              <circle class="node-circle" cx="318" cy="242" r="26" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="318" y="239" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Pengguna</text>
+              <text x="318" y="250" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Akhir</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-pelanggan" tabindex="0" role="button" aria-label="Pelanggan dan Klien" onclick="selectEcosystemNode('pelanggan')" onkeydown="handleSvgKey(event, 'eco', 'pelanggan')">
+              <circle class="node-circle" cx="82" cy="95" r="28" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="82" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Pelanggan</text>
+              <text x="82" y="104" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--tertiary)">EKSTERNAL</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-pemasok" tabindex="0" role="button" aria-label="Pemasok dan Kontraktor" onclick="selectEcosystemNode('pemasok')" onkeydown="handleSvgKey(event, 'eco', 'pemasok')">
+              <circle class="node-circle" cx="378" cy="95" r="28" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="378" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Pemasok</text>
+              <text x="378" y="104" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--tertiary)">EKSTERNAL</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-regulator" tabindex="0" role="button" aria-label="Regulator dan Pemerintah" onclick="selectEcosystemNode('regulator')" onkeydown="handleSvgKey(event, 'eco', 'regulator')">
+              <circle class="node-circle" cx="82" cy="295" r="28" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="82" y="292" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Regulator</text>
+              <text x="82" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--tertiary)">EKSTERNAL</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-komunitas" tabindex="0" role="button" aria-label="Komunitas dan Publik" onclick="selectEcosystemNode('komunitas')" onkeydown="handleSvgKey(event, 'eco', 'komunitas')">
+              <circle class="node-circle" cx="378" cy="295" r="28" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="378" y="292" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Komunitas</text>
+              <text x="378" y="304" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--tertiary)">EKSTERNAL</text>
+            </g>
+
+            <g class="svg-node" id="eco-node-penasihat" tabindex="0" role="button" aria-label="Konsultan dan Investor" onclick="selectEcosystemNode('penasihat')" onkeydown="handleSvgKey(event, 'eco', 'penasihat')">
+              <circle class="node-circle" cx="230" cy="346" r="28" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="230" y="343" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Investor /</text>
+              <text x="230" y="355" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Konsultan</text>
+            </g>
+          </svg>
+
+          <div id="eco-detail-panel" class="aside-box" style="margin-top: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <strong id="eco-title" style="font-family: var(--font-headline); font-size: 1.125rem;">Sponsor &amp; Eksekutif Senior</strong>
+              <span id="eco-badge" class="tag tag-slate">INTERNAL • PRIMER</span>
+            </div>
+            <p id="eco-desc" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              Pemilik keputusan strategis dan pemberi dana proyek. Mereka mengharapkan nilai strategis, kejelasan manfaat bisnis, serta eskalasi keputusan yang tepat waktu.
+            </p>
+            <p id="eco-focus" style="font-size: 0.875rem; color: var(--secondary); font-weight: 600; margin-top: var(--space-xs);">
+              Fokus pengelolaan: Selaraskan tujuan strategis, jaga kejelasan otoritas keputusan, dan laporkan pencapaian manfaat secara ringkas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Klasifikasi & Studi Kasus Atlas Retail -->
+      <div style="margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div>
+          <h3 class="subhead-title">Empat Klasifikasi Utama &amp; Fokus Pengelolaannya</h3>
+          <p style="color: var(--on-surface-variant);">Satu pemangku kepentingan dapat termasuk dalam beberapa kategori sekaligus (misalnya regulator adalah pihak eksternal, sekunder atau primer sesuai fase, dengan kekuasaan tinggi).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Klasifikasi</th>
+                <th>Contoh Umum</th>
+                <th>Kepentingan Khas</th>
+                <th>Fokus Pengelolaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pemangku Kepentingan Internal</strong></td>
+                <td>Sponsor, tim proyek, eksekutif, manajer departemen, dan pegawai operasional</td>
+                <td>Nilai strategis, anggaran, beban kerja, wewenang, kinerja, dan dampak operasional</td>
+                <td>Klasifikasikan tanggung jawab, hak keputusan, alokasi sumber daya, ekspektasi, dan dampak organisasi</td>
+              </tr>
+              <tr>
+                <td><strong>Pemangku Kepentingan Eksternal</strong></td>
+                <td>Pelanggan, pemasok, regulator, konsultan, investor, dan masyarakat lokal</td>
+                <td>Kualitas, kepatuhan hukum, kewajiban kontrak, kelangsungan layanan, dan dampak sosial</td>
+                <td>Kelola perjanjian, konsultasi, kepatuhan, penerimaan publik, dan ketergantungan eksternal</td>
+              </tr>
+              <tr>
+                <td><strong>Pemangku Kepentingan Primer</strong></td>
+                <td>Sponsor, pelanggan utama, tim proyek, dan pengguna yang terdampak langsung</td>
+                <td>Keputusan proyek, hasil serahan (<em>deliverables</em>), manfaat, dan konsekuensi langsung</td>
+                <td>Pertahankan keterlibatan aktif dan selesaikan kekhawatiran mereka dengan segera</td>
+              </tr>
+              <tr>
+                <td><strong>Pemangku Kepentingan Sekunder</strong></td>
+                <td>Asosiasi profesi, media, komunitas luas, dan kelompok terdampak tidak langsung</td>
+                <td>Reputasi, standar industri, dampak tidak langsung, dan hasil jangka panjang</td>
+                <td>Pantau tingkat pengaruh mereka dan libatkan ketika minat atau dampaknya meningkat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-box">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs);">
+            <span class="dossier-pill">STUDI KASUS BERJALAN</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Atlas Retail: Implementasi Sistem ERP di Enam Cabang</strong>
+          </div>
+          <p style="font-size: 0.9375rem;">
+            Sepanjang pelajaran ini, kita akan mengikuti kisah <strong>Atlas Retail</strong>, sebuah perusahaan ritel fiktif yang sedang menerapkan sistem <em>Enterprise Resource Planning</em> (ERP) baru di enam cabang. Pemangku kepentingannya mencakup <strong>CEO (Sponsor)</strong>, <strong>Direktur Keuangan</strong>, <strong>Direktur Penjualan</strong>, <strong>Manajer Cabang</strong>, <strong>Pengguna Akhir (Staf)</strong>, <strong>Tim Teknologi</strong>, <strong>Pemasok Perangkat Lunak</strong>, <strong>Pelanggan</strong>, hingga <strong>Regulator</strong>. Mengapa mereka semua harus dipetakan? Karena kegagalan memperhatikan salah satunya saja dapat melumpuhkan proyek saat peluncuran.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PETA SIKLUS 5 TAHAP (INTERACTIVE OVERVIEW)
+         ============================================================ -->
+    <section id="sec-siklus" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">GAMBAR BESAR PROSES</span>
+          <span class="dossier-meta">SIKLUS BERULANG SEPANJANG DAUR HIDUP PROYEK</span>
+        </div>
+        <span class="index-num">5 TAHAP INTI</span>
+      </div>
+
+      <h2 class="section-title">Lima Tahap Siklus Manajemen Pemangku Kepentingan yang Berputar Terus-Menerus</h2>
+      <p style="color: var(--on-surface-variant); margin-bottom: var(--space-lg);">
+        Klik salah satu tahap pada daftar atau diagram siklus di sebelah kiri untuk melihat pertanyaan utama, aktivitas inti, dan keluarannya sebelum kita membedah tiap tahap secara mendalam.
+      </p>
+
+      <div class="cycle-grid">
+        <!-- SVG Cycle Diagram -->
+        <div class="figure-card" style="text-align: center;">
+          <svg class="svg-stage" viewBox="0 0 400 380" role="img" aria-label="Diagram Siklus 5 Tahap Manajemen Pemangku Kepentingan">
+            <!-- Connecting Circular Loop -->
+            <circle cx="200" cy="190" r="118" fill="none" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="8 5"/>
+            <!-- Center Label -->
+            <circle cx="200" cy="190" r="56" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="200" y="183" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">SIKLUS</text>
+            <text x="200" y="199" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--secondary)">BERULANG</text>
+            <text x="200" y="214" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">ADAPTIF</text>
+
+            <!-- 5 Stage Nodes positioned around circle -->
+            <g class="svg-node is-selected" id="cyc-node-1" tabindex="0" role="button" aria-label="Tahap 1 Identifikasi" onclick="selectCycleStage(1)" onkeydown="handleSvgKey(event, 'cyc', 1)">
+              <circle class="node-circle" cx="200" cy="72" r="34" fill="var(--secondary)" stroke="var(--primary-container)" stroke-width="3"/>
+              <text x="200" y="67" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--primary-container)">01</text>
+              <text x="200" y="82" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-primary)">Identifikasi</text>
+            </g>
+
+            <g class="svg-node" id="cyc-node-2" tabindex="0" role="button" aria-label="Tahap 2 Analisis" onclick="selectCycleStage(2)" onkeydown="handleSvgKey(event, 'cyc', 2)">
+              <circle class="node-circle" cx="312" cy="153" r="34" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="312" y="148" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">02</text>
+              <text x="312" y="163" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Analisis</text>
+            </g>
+
+            <g class="svg-node" id="cyc-node-3" tabindex="0" role="button" aria-label="Tahap 3 Rencanakan" onclick="selectCycleStage(3)" onkeydown="handleSvgKey(event, 'cyc', 3)">
+              <circle class="node-circle" cx="269" cy="285" r="34" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="269" y="280" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">03</text>
+              <text x="269" y="295" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Rencanakan</text>
+            </g>
+
+            <g class="svg-node" id="cyc-node-4" tabindex="0" role="button" aria-label="Tahap 4 Libatkan" onclick="selectCycleStage(4)" onkeydown="handleSvgKey(event, 'cyc', 4)">
+              <circle class="node-circle" cx="131" cy="285" r="34" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="131" y="280" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">04</text>
+              <text x="131" y="295" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Libatkan</text>
+            </g>
+
+            <g class="svg-node" id="cyc-node-5" tabindex="0" role="button" aria-label="Tahap 5 Pantau" onclick="selectCycleStage(5)" onkeydown="handleSvgKey(event, 'cyc', 5)">
+              <circle class="node-circle" cx="88" cy="153" r="34" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="88" y="148" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--secondary)">05</text>
+              <text x="88" y="163" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Pantau</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Stage Selector + Detail Box -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="stage-pill-list">
+            <button type="button" class="stage-btn is-active" id="cyc-btn-1" onclick="selectCycleStage(1)">
+              <span class="index-badge">01</span>
+              <div>
+                <strong>Identifikasi Pemangku Kepentingan</strong>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Siapa saja yang dapat memengaruhi atau terdampak oleh proyek?</div>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" id="cyc-btn-2" onclick="selectCycleStage(2)">
+              <span class="index-badge">02</span>
+              <div>
+                <strong>Analisis &amp; Prioritaskan</strong>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Apa harapan mereka dan seberapa besar pengaruhnya?</div>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" id="cyc-btn-3" onclick="selectCycleStage(3)">
+              <span class="index-badge">03</span>
+              <div>
+                <strong>Rencanakan Pelibatan</strong>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Bagaimana strategi pendekatan terbaik untuk setiap pihak?</div>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" id="cyc-btn-4" onclick="selectCycleStage(4)">
+              <span class="index-badge">04</span>
+              <div>
+                <strong>Kelola Pelibatan &amp; Konflik</strong>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Bagaimana membangun dukungan dan menangani keberatan?</div>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" id="cyc-btn-5" onclick="selectCycleStage(5)">
+              <span class="index-badge">05</span>
+              <div>
+                <strong>Pantau &amp; Sesuaikan Strategi</strong>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Apakah pendekatan pelibatan saat ini masih efektif?</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="cyc-detail-box" class="aside-box">
+            <div class="index-num" id="cyc-detail-tag">TAHAP 01 • PERTANYAAN UTAMA</div>
+            <h3 id="cyc-detail-title" class="subhead-title" style="margin-top: var(--space-xs);">Siapa yang dapat memengaruhi atau terdampak oleh proyek?</h3>
+            <p id="cyc-detail-activities" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              <strong>Aktivitas Kunci:</strong> Meninjau dokumen otorisasi, berkonsultasi dengan pakar, mewawancarai pemangku kepentingan yang sudah dikenal, serta memeriksa struktur organisasi.
+            </p>
+            <p id="cyc-detail-output" style="font-size: 0.9375rem; color: var(--secondary); font-weight: 600; margin-top: var(--space-xs);">
+              <strong>Keluaran Utama:</strong> Daftar awal pemangku kepentingan dan Stakeholder Register.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAHAP 01: IDENTIFIKASI PEMANGKU KEPENTINGAN + LAB 1
+         ============================================================ -->
+    <section id="sec-tahap-1" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TAHAP 01</span>
+          <span class="dossier-meta">IDENTIFIKASI DINI • SUMBER PENELUSURAN • STAKEHOLDER REGISTER</span>
+        </div>
+        <span class="index-num">LANGKAH 1 DARI 5</span>
+      </div>
+
+      <h2 class="section-title">Mulai Identifikasi Sedini Mungkin—Karena Pengaruh Terbesar Terjadi Saat Keputusan Awal Dibuat</h2>
+
+      <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+        <div class="prose-stack">
+          <p>
+            Pengaruh pemangku kepentingan paling tinggi pada awal proyek—ketika tujuan, cakupan, anggaran, dan tata kelola masih bisa dibentuk. Namun, identifikasi bukan tugas sekali selesai. Pihak baru (seperti subkontraktor baru atau regulator) dapat muncul di fase-fase berikutnya.
+          </p>
+          <p>
+            Seorang manajer proyek tidak menebak-nebak dari ingatan, melainkan menelusuri <strong>tujuh sumber utama</strong>: dokumen otorisasi proyek, kontrak pengadaan, bagan organisasi, <em>business case</em> &amp; kebutuhan bisnis, regulasi industri, catatan proyek terdahulu, serta wawancara pakar.
+          </p>
+
+          <details class="inline-drawer">
+            <summary>
+              <span>9 Pertanyaan Pengajar untuk Mengungkap Pihak Tersembunyi</span>
+              <i data-lucide="chevron-down" width="18" height="18"></i>
+            </summary>
+            <ol style="margin: 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); font-size: 0.9375rem;">
+              <li>Siapa yang mengotorisasi, mendanai, mengatur, atau menyetujui proyek?</li>
+              <li>Siapa yang mengerjakan proyek atau memasok sumber daya penting?</li>
+              <li>Siapa yang akan menggunakan, mengoperasikan, merawat, atau mendukung hasil akhir?</li>
+              <li>Siapa yang peran, beban kerja, wewenang, atau kondisi kerjanya akan berubah?</li>
+              <li>Siapa yang mampu menunda, menolak, mengarahkan ulang, atau memengaruhi opini publik?</li>
+              <li>Regulator, pemasok, pelanggan, komunitas, atau mitra mana yang terdampak?</li>
+              <li>Siapa yang memegang pengetahuan teknis atau operasional yang dibutuhkan proyek?</li>
+              <li>Pihak mana yang baru akan muncul pada fase pengujian atau peluncuran?</li>
+              <li>Siapa lagi yang menurut pemangku kepentingan saat ini wajib diajak berkonsultasi?</li>
+            </ol>
+          </details>
+
+          <div class="teacher-note">
+            <span class="teacher-note-label"><i data-lucide="shield-alert" width="16" height="16"></i> Tata Kelola Stakeholder Register</span>
+            <p style="font-size: 0.9375rem;">
+              Semua temuan dicatat dalam <strong>Stakeholder Register</strong> (daftar kendali proyek berisi identitas, peran, harapan, pengaruh, sikap, kebutuhan komunikasi, dan waktu pelibatan). Karena memuat penilaian sensitif tentang resistensi atau pengaruh politik, aksesnya dibatasi bagi tim inti dan ditulis secara profesional berbasis fakta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lab 1: Interactive Clue Investigation & Live Stakeholder Register -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <span class="tag tag-amber">PRAKTIKUM 01 • ATLAS RETAIL</span>
+            <span class="index-num" id="lab1-counter">3 / 6 TERIDENTIFIKASI</span>
+          </div>
+          <h3 class="subhead-title">Detektif Dokumen: Temukan Pemangku Kepentingan Tersembunyi</h3>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Saat memulai proyek ERP, tim Atlas Retail baru mencatat CEO, Direktur Keuangan, dan Pemasok. Periksa 3 sumber dokumen tambahan di bawah ini untuk melengkapi Stakeholder Register.
+          </p>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="clue-btn-org" onclick="revealClue('org')">
+              <i data-lucide="network" width="16" height="16"></i> Bagan Organisasi
+            </button>
+            <button type="button" class="btn btn-secondary" id="clue-btn-reg" onclick="revealClue('reg')">
+              <i data-lucide="scale" width="16" height="16"></i> Aturan Perlindungan Data
+            </button>
+            <button type="button" class="btn btn-secondary" id="clue-btn-int" onclick="revealClue('int')">
+              <i data-lucide="message-square" width="16" height="16"></i> Wawancara Sistem Lama
+            </button>
+          </div>
+
+          <div id="clue-insight" class="feedback-panel" style="margin-bottom: var(--space-md);">
+            <strong style="font-size: 0.875rem;">Petunjuk Investigasi:</strong>
+            <span style="font-size: 0.875rem;">Klik ketiga sumber di atas untuk melihat bagaimana wawancara berantai mengungkap ketergantungan operasional yang nyaris terlewatkan.</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pemangku Kepentingan</th>
+                  <th>Hubungan</th>
+                  <th>Kepentingan Utama</th>
+                  <th>Sikap Awal</th>
+                </tr>
+              </thead>
+              <tbody id="lab1-register-body">
+                <tr>
+                  <td><strong>CEO (Sponsor)</strong></td>
+                  <td>Sponsor Internal</td>
+                  <td>Efisiensi strategis di 6 cabang</td>
+                  <td><span class="tag tag-pine">Memimpin</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Direktur Keuangan</strong></td>
+                  <td>Pengambil Keputusan</td>
+                  <td>Kontrol keuangan &amp; laporan akurat</td>
+                  <td><span class="tag tag-slate">Mendukung</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Pemasok Software</strong></td>
+                  <td>Kontraktor Eksternal</td>
+                  <td>Konfigurasi &amp; keputusan tepat waktu</td>
+                  <td><span class="tag tag-slate">Mendukung</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAHAP 02: ANALISIS & PEMETAAN (POWER-INTEREST GRID LAB)
+         ============================================================ -->
+    <section id="sec-tahap-2" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TAHAP 02</span>
+          <span class="dossier-meta">ANALISIS BERBASIS BUKTI • MATRIKS POWER–INTEREST • STUDI KASUS</span>
+        </div>
+        <span class="index-num">LANGKAH 2 DARI 5</span>
+      </div>
+
+      <h2 class="section-title">Identifikasi Menjawab “Siapa”; Analisis Menjelaskan “Mengapa Mereka Penting dan Bagaimana Meresponsnya”</h2>
+
+      <div class="prose-stack" style="margin-top: var(--space-md); margin-bottom: var(--space-xl);">
+        <p>
+          Tanpa analisis, setiap pemangku kepentingan akan menerima informasi dan porsi perhatian yang sama—padahal kebutuhan dan daya pengaruh mereka sangat berbeda. Analisis yang baik berdiri di atas bukti nyata, bukan asumsi jabatan semata (sebab seorang staf operasional atau petugas kepatuhan bisa memegang pengaruh informal atau kendali teknis yang menentukan keberhasilan proyek).
+        </p>
+        <p>
+          Salah satu alat pemetaan yang paling praktis adalah <strong>Matriks Kekuasaan–Kepentingan (<em>Power–Interest Grid</em>)</strong>, yang membagi pemangku kepentingan ke dalam empat kuadran untuk mengalokasikan waktu manajer proyek secara proporsional.
+        </p>
+      </div>
+
+      <!-- Interactive Power-Interest Grid Lab -->
+      <div class="figure-card card-wrapper">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag-amber">PRAKTIKUM 02 • LATIHAN PEMETAAN</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs);">Uji Pemetaan Power–Interest Grid untuk Proyek Atlas Retail</h3>
+          </div>
+          <span class="index-num" id="lab2-score-label">0 / 5 DIPETAKAN</span>
+        </div>
+
+        <div class="split-visual-first">
+          <!-- Left: Interactive 2x2 Matrix -->
+          <div>
+            <div class="matrix-container">
+              <div class="y-axis-label">KEKUASAAN / PENGARUH (POWER) →</div>
+              <div class="pi-grid">
+                <button type="button" class="pi-quadrant q-satisfy" onclick="placeInQuadrant('satisfy')">
+                  <div class="pi-quadrant-header">
+                    <span class="pi-quadrant-title">Jaga Kepuasan</span>
+                    <span class="index-num">TINGGI / RENDAH</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+                    <em>Keep Satisfied</em>: Beri laporan strategis ringkas dan konsultasikan untuk keputusan otorisasi.
+                  </p>
+                  <div id="quad-tokens-satisfy" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+                </button>
+
+                <button type="button" class="pi-quadrant q-manage" onclick="placeInQuadrant('manage')">
+                  <div class="pi-quadrant-header">
+                    <span class="pi-quadrant-title">Kelola Secara Erat</span>
+                    <span class="index-num">TINGGI / TINGGI</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+                    <em>Manage Closely</em>: Libatkan dalam keputusan utama, dialog rutin, dan selesaikan isu secepatnya.
+                  </p>
+                  <div id="quad-tokens-manage" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+                </button>
+
+                <button type="button" class="pi-quadrant q-monitor" onclick="placeInQuadrant('monitor')">
+                  <div class="pi-quadrant-header">
+                    <span class="pi-quadrant-title">Pantau Proporsional</span>
+                    <span class="index-num">RENDAH / RENDAH</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+                    <em>Monitor</em>: Sediakan informasi yang mudah diakses dan tinjau bila pengaruhnya berubah.
+                  </p>
+                  <div id="quad-tokens-monitor" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+                </button>
+
+                <button type="button" class="pi-quadrant q-inform" onclick="placeInQuadrant('inform')">
+                  <div class="pi-quadrant-header">
+                    <span class="pi-quadrant-title">Beri Informasi</span>
+                    <span class="index-num">RENDAH / TINGGI</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: var(--on-surface-variant);">
+                    <em>Keep Informed</em>: Beri pembaruan relevan, minta umpan balik, libatkan perwakilan operasional.
+                  </p>
+                  <div id="quad-tokens-inform" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+                </button>
+              </div>
+              <div class="x-axis-label">TINGKAT KEPENTINGAN / MINAT (INTEREST) →</div>
+            </div>
+          </div>
+
+          <!-- Right: Stakeholder Selector & Teacher Feedback -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="aside-box" style="border-radius: var(--rounded-lg);">
+              <span class="index-num">LANGKAH LATIHAN</span>
+              <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+                <strong>1. Pilih satu pemangku kepentingan</strong> di bawah ini, lalu <strong>2. Klik kuadran yang paling tepat</strong> pada matriks di samping.
+              </p>
+            </div>
+
+            <div class="btn-row" id="pi-stakeholder-buttons">
+              <button type="button" class="btn btn-secondary is-active" id="pi-sel-ceo" onclick="selectStakeholderForGrid('ceo')">CEO (Sponsor)</button>
+              <button type="button" class="btn btn-secondary" id="pi-sel-finance" onclick="selectStakeholderForGrid('finance')">Direktur Keuangan</button>
+              <button type="button" class="btn btn-secondary" id="pi-sel-branch" onclick="selectStakeholderForGrid('branch')">Pegawai Cabang</button>
+              <button type="button" class="btn btn-secondary" id="pi-sel-compliance" onclick="selectStakeholderForGrid('compliance')">Petugas Kepatuhan</button>
+              <button type="button" class="btn btn-secondary" id="pi-sel-customers" onclick="selectStakeholderForGrid('customers')">Pelanggan Umum</button>
+            </div>
+
+            <div id="pi-active-profile" class="figure-card" style="background: var(--surface-container);">
+              <strong id="pi-profile-name">CEO (Sponsor Proyek)</strong>
+              <p id="pi-profile-clue" style="font-size: 0.9rem; margin-top: var(--space-xs);">
+                Petunjuk: Memegang otoritas pendanaan dan mengharapkan efisiensi strategis yang terlihat nyata. Risiko jika diabaikan: hilangnya sponsor proyek.
+              </p>
+            </div>
+
+            <div id="pi-feedback" class="feedback-panel">
+              <strong style="font-size: 0.875rem;">Umpan Balik Pengajar:</strong>
+              <span style="font-size: 0.9rem;">Pilih kuadran untuk menguji penempatan CEO (Sponsor).</span>
+            </div>
+
+            <div class="teacher-note">
+              <span class="teacher-note-label"><i data-lucide="alert-circle" width="16" height="16"></i> Peringatan Penting</span>
+              <p style="font-size: 0.875rem;">
+                Jangan pernah meremehkan kelompok berkekuasaan rendah (seperti pengguna cabang). Pengetahuan operasional mereka sangat krusial, dan penolakan kolektif mereka dapat menggagalkan adopsi sistem!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Atlas Retail Stakeholder Analysis Reference Table -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Ringkasan Analisis Lengkap Atlas Retail</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pemangku Kepentingan</th>
+                <th>Kepentingan Utama</th>
+                <th>Pengaruh</th>
+                <th>Harapan Kunci</th>
+                <th>Risiko Utama</th>
+                <th>Pendekatan Pelibatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CEO</strong></td>
+                <td>Efisiensi strategis</td>
+                <td>Tinggi</td>
+                <td>Manfaat organisasi terlihat jelas</td>
+                <td>Kehilangan dukungan sponsor bila manfaat kabur</td>
+                <td>Tinjauan manfaat bulanan &amp; pengarahan keputusan</td>
+              </tr>
+              <tr>
+                <td><strong>Direktur Keuangan</strong></td>
+                <td>Kontrol keuangan</td>
+                <td>Tinggi</td>
+                <td>Laporan akurat &amp; kontrol persetujuan kuat</td>
+                <td>Penolakan terhadap konfigurasi sistem</td>
+                <td>Lokakarya desain terperinci &amp; persetujuan formal</td>
+              </tr>
+              <tr>
+                <td><strong>Pegawai Cabang</strong></td>
+                <td>Kemudahan &amp; beban kerja</td>
+                <td>Sedang (kolektif)</td>
+                <td>Proses sederhana &amp; pelatihan memadai</td>
+                <td>Adopsi rendah atau munculnya cara kerja pintas</td>
+                <td>Perwakilan pengguna, demo, uji coba, &amp; umpan balik</td>
+              </tr>
+              <tr>
+                <td><strong>Pemasok Software</strong></td>
+                <td>Pengiriman kontrak</td>
+                <td>Tinggi (secara teknis)</td>
+                <td>Keputusan tepat waktu &amp; akses pakar internal</td>
+                <td>Keterlambatan akibat kebutuhan yang menggantung</td>
+                <td>Rapat pengiriman mingguan &amp; log keputusan terkelola</td>
+              </tr>
+              <tr>
+                <td><strong>Petugas Kepatuhan</strong></td>
+                <td>Kepatuhan data &amp; regulasi</td>
+                <td>Tinggi (di bidang spesialis)</td>
+                <td>Bukti bahwa kontrol memenuhi regulasi</td>
+                <td>Keberatan kepatuhan di akhir proyek</td>
+                <td>Tinjauan desain dini &amp; pengujian kontrol</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAHAP 03: RENCANAKAN PELIBATAN + LAB 3
+         ============================================================ -->
+    <section id="sec-tahap-3" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TAHAP 03</span>
+          <span class="dossier-meta">RENCANA PELIBATAN • RENCANA KOMUNIKASI • MATRIKS 5 LEVEL</span>
+        </div>
+        <span class="index-num">LANGKAH 3 DARI 5</span>
+      </div>
+
+      <h2 class="section-title">Komunikasi adalah Bagian dari Pelibatan—Tetapi Pelibatan Melampaui Sekadar Mengirim Pesan</h2>
+
+      <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+        <div class="prose-stack">
+          <p>
+            Banyak manajer pemula mencampuradukkan tiga dokumen penting. <strong>Stakeholder Register</strong> mencatat <em>siapa</em> mereka dan mengapa penting. <strong>Rencana Pelibatan</strong> (<em>Stakeholder Engagement Plan</em>) merancang <em>strategi hubungan</em>, partisipasi, negosiasi, dan target perubahan sikap. Sedangkan <strong>Rencana Komunikasi</strong> mengatur aspek teknis pengiriman informasi (audiens, pesan, saluran, format, dan frekuensi).
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dokumen</th>
+                  <th>Tujuan Utama</th>
+                  <th>Isi Khas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stakeholder Register</strong></td>
+                  <td>Mencatat siapa pemangku kepentingan dan mengapa mereka penting</td>
+                  <td>Identitas, peran, kepentingan, pengaruh, sikap, kebutuhan &amp; kontak</td>
+                </tr>
+                <tr>
+                  <td><strong>Rencana Pelibatan</strong></td>
+                  <td>Menentukan cara mengelola hubungan, keterlibatan, harapan &amp; dukungan</td>
+                  <td>Level saat ini vs target, tujuan, strategi, penanggung jawab &amp; ukuran evaluasi</td>
+                </tr>
+                <tr>
+                  <td><strong>Rencana Komunikasi</strong></td>
+                  <td>Menentukan bagaimana informasi dibuat, dibagikan, diterima &amp; dikendalikan</td>
+                  <td>Audiens, pesan, tujuan, pengirim, kanal, format, frekuensi &amp; jalur eskalasi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lab 3: Stakeholder Engagement Assessment Matrix -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="tag tag-amber">PRAKTIKUM 03 • MATRIKS PENILAIAN</span>
+            <span class="index-num">C = SAAT INI • D = TARGET</span>
+          </div>
+          <h3 class="subhead-title">Memindahkan Pegawai Cabang dari Netral Menjadi Mendukung</h3>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Pilih salah satu pemangku kepentingan untuk melihat jarak antara keterlibatan saat ini (<strong>C</strong>) dan target yang dibutuhkan (<strong>D</strong>), beserta rencana aksi yang direkomendasikan.
+          </p>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary is-active" id="eng-btn-branch" onclick="selectEngagementCase('branch')">Pegawai Cabang</button>
+            <button type="button" class="btn btn-secondary" id="eng-btn-payroll" onclick="selectEngagementCase('payroll')">Vendor Penggajian</button>
+            <button type="button" class="btn btn-secondary" id="eng-btn-finance" onclick="selectEngagementCase('finance')">Direktur Keuangan</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pihak</th>
+                  <th style="text-align:center;">Belum Tahu</th>
+                  <th style="text-align:center;">Resisten</th>
+                  <th style="text-align:center;">Netral</th>
+                  <th style="text-align:center;">Mendukung</th>
+                  <th style="text-align:center;">Memimpin</th>
+                </tr>
+              </thead>
+              <tbody id="eng-matrix-body">
+                <tr>
+                  <td><strong>Pegawai Cabang</strong></td>
+                  <td class="eng-cell">—</td>
+                  <td class="eng-cell">—</td>
+                  <td class="eng-cell"><span class="eng-marker eng-c">C</span></td>
+                  <td class="eng-cell"><span class="eng-marker eng-d">D</span></td>
+                  <td class="eng-cell">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="eng-action-panel" class="aside-box" style="margin-top: var(--space-md);">
+            <strong id="eng-action-title">Rencana Aksi Atlas Retail untuk Pegawai Cabang (Netral → Mendukung)</strong>
+            <ol id="eng-action-steps" style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); font-size: 0.9rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+              <li>Menunjuk satu perwakilan pengguna dari tiap cabang.</li>
+              <li>Mengajak perwakilan bergabung dalam lokakarya desain proses dan demo awal sistem.</li>
+              <li>Menerbitkan buletin bulanan yang menjawab umpan balik pegawai serta jadwal pelatihan.</li>
+              <li>Menyediakan jadwal uji coba terlindungi (<em>protected time</em>) untuk menguji skenario bisnis nyata sebelum <em>User Acceptance Testing</em>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAHAP 04: KELOLA PELIBATAN & RESOLUSI KONFLIK + LAB 4
+         ============================================================ -->
+    <section id="sec-tahap-4" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TAHAP 04</span>
+          <span class="dossier-meta">STRATEGI MANAJER • KECAKAPAN INTERPERSONAL • RESOLUSI KONFLIK</span>
+        </div>
+        <span class="index-num">LANGKAH 4 DARI 5</span>
+      </div>
+
+      <h2 class="section-title">Jangan Hanya Melihat Posisi yang Diucapkan—Gali Kepentingan Bisnis di Balik Penolakan</h2>
+
+      <div class="split-visual-first" style="margin-top: var(--space-lg);">
+        <!-- Visual 4: SVG Position vs Interest Diagram -->
+        <div class="figure-card">
+          <span class="tag tag-slate">MODEL KONSEPTUAL</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Memisahkan Posisi yang Terucap dari Kepentingan Mendasar</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Ketika seorang manajer berkata “Jangan ubah proses ini”, penolakan itu sering berakar pada kekhawatiran gangguan layanan, akuntabilitas, atau kurangnya pelatihan.
+          </p>
+          <svg class="svg-stage" viewBox="0 0 460 270" role="img" aria-label="Diagram memisahkan posisi permukaan dari kepentingan mendasar untuk mencapai solusi integratif">
+            <!-- Top boxes: Positions -->
+            <rect x="16" y="18" width="190" height="62" rx="6" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5"/>
+            <text x="111" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--error)">POSISI PERMUKAAN A</text>
+            <text x="111" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">“Input pesanan harus instan,</text>
+            <text x="111" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">hapus langkah persetujuan!”</text>
+
+            <rect x="254" y="18" width="190" height="62" rx="6" fill="var(--error-soft)" stroke="var(--error)" stroke-width="1.5"/>
+            <text x="349" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--error)">POSISI PERMUKAAN B</text>
+            <text x="349" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">“Wajibkan persetujuan ketat</text>
+            <text x="349" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">di setiap transaksi!”</text>
+
+            <!-- Surface divider -->
+            <line x1="10" y1="98" x2="450" y2="98" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="230" y="94" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="600" fill="var(--on-surface-variant)">BATAS DIALOG: DENGAR SEBELUM MEMBUJUK</text>
+
+            <!-- Deeper boxes: Underlying Interests -->
+            <rect x="16" y="114" width="190" height="60" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="111" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">KEPENTINGAN PENJUALAN</text>
+            <text x="111" y="153" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Mencegah pelanggan batal beli</text>
+            <text x="111" y="166" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">karena antrean persetujuan lambat</text>
+
+            <rect x="254" y="114" width="190" height="60" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="349" y="134" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">KEPENTINGAN KEUANGAN</text>
+            <text x="349" y="153" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Menjaga margin &amp; auditabilitas</text>
+            <text x="349" y="166" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">dari diskon tanpa otorisasi</text>
+
+            <!-- Convergence arrows -->
+            <path d="M111 174 L210 202 M349 174 L250 202" stroke="var(--positive)" stroke-width="2" fill="none"/>
+
+            <!-- Solution box -->
+            <rect x="46" y="202" width="368" height="54" rx="6" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="2"/>
+            <text x="230" y="222" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--positive)">SOLUSI INTEGRATIF BERSAMA</text>
+            <text x="230" y="241" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Ambang batas otomatis berbasis nilai diskon &amp; wewenang pegawai</text>
+          </svg>
+        </div>
+
+        <!-- Lab 4: Interactive Conflict Resolution Scenario -->
+        <div class="figure-card">
+          <span class="tag tag-amber">PRAKTIKUM 04 • SIMULASI KEPUTUSAN</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Anda Adalah Manajer Proyek Atlas Retail: Pecahkan Konflik Dua Direktur</h3>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+            <strong>Situasi:</strong> Direktur Penjualan menuntut proses input pesanan cepat dengan langkah persetujuan minimal. Sebaliknya, Direktur Keuangan bersikeras menambah kontrol persetujuan agar tidak ada diskon liar. Bagaimana langkah pertama Anda?
+          </p>
+
+          <div class="choice-list" id="conflict-choices">
+            <button type="button" class="choice-btn" id="conf-opt-a" onclick="chooseConflictAction('a')">
+              <span class="index-badge">A</span>
+              <span>Mendukung posisi Direktur Penjualan karena pendapatan penjualan langsung memengaruhi arus kas cabang.</span>
+            </button>
+            <button type="button" class="choice-btn" id="conf-opt-b" onclick="chooseConflictAction('b')">
+              <span class="index-badge">B</span>
+              <span>Mengadakan lokakarya terfasilitasi untuk menggali kepentingan bisnis masing-masing, lalu merancang prototipe opsi bersama.</span>
+            </button>
+            <button type="button" class="choice-btn" id="conf-opt-c" onclick="chooseConflictAction('c')">
+              <span class="index-badge">C</span>
+              <span>Mengeskalasi konflik langsung ke CEO agar CEO memutuskan siapa yang harus mengalah.</span>
+            </button>
+          </div>
+
+          <div id="conflict-feedback" class="feedback-panel" style="margin-top: var(--space-md);">
+            <strong style="font-size: 0.875rem;">Evaluasi Pengajar:</strong>
+            <span style="font-size: 0.9rem;">Pilih salah satu opsi keputusan di atas untuk melihat dampaknya terhadap hubungan dan desain sistem.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Langkah Menangani Pemangku Kepentingan Sulit & 10 Strategi -->
+      <div class="two-col-grid" style="margin-top: var(--space-xl);">
+        <div class="figure-card">
+          <div class="index-num">KERANGKA KERJA</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">7 Langkah Menangani Pemangku Kepentingan yang Sulit</h3>
+          <ol style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Pahami kepentingan mendasar:</strong> Apa yang sedang mereka lindungi, cari, atau hindari?</li>
+            <li><strong>Verifikasi fakta:</strong> Pisahkan kekhawatiran sah dari asumsi atau informasi tidak lengkap.</li>
+            <li><strong>Temukan tujuan bersama:</strong> Hubungkan ulang diskusi pada nilai proyek, pelanggan, atau kepatuhan.</li>
+            <li><strong>Kembangkan opsi solusi:</strong> Cari jalan tengah yang menjawab kekhawatiran inti tanpa merusak proyek.</li>
+            <li><strong>Klasifikasikan wewenang keputusan:</strong> Tegaskan siapa berhak menyarankan, menyetujui, atau mengeskalasi.</li>
+            <li><strong>Dokumentasikan kesepakatan:</strong> Catat tindakan, penanggung jawab, tanggal, dan konsekuensi.</li>
+            <li><strong>Pantau relasi setelahnya:</strong> Pastikan kesepakatan meredakan kekhawatiran, bukan sekadar menunda masalah.</li>
+          </ol>
+        </div>
+
+        <div class="figure-card">
+          <div class="index-num">STRATEGI HARIAN</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Kebiasaan Manajer Proyek yang Andal</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Libatkan lebih awal</strong> saat pengetahuan mereka masih dapat memengaruhi desain.</li>
+            <li><strong>Jelaskan batas ekspektasi</strong> tentang apa yang dapat dan tidak dapat diberikan proyek.</li>
+            <li><strong>Sesuaikan gaya komunikasi:</strong> Ringkasan keputusan untuk eksekutif, demo langsung untuk pengguna teknis.</li>
+            <li><strong>Dengarkan sebelum membujuk:</strong> Keberatan sering membuka risiko operasional yang nyata.</li>
+            <li><strong>Tunjukkan responsivitas &amp; jaga kepercayaan:</strong> Sampaikan kabar sulit lebih awal dan tunjukkan bagaimana masukan mereka dipertimbangkan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAHAP 05: PEMANTAUAN, ADAPTASI & PERBANDINGAN KONSEP
+         ============================================================ -->
+    <section id="sec-tahap-5" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TAHAP 05</span>
+          <span class="dossier-meta">INDIKATOR PERINGATAN • PEMICU TINJAUAN • MANAJEMEN VS PELIBATAN</span>
+        </div>
+        <span class="index-num">LANGKAH 5 DARI 5</span>
+      </div>
+
+      <h2 class="section-title">Pemangku Kepentingan Tidak Pernah Statis—Pantau Sinyal Perubahan Sebelum Resistensi Meluas</h2>
+
+      <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+        <div class="prose-stack">
+          <p>
+            Sikap, pengaruh, dan peran dapat berubah akibat restrukturisasi, kinerja proyek, pergantian pimpinan, atau tekanan operasional musiman. Pemantauan berarti mengevaluasi secara berkala apakah strategi pelibatan masih membuahkan hasil.
+          </p>
+          <p>
+            <strong>Apa saja sinyal yang wajib dipantau?</strong> Kehadiran dalam rapat, kecepatan dan kualitas keputusan, pertanyaan atau keluhan berulang, isu yang menumpuk di log keputusan, kesiapan adopsi, serta selisih antara level keterlibatan aktual dan target.
+          </p>
+          <p>
+            <strong>Kapan dokumen harus diperbarui?</strong> Pada setiap pergantian fase utama, perubahan besar cakupan/jadwal/anggaran, masuk atau keluarnya tokoh berpengaruh, munculnya pemasok atau regulator baru, serta ketika muncul konflik atau resistensi yang berulang.
+          </p>
+        </div>
+
+        <!-- Case Story Card: Atlas Retail Monitoring Timeline -->
+        <div class="figure-card">
+          <span class="tag tag-brick">DETEKSI DINI • 2 BULAN SEBELUM PELUNCURAN</span>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Mengapa Manajer Cabang Atlas Retail Mendadak Menghindar?</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Awalnya berstatus <em>Mendukung</em>. Namun dua bulan menjelang peluncuran ERP, kehadiran rapat menurun dan nominasi peserta pelatihan terus ditunda. Laporan status biasa tidak mengungkap alasannya—tetapi pemantauan aktif berhasil menyelesaikannya:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="display: flex; gap: var(--space-sm); align-items: flex-start;">
+              <span class="index-badge">01</span>
+              <span style="font-size: 0.9375rem;"><strong>Investigasi Akar Masalah:</strong> Wawancara dengan tiga manajer cabang mengungkap ketakutan kehilangan staf selama musim penjualan tersibuk.</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: flex-start;">
+              <span class="index-badge">02</span>
+              <span style="font-size: 0.9375rem;"><strong>Pembaruan Status Register:</strong> Penilaian keterlibatan diperbarui dari <em>Mendukung</em> menjadi <em>Resisten</em> agar mendapat penanganan khusus.</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: flex-start;">
+              <span class="index-badge">03</span>
+              <span style="font-size: 0.9375rem;"><strong>Adaptasi &amp; Dukungan Sponsor:</strong> Jadwal pelatihan dipecah menjadi sesi pendek multi-minggu, disertai persetujuan tenaga pengganti sementara oleh Sponsor.</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: flex-start;">
+              <span class="index-badge">04</span>
+              <span style="font-size: 0.9375rem;"><strong>Tinjauan Berkala:</strong> Partisipasi dan kesiapan adopsi dipantau ulang setiap dua minggu hingga peluncuran tuntas.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table: Management vs Engagement -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Jangan Tertukar: Manajemen Pemangku Kepentingan vs Pelibatan Pemangku Kepentingan</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Manajemen Pemangku Kepentingan (<em>Stakeholder Management</em>)</th>
+                <th>Pelibatan Pemangku Kepentingan (<em>Stakeholder Engagement</em>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ruang Lingkup</strong></td>
+                <td>Sistem menyeluruh untuk memahami dan mengelola lingkungan pemangku kepentingan</td>
+                <td>Komponen interaksi praktis dan pembangunan relasi di dalam sistem tersebut</td>
+              </tr>
+              <tr>
+                <td><strong>Fokus Utama</strong></td>
+                <td>Analisis, prioritas, strategi, tata kelola, perencanaan, dan pemantauan</td>
+                <td>Dialog, partisipasi, komunikasi dua arah, negosiasi, kepercayaan, dan kolaborasi</td>
+              </tr>
+              <tr>
+                <td><strong>Keluaran Khas</strong></td>
+                <td>Stakeholder Register, peta kuadran, rencana strategi, dan evaluasi pembaruan</td>
+                <td>Umpan balik, keputusan bersama, kesepakatan, dukungan nyata, dan penyelesaian isu</td>
+              </tr>
+              <tr>
+                <td><strong>Pertanyaan Keberhasilan</strong></td>
+                <td>Apakah proyek memahami dan mengelola lingkungan pemangku kepentingannya secara efektif?</td>
+                <td>Apakah pemangku kepentingan berpartisipasi dan merespons pada tingkat yang dibutuhkan proyek?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KLINIK KESALAHAN UMUM & DAFTAR PERIKSA AUDIT + KUIS
+         ============================================================ -->
+    <section id="sec-audit" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">KLINIK PRAKTIK &amp; EVALUASI</span>
+          <span class="dossier-meta">10 KESALAHAN KLASIK • DAFTAR PERIKSA 12 POIN • KUIS PEMAHAMAN</span>
+        </div>
+        <span class="index-num">UJI DIRI</span>
+      </div>
+
+      <h2 class="section-title">10 Kesalahan yang Sering Menjebak Proyek—dan Daftar Periksa untuk Menghindarinya</h2>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="figure-card"><div class="index-num">KESALAHAN 01</div><strong>Hanya Mencatat Pihak yang Terlihat Jelas</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Mengabaikan pengguna operasional, tim pendukung, regulator, pemasok, atau komunitas terdampak.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 02</div><strong>Menganggap Register Dokumen Statis</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Register yang disusun di awal kehilangan nilai bila tidak diperbarui saat peran dan sikap bergeser.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 03</div><strong>Menyamakan Distribusi Laporan dengan Pelibatan</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Mengirim email laporan tidak membuktikan mereka paham, setuju, atau mendukung; dibutuhkan dialog.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 04</div><strong>Mengirim Pesan Seragam ke Semua Audiens</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Eksekutif, teknisi, regulator, dan pengguna membutuhkan kedalaman detail serta format yang berbeda.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 05</div><strong>Mengabaikan Pihak Berkekuasaan Rendah</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Pengguna atau pelanggan punya pengetahuan praktis vital dan bisa memicu resistensi kolektif.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 06</div><strong>Menganggap Resistensi Selalu Irasional</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Penolakan sering mengungkap risiko keselamatan, beban kerja, kepatuhan, atau kesiapan organisasi.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 07</div><strong>Membiarkan Harapan Tetap Kabur</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Pemangku kepentingan bisa berasumsi fitur atau tanggal tertentu sudah dijamin jika tidak diklarifikasi.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 08</div><strong>Melibatkan Terlalu Terlambat</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Konsultasi setelah keputusan dikunci merusak kepercayaan. Libatkan saat opsi nyata masih terbuka.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 09</div><strong>Mencatat Penilaian Subjektif Tanpa Bukti</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Label pribadi atau kritik ceroboh dalam register dapat merusak relasi bila dokumen terbaca pihak luar.</p></div>
+        <div class="figure-card"><div class="index-num">KESALAHAN 10</div><strong>Mengukur Aktivitas Rapat, Bukan Hasilnya</strong><p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Banyak rapat belum tentu meningkatkan kualitas keputusan, dukungan, atau penyelesaian masalah.</p></div>
+      </div>
+
+      <!-- Interactive 12-Item Checklist & 5-Question Quiz Side by Side -->
+      <div class="split-asymmetric" style="margin-top: var(--space-2xl);">
+        <!-- 12-Item Practical Checklist -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag tag-pine">ALAT AUDIT PROYEK</span>
+              <h3 class="subhead-title" style="margin-top: var(--space-xs);">Daftar Periksa Praktis (12 Poin)</h3>
+            </div>
+            <span class="index-num" id="checklist-score-text">0 / 12 TERPENUHI</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Centang butir yang sudah Anda terapkan atau pahami untuk proyek Anda. Progres tersimpan otomatis dan dapat diunduh sebagai catatan audit.
+          </p>
+
+          <div class="progress-track" style="margin-bottom: var(--space-md);">
+            <div class="progress-fill" id="checklist-progress-bar"></div>
+          </div>
+
+          <div id="checklist-container" style="display: flex; flex-direction: column; gap: var(--space-sm);"></div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="exportChecklistReport()">
+              <i data-lucide="download" width="16" height="16"></i> Unduh Ringkasan Audit
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" width="16" height="16"></i> Atur Ulang Progres
+            </button>
+          </div>
+          <p id="export-status-msg" style="font-size: 0.85rem; color: var(--secondary); margin-top: var(--space-xs);"></p>
+        </div>
+
+        <!-- 5-Question Pedagogical Quiz -->
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag tag-amber">EVALUASI AKHIR</span>
+              <h3 class="subhead-title" style="margin-top: var(--space-xs);">Uji Pemahaman Langkah demi Langkah</h3>
+            </div>
+            <span class="index-num" id="quiz-score-badge">SKOR: 0 / 5</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            Jawab lima skenario singkat di bawah ini untuk menguji ketajaman keputusan Anda sebagai seorang manajer proyek.
+          </p>
+
+          <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PENUTUP & SUMBER
+         ============================================================ -->
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <div class="dossier-left">
+          <span class="dossier-pill">RINGKASAN PENUTUP</span>
+          <span class="dossier-meta">SUMBER MATERI PEMBELAJARAN</span>
+        </div>
+      </div>
+      <p style="font-size: 0.9375rem;">
+        Tujuan manajemen pemangku kepentingan bukanlah menghapus semua perbedaan pendapat atau memenuhi setiap permintaan yang masuk. Tujuannya adalah memahami kepentingan setiap pihak secara jernih, membangun hubungan yang tepat, membuat harapan menjadi eksplisit, dan menciptakan dukungan berbasis informasi bagi keputusan proyek yang bertanggung jawab.
+      </p>
+      <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+        Disusun dan diadaptasi untuk pembelajaran interaktif dari materi <em>Project Stakeholder Management: Process, Plan, Strategies, Tools and Examples</em> (Academy for International Modern Studies / AIMS).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODEL (Template literals used throughout for safe string handling)
+    // =========================================================================
+
+    const ECOSYSTEM_DATA = {
+      sponsor: {
+        title: `Sponsor & Eksekutif Senior`,
+        badge: `INTERNAL • PRIMER`,
+        desc: `Pemilik visi strategis, penyedia dana, serta pengambil keputusan eskalasi tertinggi. Mereka mengharapkan keselarasan dengan tujuan bisnis dan kejelasan realisasi manfaat.`,
+        focus: `Fokus pengelolaan: Selaraskan target strategis, klarifikasi hak keputusan, dan berikan ringkasan keputusan berkala.`
+      },
+      tim: {
+        title: `Tim Proyek & Manajer Fungsional`,
+        badge: `INTERNAL • PRIMER`,
+        desc: `Para pelaksana kerja proyek serta kepala departemen (keuangan, SDM, hukum, TI) yang mengalokasikan tenaga spesialis dan menjaga standar kualitas internal.`,
+        focus: `Fokus pengelolaan: Kejelasan beban kerja, pembagian tanggung jawab yang tegas, dan resolusi hambatan lintas departemen.`
+      },
+      pengguna: {
+        title: `Pengguna Akhir & Staf Operasional`,
+        badge: `INTERNAL • PRIMER`,
+        desc: `Karyawan yang aktivitas kerjanya berubah langsung ketika produk atau sistem baru diterapkan. Sering kali tidak memiliki otoritas eksekutif, tetapi menentukan keberhasilan adopsi.`,
+        focus: `Fokus pengelolaan: Libatkan perwakilan sejak desain, dengarkan kendala lapangan, dan siapkan pelatihan yang realistis.`
+      },
+      pelanggan: {
+        title: `Pelanggan & Klien`,
+        badge: `EKSTERNAL • PRIMER`,
+        desc: `Pihak yang menerima hasil serahan atau terdampak langsung pada kualitas layanan selama masa transisi proyek (misalnya gangguan sementara saat deploy sistem ritel).`,
+        focus: `Fokus pengelolaan: Jaga kelangsungan layanan, kelola ekspektasi kualitas, dan komunikasikan perubahan secara transparan.`
+      },
+      pemasok: {
+        title: `Pemasok & Kontraktor`,
+        badge: `EKSTERNAL • PRIMER`,
+        desc: `Penyedia perangkat lunak, keahlian teknis, atau komponen fisik berdasarkan kontrak. Mereka membutuhkan kepastian keputusan dan akses ke pakar internal agar proyek tidak tersendat.`,
+        focus: `Fokus pengelolaan: Kelola kewajiban kontraktual, rapat pengiriman rutin, dan log keputusan yang terdokumentasi.`
+      },
+      regulator: {
+        title: `Regulator & Badan Pemerintah`,
+        badge: `EKSTERNAL • KEPATUHAN`,
+        desc: `Otoritas yang menetapkan aturan privasi data, audit keuangan, keselamatan, atau perizinan industri. Keberatan di akhir fase dapat menghentikan peluncuran.`,
+        focus: `Fokus pengelolaan: Tinjau kepatuhan sejak tahap desain awal dan siapkan bukti pengujian kontrol.`
+      },
+      komunitas: {
+        title: `Komunitas Lokal & Publik`,
+        badge: `EKSTERNAL • SEKUNDER`,
+        desc: `Masyarakat luas, media, atau asosiasi profesi yang mengamati reputasi, dampak sosial, dan standar etis proyek meskipun tidak terlibat dalam operasional harian.`,
+        focus: `Fokus pengelolaan: Pantau persepsi serta dampak tidak langsung; tingkatkan pelibatan bila minat atau dampaknya membesar.`
+      },
+      penasihat: {
+        title: `Investor & Konsultan Profesional`,
+        badge: `EKSTERNAL • PENASIHAT / DANA`,
+        desc: `Lembaga keuangan yang memantau pengembalian investasi serta penasihat ahli yang menyumbangkan wawasan teknis atau metodologi independen.`,
+        focus: `Fokus pengelolaan: Berikan informasi tata kelola dan kinerja yang terukur serta integrasikan saran ahli secara selektif.`
+      }
+    };
+
+    const CYCLE_STAGES = {
+      1: {
+        tag: `TAHAP 01 • PERTANYAAN UTAMA`,
+        title: `Siapa yang dapat memengaruhi atau terdampak oleh proyek?`,
+        activities: `Aktivitas Kunci: Meninjau dokumen otorisasi dan kontrak, memeriksa bagan organisasi, mewawancarai pakar serta pemangku kepentingan yang sudah dikenal.`,
+        output: `Keluaran Utama: Daftar awal pemangku kepentingan dan Stakeholder Register.`
+      },
+      2: {
+        tag: `TAHAP 02 • PERTANYAAN UTAMA`,
+        title: `Apa yang diharapkan setiap pihak, dan seberapa besar pengaruh mereka?`,
+        activities: `Aktivitas Kunci: Menilai tingkat minat, kekuasaan, dampak, sikap saat ini, urgensi, legitimasi, serta relasi antar-pemangku kepentingan.`,
+        output: `Keluaran Utama: Skala prioritas, peta pemangku kepentingan (Power–Interest Grid), dan kebutuhan pelibatan.`
+      },
+      3: {
+        tag: `TAHAP 03 • PERTANYAAN UTAMA`,
+        title: `Bagaimana proyek sebaiknya melibatkan masing-masing pihak?`,
+        activities: `Aktivitas Kunci: Menentukan tujuan pelibatan, pesan inti, penanggung jawab relasi, metode partisipasi, frekuensi, dan jalur eskalasi.`,
+        output: `Keluaran Utama: Rencana Pelibatan Pemangku Kepentingan dan pengaturan komunikasi.`
+      },
+      4: {
+        tag: `TAHAP 04 • PERTANYAAN UTAMA`,
+        title: `Bagaimana proyek membangun dukungan dan menyelesaikan kekhawatiran?`,
+        activities: `Aktivitas Kunci: Berkomunikasi dua arah, mendengar aktif, bernegosiasi, memfasilitasi lokakarya, menyelesaikan konflik, dan menyelaraskan ekspektasi.`,
+        output: `Keluaran Utama: Keputusan bersama, umpan balik, isu terselesaikan, komitmen, dan permintaan perubahan.`
+      },
+      5: {
+        tag: `TAHAP 05 • PERTANYAAN UTAMA`,
+        title: `Apakah pendekatan pelibatan saat ini masih efektif?`,
+        activities: `Aktivitas Kunci: Mengevaluasi kehadiran, kecepatan keputusan, umpan balik demo, munculnya pihak baru, dan kesenjangan antara sikap aktual vs target.`,
+        output: `Keluaran Utama: Pembaruan Stakeholder Register, penyesuaian rencana pelibatan, log isu, dan tindakan korektif.`
+      }
+    };
+
+    const CLUES_DATA = {
+      org: {
+        insight: `Dari pemeriksaan arsitektur integrasi dan konsultasi tim operasional, ditemukan bahwa karyawan di enam cabang dan tim layanan pelanggan bergantung erat pada data pesanan sistem lama.`,
+        rows: [
+          { name: `Tim Layanan Pelanggan`, rel: `Pengguna Operasional`, interest: `Kecepatan akses data keluhan pelanggan`, attitude: `Netral`, tagClass: `tag-amber` }
+        ]
+      },
+      reg: {
+        insight: `Kewajiban perlindungan data pribadi dan audit keuangan mewajibkan adanya tinjauan kontrol sejak awal sebelum konfigurasi perangkat lunak dikunci.`,
+        rows: [
+          { name: `Petugas Kepatuhan`, rel: `Regulator Internal / Spesialis`, interest: `Kepatuhan perlindungan data & audit`, attitude: `Netral`, tagClass: `tag-amber` }
+        ]
+      },
+      int: {
+        insight: `Wawancara dengan tim IT dan keuangan mengungkap ketergantungan tersembunyi: sistem lama mengirim data jam kerja langsung ke penyedia penggajian eksternal!`,
+        rows: [
+          { name: `Penyedia Penggajian Eksternal`, rel: `Mitra Integrasi Eksternal`, interest: `Stabilitas transfer data agar gaji staf tidak tertunda`, attitude: `Belum Mengetahui`, tagClass: `tag-slate` }
+        ]
+      }
+    };
+
+    const PI_STAKEHOLDERS = {
+      ceo: {
+        name: `CEO (Sponsor Proyek)`,
+        short: `CEO`,
+        clue: `Petunjuk: Memegang otoritas pendanaan dan mengharapkan efisiensi strategis yang terlihat nyata. Risiko jika diabaikan: hilangnya sponsor proyek.`,
+        correct: `manage`,
+        rationale: `Tepat! CEO memiliki kekuasaan sangat tinggi sekaligus minat besar pada manfaat strategis proyek. Masuk kuadran Kelola Secara Erat melalui tinjauan manfaat bulanan dan pengarahan keputusan.`
+      },
+      finance: {
+        name: `Direktur Keuangan`,
+        short: `Dir. Keuangan`,
+        clue: `Petunjuk: Membutuhkan kontrol persetujuan dan akurasi laporan; berkuasa menolak konfigurasi ERP jika kontrolnya lemah.`,
+        correct: `manage`,
+        rationale: `Tepat! Direktur Keuangan berkuasa tinggi dan sangat berkepentingan terhadap rancangan kontrol sistem. Harus dikelola secara erat melalui lokakarya desain dan persetujuan formal.`
+      },
+      branch: {
+        name: `Pegawai Cabang (Pengguna Akhir)`,
+        short: `Pegawai Cabang`,
+        clue: `Petunjuk: Pekerjaan harian mereka terdampak langsung dan sangat peduli pada kemudahan penggunaan, meski wewenang formal individu mereka terbatas.`,
+        correct: `inform`,
+        rationale: `Tepat! Secara individu wewenang formalnya rendah, tetapi minatnya terhadap dampak kerja sangat tinggi. Beri informasi relevan, libatkan wakil pengguna, dan uji prototipe bersama mereka agar adopsi sukses.`
+      },
+      compliance: {
+        name: `Petugas Kepatuhan`,
+        short: `Kepatuhan`,
+        clue: `Petunjuk: Tidak memimpin operasional harian ERP, namun memiliki kuasa spesialis untuk menghentikan peluncuran bila regulasi data dilanggar.`,
+        correct: `satisfy`,
+        rationale: `Tepat! Petugas Kepatuhan memiliki otoritas penghentian tinggi di bidang spesialis namun minat harian lebih terfokus pada bukti kontrol. Jaga kepuasannya melalui tinjauan desain dini dan bukti audit.`
+      },
+      customers: {
+        name: `Pelanggan Umum`,
+        short: `Pelanggan`,
+        clue: `Petunjuk: Berada di luar proses internal konfigurasi ERP dan tidak ikut rapat teknis, meski dapat merasakan dampak sementara saat masa transisi cabang.`,
+        correct: `monitor`,
+        rationale: `Tepat! Selama fase implementasi internal, pelanggan berada pada posisi kuasa proyek rendah dan minat teknis rendah. Pantau secara proporsional dan komunikasikan informasi layanan bila masa transisi tiba.`
+      }
+    };
+
+    const ENGAGEMENT_CASES = {
+      branch: {
+        label: `Pegawai Cabang`,
+        currentIdx: 2, // 0:Unaware, 1:Resistant, 2:Neutral, 3:Supportive, 4:Leading
+        desiredIdx: 3,
+        title: `Rencana Aksi Atlas Retail untuk Pegawai Cabang (Netral → Mendukung)`,
+        steps: [
+          `Menunjuk satu perwakilan pengguna dari masing-masing enam cabang.`,
+          `Mengajak perwakilan bergabung dalam lokakarya desain proses dan demo awal sistem.`,
+          `Menerbitkan buletin bulanan yang menjelaskan keputusan, jadwal pelatihan, dan tanggapan atas umpan balik pegawai.`,
+          `Menyediakan waktu terlindungi (protected time) agar pegawai dapat menguji skenario bisnis nyata sebelum User Acceptance Testing.`
+        ]
+      },
+      payroll: {
+        label: `Vendor Penggajian`,
+        currentIdx: 0,
+        desiredIdx: 2,
+        title: `Rencana Aksi untuk Penyedia Penggajian Eksternal (Belum Tahu → Netral / Kooperatif)`,
+        steps: [
+          `Memberikan ringkasan proyek dan menjelaskan bagaimana perubahan struktur data ERP memengaruhi jadwal penggajian.`,
+          `Mengonfirmasi spesifikasi format antarmuka (API/file) bersama tim teknis sebelum fase pengujian integrasi.`,
+          `Menjadwalkan uji coba transfer data simulasi jauh sebelum tanggal cut-over.`
+        ]
+      },
+      finance: {
+        label: `Direktur Keuangan`,
+        currentIdx: 3,
+        desiredIdx: 3,
+        title: `Rencana Aksi untuk Direktur Keuangan (Mendukung → Pertahankan Mendukung)`,
+        steps: [
+          `Melibatkan perwakilan tim audit keuangan pada lokakarya penetapan aturan diskon dan persetujuan.`,
+          `Menyajikan prototipe laporan keuangan mingguan agar ekspektasi tetap selaras.`,
+          `Meminta persetujuan formal (sign-off) pada setiap tonggak kontrol utama.`
+        ]
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      `Seluruh individu dan kelompok yang terdampak keputusan dan hasil proyek telah dipertimbangkan.`,
+      `Kepentingan, pengaruh, sikap, dan dampak tiap pemangku kepentingan penting sudah dinilai.`,
+      `Stakeholder Register memuat informasi terkini dan ditulis secara profesional berbasis fakta.`,
+      `Prioritas pemangku kepentingan didasarkan pada bukti nyata, bukan sekadar gelar jabatan atau asumsi.`,
+      `Tingkat pelibatan saat ini (C) dan yang diharapkan (D) telah ditetapkan bagi pihak-pihak kunci.`,
+      `Setiap pemangku kepentingan utama memiliki pendekatan komunikasi dan partisipasi yang sesuai.`,
+      `Metode komunikasi disesuaikan dengan pengetahuan teknis, wewenang, dan preferensi audiens.`,
+      `Kekhawatiran penting ditautkan dengan daftar risiko, isu, keputusan, kebutuhan, atau rencana perubahan.`,
+      `Konflik ditangani melalui penggalian kepentingan, bukti, opsi solusi, dan kejelasan wewenang keputusan.`,
+      `Pemangku kepentingan dapat melihat bagaimana umpan balik mereka memengaruhi keputusan proyek.`,
+      `Hasil pelibatan ditinjau ulang di setiap batas fase dan ketika kondisi proyek berubah.`,
+      `Pelajaran yang dipetik (lessons learned) didokumentasikan untuk proyek masa depan.`
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Kapan pengaruh pemangku kepentingan umumnya paling besar sehingga identifikasi harus dimulai sedini mungkin?`,
+        options: [
+          `Saat proyek mendekati serah terima akhir.`,
+          `Pada awal proyek ketika tujuan, cakupan, pendanaan, dan tata kelola masih dapat dibentuk.`,
+          `Hanya ketika konflik antar-departemen mulai terjadi.`
+        ],
+        correct: 1,
+        explanation: `Benar! Pengaruh pemangku kepentingan terbesar berada pada tahap awal ketika keputusan fundamental proyek masih terbuka—namun identifikasi tetap berlanjut sepanjang daur hidup proyek.`
+      },
+      {
+        q: `2. Apa perbedaan mendasar antara Stakeholder Engagement Plan dan Communication Plan?`,
+        options: [
+          `Keduanya identik; hanya istilah yang berbeda antar-standar.`,
+          `Engagement Plan merancang strategi relasi, partisipasi, dan perubahan sikap; Communication Plan mengatur pembuatan, saluran, format, dan jadwal penyampaian informasi.`,
+          `Communication Plan hanya untuk eksternal, sedangkan Engagement Plan khusus tim internal.`
+        ],
+        correct: 1,
+        explanation: `Tepat! Komunikasi adalah alat pendukung pelibatan, sedangkan pelibatan mencakup lokakarya, negosiasi, konsultasi, dan partisipasi keputusan.`
+      },
+      {
+        q: `3. Seorang kelompok pengguna akhir memiliki wewenang formal rendah tetapi minat tinggi terhadap kemudahan sistem baru. Bagaimana cara tepat memperlakukan mereka?`,
+        options: [
+          `Abaikan mereka hingga pelatihan peluncuran karena keputusan ada di tangan sponsor.`,
+          `Beri informasi secara teratur, undang perwakilan mereka dalam desain dan uji coba, serta dengarkan kendala lapangan.`,
+          `Perlakukan sama persis dengan penyedia laporan keuangan eksekutif.`
+        ],
+        correct: 1,
+        explanation: `Benar! Mengabaikan pihak berkekuasaan rendah adalah kesalahan klasik yang memicu adopsi rendah atau cara kerja pintas (workarounds).`
+      },
+      {
+        q: `4. Saat Direktur Penjualan dan Direktur Keuangan berselisih soal langkah persetujuan diskon, apa prinsip utama resolusi konflik yang efektif?`,
+        options: [
+          `Memihak pihak yang jabatannya paling dekat dengan sponsor.`,
+          `Memisahkan posisi yang diucapkan dari kepentingan bisnis mendasar untuk merancang opsi bersama.`,
+          `Mengurangi frekuensi rapat agar konflik tidak memanas.`
+        ],
+        correct: 1,
+        explanation: `Tepat! Menggali kepentingan mendasar (kecepatan melayani pembeli vs perlindungan margin & auditabilitas) melahirkan solusi ambang batas otomatis yang menguntungkan kedua belah pihak.`
+      },
+      {
+        q: `5. Manakah sinyal pemantauan yang menandakan perlunya meninjau ulang strategi pelibatan di tengah proyek?`,
+        options: [
+          `Kehadiran rapat menurun dan nominasi pelatihan berulang kali ditunda.`,
+          `Semua tonggak jadwal selesai sesuai rencana tanpa isu terbuka.`,
+          `Stakeholder Register sudah ditandatangani tiga bulan lalu saat inisiasi.`
+        ],
+        correct: 0,
+        explanation: `Benar! Penurunan kehadiran dan penundaan partisipasi adalah indikator dini adanya kendala atau perubahan sikap dari Mendukung ke Resisten yang harus segera diselidiki.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      cluesRevealed: [],
+      piPlacements: {},
+      activePiStakeholder: 'ceo',
+      activeEcoNode: 'sponsor',
+      activeCycleStage: 1,
+      activeEngCase: 'branch',
+      conflictChoice: null,
+      checklistChecked: [],
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors safely
+      }
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      const clueRatio = Math.min(appState.cluesRevealed.length / 3, 1);
+      const piRatio = Math.min(Object.keys(appState.piPlacements).length / 5, 1);
+      const conflictRatio = appState.conflictChoice === 'b' ? 1 : (appState.conflictChoice ? 0.5 : 0);
+      const quizRatio = Math.min(Object.keys(appState.quizAnswers).length / QUIZ_QUESTIONS.length, 1);
+      const checkRatio = Math.min(appState.checklistChecked.length / 6, 1);
+
+      const totalPct = Math.round(((clueRatio + piRatio + conflictRatio + quizRatio + checkRatio) / 5) * 100);
+      const metaEl = document.getElementById('header-progress-meta');
+      if (metaEl) {
+        metaEl.textContent = `PROGRES BELAJAR: ${totalPct}%`;
+      }
+
+      // Highlight roadmap chips based on completed labs
+      const roadButtons = document.querySelectorAll('.roadmap-chip');
+      if (roadButtons.length >= 6) {
+        roadButtons[1].classList.toggle('is-done', appState.cluesRevealed.length === 3);
+        roadButtons[2].classList.toggle('is-done', Object.keys(appState.piPlacements).length === 5);
+        roadButtons[4].classList.toggle('is-done', appState.conflictChoice === 'b');
+        roadButtons[5].classList.toggle('is-done', Object.keys(appState.quizAnswers).length === QUIZ_QUESTIONS.length);
+      }
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function handleSvgKey(evt, group, value) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        if (group === 'eco') selectEcosystemNode(value);
+        else if (group === 'cyc') selectCycleStage(value);
+      }
+    }
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectEcosystemNode(key) {
+      const item = ECOSYSTEM_DATA[key];
+      if (!item) return;
+      appState.activeEcoNode = key;
+
+      document.querySelectorAll('[id^="eco-node-"]').forEach(function (el) {
+        el.classList.remove('is-selected');
+      });
+      const activeNode = document.getElementById(`eco-node-${key}`);
+      if (activeNode) activeNode.classList.add('is-selected');
+
+      const titleEl = document.getElementById('eco-title');
+      const badgeEl = document.getElementById('eco-badge');
+      const descEl = document.getElementById('eco-desc');
+      const focusEl = document.getElementById('eco-focus');
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (descEl) descEl.textContent = item.desc;
+      if (focusEl) focusEl.textContent = item.focus;
+    }
+
+    function selectCycleStage(num) {
+      const stage = CYCLE_STAGES[num];
+      if (!stage) return;
+      appState.activeCycleStage = num;
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`cyc-btn-${i}`);
+        const node = document.getElementById(`cyc-node-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === num);
+        if (node) {
+          node.classList.toggle('is-selected', i === num);
+          const circle = node.querySelector('circle');
+          const texts = node.querySelectorAll('text');
+          if (circle) {
+            circle.setAttribute('fill', i === num ? 'var(--secondary)' : 'var(--surface-container-low)');
+            circle.setAttribute('stroke', i === num ? 'var(--primary-container)' : 'var(--secondary)');
+          }
+          if (texts.length >= 2) {
+            texts[0].setAttribute('fill', i === num ? 'var(--primary-container)' : 'var(--secondary)');
+            texts[1].setAttribute('fill', i === num ? 'var(--on-primary)' : 'var(--on-surface)');
+          }
+        }
+      }
+
+      const tagEl = document.getElementById('cyc-detail-tag');
+      const titleEl = document.getElementById('cyc-detail-title');
+      const actEl = document.getElementById('cyc-detail-activities');
+      const outEl = document.getElementById('cyc-detail-output');
+
+      if (tagEl) tagEl.textContent = stage.tag;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (actEl) actEl.textContent = stage.activities;
+      if (outEl) outEl.textContent = stage.output;
+    }
+
+    function revealClue(clueKey) {
+      const data = CLUES_DATA[clueKey];
+      if (!data) return;
+
+      if (!appState.cluesRevealed.includes(clueKey)) {
+        appState.cluesRevealed.push(clueKey);
+        persistState();
+      }
+      renderClues(clueKey);
+    }
+
+    function renderClues(lastClueKey) {
+      ['org', 'reg', 'int'].forEach(function (k) {
+        const btn = document.getElementById(`clue-btn-${k}`);
+        if (btn) {
+          btn.classList.toggle('is-active', appState.cluesRevealed.includes(k));
+        }
+      });
+
+      const insightBox = document.getElementById('clue-insight');
+      if (insightBox && lastClueKey && CLUES_DATA[lastClueKey]) {
+        insightBox.className = 'feedback-panel is-positive';
+        insightBox.innerHTML = `<strong style="font-size: 0.875rem;">Temuan Sumber Baru:</strong><span style="font-size: 0.875rem;">${CLUES_DATA[lastClueKey].insight}</span>`;
+      }
+
+      const tbody = document.getElementById('lab1-register-body');
+      if (tbody) {
+        const baseRows = [
+          { name: `CEO (Sponsor)`, rel: `Sponsor Internal`, interest: `Efisiensi strategis di 6 cabang`, attitude: `Memimpin`, tagClass: `tag-pine` },
+          { name: `Direktur Keuangan`, rel: `Pengambil Keputusan`, interest: `Kontrol keuangan & laporan akurat`, attitude: `Mendukung`, tagClass: `tag-slate` },
+          { name: `Pemasok Software`, rel: `Kontraktor Eksternal`, interest: `Konfigurasi & keputusan tepat waktu`, attitude: `Mendukung`, tagClass: `tag-slate` }
+        ];
+        let allRows = baseRows.slice();
+        appState.cluesRevealed.forEach(function (k) {
+          if (CLUES_DATA[k]) {
+            allRows = allRows.concat(CLUES_DATA[k].rows);
+          }
+        });
+        tbody.innerHTML = allRows.map(function (r) {
+          return `<tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.rel}</td>
+            <td>${r.interest}</td>
+            <td><span class="tag ${r.tagClass}">${r.attitude}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      const counterEl = document.getElementById('lab1-counter');
+      if (counterEl) {
+        const totalFound = 3 + appState.cluesRevealed.length;
+        counterEl.textContent = `${totalFound} / 6 TERIDENTIFIKASI`;
+      }
+    }
+
+    function selectStakeholderForGrid(key) {
+      const st = PI_STAKEHOLDERS[key];
+      if (!st) return;
+      appState.activePiStakeholder = key;
+
+      Object.keys(PI_STAKEHOLDERS).forEach(function (k) {
+        const btn = document.getElementById(`pi-sel-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+
+      const nameEl = document.getElementById('pi-profile-name');
+      const clueEl = document.getElementById('pi-profile-clue');
+      if (nameEl) nameEl.textContent = st.name;
+      if (clueEl) clueEl.textContent = st.clue;
+    }
+
+    function placeInQuadrant(quadKey) {
+      const key = appState.activePiStakeholder;
+      const st = PI_STAKEHOLDERS[key];
+      if (!st) return;
+
+      const feedbackEl = document.getElementById('pi-feedback');
+      if (quadKey === st.correct) {
+        appState.piPlacements[key] = quadKey;
+        if (feedbackEl) {
+          feedbackEl.className = 'feedback-panel is-positive';
+          feedbackEl.innerHTML = `<strong style="font-size: 0.875rem;">Penempatan Tepat — ${st.short}</strong><span style="font-size: 0.9rem;">${st.rationale}</span>`;
+        }
+        renderGridPlacements();
+        persistState();
+      } else {
+        if (feedbackEl) {
+          const hintMap = {
+            manage: `Apakah pihak ini benar-benar memiliki KEKUASAAN TINGGI sekaligus MINAT HARIAN TINGGI? Cermati kembali petunjuk perannya.`,
+            satisfy: `Kuadran Jaga Kepuasan ditujukan bagi pihak berkuasa tinggi tetapi minat keterlibatan hariannya rendah.`,
+            inform: `Kuadran Beri Informasi adalah untuk pihak dengan wewenang formal rendah tetapi minat atau dampak operasionalnya tinggi.`,
+            monitor: `Kuadran Pantau Proporsional untuk pihak dengan wewenang proyek rendah dan minat teknis rendah.`
+          };
+          feedbackEl.className = 'feedback-panel is-warning';
+          feedbackEl.innerHTML = `<strong style="font-size: 0.875rem;">Belum Tepat untuk ${st.short}</strong><span style="font-size: 0.9rem;">${hintMap[quadKey] || `Periksa kembali tingkat kekuasaan dan minatnya.`}</span>`;
+        }
+      }
+    }
+
+    function renderGridPlacements() {
+      const quads = ['manage', 'satisfy', 'inform', 'monitor'];
+      quads.forEach(function (q) {
+        const container = document.getElementById(`quad-tokens-${q}`);
+        if (!container) return;
+        const items = Object.keys(appState.piPlacements).filter(function (k) {
+          return appState.piPlacements[k] === q;
+        });
+        container.innerHTML = items.map(function (k) {
+          return `<span class="stakeholder-token">${PI_STAKEHOLDERS[k].short}</span>`;
+        }).join('');
+      });
+
+      const scoreEl = document.getElementById('lab2-score-label');
+      if (scoreEl) {
+        scoreEl.textContent = `${Object.keys(appState.piPlacements).length} / 5 DIPETAKAN`;
+      }
+    }
+
+    function selectEngagementCase(key) {
+      const c = ENGAGEMENT_CASES[key];
+      if (!c) return;
+      appState.activeEngCase = key;
+
+      ['branch', 'payroll', 'finance'].forEach(function (k) {
+        const btn = document.getElementById(`eng-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+
+      const tbody = document.getElementById('eng-matrix-body');
+      if (tbody) {
+        let cells = `<td><strong>${c.label}</strong></td>`;
+        for (let i = 0; i < 5; i++) {
+          if (i === c.currentIdx && i === c.desiredIdx) {
+            cells += `<td class="eng-cell"><span class="eng-marker eng-cd">C, D</span></td>`;
+          } else if (i === c.currentIdx) {
+            cells += `<td class="eng-cell"><span class="eng-marker eng-c">C</span></td>`;
+          } else if (i === c.desiredIdx) {
+            cells += `<td class="eng-cell"><span class="eng-marker eng-d">D</span></td>`;
+          } else {
+            cells += `<td class="eng-cell">—</td>`;
+          }
+        }
+        tbody.innerHTML = `<tr>${cells}</tr>`;
+      }
+
+      const titleEl = document.getElementById('eng-action-title');
+      const listEl = document.getElementById('eng-action-steps');
+      if (titleEl) titleEl.textContent = c.title;
+      if (listEl) {
+        listEl.innerHTML = c.steps.map(function (s) {
+          return `<li>${s}</li>`;
+        }).join('');
+      }
+    }
+
+    function chooseConflictAction(opt) {
+      appState.conflictChoice = opt;
+      renderConflictChoice();
+      persistState();
+    }
+
+    function renderConflictChoice() {
+      const opt = appState.conflictChoice;
+      ['a', 'b', 'c'].forEach(function (k) {
+        const btn = document.getElementById(`conf-opt-${k}`);
+        if (!btn) return;
+        btn.classList.remove('is-correct', 'is-wrong', 'is-selected');
+        if (opt === k) {
+          btn.classList.add(k === 'b' ? 'is-correct' : 'is-wrong');
+        }
+      });
+
+      const fb = document.getElementById('conflict-feedback');
+      if (!fb || !opt) return;
+
+      if (opt === 'a') {
+        fb.className = 'feedback-panel is-error';
+        fb.innerHTML = `<strong style="font-size: 0.875rem;">Kurang Tepat — Risiko Penolakan Audit &amp; Margin</strong><span style="font-size: 0.9rem;">Memihak satu posisi tanpa menggali kepentingan pihak lain akan memicu penolakan Direktur Keuangan saat peluncuran serta risiko diskon tak terkendali.</span>`;
+      } else if (opt === 'b') {
+        fb.className = 'feedback-panel is-positive';
+        fb.innerHTML = `<strong style="font-size: 0.875rem;">Solusi Terbaik — Pendekatan Berbasis Kepentingan</strong><span style="font-size: 0.9rem;">Dalam kasus Atlas Retail, lokakarya terfasilitasi mengungkap kekhawatiran kecepatan layanan vs risiko margin. Hasilnya: tim merancang ambang batas persetujuan otomatis berbasis nilai diskon &amp; wewenang pegawai, lalu mengujinya bersama lewat prototipe!</span>`;
+      } else if (opt === 'c') {
+        fb.className = 'feedback-panel is-warning';
+        fb.innerHTML = `<strong style="font-size: 0.875rem;">Terlalu Cepat Mengeskalasi</strong><span style="font-size: 0.9rem;">Eskalasi digunakan bila kewenangan tidak memadai, bukan sebagai pengganti dialog profesional langsung. Cobalah memfasilitasi penggalian kepentingan bersama terlebih dahulu.</span>`;
+      }
+    }
+
+    function toggleChecklistItem(idx) {
+      const pos = appState.checklistChecked.indexOf(idx);
+      if (pos === -1) {
+        appState.checklistChecked.push(idx);
+      } else {
+        appState.checklistChecked.splice(pos, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (text, idx) {
+        const checked = appState.checklistChecked.includes(idx);
+        return `<label class="checklist-item ${checked ? 'is-checked' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem(${idx})">
+          <span style="font-size: 0.9rem;"><strong>${String(idx + 1).padStart(2, '0')}.</strong> ${text}</span>
+        </label>`;
+      }).join('');
+
+      const count = appState.checklistChecked.length;
+      const pct = Math.round((count / CHECKLIST_ITEMS.length) * 100);
+      const scoreText = document.getElementById('checklist-score-text');
+      const bar = document.getElementById('checklist-progress-bar');
+
+      if (scoreText) scoreText.textContent = `${count} / ${CHECKLIST_ITEMS.length} TERPENUHI (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function exportChecklistReport() {
+      const msgEl = document.getElementById('export-status-msg');
+      const lines = [
+        `LAPORAN AUDIT DAFTAR PERIKSA MANAJEMEN PEMANGKU KEPENTINGAN`,
+        `Progres Checklist: ${appState.checklistChecked.length} / ${CHECKLIST_ITEMS.length}`,
+        `--------------------------------------------------------------`
+      ];
+      CHECKLIST_ITEMS.forEach(function (text, idx) {
+        const status = appState.checklistChecked.includes(idx) ? `[SELESAI]` : `[BELUM]  `;
+        lines.push(`${status} ${idx + 1}. ${text}`);
+      });
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'audit-pemangku-kepentingan.txt'
+        });
+        if (msgEl) msgEl.textContent = `Ringkasan audit berhasil disiapkan untuk diunduh (audit-pemangku-kepentingan.txt).`;
+      } else {
+        if (msgEl) msgEl.textContent = `Ringkasan audit siap (${appState.checklistChecked.length}/${CHECKLIST_ITEMS.length} butir terpenuhi).`;
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let score = 0;
+      container.innerHTML = QUIZ_QUESTIONS.map(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === 'number';
+        if (hasAnswered && chosen === item.correct) score++;
+
+        const optionsHtml = item.options.map(function (optText, optIdx) {
+          let cls = 'choice-btn';
+          if (hasAnswered) {
+            if (optIdx === item.correct) cls += ' is-correct';
+            else if (optIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${optIdx})">
+            <span class="index-badge">${String.fromCharCode(65 + optIdx)}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          feedbackHtml = `<div class="feedback-panel ${isRight ? 'is-positive' : 'is-error'}" style="margin-top: var(--space-xs);">
+            <strong style="font-size: 0.85rem;">${isRight ? 'Jawaban Benar' : 'Perlu Tinjauan Ulang'}</strong>
+            <span style="font-size: 0.875rem;">${item.explanation}</span>
+          </div>`;
+        }
+
+        return `<div style="display: flex; flex-direction: column; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: 1px solid var(--outline-variant);">
+          <strong style="font-size: 0.95rem;">${item.q}</strong>
+          <div class="choice-list">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>`;
+      }).join('');
+
+      const badgeEl = document.getElementById('quiz-score-badge');
+      if (badgeEl) badgeEl.textContent = `SKOR: ${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik sekali lagi untuk konfirmasi atur ulang`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i> Atur Ulang Progres`;
+
+      appState = {
+        cluesRevealed: [],
+        piPlacements: {},
+        activePiStakeholder: 'ceo',
+        activeEcoNode: 'sponsor',
+        activeCycleStage: 1,
+        activeEngCase: 'branch',
+        conflictChoice: null,
+        checklistChecked: [],
+        quizAnswers: {}
+      };
+
+      renderAll();
+      persistState();
+      const msgEl = document.getElementById('export-status-msg');
+      if (msgEl) msgEl.textContent = `Seluruh progres praktikum, checklist, dan kuis telah diatur ulang.`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderAll() {
+      selectEcosystemNode(appState.activeEcoNode || 'sponsor');
+      selectCycleStage(appState.activeCycleStage || 1);
+      renderClues(appState.cluesRevealed[appState.cluesRevealed.length - 1] || null);
+      selectStakeholderForGrid(appState.activePiStakeholder || 'ceo');
+      renderGridPlacements();
+      selectEngagementCase(appState.activeEngCase || 'branch');
+      renderConflictChoice();
+      renderChecklist();
+      renderQuiz();
+      updateOverallProgress();
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+      sections.forEach(function (sec) {
+        sec.classList.add('is-pending');
+      });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    async function initApp() {
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default empty state
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if shim not active
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

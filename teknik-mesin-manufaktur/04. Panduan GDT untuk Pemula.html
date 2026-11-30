@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Belajar GD&amp;T Langkah demi Langkah — Panduan Gambar Teknik Interaktif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared foundation tokens */
+      --positive: #146b3a;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative + Bauhaus display) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Masthead & Hero */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-lg);
+      max-width: 18ch;
+    }
+
+    .hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-sm);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+      max-width: 58ch;
+    }
+
+    /* Bauhaus Block (Treatment 1) */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block-blue h3,
+    .block-blue h4,
+    .block-blue p,
+    .block-blue .caption {
+      color: var(--on-primary);
+    }
+
+    .block-paper {
+      background: var(--background);
+    }
+
+    /* Key figures */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-tile {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .figure-tile .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-tile .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-tile .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Heavy divider (Treatment 4) */
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Section Opening (Treatment 3) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .section-open.accent-red { --accent: var(--secondary); }
+    .section-open.accent-blue { --accent: var(--tertiary); }
+    .section-open.accent-yellow { --accent: var(--primary-container); }
+    .section-open.accent-black { --accent: var(--primary); }
+
+    .section-open h2 {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      max-width: 28ch;
+    }
+
+    .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Teacher Analogy Callout */
+    .analogy-box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .analogy-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      background: var(--background);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+    .btn-active:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+    }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Lab Layouts */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lab-split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-frame {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    .canvas-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+    }
+
+    .status-pass {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .status-fail {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .status-warn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-value {
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      font-size: 0.95rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .case-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .mini-stat {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+    }
+
+    .mini-stat .ms-lbl {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .mini-stat .ms-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    /* Step Rail (Part 2) */
+    .step-rail {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      padding: var(--space-sm);
+      min-height: 58px;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .step-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .step-btn .sb-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .step-btn.active .sb-num {
+      color: var(--on-primary-container);
+    }
+
+    .step-btn .sb-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
+
+    /* Two Golden Rules */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Symbol Dictionary (Part 4) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .symbol-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 132px;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .symbol-card:hover {
+      background: var(--surface-container-high);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .symbol-card.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .symbol-glyph-box {
+      width: 44px;
+      height: 44px;
+      border: var(--border-medium);
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .symbol-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .symbol-meta {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .symbol-card.active .symbol-meta {
+      color: var(--on-primary-container);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      margin-top: var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Quiz (Part 5) */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt.selected-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      font-weight: 700;
+    }
+
+    .quiz-opt.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      font-size: 0.92rem;
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container queries for dense inner panels */
+    .card-wrapper { container-type: inline-size; }
+
+    @container (max-width: 440px) {
+      .case-stats { grid-template-columns: 1fr; }
+      .figure-row { grid-template-columns: 1fr; }
+    }
+
+    /* Tablet & Mobile breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .lab-split,
+      .lab-split-equal,
+      .rules-grid,
+      .quiz-grid,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .step-rail {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .figure-row {
+        grid-template-columns: 1fr;
+      }
+      .step-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analogy-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+        <span class="kicker">KURSUS GAMBAR TEKNIK</span>
+        <span class="kicker kicker-yellow">MODUL PEMULA · GD&amp;T</span>
+      </div>
+      <nav class="nav-strip" aria-label="Navigasi Bagian">
+        <a class="nav-link" href="#bagian-1">01 Mengapa GD&amp;T</a>
+        <a class="nav-link" href="#bagian-2">02 6 Langkah</a>
+        <a class="nav-link" href="#bagian-3">03 Penempatan</a>
+        <a class="nav-link" href="#bagian-4">04 14 Simbol</a>
+        <a class="nav-link" href="#bagian-5">05 Kuis</a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <h1 class="hero-title">Ukuran Benar Belum Tentu Masuk. Kenali <mark>GD&amp;T</mark> Tanpa Pusing.</h1>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-lede">
+            Pernah mengalami kejadian menyebalkan ini: kamu mendesain poros dan lubang di CAD dengan ukuran yang sudah dihitung matang, tetapi saat barangnya datang dari bengkel, komponennya malah macet tidak mau dirakit?
+          </p>
+          <p>
+            Anggap saja halaman ini sebagai sesi ngobrol santai di meja gambar. Kita tidak akan menghafal definisi kaku. Sebaliknya, kita akan membedah <strong>Geometric Dimensioning and Tolerancing (GD&amp;T)</strong> lewat analogi sehari-hari, simulasi poros yang bengkok, dan 6 langkah praktis menggambar dari lembar kosong sampai tuntas.
+          </p>
+
+          <div class="figure-row">
+            <div class="figure-tile">
+              <div class="label">Studi Kasus Rakit</div>
+              <div class="value">4 Kasus</div>
+              <div class="caption">Dari 0% gagal total hingga 100% lolos rakit</div>
+            </div>
+            <div class="figure-tile">
+              <div class="label">Resep Gambar</div>
+              <div class="value">6 Langkah</div>
+              <div class="caption">Urutan pasti mulai dan mengakhiri GD&amp;T</div>
+            </div>
+            <div class="figure-tile">
+              <div class="label">Bahasa Simbol</div>
+              <div class="value">14 Simbol</div>
+              <div class="caption">Terbagi rapi dalam 5 keluarga kontrol</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="block block-yellow">
+          <span class="kicker" style="margin-bottom: var(--space-sm);">INTI PELAJARAN HARI INI</span>
+          <h2 style="font-size: 1.65rem; line-height: 1.1; margin-bottom: var(--space-md);">
+            Toleransi Biasa Mengatur Ukuran. GD&amp;T Mengatur Bentuk.
+          </h2>
+          <p style="font-size: 0.98rem;">
+            Kalau ada komponen berdiri sendiri (bukan pasangan rakitan), toleransi ukuran biasa sudah cukup. Begitu dua benda harus <strong>bertemu dan berjodoh dalam satu rakitan</strong>, di situlah GD&amp;T menyelamatkan produksimu dari barang reject.
+          </p>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--border-medium);">
+            <a href="#bagian-1" class="btn" style="width: 100%; text-decoration: none;">
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+              Mulai Dari Kasus Pertama
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 1: KENAPA GD&T LAHIR -->
+    <section id="bagian-1" class="reveal">
+      <div class="section-open accent-red">
+        <span class="kicker">BAGIAN 01 · KEBUTUHAN GD&amp;T</span>
+        <h2>Kasus Poros Ø 20 mm: Kenapa 30% Komponen Gagal Masuk Meski Ukurannya Benar?</h2>
+        <p class="section-sub">
+          Mari kita ikuti kisah nyata seorang insinyur desain yang memesan 10 pasang poros dan lubang. Perhatikan bagaimana masalahnya bergeser dari <em>ukuran</em> ke <em>bentuk</em>.
+        </p>
+      </div>
+
+      <div class="analogy-box">
+        <span class="analogy-badge">ANALOGI GURU</span>
+        <div>
+          <strong>Analogi Celana Pinggang Pas Tapi Jahitan Melintir:</strong> Bayangkan kamu beli celana ukuran 32. Saat diukur pakai meteran di bagian pinggang, memang pas 32 inci. Tapi ternyata kaki celananya dijahit miring dan melengkung! Ukurannya benar, namun <em>bentuknya</em> salah sehingga tidak nyaman dipakai. Di bengkel mesin, kejadian seperti ini persis terjadi pada poros dan lubang.
+        </div>
+      </div>
+
+      <div class="lab-split">
+        <!-- Interactive SVG Stage -->
+        <div class="canvas-frame card-wrapper">
+          <div class="canvas-header">
+            <span class="canvas-title">Simulasi Uji Rakit Poros &amp; Lubang</span>
+            <span id="case-status-badge" class="status-tag status-fail">0% LOLOS RAKIT</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-case-sim" viewBox="0 0 640 330" aria-label="Diagram penampang poros masuk ke dalam lubang">
+              <!-- Grid background lines -->
+              <line x1="0" y1="60" x2="640" y2="60" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="0" y1="165" x2="640" y2="165" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="6 4"/>
+              <line x1="0" y1="270" x2="640" y2="270" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Center axis label -->
+              <text x="16" y="158" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">SUMBU TENGAH</text>
+
+              <!-- Hole Block (Right side) -->
+              <g id="sim-hole-group">
+                <!-- Upper hole wall -->
+                <rect x="370" y="38" width="230" height="62" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Lower hole wall -->
+                <rect x="370" y="230" width="230" height="62" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Inner bore background -->
+                <rect x="370" y="100" width="230" height="130" fill="var(--background)"/>
+                <!-- Hole tolerance limit lines -->
+                <line id="hole-upper-line" x1="362" y1="100" x2="600" y2="100" stroke="var(--tertiary)" stroke-width="3"/>
+                <line id="hole-lower-line" x1="362" y1="230" x2="600" y2="230" stroke="var(--tertiary)" stroke-width="3"/>
+                <!-- Hole dimension arrows -->
+                <line x1="555" y1="100" x2="555" y2="230" stroke="var(--tertiary)" stroke-width="2"/>
+                <polygon points="555,100 550,110 560,110" fill="var(--tertiary)"/>
+                <polygon points="555,230 550,220 560,220" fill="var(--tertiary)"/>
+                <rect x="468" y="148" width="124" height="34" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text id="hole-dim-text" x="530" y="170" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Lubang: 20.00</text>
+              </g>
+
+              <!-- Shaft (Left side, dynamic path for bending deviation) -->
+              <g id="sim-shaft-group">
+                <!-- Effective envelope bounds (outer-to-outer) -->
+                <line id="env-top-line" x1="55" y1="100" x2="365" y2="100" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4"/>
+                <line id="env-bot-line" x1="55" y1="230" x2="365" y2="230" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4"/>
+
+                <!-- Shaft body path updated by JS -->
+                <path id="shaft-body-path" d="M 65 100 L 340 100 L 340 230 L 65 230 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+
+                <!-- Local section caliper indicator -->
+                <line x1="195" y1="100" x2="195" y2="230" stroke="var(--outline)" stroke-width="2" stroke-dasharray="3 3"/>
+                <rect x="115" y="148" width="160" height="34" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                <text id="shaft-local-text" x="195" y="170" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Potongan: Ø 20.00</text>
+              </g>
+
+              <!-- Outer-to-outer callout at bottom -->
+              <rect x="65" y="280" width="280" height="36" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text id="shaft-outer-text" x="205" y="303" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Ukuran Efektif (Luar-ke-Luar): 20.00 mm</text>
+
+              <!-- Collision / Clearance marker -->
+              <g id="sim-collision-badge">
+                <rect x="315" y="54" width="110" height="30" fill="var(--error)" stroke="var(--outline)" stroke-width="2"/>
+                <text id="sim-collision-text" x="370" y="74" text-anchor="middle" fill="var(--on-error)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">MENTOK!</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="case-stats">
+            <div class="mini-stat">
+              <div class="ms-lbl">Poros Terbesar</div>
+              <div id="stat-shaft-max" class="ms-val">20.00 mm</div>
+            </div>
+            <div class="mini-stat">
+              <div class="ms-lbl">Lubang Terkecil</div>
+              <div id="stat-hole-min" class="ms-val">20.00 mm</div>
+            </div>
+            <div class="mini-stat">
+              <div class="ms-lbl">Hasil 10 Komponen</div>
+              <div id="stat-pass-rate" class="ms-val">0 / 10 Masuk</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Controls & Explanation -->
+        <div class="block">
+          <div class="control-group">
+            <span class="control-label">Pilih Tahap Cerita (Kasus 1–4)</span>
+            <div class="btn-row" role="group" aria-label="Pilih Kasus Studi Poros dan Lubang">
+              <button type="button" class="btn btn-active" id="btn-case-1" onclick="selectCase(1)">Kasus 1</button>
+              <button type="button" class="btn" id="btn-case-2" onclick="selectCase(2)">Kasus 2</button>
+              <button type="button" class="btn" id="btn-case-3" onclick="selectCase(3)">Kasus 3</button>
+              <button type="button" class="btn" id="btn-case-4" onclick="selectCase(4)">Kasus 4</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-deviation">
+              <span>Uji Deviasi Bentuk (Kelengkungan Poros)</span>
+              <span id="val-deviation" class="control-value">0.00 mm</span>
+            </label>
+            <input type="range" id="slider-deviation" min="0" max="0.16" step="0.01" value="0" oninput="onDeviationSlide(this.value)">
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--on-surface-variant);">
+              <span>0.00 mm (Lurus sempurna)</span>
+              <span>0.02 mm (Batas Cylindricity)</span>
+              <span>0.16 mm (Bengkok parah)</span>
+            </div>
+          </div>
+
+          <div id="case-explanation" style="border-top: var(--border-thick); padding-top: var(--space-md);">
+            <h3 id="case-title" style="font-size: 1.3rem; margin-bottom: var(--space-xs);">Kasus 1: Tanpa Toleransi (Ø 20 vs Ø 20)</h3>
+            <p id="case-desc" style="font-size: 0.98rem;">
+              Insinyur menggambar poros 20 mm dan lubang 20 mm tanpa toleransi. Saat 10 pasang komponen tiba dari bengkel, tidak ada satu pun yang bisa masuk! Penyebabnya sederhana: tidak ada celah kelonggaran (clearance) sama sekali.
+            </p>
+            <div id="case-lesson" class="block-yellow" style="border: var(--border-medium); padding: var(--space-sm) var(--space-md); font-size: 0.92rem; margin-top: var(--space-sm);">
+              <strong>Catatan Guru:</strong> Dua benda dengan ukuran nominal kembar tidak akan pernah muat di dunia nyata.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary table of the 4 cases -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kasus</th>
+              <th>Toleransi Poros</th>
+              <th>Toleransi Lubang</th>
+              <th>Kontrol Bentuk (GD&amp;T)</th>
+              <th>Hasil Rakit (10 Pasang)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kasus 1</strong></td>
+              <td class="num-cell">Ø 20.0 mm</td>
+              <td class="num-cell">Ø 20.0 mm</td>
+              <td>Tidak ada</td>
+              <td class="num-cell">0% berhasil (macet total)</td>
+            </tr>
+            <tr>
+              <td><strong>Kasus 2</strong></td>
+              <td class="num-cell">Ø 19.9 – 20.0 mm</td>
+              <td class="num-cell">Ø 20.1 – 20.2 mm</td>
+              <td>Tidak ada</td>
+              <td class="num-cell">70% berhasil, 30% masih gagal</td>
+            </tr>
+            <tr>
+              <td><strong>Kasus 3</strong></td>
+              <td class="num-cell">Potongan lokal 20.0 mm</td>
+              <td class="num-cell">Terkecil 20.1 mm</td>
+              <td>Tidak ada (poros melengkung)</td>
+              <td class="num-cell">Luar-ke-luar &gt; 20.1 mm (gagal masuk)</td>
+            </tr>
+            <tr>
+              <td><strong>Kasus 4</strong></td>
+              <td class="num-cell">Ø 19.9 – 20.0 mm</td>
+              <td class="num-cell">Ø 20.1 – 20.2 mm</td>
+              <td><strong>Cylindricity 0.02</strong> (Maks efektif 20.02 mm)</td>
+              <td class="num-cell"><strong>100% berhasil (10/10 lolos)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: LANGKAH DEMI LANGKAH GD&T -->
+    <section id="bagian-2" class="reveal">
+      <div class="section-open accent-blue">
+        <span class="kicker kicker-blue">BAGIAN 02 · RESEP PRAKTIS GAMBAR TEKNIK</span>
+        <h2>Bagaimana Cara Memulai dan Mengakhiri Gambar GD&amp;T dalam 6 Langkah?</h2>
+        <p class="section-sub">
+          Banyak pemula paham simbolnya, tapi bingung: "Harus taruh apa dulu di kertas kosong?" Sebelum mulai menggambar, pegang dulu dua aturan emas dari bengkel.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="block">
+          <span class="kicker kicker-yellow" style="margin-bottom: var(--space-sm);">ATURAN EMAS 01</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-xs);">Tidak Ada Rakitan = Tidak Perlu GD&amp;T</h3>
+          <p style="font-size: 0.96rem;">
+            GD&amp;T selalu lahir karena satu komponen punya <strong>hubungan fisik dengan komponen lain</strong> di dalam rakitan (assembly). Kalau komponenmu adalah produk tunggal yang berdiri sendiri, toleransi ukuran umum sudah sangat cukup!
+          </p>
+        </div>
+        <div class="block">
+          <span class="kicker" style="margin-bottom: var(--space-sm);">ATURAN EMAS 02</span>
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-xs);">Makin Ketat Level GD&amp;T, Makin Mahal Biayanya</h3>
+          <p style="font-size: 0.96rem;">
+            GD&amp;T punya tingkatan (Level 1, Level 2, Level 3, dan seterusnya). Semakin banyak dan tinggi level kontrolnya, semakin rumit inspeksinya dan <strong>biaya manufaktur ikut melonjak</strong>. Pakai seperlunya sesuai fungsi.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6-Step Interactive Blueprint Builder -->
+      <div class="step-rail" role="group" aria-label="Langkah Menggambar GD&amp;T 1 sampai 6">
+        <button type="button" class="step-btn active" id="step-btn-1" onclick="setBlueprintStep(1)">
+          <span class="sb-num">Langkah 01</span>
+          <span class="sb-title">Taruh Views 2D</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-2" onclick="setBlueprintStep(2)">
+          <span class="sb-num">Langkah 02</span>
+          <span class="sb-title">Flatness Meja</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-3" onclick="setBlueprintStep(3)">
+          <span class="sb-num">Langkah 03</span>
+          <span class="sb-title">Datum A · B · C</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-4" onclick="setBlueprintStep(4)">
+          <span class="sb-num">Langkah 04</span>
+          <span class="sb-title">Tegak Lurus</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-5" onclick="setBlueprintStep(5)">
+          <span class="sb-num">Langkah 05</span>
+          <span class="sb-title">Basic Box</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-6" onclick="setBlueprintStep(6)">
+          <span class="sb-num">Langkah 06</span>
+          <span class="sb-title">Posisi Lubang</span>
+        </button>
+      </div>
+
+      <div class="lab-split">
+        <!-- Blueprint SVG -->
+        <div class="canvas-frame">
+          <div class="canvas-header">
+            <span class="canvas-title">Meja Gambar Teknik Interaktif</span>
+            <span id="bp-step-tag" class="status-tag status-blue">LANGKAH 1 / 6</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-blueprint" viewBox="0 0 640 380" aria-label="Gambar teknik 2D bertahap untuk pelat berlubang dua">
+              <!-- Subtle drafting border -->
+              <rect x="14" y="14" width="612" height="352" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+
+              <!-- Front View (Bottom Left) -->
+              <g id="bp-front-view">
+                <text x="80" y="218" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">PANDANGAN DEPAN</text>
+                <rect x="80" y="235" width="320" height="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Hidden lines for two holes in front view -->
+                <line x1="145" y1="235" x2="145" y2="307" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="175" y1="235" x2="175" y2="307" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="160" y1="227" x2="160" y2="315" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="8 3 2 3"/>
+
+                <line x1="305" y1="235" x2="305" y2="307" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="335" y1="235" x2="335" y2="307" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="320" y1="227" x2="320" y2="315" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="8 3 2 3"/>
+              </g>
+
+              <!-- Top View (Top Left) -->
+              <g id="bp-top-view">
+                <text x="80" y="42" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">PANDANGAN ATAS</text>
+                <rect x="80" y="55" width="320" height="125" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Two holes -->
+                <circle cx="160" cy="117" r="15" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="138" y1="117" x2="182" y2="117" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+                <line x1="160" y1="95" x2="160" y2="139" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+
+                <circle cx="320" cy="117" r="15" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="298" y1="117" x2="342" y2="117" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+                <line x1="320" y1="95" x2="320" y2="139" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="6 3"/>
+              </g>
+
+              <!-- Side / 3D Reference Helper (Right) -->
+              <g id="bp-iso-view">
+                <text x="455" y="42" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">REFERENSI 3D</text>
+                <polygon points="460,105 580,75 605,95 485,125" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="460,105 485,125 485,158 460,138" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="485,125 605,95 605,128 485,158" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <ellipse cx="515" cy="103" rx="9" ry="5" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                <ellipse cx="562" cy="91" rx="9" ry="5" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- STEP 2: Flatness on Inspection Surface -->
+              <g id="bp-layer-flatness" style="display: none;">
+                <!-- Highlight top surface of front view (resting on inspection table reference) -->
+                <line x1="80" y1="235" x2="400" y2="235" stroke="var(--secondary)" stroke-width="6"/>
+                <!-- Leader & FCF for Flatness -->
+                <polyline points="240,235 240,202 278,202" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="278" y="188" width="90" height="28" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="312" y1="188" x2="312" y2="216" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Parallelogram flatness symbol -->
+                <polygon points="285,208 291,196 305,196 299,208" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                <text x="340" y="207" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">0.05</text>
+              </g>
+
+              <!-- STEP 3: Datums A, B, C -->
+              <g id="bp-layer-datums" style="display: none;">
+                <!-- Datum A on top/reference surface -->
+                <line x1="382" y1="235" x2="382" y2="205" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="374,235 390,235 382,223" fill="var(--outline)"/>
+                <rect x="370" y="181" width="24" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="382" y="198" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+
+                <!-- Datum B on Left vertical edge -->
+                <line x1="80" y1="138" x2="48" y2="138" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="80,130 80,146 68,138" fill="var(--outline)"/>
+                <rect x="24" y="126" width="24" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="36" y="143" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">B</text>
+
+                <!-- Datum C on Bottom horizontal edge of top view -->
+                <line x1="365" y1="180" x2="365" y2="205" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="357,180 373,180 365,192" fill="var(--outline)"/>
+                <rect x="353" y="203" width="24" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="365" y="220" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">C</text>
+              </g>
+
+              <!-- STEP 4: Perpendicularity on B and C -->
+              <g id="bp-layer-perp" style="display: none;">
+                <!-- Perp on Datum B (Left edge of front view) -->
+                <polyline points="80,272 48,272 48,332 62,332" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="62" y="318" width="114" height="28" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="92" y1="318" x2="92" y2="346" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="144" y1="318" x2="144" y2="346" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Perp symbol -->
+                <line x1="70" y1="339" x2="84" y2="339" stroke="var(--outline)" stroke-width="2.2"/>
+                <line x1="77" y1="339" x2="77" y2="325" stroke="var(--outline)" stroke-width="2.2"/>
+                <text x="118" y="337" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">0.15</text>
+                <text x="160" y="337" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+
+                <!-- Perp on Datum C (Top edge of top view) -->
+                <polyline points="400,82 432,82" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="432" y="68" width="142" height="28" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="462" y1="68" x2="462" y2="96" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="514" y1="68" x2="514" y2="96" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="544" y1="68" x2="544" y2="96" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="440" y1="89" x2="454" y2="89" stroke="var(--outline)" stroke-width="2.2"/>
+                <line x1="447" y1="89" x2="447" y2="75" stroke="var(--outline)" stroke-width="2.2"/>
+                <text x="488" y="87" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">0.15</text>
+                <text x="529" y="87" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+                <text x="559" y="87" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">B</text>
+              </g>
+
+              <!-- STEP 5: General & Basic Dimensions -->
+              <g id="bp-layer-dims" style="display: none;">
+                <!-- General overall width at bottom -->
+                <line x1="80" y1="307" x2="80" y2="358" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <line x1="400" y1="307" x2="400" y2="358" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <line x1="80" y1="352" x2="400" y2="352" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <rect x="210" y="341" width="60" height="20" fill="var(--background)"/>
+                <text x="240" y="356" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">76.20</text>
+
+                <!-- Basic Dimensions (Boxed) for hole axes! -->
+                <line x1="80" y1="55" x2="80" y2="18" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="160" y1="95" x2="160" y2="18" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="320" y1="95" x2="320" y2="18" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="80" y1="30" x2="320" y2="30" stroke="var(--outline)" stroke-width="2"/>
+
+                <!-- Boxed 10.16 -->
+                <rect x="96" y="17" width="48" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="120" y="34" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">10.16</text>
+
+                <!-- Boxed 40.64 -->
+                <rect x="216" y="17" width="48" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="240" y="34" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">40.64</text>
+              </g>
+
+              <!-- STEP 6: Position Tolerance on Hole Axis -->
+              <g id="bp-layer-position" style="display: none;">
+                <polyline points="335,128 425,195 445,195" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+                <!-- Hole Size -->
+                <rect x="445" y="174" width="166" height="24" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="528" y="191" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">2x Ø 12.7 ±0.10</text>
+                <!-- Position FCF attached directly under hole size -->
+                <rect x="445" y="198" width="166" height="30" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="477" y1="198" x2="477" y2="228" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="533" y1="198" x2="533" y2="228" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="559" y1="198" x2="559" y2="228" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="585" y1="198" x2="585" y2="228" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Position crosshair symbol -->
+                <circle cx="461" cy="213" r="6" fill="none" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="451" y1="213" x2="471" y2="213" stroke="var(--outline)" stroke-width="1.8"/>
+                <line x1="461" y1="203" x2="461" y2="223" stroke="var(--outline)" stroke-width="1.8"/>
+                <text x="505" y="218" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Ø0.25</text>
+                <text x="546" y="218" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">A</text>
+                <text x="572" y="218" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">B</text>
+                <text x="598" y="218" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">C</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step Explanation Card -->
+        <div class="block" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span id="bp-kicker" class="kicker">LANGKAH 01 DARI 06</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="bp-prev-btn" onclick="prevBlueprintStep()" disabled>
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                Kembali
+              </button>
+              <button type="button" class="btn btn-primary" id="bp-next-btn" onclick="nextBlueprintStep()">
+                Lanjut
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <h3 id="bp-title" style="font-size: 1.4rem; line-height: 1.15;">Letakkan Pandangan 2D di Lembar Gambar</h3>
+          <p id="bp-desc" style="font-size: 0.98rem;">
+            Langkah paling awal selalu sama: tempatkan pandangan 2D (tampak atas dan tampak depan) di gambar kerja kamu. Pandangan 3D boleh ditambahkan di pojok untuk membantu operator membaca bentuk benda lebih cepat.
+          </p>
+
+          <div class="block-paper" style="border: var(--border-medium); padding: var(--space-md);">
+            <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tertiary); margin-bottom: var(--space-xs);">
+              Analogi &amp; Tips Pak Guru
+            </div>
+            <p id="bp-tip" style="font-size: 0.94rem;">
+              Sebelum menaruh penggaris, pastikan pandangan 2D sudah jelas memperlihatkan fitur mana yang berlubang dan permukaan mana yang rata.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 3: PENEMPATAN DATUM & GD&T -->
+    <section id="bagian-3" class="reveal">
+      <div class="section-open accent-yellow">
+        <span class="kicker">BAGIAN 03 · PENEMPATAN SIMBOL</span>
+        <h2>Menempel di Kulit atau di Garis Tengah? Bedakan Penempatan Surface vs. Center!</h2>
+        <p class="section-sub">
+          Ini jebakan yang paling sering bikin bingung pemula: segitiga Datum atau kotak GD&amp;T yang sama bisa punya arti berbeda total tergantung di mana kamu menempelkannya.
+        </p>
+      </div>
+
+      <div class="analogy-box">
+        <span class="analogy-badge">ANALOGI GURU</span>
+        <div>
+          <strong>Analogi Memegang Buku:</strong> Kamu bisa menunjuk <em>sampul luar buku</em> (Permukaan / <strong>Surface</strong>), atau menunjuk <em>garis tengah tulang punggung buku</em> (Pusat / <strong>Center Plane</strong> atau <strong>Center Axis</strong>). Kapan gambar menunjuk garis tengah? Kuncinya cuma satu: <strong>kalau simbolnya sejajar dengan garis dimensi atau menempel pada kotak GD&amp;T dimensi</strong>, berarti yang dikontrol adalah pusat/sumbu imajinernya!
+        </div>
+      </div>
+
+      <div class="lab-split-equal">
+        <div class="block">
+          <div class="control-group">
+            <span class="control-label">Pilih Mode Penempatan untuk Diteliti</span>
+            <div class="btn-row" style="flex-direction: column; align-items: stretch;">
+              <button type="button" class="btn btn-active" id="place-btn-1" onclick="setPlacementMode(1)">
+                1. Datum di Permukaan (On Surface)
+              </button>
+              <button type="button" class="btn" id="place-btn-2" onclick="setPlacementMode(2)">
+                2. Datum di Bidang Tengah (Center Plane)
+              </button>
+              <button type="button" class="btn" id="place-btn-3" onclick="setPlacementMode(3)">
+                3. Datum di Sumbu Tengah (Center Axis)
+              </button>
+              <button type="button" class="btn" id="place-btn-4" onclick="setPlacementMode(4)">
+                4. GD&amp;T di Sumbu Tengah vs Permukaan
+              </button>
+            </div>
+          </div>
+
+          <div style="border-top: var(--border-thick); padding-top: var(--space-md);">
+            <h3 id="place-title" style="font-size: 1.25rem; margin-bottom: var(--space-xs);">Datum Menempel Langsung di Permukaan</h3>
+            <p id="place-desc" style="font-size: 0.96rem;">
+              Saat segitiga Datum A atau B diletakkan langsung di garis tepi benda (atau kulit luar silinder), artinya permukaan fisik terluar itulah yang menjadi patokan pengukuran.
+            </p>
+            <div id="place-rule" class="block-yellow" style="border: var(--border-medium); padding: var(--space-sm) var(--space-md); font-size: 0.9rem;">
+              <strong>Ciri Visual:</strong> Segitiga Datum menempel pada garis benda, TIDAK segaris dengan panah dimensi.
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <div class="canvas-header">
+            <span class="canvas-title">Detektif Target Kontrol</span>
+            <span id="place-target-badge" class="status-tag status-warn">TARGET: KULIT PERMUKAAN</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-placement" viewBox="0 0 560 310" aria-label="Perbandingan penempatan Datum dan GD&amp;T di permukaan versus di pusat">
+              <!-- Mode 1: Datum On Surface (Flat block + cylinder) -->
+              <g id="pm-mode-1">
+                <rect x="80" y="95" width="210" height="120" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Highlighted surface -->
+                <line x1="80" y1="95" x2="290" y2="95" stroke="var(--secondary)" stroke-width="7"/>
+                <!-- Datum A on top flat surface -->
+                <line x1="185" y1="95" x2="185" y2="62" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="177,95 193,95 185,82" fill="var(--outline)"/>
+                <rect x="172" y="36" width="26" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="185" y="54" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">A</text>
+
+                <!-- Cylinder on right -->
+                <rect x="355" y="110" width="130" height="90" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <line x1="355" y1="110" x2="485" y2="110" stroke="var(--secondary)" stroke-width="7"/>
+                <line x1="420" y1="110" x2="420" y2="75" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="412,110 428,110 420,97" fill="var(--outline)"/>
+                <rect x="407" y="49" width="26" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="420" y="67" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">B</text>
+
+                <text x="280" y="258" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Garis merah tebal = kulit luar yang dijadikan patokan</text>
+              </g>
+
+              <!-- Mode 2: Datum on Center Plane -->
+              <g id="pm-mode-2" style="display: none;">
+                <rect x="130" y="80" width="220" height="140" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Imaginary Center Plane highlighted -->
+                <line x1="115" y1="150" x2="365" y2="150" stroke="var(--tertiary)" stroke-width="5" stroke-dasharray="10 5"/>
+                <text x="240" y="138" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">BIDANG TENGAH IMAJINER (CENTER PLANE)</text>
+
+                <!-- Dimension lines on right aligned with Datum A! -->
+                <line x1="350" y1="80" x2="435" y2="80" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="350" y1="220" x2="435" y2="220" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="420" y1="80" x2="420" y2="220" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="420,80 415,92 425,92" fill="var(--outline)"/>
+                <polygon points="420,220 415,208 425,208" fill="var(--outline)"/>
+                <rect x="394" y="136" width="52" height="26" fill="var(--background)"/>
+                <text x="420" y="154" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">40.0</text>
+
+                <!-- Datum A aligned directly with dimension extension -->
+                <line x1="420" y1="220" x2="475" y2="220" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="432,220 444,213 444,227" fill="var(--outline)"/>
+                <rect x="475" y="207" width="26" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="488" y="225" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">A</text>
+
+                <text x="280" y="268" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Sejajar dengan panah dimensi = patokannya di tengah-tengah!</text>
+              </g>
+
+              <!-- Mode 3: Datum on Center Axis -->
+              <g id="pm-mode-3" style="display: none;">
+                <!-- T-shaped flanged cylinder -->
+                <rect x="110" y="65" width="320" height="55" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <rect x="200" y="120" width="140" height="115" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Top Surface = Datum A -->
+                <line x1="110" y1="65" x2="430" y2="65" stroke="var(--secondary)" stroke-width="6"/>
+                <line x1="160" y1="65" x2="160" y2="38" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="152,65 168,65 160,52" fill="var(--outline)"/>
+                <rect x="147" y="14" width="26" height="24" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="160" y="31" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+
+                <!-- Center Axis highlighted -->
+                <line x1="270" y1="45" x2="270" y2="258" stroke="var(--tertiary)" stroke-width="5" stroke-dasharray="12 5 3 5"/>
+                <text x="382" y="160" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">SUMBU TENGAH</text>
+                <text x="382" y="176" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">(DATUM B)</text>
+
+                <!-- Dimension across cylinder with Datum B aligned -->
+                <line x1="200" y1="235" x2="200" y2="275" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="340" y1="235" x2="340" y2="275" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="200" y1="264" x2="340" y2="264" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="242" y="252" width="56" height="22" fill="var(--background)"/>
+                <text x="270" y="268" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Ø 25.0</text>
+                <!-- Datum B attached directly to dimension line -->
+                <line x1="340" y1="264" x2="388" y2="264" stroke="var(--outline)" stroke-width="2.5"/>
+                <polygon points="350,264 362,257 362,271" fill="var(--outline)"/>
+                <rect x="388" y="251" width="26" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="401" y="269" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">B</text>
+              </g>
+
+              <!-- Mode 4: GD&T on Center Axis -->
+              <g id="pm-mode-4" style="display: none;">
+                <!-- T-shaped flanged cylinder -->
+                <rect x="110" y="65" width="320" height="55" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <rect x="200" y="120" width="140" height="105" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Datum A surface -->
+                <line x1="110" y1="65" x2="430" y2="65" stroke="var(--secondary)" stroke-width="6"/>
+                <line x1="150" y1="65" x2="150" y2="38" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="142,65 158,65 150,52" fill="var(--outline)"/>
+                <rect x="137" y="14" width="26" height="24" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="150" y="31" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+
+                <!-- Controlled Center Axis (90 deg to A) -->
+                <line x1="270" y1="45" x2="270" y2="245" stroke="var(--tertiary)" stroke-width="5" stroke-dasharray="12 5 3 5"/>
+                <!-- 90 degree corner glyph -->
+                <polyline points="270,82 287,82 287,65" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+                <text x="295" y="84" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">90° TERHADAP A</text>
+
+                <!-- Dimension + GD&T Frame attached -->
+                <line x1="200" y1="225" x2="200" y2="262" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="340" y1="225" x2="340" y2="262" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="200" y1="250" x2="340" y2="250" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="242" y="238" width="56" height="22" fill="var(--background)"/>
+                <text x="270" y="254" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Ø 25.0</text>
+
+                <!-- Attached FCF: Perp | Ø0.05 | A -->
+                <rect x="204" y="266" width="132" height="28" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="234" y1="266" x2="234" y2="294" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="304" y1="266" x2="304" y2="294" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="212" y1="286" x2="226" y2="286" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="219" y1="286" x2="219" y2="273" stroke="var(--outline)" stroke-width="2"/>
+                <text x="269" y="285" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Ø0.05</text>
+                <text x="320" y="285" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">A</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 4: KAMUS 14 SIMBOL GD&T -->
+    <section id="bagian-4" class="reveal">
+      <div class="section-open accent-black">
+        <span class="kicker kicker-yellow">BAGIAN 04 · KAMUS VISUAL 14 SIMBOL</span>
+        <h2>Kuasai 14 Simbol GD&amp;T: Kelompokkan Dulu Mana yang Butuh Datum!</h2>
+        <p class="section-sub">
+          Jangan dihafal satu per satu secara acak. Bagi 14 simbol GD&amp;T ke dalam 5 keluarga besar. Klik simbol di sebelah kiri untuk melihat bentuk zona toleransinya dan analogi sederhananya.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter Keluarga Simbol GD&amp;T">
+        <button type="button" class="btn btn-active" id="flt-all" onclick="filterSymbols('all')">Semua (14)</button>
+        <button type="button" class="btn" id="flt-form" onclick="filterSymbols('form')">Form · Tanpa Datum (4)</button>
+        <button type="button" class="btn" id="flt-profile" onclick="filterSymbols('profile')">Profile · Kontur (2)</button>
+        <button type="button" class="btn" id="flt-orientation" onclick="filterSymbols('orientation')">Orientation · Wajib Datum (3)</button>
+        <button type="button" class="btn" id="flt-location" onclick="filterSymbols('location')">Location · Wajib Datum (3)</button>
+        <button type="button" class="btn" id="flt-runout" onclick="filterSymbols('runout')">Runout · Wajib Datum (2)</button>
+      </div>
+
+      <div class="lab-split">
+        <!-- Symbol Cards Grid -->
+        <div id="symbol-grid" class="symbol-grid"></div>
+
+        <!-- Symbol Inspector Panel -->
+        <div class="canvas-frame" id="symbol-inspector">
+          <div class="canvas-header">
+            <span class="canvas-title" id="insp-family">KELUARGA: FORM (BENTUK)</span>
+            <span class="status-tag status-pass" id="insp-datum-badge">TIDAK BUTUH DATUM</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div id="insp-glyph-large" style="width: 64px; height: 64px; border: var(--border-thick); background: var(--primary-container); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"></div>
+            <div>
+              <h3 id="insp-name" style="font-size: 1.45rem; line-height: 1.15;">Straightness (Kelurusan)</h3>
+              <div id="insp-abbr" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tertiary); margin-top: 4px;">
+                SINGKATAN STANDAR: STR
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="margin-bottom: var(--space-md);">
+            <svg id="svg-zone-viz" viewBox="0 0 460 190" aria-label="Visualisasi zona toleransi simbol GD&amp;T"></svg>
+          </div>
+
+          <p id="insp-desc" style="font-size: 0.96rem;"></p>
+
+          <div class="block-paper" style="border: var(--border-medium); padding: var(--space-md); margin-top: var(--space-md);">
+            <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-surface-variant); margin-bottom: var(--space-xs);">
+              Analogi Sederhana
+            </div>
+            <p id="insp-analogy" style="font-size: 0.94rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 5: MINI QUIZ -->
+    <section id="bagian-5" class="reveal">
+      <div class="section-open accent-blue">
+        <span class="kicker kicker-blue">BAGIAN 05 · CEK PEMAHAMAN</span>
+        <h2>Uji Intuisi Insinyur: 4 Pertanyaan Cepat Sebelum Masuk Bengkel</h2>
+        <p class="section-sub">
+          Coba jawab 4 skenario di bawah ini berdasarkan apa yang baru saja kita pelajari bersama. Klik jawabanmu untuk langsung melihat pembahasan Pak Guru.
+        </p>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div class="block-yellow" style="border: var(--border-thick); padding: var(--space-sm) var(--space-md); box-shadow: var(--offset-shadow-sm); display: inline-flex; align-items: center; gap: var(--space-md);">
+          <span style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Skor Kamu:</span>
+          <span id="quiz-score-text" style="font-family: var(--font-headline); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums;">0 / 4 Benar</span>
+        </div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          Ulangi Kuis
+        </button>
+      </div>
+
+      <div id="quiz-container" class="quiz-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>
+        <span class="kicker" style="margin-bottom: var(--space-sm);">CATATAN SUMBER</span>
+        <p class="footer-note">
+          Materi dan studi kasus dalam panduan interaktif ini bersumber dari transkrip tutorial video <em>"GD&amp;T for beginners | Step by step approach for GD&amp;T for mechanical drawings"</em> oleh Satendra pada kanal YouTube CADx, disusun ulang ke dalam bahasa Indonesia dengan pendekatan belajar bertahap dan analogi visual.
+        </p>
+      </div>
+      <div class="block" style="padding: var(--space-md);">
+        <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-xs);">
+          Ingat Satu Kalimat Ini
+        </div>
+        <p style="font-size: 0.92rem;">
+          Dimensi umum mengontrol <strong>ukuran</strong>. GD&amp;T memastikan <strong>bentuk, orientasi, dan posisi</strong> tetap masuk ke rakitan.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Template literals used throughout for safety)
+    // =========================================================================
+    const CASE_DATA = {
+      1: {
+        title: `Kasus 1: Tanpa Toleransi (Ø 20.0 vs Ø 20.0)`,
+        desc: `Insinyur menggambar poros Ø 20 mm dan lubang Ø 20 mm tanpa toleransi lalu memesan 10 pasang komponen. Hasilnya: tidak ada satu pun yang bisa dirakit! Karena ukuran poros dan lubang sama persis, tidak ada celah kelonggaran (clearance).`,
+        lesson: `Catatan Guru: Di dunia nyata tidak ada mesin yang bisa bikin ukuran tepat mutlak. Tanpa celah toleransi, poros 20 pasti macet di lubang 20.`,
+        shaftMax: `20.00 mm`,
+        holeMin: `20.00 mm`,
+        defaultDev: 0.00,
+        holeDimText: `Lubang: 20.00`,
+        shaftLocalText: `Poros: Ø 20.00`
+      },
+      2: {
+        title: `Kasus 2: Pakai Toleransi Ukuran (+0/-0.1 & +0.2/+0.1)`,
+        desc: `Desainer memperbaiki gambar: poros diberi batas 19.9–20.0 mm dan lubang 20.1–20.2 mm. Secara teori ukuran, poros terbesar (20.0) selalu lebih kecil dari lubang terkecil (20.1). Tapi saat dirakit, hanya 70% yang masuk—30% tetap gagal!`,
+        lesson: `Catatan Guru: Kenapa masih 30% gagal padahal hitungannya aman? Coba geser slider deviasi atau klik Kasus 3 untuk melihat biang keladinya.`,
+        shaftMax: `20.00 mm`,
+        holeMin: `20.10 mm`,
+        defaultDev: 0.05,
+        holeDimText: `Lubang: 20.1–20.2`,
+        shaftLocalText: `Potongan: Ø 20.00`
+      },
+      3: {
+        title: `Kasus 3: Misteri 30% Gagal — Ukuran Benar, Bentuk Bengkok!`,
+        desc: `Saat permukaan poros di-zoom dan dicek di beberapa titik potongan, diameternya memang pas 20.0 mm! Namun karena porosnya melengkung, jarak terluar ke terluar (outer-to-outer) membengkak melampaui 20.1 mm. Poros pun mentok di bibir lubang.`,
+        lesson: `Catatan Guru: Toleransi ukuran (+/-) hanya peduli ukuran di tiap irisan, bukan apakah batang porosnya melengkung seperti pisang!`,
+        shaftMax: `20.00 mm`,
+        holeMin: `20.10 mm`,
+        defaultDev: 0.13,
+        holeDimText: `Lubang: min 20.10`,
+        shaftLocalText: `Potongan: Ø 20.00`
+      },
+      4: {
+        title: `Kasus 4: Solusi GD&T — Tambah Cylindricity 0.02`,
+        desc: `Desainer menambahkan simbol Cylindricity 0.02 pada poros. Artinya, penyimpangan bentuk silinder maksimal hanya 0.02 mm. Maka diameter terluar terburuk poros adalah 20.0 + 0.02 = 20.02 mm—masih jauh lebih kecil dari lubang terkecil 20.10 mm. Semua 10 komponen masuk mulus!`,
+        lesson: `Catatan Guru: Begitu GD&T ditambahkan, angka penolakan (rejection) turun jadi nol: 10 dari 10 komponen berhasil dirakit!`,
+        shaftMax: `20.00 mm`,
+        holeMin: `20.10 mm`,
+        defaultDev: 0.02,
+        holeDimText: `Lubang: min 20.10`,
+        shaftLocalText: `Ø20.00 + Cyl 0.02`
+      }
+    };
+
+    const BLUEPRINT_STEPS = [
+      {
+        num: 1,
+        title: `Letakkan Pandangan 2D di Lembar Gambar`,
+        desc: `Langkah pertama memulai GD&T adalah menempatkan pandangan 2D (tampak atas, tampak depan, atau samping) pada lembar gambar kerja. Kita juga boleh menambahkan gambar 3D kecil di pojok supaya pembaca lebih mudah membayangkan bentuk aslinya.`,
+        tip: `Jangan langsung menaruh simbol GD&T sebelum pandangan 2D jelas menunjukkan semua lubang dan bidang pertemuan komponen.`,
+        layers: []
+      },
+      {
+        num: 2,
+        title: `Tentukan Permukaan Meja Inspeksi & Beri Flatness`,
+        desc: `Tentukan permukaan mana yang pertama kali diletakkan di atas meja inspeksi (meja granit yang rata sempurna). Agar hasil ukur tidak meleset seperti meja bergoyang, permukaan itu wajib rata dulu—maka kita pasang simbol Flatness (0.05).`,
+        tip: `Kapan Flatness tidak perlu ditulis? Kalau ukuran part sangat kecil hingga masih masuk dalam lebar satu kali sapuan mata pahat (tool), permukaannya otomatis rata. Kalau lebih besar dari ukuran tool, wajib beri Flatness!`,
+        layers: [`bp-layer-flatness`]
+      },
+      {
+        num: 3,
+        title: `Tetapkan Datum A (Primer), B (Sekunder), dan C (Tersier)`,
+        desc: `Setelah permukaan meja inspeksi dijamin rata, jadikan permukaan itu sebagai Datum A (patokan utama). Kemudian tentukan dua bidang sisi lain yang menjadi sandaran pengukuran sebagai Datum B dan Datum C.`,
+        tip: `Analogi menyandarkan kardus di pojok ruangan: lantai adalah Datum A, tembok kiri adalah Datum B, dan tembok belakang adalah Datum C. Jadi barangnya tidak goyang ke mana-mana.`,
+        layers: [`bp-layer-flatness`, `bp-layer-datums`]
+      },
+      {
+        num: 4,
+        title: `Beri Kontrol Tegak Lurus (Perpendicularity) pada Sisi B & C`,
+        desc: `Jika sisi Datum B dan Datum C juga punya fungsi penting di rakitan, pasang simbol Perpendicularity (0.15) terhadap Datum A pada sisi B, dan terhadap Datum A | B pada sisi C agar membentuk sudut tepat 90°.`,
+        tip: `Rahasia penting: Saat kamu memberi Perpendicularity 0.15, secara otomatis kerataan (Flatness) permukaan itu ikut terkontrol dalam rentang 0.15! Kamu tidak perlu menumpuk simbol Flatness lagi di sisi yang sama.`,
+        layers: [`bp-layer-flatness`, `bp-layer-datums`, `bp-layer-perp`]
+      },
+      {
+        num: 5,
+        title: `Masukkan Dimensi Umum & Basic Dimension (Angka Berkotak)`,
+        desc: `Tambahkan ukuran biasa (seperti panjang total 76.20) yang mengikuti toleransi umum di pojok title block. Khusus untuk jarak ke sumbu lubang (10.16 dan 40.64), beri kotak persegi panjang di sekeliling angkanya (Basic Dimension).`,
+        tip: `Apa arti kotak di angka 10.16 dan 40.64? Kotak itu adalah pesan tegas: "Toleransi umum di pojok gambar TIDAK berlaku untuk ukuran ini! Toleransi khususnya ada di kotak GD&T!"`,
+        layers: [`bp-layer-flatness`, `bp-layer-datums`, `bp-layer-perp`, `bp-layer-dims`]
+      },
+      {
+        num: 6,
+        title: `Tempelkan Position Tolerance pada Sumbu Lubang — Selesai!`,
+        desc: `Terakhir, tempelkan kotak Position (Ø 0.25 | A | B | C) tepat di bawah ukuran diameter lubang. Karena menempel pada dimensi lubang, artinya yang dikontrol adalah posisi garis sumbu tengah (center axis) kedua lubang terhadap patokan A, B, dan C.`,
+        tip: `Selamat! Dengan menggabungkan ukuran umum dan kotak GD&T pada fitur kritis, gambar teknikmu sekarang sudah lengkap, jelas, dan siap diproduksi.`,
+        layers: [`bp-layer-flatness`, `bp-layer-datums`, `bp-layer-perp`, `bp-layer-dims`, `bp-layer-position`]
+      }
+    ];
+
+    const PLACEMENT_MODES = {
+      1: {
+        title: `Datum Menempel Langsung di Permukaan`,
+        badge: `TARGET: KULIT PERMUKAAN`,
+        desc: `Ketika segitiga Datum (A, B, C, atau D) diletakkan langsung di garis tepi bidang datar atau permukaan luar silinder, maka kulit fisik permukaan luar itulah yang dijadikan patokan pengukuran.`,
+        rule: `Ciri Visual: Segitiga Datum menempel di garis benda, tidak segaris dengan panah ukuran.`
+      },
+      2: {
+        title: `Datum Sejajar Garis Dimensi = Bidang Tengah (Center Plane)`,
+        badge: `TARGET: CENTER PLANE IMAJINER`,
+        desc: `Lihat posisi segitiga Datum A yang sejajar persis dengan panah ukuran ketebalan 40.0! Ini bukan menunjuk sisi atas atau bawah, melainkan menunjuk bidang tengah imajiner tepat di antara dua sisi tersebut.`,
+        rule: `Ciri Visual: Kaki segitiga Datum segaris lurus dengan garis ekstensi/panah dimensi.`
+      },
+      3: {
+        title: `Datum di Dimensi Silinder = Sumbu Tengah (Center Axis)`,
+        badge: `TARGET: SUMBU TENGAH SILINDER`,
+        desc: `Pada komponen bertingkat ini, Datum A ada di kulit permukaan atas, sedangkan Datum B dipasang sejajar dengan dimensi Ø 25.0. Artinya Datum B bukanlah kulit luar silinder, melainkan garis sumbu tengah (center axis) di pusat silinder!`,
+        rule: `Catatan: Menempelkan Datum di kotak GD&T yang terhubung dengan dimensi juga berarti menunjuk Center Axis.`
+      },
+      4: {
+        title: `Kotak GD&T di Dimensi = Mengontrol Sumbu Tengah`,
+        badge: `TARGET: SUMBU WAJIB 90° KE A`,
+        desc: `Kotak Perpendicularity (Ø 0.05 | A) ditempelkan tepat di bawah dimensi Ø 25.0. Artinya yang wajib tegak lurus 90° terhadap permukaan atas Datum A adalah sumbu tengah silinder tersebut dalam zona toleransi 0.05 mm.`,
+        rule: `Aturan Emas: Apa pun (Datum atau kotak GD&T) yang menempel pada dimensi fitur ukuran, selalu mengontrol Center Plane atau Center Axis!`
+      }
+    };
+
+    const SYMBOLS_DATA = [
+      {
+        id: `straightness`,
+        family: `form`,
+        familyLabel: `Form (Bentuk)`,
+        name: `Straightness`,
+        idName: `Kelurusan`,
+        abbr: `STR`,
+        datumReq: `none`,
+        datumLabel: `TIDAK BUTUH DATUM`,
+        desc: `Mengontrol kelurusan sebuah garis permukaan atau sumbu agar tidak bergelombang keluar dari batas dua garis lurus sejajar.`,
+        analogy: `Bayangkan menempelkan penggaris besi lurus ke tepi meja kayu: celah cahaya di bawah penggaris tidak boleh lebih lebar dari nilai toleransi.`,
+        glyph: `<line x1="8" y1="22" x2="36" y2="22" stroke="var(--outline)" stroke-width="3"/>`,
+        viz: `
+          <rect x="60" y="65" width="340" height="75" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <path d="M 60 65 Q 145 55 230 66 T 400 64" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+          <line x1="50" y1="53" x2="410" y2="53" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="50" y1="73" x2="410" y2="73" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="230" y="36" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: DUA GARIS LURUS SEJAJAR</text>
+          <text x="230" y="166" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Gelombang garis harus tetap berada di dalam dua garis putus merah</text>
+        `
+      },
+      {
+        id: `flatness`,
+        family: `form`,
+        familyLabel: `Form (Bentuk)`,
+        name: `Flatness`,
+        idName: `Kerataan`,
+        abbr: `FLT`,
+        datumReq: `none`,
+        datumLabel: `TIDAK BUTUH DATUM`,
+        desc: `Mengontrol kerataan seluruh permukaan datar agar semua puncak dan lembahnya berada di antara dua bidang datar sejajar. Praktisnya mirip Cylindricity, bedanya ini untuk bidang datar.`,
+        analogy: `Seperti menaruh kaca jendela di atas dua rel datar atas-bawah: seluruh permukaan kaca tidak boleh bergelombang menembus rel.`,
+        glyph: `<polygon points="10,29 17,15 35,15 28,29" fill="none" stroke="var(--outline)" stroke-width="2.6"/>`,
+        viz: `
+          <polygon points="75,85 155,55 385,55 305,85" fill="var(--primary-container)" fill-opacity="0.4" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4"/>
+          <polygon points="75,115 155,85 385,85 305,115" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M 85 100 Q 170 84 235 98 T 365 92" fill="none" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="230" y="36" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: DUA BIDANG DATAR SEJAJAR</text>
+          <text x="230" y="155" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Seluruh permukaan datar berada di antara dua bidang batas</text>
+        `
+      },
+      {
+        id: `circularity`,
+        family: `form`,
+        familyLabel: `Form (Bentuk)`,
+        name: `Circularity`,
+        idName: `Kebulatan`,
+        abbr: `CIR`,
+        datumReq: `none`,
+        datumLabel: `TIDAK BUTUH DATUM`,
+        desc: `Mengontrol kebulatan setiap irisan penampang melingkar (2D) agar profil lingkarannya tidak lonjong seperti telur. Mirip Straightness yang dilengkungkan menjadi lingkaran.`,
+        analogy: `Iris sebatang sosis tipis-tipis: setiap irisan harus masuk di antara dua cincin bulat sepusat yang jaraknya sangat sempit.`,
+        glyph: `<circle cx="22" cy="22" r="10" fill="none" stroke="var(--outline)" stroke-width="2.6"/>`,
+        viz: `
+          <circle cx="230" cy="95" r="56" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="230" cy="95" r="36" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M 230 47 C 260 44, 280 68, 276 95 C 274 125, 255 142, 230 140 C 202 142, 182 120, 184 95 C 185 68, 204 49, 230 47 Z" fill="none" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="230" y="25" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: DUA LINGKARAN SEPUSAT (2D)</text>
+          <text x="230" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Setiap irisan penampang wajib berada di antara dua lingkaran batas</text>
+        `
+      },
+      {
+        id: `cylindricity`,
+        family: `form`,
+        familyLabel: `Form (Bentuk)`,
+        name: `Cylindricity`,
+        idName: `Kesilinderan`,
+        abbr: `CYL`,
+        datumReq: `none`,
+        datumLabel: `TIDAK BUTUH DATUM`,
+        desc: `Mengontrol bentuk seluruh kulit silinder secara 3D (kebulatan + kelurusan + ketirusan sekaligus) agar seluruh permukaan berada di antara dua tabung sepusat.`,
+        analogy: `Bayangkan pipa besi masuk di antara dua selongsong pipa kaca tipis yang sepusat: seluruh kulit luarnya dari ujung ke ujung tidak boleh menyentuh dinding kaca.`,
+        glyph: `<circle cx="22" cy="22" r="7" fill="none" stroke="var(--outline)" stroke-width="2.4"/><line x1="10" y1="32" x2="21" y2="12" stroke="var(--outline)" stroke-width="2.4"/><line x1="23" y1="32" x2="34" y2="12" stroke="var(--outline)" stroke-width="2.4"/>`,
+        viz: `
+          <rect x="115" y="48" width="230" height="94" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <rect x="115" y="68" width="230" height="54" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M 115 58 Q 180 50 230 60 T 345 58 L 345 132 Q 280 124 230 134 T 115 132 Z" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--tertiary)" stroke-width="3"/>
+          <text x="230" y="30" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: DUA SILINDER SEPUSAT (3D)</text>
+          <text x="230" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Inilah simbol penyelamat pada Kasus 4 poros Ø 20 mm tadi!</text>
+        `
+      },
+      {
+        id: `profile_line`,
+        family: `profile`,
+        familyLabel: `Profile (Profil)`,
+        name: `Profile of a Line`,
+        idName: `Profil Garis`,
+        abbr: `PFL`,
+        datumReq: `optional`,
+        datumLabel: `DATUM OPSIONAL`,
+        desc: `Mengontrol kontur kurva pada satu irisan garis 2D di sepanjang permukaan melengkung. Umumnya tidak wajib pakai Datum, kecuali jika posisinya merujuk ke patokan lain.`,
+        analogy: `Seperti mencetak jalur rel kereta mini di atas papan: setiap titik sepanjang garis rel tidak boleh melenceng dari koridor kiri-kanan.`,
+        glyph: `<path d="M 10 27 A 12 12 0 0 1 34 27" fill="none" stroke="var(--outline)" stroke-width="2.8"/>`,
+        viz: `
+          <path d="M 75 118 Q 160 40 230 92 T 385 68" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M 75 138 Q 160 60 230 112 T 385 88" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M 75 128 Q 160 50 230 102 T 385 78" fill="none" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="230" y="28" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: KORIDOR KURVA 2D</text>
+          <text x="230" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Mengontrol bentuk lengkung pada setiap irisan garis penampang</text>
+        `
+      },
+      {
+        id: `profile_surface`,
+        family: `profile`,
+        familyLabel: `Profile (Profil)`,
+        name: `Profile of a Surface`,
+        idName: `Profil Permukaan`,
+        abbr: `PFS`,
+        datumReq: `optional`,
+        datumLabel: `DATUM OPSIONAL`,
+        desc: `Versi 3D dari profil garis: mengontrol seluruh kulit permukaan melengkung atau kontur kompleks agar berada di antara dua selimut permukaan batas.`,
+        analogy: `Seperti membungkus bodi kap mobil dengan dua lapisan plastik tipis (atas & bawah): bodi kap harus selalu berada di antara dua lapisan itu.`,
+        glyph: `<path d="M 10 28 A 12 12 0 0 1 34 28 Z" fill="none" stroke="var(--outline)" stroke-width="2.6"/>`,
+        viz: `
+          <path d="M 75 100 Q 165 45 250 85 T 385 65 L 365 115 Q 260 128 190 105 T 95 135 Z" fill="var(--primary-container)" fill-opacity="0.45" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M 85 118 Q 170 62 245 98 T 375 90" fill="none" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="230" y="28" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA: SELIMUT KONTUR 3D</text>
+          <text x="230" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Mengontrol kontur menyeluruh suatu permukaan secara 3D</text>
+        `
+      },
+      {
+        id: `parallelism`,
+        family: `orientation`,
+        familyLabel: `Orientation (Orientasi)`,
+        name: `Parallelism`,
+        idName: `Kesejajaran`,
+        abbr: `PAR`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Memastikan suatu permukaan atau sumbu sejajar (0°) terhadap Datum acuan dalam zona dua bidang sejajar.`,
+        analogy: `Seperti dua anak tangga atau dua rel kereta: jarak antara sisi atas dan sisi bawah harus selalu sama dari ujung kiri ke kanan.`,
+        glyph: `<line x1="12" y1="30" x2="22" y2="12" stroke="var(--outline)" stroke-width="2.8"/><line x1="22" y1="30" x2="32" y2="12" stroke="var(--outline)" stroke-width="2.8"/>`,
+        viz: `
+          <line x1="65" y1="138" x2="395" y2="138" stroke="var(--outline)" stroke-width="4"/>
+          <rect x="355" y="142" width="24" height="22" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="367" y="158" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">A</text>
+          <line x1="75" y1="58" x2="385" y2="58" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="75" y1="82" x2="385" y2="82" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="80" y1="74" x2="380" y2="66" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="230" y="34" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA SEJAJAR TERHADAP DATUM A</text>
+        `
+      },
+      {
+        id: `perpendicularity`,
+        family: `orientation`,
+        familyLabel: `Orientation (Orientasi)`,
+        name: `Perpendicularity`,
+        idName: `Ketegaklurusan`,
+        abbr: `PERP`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Memastikan permukaan atau sumbu membentuk sudut tepat 90° terhadap Datum acuan. Sekaligus otomatis mengontrol kerataan permukaan tersebut dalam nilai toleransi yang sama.`,
+        analogy: `Seperti menempelkan penggaris siku tukang ke lantai: dinding harus berdiri tegak lurus 90° terhadap lantai.`,
+        glyph: `<line x1="10" y1="30" x2="34" y2="30" stroke="var(--outline)" stroke-width="2.8"/><line x1="22" y1="30" x2="22" y2="12" stroke="var(--outline)" stroke-width="2.8"/>`,
+        viz: `
+          <line x1="70" y1="145" x2="390" y2="145" stroke="var(--outline)" stroke-width="4"/>
+          <rect x="350" y="149" width="24" height="22" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="362" y="165" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">A</text>
+          <line x1="215" y1="40" x2="215" y2="145" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="245" y1="40" x2="245" y2="145" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="224" y1="145" x2="236" y2="42" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <polyline points="230,128 250,128 250,145" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          <text x="230" y="25" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA TEGAK 90° TERHADAP DATUM A</text>
+        `
+      },
+      {
+        id: `angularity`,
+        family: `orientation`,
+        familyLabel: `Orientation (Orientasi)`,
+        name: `Angularity`,
+        idName: `Kesudutan`,
+        abbr: `ANG`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Mengontrol kemiringan permukaan atau sumbu pada sudut tertentu (selain 0° dan 90°) terhadap Datum acuan.`,
+        analogy: `Seperti menaruh papan seluncur dengan kemiringan 45° dari permukaan lantai: kamu wajib tahu lantainya (Datum) dulu baru bisa ukur sudutnya!`,
+        glyph: `<polyline points="32,30 11,30 29,12" fill="none" stroke="var(--outline)" stroke-width="2.8"/>`,
+        viz: `
+          <line x1="70" y1="145" x2="390" y2="145" stroke="var(--outline)" stroke-width="4"/>
+          <rect x="350" y="149" width="24" height="22" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="362" y="165" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">A</text>
+          <line x1="150" y1="145" x2="275" y2="45" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="185" y1="145" x2="310" y2="45" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="168" y1="145" x2="293" y2="45" stroke="var(--tertiary)" stroke-width="3.5"/>
+          <text x="125" y="110" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Sudut Acuan</text>
+          <text x="230" y="25" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA MIRING DI SUDUT TERTENTU KE DATUM A</text>
+        `
+      },
+      {
+        id: `position`,
+        family: `location`,
+        familyLabel: `Location (Lokasi)`,
+        name: `Position`,
+        idName: `Posisi`,
+        abbr: `POS`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Mengontrol lokasi titik pusat, sumbu lubang, atau bidang tengah fitur agar selalu tepat pada koordinat Basic Dimension terhadap Datum A, B, dan C.`,
+        analogy: `Seperti menaruh target panahan tepat di koordinat GPS dari dua sisi tembok ruangan: titik bor tidak boleh meleset keluar dari lingkaran target.`,
+        glyph: `<circle cx="22" cy="22" r="8" fill="none" stroke="var(--outline)" stroke-width="2.4"/><line x1="9" y1="22" x2="35" y2="22" stroke="var(--outline)" stroke-width="2.2"/><line x1="22" y1="9" x2="22" y2="35" stroke="var(--outline)" stroke-width="2.2"/>`,
+        viz: `
+          <rect x="115" y="45" width="230" height="105" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="230" cy="98" r="28" fill="var(--primary-container)" fill-opacity="0.5" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="190" y1="98" x2="270" y2="98" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="230" y1="58" x2="230" y2="138" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="236" cy="93" r="5" fill="var(--tertiary)"/>
+          <text x="230" y="25" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">ZONA TARGET POSISI SUMBU LUBANG</text>
+          <text x="230" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Titik biru (pusat lubang asli) harus berada di dalam zona target merah</text>
+        `
+      },
+      {
+        id: `concentricity`,
+        family: `location`,
+        familyLabel: `Location (Lokasi)`,
+        name: `Concentricity`,
+        idName: `Konsentrisitas`,
+        abbr: `CON`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Memastikan titik pusat (atau sumbu pusat) sebuah fitur melingkar berada tepat satu poros dengan sumbu Datum acuan (coaxiality).`,
+        analogy: `Seperti dua cincin target panah atau dua piringan donat bertingkat: titik pusat cincin kecil dan cincin besar harus sepusat.`,
+        glyph: `<circle cx="22" cy="22" r="10" fill="none" stroke="var(--outline)" stroke-width="2.4"/><circle cx="22" cy="22" r="5" fill="none" stroke="var(--outline)" stroke-width="2.4"/>`,
+        viz: `
+          <circle cx="230" cy="95" r="54" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="230" cy="95" r="14" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="230" cy="95" r="4" fill="var(--outline)"/>
+          <circle cx="235" cy="92" r="4" fill="var(--tertiary)"/>
+          <text x="230" y="25" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">KESAMAAN PUSAT SUMBU TERHADAP DATUM</text>
+          <text x="230" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Pusat lingkaran baru wajib masuk dalam zona titik pusat Datum</text>
+        `
+      },
+      {
+        id: `symmetry`,
+        family: `location`,
+        familyLabel: `Location (Lokasi)`,
+        name: `Symmetry`,
+        idName: `Kesimetrisan`,
+        abbr: `SYM`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Memastikan bidang tengah suatu fitur (seperti alur atau pasak) seimbang persis di tengah-tengah terhadap bidang tengah Datum acuan.`,
+        analogy: `Seperti melipat kertas jadi dua tepat di garis lipatan tengah: bagian kiri dan kanan alur harus seimbang persis terhadap garis tengah Datum.`,
+        glyph: `<line x1="9" y1="22" x2="35" y2="22" stroke="var(--outline)" stroke-width="2.8"/><line x1="14" y1="15" x2="30" y2="15" stroke="var(--outline)" stroke-width="2.4"/><line x1="14" y1="29" x2="30" y2="29" stroke="var(--outline)" stroke-width="2.4"/>`,
+        viz: `
+          <rect x="90" y="48" width="280" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="90" y="76" width="90" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="70" y1="96" x2="390" y2="96" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="70" y1="88" x2="390" y2="88" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="70" y1="104" x2="390" y2="104" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="230" y="28" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">KESEIMBANGAN BIDANG TENGAH KIRI-KANAN</text>
+          <text x="230" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12">Pusat alur seimbang terhadap bidang tengah Datum</text>
+        `
+      },
+      {
+        id: `circular_runout`,
+        family: `runout`,
+        familyLabel: `Runout (Putaran)`,
+        name: `Circular Runout`,
+        idName: `Runout Melingkar`,
+        abbr: `CR`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Mengontrol goyangan permukaan pada satu titik posisi saat komponen diputar 360° penuh mengelilingi sumbu Datum.`,
+        analogy: `Bayangkan memutar roda sepeda di bengkel lalu menempelkan ujung jarimu diam di satu titik pelek: jarum dial hanya boleh bergetar sedikit saat roda berputar 360°.`,
+        glyph: `<line x1="11" y1="32" x2="30" y2="12" stroke="var(--outline)" stroke-width="2.8"/><polygon points="32,10 21,13 29,21" fill="var(--outline)"/>`,
+        viz: `
+          <rect x="95" y="75" width="240" height="65" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="70" y1="108" x2="360" y2="108" stroke="var(--outline)" stroke-width="2" stroke-dasharray="8 4"/>
+          <!-- Rotating arc -->
+          <path d="M 375 88 A 22 22 0 1 1 375 128" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+          <polygon points="375,128 369,118 381,120" fill="var(--tertiary)"/>
+          <!-- Dial indicator arrow -->
+          <line x1="215" y1="35" x2="215" y2="75" stroke="var(--secondary)" stroke-width="3"/>
+          <polygon points="215,75 209,63 221,63" fill="var(--secondary)"/>
+          <text x="230" y="24" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">CEK GOYANGAN PER IRISAN SAAT DIPUTAR 360°</text>
+        `
+      },
+      {
+        id: `total_runout`,
+        family: `runout`,
+        familyLabel: `Runout (Putaran)`,
+        name: `Total Runout`,
+        idName: `Runout Total`,
+        abbr: `TR`,
+        datumReq: `required`,
+        datumLabel: `WAJIB DATUM`,
+        desc: `Mengontrol goyangan seluruh permukaan silinder dari ujung kiri ke ujung kanan secara bersamaan saat benda diputar 360° mengelilingi sumbu Datum.`,
+        analogy: `Masih di roda sepeda yang berputar 360°: kali ini jarimu tidak diam di satu titik, melainkan digeser menyusuri seluruh permukaan ban dari kiri ke kanan.`,
+        glyph: `<line x1="8" y1="32" x2="24" y2="14" stroke="var(--outline)" stroke-width="2.6"/><polygon points="26,11 16,14 23,21" fill="var(--outline)"/><line x1="17" y1="32" x2="33" y2="14" stroke="var(--outline)" stroke-width="2.6"/><polygon points="35,11 25,14 32,21" fill="var(--outline)"/><line x1="8" y1="32" x2="17" y2="32" stroke="var(--outline)" stroke-width="2.6"/>`,
+        viz: `
+          <rect x="95" y="75" width="240" height="65" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="70" y1="108" x2="360" y2="108" stroke="var(--outline)" stroke-width="2" stroke-dasharray="8 4"/>
+          <path d="M 375 88 A 22 22 0 1 1 375 128" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+          <polygon points="375,128 369,118 381,120" fill="var(--tertiary)"/>
+          <!-- Multiple dial arrows sliding across entire surface -->
+          <line x1="145" y1="38" x2="145" y2="75" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="215" y1="38" x2="215" y2="75" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="285" y1="38" x2="285" y2="75" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="145" y1="45" x2="285" y2="45" stroke="var(--secondary)" stroke-width="2.5"/>
+          <polygon points="145,75 140,65 150,65" fill="var(--secondary)"/>
+          <polygon points="215,75 210,65 220,65" fill="var(--secondary)"/>
+          <polygon points="285,75 280,65 290,65" fill="var(--secondary)"/>
+          <text x="230" y="24" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">CEK SELURUH PERMUKAAN SAAT DIPUTAR 360°</text>
+        `
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `1. Poros diukur Ø 20.0 mm dan lubang minimal Ø 20.1 mm. Kenapa 30% poros tetap gagal masuk?`,
+        options: [
+          `Karena lubang lupa diberi tanda Basic Dimension`,
+          `Karena porosnya melengkung sehingga diameter terluar-ke-terluar melebihi 20.1 mm`,
+          `Karena gambar 3D tidak diletakkan di sebelah pandangan 2D`
+        ],
+        correct: 1,
+        explanation: `Tepat sekali! Ukuran tiap potongan memang 20.0 mm, tapi penyimpangan bentuk (melengkung) membuat ukuran efektif luar-ke-luar membengkak lebih dari 20.1 mm. Solusinya adalah menambah Cylindricity.`
+      },
+      {
+        id: `q2`,
+        question: `2. Kelompok simbol GD&T manakah yang TIDAK membutuhkan Datum sama sekali?`,
+        options: [
+          `Form: Straightness, Flatness, Circularity, Cylindricity`,
+          `Orientation: Parallelism, Perpendicularity, Angularity`,
+          `Runout: Circular Runout dan Total Runout`
+        ],
+        correct: 0,
+        explanation: `Benar! Keempat simbol Form hanya menilai bentuk benda itu sendiri (lurus, rata, bulat, silinder), jadi tidak perlu dibandingkan dengan patokan Datum lain.`
+      },
+      {
+        id: `q3`,
+        question: `3. Di gambar teknik, angka jarak lubang [40.64] diberi kotak persegi panjang di sekelilingnya. Apa artinya?`,
+        options: [
+          `Dimensi tersebut boleh dibuat asal-asalan tanpa alat ukur`,
+          `Dimensi tersebut mengikuti toleransi umum di pojok title block`,
+          `Toleransi umum TIDAK berlaku; toleransinya ada di kotak GD&T (Position)`
+        ],
+        correct: 2,
+        explanation: `Jempol! Angka berkotak (Basic Dimension) memberitahu operator bahwa toleransi umum gambar tidak berlaku di situ, melainkan memakai toleransi di kotak GD&T Position.`
+      },
+      {
+        id: `q4`,
+        question: `4. Segitiga Datum B diletakkan segaris lurus dengan panah dimensi diameter Ø 25.0. Apa yang menjadi Datum B?`,
+        options: [
+          `Kulit permukaan luar silinder`,
+          `Sumbu tengah (Center Axis) silinder tersebut`,
+          `Permukaan meja inspeksi`
+        ],
+        correct: 1,
+        explanation: `Persis! Kapan pun segitiga Datum atau kotak GD&T ditempel sejajar dengan garis dimensi fitur, targetnya adalah Center Plane atau Center Axis imajiner, bukan kulit luarnya.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      activeCase: 1,
+      deviation: 0.00,
+      bpStep: 1,
+      placementMode: 1,
+      symbolFilter: `all`,
+      activeSymbolId: `straightness`,
+      quizAnswers: {}
+    };
+
+    // =========================================================================
+    // CASE SIMULATOR (PART 1)
+    // =========================================================================
+    function selectCase(caseNum) {
+      appState.activeCase = caseNum;
+      const data = CASE_DATA[caseNum];
+      if (!data) return;
+
+      appState.deviation = data.defaultDev;
+      const slider = document.getElementById(`slider-deviation`);
+      if (slider) slider.value = String(data.defaultDev);
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`btn-case-${i}`);
+        if (btn) {
+          btn.classList.toggle(`btn-active`, i === caseNum);
+        }
+      }
+
+      const titleEl = document.getElementById(`case-title`);
+      const descEl = document.getElementById(`case-desc`);
+      const lessonEl = document.getElementById(`case-lesson`);
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (lessonEl) lessonEl.innerHTML = `<strong>${data.lesson.split(`:`)[0]}:</strong>${data.lesson.slice(data.lesson.indexOf(`:`) + 1)}`;
+
+      renderCaseSimulation();
+      saveStateSafe();
+    }
+
+    function onDeviationSlide(val) {
+      appState.deviation = parseFloat(val) || 0;
+      renderCaseSimulation();
+      saveStateSafe();
+    }
+
+    function renderCaseSimulation() {
+      const c = appState.activeCase;
+      const dev = appState.deviation;
+      const data = CASE_DATA[c];
+      if (!data) return;
+
+      const valEl = document.getElementById(`val-deviation`);
+      if (valEl) valEl.textContent = `${dev.toFixed(2)} mm`;
+
+      const shaftMaxNum = 20.00;
+      const holeMinNum = c === 1 ? 20.00 : 20.10;
+      const effectiveOuter = shaftMaxNum + dev;
+      const clearance = holeMinNum - effectiveOuter;
+      const passes = c === 1 ? false : clearance >= 0.0001;
+
+      const statusBadge = document.getElementById(`case-status-badge`);
+      const statShaft = document.getElementById(`stat-shaft-max`);
+      const statHole = document.getElementById(`stat-hole-min`);
+      const statRate = document.getElementById(`stat-pass-rate`);
+
+      if (statShaft) statShaft.textContent = `${shaftMaxNum.toFixed(2)} mm`;
+      if (statHole) statHole.textContent = `${holeMinNum.toFixed(2)} mm`;
+
+      if (statusBadge && statRate) {
+        if (c === 1) {
+          statusBadge.textContent = `0% LOLOS RAKIT`;
+          statusBadge.className = `status-tag status-fail`;
+          statRate.textContent = `0 / 10 Masuk`;
+        } else if (passes) {
+          statusBadge.textContent = `100% LOLOS RAKIT`;
+          statusBadge.className = `status-tag status-pass`;
+          statRate.textContent = `10 / 10 Masuk`;
+        } else {
+          statusBadge.textContent = `GAGAL MASUK (MENTOK)`;
+          statusBadge.className = `status-tag status-fail`;
+          statRate.textContent = `7 / 10 (30% Reject)`;
+        }
+      }
+
+      // Update SVG texts
+      const holeDimText = document.getElementById(`hole-dim-text`);
+      const shaftLocalText = document.getElementById(`shaft-local-text`);
+      const shaftOuterText = document.getElementById(`shaft-outer-text`);
+      if (holeDimText) holeDimText.textContent = data.holeDimText;
+      if (shaftLocalText) shaftLocalText.textContent = data.shaftLocalText;
+      if (shaftOuterText) {
+        shaftOuterText.textContent = `Ukuran Efektif (Luar-ke-Luar): ${effectiveOuter.toFixed(2)} mm`;
+      }
+
+      // Visual bending & insertion offset in SVG
+      // Base shaft thickness: 112px (from y=109 to y=221 when hole is 130px wide y=100..230)
+      // Scale visual bend nicely: dev 0..0.16 -> bowpx 0..24
+      const bowPx = Math.round(dev * 165);
+      const topY = 109;
+      const botY = 221;
+      const envTop = topY - bowPx;
+      const envBot = botY + Math.round(bowPx * 0.25);
+
+      const envTopLine = document.getElementById(`env-top-line`);
+      const envBotLine = document.getElementById(`env-bot-line`);
+      if (envTopLine) {
+        envTopLine.setAttribute(`y1`, String(envTop));
+        envTopLine.setAttribute(`y2`, String(envTop));
+      }
+      if (envBotLine) {
+        envBotLine.setAttribute(`y1`, String(envBot));
+        envBotLine.setAttribute(`y2`, String(envBot));
+      }
+
+      // Slide shaft inside hole if passes, stop at mouth if blocked!
+      const startX = passes ? 145 : 65;
+      const endX = passes ? 425 : 352;
+      const midX = Math.round((startX + endX) / 2);
+
+      const shaftPath = document.getElementById(`shaft-body-path`);
+      if (shaftPath) {
+        const d = `M ${startX} ${topY} Q ${midX} ${topY - bowPx * 1.4} ${endX} ${topY} L ${endX} ${botY} Q ${midX} ${botY - bowPx * 1.4} ${startX} ${botY} Z`;
+        shaftPath.setAttribute(`d`, d);
+      }
+
+      const collBadge = document.getElementById(`sim-collision-badge`);
+      const collText = document.getElementById(`sim-collision-text`);
+      if (collBadge && collText) {
+        const rect = collBadge.querySelector(`rect`);
+        if (passes) {
+          if (rect) rect.setAttribute(`fill`, `var(--positive)`);
+          collText.textContent = `MASUK MULUS!`;
+          collBadge.setAttribute(`transform`, `translate(40, 0)`);
+        } else {
+          if (rect) rect.setAttribute(`fill`, `var(--error)`);
+          collText.textContent = c === 1 ? `TANPA CELAH!` : `MENTOK!`;
+          collBadge.setAttribute(`transform`, `translate(0, 0)`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // BLUEPRINT STEPPER (PART 2)
+    // =========================================================================
+    function setBlueprintStep(stepNum) {
+      appState.bpStep = Math.max(1, Math.min(6, stepNum));
+      const step = BLUEPRINT_STEPS[appState.bpStep - 1];
+      if (!step) return;
+
+      // Update buttons
+      for (let i = 1; i <= 6; i++) {
+        const b = document.getElementById(`step-btn-${i}`);
+        if (b) b.classList.toggle(`active`, i === appState.bpStep);
+      }
+
+      const prevBtn = document.getElementById(`bp-prev-btn`);
+      const nextBtn = document.getElementById(`bp-next-btn`);
+      if (prevBtn) prevBtn.disabled = appState.bpStep === 1;
+      if (nextBtn) nextBtn.disabled = appState.bpStep === 6;
+
+      // Update text
+      const tagEl = document.getElementById(`bp-step-tag`);
+      const kickerEl = document.getElementById(`bp-kicker`);
+      const titleEl = document.getElementById(`bp-title`);
+      const descEl = document.getElementById(`bp-desc`);
+      const tipEl = document.getElementById(`bp-tip`);
+
+      if (tagEl) tagEl.textContent = `LANGKAH ${step.num} / 6`;
+      if (kickerEl) kickerEl.textContent = `LANGKAH 0${step.num} DARI 06`;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (tipEl) tipEl.textContent = step.tip;
+
+      // Toggle SVG layers
+      const allLayers = [
+        `bp-layer-flatness`,
+        `bp-layer-datums`,
+        `bp-layer-perp`,
+        `bp-layer-dims`,
+        `bp-layer-position`
+      ];
+      allLayers.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = step.layers.includes(id) ? `inline` : `none`;
+        }
+      });
+
+      saveStateSafe();
+    }
+
+    function prevBlueprintStep() {
+      setBlueprintStep(appState.bpStep - 1);
+    }
+
+    function nextBlueprintStep() {
+      setBlueprintStep(appState.bpStep + 1);
+    }
+
+    // =========================================================================
+    // PLACEMENT MODE (PART 3)
+    // =========================================================================
+    function setPlacementMode(modeNum) {
+      appState.placementMode = modeNum;
+      const mode = PLACEMENT_MODES[modeNum];
+      if (!mode) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`place-btn-${i}`);
+        if (btn) btn.classList.toggle(`btn-active`, i === modeNum);
+
+        const g = document.getElementById(`pm-mode-${i}`);
+        if (g) g.style.display = i === modeNum ? `inline` : `none`;
+      }
+
+      const titleEl = document.getElementById(`place-title`);
+      const descEl = document.getElementById(`place-desc`);
+      const ruleEl = document.getElementById(`place-rule`);
+      const badgeEl = document.getElementById(`place-target-badge`);
+
+      if (titleEl) titleEl.textContent = mode.title;
+      if (descEl) descEl.textContent = mode.desc;
+      if (ruleEl) ruleEl.innerHTML = `<strong>${mode.rule.split(`:`)[0]}:</strong>${mode.rule.slice(mode.rule.indexOf(`:`) + 1)}`;
+      if (badgeEl) {
+        badgeEl.textContent = mode.badge;
+        badgeEl.className = modeNum === 1 ? `status-tag status-warn` : `status-tag status-blue`;
+      }
+
+      saveStateSafe();
+    }
+
+    // =========================================================================
+    // SYMBOL DICTIONARY (PART 4)
+    // =========================================================================
+    function filterSymbols(family) {
+      appState.symbolFilter = family;
+      const filterIds = [`all`, `form`, `profile`, `orientation`, `location`, `runout`];
+      filterIds.forEach((f) => {
+        const btn = document.getElementById(`flt-${f}`);
+        if (btn) btn.classList.toggle(`btn-active`, f === family);
+      });
+
+      const list = family === `all` ? SYMBOLS_DATA : SYMBOLS_DATA.filter((s) => s.family === family);
+      if (list.length > 0 && !list.some((s) => s.id === appState.activeSymbolId)) {
+        appState.activeSymbolId = list[0].id;
+      }
+      renderSymbolGrid();
+      selectSymbol(appState.activeSymbolId, false);
+      saveStateSafe();
+    }
+
+    function renderSymbolGrid() {
+      const grid = document.getElementById(`symbol-grid`);
+      if (!grid) return;
+      const list = appState.symbolFilter === `all`
+        ? SYMBOLS_DATA
+        : SYMBOLS_DATA.filter((s) => s.family === appState.symbolFilter);
+
+      grid.innerHTML = list.map((s) => {
+        const activeCls = s.id === appState.activeSymbolId ? `active` : ``;
+        const datumText = s.datumReq === `none` ? `Tanpa Datum` : (s.datumReq === `optional` ? `Datum Opsional` : `Wajib Datum`);
+        return `
+          <button type="button" class="symbol-card ${activeCls}" onclick="selectSymbol('${s.id}')">
+            <div class="symbol-glyph-box">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">${s.glyph}</svg>
+            </div>
+            <div>
+              <div class="symbol-name">${s.name}</div>
+              <div class="symbol-meta">${s.idName} · ${datumText}</div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectSymbol(symId, shouldSave = true) {
+      const sym = SYMBOLS_DATA.find((s) => s.id === symId);
+      if (!sym) return;
+      appState.activeSymbolId = symId;
+
+      renderSymbolGrid();
+
+      const famEl = document.getElementById(`insp-family`);
+      const badgeEl = document.getElementById(`insp-datum-badge`);
+      const glyphEl = document.getElementById(`insp-glyph-large`);
+      const nameEl = document.getElementById(`insp-name`);
+      const abbrEl = document.getElementById(`insp-abbr`);
+      const vizEl = document.getElementById(`svg-zone-viz`);
+      const descEl = document.getElementById(`insp-desc`);
+      const anaEl = document.getElementById(`insp-analogy`);
+
+      if (famEl) famEl.textContent = `KELUARGA: ${sym.familyLabel.toUpperCase()}`;
+      if (badgeEl) {
+        badgeEl.textContent = sym.datumLabel;
+        if (sym.datumReq === `none`) {
+          badgeEl.className = `status-tag status-pass`;
+        } else if (sym.datumReq === `optional`) {
+          badgeEl.className = `status-tag status-warn`;
+        } else {
+          badgeEl.className = `status-tag status-blue`;
+        }
+      }
+      if (glyphEl) {
+        glyphEl.innerHTML = `<svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true">${sym.glyph}</svg>`;
+      }
+      if (nameEl) nameEl.textContent = `${sym.name} (${sym.idName})`;
+      if (abbrEl) abbrEl.textContent = `SINGKATAN STANDAR: ${sym.abbr}`;
+      if (vizEl) vizEl.innerHTML = sym.viz;
+      if (descEl) descEl.textContent = sym.desc;
+      if (anaEl) anaEl.textContent = sym.analogy;
+
+      if (shouldSave) saveStateSafe();
+    }
+
+    // =========================================================================
+    // MINI QUIZ (PART 5)
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let score = 0;
+      container.innerHTML = QUIZ_DATA.map((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        if (isAnswered && chosen === q.correct) score++;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (idx === q.correct) cls += ` selected-correct`;
+            else if (idx === chosen) cls += ` selected-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+        }).join(``);
+
+        const feedbackHtml = isAnswered
+          ? `<div class="quiz-feedback"><strong>${chosen === q.correct ? `Benar!` : `Belum tepat.`}</strong> ${q.explanation}</div>`
+          : ``;
+
+        return `
+          <div class="quiz-card">
+            <h3 style="font-size: 1.15rem; line-height: 1.3;">${q.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const scoreEl = document.getElementById(`quiz-score-text`);
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length} Benar`;
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      saveStateSafe();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="check" aria-hidden="true"></i> Klik Sekali Lagi Untuk Reset`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      if (window.lucide) window.lucide.createIcons();
+      saveStateSafe();
+    }
+
+    // =========================================================================
+    // STATE PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    async function saveStateSafe() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if shim unavailable
+        }
+      }
+    }
+
+    function applyStateToUI() {
+      const savedDev = appState.deviation;
+      selectCase(appState.activeCase || 1);
+      if (typeof savedDev === `number`) {
+        appState.deviation = savedDev;
+      }
+      const slider = document.getElementById(`slider-deviation`);
+      if (slider) {
+        slider.value = String(appState.deviation);
+      }
+      renderCaseSimulation();
+      setBlueprintStep(appState.bpStep || 1);
+      setPlacementMode(appState.placementMode || 1);
+      filterSymbols(appState.symbolFilter || `all`);
+      selectSymbol(appState.activeSymbolId || `straightness`, false);
+      renderQuiz();
+    }
+
+    function initScrollReveals() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => obs.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Use default state
+        }
+      }
+
+      applyStateToUI();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

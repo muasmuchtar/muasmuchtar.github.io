@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Manajemen Sumber Daya Manusia Proyek — Panduan Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --sage-soft: color-mix(in srgb, var(--primary-container) 55%, var(--background));
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Shared tokens */
+      --positive: #175c48;
+      --warning: #855307;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.4rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); max-width: 18ch; }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); line-height: 1.2; }
+    .accent-word { color: var(--secondary); font-style: italic; }
+
+    p { margin: 0 0 var(--space-md); max-width: 64ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-primary);
+      background: var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .label-muted {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .north-star {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.15rem;
+      color: var(--primary);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      line-height: 1.5;
+    }
+
+    blockquote.teacher-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--space-md) var(--space-md) 0;
+      max-width: 56ch;
+    }
+
+    /* Buttons & Chips */
+    button, input, select, textarea { font-family: inherit; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border: var(--ink-border);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background: var(--error); border-color: var(--error); }
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-tertiary:hover { background: var(--surface-container-high); }
+    .btn-pill-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: 0.5rem var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-pill-tab:hover { background: var(--surface-container); }
+    .btn-pill-tab[aria-pressed="true"] {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    .chip {
+      display: inline-block;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* Quick Nav Jump Strip (in-flow, non-sticky) */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-xl);
+    }
+    .lesson-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lesson-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Moderne Title Block with Multiplied Orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+      border-bottom: var(--ink-border);
+      margin-top: var(--space-md);
+    }
+    .title-block > * { padding-inline-end: var(--orb-clearance); }
+
+    /* Moderne Leaf Cards */
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+    }
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .leaf-cream {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .leaf-sand {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Sections & Layout */
+    .section {
+      padding: var(--space-2xl) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .intro-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .teacher-note {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+    }
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Visual Illustration Frame */
+    .viz-frame {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .viz-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      line-height: 1.5;
+    }
+
+    /* 7 Benefits Asymmetric Grid */
+    .benefits-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .benefit-card {
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .benefit-card:hover { transform: translateY(-2px); }
+    .benefit-card.is-dimmed { opacity: 0.48; }
+    .benefit-num {
+      font-family: var(--font-headline);
+      font-size: 2.1rem;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .benefit-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .benefit-example {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .benefit-card.is-open .benefit-example { display: block; }
+
+    /* PIN CORE: Sticky Scrollytelling for 4 Core Processes */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps { padding: 14vh 0 20vh; }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+      padding: var(--space-md) 0;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.5;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .itto-mini {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+    }
+    .itto-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .itto-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .scrolly-board {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scrolly-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .scrolly-svg-box {
+      width: 100%;
+      min-height: 290px;
+    }
+    .scrolly-detail-bar {
+      background: var(--surface-container);
+      border-radius: var(--space-md);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+    }
+
+    /* Interactive Tools Lab */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .lab-panel.is-visible { display: block; }
+
+    /* Interactive RACI Matrix */
+    .table-scroll { overflow-x: auto; }
+    table.raci-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    table.raci-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+    table.raci-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    table.raci-table tr.row-warning {
+      background: var(--mustard-soft);
+    }
+    .raci-btn {
+      min-width: 52px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .raci-btn:hover { transform: scale(1.04); }
+    .raci-R { background: var(--primary); color: var(--on-primary); }
+    .raci-A { background: var(--secondary); color: var(--on-primary); }
+    .raci-C { background: var(--primary-container); color: var(--on-surface); }
+    .raci-I { background: var(--surface-container); color: var(--on-surface); }
+    .raci-status-ok { color: var(--positive); font-weight: 600; font-size: 0.875rem; }
+    .raci-status-warn { color: var(--error); font-weight: 600; font-size: 0.875rem; }
+
+    /* Secondary Tools 2-col */
+    .tools-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    /* Acquire / Develop / Manage Interactive Cards */
+    .technique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .tech-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--space-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* 10-Step Plan Checklist */
+    .plan-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .step-checklist {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .plan-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .plan-item.is-done {
+      background: var(--sage-soft);
+    }
+    .plan-checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: 2px;
+    }
+    .plan-checkbox {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .plan-step-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--secondary);
+      min-width: 2ch;
+    }
+    .plan-item-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .plan-tip {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover { background: var(--surface-container); }
+    .quiz-option.is-correct {
+      background: var(--primary-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--surface-container);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--space-md);
+      background: var(--surface-container);
+      font-size: 0.93rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: '+';
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: '−'; color: var(--secondary); }
+    details.faq-item p {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .footer-note {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG helpers */
+    svg.diagram { width: 100%; height: auto; display: block; }
+    .svg-label { font-family: var(--font-body); font-size: 12px; fill: var(--on-surface); font-weight: 500; }
+    .svg-label-bold { font-family: var(--font-body); font-size: 13px; fill: var(--on-surface); font-weight: 600; }
+    .svg-title { font-family: var(--font-headline); font-size: 18px; fill: var(--on-surface); }
+    .svg-sub { font-family: var(--font-body); font-size: 11px; fill: var(--on-surface-variant); }
+    .svg-on-dark { font-family: var(--font-body); font-size: 12px; fill: var(--on-primary); font-weight: 500; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .intro-split { grid-template-columns: 1fr; }
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic { height: auto; min-height: 52vh; position: sticky; top: 0; z-index: 2; }
+      .steps { padding: 4vh 0 8vh; }
+      .step { min-height: 54vh; }
+      .title-block > * { padding-inline-end: 0; }
+      .title-block { background-image: none; padding: var(--space-xl) 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .lab-panel { padding: var(--space-md); }
+      .itto-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER / TITLE BLOCK -->
+    <header class="title-block">
+      <span class="kicker">Kelas Terbuka · Manajemen SDM Proyek</span>
+      <h1>Memimpin Manusia di Balik <span class="accent-word">Proyek</span></h1>
+      <p class="north-star">
+        Panduan belajar interaktif untuk memahami konsep, 4 proses inti, rencana 10 langkah, dan alat praktis Manajemen Sumber Daya Manusia Proyek — langkah demi langkah bersama catatan pembimbing.
+      </p>
+    </header>
+
+    <!-- IN-FLOW LESSON JUMP BAR -->
+    <nav class="lesson-nav" aria-label="Navigasi Bab Pelajaran">
+      <a class="lesson-link" href="#bab-konsep">1. Konsep &amp; Anatomi Tim</a>
+      <a class="lesson-link" href="#bab-manfaat">2. 7 Manfaat Utama</a>
+      <a class="lesson-link" href="#bab-proses">3. Siklus 4 Proses (ITTO)</a>
+      <a class="lesson-link" href="#bab-alat">4. Bengkel Alat &amp; RACI</a>
+      <a class="lesson-link" href="#bab-rencana">5. Rencana 10 Langkah</a>
+      <a class="lesson-link" href="#bab-latihan">6. Uji Kasus &amp; FAQ</a>
+    </nav>
+
+    <!-- BAB 1: KONSEP DASAR & ANATOMI TIM -->
+    <section class="section" id="bab-konsep">
+      <div class="section-head">
+        <span class="label-muted">Bab 01 · Fondasi Berpikir</span>
+        <h2>Bagan proyek bisa sempurna di kertas, tetapi manusia yang menjalankannya</h2>
+      </div>
+
+      <div class="intro-split">
+        <div>
+          <p>
+            Selamat datang di kelas kita hari ini. Bayangkan Anda diminta memimpin pembangunan sebuah aplikasi layanan publik atau pabrik baru. Anggaran tersedia, jadwal sudah disusun rapi, dan perangkat lunak sudah dibeli. Namun, jika anggota tim tidak tahu siapa bertanggung jawab atas apa, konflik antarbagian dibiarkan berlarut, dan keahlian staf tidak sesuai tugas — proyek tetap akan tersendat.
+          </p>
+          <p>
+            Di sinilah <strong>Manajemen Sumber Daya Manusia Proyek (Project Human Resource Management)</strong> bekerja: ia menerapkan keterampilan serta prinsip manajemen proyek untuk mengelola manusia dan menyelaraskan arus pekerjaan agar tujuan akhir proyek benar-benar tercapai.
+          </p>
+          <blockquote class="teacher-quote">
+            “Manajer SDM Proyek tidak sekadar mengabsen kehadiran. Ia mengelola sumber daya, anggaran, linimasa, rekrutmen talenta, komunikasi lintas pemangku kepentingan, pelatihan, kekompakan tim, hingga rencana manajemen perubahan.”
+          </blockquote>
+          <p>
+            Sebelum melangkah lebih jauh, mari luruskan satu istilah penting yang sering tertukar di lapangan: perbedaan antara <strong>Tim Proyek</strong> (seluruh individu yang mengerjakan aktivitas proyek) dan <strong>Tim Manajemen Proyek</strong>.
+          </p>
+        </div>
+
+        <!-- ILUSTRASI SVG 1: ANATOMI TIM PROYEK VS TIM MANAJEMEN PROYEK -->
+        <div class="viz-frame">
+          <svg class="diagram" viewBox="0 0 420 340" role="img" aria-label="Diagram Venn memperlihatkan Tim Manajemen Proyek sebagai bagian inti di dalam Tim Proyek">
+            <rect x="0" y="0" width="420" height="340" rx="14" fill="var(--surface-container-low)"/>
+            <text x="20" y="30" class="svg-title">Anatomi Tim di Dalam Proyek</text>
+            <text x="20" y="48" class="svg-sub">Tim Manajemen Proyek adalah subhimpunan inti dari Tim Proyek</text>
+
+            <!-- Lingkaran Luar: Tim Proyek -->
+            <circle cx="210" cy="185" r="118" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="210" y="92" text-anchor="middle" class="svg-label-bold">TIM PROYEK (Seluruh Pelaksana)</text>
+            <text x="210" y="108" text-anchor="middle" class="svg-sub">Insinyur, Desainer, Analis, Vendor, Spesialis Teknis</text>
+
+            <!-- Lingkaran Dalam: Tim Manajemen Proyek -->
+            <circle cx="210" cy="214" r="76" fill="var(--tertiary)" fill-opacity="0.65" stroke="var(--outline)" stroke-width="2.5"/>
+            <text x="210" y="185" text-anchor="middle" class="svg-label-bold">TIM MANAJEMEN PROYEK</text>
+            <text x="210" y="202" text-anchor="middle" class="svg-sub">Tim Inti / Eksekutif / Kepemimpinan</text>
+
+            <!-- 5 Tanggung Jawab -->
+            <rect x="148" y="216" width="124" height="54" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="210" y="234" text-anchor="middle" class="svg-label">Inisiasi · Perencanaan</text>
+            <text x="210" y="249" text-anchor="middle" class="svg-label">Eksekusi · Pengendalian</text>
+            <text x="210" y="264" text-anchor="middle" class="svg-label">Penutupan Fase Proyek</text>
+          </svg>
+          <p class="viz-caption">
+            <strong>Catatan Guru:</strong> Anggota <em>Tim Manajemen Proyek</em> (sering disebut Tim Inti, Eksekutif, atau Kepemimpinan) wajib selaras dengan sasaran manajemen proyek karena merekalah yang memegang kendali inisiasi hingga penutupan setiap fase.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 2: 7 MANFAAT UTAMA -->
+    <section class="section" id="bab-manfaat">
+      <div class="section-head">
+        <span class="label-muted">Bab 02 · Nilai Strategis</span>
+        <h2>Tujuh hasil nyata saat SDM proyek dikelola secara terstruktur</h2>
+        <p>
+          Mengapa organisasi berinvestasi menyusun rencana SDM khusus untuk proyek? Klik salah satu kartu di bawah untuk melihat <strong>contoh nyata di lapangan</strong>, atau saring berdasarkan fokus dampaknya.
+        </p>
+      </div>
+
+      <div class="benefits-controls" role="group" aria-label="Saring fokus manfaat">
+        <button type="button" class="btn-pill-tab" data-filter="all" aria-pressed="true" onclick="filterBenefits('all')">Semua (7 Manfaat)</button>
+        <button type="button" class="btn-pill-tab" data-filter="operasional" aria-pressed="false" onclick="filterBenefits('operasional')">Fokus Kerja Harian Tim</button>
+        <button type="button" class="btn-pill-tab" data-filter="strategis" aria-pressed="false" onclick="filterBenefits('strategis')">Fokus Kontrol &amp; Strategi</button>
+      </div>
+
+      <div class="benefits-grid" id="benefitsGrid">
+        <button type="button" class="leaf benefit-card" data-cat="operasional" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">01</span>
+          <span class="benefit-title">Efisiensi Kerja</span>
+          <span>Pembagian peran yang tajam memangkas waktu yang terbuang untuk tugas berulang.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Alih-alih dua analis menulis laporan mingguan yang sama, satu orang fokus menyusun data sementara yang lain meninjau kualitasnya.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="operasional" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">02</span>
+          <span class="benefit-title">Komunikasi Lebih Jelas</span>
+          <span>Menghubungkan anggota tim maupun dua departemen berbeda dalam satu alur informasi yang ringkas.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Tim keuangan dan tim teknis tahu persis ke mana harus melapor ketika ada perubahan kebutuhan perangkat lunak.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="strategis" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">03</span>
+          <span class="benefit-title">Alokasi Sumber Daya Optimal</span>
+          <span>Memanfaatkan modal manusia dan anggaran proyek secara tepat guna tanpa pemborosan.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Tenaga ahli senior hanya dijadwalkan pada fase desain krusial, bukan terserap di pekerjaan administratif.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="operasional" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">04</span>
+          <span class="benefit-title">Akuntabilitas Meningkat</span>
+          <span>Setiap anggota tim mengetahui secara pasti apa yang diharapkan darinya sejak hari pertama.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Tidak ada lagi kalimat “saya kira bagian itu dikerjakan tim sebelah” saat tenggat waktu tiba.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="strategis" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">05</span>
+          <span class="benefit-title">Keselarasan Tujuan Bersama</span>
+          <span>Aktivitas individu diarahkan agar sejalan dengan sasaran bisnis dan target strategis organisasi.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Pengembang fitur tidak hanya mengejar kode rapi, tetapi memahami target pengurangan waktu layanan pelanggan.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="strategis" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">06</span>
+          <span class="benefit-title">Manajemen Risiko Lebih Dini</span>
+          <span>Risiko kekurangan keahlian atau kejenuhan staf terdeteksi sebelum mengganggu operasional.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Manajer proyek sudah menyiapkan cadangan spesialis jauh sebelum staf kunci memasuki masa cuti panjang.</span>
+        </button>
+
+        <button type="button" class="leaf benefit-card" data-cat="strategis" aria-expanded="false" onclick="toggleBenefit(this)">
+          <span class="benefit-num">07</span>
+          <span class="benefit-title">Pengukuran Kinerja Terukur</span>
+          <span>Menetapkan metrik dan linimasa spesifik agar evaluasi dan koreksi arah mudah dilakukan.</span>
+          <span class="label-muted">Ketuk untuk contoh lapangan</span>
+          <span class="benefit-example"><strong>Contoh Guru:</strong> Penilaian kinerja dilakukan berbasis pencapaian paket kerja bulanan, sehingga pembinaan bisa diberikan tepat waktu.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BAB 3: STICKY SCROLLYTELLING — 4 PROSES INTI (ITTO) -->
+    <section class="section" id="bab-proses">
+      <div class="section-head">
+        <span class="label-muted">Bab 03 · Peta Jalan Proses</span>
+        <h2>Empat proses inti dari perencanaan hingga memimpin eksekusi</h2>
+        <p>
+          Gulir ke bawah secara perlahan. Perhatikan papan diagram di sebelah kiri: ia akan berubah mengikuti setiap proses yang sedang kita bahas, lengkap dengan pola <strong>Input &rarr; Alat &amp; Teknik &rarr; Output</strong>.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="scrolly-board">
+            <div class="scrolly-board-head">
+              <div>
+                <div class="label-muted" id="scrollyPhaseTag">GAMBARAN SIKLUS</div>
+                <h3 id="scrollyBoardTitle">Siklus Hidup SDM Proyek</h3>
+              </div>
+              <span class="chip" id="scrollyStepChip">Langkah 1 / 5</span>
+            </div>
+
+            <div class="scrolly-svg-box">
+              <!-- PERSISTENT EVOLVING SVG: 4 CORE PROCESSES ECOSYSTEM -->
+              <svg class="diagram" id="processSvg" viewBox="0 0 520 300" role="img" aria-label="Diagram alur 4 proses Manajemen SDM Proyek: Plan, Acquire, Develop, Manage">
+                <rect x="0" y="0" width="520" height="300" rx="12" fill="var(--background)"/>
+
+                <!-- Connecting Flow Arrows -->
+                <path id="arrow-1-2" d="M 122 86 L 146 86" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+                <path id="arrow-2-3" d="M 248 86 L 272 86" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+                <path id="arrow-3-4" d="M 374 86 L 398 86" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+                <!-- Feedback loop from Manage back to Plan/Develop -->
+                <path id="arrow-loop" d="M 450 124 C 450 165, 70 165, 70 124" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowhead-orange)"/>
+                <text x="260" y="168" text-anchor="middle" class="svg-sub">Umpan Balik Perubahan &amp; Penyesuaian Tim</text>
+
+                <defs>
+                  <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="var(--outline)"/>
+                  </marker>
+                  <marker id="arrowhead-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="var(--secondary)"/>
+                  </marker>
+                </defs>
+
+                <!-- Node 1: Plan -->
+                <g id="node-p1">
+                  <rect x="18" y="48" width="104" height="74" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="70" y="72" text-anchor="middle" class="svg-label-bold">1. Plan HR</text>
+                  <text x="70" y="89" text-anchor="middle" class="svg-sub">Petakan peran</text>
+                  <text x="70" y="104" text-anchor="middle" class="svg-sub">&amp; jadwal staf</text>
+                </g>
+
+                <!-- Node 2: Acquire -->
+                <g id="node-p2">
+                  <rect x="146" y="48" width="102" height="74" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="197" y="72" text-anchor="middle" class="svg-label-bold">2. Acquire</text>
+                  <text x="197" y="89" text-anchor="middle" class="svg-sub">Pastikan tersedia</text>
+                  <text x="197" y="104" text-anchor="middle" class="svg-sub">&amp; bentuk tim</text>
+                </g>
+
+                <!-- Node 3: Develop -->
+                <g id="node-p3">
+                  <rect x="272" y="48" width="102" height="74" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="323" y="72" text-anchor="middle" class="svg-label-bold">3. Develop</text>
+                  <text x="323" y="89" text-anchor="middle" class="svg-sub">Tingkatkan skill</text>
+                  <text x="323" y="104" text-anchor="middle" class="svg-sub">&amp; kekompakan</text>
+                </g>
+
+                <!-- Node 4: Manage -->
+                <g id="node-p4">
+                  <rect x="398" y="48" width="104" height="74" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="450" y="72" text-anchor="middle" class="svg-label-bold">4. Manage</text>
+                  <text x="450" y="89" text-anchor="middle" class="svg-sub">Pantau kinerja</text>
+                  <text x="450" y="104" text-anchor="middle" class="svg-sub">&amp; kelola konflik</text>
+                </g>
+
+                <!-- Dynamic ITTO Strip inside SVG -->
+                <rect x="18" y="186" width="150" height="96" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="30" y="206" class="svg-label-bold" fill="var(--primary)">INPUT UTAMA</text>
+                <text x="30" y="226" class="svg-sub" id="svgIn1">Kebutuhan Aktivitas</text>
+                <text x="30" y="244" class="svg-sub" id="svgIn2">Faktor Lingkungan (EEF)</text>
+                <text x="30" y="262" class="svg-sub" id="svgIn3">Aset Proses (OPA)</text>
+
+                <rect x="185" y="186" width="150" height="96" rx="10" fill="var(--mustard-soft)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="197" y="206" class="svg-label-bold">ALAT &amp; TEKNIK</text>
+                <text x="197" y="226" class="svg-sub" id="svgTool1">Bagan &amp; Matriks Peran</text>
+                <text x="197" y="244" class="svg-sub" id="svgTool2">Negosiasi &amp; Tim Virtual</text>
+                <text x="197" y="262" class="svg-sub" id="svgTool3">Pelatihan &amp; Penilaian</text>
+
+                <rect x="352" y="186" width="150" height="96" rx="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="364" y="206" class="svg-label-bold">OUTPUT HASIL</text>
+                <text x="364" y="226" class="svg-sub" id="svgOut1">Rencana SDM Proyek</text>
+                <text x="364" y="244" class="svg-sub" id="svgOut2">Penugasan &amp; Kalender</text>
+                <text x="364" y="262" class="svg-sub" id="svgOut3">Penilaian &amp; Perubahan</text>
+              </svg>
+            </div>
+
+            <div class="scrolly-detail-bar" id="scrollyFocusNote">
+              <strong>Pesan Guru:</strong> Keempat proses ini bukan pekerjaan sekali jadi; jika proyek berubah di tengah jalan, proses keempat memberi sinyal pembaruan kembali ke rencana awal.
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrollySteps">
+          <!-- Step 0: Overview -->
+          <div class="step is-active" data-step="0">
+            <div class="step-card">
+              <div class="step-badge">
+                <span class="chip">Gambaran Besar</span>
+                <span class="label-muted">Mengapa Berurutan?</span>
+              </div>
+              <h3>Empat Proses yang Saling Mengunci</h3>
+              <p>
+                Sebelum merekrut orang, Anda harus tahu peran apa yang kosong (<strong>Plan</strong>). Setelah tahu perannya, barulah Anda mencari dan mengonfirmasi ketersediaan orangnya (<strong>Acquire</strong>). Begitu tim berkumpul, mereka belum otomatis kompak — Anda perlu melatih dan membangun kepercayaan (<strong>Develop</strong>), lalu terus mendampingi serta menyelesaikan hambatan selama proyek berjalan (<strong>Manage</strong>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 1: Plan HR -->
+          <div class="step" data-step="1">
+            <div class="step-card">
+              <div class="step-badge">
+                <span class="chip">Proses 1</span>
+                <span class="label-muted">Merancang Cetak Biru Tim</span>
+              </div>
+              <h3>Plan Human Resource Management</h3>
+              <p>
+                Di langkah pertama, manajer proyek mengidentifikasi anggota tim yang dibutuhkan, menetapkan peran dan tanggung jawab, memetakan hubungan pelaporan, serta menyusun <em>Staffing Management Plan</em> — termasuk jadwal kapan staf masuk dan kapan mereka dilepas kembali setelah tugas selesai.
+              </p>
+              <div class="itto-mini">
+                <div class="itto-row"><span class="itto-tag">Inputs</span><span>Activity Resource Requirements, Enterprise Environmental Factors (EEF), Organizational Process Assets (OPA).</span></div>
+                <div class="itto-row"><span class="itto-tag">Tools</span><span>Bagan Organisasi &amp; Deskripsi Posisi, Networking, Teori Organisasi, Rapat Perencanaan.</span></div>
+                <div class="itto-row"><span class="itto-tag">Outputs</span><span>Rencana Manajemen SDM (Peran &amp; Tanggung Jawab, Bagan Organisasi Proyek, Staffing Management Plan).</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Acquire Project Team -->
+          <div class="step" data-step="2">
+            <div class="step-card">
+              <div class="step-badge">
+                <span class="chip">Proses 2</span>
+                <span class="label-muted">Memastikan Kehadiran Talenta</span>
+              </div>
+              <h3>Acquire Project Team</h3>
+              <p>
+                Rencana di atas kertas tidak akan bergerak sampai orang-orangnya benar-benar tersedia. Proses ini mengonfirmasi ketersediaan SDM dan mengamankan tim yang dibutuhkan tepat waktu melalui penugasan awal, negosiasi lintas divisi atau vendor, perekrutan eksternal, maupun pembentukan tim virtual.
+              </p>
+              <div class="itto-mini">
+                <div class="itto-row"><span class="itto-tag">Inputs</span><span>Rencana Manajemen SDM, Enterprise Environmental Factors (EEF), Organizational Process Assets (OPA).</span></div>
+                <div class="itto-row"><span class="itto-tag">Tools</span><span>Pre-assignment (Penugasan Awal), Negotiation (Negosiasi), Acquisition (Akuisisi), Virtual Teams.</span></div>
+                <div class="itto-row"><span class="itto-tag">Outputs</span><span>Project Staff Assignments, Resource Calendars (jadwal ketersediaan), Pembaruan PM Plan.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Develop Project Team -->
+          <div class="step" data-step="3">
+            <div class="step-card">
+              <div class="step-badge">
+                <span class="chip">Proses 3</span>
+                <span class="label-muted">Membentuk Kekompakan &amp; Kapabilitas</span>
+              </div>
+              <h3>Develop Project Team</h3>
+              <p>
+                Sekumpulan individu berbakat belum tentu menjadi tim yang hebat. Proses ketiga berfokus meningkatkan kompetensi, interaksi antaranggota, dan suasana kerja bersama — sehingga motivasi naik, kerja tim menguat, dan angka keluar-masuk staf (<em>turnover</em>) menurun drastis.
+              </p>
+              <div class="itto-mini">
+                <div class="itto-row"><span class="itto-tag">Inputs</span><span>Rencana Manajemen SDM, Project Staff Assignments, Resource Calendars (siapa bekerja dan kapan).</span></div>
+                <div class="itto-row"><span class="itto-tag">Tools</span><span>Interpersonal Skills, Training, Team-building Activities, Ground Rules, Colocation, Recognition &amp; Rewards.</span></div>
+                <div class="itto-row"><span class="itto-tag">Outputs</span><span>Team Performance Assessment (Evaluasi Kinerja Tim) dan Pembaruan EEF.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Manage Project Team -->
+          <div class="step" data-step="4">
+            <div class="step-card">
+              <div class="step-badge">
+                <span class="chip">Proses 4</span>
+                <span class="label-muted">Memimpin Eksekusi &amp; Perubahan</span>
+              </div>
+              <h3>Manage Project Team</h3>
+              <p>
+                Selama proyek berlangsung, dinamika manusia selalu bergerak. Manajer proyek memantau kinerja tiap individu, memberi umpan balik konstruktif, menyelesaikan isu serta konflik secara sehat, dan mengelola penyesuaian struktur tim ketika muncul permintaan perubahan (<em>Change Request</em>).
+              </p>
+              <div class="itto-mini">
+                <div class="itto-row"><span class="itto-tag">Inputs</span><span>HR Plan, Staff Assignments, Team Performance Assessments, Issue Log, Work Performance Reports, OPA.</span></div>
+                <div class="itto-row"><span class="itto-tag">Tools</span><span>Observation &amp; Conversation, Project Performance Appraisals, Conflict Management, Interpersonal Skills.</span></div>
+                <div class="itto-row"><span class="itto-tag">Outputs</span><span>Change Requests, Pembaruan PM Plan, Dokumen Proyek, EEF, serta OPA.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 4: BENGKEL ALAT & TEKNIK INTERAKTIF -->
+    <section class="section" id="bab-alat">
+      <div class="section-head">
+        <span class="label-muted">Bab 04 · Praktik Langsung di Kelas</span>
+        <h2>Bengkel alat &amp; teknik: mencoba sendiri perkakas manajer proyek</h2>
+        <p>
+          Teori menjadi mudah diingat ketika Anda melihat cara kerjanya. Pilih salah satu modul bengkel di bawah ini untuk membedah alat-alat utama dari keempat proses tadi.
+        </p>
+      </div>
+
+      <div class="lab-tabs" role="group" aria-label="Pilih Modul Alat">
+        <button type="button" class="btn-pill-tab" data-lab="lab-plan" aria-pressed="true" onclick="switchLab('lab-plan', this)">1. Alat Perencanaan (Bagan, RACI, Teks)</button>
+        <button type="button" class="btn-pill-tab" data-lab="lab-acquire" aria-pressed="false" onclick="switchLab('lab-acquire', this)">2. Alat Akuisisi &amp; Tim Virtual</button>
+        <button type="button" class="btn-pill-tab" data-lab="lab-develop" aria-pressed="false" onclick="switchLab('lab-develop', this)">3. Alat Pengembangan &amp; Pengelolaan Tim</button>
+      </div>
+
+      <!-- LAB PANEL 1: PLAN HR TOOLS -->
+      <div class="lab-panel is-visible" id="lab-plan">
+        <h3>Tiga Format Dokumentasi Peran &amp; Simulasi Matriks RACI</h3>
+        <p>
+          Saat menyusun <em>Plan Human Resource Management</em>, ada tiga format untuk mendokumentasikan peran dan tanggung jawab tim. Pilih formatnya di bawah untuk melihat ilustrasi dan menguji langsung aturan emas Matriks Tanggung Jawab.
+        </p>
+
+        <div class="lab-tabs" role="group" aria-label="Pilih Format Dokumentasi Peran">
+          <button type="button" class="btn-pill-tab" data-format="fmt-ram" aria-pressed="true" onclick="switchFormat('fmt-ram', this)">Matriks Tanggung Jawab (RACI)</button>
+          <button type="button" class="btn-pill-tab" data-format="fmt-org" aria-pressed="false" onclick="switchFormat('fmt-org', this)">Bagan Organisasi Hierarkis</button>
+          <button type="button" class="btn-pill-tab" data-format="fmt-txt" aria-pressed="false" onclick="switchFormat('fmt-txt', this)">Deskripsi Peran Berbasis Teks</button>
+        </div>
+
+        <!-- Format A: Interactive RACI Matrix -->
+        <div id="fmt-ram">
+          <div class="teacher-note" style="margin-bottom: var(--space-md);">
+            <div class="teacher-badge">Aturan Emas Matriks Tanggung Jawab (RAM / RACI)</div>
+            <p>
+              Matriks ini menghubungkan <strong>paket pekerjaan</strong> dengan <strong>anggota tim</strong>. Coba klik tombol huruf di tabel di bawah untuk mengganti peran antara <strong>R</strong> (<em>Responsible</em> / Pelaksana), <strong>A</strong> (<em>Accountable</em> / Penanggung Jawab Tunggal), <strong>C</strong> (<em>Consulted</em> / Dimintai Pendapat), dan <strong>I</strong> (<em>Informed</em> / Diberi Kabar).
+            </p>
+            <p>
+              <strong>Perhatikan baik-baik:</strong> Setiap baris tugas <em>harus</em> memiliki <strong>tepat satu huruf A</strong> agar tidak ada kebingungan siapa pemegang akuntabilitas akhir!
+            </p>
+          </div>
+
+          <div class="table-scroll">
+            <table class="raci-table" aria-label="Simulasi Matriks RACI Proyek">
+              <thead>
+                <tr>
+                  <th>Paket Pekerjaan</th>
+                  <th>Manajer Proyek</th>
+                  <th>Analis Sistem</th>
+                  <th>Insinyur Utama</th>
+                  <th>Penguji (QA)</th>
+                  <th>Pemeriksaan Guru</th>
+                </tr>
+              </thead>
+              <tbody id="raciBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Format B: Hierarchical Org Chart SVG -->
+        <div id="fmt-org" style="display: none;">
+          <div class="viz-frame">
+            <svg class="diagram" viewBox="0 0 640 280" role="img" aria-label="Bagan Organisasi Hierarkis Proyek menunjukkan rantai komando">
+              <rect x="0" y="0" width="640" height="280" rx="12" fill="var(--background)"/>
+              <!-- Connectors -->
+              <line x1="320" y1="58" x2="320" y2="90" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="320" y1="138" x2="320" y2="165" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="120" y1="165" x2="520" y2="165" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="120" y1="165" x2="120" y2="190" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="320" y1="165" x2="320" y2="190" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="520" y1="165" x2="520" y2="190" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Level 1 -->
+              <rect x="220" y="16" width="200" height="42" rx="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="320" y="42" text-anchor="middle" class="svg-label-bold">Sponsor Proyek</text>
+
+              <!-- Level 2 -->
+              <rect x="200" y="90" width="240" height="48" rx="12" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="320" y="113" text-anchor="middle" class="svg-on-dark">Manajer Proyek (Core Lead)</text>
+              <text x="320" y="129" text-anchor="middle" class="svg-on-dark" style="font-size: 10px;">Pelaporan Langsung &amp; Koordinasi</text>
+
+              <!-- Level 3 -->
+              <rect x="35" y="190" width="170" height="64" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="120" y="216" text-anchor="middle" class="svg-label-bold">Pemimpin Teknis</text>
+              <text x="120" y="236" text-anchor="middle" class="svg-sub">Tim Pengembang &amp; Arsitek</text>
+
+              <rect x="235" y="190" width="170" height="64" rx="12" fill="var(--mustard-soft)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="320" y="216" text-anchor="middle" class="svg-label-bold">Koordinator Desain</text>
+              <text x="320" y="236" text-anchor="middle" class="svg-sub">Riset Pengguna &amp; Prototipe</text>
+
+              <rect x="435" y="190" width="170" height="64" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="520" y="216" text-anchor="middle" class="svg-label-bold">Penjamin Kualitas</text>
+              <text x="520" y="236" text-anchor="middle" class="svg-sub">Pengujian &amp; Kepatuhan</text>
+            </svg>
+            <p class="viz-caption">
+              <strong>Kapan dipakai?</strong> Gunakan Bagan Organisasi Hierarkis ketika Anda ingin memperjelas hubungan pelaporan vertikal dan rantai komando dari atas ke bawah dalam struktur proyek.
+            </p>
+          </div>
+        </div>
+
+        <!-- Format C: Text-oriented Role Description -->
+        <div id="fmt-txt" style="display: none;">
+          <div class="leaf-cream">
+            <span class="chip">Contoh Template Deskripsi Peran</span>
+            <h3 style="margin-top: var(--space-sm);">Posisi: Pemimpin Teknis Proyek (Lead Engineer)</h3>
+            <div class="tools-two-col" style="margin-top: var(--space-md);">
+              <div>
+                <div class="label-muted">Tanggung Jawab</div>
+                <p>Merancang arsitektur teknis, membimbing tim pengembang, serta memastikan setiap paket pekerjaan teknis memenuhi standar mutu.</p>
+              </div>
+              <div>
+                <div class="label-muted">Wewenang</div>
+                <p>Menyetujui perubahan rancangan teknis tingkat modul dan mengesahkan kesiapan sistem sebelum tahap uji coba pengguna.</p>
+              </div>
+              <div>
+                <div class="label-muted">Kompetensi</div>
+                <p>Kepemimpinan teknis lintas fungsi, penyelesaian masalah arsitektur, serta komunikasi yang jernih dengan tim non-teknis.</p>
+              </div>
+              <div>
+                <div class="label-muted">Kualifikasi</div>
+                <p>Pengalaman minimal 5 tahun membangun sistem skala menengah dan sertifikasi manajemen atau rekayasa perangkat lunak terkait.</p>
+              </div>
+            </div>
+            <p class="viz-caption">
+              <strong>Tip Guru:</strong> Dokumen berbasis teks ini bisa Anda simpan sebagai templat berharga di <em>Organizational Process Assets (OPA)</em> untuk proyek-proyek masa depan!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Supporting Tools of Process 1 -->
+        <div class="tools-two-col">
+          <div class="leaf-sand">
+            <div class="label-muted">Alat Pendukung · Proses 1</div>
+            <h3>Networking (Jejaring)</h3>
+            <p>
+              Interaksi formal maupun informal di awal proyek — seperti korespondensi proaktif, makan siang bisnis, percakapan santai di acara kantor, konferensi dagang, hingga simposium — sangat efektif memahami faktor politis dan ketersediaan talenta.
+            </p>
+          </div>
+          <div class="leaf-cream">
+            <div class="label-muted">Alat Pendukung · Proses 1</div>
+            <h3>Teori Organisasi &amp; Rapat</h3>
+            <p>
+              <strong>Teori Organisasi</strong> membantu memahami perilaku sosiologis individu, tim, dan unit organisasi. Semuanya lalu disatukan dalam <strong>Rapat Perencanaan</strong> agar tim manajemen mencapai konsensus bulat atas Rencana SDM Proyek.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB PANEL 2: ACQUIRE PROJECT TEAM -->
+      <div class="lab-panel" id="lab-acquire">
+        <h3>4 Cara Memperoleh Tim &amp; Jembatan Kolaborasi Tim Virtual</h3>
+        <p>
+          Setelah rencana peran terbentuk, bagaimana cara mendatangkan orang-orangnya? Seorang manajer proyek yang cakap menggabungkan empat teknik akuisisi berikut sesuai situasi organisasi.
+        </p>
+
+        <div class="technique-grid">
+          <div class="tech-card">
+            <span class="chip">1. Pre-assignment</span>
+            <p><strong>Penugasan Awal.</strong> Anggota tim sudah dikunci sebelum proyek berjalan — misalnya karena nama mereka tercantum dalam proposal penawaran kompetitif, keahlian langka yang mutlak diperlukan, atau sudah tertulis di <em>Project Charter</em>.</p>
+          </div>
+          <div class="tech-card">
+            <span class="chip">2. Negotiation</span>
+            <p><strong>Negosiasi.</strong> Berunding dengan manajer fungsional agar melepas staf kompeten tepat waktu, bernegosiasi dengan tim proyek lain untuk membagi spesialis langka, atau berunding dengan vendor dan kontraktor luar.</p>
+          </div>
+          <div class="tech-card">
+            <span class="chip">3. Acquisition</span>
+            <p><strong>Akuisisi Eksternal.</strong> Ketika tenaga ahli tidak tersedia di dalam organisasi, layanan dapat diperoleh dari luar dengan merekrut konsultan individu atau mensubkontrakkan paket pekerjaan ke mitra lain.</p>
+          </div>
+          <div class="tech-card">
+            <span class="chip">4. Virtual Teams</span>
+            <p><strong>Tim Virtual.</strong> Kelompok dengan tujuan bersama yang menuntaskan tugas tanpa sering bertemu tatap muka, mengandalkan email, konferensi audio/video, rapat web, dan media sosial.</p>
+          </div>
+        </div>
+
+        <!-- SVG ILLUSTRATION: VIRTUAL TEAMS BRIDGE -->
+        <div class="viz-frame" style="margin-top: var(--space-xl);">
+          <svg class="diagram" viewBox="0 0 680 250" role="img" aria-label="Ilustrasi 5 keunggulan Tim Virtual yang dihubungkan teknologi komunikasi">
+            <rect x="0" y="0" width="680" height="250" rx="12" fill="var(--background)"/>
+            <text x="24" y="32" class="svg-title">Mengapa Model Tim Virtual Membuka Peluang Baru?</text>
+            <text x="24" y="50" class="svg-sub">Menghubungkan talenta terpisah lewat email, rapat web, audio, dan konferensi video</text>
+
+            <!-- Central Hub -->
+            <rect x="235" y="76" width="210" height="58" rx="29" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="340" y="102" text-anchor="middle" class="svg-on-dark">Hub Komunikasi Digital</text>
+            <text x="340" y="120" text-anchor="middle" class="svg-on-dark" style="font-size: 10px;">Video · Audio · Web Meeting · Email</text>
+
+            <!-- 5 Benefits around hub -->
+            <line x1="235" y1="105" x2="175" y2="105" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="445" y1="105" x2="505" y2="105" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="280" y1="134" x2="155" y2="176" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="340" y1="134" x2="340" y2="176" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="400" y1="134" x2="525" y2="176" stroke="var(--outline)" stroke-width="2"/>
+
+            <rect x="20" y="76" width="155" height="56" rx="12" fill="var(--mustard-soft)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="97" y="100" text-anchor="middle" class="svg-label-bold">Lintas Wilayah</text>
+            <text x="97" y="118" text-anchor="middle" class="svg-sub">Karyawan di kota berbeda</text>
+
+            <rect x="505" y="76" width="155" height="56" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="582" y="100" text-anchor="middle" class="svg-label-bold">Kerja dari Rumah</text>
+            <text x="582" y="118" text-anchor="middle" class="svg-sub">Fleksibilitas home office</text>
+
+            <rect x="55" y="176" width="180" height="56" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="145" y="200" text-anchor="middle" class="svg-label-bold">Beda Shift &amp; Jam</text>
+            <text x="145" y="218" text-anchor="middle" class="svg-sub">Kolaborasi lintas zona waktu</text>
+
+            <rect x="252" y="176" width="176" height="56" rx="12" fill="var(--mustard-soft)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="340" y="200" text-anchor="middle" class="svg-label-bold">Inklusif &amp; Setara</text>
+            <text x="340" y="218" text-anchor="middle" class="svg-sub">Disabilitas mobilitas tetap aktif</text>
+
+            <rect x="445" y="176" width="195" height="56" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="542" y="200" text-anchor="middle" class="svg-label-bold">Hemat Biaya Perjalanan</text>
+            <text x="542" y="218" text-anchor="middle" class="svg-sub">Proyek tetap jalan tanpa travel mahal</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- LAB PANEL 3: DEVELOP & MANAGE TEAM -->
+      <div class="lab-panel" id="lab-develop">
+        <h3>Mengembangkan Kapabilitas &amp; Mengelola Dinamika Tim</h3>
+        <p>
+          Mendapatkan tim baru setengah perjalanan. Berikut peta alat untuk membangun kompetensi (<strong>Proses 3</strong>) dan memimpin kinerja harian serta konflik (<strong>Proses 4</strong>).
+        </p>
+
+        <div class="tools-two-col">
+          <div class="leaf">
+            <div class="label-muted">Proses 3 · Develop Project Team</div>
+            <h3>6 Pilar Penguat Tim</h3>
+            <ul style="padding-left: 1.2rem; margin: var(--space-sm) 0;">
+              <li><strong>Interpersonal Skills:</strong> Empati, pengaruh, kreativitas, dan fasilitasi kelompok.</li>
+              <li><strong>Training:</strong> Pelatihan formal maupun on-the-job untuk menutup celah keahlian.</li>
+              <li><strong>Team-building Activities:</strong> Aktivitas membangun rasa saling percaya dan komunikasi terbuka.</li>
+              <li><strong>Ground Rules:</strong> Aturan dasar bersama mengenai perilaku yang diterima di dalam tim.</li>
+              <li><strong>Colocation:</strong> Menempatkan anggota aktif di satu ruangan kerja (<em>war room</em>) agar koordinasi kilat.</li>
+              <li><strong>Recognition and Rewards:</strong> Pengakuan dan penghargaan yang adil bagi kinerja unggul.</li>
+            </ul>
+            <p class="viz-caption" style="color: var(--on-surface);">
+              <strong>Hasil Akhir:</strong> Kerja tim membaik, keahlian meningkat, motivasi tinggi, <em>turnover</em> menurun, dan kinerja proyek melonjak.
+            </p>
+          </div>
+
+          <div class="leaf">
+            <div class="label-muted">Proses 4 · Manage Project Team</div>
+            <h3>4 Perkakas Kepemimpinan Harian</h3>
+            <ul style="padding-left: 1.2rem; margin: var(--space-sm) 0;">
+              <li><strong>Observation and Conversation:</strong> Mengamati pekerjaan langsung dan berdialog rutin agar menangkap kendala sebelum membesar.</li>
+              <li><strong>Project Performance Appraisals:</strong> Evaluasi terstruktur untuk memberi umpan balik jelas, membahas pencapaian, dan merencanakan pengembangan.</li>
+              <li><strong>Conflict Management:</strong> Mengelola perbedaan pendapat secara konstruktif sehingga melahirkan solusi, bukan perpecahan.</li>
+              <li><strong>Interpersonal Skills:</strong> Menyeimbangkan ketegasan kepemimpinan dengan komunikasi persuasif dan negosiasi sehat.</li>
+            </ul>
+            <p class="viz-caption" style="color: var(--on-surface);">
+              <strong>Output Penting:</strong> Keluarnya <em>Change Requests</em> (misalnya pergantian staf atau penambahan pelatihan) serta pembaruan dokumen dan aset proses organisasi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 5: RENCANA AKSI 10 LANGKAH (INTERACTIVE CHECKLIST WITH STATE PERSISTENCE) -->
+    <section class="section" id="bab-rencana">
+      <div class="section-head">
+        <span class="label-muted">Bab 05 · Cetak Biru Rencana SDM Proyek</span>
+        <h2>Sepuluh langkah menyusun Rencana Manajemen SDM Proyek</h2>
+        <p>
+          Sekarang bayangkan Anda sedang menyusun Rencana Manajemen SDM untuk proyek Anda sendiri. Centang setiap langkah di bawah ini untuk melacak kesiapan rencana Anda — progres Anda akan tersimpan otomatis.
+        </p>
+      </div>
+
+      <div class="plan-header-row">
+        <div>
+          <span class="chip" id="planProgressChip">0 dari 10 langkah selesai</span>
+        </div>
+        <button type="button" class="btn btn-tertiary" id="resetPlanBtn" onclick="resetPlanChecklist(this)">Atur Ulang Daftar</button>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="planProgressBarWrap">
+        <div class="progress-fill" id="planProgressFill"></div>
+      </div>
+
+      <div class="step-checklist" id="planChecklist"></div>
+    </section>
+
+    <!-- BAB 6: UJI PEMAHAMAN & FAQ -->
+    <section class="section" id="bab-latihan">
+      <div class="section-head">
+        <span class="label-muted">Bab 06 · Evaluasi &amp; Tanya Jawab</span>
+        <h2>Uji pemahaman Anda melalui studi kasus lapangan</h2>
+        <p>
+          Mari uji apakah konsep, proses, dan alat yang baru kita pelajari sudah menempel kuat. Pilih jawaban terbaik untuk tiap skenario di bawah, lalu baca pembahasan langsung dari guru.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <span class="chip" id="quizScoreChip">Skor Latihan: 0 / 4 benar</span>
+        <button type="button" class="btn btn-tertiary" onclick="resetQuiz(this)">Ulangi Kuis</button>
+      </div>
+
+      <div class="quiz-grid" id="quizContainer"></div>
+
+      <div style="margin-top: var(--space-2xl);">
+        <h3>Pertanyaan yang Sering Diajukan di Kelas (FAQ)</h3>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p>
+        <strong>Catatan Sumber Materi:</strong> Seluruh kerangka konsep, proses ITTO, alat dokumentasi peran, teknik akuisisi, pengembangan tim, pengelolaan kinerja, 10 langkah penyusunan rencana, serta ringkasan tanya jawab dalam panduan interaktif ini disarikan dan diadaptasi ke dalam bahasa Indonesia dari materi pembelajaran <em>Project Human Resource Management: HR Plan, Processes, Tools</em> oleh Academy for International Modern Studies (AIMS).
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ===== DATA DEFINITIONS (BACKTICK TEMPLATE LITERALS) =====
+
+    var SCROL_DATA = [
+      {
+        tag: `GAMBARAN SIKLUS`,
+        title: `Siklus Hidup SDM Proyek`,
+        chip: `Langkah 1 / 5`,
+        activeNode: 0,
+        in1: `Kebutuhan Aktivitas`,
+        in2: `Faktor Lingkungan (EEF)`,
+        in3: `Aset Proses (OPA)`,
+        t1: `Bagan & Matriks Peran`,
+        t2: `Negosiasi & Tim Virtual`,
+        t3: `Pelatihan & Penilaian`,
+        o1: `Rencana SDM Proyek`,
+        o2: `Penugasan & Kalender`,
+        o3: `Penilaian & Perubahan`,
+        note: `<strong>Pesan Guru:</strong> Keempat proses ini bukan pekerjaan sekali jadi; jika proyek berubah di tengah jalan, proses keempat memberi sinyal pembaruan kembali ke rencana awal.`
+      },
+      {
+        tag: `PROSES 1 · PLAN HR`,
+        title: `Plan Human Resource Management`,
+        chip: `Langkah 2 / 5`,
+        activeNode: 1,
+        in1: `Activity Resource Req.`,
+        in2: `Faktor Lingkungan (EEF)`,
+        in3: `Aset Proses (OPA)`,
+        t1: `Bagan & Matriks RAM`,
+        t2: `Networking & Teori Org.`,
+        t3: `Rapat Perencanaan`,
+        o1: `Peran & Tanggung Jawab`,
+        o2: `Bagan Organisasi`,
+        o3: `Staffing Mgmt. Plan`,
+        note: `<strong>Fokus Proses 1:</strong> Menjawab pertanyaan “Peran apa yang dibutuhkan, siapa melapor ke siapa, dan kapan staf masuk serta dilepas?”`
+      },
+      {
+        tag: `PROSES 2 · ACQUIRE TEAM`,
+        title: `Acquire Project Team`,
+        chip: `Langkah 3 / 5`,
+        activeNode: 2,
+        in1: `HR Management Plan`,
+        in2: `Faktor Lingkungan (EEF)`,
+        in3: `Aset Proses (OPA)`,
+        t1: `Pre-assignment`,
+        t2: `Negosiasi & Akuisisi`,
+        t3: `Virtual Teams`,
+        o1: `Staff Assignments`,
+        o2: `Resource Calendars`,
+        o3: `Update PM Plan`,
+        note: `<strong>Fokus Proses 2:</strong> Mengonfirmasi ketersediaan individu nyata dan mendapatkan tim kompeten tepat waktu sesuai kebutuhan jadwal.`
+      },
+      {
+        tag: `PROSES 3 · DEVELOP TEAM`,
+        title: `Develop Project Team`,
+        chip: `Langkah 4 / 5`,
+        activeNode: 3,
+        in1: `HR Management Plan`,
+        in2: `Staff Assignments`,
+        in3: `Resource Calendars`,
+        t1: `Interpersonal & Training`,
+        t2: `Team-building & Colocation`,
+        t3: `Ground Rules & Rewards`,
+        o1: `Team Perf. Assessment`,
+        o2: `Pembaruan EEF`,
+        o3: `Motivasi & Skill Naik`,
+        note: `<strong>Fokus Proses 3:</strong> Mengubah kumpulan individu menjadi tim berkinerja tinggi dengan menurunkan angka keluar-masuk staf.`
+      },
+      {
+        tag: `PROSES 4 · MANAGE TEAM`,
+        title: `Manage Project Team`,
+        chip: `Langkah 5 / 5`,
+        activeNode: 4,
+        in1: `Team Perf. Assessments`,
+        in2: `Issue Log & Reports`,
+        in3: `Staff Assign. & OPA`,
+        t1: `Observasi & Dialog`,
+        t2: `Performance Appraisals`,
+        t3: `Manajemen Konflik`,
+        o1: `Change Requests`,
+        o2: `Update PM Plan & Dok.`,
+        o3: `Update EEF & OPA`,
+        note: `<strong>Fokus Proses 4:</strong> Memantau kinerja, menyelesaikan konflik secara sehat, dan mengelola perubahan komposisi tim secara terkendali.`
+      }
+    ];
+
+    var RACI_ROLES = [`R`, `A`, `C`, `I`];
+
+    var DEFAULT_RACI = [
+      { task: `1. Penyusunan Jadwal & Anggaran`, roles: [`A`, `C`, `C`, `I`] },
+      { task: `2. Desain Arsitektur Sistem`, roles: [`I`, `R`, `A`, `C`] },
+      { task: `3. Pengujian Kualitas & Keamanan`, roles: [`I`, `C`, `R`, `A`] },
+      { task: `4. Pelatihan Pengguna Akhir`, roles: [`A`, `R`, `I`, `C`] }
+    ];
+
+    var PLAN_STEPS = [
+      {
+        title: `Rumuskan Tujuan Proyek dengan Jelas`,
+        tip: `Pastikan Anda tahu hasil akhir apa yang harus dicapai sebelum menentukan siapa yang akan mengerjakannya.`
+      },
+      {
+        title: `Identifikasi Peran dan Tanggung Jawab Setiap Posisi`,
+        tip: `Gunakan Bagan Organisasi, Matriks RACI, dan Deskripsi Posisi agar tidak ada tugas yang terlewat atau tumpang tindih.`
+      },
+      {
+        title: `Evaluasi Kebutuhan Staf dan Keterampilan yang Dibutuhkan`,
+        tip: `Petakan celah keahlian antara kondisi tim saat ini dan tuntutan teknis paket pekerjaan proyek.`
+      },
+      {
+        title: `Susun Strategi Rekrutmen (Talenta & Linimasa)`,
+        tip: `Tentukan kapan staf masuk dan dilepas kembali, baik lewat negosiasi internal maupun akuisisi eksternal.`
+      },
+      {
+        title: `Siapkan Rencana Pelatihan dan Pengembangan`,
+        tip: `Jadwalkan pelatihan dan aktivitas penguatan tim (team-building) agar kompetensi meningkat sejak awal.`
+      },
+      {
+        title: `Tetapkan Strategi Komunikasi`,
+        tip: `Rancang arus informasi antara anggota tim, lintas departemen, dan para pemangku kepentingan utama.`
+      },
+      {
+        title: `Buat Kerangka Manajemen Kinerja`,
+        tip: `Tentukan metrik penilaian kinerja proyek dan prosedur penanganan masalah bila capaian melenceng.`
+      },
+      {
+        title: `Estimasi Biaya Terkait Sumber Daya Manusia`,
+        tip: `Hitung biaya rekrutmen, pelatihan, tunjangan, hingga fasilitas tim virtual atau penempatan bersama.`
+      },
+      {
+        title: `Pastikan Kepatuhan Hukum dan Manajemen Risiko`,
+        tip: `Perhatikan regulasi ketenagakerjaan serta siapkan mitigasi risiko apabila staf kunci berhalangan.`
+      },
+      {
+        title: `Tinjau Secara Berkala dan Lakukan Penyesuaian`,
+        tip: `Rencana SDM adalah dokumen hidup — perbarui setiap kali muncul permintaan perubahan (Change Request).`
+      }
+    ];
+
+    var QUIZ_DATA = [
+      {
+        q: `1. Saat rapat evaluasi, dua divisi saling melempar tanggung jawab atas keterlambatan satu paket pekerjaan karena keduanya merasa hanya membantu. Alat apa di proses Plan HR yang paling tepat mencegah masalah ini?`,
+        options: [
+          `Matriks Tanggung Jawab (RAM / RACI) yang memastikan hanya satu orang memegang akuntabilitas (A) per tugas`,
+          `Kegiatan makan siang bisnis (Networking) di awal proyek`,
+          `Penghargaan dan pengakuan (Recognition and Rewards)`,
+          `Penugasan awal (Pre-assignment)`
+        ],
+        correct: 0,
+        explain: `Tepat sekali! Matriks Tanggung Jawab (RAM) memetakan hubungan antara paket pekerjaan dan anggota tim, serta memastikan hanya satu orang yang akuntabel untuk tiap tugas guna menghindari kebingungan tanggung jawab.`
+      },
+      {
+        q: `2. Proyek Anda memerlukan ahli keamanan siber yang tinggal di kota lain, sementara anggaran perjalanan dinas sangat ketat. Teknik Acquire Project Team manakah yang paling sesuai?`,
+        options: [
+          `Colocation (menempatkan semua anggota di satu ruang kerja fisik)`,
+          `Virtual Teams (Tim Virtual menggunakan konferensi video dan rapat web)`,
+          `Teori Organisasi (Organizational Theory)`,
+          `Penilaian Kinerja Proyek (Project Performance Appraisals)`
+        ],
+        correct: 1,
+        explain: `Benar! Model Tim Virtual memungkinkan proyek tetap berjalan tanpa biaya perjalanan mahal, menggabungkan talenta yang terpisah secara geografis lewat alat komunikasi digital.`
+      },
+      {
+        q: `3. Seorang anggota tim baru sering terlambat mengumpulkan laporan, namun Anda tidak yakin apakah ia kurang paham prosedur atau terkendala beban kerja. Alat Manage Project Team apa yang sebaiknya dilakukan pertama kali?`,
+        options: [
+          `Mengganti langsung anggota tim lewat Change Request`,
+          `Observation and Conversation (Observasi dan Percakapan langsung)`,
+          `Menyusun Bagan Organisasi Hierarkis baru`,
+          `Melakukan subkontrak ke vendor eksternal`
+        ],
+        correct: 1,
+        explain: `Tepat! Di proses Manage Project Team, Observasi dan Percakapan adalah alat kunci untuk memantau pekerjaan, menggali akar masalah, dan memberi umpan balik sebelum mengambil tindakan formal.`
+      },
+      {
+        q: `4. Manakah pernyataan yang paling akurat mengenai perbedaan Tim Proyek dan Tim Manajemen Proyek?`,
+        options: [
+          `Tim Proyek adalah bagian kecil dari Tim Manajemen Proyek`,
+          `Tim Manajemen Proyek hanya bertugas saat penutupan proyek saja`,
+          `Tim Manajemen Proyek (Core/Leadership Team) adalah subhimpunan dari Tim Proyek yang mengelola inisiasi hingga penutupan`,
+          `Keduanya merujuk pada tim HRD perusahaan di luar proyek`
+        ],
+        correct: 2,
+        explain: `Luar biasa! Tim Manajemen Proyek adalah bagian (subset) dari Tim Proyek yang memegang tanggung jawab kepemimpinan dan manajemen proyek dari fase initiating hingga closing.`
+      }
+    ];
+
+    var FAQ_DATA = [
+      {
+        q: `Apa inti dari Manajemen Sumber Daya Manusia Proyek?`,
+        a: `Ia menerapkan praktik manajemen proyek untuk mengorganisasi, merekrut, mengembangkan, dan memimpin manusia yang menjalankan proyek, menyelaraskan keterampilan, peran, dan jalur pelaporan dengan tujuan proyek.`
+      },
+      {
+        q: `Bagaimana cara kerja proses Plan Human Resource Management?`,
+        a: `Proses ini mendefinisikan peran, keterampilan yang dibutuhkan, dan hubungan pelaporan, lalu menghasilkan rencana pengelolaan staf (Staffing Management Plan) lengkap dengan jadwal akuisisi dan pelepasan staf.`
+      },
+      {
+        q: `Apa saja empat proses inti Manajemen SDM Proyek?`,
+        a: `Keempatnya adalah Plan Human Resource Management, Acquire Project Team, Develop Project Team, dan Manage Project Team — mencakup pendefinisian kebutuhan, pencarian talenta, peningkatan kapabilitas, serta kepemimpinan kinerja.`
+      },
+      {
+        q: `Alat apa saja yang membantu memperjelas peran dan tanggung jawab?`,
+        a: `Ada tiga format utama: Bagan Hierarkis (Organizational Chart), Matriks Tanggung Jawab (RAM), dan Deskripsi Peran berbasis teks — masing-masing memperjelas wewenang, akuntabilitas, dan kompetensi yang dibutuhkan.`
+      },
+      {
+        q: `Teknik apa yang digunakan untuk memperoleh tim proyek?`,
+        a: `Empat teknik utamanya adalah Pre-assignment (penugasan awal), Negotiation (negosiasi internal maupun eksternal), Acquisition (perekrutan konsultan atau subkontrak), serta pembentukan Virtual Teams.`
+      },
+      {
+        q: `Apa manfaat utama dari proses Develop Project Team?`,
+        a: `Kerja tim yang lebih solid, peningkatan keterampilan dan kompetensi, motivasi kerja yang lebih tinggi, penurunan tingkat keluar-masuk staf (turnover), serta peningkatan kinerja proyek secara keseluruhan.`
+      },
+      {
+        q: `Bagaimana kinerja tim dikelola selama proyek berjalan?`,
+        a: `Melalui observasi dan percakapan rutin, penilaian kinerja proyek, manajemen konflik, dan keterampilan interpersonal — ditambah pengelolaan permintaan perubahan (Change Requests) yang berdampak pada struktur atau peran tim.`
+      },
+      {
+        q: `Apa saja komponen di dalam Staffing Management Plan?`,
+        a: `Kebutuhan peran, kalender sumber daya (ketersediaan), orientasi/onboarding, pelatihan, strategi komunikasi, kerangka kinerja, estimasi biaya SDM, serta rencana pelepasan staf setelah tugas selesai.`
+      }
+    ];
+
+    // ===== APPLICATION STATE =====
+    var appState = {
+      raci: JSON.parse(JSON.stringify(DEFAULT_RACI)),
+      checkedSteps: [],
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    // ===== BENEFITS INTERACTIONS =====
+    function filterBenefits(category) {
+      var buttons = document.querySelectorAll(`.benefits-controls .btn-pill-tab`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === category ? `true` : `false`);
+      });
+      var cards = document.querySelectorAll(`#benefitsGrid .benefit-card`);
+      cards.forEach(function (card) {
+        if (category === `all` || card.getAttribute(`data-cat`) === category) {
+          card.classList.remove(`is-dimmed`);
+        } else {
+          card.classList.add(`is-dimmed`);
+        }
+      });
+    }
+
+    function toggleBenefit(cardEl) {
+      if (!cardEl) return;
+      var isOpen = cardEl.classList.toggle(`is-open`);
+      cardEl.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    // ===== SCROLLYTELLING RENDER =====
+    function renderScrollyGraphic(index) {
+      var data = SCROL_DATA[index] || SCROL_DATA[0];
+      var tagEl = document.getElementById(`scrollyPhaseTag`);
+      var titleEl = document.getElementById(`scrollyBoardTitle`);
+      var chipEl = document.getElementById(`scrollyStepChip`);
+      var noteEl = document.getElementById(`scrollyFocusNote`);
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (chipEl) chipEl.textContent = data.chip;
+      if (noteEl) noteEl.innerHTML = data.note;
+
+      var setText = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText(`svgIn1`, data.in1);
+      setText(`svgIn2`, data.in2);
+      setText(`svgIn3`, data.in3);
+      setText(`svgTool1`, data.t1);
+      setText(`svgTool2`, data.t2);
+      setText(`svgTool3`, data.t3);
+      setText(`svgOut1`, data.o1);
+      setText(`svgOut2`, data.o2);
+      setText(`svgOut3`, data.o3);
+
+      for (var n = 1; n <= 4; n++) {
+        var g = document.getElementById(`node-p` + n);
+        if (!g) continue;
+        var rect = g.querySelector(`rect`);
+        if (!rect) continue;
+        if (data.activeNode === 0) {
+          rect.setAttribute(`fill`, n % 2 === 1 ? `var(--mustard-soft)` : `var(--primary-container)`);
+          rect.setAttribute(`stroke-width`, `2`);
+        } else if (data.activeNode === n) {
+          rect.setAttribute(`fill`, `var(--tertiary)`);
+          rect.setAttribute(`stroke-width`, `3.5`);
+        } else {
+          rect.setAttribute(`fill`, `var(--surface-container-low)`);
+          rect.setAttribute(`stroke-width`, `1.5`);
+        }
+      }
+    }
+
+    function initScrolly() {
+      var stepEls = document.querySelectorAll(`.scrolly .step`);
+      if (!stepEls.length) return;
+      renderScrollyGraphic(0);
+
+      function activateStep(i) {
+        stepEls.forEach(function (el) { el.classList.remove(`is-active`); });
+        if (stepEls[i]) stepEls[i].classList.add(`is-active`);
+        renderScrollyGraphic(i);
+      }
+
+      if (window.scrollama) {
+        var sc = window.scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(function (resp) {
+          activateStep(resp.index);
+        });
+        window.addEventListener(`resize`, sc.resize);
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var idx = parseInt(entry.target.getAttribute(`data-step`) || `0`, 10);
+              activateStep(idx);
+            }
+          });
+        }, { rootMargin: `-40% 0px -40% 0px`, threshold: 0 });
+        stepEls.forEach(function (el) { io.observe(el); });
+      }
+    }
+
+    // ===== INTERACTIVE LABS =====
+    function switchLab(panelId, btn) {
+      var panels = document.querySelectorAll(`.lab-panel`);
+      panels.forEach(function (p) { p.classList.remove(`is-visible`); });
+      var target = document.getElementById(panelId);
+      if (target) target.classList.add(`is-visible`);
+
+      var tabBtns = document.querySelectorAll(`[data-lab]`);
+      tabBtns.forEach(function (b) { b.setAttribute(`aria-pressed`, `false`); });
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+    }
+
+    function switchFormat(formatId, btn) {
+      var ids = [`fmt-ram`, `fmt-org`, `fmt-txt`];
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = id === formatId ? `block` : `none`;
+      });
+      var fmtBtns = document.querySelectorAll(`[data-format]`);
+      fmtBtns.forEach(function (b) { b.setAttribute(`aria-pressed`, `false`); });
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+    }
+
+    // ===== RACI SIMULATOR =====
+    function renderRaci() {
+      var tbody = document.getElementById(`raciBody`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      appState.raci.forEach(function (row, rIdx) {
+        var aCount = row.roles.filter(function (r) { return r === `A`; }).length;
+        var isValid = aCount === 1;
+
+        var tr = document.createElement(`tr`);
+        if (!isValid) tr.className = `row-warning`;
+
+        var tdTask = document.createElement(`td`);
+        tdTask.textContent = row.task;
+        tdTask.style.fontWeight = `500`;
+        tr.appendChild(tdTask);
+
+        row.roles.forEach(function (role, cIdx) {
+          var td = document.createElement(`td`);
+          var btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `raci-btn raci-` + role;
+          btn.textContent = role;
+          btn.setAttribute(`aria-label`, `Ubah peran ` + row.task + ` kolom ` + (cIdx + 1) + `, saat ini ` + role);
+          btn.onclick = function () { cycleRaciRole(rIdx, cIdx); };
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        var tdStatus = document.createElement(`td`);
+        if (isValid) {
+          tdStatus.className = `raci-status-ok`;
+          tdStatus.textContent = `Jelas (1 Akuntabel)`;
+        } else if (aCount === 0) {
+          tdStatus.className = `raci-status-warn`;
+          tdStatus.textContent = `Belum ada A (risiko lepas tanggung jawab)`;
+        } else {
+          tdStatus.className = `raci-status-warn`;
+          tdStatus.textContent = `Ada ` + aCount + ` orang A (bentrok wewenang!)`;
+        }
+        tr.appendChild(tdStatus);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function cycleRaciRole(rIdx, cIdx) {
+      var row = appState.raci[rIdx];
+      if (!row) return;
+      var current = row.roles[cIdx];
+      var nextIdx = (RACI_ROLES.indexOf(current) + 1) % RACI_ROLES.length;
+      row.roles[cIdx] = RACI_ROLES[nextIdx];
+      renderRaci();
+      persistState();
+    }
+
+    // ===== 10-STEP PLAN CHECKLIST =====
+    function renderPlanChecklist() {
+      var container = document.getElementById(`planChecklist`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      PLAN_STEPS.forEach(function (item, idx) {
+        var isChecked = appState.checkedSteps.indexOf(idx) !== -1;
+        var row = document.createElement(`div`);
+        row.className = `plan-item` + (isChecked ? ` is-done` : ``);
+
+        var left = document.createElement(`div`);
+        left.className = `plan-checkbox-wrap`;
+
+        var cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.className = `plan-checkbox`;
+        cb.id = `plan-step-` + idx;
+        cb.checked = isChecked;
+        cb.onchange = function () { togglePlanStep(idx); };
+
+        var num = document.createElement(`span`);
+        num.className = `plan-step-num`;
+        num.textContent = idx < 9 ? `0` + (idx + 1) : String(idx + 1);
+
+        left.appendChild(cb);
+        left.appendChild(num);
+
+        var right = document.createElement(`div`);
+        var lbl = document.createElement(`label`);
+        lbl.className = `plan-item-title`;
+        lbl.setAttribute(`for`, cb.id);
+        lbl.textContent = item.title;
+
+        var tip = document.createElement(`div`);
+        tip.className = `plan-tip`;
+        tip.textContent = item.tip;
+
+        right.appendChild(lbl);
+        right.appendChild(tip);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        container.appendChild(row);
+      });
+
+      updatePlanProgress();
+    }
+
+    function togglePlanStep(idx) {
+      var pos = appState.checkedSteps.indexOf(idx);
+      if (pos === -1) {
+        appState.checkedSteps.push(idx);
+      } else {
+        appState.checkedSteps.splice(pos, 1);
+      }
+      renderPlanChecklist();
+      persistState();
+    }
+
+    function updatePlanProgress() {
+      var doneCount = appState.checkedSteps.length;
+      var chip = document.getElementById(`planProgressChip`);
+      var fill = document.getElementById(`planProgressFill`);
+      var wrap = document.getElementById(`planProgressBarWrap`);
+      if (chip) chip.textContent = doneCount + ` dari 10 langkah selesai`;
+      if (fill) fill.style.width = (doneCount * 10) + `%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(doneCount));
+    }
+
+    function resetPlanChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengosongkan`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Atur Ulang Daftar`;
+      appState.checkedSteps = [];
+      renderPlanChecklist();
+      persistState();
+    }
+
+    // ===== QUIZ & FAQ =====
+    function renderQuiz() {
+      var container = document.getElementById(`quizContainer`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      var correctCount = 0;
+
+      QUIZ_DATA.forEach(function (item, qIdx) {
+        var userChoice = appState.quizAnswers[String(qIdx)];
+        var hasAnswered = typeof userChoice === `number`;
+        if (hasAnswered && userChoice === item.correct) correctCount++;
+
+        var card = document.createElement(`div`);
+        card.className = `quiz-card`;
+
+        var qTitle = document.createElement(`p`);
+        qTitle.style.fontWeight = `600`;
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        var opts = document.createElement(`div`);
+        opts.className = `quiz-options`;
+
+        item.options.forEach(function (optText, oIdx) {
+          var btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option`;
+          btn.textContent = optText;
+          if (hasAnswered) {
+            if (oIdx === item.correct) {
+              btn.classList.add(`is-correct`);
+            } else if (oIdx === userChoice) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+          btn.onclick = function () { answerQuiz(qIdx, oIdx); };
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+
+        var fb = document.createElement(`div`);
+        fb.className = `quiz-feedback` + (hasAnswered ? ` is-visible` : ``);
+        if (hasAnswered) {
+          var prefix = userChoice === item.correct ? `Jawaban Tepat — ` : `Belum Tepat — `;
+          fb.innerHTML = `<strong>` + prefix + `Pembahasan Guru:</strong> ` + item.explain;
+        }
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+
+      var scoreChip = document.getElementById(`quizScoreChip`);
+      if (scoreChip) scoreChip.textContent = `Skor Latihan: ` + correctCount + ` / ` + QUIZ_DATA.length + ` benar`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengulang`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderFaq() {
+      var list = document.getElementById(`faqList`);
+      if (!list) return;
+      list.innerHTML = ``;
+      FAQ_DATA.forEach(function (item) {
+        var det = document.createElement(`details`);
+        det.className = `faq-item`;
+        var sum = document.createElement(`summary`);
+        sum.textContent = item.q;
+        var p = document.createElement(`p`);
+        p.textContent = item.a;
+        det.appendChild(sum);
+        det.appendChild(p);
+        list.appendChild(det);
+      });
+    }
+
+    // ===== BOOTSTRAP =====
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.raci) && saved.raci.length === DEFAULT_RACI.length) {
+              appState.raci = saved.raci;
+            }
+            if (Array.isArray(saved.checkedSteps)) {
+              appState.checkedSteps = saved.checkedSteps;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      renderRaci();
+      renderPlanChecklist();
+      renderQuiz();
+      renderFaq();
+      initScrolly();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

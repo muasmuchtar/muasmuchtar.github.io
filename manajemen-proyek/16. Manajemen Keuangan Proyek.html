@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Memahami Manajemen Keuangan Proyek — Panduan Langkah demi Langkah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Tokens & Semantic Tints */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #d99000;
+      --warning-bg: #f9eed2;
+      --error-bg: #fbeae8;
+      --secondary-bg: #e6eff2;
+      --tag-bg: #f5e6c4;
+      --button-border-secondary: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1.hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-md);
+      max-width: 22ch;
+    }
+    h2.section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    h3.sub-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Hero Section & Roadmap */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .roadmap-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .roadmap-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .roadmap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .roadmap-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Mentor Note (Aside Box) */
+    .mentor-note {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .mentor-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .mentor-note p {
+      margin: 0;
+      max-width: 65ch;
+      font-size: 0.98rem;
+    }
+
+    /* Figure Cards & Panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Tags / Chips */
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-warning {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Section 0: Interactive Scope Comparison */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .scope-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .scope-detail-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+    }
+    .briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    .briefing-table tr:last-child td { border-bottom: none; }
+    .briefing-table tr.row-highlight {
+      background: var(--secondary-bg);
+    }
+
+    /* Interactive 9-Stage Lifecycle */
+    .lifecycle-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .stage-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .stage-node:hover circle,
+    .stage-node:hover rect {
+      stroke-width: 2.5;
+    }
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .stage-pill-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stage-pill-btn:hover { background: var(--surface-container); }
+    .stage-pill-btn[aria-selected="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* 7 Components & 9 Roles */
+    .role-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .role-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .role-card h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .role-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Variance & Forecasting Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      display: block;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-mini {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-mini-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.45rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* 8 Strategies Checklist */
+    .strategy-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .strategy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .strategy-item:hover {
+      border-color: var(--secondary);
+    }
+    .strategy-item.is-checked {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .strategy-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      cursor: pointer;
+    }
+    .readiness-bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .readiness-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Risk Explorer */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .risk-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .risk-btn:hover { background: var(--surface-container); }
+    .risk-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .risk-btn[aria-pressed="true"] .index-num {
+      color: var(--primary-container);
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.fb-correct {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.fb-wrong {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Collapsible FAQ / Glossary */
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] summary {
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split-panel,
+      .lifecycle-shell,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .roadmap-nav,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-shell">
+
+    <!-- ==================== HEADER & PEMBUKAAN GURU ==================== -->
+    <header class="reveal-section" id="bagian-pembuka">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Kelas Interaktif</span>
+          <span class="dossier-meta">Manajemen Keuangan Proyek • 6 Bab Terpadu</span>
+        </div>
+        <span class="dossier-meta" id="progress-status-label">Progres Belajar: 0/8 Strategi • 0/5 Kuis</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Menguasai Manajemen Keuangan Proyek Langkah demi Langkah</h1>
+          <p class="standfirst">
+            Bukan sekadar mencatat angka pengeluaran—pelajari bagaimana manajer proyek merencanakan anggaran, menjaga arus kas tetap sehat, meramal biaya akhir, dan mengendalikan risiko sebelum pembengkakan terjadi.
+          </p>
+          <p class="prose">
+            Bayangkan Anda sedang memimpin proyek pembangunan perangkat lunak atau infrastruktur bernilai ratusan juta hingga miliaran rupiah. Banyak pemula mengira tugas keuangan proyek hanyalah mencatat nota belanja. Padahal, jika Anda hanya melihat ke belakang lewat catatan akuntansi, Anda seperti menyetir mobil sambil hanya menatap kaca spion.
+          </p>
+          <div class="mentor-note">
+            <div class="mentor-header">
+              <i data-lucide="graduation-cap" width="18" height="18" aria-hidden="true"></i>
+              <span>Catatan Pembuka dari Mentor</span>
+            </div>
+            <p>
+              Dalam kelas ini, saya akan membimbing Anda dari konsep dasar hingga simulasi keputusan nyata. Kita akan membedah studi kasus <strong>Northstar Ltd.</strong> dan <strong>Apex Engineering</strong>, menguji skenario arus kas, serta melatih naluri pengawasan keuangan Anda langkah demi langkah.
+            </p>
+          </div>
+        </div>
+
+        <nav class="roadmap-nav" aria-label="Peta Pembelajaran">
+          <h2 class="roadmap-title">Peta Belajar Anda</h2>
+          <ul class="roadmap-list">
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-dasar')">
+                <span class="index-num">00</span>
+                <span>Membedakan 3 Disiplin Keuangan Proyek</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-siklus')">
+                <span class="index-num">01</span>
+                <span>Siklus 9 Tahap Manajemen Keuangan</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-peran')">
+                <span class="index-num">02</span>
+                <span>7 Komponen Inti &amp; 9 Peran Utama</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-simulasi')">
+                <span class="index-num">03</span>
+                <span>Lab Peramalan &amp; Studi Kasus Nyata</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-aruskas')">
+                <span class="index-num">04</span>
+                <span>Jebakan Arus Kas &amp; 7 Metrik Kunci</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-strategi')">
+                <span class="index-num">05</span>
+                <span>8 Strategi Sukses &amp; Peta Risiko</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="roadmap-link" onclick="scrollToSection('bagian-kuis')">
+                <span class="index-num">06</span>
+                <span>Uji Pemahaman Bersama Mentor</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== BAB 00: TIGA DISIPLIN ==================== -->
+    <section class="reveal-section" id="bagian-dasar">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 00</span>
+          <span class="dossier-meta">Fondasi Konsep • Cakupan &amp; Batasan</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Manajemen Keuangan Proyek Lebih Luas dari Sekadar Kontrol Biaya</h2>
+      <p class="prose">
+        Pertanyaan pertama yang selalu ditanyakan murid saya adalah: <em>“Bukankah manajemen keuangan proyek sama saja dengan manajemen biaya atau akuntansi?”</em> Jawabannya: <strong>tidak sama</strong>. Ketiganya saling berkaitan erat, namun memiliki sudut pandang dan tanggung jawab yang berbeda.
+      </p>
+
+      <div class="split-panel">
+        <div class="svg-stage">
+          <svg viewBox="0 0 420 340" role="img" aria-label="Diagram Lapisan Cakupan Manajemen Keuangan Proyek" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Layer: Project Financial Management -->
+            <g class="stage-node" onclick="selectScope('pfm')" tabindex="0" onkeydown="handleKeyActivate(event, 'pfm')" role="button" aria-label="Pilih Manajemen Keuangan Proyek">
+              <rect id="svg-scope-pfm" x="14" y="14" width="392" height="312" rx="12" fill="var(--secondary-bg)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+              <text x="30" y="42" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)" letter-spacing="0.06em">LAPISAN PAYUNG (MENYELURUH)</text>
+              <text x="30" y="64" font-family="var(--font-headline)" font-size="18" font-weight="600" fill="var(--on-surface)">Project Financial Management</text>
+              <text x="30" y="84" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Pendanaan, arus kas, peramalan, risiko, pelaporan &amp; closeout</text>
+            </g>
+
+            <!-- Middle Layer: Project Cost Management -->
+            <g class="stage-node" onclick="selectScope('pcm')" tabindex="0" onkeydown="handleKeyActivate(event, 'pcm')" role="button" aria-label="Pilih Manajemen Biaya Proyek">
+              <rect id="svg-scope-pcm" x="44" y="106" width="332" height="202" rx="10" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2"></rect>
+              <text x="60" y="132" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)" letter-spacing="0.06em">FOKUS PENGELUARAN</text>
+              <text x="60" y="154" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">Project Cost Management</text>
+              <text x="60" y="174" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Estimasi, baseline biaya, analisis varians &amp; kontrol biaya</text>
+            </g>
+
+            <!-- Inner Layer: Project Accounting -->
+            <g class="stage-node" onclick="selectScope('pa')" tabindex="0" onkeydown="handleKeyActivate(event, 'pa')" role="button" aria-label="Pilih Akuntansi Proyek">
+              <rect id="svg-scope-pa" x="76" y="196" width="268" height="94" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"></rect>
+              <text x="92" y="222" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)" letter-spacing="0.06em">PENCATATAN TRANSAKSI</text>
+              <text x="92" y="244" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-surface)">Project Accounting</text>
+              <text x="92" y="264" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Faktur, akrual, komitmen &amp; rekonsiliasi</text>
+            </g>
+          </svg>
+          <span class="svg-caption">Klik salah satu lapisan pada diagram untuk memeriksa peran dan pertanyaannya.</span>
+        </div>
+
+        <div>
+          <div class="scope-btn-row" role="group" aria-label="Pilih Disiplin Keuangan">
+            <button type="button" class="btn btn-secondary" id="btn-scope-pfm" aria-pressed="true" onclick="selectScope('pfm')">Keuangan Proyek</button>
+            <button type="button" class="btn btn-secondary" id="btn-scope-pcm" aria-pressed="false" onclick="selectScope('pcm')">Manajemen Biaya</button>
+            <button type="button" class="btn btn-secondary" id="btn-scope-pa" aria-pressed="false" onclick="selectScope('pa')">Akuntansi Proyek</button>
+          </div>
+
+          <div class="scope-detail-box" id="scope-detail-box">
+            <span class="tag" id="scope-tag">Payung Utama</span>
+            <h3 class="sub-title" id="scope-title">Project Financial Management (Manajemen Keuangan Proyek)</h3>
+            <p class="prose" id="scope-focus">
+              <strong>Fokus Utama:</strong> Kesehatan keuangan dan pengendalian proyek secara menyeluruh dari perencanaan hingga penutupan keuangan.
+            </p>
+            <p class="prose" id="scope-activities">
+              <strong>Aktivitas Khas:</strong> Perencanaan, penganggaran, pengelolaan arus kas, peramalan masa depan, kontrol biaya, manajemen risiko keuangan, pelaporan, koordinasi pendanaan, dan penutupan keuangan.
+            </p>
+            <p class="prose" id="scope-question" style="margin-bottom:0;">
+              <strong>Pertanyaan Kunci Mentor:</strong> <em>“Apakah proyek ini dikelola secara bertanggung jawab dari sudut pandang keuangan secara keseluruhan?”</em>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="sub-title">Tabel Perbandingan Lengkap Tiga Disiplin</h3>
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Bidang</th>
+                <th>Fokus Utama</th>
+                <th>Aktivitas Khas</th>
+                <th>Pertanyaan Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-scope-pfm" class="row-highlight">
+                <td><strong>Manajemen Keuangan Proyek</strong></td>
+                <td>Kesehatan dan kendali keuangan proyek secara menyeluruh</td>
+                <td>Perencanaan, penganggaran, arus kas, peramalan, kontrol biaya, risiko keuangan, pelaporan, koordinasi dana, dan <em>closeout</em></td>
+                <td>Apakah proyek dikelola secara bertanggung jawab dari perspektif keuangan keseluruhan?</td>
+              </tr>
+              <tr id="row-scope-pcm">
+                <td><strong>Manajemen Biaya Proyek</strong></td>
+                <td>Biaya yang dibutuhkan untuk menyelesaikan pekerjaan proyek</td>
+                <td>Estimasi biaya, penyusunan anggaran, <em>cost baseline</em>, pemantauan pengeluaran, analisis varians, kontrol biaya</td>
+                <td>Apakah biaya proyek tetap berada di dalam anggaran yang disetujui?</td>
+              </tr>
+              <tr id="row-scope-pa">
+                <td><strong>Akuntansi Proyek</strong></td>
+                <td>Pencatatan dan klasifikasi transaksi keuangan</td>
+                <td>Mencatat biaya, pendapatan, faktur, akrual, komitmen, rekonsiliasi, dan transaksi keuangan</td>
+                <td>Transaksi keuangan apa yang telah terjadi dan bagaimana pencatatannya?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 01: SIKLUS 9 TAHAP ==================== -->
+    <section class="reveal-section" id="bagian-siklus">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 01</span>
+          <span class="dossier-meta">Alur Kerja Berkelanjutan • 9 Tahap Siklus Hidup</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Bagaimana Manajemen Keuangan Proyek Bekerja: Siklus 9 Tahap</h2>
+      <p class="prose">
+        Ingat aturan emas ini: <strong>manajemen keuangan bukan acara satu kali saat rapat pembukaan proyek</strong>. Asumsi yang kita buat di awal akan terus diuji oleh kenyataan di lapangan. Mari kita telusuri 9 tahapnya secara berurutan dari tahap 01 hingga 09.
+      </p>
+
+      <div class="lifecycle-shell">
+        <div class="svg-stage">
+          <svg viewBox="0 0 460 410" role="img" aria-label="Diagram Interaktif 9 Tahap Manajemen Keuangan Proyek" xmlns="http://www.w3.org/2000/svg">
+            <!-- Connector Paths -->
+            <path d="M 85 65 L 230 65 L 375 65 L 375 185 L 230 185 L 85 185 L 85 305 L 230 305 L 375 305" fill="none" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4"></path>
+            <!-- Feedback loop from stage 8 back to stage 5/6 -->
+            <path d="M 230 335 C 230 385, 40 385, 40 245 C 40 185, 55 185, 68 185" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"></path>
+            <text x="54" y="392" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">SIKLUS KONTROL BERKELANJUTAN (TAHAP 5–8 BERULANG)</text>
+
+            <!-- Row 1: 1 -> 2 -> 3 -->
+            <g id="node-stage-0" class="stage-node" onclick="selectStage(0)" tabindex="0" onkeydown="handleStageKey(event, 0)">
+              <rect x="25" y="30" width="120" height="70" rx="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="85" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">TAHAP 01</text>
+              <text x="85" y="75" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-primary-container)">Perencanaan</text>
+              <text x="85" y="90" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary-container)">Keuangan</text>
+            </g>
+
+            <g id="node-stage-1" class="stage-node" onclick="selectStage(1)" tabindex="0" onkeydown="handleStageKey(event, 1)">
+              <rect x="170" y="30" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="230" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 02</text>
+              <text x="230" y="75" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Estimasi</text>
+              <text x="230" y="90" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Biaya</text>
+            </g>
+
+            <g id="node-stage-2" class="stage-node" onclick="selectStage(2)" tabindex="0" onkeydown="handleStageKey(event, 2)">
+              <rect x="315" y="30" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="375" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 03</text>
+              <text x="375" y="75" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Penganggaran</text>
+              <text x="375" y="90" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Baseline</text>
+            </g>
+
+            <!-- Row 2: 4 <- 5 <- 6 (drawn right-to-left to trace snaking flow 3->4->5->6) -->
+            <g id="node-stage-3" class="stage-node" onclick="selectStage(3)" tabindex="0" onkeydown="handleStageKey(event, 3)">
+              <rect x="315" y="150" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="375" y="174" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 04</text>
+              <text x="375" y="195" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Pendanaan &amp;</text>
+              <text x="375" y="210" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Arus Kas</text>
+            </g>
+
+            <g id="node-stage-4" class="stage-node" onclick="selectStage(4)" tabindex="0" onkeydown="handleStageKey(event, 4)">
+              <rect x="170" y="150" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="230" y="174" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 05</text>
+              <text x="230" y="195" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Pemantauan</text>
+              <text x="230" y="210" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Keuangan</text>
+            </g>
+
+            <g id="node-stage-5" class="stage-node" onclick="selectStage(5)" tabindex="0" onkeydown="handleStageKey(event, 5)">
+              <rect x="25" y="150" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="85" y="174" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 06</text>
+              <text x="85" y="195" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Peramalan</text>
+              <text x="85" y="210" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">(Forecasting)</text>
+            </g>
+
+            <!-- Row 3: 7 -> 8 -> 9 -->
+            <g id="node-stage-6" class="stage-node" onclick="selectStage(6)" tabindex="0" onkeydown="handleStageKey(event, 6)">
+              <rect x="25" y="270" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="85" y="294" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 07</text>
+              <text x="85" y="315" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Pelaporan</text>
+              <text x="85" y="330" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Keuangan</text>
+            </g>
+
+            <g id="node-stage-7" class="stage-node" onclick="selectStage(7)" tabindex="0" onkeydown="handleStageKey(event, 7)">
+              <rect x="170" y="270" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="230" y="294" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 08</text>
+              <text x="230" y="315" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Pengendalian</text>
+              <text x="230" y="330" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Korektif</text>
+            </g>
+
+            <g id="node-stage-8" class="stage-node" onclick="selectStage(8)" tabindex="0" onkeydown="handleStageKey(event, 8)">
+              <rect x="315" y="270" width="120" height="70" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="375" y="294" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">TAHAP 09</text>
+              <text x="375" y="315" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Penutupan</text>
+              <text x="375" y="330" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">(Closeout)</text>
+            </g>
+          </svg>
+          <span class="svg-caption">Klik kotak tahap mana saja pada alur di atas atau gunakan tombol navigasi di samping.</span>
+        </div>
+
+        <div class="figure-card">
+          <div class="stage-pills" role="tablist" aria-label="Pilih Tahap Proses">
+            <button type="button" class="stage-pill-btn" id="pill-stage-0" role="tab" aria-selected="true" onclick="selectStage(0)">01</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-1" role="tab" aria-selected="false" onclick="selectStage(1)">02</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-2" role="tab" aria-selected="false" onclick="selectStage(2)">03</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-3" role="tab" aria-selected="false" onclick="selectStage(3)">04</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-4" role="tab" aria-selected="false" onclick="selectStage(4)">05</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-5" role="tab" aria-selected="false" onclick="selectStage(5)">06</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-6" role="tab" aria-selected="false" onclick="selectStage(6)">07</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-7" role="tab" aria-selected="false" onclick="selectStage(7)">08</button>
+            <button type="button" class="stage-pill-btn" id="pill-stage-8" role="tab" aria-selected="false" onclick="selectStage(8)">09</button>
+          </div>
+
+          <span class="tag" id="stage-phase-badge">Fase Awal • Tahap 1 dari 9</span>
+          <h3 class="sub-title" id="stage-title" style="margin-top: var(--space-sm);">1. Perencanaan Keuangan (Financial Planning)</h3>
+
+          <p class="prose" id="stage-activity">
+            <strong>Aktivitas Utama:</strong> Menentukan asumsi keuangan, batasan anggaran, tujuan finansial, pembagian tanggung jawab, serta prosedur pengendalian.
+          </p>
+          <p class="prose" id="stage-purpose">
+            <strong>Tujuan:</strong> Menetapkan aturan main dan tata kelola tentang bagaimana keuangan proyek akan direncanakan dan dikendalikan sebelum uang mulai dibelanjakan.
+          </p>
+          <div class="mentor-note" style="margin-bottom:0;">
+            <div class="mentor-header">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              <span>Penjelasan Guru</span>
+            </div>
+            <p id="stage-mentor">
+              Sebelum menebak angka biaya, pastikan dulu siapa yang berwenang menyetujui pengeluaran, mata uang apa yang dipakai, dan seberapa sering laporan harus dikirim ke sponsor proyek.
+            </p>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="btn btn-secondary" id="btn-stage-prev" onclick="stepStage(-1)" disabled>
+              <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <span class="dossier-meta" id="stage-counter">Tahap 1 / 9</span>
+            <button type="button" class="btn btn-primary" id="btn-stage-next" onclick="stepStage(1)">
+              <span>Berikutnya</span>
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 02: 7 KOMPONEN & 9 PERAN ==================== -->
+    <section class="reveal-section" id="bagian-peran">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 02</span>
+          <span class="dossier-meta">Arsitektur Disiplin • Komponen &amp; Peran Profesional</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">7 Pilar Komponen Inti &amp; 9 Peran Utama dalam Proyek</h2>
+      <p class="prose">
+        Jika diibaratkan sebuah bangunan, proyek membutuhkan <strong>7 pilar komponen</strong> agar tidak roboh secara finansial—selaras dengan kerangka pengaturan keuangan proyek investasi dari Bank Dunia (perencanaan, akuntansi, pengendalian internal, aliran dana, pelaporan, dan audit).
+      </p>
+
+      <!-- Ilustrasi SVG Arsitektur 7 Komponen -->
+      <div class="svg-stage" style="margin-bottom: var(--space-xl);">
+        <svg viewBox="0 0 860 250" role="img" aria-label="Ilustrasi 7 Pilar Komponen Manajemen Keuangan Proyek" xmlns="http://www.w3.org/2000/svg">
+          <!-- Roof -->
+          <polygon points="430,14 30,68 830,68" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"></polygon>
+          <text x="430" y="52" text-anchor="middle" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-primary)">Keputusan Proyek yang Akuntabel &amp; Hasil Keuangan Terkendali</text>
+
+          <!-- 7 Pillars -->
+          <g font-family="var(--font-body)" font-size="11" text-anchor="middle">
+            <rect x="40" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="40" y="78" width="102" height="8" fill="var(--primary-container)"></rect>
+            <text x="91" y="106" font-weight="700" fill="var(--on-surface)">1. Perencanaan</text>
+            <text x="91" y="122" font-weight="700" fill="var(--on-surface)">Keuangan</text>
+            <text x="91" y="146" font-size="10" fill="var(--on-surface-variant)">Asumsi, batasan</text>
+            <text x="91" y="160" font-size="10" fill="var(--on-surface-variant)">&amp; target awal</text>
+
+            <rect x="153" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="153" y="78" width="102" height="8" fill="var(--secondary)"></rect>
+            <text x="204" y="106" font-weight="700" fill="var(--on-surface)">2. Penganggaran</text>
+            <text x="204" y="122" font-weight="700" fill="var(--on-surface)">Proyek</text>
+            <text x="204" y="146" font-size="10" fill="var(--on-surface-variant)">Menetapkan</text>
+            <text x="204" y="160" font-size="10" fill="var(--on-surface-variant)">baseline resmi</text>
+
+            <rect x="266" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="266" y="78" width="102" height="8" fill="var(--data-3)"></rect>
+            <text x="317" y="106" font-weight="700" fill="var(--on-surface)">3. Manajemen</text>
+            <text x="317" y="122" font-weight="700" fill="var(--on-surface)">Biaya</text>
+            <text x="317" y="146" font-size="10" fill="var(--on-surface-variant)">Estimasi, pantau</text>
+            <text x="317" y="160" font-size="10" fill="var(--on-surface-variant)">&amp; kontrol biaya</text>
+
+            <rect x="379" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="379" y="78" width="102" height="8" fill="var(--primary-container)"></rect>
+            <text x="430" y="106" font-weight="700" fill="var(--on-surface)">4. Arus Kas</text>
+            <text x="430" y="122" font-weight="700" fill="var(--on-surface)">(Cash Flow)</text>
+            <text x="430" y="146" font-size="10" fill="var(--on-surface-variant)">Menjaga likuiditas</text>
+            <text x="430" y="160" font-size="10" fill="var(--on-surface-variant)">masuk &amp; keluar</text>
+
+            <rect x="492" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="492" y="78" width="102" height="8" fill="var(--secondary)"></rect>
+            <text x="543" y="106" font-weight="700" fill="var(--on-surface)">5. Peramalan</text>
+            <text x="543" y="122" font-weight="700" fill="var(--on-surface)">Keuangan</text>
+            <text x="543" y="146" font-size="10" fill="var(--on-surface-variant)">Memproyeksikan</text>
+            <text x="543" y="160" font-size="10" fill="var(--on-surface-variant)">biaya akhir (EAC)</text>
+
+            <rect x="605" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="605" y="78" width="102" height="8" fill="var(--data-3)"></rect>
+            <text x="656" y="106" font-weight="700" fill="var(--on-surface)">6. Pelaporan</text>
+            <text x="656" y="122" font-weight="700" fill="var(--on-surface)">Keuangan</text>
+            <text x="656" y="146" font-size="10" fill="var(--on-surface-variant)">Transparansi bagi</text>
+            <text x="656" y="160" font-size="10" fill="var(--on-surface-variant)">sponsor &amp; klien</text>
+
+            <rect x="718" y="78" width="102" height="118" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <rect x="718" y="78" width="102" height="8" fill="var(--data-4)"></rect>
+            <text x="769" y="106" font-weight="700" fill="var(--on-surface)">7. Risiko &amp;</text>
+            <text x="769" y="122" font-weight="700" fill="var(--on-surface)">Pengendalian</text>
+            <text x="769" y="146" font-size="10" fill="var(--on-surface-variant)">Deteksi ancaman &amp;</text>
+            <text x="769" y="160" font-size="10" fill="var(--on-surface-variant)">tindakan koreksi</text>
+          </g>
+
+          <!-- Foundation -->
+          <rect x="30" y="206" width="800" height="32" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="430" y="227" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)" letter-spacing="0.06em">FONDASI: TATA KELOLA, PENCATATAN AKUNTANSI PROYEK &amp; PENGENDALIAN INTERNAL</text>
+        </svg>
+        <span class="svg-caption">Ilustrasi Arsitektur: Tujuh komponen utama yang menopang pengambilan keputusan keuangan proyek.</span>
+      </div>
+
+      <h3 class="sub-title">9 Peran Utama Manajemen Keuangan Proyek</h3>
+      <p class="prose">
+        Mengapa organisasi bersusah payah membangun sistem di atas? Karena manajemen keuangan proyek memegang sembilan fungsi krusial bagi para pengambil keputusan:
+      </p>
+
+      <div class="card-grid-compact">
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">01</span><h4>Merencanakan Keuangan</h4></div>
+          <p>Menetapkan kebutuhan dana, asumsi, batas pengeluaran, skema pendanaan, dan tanggung jawab pelaporan sejak dini.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">02</span><h4>Menyusun &amp; Mengawal Anggaran</h4></div>
+          <p>Membentuk <em>financial baseline</em> yang disetujui sebagai tolok ukur perbandingan kinerja aktual dan proyeksi.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">03</span><h4>Mengalokasikan Sumber Daya</h4></div>
+          <p>Mengarahkan dana yang tersedia ke aktivitas prioritas yang benar-benar mendukung tujuan proyek, bukan habis tanpa arah.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">04</span><h4>Memantau Biaya &amp; Komitmen</h4></div>
+          <p>Tidak hanya melihat uang yang sudah keluar, tetapi juga biaya yang sudah terikat kontrak (<em>committed costs</em>).</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">05</span><h4>Mengelola Arus Kas</h4></div>
+          <p>Mencegah krisis likuiditas saat tagihan besar jatuh tempo meski total anggaran tahunan masih mencukupi.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">06</span><h4>Meramal Kinerja Masa Depan</h4></div>
+          <p>Memperbarui estimasi biaya akhir dan kebutuhan dana tambahan secara berkala berdasarkan data lapangan terbaru.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">07</span><h4>Mengelola Risiko Keuangan</h4></div>
+          <p>Mengantisipasi fluktuasi kurs, kenaikan harga, keterlambatan jadwal, perubahan kontrak, dan kesalahan estimasi.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">08</span><h4>Pelaporan &amp; Akuntabilitas</h4></div>
+          <p>Memberikan informasi status anggaran, varians, dan proyeksi secara tepat waktu kepada sponsor dan pemangku kepentingan.</p>
+        </article>
+        <article class="role-card">
+          <div class="role-head"><span class="index-num">09</span><h4>Mendukung Keputusan Strategis</h4></div>
+          <p>Menjadi dasar pertimbangan saat memilih vendor, mengevaluasi perubahan cakupan, mengambil tindakan korektif, atau melanjutkan proyek.</p>
+        </article>
+      </div>
+
+      <div class="mentor-note" style="margin-top: var(--space-xl);">
+        <div class="mentor-header">
+          <i data-lucide="user-check" width="16" height="16" aria-hidden="true"></i>
+          <span>Catatan Penting Guru: Disiplin Ilmu vs Profesi “Project Finance Manager”</span>
+        </div>
+        <p>
+          Jangan menyamakan <em>Project Financial Management</em> dengan jabatan <em>Project Finance Manager</em>. Manajemen keuangan proyek adalah <strong>kapabilitas organisasi dan disiplin proyek</strong>; sedangkan <em>Project Finance Manager</em> adalah profesional yang mendukungnya—mulai dari menjaga sistem kontrol, meninjau varians bersama pimpinan proyek, mengevaluasi teknologi pelaporan, berkoordinasi dengan tim pengadaan dan akuntansi, menilai dampak finansial perubahan proyek, hingga mendampingi proses rekonsiliasi saat proyek selesai.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 03: LAB PERAMALAN & STUDI KASUS ==================== -->
+    <section class="reveal-section" id="bagian-simulasi">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 03</span>
+          <span class="dossier-meta">Praktik Langsung • Studi Kasus Northstar Ltd. &amp; Apex Engineering</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Dari Angka Masa Lalu Menuju Kendali Masa Depan (Forecasting Lab)</h2>
+      <p class="prose">
+        Sekarang mari kita masuk ke meja kerja Anda sebagai manajer proyek. Di bawah ini ada dua studi kasus nyata: <strong>Northstar Ltd.</strong> (proyek perangkat lunak 12 bulan senilai £500.000) dan <strong>Apex Engineering</strong> (proyek teknik senilai £1.000.000).
+      </p>
+      <p class="prose">
+        Perhatikan bagaimana pada titik tengah proyek (bulan ke-6), biaya aktual dan komitmen ternyata sudah melampaui rencana. Gunakan simulator di bawah untuk melihat bagaimana peramalan (<em>Estimate at Completion</em>) bekerja dan bagaimana tindakan korektif menyelamatkan anggaran akhir!
+      </p>
+
+      <div class="figure-card">
+        <div class="scope-btn-row" role="group" aria-label="Pilih Studi Kasus">
+          <button type="button" class="btn btn-secondary" id="preset-northstar" aria-pressed="true" onclick="loadCasePreset('northstar')">
+            Kasus 1: Northstar Ltd. (£500.000)
+          </button>
+          <button type="button" class="btn btn-secondary" id="preset-apex" aria-pressed="false" onclick="loadCasePreset('apex')">
+            Kasus 2: Apex Engineering (£1.000.000)
+          </button>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="mentor-note" style="margin-top:0;">
+              <div class="mentor-header">
+                <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+                <span id="case-context-title">Konteks Kasus: Northstar Ltd.</span>
+              </div>
+              <p id="case-context-desc">
+                Anggaran disetujui £500.000 untuk 12 bulan. Di bulan ke-6, pekerjaan integrasi membutuhkan dukungan spesialis tambahan sehingga pengeluaran &amp; komitmen melebihi rencana £250.000 menjadi £270.000. Tanpa tindakan korektif, biaya akhir diperkirakan membengkak ke £540.000.
+              </p>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-midcost">
+                Biaya Aktual + Komitmen pada Bulan ke-6 (£)
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-midcost" min="200000" max="700000" step="5000" value="270000" oninput="syncMidCostFromSlider(this.value)">
+                <input type="number" id="input-midcost" min="200000" max="700000" step="5000" value="270000" oninput="syncMidCostFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-action">
+                Efektivitas Tindakan Korektif Sisa Proyek (%)
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-action" min="0" max="100" step="5" value="0" oninput="syncActionFromSlider(this.value)">
+                <input type="number" id="input-action" min="0" max="100" step="5" value="0" oninput="syncActionFromNumber(this.value)">
+              </div>
+              <span class="prose-muted">0% = membiarkan tren berlanjut; 60–100% = memangkas pekerjaan prioritas rendah, meninjau vendor &amp; mengoptimalkan sisa sumber daya.</span>
+            </div>
+
+            <div class="mentor-note" id="sim-mentor-box" style="margin-bottom:0;">
+              <div class="mentor-header">
+                <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+                <span>Diagnosis Mentor</span>
+              </div>
+              <p id="sim-mentor-advice">
+                Tanpa intervensi, laju pembengkakan 8% akan membawa proyek berakhir di £540.000. Coba geser slider “Tindakan Korektif” ke 50% atau lebih untuk melihat efek pengendalian dini!
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-strip">
+              <div class="kpi-mini">
+                <span class="kpi-mini-label">Anggaran Disetujui</span>
+                <span class="kpi-mini-val" id="kpi-budget">£500.000</span>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-mini-label">Varians Bulan ke-6</span>
+                <span class="kpi-mini-val" id="kpi-variance">+£20.000</span>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-mini-label">Proyeksi Akhir (EAC)</span>
+                <span class="kpi-mini-val" id="kpi-eac">£540.000</span>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="forecastChart" aria-label="Grafik Kurva S Rencana Anggaran vs Proyeksi EAC"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 04: ARUS KAS & 7 METRIK KUNCI ==================== -->
+    <section class="reveal-section" id="bagian-aruskas">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 04</span>
+          <span class="dossier-meta">Likuiditas &amp; Pengukuran • Arus Kas &amp; Metrik</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Mengapa Proyek yang “Hemat Anggaran” Tetap Bisa Gagal Bayar?</h2>
+      <p class="prose">
+        Ini adalah salah satu pelajaran paling mengejutkan bagi manajer proyek baru: <strong>total anggaran yang cukup tidak menjamin kas selalu tersedia saat tagihan datang</strong>. Jika pemasok besar meminta pembayaran di bulan ke-3, sementara termin pembayaran klien baru cair di bulan ke-6, proyek Anda akan mengalami kekeringan kas (<em>liquidity gap</em>).
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="sub-title" style="margin-bottom: var(--space-xs);">Simulasi Arus Kas: Pengaruh Penjadwalan Termin</h3>
+            <p class="prose-muted" style="margin:0;">Bandingkan kondisi saldo kas ketika pembayaran vendor mendahului penerimaan klien vs setelah sinkronisasi jadwal.</p>
+          </div>
+          <div class="scope-btn-row" style="margin-bottom:0;" role="group" aria-label="Mode Simulasi Arus Kas">
+            <button type="button" class="btn btn-secondary" id="btn-cf-unbalanced" aria-pressed="true" onclick="setCashflowMode('unbalanced')">
+              Sebelum Sinkronisasi (Krisis Kas)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cf-balanced" aria-pressed="false" onclick="setCashflowMode('balanced')">
+              Setelah Sinkronisasi Termin
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="cashflowChart" aria-label="Grafik Arus Kas Bulanan dan Saldo Kas Kumulatif"></canvas>
+        </div>
+
+        <div class="mentor-note" style="margin-bottom:0;">
+          <div class="mentor-header">
+            <i data-lucide="wallet" width="16" height="16" aria-hidden="true"></i>
+            <span>Pembacaan Grafik Arus Kas</span>
+          </div>
+          <p id="cf-mentor-note">
+            Perhatikan bulan ke-3 hingga ke-5 pada mode “Sebelum Sinkronisasi”: meskipun di akhir bulan ke-12 proyek menghasilkan surplus, saldo kas kumulatif sempat anjlok negatif karena pembayaran pengadaan keluar lebih cepat daripada pencairan dana klien.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">7 Metrik Keuangan Penting yang Wajib Dipantau Manajer Proyek</h3>
+      <p class="prose">
+        Jangan hanya melacak uang yang sudah dibayar. Sambungkan angka keuangan dengan kemajuan pekerjaan aktual di lapangan (termasuk metrik kinerja seperti CPI/CV jika menggunakan <em>Earned Value Management</em>, agar proyek tidak tampak “hemat” hanya karena pekerjaannya tertunda).
+      </p>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>Metrik Keuangan</th>
+              <th>Apa yang Ditunjukkan</th>
+              <th>Kegunaan bagi Manajer Proyek</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Actual Cost</strong> (Biaya Aktual)</td>
+              <td>Biaya yang benar-benar telah terjadi untuk pekerjaan proyek hingga saat ini.</td>
+              <td>Menunjukkan seberapa banyak dana yang sudah terealisasi atau terpakai.</td>
+            </tr>
+            <tr>
+              <td><strong>Budget Variance</strong> (Varians Anggaran)</td>
+              <td>Selisih antara pengeluaran yang dianggarkan dengan realisasi atau proyeksi.</td>
+              <td>Menyoroti pos biaya yang menyimpang dan membutuhkan investigasi segera.</td>
+            </tr>
+            <tr>
+              <td><strong>Committed Cost</strong> (Biaya Komitmen)</td>
+              <td>Kewajiban finansial yang sudah diikat kontrak atau PO meski belum dibayar tunai.</td>
+              <td>Mencegah ilusi bahwa sisa kas yang belum dibelanjakan masih bebas dipakai.</td>
+            </tr>
+            <tr>
+              <td><strong>Estimate at Completion</strong> (EAC)</td>
+              <td>Perkiraan terkini mengenai total biaya akhir saat proyek selesai nanti.</td>
+              <td>Memberi peringatan dini akan potensi pembengkakan (<em>overrun</em>) atau penghematan.</td>
+            </tr>
+            <tr>
+              <td><strong>Cash-Flow Forecast</strong> (Ramalan Arus Kas)</td>
+              <td>Proyeksi dana masuk dan keluar pada periode mendatang.</td>
+              <td>Memastikan likuiditas tersedia tepat waktu saat tagihan jatuh tempo.</td>
+            </tr>
+            <tr>
+              <td><strong>Cost Performance Measures</strong></td>
+              <td>Ukuran seperti <em>Cost Variance</em> atau <em>Cost Performance Index</em> yang membandingkan nilai pekerjaan selesai dengan biaya keluar.</td>
+              <td>Menghubungkan uang yang keluar dengan progres fisik pekerjaan nyata.</td>
+            </tr>
+            <tr>
+              <td><strong>Project Margin / Profitability</strong></td>
+              <td>Hubungan antara pendapatan proyek dan biaya relevan (untuk proyek komersial).</td>
+              <td>Memastikan target keuntungan komersial proyek masih dapat dicapai.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 05: 8 STRATEGI & RISIKO ==================== -->
+    <section class="reveal-section" id="bagian-strategi">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 05</span>
+          <span class="dossier-meta">Eksekusi &amp; Mitigasi • 8 Strategi Kunci &amp; 8 Risiko</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">8 Strategi Kunci Sukses &amp; Peta Risiko Keuangan Proyek</h2>
+      <p class="prose">
+        Setelah memahami siklus dan metriknya, bagaimana praktik terbaik agar proyek Anda tetap sehat hingga penutupan? Centang strategi yang siap Anda terapkan dalam proyek Anda untuk melihat tingkat kesiapan tata kelola keuangan Anda.
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-md);">
+          <div>
+            <span class="dossier-meta">Daftar Periksa Interaktif</span>
+            <h3 class="sub-title" style="margin:0;">Skor Kesiapan Tata Kelola Anda: <span id="readiness-score-text">0 dari 8 Strategi</span></h3>
+          </div>
+          <span class="tag" id="readiness-badge">Baru Memulai</span>
+        </div>
+        <div class="readiness-bar-track" aria-hidden="true">
+          <div class="readiness-bar-fill" id="readiness-bar-fill"></div>
+        </div>
+
+        <div class="strategy-list" id="strategy-checklist" style="margin-top: var(--space-md);">
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="0" onchange="toggleStrategy(0, this.checked)">
+            <div>
+              <strong>1. Susun anggaran proyek yang komprehensif</strong>
+              <div class="prose-muted">Sertakan seluruh biaya tenaga kerja, material, peralatan, pengadaan, jasa, <em>overhead</em>, cadangan kontingensi yang wajar, serta sumber pendanaan.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="1" onchange="toggleStrategy(1, this.checked)">
+            <div>
+              <strong>2. Perbarui ramalan keuangan secara rutin</strong>
+              <div class="prose-muted">Jangan biarkan proyeksi membeku pada asumsi awal; sesuaikan dengan kinerja aktual, perubahan yang disetujui, dan kondisi pasar terbaru.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="2" onchange="toggleStrategy(2, this.checked)">
+            <div>
+              <strong>3. Perkuat pengendalian biaya dan varians</strong>
+              <div class="prose-muted">Bandingkan biaya aktual plus komitmen terhadap anggaran, selidiki akar penyebab selisihnya, dan tentukan apakah tindakan korektif diperlukan.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="3" onchange="toggleStrategy(3, this.checked)">
+            <div>
+              <strong>4. Pertahankan pelaporan keuangan berkala</strong>
+              <div class="prose-muted">Sajikan posisi anggaran, pengeluaran, komitmen, arus kas, dan proyeksi dalam format yang jelas serta mudah dipahami pemangku kepentingan.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="4" onchange="toggleStrategy(4, this.checked)">
+            <div>
+              <strong>5. Identifikasi risiko keuangan sejak dini</strong>
+              <div class="prose-muted">Evaluasi potensi lonjakan harga, keterlambatan pendanaan, risiko kurs, sengketa kontrak, maupun kesalahan estimasi sebelum menjadi krisis.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="5" onchange="toggleStrategy(5, this.checked)">
+            <div>
+              <strong>6. Optimalkan penggunaan sumber daya</strong>
+              <div class="prose-muted">Pengendalian keuangan bukan sekadar memotong belanja, melainkan memastikan setiap rupiah ditempatkan pada aktivitas yang paling berdampak pada tujuan proyek.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="6" onchange="toggleStrategy(6, this.checked)">
+            <div>
+              <strong>7. Komunikasikan isu keuangan secara terbuka</strong>
+              <div class="prose-muted">Jangan sembunyikan varians hingga anggaran habis; komunikasikan konsekuensi finansial sedini mungkin agar pengambil keputusan punya ruang bertindak.</div>
+            </div>
+          </label>
+          <label class="strategy-item">
+            <input type="checkbox" class="strategy-checkbox" value="7" onchange="toggleStrategy(7, this.checked)">
+            <div>
+              <strong>8. Gunakan sistem keuangan dan manajemen proyek yang tepat</strong>
+              <div class="prose-muted">Pilih perangkat lunak yang sesuai kebutuhan nyata proyek (pelacakan biaya, persetujuan, peramalan), bukan sekadar mengejar fitur terbanyak.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Peta 8 Risiko Keuangan Proyek (Klik untuk Lihat Mitigasi Guru)</h3>
+      <p class="prose">
+        Manajemen risiko keuangan bukan bertujuan meramal masa depan dengan sempurna, melainkan mengenali ketidakpastian material cukup awal untuk menyiapkan cadangan kontingensi atau mengubah keputusan.
+      </p>
+
+      <div class="risk-grid" role="group" aria-label="Pilih Kategori Risiko Keuangan">
+        <button type="button" class="risk-btn" id="risk-btn-0" aria-pressed="true" onclick="selectRisk(0)">
+          <span class="index-num">R-01</span>
+          <strong>Risiko Estimasi Biaya</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-1" aria-pressed="false" onclick="selectRisk(1)">
+          <span class="index-num">R-02</span>
+          <strong>Risiko Harga &amp; Inflasi</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-2" aria-pressed="false" onclick="selectRisk(2)">
+          <span class="index-num">R-03</span>
+          <strong>Risiko Mata Uang</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-3" aria-pressed="false" onclick="selectRisk(3)">
+          <span class="index-num">R-04</span>
+          <strong>Risiko Keterlambatan Jadwal</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-4" aria-pressed="false" onclick="selectRisk(4)">
+          <span class="index-num">R-05</span>
+          <strong>Risiko Pendanaan</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-5" aria-pressed="false" onclick="selectRisk(5)">
+          <span class="index-num">R-06</span>
+          <strong>Risiko Kontrak &amp; Pengadaan</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-6" aria-pressed="false" onclick="selectRisk(6)">
+          <span class="index-num">R-07</span>
+          <strong>Risiko Pendapatan</strong>
+        </button>
+        <button type="button" class="risk-btn" id="risk-btn-7" aria-pressed="false" onclick="selectRisk(7)">
+          <span class="index-num">R-08</span>
+          <strong>Risiko Perubahan Cakupan</strong>
+        </button>
+      </div>
+
+      <div class="scope-detail-box" style="margin-top: var(--space-md);" id="risk-detail-box">
+        <span class="tag tag-warning" id="risk-tag">R-01 • Risiko Teknis Awal</span>
+        <h4 id="risk-title" style="font-family: var(--font-headline); font-size: 1.25rem; margin:0;">Risiko Estimasi Biaya (Cost-Estimation Risk)</h4>
+        <p class="prose" id="risk-desc" style="margin:0;">
+          Asumsi awal meremehkan jumlah sumber daya, jam kerja, atau harga pasar yang benar-benar diperlukan untuk menyelesaikan pekerjaan.
+        </p>
+        <p class="prose" id="risk-mitigation" style="margin:0;">
+          <strong>Respons Mentor:</strong> Gunakan data historis proyek serupa, libatkan tenaga ahli teknis saat mengestimasi, dan sediakan cadangan kontingensi berbasis tingkat ketidakpastian.
+        </p>
+      </div>
+
+      <div class="mentor-note" style="margin-top: var(--space-xl);">
+        <div class="mentor-header">
+          <i data-lucide="landmark" width="16" height="16" aria-hidden="true"></i>
+          <span>Catatan Khusus Proyek Skala Besar: Perencanaan Pendanaan &amp; Modal</span>
+        </div>
+        <p>
+          Untuk proyek operasional kecil, perencanaan modal yang rumit tidak selalu dibutuhkan. Namun pada <strong>proyek padat modal (<em>capital-intensive</em>)</strong>, tim wajib memetakan kebutuhan pendanaan bertahap, menilai sumber dana internal vs pembiayaan eksternal, memperhitungkan kebutuhan modal kerja (<em>working capital</em>), menyelaraskan pencairan dana dengan jadwal pelaksanaan, serta terus menguji validitas asumsi investasi sepanjang proyek berjalan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== BAB 06: UJI PEMAHAMAN & FAQ ==================== -->
+    <section class="reveal-section" id="bagian-kuis">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 06</span>
+          <span class="dossier-meta">Evaluasi Bersama Mentor • Skenario Keputusan</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Uji Naluri Keuangan Proyek Anda (5 Skenario Nyata)</h2>
+      <p class="prose">
+        Sebelum menutup kelas ini, mari kita uji cara berpikir Anda melalui lima situasi yang sering menjebak manajer proyek pemula. Pilih jawaban yang paling tepat—saya akan langsung menjelaskan alasan di balik setiap pilihan.
+      </p>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+
+      <div class="figure-card" id="quiz-summary-card" style="margin-top: var(--space-lg); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+        <div>
+          <span class="dossier-meta">Hasil Evaluasi Akhir</span>
+          <h3 class="sub-title" style="margin:0;" id="quiz-score-headline">Anda telah menjawab 0 dari 5 skenario</h3>
+          <p class="prose-muted" style="margin:0;" id="quiz-score-sub">Jawab seluruh skenario di atas untuk melihat umpan balik kelulusan dari mentor.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuizProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Ulangi Kuis</span>
+        </button>
+      </div>
+
+      <div style="margin-top: var(--space-xl); display: grid; gap: var(--space-sm);">
+        <h3 class="sub-title">Ringkasan Cepat Tanya-Jawab (Glosarium Mentor)</h3>
+        <details class="faq-item">
+          <summary>Apa perbedaan utama antara Proyeksi Keuangan (Forecasting) dan Penganggaran (Budgeting)?</summary>
+          <p class="prose" style="margin:0;">Penganggaran menetapkan rencana dasar (<em>baseline</em>) yang disetujui di awal atau saat perubahan resmi disahkan. Sebaliknya, peramalan terus diperbarui menggunakan kinerja aktual dan informasi terbaru untuk memperkirakan biaya akhir (<em>Estimate at Completion</em>) dan kebutuhan kas di masa depan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Mengapa biaya komitmen (Committed Cost) wajib dihitung bersama biaya aktual?</summary>
+          <p class="prose" style="margin:0;">Karena meskipun uang tunai belum keluar dari rekening, kontrak atau pesanan pembelian (PO) yang sudah ditandatangani mengikat kewajiban pembayaran. Mengabaikan komitmen membuat sisa anggaran terlihat seolah-olah masih besar padahal sebenarnya sudah terpakai.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apa yang terjadi pada tahap Penutupan Keuangan (Financial Closeout)?</summary>
+          <p class="prose" style="margin:0;">Pada tahap ke-9 ini, seluruh transaksi yang tersisa diselesaikan, akun direkonsiliasi, kewajiban kontrak dipastikan tuntas, hasil finansial akhir didokumentasikan, dan pelajaran berharga dicatat sebagai acuan estimasi proyek berikutnya.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER SUMBER ==================== -->
+    <footer class="source-footer">
+      <strong>Catatan Sumber &amp; Referensi Materi:</strong>
+      <span>Materi konseptual, alur proses 9 tahap, studi kasus (Northstar Ltd. dan Apex Engineering), 8 strategi kunci, metrik keuangan, serta kategori risiko disusun dan diadaptasi ke dalam bahasa Indonesia dari panduan pendidikan manajemen proyek Academy for International Modern Studies (AIMS) dan kerangka pengaturan manajemen keuangan proyek investasi Bank Dunia.</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DATA & KONSTANTA ==================== */
+    var SCOPE_DATA = {
+      pfm: {
+        tag: `Payung Utama`,
+        title: `Project Financial Management (Manajemen Keuangan Proyek)`,
+        focus: `<strong>Fokus Utama:</strong> Kesehatan keuangan dan pengendalian proyek secara menyeluruh dari perencanaan hingga penutupan keuangan.`,
+        activities: `<strong>Aktivitas Khas:</strong> Perencanaan, penganggaran, pengelolaan arus kas, peramalan masa depan, kontrol biaya, manajemen risiko keuangan, pelaporan, koordinasi pendanaan, dan penutupan keuangan.`,
+        question: `<strong>Pertanyaan Kunci Mentor:</strong> <em>“Apakah proyek ini dikelola secara bertanggung jawab dari sudut pandang keuangan secara keseluruhan?”</em>`
+      },
+      pcm: {
+        tag: `Fokus Biaya`,
+        title: `Project Cost Management (Manajemen Biaya Proyek)`,
+        focus: `<strong>Fokus Utama:</strong> Biaya yang dibutuhkan untuk menyelesaikan pekerjaan proyek sesuai cakupan yang ditetapkan.`,
+        activities: `<strong>Aktivitas Khas:</strong> Estimasi biaya, penyusunan anggaran, pembentukan baseline biaya, pemantauan pengeluaran, analisis varians, dan pengendalian biaya.`,
+        question: `<strong>Pertanyaan Kunci Mentor:</strong> <em>“Apakah biaya proyek tetap berada di dalam anggaran yang telah disetujui?”</em>`
+      },
+      pa: {
+        tag: `Pencatatan Transaksi`,
+        title: `Project Accounting (Akuntansi Proyek)`,
+        focus: `<strong>Fokus Utama:</strong> Pencatatan, pengelompokan, dan rekonsiliasi transaksi keuangan yang berkaitan dengan proyek.`,
+        activities: `<strong>Aktivitas Khas:</strong> Mencatat biaya, pendapatan, faktur, akrual, komitmen kontrak, rekonsiliasi akun, serta jurnal transaksi.`,
+        question: `<strong>Pertanyaan Kunci Mentor:</strong> <em>“Transaksi keuangan apa yang telah terjadi dan bagaimana cara mencatatnya dengan benar?”</em>`
+      }
+    };
+
+    var STAGES_DATA = [
+      {
+        badge: `Fase Perencanaan • Tahap 1 dari 9`,
+        title: `1. Perencanaan Keuangan (Financial Planning)`,
+        activity: `<strong>Aktivitas Utama:</strong> Menentukan asumsi keuangan, batasan anggaran, tujuan finansial, pembagian tanggung jawab, serta prosedur pengendalian.`,
+        purpose: `<strong>Tujuan:</strong> Menetapkan aturan main dan tata kelola tentang bagaimana keuangan proyek akan direncanakan dan dikendalikan.`,
+        mentor: `Sebelum menebak angka biaya, pastikan dulu siapa yang berwenang menyetujui pengeluaran, mata uang apa yang dipakai, dan seberapa sering laporan dikirim ke sponsor proyek.`
+      },
+      {
+        badge: `Fase Perencanaan • Tahap 2 dari 9`,
+        title: `2. Estimasi Biaya (Cost Estimation)`,
+        activity: `<strong>Aktivitas Utama:</strong> Memperkirakan biaya tenaga kerja, material, peralatan, jasa, pengadaan, overhead, serta pos relevan lainnya.`,
+        purpose: `<strong>Tujuan:</strong> Mengetahui besaran kebutuhan dana yang realistis untuk mengeksekusi pekerjaan proyek.`,
+        mentor: `Jangan mengestimasi sendirian di ruang tertutup. Libatkan tim teknis dan gunakan data historis agar estimasi tidak terlalu optimistis.`
+      },
+      {
+        badge: `Fase Perencanaan • Tahap 3 dari 9`,
+        title: `3. Penganggaran (Budgeting)`,
+        activity: `<strong>Aktivitas Utama:</strong> Mengonsolidasikan estimasi yang disetujui dan mengalokasikan sumber daya keuangan ke tiap aktivitas serta periode waktu.`,
+        purpose: `<strong>Tujuan:</strong> Menciptakan baseline keuangan resmi yang menjadi patokan pengendalian selama proyek berjalan.`,
+        mentor: `Anggaran bukan sekadar total angka di akhir; sebar anggaran tersebut per bulan agar kita tahu kapan uang seharusnya keluar.`
+      },
+      {
+        badge: `Fase Likuiditas • Tahap 4 dari 9`,
+        title: `4. Perencanaan Pendanaan & Arus Kas`,
+        activity: `<strong>Aktivitas Utama:</strong> Menentukan kapan dana dibutuhkan serta mengoordinasikan arus masuk, jadwal pembayaran vendor, dan kebutuhan pembiayaan.`,
+        purpose: `<strong>Tujuan:</strong> Menjaga ketersediaan likuiditas yang cukup sepanjang eksekusi proyek.`,
+        mentor: `Pastikan jadwal tagihan vendor tidak menumpuk sebelum pencairan dana dari sponsor atau termin klien masuk ke rekening.`
+      },
+      {
+        badge: `Fase Eksekusi (Berulang) • Tahap 5 dari 9`,
+        title: `5. Pemantauan Keuangan (Financial Monitoring)`,
+        activity: `<strong>Aktivitas Utama:</strong> Melacak pengeluaran aktual, komitmen kontrak, pendapatan (jika ada), dan kinerja keuangan terhadap rencana yang disetujui.`,
+        purpose: `<strong>Tujuan:</strong> Mendeteksi penyimpangan (deviasi) sedini mungkin sebelum berkembang menjadi masalah besar.`,
+        mentor: `Pantau biaya aktual sekaligus biaya komitmen (PO/kontrak yang sudah ditandatangani). Uang yang sudah terikat kontrak bukan lagi dana bebas.`
+      },
+      {
+        badge: `Fase Eksekusi (Berulang) • Tahap 6 dari 9`,
+        title: `6. Peramalan (Forecasting)`,
+        activity: `<strong>Aktivitas Utama:</strong> Memperbarui perkiraan biaya masa depan, kebutuhan kas, dan hasil keuangan akhir menggunakan informasi lapangan terkini.`,
+        purpose: `<strong>Tujuan:</strong> Mengetahui ke mana arah keuangan proyek menuju, alih-alih hanya bergantung pada catatan masa lalu.`,
+        mentor: `Jika di tengah jalan harga material naik 10%, jangan diam saja menunggu akhir tahun—segera hitung ulang perkiraan biaya akhir (Estimate at Completion).`
+      },
+      {
+        badge: `Fase Eksekusi (Berulang) • Tahap 7 dari 9`,
+        title: `7. Pelaporan Keuangan (Financial Reporting)`,
+        activity: `<strong>Aktivitas Utama:</strong> Mengomunikasikan status anggaran, realisasi, arus kas, ramalan, varians, serta isu keuangan signifikan kepada pemangku kepentingan.`,
+        purpose: `<strong>Tujuan:</strong> Mendukung transparansi dan pengambilan keputusan yang berbasis bukti nyata.`,
+        mentor: `Laporan yang baik tidak menyembunyikan masalah. Sajikan selisih angka secara jujur disertai penjelasan penyebab dan opsi solusinya.`
+      },
+      {
+        badge: `Fase Eksekusi (Berulang) • Tahap 8 dari 9`,
+        title: `8. Pengendalian Keuangan (Financial Control)`,
+        activity: `<strong>Aktivitas Utama:</strong> Menyelidiki varians yang signifikan, mengevaluasi permintaan perubahan, mengelola risiko keuangan, dan menerapkan tindakan korektif.`,
+        purpose: `<strong>Tujuan:</strong> Menjaga kinerja keuangan tetap selaras dengan tujuan yang telah disetujui.`,
+        mentor: `Inilah inti kendali: saat proyeksi menunjukkan potensi pembengkakan, kita bisa meninjau prioritas cakupan, menegosiasikan ulang vendor, atau mengoptimalkan sisa sumber daya.`
+      },
+      {
+        badge: `Fase Akhir • Tahap 9 dari 9`,
+        title: `9. Penutupan Keuangan (Financial Closeout)`,
+        activity: `<strong>Aktivitas Utama:</strong> Menyelesaikan seluruh transaksi tertunda, merekonsiliasi akun, memastikan kewajiban finansial tuntas, dan mendokumentasikan hasil akhir.`,
+        purpose: `<strong>Tujuan:</strong> Menetapkan posisi keuangan final proyek serta menyimpan pelajaran berharga (lessons learned) untuk proyek mendatang.`,
+        mentor: `Proyek belum benar-benar selesai sebelum semua faktur beres, akun ditutup rapi, dan selisih antara rencana awal serta realisasi dicatat sebagai bahan belajar tim.`
+      }
+    ];
+
+    var RISK_DATA = [
+      {
+        tag: `R-01 • Risiko Teknis Awal`,
+        title: `Risiko Estimasi Biaya (Cost-Estimation Risk)`,
+        desc: `Asumsi awal meremehkan jumlah sumber daya, keahlian khusus, atau harga yang dibutuhkan untuk menyelesaikan pekerjaan proyek.`,
+        mitigation: `<strong>Respons Mentor:</strong> Gunakan data historis proyek terdahulu, pecah pekerjaan menjadi komponen kecil sebelum mengestimasi, dan siapkan cadangan kontingensi.`
+      },
+      {
+        tag: `R-02 • Risiko Pasar`,
+        title: `Risiko Harga & Inflasi (Price & Inflation Risk)`,
+        desc: `Harga material, upah tenaga kerja, energi, atau jasa pihak ketiga mengalami kenaikan selama proyek berlangsung.`,
+        mitigation: `<strong>Respons Mentor:</strong> Kunci harga melalui kontrak jangka tetap dengan pemasok strategis atau masukkan klausul penyesuaian inflasi dalam anggaran.`
+      },
+      {
+        tag: `R-03 • Risiko Lintas Negara`,
+        title: `Risiko Mata Uang (Currency Risk)`,
+        desc: `Perubahan nilai tukar memengaruhi biaya pengadaan impor atau nilai penerimaan dana dalam mata uang asing.`,
+        mitigation: `<strong>Respons Mentor:</strong> Gunakan lindung nilai (hedging) jika memungkinkan, cocokkan mata uang kontrak dengan sumber pendanaan, atau siapkan penyangga selisih kurs.`
+      },
+      {
+        tag: `R-04 • Risiko Waktu`,
+        title: `Risiko Keuangan Akibat Keterlambatan Jadwal`,
+        desc: `Mundurnya jadwal pekerjaan memicu pembengkakan biaya sewa peralatan, upah tenaga kerja, overhead manajemen, pembiayaan, hingga penalti kontrak.`,
+        mitigation: `<strong>Respons Mentor:</strong> Hubungkan pemantauan biaya dengan jadwal proyek; keterlambatan di jalur kritis hampir selalu berarti tambahan biaya.`
+      },
+      {
+        tag: `R-05 • Risiko Likuiditas`,
+        title: `Risiko Pendanaan (Funding Risk)`,
+        desc: `Dana yang dijanjikan datang lebih lambat dari jadwal atau tiba-tiba dibatasi oleh kebijakan baru pemberi dana.`,
+        mitigation: `<strong>Respons Mentor:</strong> Pantau kepatuhan syarat pencairan dana dan siapkan rencana cadangan arus kas jika terjadi keterlambatan termin.`
+      },
+      {
+        tag: `R-06 • Risiko Komersial`,
+        title: `Risiko Kontrak & Pengadaan`,
+        desc: `Klaim vendor, kegagalan pemasok, perintah perubahan (change orders), atau syarat komersial yang merugikan mengubah hasil keuangan proyek.`,
+        mitigation: `<strong>Respons Mentor:</strong> Perjelas spesifikasi kontrak sebelum tanda tangan, lacak committed costs dengan ketat, dan evaluasi rekam jejak vendor.`
+      },
+      {
+        tag: `R-07 • Risiko Proyek Komersial`,
+        title: `Risiko Pendapatan (Revenue Risk)`,
+        desc: `Untuk proyek yang menghasilkan pendapatan, penjualan bisa lebih rendah dari target, penagihan terlambat, atau pembayaran klien macet.`,
+        mitigation: `<strong>Respons Mentor:</strong> Terapkan syarat termin berbasis milestone yang tegas dan uji sensitivitas arus kas terhadap skenario keterlambatan bayar.`
+      },
+      {
+        tag: `R-08 • Risiko Cakupan`,
+        title: `Risiko Perubahan Cakupan (Scope-Change Risk)`,
+        desc: `Permintaan tambahan fitur atau pekerjaan—baik yang disetujui maupun yang lolos tanpa kontrol (scope creep)—menguras anggaran melampaui rencana awal.`,
+        mitigation: `<strong>Respons Mentor:</strong> Terapkan prosedur pengendalian perubahan formal: setiap tambahan pekerjaan harus dihitung dampak biaya dan jadwalnya sebelum disetujui.`
+      }
+    ];
+
+    var CASE_PRESETS = {
+      northstar: {
+        name: `Northstar Ltd.`,
+        budget: 500000,
+        plannedMid: 250000,
+        defaultMid: 270000,
+        minMid: 200000,
+        maxMid: 400000,
+        desc: `Anggaran disetujui £500.000 untuk 12 bulan. Di bulan ke-6, pekerjaan integrasi membutuhkan dukungan spesialis tambahan sehingga pengeluaran & komitmen melebihi rencana £250.000 menjadi £270.000. Tanpa tindakan korektif, biaya akhir diperkirakan membengkak ke £540.000.`
+      },
+      apex: {
+        name: `Apex Engineering`,
+        budget: 1000000,
+        plannedMid: 500000,
+        defaultMid: 560000,
+        minMid: 400000,
+        maxMid: 750000,
+        desc: `Anggaran disetujui £1.000.000. Pada titik tengah proyek, rencana awal pengeluaran adalah £500.000, namun biaya aktual & komitmen mencapai £560.000 (varians +£60.000) akibat kenaikan harga material dan tambahan kerja subkontraktor. Tanpa koreksi, proyeksi biaya akhir mencapai £1.080.000.`
+      }
+    };
+
+    var QUIZ_QUESTIONS = [
+      {
+        question: `1. Pada bulan ke-4, laporan menunjukkan pengeluaran kas proyek baru 30% dari anggaran, padahal progres jadwal seharusnya sudah 50%. Apa kesimpulan mentor yang paling tepat?`,
+        options: [
+          `Proyek pasti sangat hemat dan bisa membagikan sisa anggarannya sebagai bonus.`,
+          `Proyek mungkin terlihat hemat secara kas hanya karena pekerjaan penting tertunda; manajer wajib mengecek jadwal dan biaya komitmen.`,
+          `Bagian akuntansi proyek salah mencatat angka pengeluaran.`
+        ],
+        correct: 1,
+        explanation: `Tepat sekali! Dalam manajemen keuangan proyek, angka biaya harus selalu dibaca bersama progres jadwal dan komitmen. Pekerjaan yang tertunda membuat tagihannya belum muncul, bukan berarti proyek benar-benar hemat.`
+      },
+      {
+        question: `2. Proyek Anda memiliki total anggaran £500.000 dan total biaya diperkirakan tidak melebihi £480.000. Namun di bulan ke-3 Anda gagal membayar vendor utama. Mengapa hal ini terjadi?`,
+        options: [
+          `Anda mengalami masalah arus kas (cash flow) karena pembayaran vendor jatuh tempo sebelum dana klien/sponsor cair.`,
+          `Perhitungan Estimate at Completion (EAC) Anda tidak menggunakan software akuntansi.`,
+          `Manajer proyek lupa melakukan Financial Closeout di bulan ke-3.`
+        ],
+        correct: 0,
+        explanation: `Benar! Proyek yang sehat secara total anggaran tetap bisa kehabisan uang tunai di tengah jalan jika waktu keluarnya pembayaran lebih cepat daripada waktu masuknya dana (ketidaksinkronan arus kas).`
+      },
+      {
+        question: `3. Anda baru saja menandatangani kontrak pengadaan peralatan senilai £80.000 yang pembayarannya baru dilakukan dua bulan lagi. Di metrik mana angka £80.000 ini wajib langsung dicatat agar tim tidak keliru mengira uangnya masih bebas?`,
+        options: [
+          `Project Margin`,
+          `Committed Cost (Biaya Komitmen)`,
+          `Financial Closeout`
+        ],
+        correct: 1,
+        explanation: `Tepat! Committed Cost melacak kewajiban finansial yang sudah terikat kontrak atau PO meski uang tunai belum ditransfer, sehingga manajer tidak salah mengira sisa kas masih sepenuhnya tersedia.`
+      },
+      {
+        question: `4. Pada studi kasus Northstar Ltd., di bulan ke-6 proyeksi akhir (EAC) menunjukkan proyek akan membengkak menjadi £540.000 dari anggaran £500.000. Apa langkah pengendalian pertama yang paling bertanggung jawab?`,
+        options: [
+          `Menunggu sampai bulan ke-12 berakhir untuk melihat apakah pembengkakan benar-benar terjadi.`,
+          `Meninjau prioritas pekerjaan, komitmen vendor, sisa sumber daya, serta mengomunikasikan proyeksi terbaru kepada sponsor sebelum membuat komitmen baru.`,
+          `Menghapus pos pelaporan keuangan agar sponsor tidak panik.`
+        ],
+        correct: 1,
+        explanation: `Benar sekali! Nilai utama dari peramalan (forecasting) adalah mengubah laporan masa lalu menjadi kendali ke depan—bertindak dan berkoordinasi dengan sponsor sebelum pembengkakan menjadi hasil akhir yang tak terhindarkan.`
+      },
+      {
+        question: `5. Apa perbedaan peran paling mendasar antara Project Accounting dan Project Financial Management?`,
+        options: [
+          `Project Accounting berfokus pada pencatatan dan klasifikasi transaksi yang terjadi, sedangkan Project Financial Management mencakup pandangan menyeluruh termasuk arus kas, peramalan, kontrol risiko, dan dukungan keputusan.`,
+          `Project Accounting hanya dilakukan pada proyek pemerintah, sedangkan Project Financial Management hanya untuk swasta.`,
+          `Keduanya adalah istilah berbeda untuk pekerjaan yang persis sama.`
+        ],
+        correct: 0,
+        explanation: `Sempurna! Akuntansi proyek memastikan transaksi tercatat dan direkonsiliasi dengan akurat, sedangkan manajemen keuangan proyek menggunakan informasi tersebut untuk merencanakan, meramal, mengelola risiko, dan mengendalikan masa depan proyek.`
+      }
+    ];
+
+    /* ==================== STATE APLIKASI ==================== */
+    var appState = {
+      activeScope: 'pfm',
+      activeStage: 0,
+      activePreset: 'northstar',
+      midCost: 270000,
+      actionPct: 0,
+      cashflowMode: 'unbalanced',
+      activeRisk: 0,
+      strategiesChecked: [false, false, false, false, false, false, false, false],
+      quizAnswers: {}
+    };
+
+    var forecastChartInstance = null;
+    var cashflowChartInstance = null;
+
+    /* ==================== HELPER WARNA DARI TOKEN CSS ==================== */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatGBP(num) {
+      var rounded = Math.round(num);
+      return '£' + rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    /* ==================== STATE PERSISTENCE ==================== */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Abaikan error penyimpanan di luar sandbox */
+      }
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      var checkedCount = 0;
+      for (var i = 0; i < appState.strategiesChecked.length; i++) {
+        if (appState.strategiesChecked[i]) checkedCount++;
+      }
+      var answeredCount = Object.keys(appState.quizAnswers).length;
+      var el = document.getElementById('progress-status-label');
+      if (el) {
+        el.textContent = 'Progres Belajar: ' + checkedCount + '/8 Strategi • ' + answeredCount + '/5 Kuis';
+      }
+    }
+
+    /* ==================== NAVIGASI HALUS ==================== */
+    function scrollToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /* ==================== BAB 00: PILIH DISIPLIN ==================== */
+    function handleKeyActivate(event, scopeKey) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectScope(scopeKey);
+      }
+    }
+
+    function selectScope(scopeKey) {
+      var data = SCOPE_DATA[scopeKey];
+      if (!data) return;
+      appState.activeScope = scopeKey;
+
+      var keys = ['pfm', 'pcm', 'pa'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var btn = document.getElementById('btn-scope-' + k);
+        var row = document.getElementById('row-scope-' + k);
+        var rect = document.getElementById('svg-scope-' + k);
+        var isActive = (k === scopeKey);
+        if (btn) btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (row) {
+          if (isActive) row.classList.add('row-highlight');
+          else row.classList.remove('row-highlight');
+        }
+        if (rect) {
+          rect.setAttribute('stroke-width', isActive ? '3.5' : '1.5');
+        }
+      }
+
+      var tagEl = document.getElementById('scope-tag');
+      var titleEl = document.getElementById('scope-title');
+      var focusEl = document.getElementById('scope-focus');
+      var actEl = document.getElementById('scope-activities');
+      var qEl = document.getElementById('scope-question');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (focusEl) focusEl.innerHTML = data.focus;
+      if (actEl) actEl.innerHTML = data.activities;
+      if (qEl) qEl.innerHTML = data.question;
+
+      saveAppState();
+    }
+
+    /* ==================== BAB 01: SIKLUS 9 TAHAP ==================== */
+    function handleStageKey(event, idx) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectStage(idx);
+      }
+    }
+
+    function selectStage(idx) {
+      if (idx < 0 || idx >= STAGES_DATA.length) return;
+      appState.activeStage = idx;
+      var stage = STAGES_DATA[idx];
+
+      for (var i = 0; i < STAGES_DATA.length; i++) {
+        var pill = document.getElementById('pill-stage-' + i);
+        var node = document.getElementById('node-stage-' + i);
+        var active = (i === idx);
+        if (pill) pill.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (node) {
+          var rect = node.querySelector('rect');
+          var texts = node.querySelectorAll('text');
+          if (rect) {
+            rect.setAttribute('fill', active ? 'var(--primary-container)' : 'var(--surface-container-low)');
+            rect.setAttribute('stroke', active ? 'var(--outline)' : 'var(--outline-variant)');
+            rect.setAttribute('stroke-width', active ? '2.2' : '1.5');
+          }
+          if (texts && texts.length >= 3) {
+            texts[0].setAttribute('fill', active ? 'var(--on-primary-container)' : 'var(--secondary)');
+            texts[1].setAttribute('fill', active ? 'var(--on-primary-container)' : 'var(--on-surface)');
+            texts[2].setAttribute('fill', active ? 'var(--on-primary-container)' : 'var(--on-surface-variant)');
+          }
+        }
+      }
+
+      var badgeEl = document.getElementById('stage-phase-badge');
+      var titleEl = document.getElementById('stage-title');
+      var actEl = document.getElementById('stage-activity');
+      var purpEl = document.getElementById('stage-purpose');
+      var menEl = document.getElementById('stage-mentor');
+      var cntEl = document.getElementById('stage-counter');
+      var prevBtn = document.getElementById('btn-stage-prev');
+      var nextBtn = document.getElementById('btn-stage-next');
+
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (actEl) actEl.innerHTML = stage.activity;
+      if (purpEl) purpEl.innerHTML = stage.purpose;
+      if (menEl) menEl.textContent = stage.mentor;
+      if (cntEl) cntEl.textContent = 'Tahap ' + (idx + 1) + ' / 9';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === STAGES_DATA.length - 1);
+
+      saveAppState();
+    }
+
+    function stepStage(delta) {
+      selectStage(appState.activeStage + delta);
+    }
+
+    /* ==================== BAB 03: SIMULATOR PERAMALAN ==================== */
+    function loadCasePreset(presetKey, skipSave) {
+      var preset = CASE_PRESETS[presetKey];
+      if (!preset) return;
+      appState.activePreset = presetKey;
+      appState.midCost = preset.defaultMid;
+      appState.actionPct = 0;
+
+      var btnN = document.getElementById('preset-northstar');
+      var btnA = document.getElementById('preset-apex');
+      if (btnN) btnN.setAttribute('aria-pressed', presetKey === 'northstar' ? 'true' : 'false');
+      if (btnA) btnA.setAttribute('aria-pressed', presetKey === 'apex' ? 'true' : 'false');
+
+      var ctxTitle = document.getElementById('case-context-title');
+      var ctxDesc = document.getElementById('case-context-desc');
+      if (ctxTitle) ctxTitle.textContent = 'Konteks Kasus: ' + preset.name;
+      if (ctxDesc) ctxDesc.textContent = preset.desc;
+
+      var sMid = document.getElementById('slider-midcost');
+      var nMid = document.getElementById('input-midcost');
+      var sAct = document.getElementById('slider-action');
+      var nAct = document.getElementById('input-action');
+
+      if (sMid) {
+        sMid.min = preset.minMid;
+        sMid.max = preset.maxMid;
+        sMid.value = preset.defaultMid;
+      }
+      if (nMid) {
+        nMid.min = preset.minMid;
+        nMid.max = preset.maxMid;
+        nMid.value = preset.defaultMid;
+      }
+      if (sAct) sAct.value = 0;
+      if (nAct) nAct.value = 0;
+
+      updateForecastSimulation();
+      if (!skipSave) saveAppState();
+    }
+
+    function syncMidCostFromSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.midCost = num;
+      var inputEl = document.getElementById('input-midcost');
+      if (inputEl) inputEl.value = num;
+      updateForecastSimulation();
+      saveAppState();
+    }
+
+    function syncMidCostFromNumber(val) {
+      var preset = CASE_PRESETS[appState.activePreset] || CASE_PRESETS.northstar;
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < preset.minMid) num = preset.minMid;
+      if (num > preset.maxMid) num = preset.maxMid;
+      appState.midCost = num;
+      var sliderEl = document.getElementById('slider-midcost');
+      if (sliderEl) sliderEl.value = num;
+      updateForecastSimulation();
+      saveAppState();
+    }
+
+    function syncActionFromSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.actionPct = num;
+      var inputEl = document.getElementById('input-action');
+      if (inputEl) inputEl.value = num;
+      updateForecastSimulation();
+      saveAppState();
+    }
+
+    function syncActionFromNumber(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0) num = 0;
+      if (num > 100) num = 100;
+      appState.actionPct = num;
+      var sliderEl = document.getElementById('slider-action');
+      if (sliderEl) sliderEl.value = num;
+      updateForecastSimulation();
+      saveAppState();
+    }
+
+    function updateForecastSimulation() {
+      var preset = CASE_PRESETS[appState.activePreset] || CASE_PRESETS.northstar;
+      var budget = preset.budget;
+      var plannedMid = preset.plannedMid;
+      var midCost = appState.midCost;
+      var actionPct = appState.actionPct;
+
+      var midVariance = midCost - plannedMid;
+      /* Laju pembengkakan di titik tengah proyek diteruskan ke paruh kedua jika tanpa tindakan korektif */
+      var unmitigatedSecondHalf = plannedMid + midVariance;
+      var unmitigatedEAC = midCost + unmitigatedSecondHalf;
+
+      /* Tindakan korektif menekan ekses pengeluaran di sisa 6 bulan proyek */
+      var recoverableOverrun = Math.max(0, unmitigatedSecondHalf - (budget - midCost));
+      var mitigatedEAC = unmitigatedEAC - (recoverableOverrun * (actionPct / 100));
+
+      var kpiBudget = document.getElementById('kpi-budget');
+      var kpiVar = document.getElementById('kpi-variance');
+      var kpiEac = document.getElementById('kpi-eac');
+      var adviceEl = document.getElementById('sim-mentor-advice');
+
+      if (kpiBudget) kpiBudget.textContent = formatGBP(budget);
+      if (kpiVar) {
+        var sign = midVariance > 0 ? '+' : '';
+        kpiVar.textContent = sign + formatGBP(midVariance);
+        kpiVar.style.color = midVariance > 0 ? 'var(--error)' : 'var(--positive)';
+      }
+      if (kpiEac) {
+        kpiEac.textContent = formatGBP(mitigatedEAC);
+        kpiEac.style.color = mitigatedEAC > budget ? 'var(--error)' : 'var(--positive)';
+      }
+
+      if (adviceEl) {
+        if (midVariance <= 0) {
+          adviceEl.textContent = `Biaya di bulan ke-6 masih berada pada atau di bawah rencana (${formatGBP(midCost)} vs ${formatGBP(plannedMid)}). Pastikan kondisi ini bukan karena jadwal pekerjaan tertunda, lalu pertahankan pemantauan komitmen.`;
+        } else if (mitigatedEAC <= budget) {
+          adviceEl.textContent = `Langkah korektif sebesar ${actionPct}% berhasil meredam sisa pengeluaran sehingga proyeksi akhir kembali aman di ${formatGBP(mitigatedEAC)} (di bawah batas ${formatGBP(budget)}). Segera sahkan penyesuaian ini bersama sponsor.`;
+        } else {
+          var gap = mitigatedEAC - budget;
+          adviceEl.textContent = `Perhatian: proyeksi akhir masih berpotensi melampaui anggaran sebesar ${formatGBP(gap)} (EAC ${formatGBP(mitigatedEAC)}). Tingkatkan efisiensi tindakan korektif atau ajukan permohonan kontingensi resmi ke sponsor.`;
+        }
+      }
+
+      renderForecastChart(budget, plannedMid, midCost, unmitigatedEAC, mitigatedEAC);
+    }
+
+    function renderForecastChart(budget, plannedMid, midCost, unmitigatedEAC, mitigatedEAC) {
+      var canvas = document.getElementById('forecastChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var labels = [`Bln 0`, `Bln 2`, `Bln 4`, `Bln 6 (Saat Ini)`, `Bln 8`, `Bln 10`, `Bln 12 (Akhir)`];
+      var planSeries = [
+        0,
+        Math.round(budget * 0.16),
+        Math.round(budget * 0.33),
+        plannedMid,
+        Math.round(budget * 0.67),
+        Math.round(budget * 0.84),
+        budget
+      ];
+
+      var actualSeries = [
+        0,
+        Math.round(midCost * 0.31),
+        Math.round(midCost * 0.64),
+        midCost,
+        null,
+        null,
+        null
+      ];
+
+      var unmitigatedSeries = [
+        null,
+        null,
+        null,
+        midCost,
+        Math.round(midCost + (unmitigatedEAC - midCost) * 0.33),
+        Math.round(midCost + (unmitigatedEAC - midCost) * 0.67),
+        Math.round(unmitigatedEAC)
+      ];
+
+      var mitigatedSeries = [
+        null,
+        null,
+        null,
+        midCost,
+        Math.round(midCost + (mitigatedEAC - midCost) * 0.33),
+        Math.round(midCost + (mitigatedEAC - midCost) * 0.67),
+        Math.round(mitigatedEAC)
+      ];
+
+      var cPlan = getCssToken('--data-context') || '#c4bfb2';
+      var cActual = getCssToken('--data-1') || '#1f4e5f';
+      var cUnmit = getCssToken('--data-4') || '#b84a39';
+      var cMit = getCssToken('--data-3') || '#2b6e52';
+      var cText = getCssToken('--on-surface-variant') || '#56585c';
+      var cGrid = getCssToken('--outline-variant') || '#dedad0';
+
+      if (forecastChartInstance) {
+        forecastChartInstance.data.datasets[0].data = planSeries;
+        forecastChartInstance.data.datasets[1].data = actualSeries;
+        forecastChartInstance.data.datasets[2].data = unmitigatedSeries;
+        forecastChartInstance.data.datasets[3].data = mitigatedSeries;
+        forecastChartInstance.update();
+        return;
+      }
+
+      forecastChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Rencana Anggaran (Baseline)`,
+              data: planSeries,
+              borderColor: cPlan,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.2,
+              pointRadius: 3
+            },
+            {
+              label: `Aktual + Komitmen (s.d. Bln 6)`,
+              data: actualSeries,
+              borderColor: cActual,
+              backgroundColor: cActual,
+              borderWidth: 3,
+              tension: 0.2,
+              pointRadius: 4
+            },
+            {
+              label: `Proyeksi Tanpa Koreksi`,
+              data: unmitigatedSeries,
+              borderColor: cUnmit,
+              borderWidth: 2,
+              borderDash: [3, 3],
+              tension: 0.2,
+              pointRadius: 3
+            },
+            {
+              label: `Proyeksi Setelah Koreksi`,
+              data: mitigatedSeries,
+              borderColor: cMit,
+              backgroundColor: cMit,
+              borderWidth: 3,
+              tension: 0.2,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cText, boxWidth: 14, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  if (ctx.parsed.y === null) return '';
+                  return ctx.dataset.label + ': ' + formatGBP(ctx.parsed.y);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                callback: function(v) { return '£' + Math.round(v / 1000) + 'k'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==================== BAB 04: SIMULASI ARUS KAS ==================== */
+    function setCashflowMode(mode) {
+      appState.cashflowMode = mode;
+      var btnUn = document.getElementById('btn-cf-unbalanced');
+      var btnBal = document.getElementById('btn-cf-balanced');
+      if (btnUn) btnUn.setAttribute('aria-pressed', mode === 'unbalanced' ? 'true' : 'false');
+      if (btnBal) btnBal.setAttribute('aria-pressed', mode === 'balanced' ? 'true' : 'false');
+
+      var noteEl = document.getElementById('cf-mentor-note');
+      if (noteEl) {
+        if (mode === 'unbalanced') {
+          noteEl.textContent = `Perhatikan bulan ke-3 hingga ke-5 pada mode “Sebelum Sinkronisasi”: meskipun di akhir bulan ke-12 proyek menghasilkan surplus, saldo kas kumulatif sempat anjlok negatif karena pembayaran pengadaan keluar lebih cepat daripada pencairan dana klien.`;
+        } else {
+          noteEl.textContent = `Bagus! Setelah termin penerimaan dimajukan (uang muka & termin milestone) dan pembayaran pemasok besar diselaraskan di bulan ke-3, saldo kas kumulatif tetap positif sepanjang 12 bulan tanpa krisis likuiditas.`;
+        }
+      }
+
+      renderCashflowChart(mode);
+      saveAppState();
+    }
+
+    function renderCashflowChart(mode) {
+      var canvas = document.getElementById('cashflowChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var months = [`Bln 1`, `Bln 2`, `Bln 3`, `Bln 4`, `Bln 5`, `Bln 6`, `Bln 7`, `Bln 8`, `Bln 9`, `Bln 10`, `Bln 11`, `Bln 12`];
+      var inflows = mode === 'unbalanced'
+        ? [40, 20, 10, 15, 20, 140, 40, 40, 45, 50, 50, 80]
+        : [90, 50, 75, 45, 45, 75, 40, 35, 30, 25, 20, 20];
+      var outflows = [30, 40, 95, 65, 50, 45, 40, 40, 35, 30, 25, 25];
+
+      var cumulativeBalance = [];
+      var running = 0;
+      for (var i = 0; i < months.length; i++) {
+        running += (inflows[i] - outflows[i]);
+        cumulativeBalance.push(running);
+      }
+
+      var cIn = getCssToken('--data-3') || '#2b6e52';
+      var cOut = getCssToken('--data-4') || '#b84a39';
+      var cBal = getCssToken('--data-1') || '#1f4e5f';
+      var cText = getCssToken('--on-surface-variant') || '#56585c';
+      var cGrid = getCssToken('--outline-variant') || '#dedad0';
+
+      if (cashflowChartInstance) {
+        cashflowChartInstance.data.datasets[0].data = inflows;
+        cashflowChartInstance.data.datasets[1].data = outflows;
+        cashflowChartInstance.data.datasets[2].data = cumulativeBalance;
+        cashflowChartInstance.update();
+        return;
+      }
+
+      cashflowChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            {
+              label: `Kas Masuk (£ Ribu)`,
+              data: inflows,
+              backgroundColor: cIn,
+              borderRadius: 3
+            },
+            {
+              label: `Kas Keluar (£ Ribu)`,
+              data: outflows,
+              backgroundColor: cOut,
+              borderRadius: 3
+            },
+            {
+              type: 'line',
+              label: `Saldo Kas Kumulatif (£ Ribu)`,
+              data: cumulativeBalance,
+              borderColor: cBal,
+              backgroundColor: cBal,
+              borderWidth: 3,
+              tension: 0.25,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cText, boxWidth: 14, padding: 14 }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                callback: function(v) { return '£' + v + 'k'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==================== BAB 05: CHECKLIST 8 STRATEGI & RISIKO ==================== */
+    function toggleStrategy(index, isChecked) {
+      appState.strategiesChecked[index] = Boolean(isChecked);
+      renderStrategyUI();
+      saveAppState();
+    }
+
+    function renderStrategyUI() {
+      var listEl = document.getElementById('strategy-checklist');
+      if (!listEl) return;
+      var items = listEl.querySelectorAll('.strategy-item');
+      var count = 0;
+
+      for (var i = 0; i < items.length; i++) {
+        var checked = Boolean(appState.strategiesChecked[i]);
+        if (checked) count++;
+        var cb = items[i].querySelector('.strategy-checkbox');
+        if (cb) cb.checked = checked;
+        if (checked) items[i].classList.add('is-checked');
+        else items[i].classList.remove('is-checked');
+      }
+
+      var pct = Math.round((count / 8) * 100);
+      var fillEl = document.getElementById('readiness-bar-fill');
+      var textEl = document.getElementById('readiness-score-text');
+      var badgeEl = document.getElementById('readiness-badge');
+
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (textEl) textEl.textContent = count + ' dari 8 Strategi (' + pct + '%)';
+      if (badgeEl) {
+        badgeEl.className = 'tag';
+        if (count === 0) {
+          badgeEl.textContent = 'Baru Memulai';
+        } else if (count <= 4) {
+          badgeEl.textContent = 'Tahap Penguatan';
+          badgeEl.classList.add('tag-warning');
+        } else if (count < 8) {
+          badgeEl.textContent = 'Tata Kelola Baik';
+          badgeEl.classList.add('tag-positive');
+        } else {
+          badgeEl.textContent = 'Siap Eksekusi Penuh';
+          badgeEl.classList.add('tag-positive');
+        }
+      }
+      updateHeaderProgress();
+    }
+
+    function selectRisk(idx) {
+      if (idx < 0 || idx >= RISK_DATA.length) return;
+      appState.activeRisk = idx;
+      var r = RISK_DATA[idx];
+
+      for (var i = 0; i < RISK_DATA.length; i++) {
+        var btn = document.getElementById('risk-btn-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+
+      var tagEl = document.getElementById('risk-tag');
+      var titleEl = document.getElementById('risk-title');
+      var descEl = document.getElementById('risk-desc');
+      var mitEl = document.getElementById('risk-mitigation');
+
+      if (tagEl) tagEl.textContent = r.tag;
+      if (titleEl) titleEl.textContent = r.title;
+      if (descEl) descEl.textContent = r.desc;
+      if (mitEl) mitEl.innerHTML = r.mitigation;
+
+      saveAppState();
+    }
+
+    /* ==================== BAB 06: KUIS INTERAKTIF ==================== */
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (var qIdx = 0; qIdx < QUIZ_QUESTIONS.length; qIdx++) {
+        var q = QUIZ_QUESTIONS[qIdx];
+        var chosen = appState.quizAnswers.hasOwnProperty(String(qIdx)) ? appState.quizAnswers[String(qIdx)] : null;
+
+        var card = document.createElement('article');
+        card.className = 'quiz-card';
+
+        var title = document.createElement('h3');
+        title.className = 'sub-title';
+        title.style.fontSize = '1.125rem';
+        title.style.margin = '0';
+        title.textContent = q.question;
+        card.appendChild(title);
+
+        var optWrap = document.createElement('div');
+        optWrap.className = 'quiz-options';
+
+        for (var oIdx = 0; oIdx < q.options.length; oIdx++) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.setAttribute('onclick', 'answerQuiz(' + qIdx + ',' + oIdx + ')');
+          if (chosen !== null) {
+            btn.disabled = true;
+            if (oIdx === q.correct) btn.classList.add('opt-correct');
+            else if (oIdx === chosen && chosen !== q.correct) btn.classList.add('opt-wrong');
+          }
+
+          var letter = document.createElement('span');
+          letter.className = 'index-num';
+          letter.textContent = String.fromCharCode(65 + oIdx) + '.';
+
+          var txt = document.createElement('span');
+          txt.textContent = q.options[oIdx];
+
+          btn.appendChild(letter);
+          btn.appendChild(txt);
+          optWrap.appendChild(btn);
+        }
+        card.appendChild(optWrap);
+
+        var fb = document.createElement('div');
+        fb.className = 'quiz-feedback';
+        if (chosen !== null) {
+          var isRight = (chosen === q.correct);
+          fb.classList.add('is-visible', isRight ? 'fb-correct' : 'fb-wrong');
+          fb.innerHTML = '<strong>' + (isRight ? 'Jawaban Tepat — ' : 'Perlu Diluruskan — ') + '</strong>' + q.explanation;
+        }
+        card.appendChild(fb);
+        container.appendChild(card);
+      }
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizSummary() {
+      var total = QUIZ_QUESTIONS.length;
+      var answered = 0;
+      var correct = 0;
+
+      for (var i = 0; i < total; i++) {
+        if (appState.quizAnswers.hasOwnProperty(String(i))) {
+          answered++;
+          if (appState.quizAnswers[String(i)] === QUIZ_QUESTIONS[i].correct) {
+            correct++;
+          }
+        }
+      }
+
+      var headEl = document.getElementById('quiz-score-headline');
+      var subEl = document.getElementById('quiz-score-sub');
+      if (headEl) {
+        headEl.textContent = 'Terjawab ' + answered + ' dari ' + total + ' skenario (' + correct + ' tepat)';
+      }
+      if (subEl) {
+        if (answered === 0) {
+          subEl.textContent = `Jawab seluruh skenario di atas untuk melihat umpan balik kelulusan dari mentor.`;
+        } else if (answered < total) {
+          subEl.textContent = `Lanjutkan ${total - answered} skenario lagi untuk menyelesaikan evaluasi penuh.`;
+        } else if (correct >= 4) {
+          subEl.textContent = `Luar biasa! Anda sudah menguasai cara berpikir seorang manajer keuangan proyek yang proaktif.`;
+        } else {
+          subEl.textContent = `Bagus sudah mencoba! Tinjau kembali penjelasan mentor pada soal yang keliru, lalu coba ulangi kuis.`;
+        }
+      }
+      updateHeaderProgress();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk konfirmasi ulang';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = '<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Ulangi Kuis</span>';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ==================== INISIALISASI HALAMAN ==================== */
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeScope && SCOPE_DATA[saved.activeScope]) appState.activeScope = saved.activeScope;
+            if (typeof saved.activeStage === 'number') appState.activeStage = saved.activeStage;
+            if (saved.activePreset && CASE_PRESETS[saved.activePreset]) appState.activePreset = saved.activePreset;
+            if (typeof saved.midCost === 'number') appState.midCost = saved.midCost;
+            if (typeof saved.actionPct === 'number') appState.actionPct = saved.actionPct;
+            if (saved.cashflowMode === 'balanced' || saved.cashflowMode === 'unbalanced') appState.cashflowMode = saved.cashflowMode;
+            if (typeof saved.activeRisk === 'number') appState.activeRisk = saved.activeRisk;
+            if (Array.isArray(saved.strategiesChecked) && saved.strategiesChecked.length === 8) {
+              appState.strategiesChecked = saved.strategiesChecked;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        }
+      } catch (e) {
+        /* Gunakan state bawaan jika getAppState tidak tersedia */
+      }
+
+      /* Sinkronkan UI dari state */
+      selectScope(appState.activeScope);
+      selectStage(appState.activeStage);
+
+      /* Terapkan preset & nilai tersimpan */
+      var savedMid = appState.midCost;
+      var savedAct = appState.actionPct;
+      loadCasePreset(appState.activePreset, true);
+      appState.midCost = savedMid;
+      appState.actionPct = savedAct;
+      var sMid = document.getElementById('slider-midcost');
+      var nMid = document.getElementById('input-midcost');
+      var sAct = document.getElementById('slider-action');
+      var nAct = document.getElementById('input-action');
+      if (sMid) sMid.value = savedMid;
+      if (nMid) nMid.value = savedMid;
+      if (sAct) sAct.value = savedAct;
+      if (nAct) nAct.value = savedAct;
+      updateForecastSimulation();
+
+      setCashflowMode(appState.cashflowMode);
+      selectRisk(appState.activeRisk);
+      renderStrategyUI();
+      renderQuiz();
+      updateHeaderProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

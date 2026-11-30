@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Memahami Gantt Chart dalam Manajemen Proyek — Panduan Interaktif</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Semantic & Focus */
+      --positive: #1f6f6b;
+      --positive-container: #bcd9d2;
+      --warning: #a87710;
+      --warning-container: #f5dfb0;
+      --error-container: #f7d6dc;
+      --focus: #1f6f6b;
+
+      /* Additional Moderne washes */
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --teal-tint: color-mix(in srgb, var(--primary) 12%, var(--surface-container-low));
+      --orange-tint: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-sm: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --soft-border: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10.5rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      max-width: 17ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 64ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .accent-word { color: var(--secondary); }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .stamp {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .north-star-line {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--primary);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+    .quote-teacher {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 54ch;
+    }
+
+    /* Title block with multiplied orbs (Moderne Treatment 2) */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-inline-end: 0;
+    }
+
+    /* Pills, chips, buttons (Moderne Treatment 3) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--error);
+    }
+    .btn-sand {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-sand:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      letter-spacing: 0.03em;
+    }
+    .chip-teal {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip-orange {
+      background-color: var(--orange-tint);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Lesson Roadmap Navigation */
+    .roadmap-nav {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .roadmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 14%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .pill-link:hover {
+      background-color: var(--surface-container);
+    }
+    .pill-link.active, .pill-link.visited {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+    .pill-link.visited-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Leaf cards (Moderne Treatment 1) */
+    .leaf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background-color: var(--mustard-wash);
+      color: var(--on-surface);
+    }
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background-color: var(--primary-container);
+    }
+    .leaf-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Section framing */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .section-intro {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .teacher-callout {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .teacher-callout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    /* Two-column layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Purpose interactive explorer */
+    .purpose-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .purpose-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .purpose-btn:hover { background-color: var(--surface-container); }
+    .purpose-btn.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    .visual-stage {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Anatomy X-Ray stage */
+    .anatomy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .anatomy-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+    .anatomy-pane {
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      background-color: var(--background);
+      transition: border-color var(--dur-short) var(--ease-in-out), background-color var(--dur-short) var(--ease-in-out), opacity var(--dur-short) var(--ease-in-out);
+    }
+    .anatomy-pane.is-focused {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+    .anatomy-pane.is-dimmed {
+      opacity: 0.42;
+    }
+    .anatomy-pane.is-warning {
+      border-color: var(--secondary);
+      background-color: var(--orange-tint);
+    }
+
+    /* Tables (Moderne style) */
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.moderne-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--outline);
+    }
+    table.moderne-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.moderne-table tr.is-highlighted td {
+      background-color: var(--mustard-soft);
+    }
+    .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* 9 Components Interactive Deck */
+    .component-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .comp-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .comp-pill:hover { background-color: var(--surface-container); }
+    .comp-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive 7-Step Builder + Case Study */
+    .builder-shell {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .step-chip.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+    .step-instruction-card {
+      background-color: var(--mustard-soft);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Live Interactive Gantt Matrix for Case Study */
+    .gantt-interactive-box {
+      background-color: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .gantt-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      min-height: 290px;
+    }
+    .sim-panel {
+      background-color: var(--primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-field label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .slider-pair {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slider-pair input[type="range"] {
+      flex: 1;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 72px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline);
+    }
+
+    /* Agile vs Waterfall switcher */
+    .methodology-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Mistakes interactive grid */
+    .mistake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mistake-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .mistake-card.is-revealed {
+      background-color: var(--primary-container);
+    }
+    .mistake-toggle {
+      justify-self: start;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mistake-toggle:hover { background-color: var(--surface-container); }
+
+    /* Quiz section */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-question-card {
+      background-color: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 500;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded-sm);
+      border-left: 4px solid var(--primary);
+      background-color: var(--teal-tint);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback.is-error-fb {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* SVG chart typography */
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface);
+    }
+    .svg-label-muted {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-label-white {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-primary);
+    }
+
+    /* Container queries & Mobile responsive */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .anatomy-wrapper { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .title-block {
+        padding: var(--space-lg) var(--space-md);
+        background-image: none;
+      }
+      .title-block > * { padding-inline-end: 0; }
+      .split-layout, .split-balanced, .anatomy-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / TITLE BLOCK -->
+    <header class="title-block">
+      <span class="stamp">Kelas Interaktif Manajemen Proyek</span>
+      <h1>Memahami Gantt Chart <span class="accent-word">Langkah</span> demi Langkah</h1>
+      <p class="north-star-line">
+        Bagaimana cara mengubah daftar pekerjaan yang rumit menjadi peta jadwal yang jernih, terukur, dan mudah dipahami seluruh tim? Mari kita bedah bersama secara bertahap.
+      </p>
+      <div class="title-meta-row">
+        <a href="#modul-1" class="btn btn-primary" onclick="markSectionVisited('modul-1')">Mulai Belajar dari Langkah 1</a>
+        <a href="#modul-4" class="btn btn-sand" onclick="markSectionVisited('modul-4')">Langsung ke Simulasi Proyek</a>
+        <span class="chip">Estimasi Belajar: 10 Menit</span>
+      </div>
+    </header>
+
+    <!-- PROGRESS & CHAPTER ROADMAP -->
+    <nav class="roadmap-nav" aria-label="Peta Pembelajaran">
+      <div class="roadmap-header">
+        <div>
+          <span class="kicker" style="margin-bottom: 0;">Peta Belajar Anda</span>
+          <div id="roadmap-status-text" style="font-weight: 500; font-size: 0.95rem;">
+            Progres Materi: 1 dari 7 bagian telah dijelajahi
+          </div>
+        </div>
+        <span class="chip chip-teal" id="quiz-mini-badge">Kuis: Belum Dikerjakan</span>
+      </div>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="roadmap-progress-bar"></div>
+      </div>
+      <div class="pill-nav">
+        <a class="pill-link" data-sec="modul-1" href="#modul-1" onclick="markSectionVisited('modul-1')">1. Konsep &amp; Tujuan</a>
+        <a class="pill-link" data-sec="modul-2" href="#modul-2" onclick="markSectionVisited('modul-2')">2. Grid &amp; Timeline</a>
+        <a class="pill-link" data-sec="modul-3" href="#modul-3" onclick="markSectionVisited('modul-3')">3. 9 Komponen Inti</a>
+        <a class="pill-link" data-sec="modul-4" href="#modul-4" onclick="markSectionVisited('modul-4')">4. Proyek Peluncuran Web</a>
+        <a class="pill-link" data-sec="modul-5" href="#modul-5" onclick="markSectionVisited('modul-5')">5. Agile, PERT &amp; Timeline</a>
+        <a class="pill-link" data-sec="modul-6" href="#modul-6" onclick="markSectionVisited('modul-6')">6. Kesalahan Umum</a>
+        <a class="pill-link" data-sec="modul-7" href="#modul-7" onclick="markSectionVisited('modul-7')">7. Kuis Uji Pemahaman</a>
+      </div>
+    </nav>
+
+    <!-- MODUL 1: PENGENALAN KONSEP & TUJUAN UTAMA -->
+    <section id="modul-1" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 1 — Pengenalan Konsep</span>
+        <h2>Apa Itu Gantt Chart dan Mengapa Kita Membutuhkannya?</h2>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            Selamat datang di kelas hari ini! Bayangkan Anda diminta memimpin sebuah proyek baru. Anda punya daftar tugas, tenggat waktu, dan beberapa anggota tim yang pekerjaannya saling berkaitan. Jika semua itu hanya ditulis dalam daftar teks biasa, sulit bagi kita melihat tugas mana yang bisa dikerjakan bersamaan dan tugas mana yang harus menunggu.
+          </p>
+          <p>
+            Di sinilah <strong>Gantt Chart</strong> hadir. Dalam manajemen proyek, Gantt chart adalah <strong>grafik batang berskala waktu (time-scaled bar chart)</strong> yang memetakan aktivitas proyek ke atas kalender. Batang horizontal menunjukkan kapan sebuah tugas dimulai, kapan selesai, dan berapa lama durasinya.
+          </p>
+          <blockquote class="quote-teacher">
+            “Gantt chart adalah alat visualisasi dan kontrol jadwal—bukan metode kalkulasi jadwal itu sendiri.”
+          </blockquote>
+          <p>
+            Konsep ini dipopulerkan oleh <strong>Henry L. Gantt</strong> pada awal abad ke-20 agar manajer dapat membandingkan apa yang direncanakan dengan apa yang sedang terjadi. Namun ingat prinsip pentingnya: tanggal pada Gantt chart ditentukan oleh logika jadwal, kalender kerja, durasi aktivitas, dan ketergantungan tugas di balik layar.
+          </p>
+        </div>
+
+        <aside class="teacher-callout">
+          <span class="teacher-callout-label">Catatan Guru: Uji Tujuan Utama</span>
+          <p style="font-size: 0.95rem;">
+            Pilih salah satu tujuan utama Gantt chart di bawah ini untuk melihat contoh bagaimana grafik ini membantu tim proyek di dunia nyata:
+          </p>
+          <div class="purpose-pills" id="purpose-buttons">
+            <button type="button" class="purpose-btn is-active" onclick="selectPurpose(0)">1. Tanggal &amp; Durasi</button>
+            <button type="button" class="purpose-btn" onclick="selectPurpose(1)">2. Kerja Paralel</button>
+            <button type="button" class="purpose-btn" onclick="selectPurpose(2)">3. Ketergantungan</button>
+            <button type="button" class="purpose-btn" onclick="selectPurpose(3)">4. Milestone Kunci</button>
+            <button type="button" class="purpose-btn" onclick="selectPurpose(4)">5. Rencana vs Aktual</button>
+            <button type="button" class="purpose-btn" onclick="selectPurpose(5)">6. Dampak Perubahan</button>
+          </div>
+          <div id="purpose-detail" style="background-color: var(--background); border: 1.5px solid var(--outline); border-radius: var(--rounded-sm); padding: var(--space-md); margin-top: var(--space-xs);">
+            <strong id="purpose-title" style="display: block; margin-bottom: var(--space-xs); color: var(--primary);">Menampilkan Tanggal Mulai, Selesai, dan Durasi</strong>
+            <p id="purpose-desc" style="font-size: 0.92rem; margin-bottom: var(--space-sm);">Posisi kiri batang menandai tanggal mulai, ujung kanan menandai tanggal selesai, dan panjang batang langsung menggambarkan durasinya.</p>
+            <svg id="purpose-mini-svg" viewBox="0 0 360 96" width="100%" height="96" role="img" aria-label="Ilustrasi tujuan utama Gantt chart"></svg>
+          </div>
+        </aside>
+      </div>
+
+      <div class="leaf-grid">
+        <article class="leaf">
+          <span class="kicker">Struktur Dasar</span>
+          <div class="leaf-figure">2 Bagian</div>
+          <p style="font-size: 0.95rem;">Task Grid di sisi kiri berisi data terstruktur, berpasangan langsung dengan Timeline visual di sisi kanan.</p>
+        </article>
+        <article class="leaf">
+          <span class="kicker">Elemen Penyusun</span>
+          <div class="leaf-figure">9 Komponen</div>
+          <p style="font-size: 0.95rem;">Dari daftar tugas, skala waktu, dan batang aktivitas hingga baseline serta penyorotan jalur kritis.</p>
+        </article>
+        <article class="leaf">
+          <span class="kicker">Alur Penyusunan</span>
+          <div class="leaf-figure">7 Langkah</div>
+          <p style="font-size: 0.95rem;">Proses sistematis dari mendefinisikan ruang lingkup hingga mengunci baseline dan memantau progres.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODUL 2: DUA BAGIAN UTAMA (TASK GRID & TIMELINE) -->
+    <section id="modul-2" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 2 — Anatomi Utama</span>
+        <h2>Mengenal Dua Bagian Utama: Task Grid dan Timeline</h2>
+        <p>
+          Sebuah Gantt chart selalu bekerja sebagai satu kesatuan antara tabel data di sebelah kiri (<strong>Task Grid</strong>) dan peta batang waktu di sebelah kanan (<strong>Timeline</strong>). Klik tombol inspeksi di bawah untuk membedah peran masing-masing sisi.
+        </p>
+      </div>
+
+      <div class="anatomy-controls" role="group" aria-label="Mode Inspeksi Anatomi Gantt Chart">
+        <button type="button" class="btn btn-primary" id="anat-btn-both" onclick="setAnatomyMode('both')">Tampilkan Keduanya</button>
+        <button type="button" class="btn btn-sand" id="anat-btn-grid" onclick="setAnatomyMode('grid')">Fokus: 1. Task Grid (Kiri)</button>
+        <button type="button" class="btn btn-sand" id="anat-btn-timeline" onclick="setAnatomyMode('timeline')">Fokus: 2. Timeline (Kanan)</button>
+        <button type="button" class="btn btn-sand" id="anat-btn-trap" onclick="setAnatomyMode('trap')">Simulasi Data Grid Keliru</button>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="anatomy-wrapper">
+          <!-- Left: Task Grid -->
+          <div class="anatomy-pane is-focused" id="anatomy-grid-pane">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <strong style="color: var(--primary);">1. Task Grid (Tabel Tugas)</strong>
+              <span class="chip chip-teal">Sisi Kiri</span>
+            </div>
+            <div class="table-scroll">
+              <table class="moderne-table" aria-label="Contoh Task Grid">
+                <thead>
+                  <tr>
+                    <th>Aktivitas</th>
+                    <th>Mulai</th>
+                    <th>Durasi</th>
+                    <th>PIC</th>
+                  </tr>
+                </thead>
+                <tbody id="anatomy-grid-rows">
+                  <tr>
+                    <td><strong>A. Riset Kebutuhan</strong></td>
+                    <td>1 Sep</td>
+                    <td class="num-col">3 hr</td>
+                    <td>Rina</td>
+                  </tr>
+                  <tr>
+                    <td><strong>B. Desain UI</strong></td>
+                    <td>4 Sep</td>
+                    <td class="num-col">6 hr</td>
+                    <td>Budi</td>
+                  </tr>
+                  <tr>
+                    <td><strong>C. Tulis Konten</strong></td>
+                    <td>4 Sep</td>
+                    <td class="num-col">5 hr</td>
+                    <td>Sari</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-md);">
+              Memuat nama tugas, tanggal mulai/selesai, durasi, pendahulu (<em>predecessors</em>), persentase progres, dan pemilik tugas.
+            </p>
+          </div>
+
+          <!-- Right: Timeline -->
+          <div class="anatomy-pane is-focused" id="anatomy-timeline-pane">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <strong style="color: var(--primary);">2. Gantt Timeline (Lini Masa)</strong>
+              <span class="chip chip-teal">Sisi Kanan</span>
+            </div>
+            <svg id="anatomy-svg" viewBox="0 0 460 190" width="100%" height="190" role="img" aria-label="Visualisasi Timeline di sisi kanan Gantt chart">
+              <!-- Time header -->
+              <rect x="0" y="0" width="460" height="28" fill="var(--surface-container)"></rect>
+              <text x="16" y="18" class="svg-label">1 Sep</text>
+              <text x="115" y="18" class="svg-label">4 Sep</text>
+              <text x="235" y="18" class="svg-label">7 Sep</text>
+              <text x="355" y="18" class="svg-label">10 Sep</text>
+              <line x1="0" y1="28" x2="460" y2="28" stroke="var(--outline)" stroke-width="2"></line>
+
+              <!-- Vertical grid lines -->
+              <line x1="115" y1="28" x2="115" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+              <line x1="235" y1="28" x2="235" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+              <line x1="355" y1="28" x2="355" y2="175" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+
+              <!-- Row 1: Task A (3 days: 1-3 Sep) -->
+              <rect id="anat-bar-a" x="16" y="42" width="95" height="26" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="24" y="59" class="svg-label-white">A (3 hari)</text>
+
+              <!-- Row 2: Task B (6 days: 4-9 Sep) -->
+              <rect id="anat-bar-b" x="115" y="84" width="215" height="26" rx="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="125" y="101" class="svg-label-white">B: Desain UI (6 hari)</text>
+
+              <!-- Row 3: Task C (5 days: 4-8 Sep) -->
+              <rect id="anat-bar-c" x="115" y="126" width="180" height="26" rx="6" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <text x="125" y="143" class="svg-label-white">C: Konten (5 hari - paralel)</text>
+
+              <!-- Dependency arrows -->
+              <path id="anat-arrow-1" d="M 111 55 L 122 55 L 122 78" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+              <polygon id="anat-head-1" points="118,77 126,77 122,84" fill="var(--outline)"></polygon>
+
+              <!-- Milestone diamond -->
+              <polygon id="anat-milestone" points="355,84 366,97 355,110 344,97" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></polygon>
+              <text x="374" y="101" class="svg-label">Siap Dev (10 Sep)</text>
+            </svg>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+              Batang panjang berarti durasi lebih lama; batang yang sejajar secara vertikal menandakan kerja paralel; ikon berlian menandai milestone berdurasi nol.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-callout" id="anatomy-explanation-box">
+        <span class="teacher-callout-label" id="anatomy-exp-tag">Penjelasan Guru — Keduanya Bekerja Bersama</span>
+        <p id="anatomy-exp-text" style="margin: 0;">
+          Perhatikan bagaimana setiap baris di <strong>Task Grid</strong> sejajar tepat dengan satu batang di <strong>Timeline</strong>. Task Grid menjaga akurasi angka dan tanggung jawab, sementara Timeline menerjemahkannya menjadi pola visual agar tim langsung melihat urutan, pekerjaan paralel (B dan C dimulai bersamaan pada 4 Sep), dan titik keputusan.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODUL 3: 9 KOMPONEN PENTING GANTT CHART -->
+    <section id="modul-3" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 3 — Komponen Kunci</span>
+        <h2>9 Komponen Penting Gantt Chart dan Fungsinya</h2>
+        <p>
+          Selain grid dan timeline, ada sembilan komponen inti yang membuat Gantt chart benar-benar hidup sebagai alat pengendali proyek. Klik setiap komponen di bawah untuk menyorot posisinya langsung pada diagram di samping.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="component-grid" role="group" aria-label="Pilih komponen Gantt chart">
+            <button type="button" class="comp-pill is-active" onclick="selectComponent(0)">1. Daftar Tugas</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(1)">2. Skala Waktu</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(2)">3. Batang Tugas</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(3)">4. Dependensi</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(4)">5. Milestone</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(5)">6. Progres</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(6)">7. Sumber Daya</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(7)">8. Baseline</button>
+            <button type="button" class="comp-pill" onclick="selectComponent(8)">9. Critical Path</button>
+          </div>
+
+          <div class="visual-stage" id="component-detail-card">
+            <span class="stamp" id="comp-badge" style="justify-self: start;">Komponen 1 dari 9</span>
+            <h3 id="comp-title">Task / Activity List (Daftar Tugas)</h3>
+            <p id="comp-func">
+              Mengidentifikasi seluruh pekerjaan nyata yang harus dijadwalkan, diurutkan, dan dilacak hingga selesai.
+            </p>
+            <p id="comp-tip" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              <strong>Tips Guru:</strong> Daftar tugas sebaiknya cukup rinci untuk dikontrol, namun tidak terlalu mikro hingga merepotkan saat pembaruan mingguan.
+            </p>
+          </div>
+
+          <div class="teacher-callout">
+            <span class="teacher-callout-label">Penting Diketahui: Dokumen Pendukung vs Komponen Inti</span>
+            <p style="font-size: 0.93rem;">
+              <em>Responsibility Assignment Matrix (RAM)</em> dan lembar kerja estimasi durasi (<em>estimating worksheet</em>) sangat membantu saat menyusun jadwal, tetapi keduanya <strong>bukan komponen fundamental Gantt chart</strong> itu sendiri. RAM memperjelas peran, sementara lembar estimasi mendokumentasikan asumsi perhitungan durasi.
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 0.95rem;">Peta Sorotan 9 Komponen</strong>
+            <span class="chip chip-teal" id="comp-svg-label">Sorotan: Daftar Tugas</span>
+          </div>
+          <svg id="components-svg" viewBox="0 0 480 300" width="100%" height="300" role="img" aria-label="Diagram interaktif 9 komponen Gantt chart">
+            <!-- Left task column -->
+            <rect id="c-zone-tasklist" x="8" y="42" width="132" height="236" rx="6" fill="var(--mustard-soft)" stroke="var(--primary)" stroke-width="2.5"></rect>
+            <text x="16" y="64" class="svg-label" font-weight="600">Daftar Aktivitas</text>
+            <text x="16" y="96" class="svg-label">1. Analisis</text>
+            <text x="16" y="146" class="svg-label">2. Rancang</text>
+            <text x="16" y="196" class="svg-label">3. Bangun</text>
+            <text x="16" y="246" class="svg-label">M1. Rilis</text>
+
+            <!-- Time scale header -->
+            <rect id="c-zone-timescale" x="148" y="8" width="324" height="30" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <text x="160" y="27" class="svg-label">Minggu 1</text>
+            <text x="242" y="27" class="svg-label">Minggu 2</text>
+            <text x="324" y="27" class="svg-label">Minggu 3</text>
+            <text x="406" y="27" class="svg-label">Minggu 4</text>
+
+            <!-- Gridlines -->
+            <line x1="230" y1="42" x2="230" y2="278" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+            <line x1="312" y1="42" x2="312" y2="278" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+            <line x1="394" y1="42" x2="394" y2="278" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+
+            <!-- Baseline shadow bars (component 8) -->
+            <g id="c-zone-baseline" opacity="0.45">
+              <rect x="155" y="104" width="75" height="8" rx="3" fill="var(--data-context)"></rect>
+              <rect x="230" y="154" width="82" height="8" rx="3" fill="var(--data-context)"></rect>
+              <rect x="312" y="204" width="95" height="8" rx="3" fill="var(--data-context)"></rect>
+              <text x="155" y="272" class="svg-label-muted">Garis abu-abu = Baseline (rencana awal yang disetujui)</text>
+            </g>
+
+            <!-- Task bars (component 3 & 9) -->
+            <g id="c-zone-bars">
+              <rect id="c-bar-1" x="155" y="76" width="75" height="24" rx="5" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <rect id="c-bar-2" x="230" y="126" width="82" height="24" rx="5" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+              <rect id="c-bar-3" x="312" y="176" width="110" height="24" rx="5" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            </g>
+
+            <!-- Progress fill inside bars (component 6) -->
+            <g id="c-zone-progress" opacity="0.65">
+              <rect x="157" y="78" width="71" height="20" rx="4" fill="var(--on-primary-container)"></rect>
+              <rect x="232" y="128" width="52" height="20" rx="4" fill="var(--on-primary-container)"></rect>
+              <text x="163" y="92" class="svg-label-white">100%</text>
+              <text x="238" y="142" class="svg-label-white">65%</text>
+              <text x="320" y="192" class="svg-label-white">0% (Jalur Kritis)</text>
+            </g>
+
+            <!-- Resources / Owners tags (component 7) -->
+            <g id="c-zone-resources" opacity="0.7">
+              <rect x="236" y="80" width="54" height="18" rx="9" fill="var(--on-surface)"></rect>
+              <text x="245" y="93" class="svg-label-white">Tim A</text>
+              <rect x="318" y="130" width="54" height="18" rx="9" fill="var(--on-surface)"></rect>
+              <text x="327" y="143" class="svg-label-white">Tim B</text>
+              <rect x="428" y="180" width="42" height="18" rx="9" fill="var(--on-surface)"></rect>
+              <text x="436" y="193" class="svg-label-white">Dev</text>
+            </g>
+
+            <!-- Dependencies arrows (component 4) -->
+            <g id="c-zone-deps" opacity="0.7">
+              <path d="M 230 88 L 238 88 L 238 119" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+              <polygon points="234,118 242,118 238,125" fill="var(--outline)"></polygon>
+              <path d="M 312 138 L 320 138 L 320 169" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+              <polygon points="316,168 324,168 320,175" fill="var(--outline)"></polygon>
+              <path d="M 422 188 L 430 188 L 430 226" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+              <polygon points="426,225 434,225 430,232" fill="var(--outline)"></polygon>
+            </g>
+
+            <!-- Milestone diamond (component 5) -->
+            <g id="c-zone-milestone" opacity="0.8">
+              <polygon points="430,232 442,244 430,256 418,244" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></polygon>
+              <text x="368" y="248" class="svg-label" font-weight="600">M1</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 4: 7 LANGKAH PEMBUATAN & STUDI KASUS PELUNCURAN WEBSITE -->
+    <section id="modul-4" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 4 — Praktik Bertahap &amp; Studi Kasus Nyata</span>
+        <h2>Cara Membuat Gantt Chart: Studi Kasus Peluncuran Website</h2>
+        <p>
+          Mari kita terapkan teori menjadi praktik nyata. Sebuah perusahaan kecil ingin meluncurkan website baru pada bulan September dengan <strong>6 aktivitas dan 1 milestone peluncuran</strong>. Ikuti ke-7 langkah penyusunan di bawah ini secara berurutan, lalu coba simulasikan keterlambatan pada Langkah 7!
+        </p>
+      </div>
+
+      <div class="builder-shell">
+        <!-- Step navigation chips -->
+        <div class="step-strip" role="tablist" aria-label="7 Langkah Membuat Gantt Chart">
+          <button type="button" class="step-chip is-active" onclick="setBuilderStep(1)">Langkah 1: Ruang Lingkup</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(2)">Langkah 2: Pecah Tugas</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(3)">Langkah 3: Urutkan</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(4)">Langkah 4: Estimasi Durasi</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(5)">Langkah 5: Dependensi &amp; Milestone</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(6)">Langkah 6: Critical Path</button>
+          <button type="button" class="step-chip" onclick="setBuilderStep(7)">Langkah 7: Baseline &amp; Uji Dampak</button>
+        </div>
+
+        <!-- Teacher guidance banner for active step -->
+        <div class="step-instruction-card">
+          <div style="flex: 1; min-width: 240px;">
+            <span class="kicker" id="builder-step-kicker" style="color: var(--secondary); margin-bottom: 2px;">Langkah 1 dari 7</span>
+            <h3 id="builder-step-title" style="margin-bottom: var(--space-xs);">Definisikan Ruang Lingkup &amp; Deliverable Proyek</h3>
+            <p id="builder-step-desc" style="font-size: 0.95rem; margin: 0;">
+              Mulailah dengan memastikan hasil akhir yang wajib diserahkan: Website perusahaan baru yang teruji dan siap tayang publik. Template Gantt chart apa pun tidak akan berguna jika ruang lingkup belum jelas.
+            </p>
+          </div>
+          <div class="step-controls">
+            <button type="button" class="btn btn-sand" id="btn-step-prev" onclick="changeBuilderStep(-1)" disabled>Sebelumnya</button>
+            <button type="button" class="btn btn-primary" id="btn-step-next" onclick="changeBuilderStep(1)">Langkah Berikutnya</button>
+          </div>
+        </div>
+
+        <!-- Case study live Gantt visualization -->
+        <div class="gantt-interactive-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <strong>Jadwal Kasus: Peluncuran Website Perusahaan (September)</strong>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; font-size: 0.82rem;">
+              <span class="chip chip-teal">Aktivitas Non-Kritis</span>
+              <span class="chip chip-orange">Jalur Kritis (Critical Path)</span>
+              <span class="chip">Milestone (Durasi 0)</span>
+            </div>
+          </div>
+
+          <div class="gantt-svg-wrap">
+            <svg id="case-study-svg" viewBox="0 0 820 315" width="100%" height="315" role="img" aria-label="Gantt chart interaktif studi kasus peluncuran website"></svg>
+          </div>
+
+          <!-- Reference Data Table for Case Study -->
+          <div class="table-scroll">
+            <table class="moderne-table" aria-label="Tabel Jadwal Peluncuran Website">
+              <thead>
+                <tr>
+                  <th>Aktivitas</th>
+                  <th>Mulai</th>
+                  <th>Selesai</th>
+                  <th>Durasi</th>
+                  <th>Dependensi (Pendahulu)</th>
+                </tr>
+              </thead>
+              <tbody id="case-table-body">
+                <tr>
+                  <td><strong>1. Confirm Requirements</strong> (Konfirmasi Kebutuhan)</td>
+                  <td>1 Sep</td>
+                  <td>3 Sep</td>
+                  <td class="num-col">3 hari</td>
+                  <td>Tidak ada</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Design Page Layouts</strong> (Desain Tata Letak)</td>
+                  <td>4 Sep</td>
+                  <td>9 Sep</td>
+                  <td class="num-col">6 hari</td>
+                  <td>Setelah Aktivitas 1</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Prepare Website Content</strong> (Siapkan Konten)</td>
+                  <td>4 Sep</td>
+                  <td>8 Sep</td>
+                  <td class="num-col">5 hari</td>
+                  <td>Setelah Aktivitas 1</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Develop Website</strong> (Pengembangan Web)</td>
+                  <td>10 Sep</td>
+                  <td>18 Sep</td>
+                  <td class="num-col">9 hari</td>
+                  <td>Setelah Aktivitas 2</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Upload &amp; Review Content</strong> (Unggah &amp; Tinjau)</td>
+                  <td>19 Sep</td>
+                  <td>22 Sep</td>
+                  <td class="num-col">4 hari</td>
+                  <td>Setelah Aktivitas 3 dan 4</td>
+                </tr>
+                <tr>
+                  <td><strong>6. Test &amp; Correct Issues</strong> (Uji &amp; Perbaiki)</td>
+                  <td>23 Sep</td>
+                  <td>26 Sep</td>
+                  <td class="num-col">4 hari</td>
+                  <td>Setelah Aktivitas 5</td>
+                </tr>
+                <tr class="is-highlighted">
+                  <td><strong>Milestone: Website Launch</strong> (Peluncuran)</td>
+                  <td>27 Sep</td>
+                  <td>27 Sep</td>
+                  <td class="num-col">0 hari</td>
+                  <td>Setelah Aktivitas 6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Step 7 Interactive Delay Simulator -->
+        <div class="sim-panel" id="sim-delay-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <span class="kicker" style="color: var(--on-primary-container); margin-bottom: 0;">Laboratorium Simulasi Jadwal (Langkah 7)</span>
+              <h3 style="margin: 0;">Uji Dampak Keterlambatan Terhadap Jalur Kritis &amp; Baseline</h3>
+            </div>
+            <button type="button" class="btn btn-sand" onclick="resetSimulation()">Reset Simulasi</button>
+          </div>
+          <p style="font-size: 0.93rem; margin: 0;">
+            Cobalah geser keterlambatan pada <strong>Aktivitas 2 (berada di Jalur Kritis)</strong> dan bandingkan hasilnya saat Anda menggeser <strong>Aktivitas 3 (punya kelonggaran waktu / float 10 hari)</strong>!
+          </p>
+
+          <div class="sim-controls-grid">
+            <div class="control-field">
+              <label for="slider-delay-2">Keterlambatan Aktivitas 2: Desain Tata Letak (hari)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-delay-2" min="0" max="5" step="1" value="0" oninput="syncDelay2FromSlider(this.value)">
+                <input type="number" id="input-delay-2" class="num-input" min="0" max="5" step="1" value="0" aria-label="Jumlah hari terlambat Aktivitas 2" oninput="syncDelay2FromNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-field">
+              <label for="slider-delay-3">Keterlambatan Aktivitas 3: Siapkan Konten (hari)</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-delay-3" min="0" max="13" step="1" value="0" oninput="syncDelay3FromSlider(this.value)">
+                <input type="number" id="input-delay-3" class="num-input" min="0" max="13" step="1" value="0" aria-label="Jumlah hari terlambat Aktivitas 3" oninput="syncDelay3FromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-readout">
+            <div>
+              <span class="kicker" style="color: var(--on-primary-container); margin-bottom: 0;">Proyeksi Tanggal Peluncuran</span>
+              <div id="sim-launch-date" style="font-family: var(--font-headline); font-size: 1.75rem; line-height: 1.1;">27 September (Tepat Waktu)</div>
+            </div>
+            <p id="sim-insight-text" style="font-size: 0.93rem; max-width: 48ch; margin: 0; font-weight: 500;">
+              Jadwal masih sesuai baseline. Aktivitas 1 → 2 → 4 → 5 → 6 menentukan tanggal rilis 27 September.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 5: AGILE VS WATERFALL & PERBANDINGAN ALAT -->
+    <section id="modul-5" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 5 — Konteks Metodologi &amp; Perbandingan Alat</span>
+        <h2>Gantt Chart di Era Agile &amp; Waterfall, serta Bedanya dengan Timeline dan PERT</h2>
+        <p>
+          Apakah Gantt chart hanya untuk proyek tradisional? Tidak. Tingkat detailnya saja yang menyesuaikan cara kerja tim Anda.
+        </p>
+      </div>
+
+      <div class="visual-stage">
+        <div class="methodology-tabs" role="group" aria-label="Pilih pendekatan manajemen proyek">
+          <button type="button" class="purpose-btn is-active" id="meth-btn-waterfall" onclick="selectMethodology('waterfall')">Pendekatan Waterfall (Prediktif)</button>
+          <button type="button" class="purpose-btn" id="meth-btn-agile" onclick="selectMethodology('agile')">Pendekatan Agile (Adaptif)</button>
+          <button type="button" class="purpose-btn" id="meth-btn-hybrid" onclick="selectMethodology('hybrid')">Pendekatan Hybrid</button>
+        </div>
+        <div id="methodology-panel" style="display: grid; gap: var(--space-sm);">
+          <h3 id="meth-title">Gantt Chart dalam Perencanaan Waterfall</h3>
+          <p id="meth-desc">
+            Cocok secara alami untuk proyek dengan fase berurutan dan terstruktur. Gantt chart menampilkan detail waktu tiap tugas, dependensi, milestone, baseline, dan pemantauan progres sepanjang siklus hidup proyek.
+          </p>
+          <div id="meth-badge-row" style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="chip chip-teal">Granularitas: Detail per Aktivitas</span>
+            <span class="chip">Kontrol: Baseline &amp; Critical Path Ketat</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);">
+        <h3>Perbandingan: Gantt Chart vs Project Timeline vs PERT Chart</h3>
+        <div class="table-scroll">
+          <table class="moderne-table" aria-label="Tabel perbandingan Gantt Chart, Project Timeline, dan PERT Chart">
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Gantt Chart</th>
+                <th>Project Timeline</th>
+                <th>PERT Chart / Network</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fokus Utama</strong></td>
+                <td>Tugas, durasi, tanggal, dan status jadwal.</td>
+                <td>Peristiwa utama dan milestone secara kronologis.</td>
+                <td>Hubungan antar aktivitas, urutan, dan logika jaringan.</td>
+              </tr>
+              <tr>
+                <td><strong>Bentuk Visual</strong></td>
+                <td>Batang horizontal di atas skala waktu kalender.</td>
+                <td>Garis sederhana atau urutan kronologis peristiwa.</td>
+                <td>Jaringan kotak/node yang saling terhubung panah.</td>
+              </tr>
+              <tr>
+                <td><strong>Durasi Tugas</strong></td>
+                <td>Terlihat jelas lewat panjang batang dan tanggal.</td>
+                <td>Sering disederhanakan atau tidak ditampilkan.</td>
+                <td>Dipakai dalam perhitungan, tetapi bukan batang berskala waktu.</td>
+              </tr>
+              <tr>
+                <td><strong>Dependensi</strong></td>
+                <td>Dapat ditampilkan dengan garis penghubung antar tugas.</td>
+                <td>Biasanya terbatas atau tidak ditonjolkan.</td>
+                <td>Menjadi pusat utama diagram.</td>
+              </tr>
+              <tr>
+                <td><strong>Penggunaan Terbaik</strong></td>
+                <td>Merencanakan, mengomunikasikan, dan mengontrol jadwal.</td>
+                <td>Ringkasan tanggal penting bagi eksekutif atau pemangku kepentingan.</td>
+                <td>Menganalisis urutan logis, dependensi, dan jalur jadwal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="teacher-callout">
+          <span class="teacher-callout-label">Gantt Chart vs Person Loading Chart (Bagan Beban Sumber Daya)</span>
+          <p style="font-size: 0.95rem;">
+            Gantt chart menjawab pertanyaan: <strong>“Pekerjaan apa yang dijadwalkan, dan kapan?”</strong> Sedangkan <em>Person Loading Chart</em> menjawab: <strong>“Siapa yang ditugaskan, dan seberapa penuh beban kerjanya?”</strong> Menggabungkan keduanya membantu manajer mencegah anggota tim mengalami kelebihan beban (<em>over-allocation</em>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 6: KELEBIHAN, KETERBATASAN & 6 KESALAHAN UMUM -->
+    <section id="modul-6" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 6 — Evaluasi Kritis</span>
+        <h2>Kelebihan, Keterbatasan, dan 6 Kesalahan Umum yang Wajib Dihindari</h2>
+        <p>
+          Gantt chart sangat kuat untuk komunikasi visual, namun kualitasnya bergantung penuh pada kedisiplinan tim. Mari kenali sisi kuatnya sekaligus jebakan yang paling sering terjadi.
+        </p>
+      </div>
+
+      <div class="split-balanced">
+        <div class="leaf">
+          <span class="kicker">Kelebihan Utama</span>
+          <h3>Mengapa Tim Menyukainya</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: var(--space-xs); font-size: 0.95rem;">
+            <li><strong>Visualisasi jelas:</strong> pemangku kepentingan langsung memahami urutan dan rentang waktu kerja.</li>
+            <li><strong>Koordinasi lebih baik:</strong> pekerjaan paralel dan ketergantungan terlihat gamblang.</li>
+            <li><strong>Visibilitas milestone &amp; perubahan:</strong> persetujuan dan dampak revisi tanggal mudah dijelaskan.</li>
+            <li><strong>Pemantauan progres:</strong> status aktual dapat dibandingkan langsung dengan baseline.</li>
+          </ul>
+        </div>
+        <div class="leaf">
+          <span class="kicker">Keterbatasan Penting</span>
+          <h3>Hal yang Tidak Bisa Dijawab Sendiri</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: var(--space-xs); font-size: 0.95rem;">
+            <li><strong>Skala raksasa sulit dibaca:</strong> ratusan hingga ribuan tugas dapat membuat satu grafik terasa penuh sesak.</li>
+            <li><strong>Rasa percaya diri palsu:</strong> batang yang rapi tidak menjamin estimasi durasi atau dependensi realistis.</li>
+            <li><strong>Kapasitas tim tidak tampak utuh:</strong> perlu bagan beban sumber daya terpisah untuk cek <em>over-allocation</em>.</li>
+            <li><strong>Progres batang bisa menipu:</strong> % selesai tidak otomatis mengukur performa jadwal &amp; biaya—gunakan <em>Earned Value Management</em> untuk analisis kuantitatif gabungan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);">
+        <h3>Detektif Jadwal: Klik Kartu untuk Melihat Solusi 6 Kesalahan Umum</h3>
+        <div class="mistake-grid">
+          <article class="mistake-card" id="mistake-card-0">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 1</span>
+            <h3 style="margin: 0;">Membuat tugas tanpa dependensi yang bermakna</h3>
+            <p style="font-size: 0.92rem;">Semua batang diletakkan bebas seolah tidak saling terhubung, padahal secara logis satu tugas menunggu hasil tugas lain.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(0)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-0" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Hubungkan tugas dengan logika pendahulu (misalnya <em>Finish-to-Start</em>) sehingga perubahan satu tugas otomatis memperlihatkan efek berantai ke tugas berikutnya.
+            </div>
+          </article>
+
+          <article class="mistake-card" id="mistake-card-1">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 2</span>
+            <h3 style="margin: 0;">Memasang durasi tidak realistis demi mengejar tenggat</h3>
+            <p style="font-size: 0.92rem;">Memendekkan durasi secara paksa di grafik agar tanggal selesai terlihat cocok dengan keinginan klien atau atasan.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(1)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-1" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Gunakan estimasi berbasis usaha nyata, ketersediaan tim, kalender libur, dan ketidakpastian sebelum menegosiasikan ruang lingkup atau sumber daya.
+            </div>
+          </article>
+
+          <article class="mistake-card" id="mistake-card-2">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 3</span>
+            <h3 style="margin: 0;">Menganggap semua tugas punya tingkat kepentingan waktu yang sama</h3>
+            <p style="font-size: 0.92rem;">Memfokuskan perhatian secara merata padahal ada tugas dengan fleksibilitas waktu dan ada tugas di jalur kritis.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(2)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-2" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Lakukan analisis <em>Critical Path</em> untuk memprioritaskan tugas yang sama sekali tidak punya kelonggaran keterlambatan.
+            </div>
+          </article>
+
+          <article class="mistake-card" id="mistake-card-3">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 4</span>
+            <h3 style="margin: 0;">Memasukkan detail yang terlalu granular</h3>
+            <p style="font-size: 0.92rem;">Memecah pekerjaan hingga hitungan menit atau langkah mikro sehingga pembaruan rutin menjadi beban administratif.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(3)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-3" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Buat grafik cukup rinci untuk kontrol jadwal, dan kelola daftar periksa harian di luar Gantt chart.
+            </div>
+          </article>
+
+          <article class="mistake-card" id="mistake-card-4">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 5</span>
+            <h3 style="margin: 0;">Mengira % selesai = bukti proyek tepat waktu</h3>
+            <p style="font-size: 0.92rem;">Melihat batang terisi 70% dan langsung menyimpulkan proyek aman tanpa melihat apakah jalur kritisnya tertinggal.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(4)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-4" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Bandingkan progres terhadap baseline dan gunakan <em>Earned Value Management</em> jika perlu mengukur kinerja jadwal dan biaya sekaligus.
+            </div>
+          </article>
+
+          <article class="mistake-card" id="mistake-card-5">
+            <span class="chip chip-orange" style="justify-self: start;">Kesalahan 6</span>
+            <h3 style="margin: 0;">Membiarkan jadwal usang setelah perubahan disetujui</h3>
+            <p style="font-size: 0.92rem;">Ada tambahan ruang lingkup atau risiko baru yang disetujui, namun Gantt chart dibiarkan tidak diperbarui.</p>
+            <button type="button" class="mistake-toggle" onclick="toggleMistake(5)" aria-expanded="false">Lihat Diagnosis Guru</button>
+            <div id="mistake-fix-5" hidden style="font-size: 0.9rem; border-top: 1px solid var(--outline); padding-top: var(--space-sm);">
+              <strong>Solusi:</strong> Perbarui tanggal aktual, sisa durasi, dan perubahan resmi pada interval pelaporan yang disepakati agar grafik tetap dipercaya tim.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 7: KUIS UJI PEMAHAMAN SISWA -->
+    <section id="modul-7" class="lesson-section">
+      <div class="section-intro">
+        <span class="kicker">Bagian 7 — Uji Pemahaman</span>
+        <h2>Kuis Evaluasi: Sejauh Mana Anda Menguasai Gantt Chart?</h2>
+        <p>
+          Jawab 5 pertanyaan singkat di bawah ini untuk menguji pemahaman Anda. Setelah memilih jawaban, Anda akan langsung mendapatkan umpan balik dari guru.
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-header">
+          <div>
+            <strong id="quiz-score-display" style="font-size: 1.15rem;">Skor Anda: 0 / 5</strong>
+            <div id="quiz-progress-display" style="font-size: 0.875rem; color: var(--on-surface-variant);">0 dari 5 soal dijawab</div>
+          </div>
+          <button type="button" class="btn btn-sand" id="btn-reset-quiz" onclick="resetQuiz(this)">Ulangi Kuis</button>
+        </div>
+
+        <div id="quiz-questions-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="source-footer">
+      <p style="margin: 0;">
+        <strong>Sumber Materi:</strong> Disusun dan diadaptasi secara edukatif dari panduan <em>“Gantt Chart in Project Management and How to Create it”</em> oleh Academy for International Modern Studies (AIMS).
+      </p>
+      <p style="margin: 0;">
+        Progres belajar, simulasi kasus, dan hasil kuis Anda tersimpan otomatis selama sesi ini berlangsung.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- Data Definitions (Backtick template literals for safety) ---
+    const PURPOSE_DATA = [
+      {
+        title: `1. Menampilkan Tanggal Mulai, Selesai, dan Durasi`,
+        desc: `Posisi kiri batang menandai tanggal mulai, ujung kanan menandai tanggal selesai, dan panjang batang langsung menggambarkan durasinya.`,
+        svg: `
+          <line x1="20" y1="22" x2="340" y2="22" stroke="var(--outline)" stroke-width="1.5"></line>
+          <text x="20" y="15" class="svg-label-muted">Hari 1</text>
+          <text x="165" y="15" class="svg-label-muted">Hari 5</text>
+          <text x="305" y="15" class="svg-label-muted">Hari 10</text>
+          <rect x="45" y="38" width="175" height="28" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="55" y="56" class="svg-label-white">Tugas Desain (Durasi 6 Hari)</text>
+          <text x="45" y="84" class="svg-label-muted">Mulai Hari 2</text>
+          <text x="175" y="84" class="svg-label-muted">Selesai Hari 7</text>
+        `
+      },
+      {
+        title: `2. Mengidentifikasi Tugas yang Berjalan Paralel`,
+        desc: `Batang yang berada pada rentang kalender yang sama menunjukkan aktivitas yang dapat dikerjakan bersamaan oleh tim berbeda.`,
+        svg: `
+          <rect x="30" y="16" width="180" height="26" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="40" y="33" class="svg-label-white">Desain Layout (4–9 Sep)</text>
+          <rect x="30" y="52" width="150" height="26" rx="6" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="40" y="69" class="svg-label-white">Siapkan Konten (4–8 Sep)</text>
+          <line x1="30" y1="8" x2="30" y2="88" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="3 3"></line>
+          <text x="222" y="54" class="svg-label">Berjalan Paralel!</text>
+        `
+      },
+      {
+        title: `3. Menghubungkan Ketergantungan (Dependencies)`,
+        desc: `Garis panah memperlihatkan urutan logis—misalnya Tugas B baru boleh dimulai setelah Tugas A selesai (Finish-to-Start).`,
+        svg: `
+          <rect x="20" y="18" width="120" height="26" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="30" y="35" class="svg-label-white">A. Kebutuhan</text>
+          <path d="M 140 31 L 156 31 L 156 52" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+          <polygon points="152,51 160,51 156,57" fill="var(--outline)"></polygon>
+          <rect x="150" y="57" width="165" height="26" rx="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="160" y="74" class="svg-label-white">B. Mulai setelah A</text>
+        `
+      },
+      {
+        title: `4. Menyorot Milestone dan Tanggal Penyerahan`,
+        desc: `Milestone menandai titik persetujuan, serah terima, atau peluncuran dengan simbol khusus karena durasinya nol hari.`,
+        svg: `
+          <rect x="25" y="34" width="190" height="26" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="35" y="51" class="svg-label-white">Uji Coba &amp; Perbaikan</text>
+          <line x1="215" y1="47" x2="245" y2="47" stroke="var(--outline)" stroke-width="2"></line>
+          <polygon points="258,33 272,47 258,61 244,47" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></polygon>
+          <text x="278" y="51" class="svg-label" font-weight="600">Launch (27 Sep)</text>
+        `
+      },
+      {
+        title: `5. Membandingkan Rencana (Baseline) vs Progres Aktual`,
+        desc: `Garis dasar (baseline) menjadi patokan resmi untuk melihat apakah pelaksanaan aktual masih sesuai jadwal atau bergeser.`,
+        svg: `
+          <rect x="30" y="20" width="220" height="12" rx="4" fill="var(--data-context)"></rect>
+          <text x="258" y="30" class="svg-label-muted">Baseline Awal</text>
+          <rect x="30" y="46" width="265" height="24" rx="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="40" y="62" class="svg-label-white">Aktual (+2 hari selisih)</text>
+        `
+      },
+      {
+        title: `6. Mengenali Dampak Perubahan atau Keterlambatan`,
+        desc: `Saat perubahan yang disetujui mengubah durasi satu aktivitas, Gantt chart langsung menampakkan efek berantainya pada tanggal akhir.`,
+        svg: `
+          <rect x="25" y="20" width="110" height="24" rx="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="35" y="36" class="svg-label-white">Tugas 1 (+2 hr)</text>
+          <rect x="135" y="56" width="175" height="24" rx="6" fill="var(--error)" stroke="var(--outline)" stroke-width="1.5"></rect>
+          <text x="145" y="72" class="svg-label-white">Tugas 2 ikut bergeser!</text>
+          <path d="M 135 32 L 145 32 L 145 50" fill="none" stroke="var(--outline)" stroke-width="2"></path>
+          <polygon points="141,49 149,49 145,55" fill="var(--outline)"></polygon>
+        `
+      }
+    ];
+
+    const COMPONENTS_DATA = [
+      {
+        badge: `Komponen 1 dari 9`,
+        title: `Task / Activity List (Daftar Tugas)`,
+        func: `Mengidentifikasi seluruh pekerjaan nyata yang harus dijadwalkan, diurutkan, dan dilacak hingga selesai.`,
+        tip: `Daftar tugas sebaiknya cukup rinci untuk dikontrol, namun tidak terlalu mikro hingga merepotkan saat pembaruan mingguan.`,
+        label: `Sorotan: Daftar Tugas`,
+        zone: `c-zone-tasklist`
+      },
+      {
+        badge: `Komponen 2 dari 9`,
+        title: `Time Scale (Skala Waktu)`,
+        func: `Menampilkan kalender proyek dalam satuan hari, minggu, bulan, atau interval lain yang sesuai kebutuhan perencanaan.`,
+        tip: `Proyek berdurasi beberapa minggu cocok memakai skala harian; program berdurasi tahunan lebih jelas dengan skala mingguan atau bulanan.`,
+        label: `Sorotan: Skala Waktu`,
+        zone: `c-zone-timescale`
+      },
+      {
+        badge: `Komponen 3 dari 9`,
+        title: `Task Bars (Batang Aktivitas)`,
+        func: `Menunjukkan kapan aktivitas dimulai dan selesai sekaligus merepresentasikan panjang durasi kerja secara visual.`,
+        tip: `Batang yang posisinya sejajar secara vertikal menandakan aktivitas tersebut dijadwalkan berjalan bersamaan (paralel).`,
+        label: `Sorotan: Batang Tugas`,
+        zone: `c-zone-bars`
+      },
+      {
+        badge: `Komponen 4 dari 9`,
+        title: `Dependencies (Ketergantungan)`,
+        func: `Menunjukkan hubungan logis antar aktivitas, misalnya satu tugas wajib selesai sebelum tugas berikutnya bisa dimulai (Finish-to-Start).`,
+        tip: `Tanpa dependensi, menggeser satu tugas tidak akan memberi peringatan otomatis pada tugas hilir yang terdampak.`,
+        label: `Sorotan: Dependensi`,
+        zone: `c-zone-deps`
+      },
+      {
+        badge: `Komponen 5 dari 9`,
+        title: `Milestones (Tonggak Pencapaian)`,
+        func: `Menandai peristiwa penting seperti persetujuan klien, serah terima fase, atau peluncuran produk dalam jadwal.`,
+        tip: `Milestone berdurasi nol hari sehingga digambarkan sebagai simbol berlian, bukan batang panjang.`,
+        label: `Sorotan: Milestone`,
+        zone: `c-zone-milestone`
+      },
+      {
+        badge: `Komponen 6 dari 9`,
+        title: `Progress (Indikator Progres)`,
+        func: `Menampilkan status penyelesaian aktivitas yang dilaporkan ketika jadwal diperbarui secara berkala.`,
+        tip: `Ingat: persentase penyelesaian tugas saja tidak otomatis membuktikan seluruh proyek sedang tepat waktu terhadap baseline.`,
+        label: `Sorotan: Progres`,
+        zone: `c-zone-progress`
+      },
+      {
+        badge: `Komponen 7 dari 9`,
+        title: `Resources / Owners (Sumber Daya &amp; Penanggung Jawab)`,
+        func: `Menunjukkan siapa yang bertanggung jawab atau ditugaskan pada setiap pekerjaan terjadwal.`,
+        tip: `Membantu mendeteksi benturan awal jika satu orang memegang dua tugas bersamaan, meski analisis beban penuh tetap butuh Person Loading Chart.`,
+        label: `Sorotan: Sumber Daya`,
+        zone: `c-zone-resources`
+      },
+      {
+        badge: `Komponen 8 dari 9`,
+        title: `Baseline (Garis Dasar Jadwal)`,
+        func: `Menyediakan referensi jadwal resmi yang telah disetujui agar tanggal rencana saat ini bisa dibandingkan dengan rencana awal.`,
+        tip: `Simpan baseline hanya setelah logika urutan, durasi, dan jalur kritis ditinjau kelayakannya bersama tim.`,
+        label: `Sorotan: Baseline`,
+        zone: `c-zone-baseline`
+      },
+      {
+        badge: `Komponen 9 dari 9`,
+        title: `Critical Path Highlighting (Penyorotan Jalur Kritis)`,
+        func: `Menandai aktivitas-aktivitas kritis yang menentukan tanggal selesai paling awal sebuah proyek.`,
+        tip: `Jalur kritis dihitung dari logika jaringan jadwal, bukan sekadar melihat batang yang paling panjang di layar.`,
+        label: `Sorotan: Critical Path`,
+        zone: `c-zone-bars`
+      }
+    ];
+
+    const BUILDER_STEPS = [
+      {
+        step: 1,
+        kicker: `Langkah 1 dari 7`,
+        title: `Definisikan Ruang Lingkup &amp; Deliverable Proyek`,
+        desc: `Mulailah dengan memastikan hasil akhir yang wajib diserahkan: Website perusahaan baru yang teruji dan siap tayang publik. Template Gantt chart apa pun tidak akan berguna jika ruang lingkup belum jelas.`
+      },
+      {
+        step: 2,
+        kicker: `Langkah 2 dari 7`,
+        title: `Pecah Deliverable Menjadi Aktivitas Terkelola (WBS)`,
+        desc: `Gunakan Work Breakdown Structure (WBS) untuk memecah peluncuran website menjadi 6 tugas nyata yang muncul di Task Grid: Konfirmasi Kebutuhan, Desain Tata Letak, Siapkan Konten, Pengembangan Web, Unggah &amp; Tinjau, dan Uji Coba.`
+      },
+      {
+        step: 3,
+        kicker: `Langkah 3 dari 7`,
+        title: `Urutkan Aktivitas &amp; Tentukan Pekerjaan Paralel`,
+        desc: `Identifikasi urutan logisnya. Setelah Aktivitas 1 selesai, Aktivitas 2 (Desain) dan Aktivitas 3 (Konten) dapat berjalan paralel. Aktivitas 5 harus menunggu baik konten maupun pengembangan selesai.`
+      },
+      {
+        step: 4,
+        kicker: `Langkah 4 dari 7`,
+        title: `Estimasi Durasi Realistis &amp; Plot Batang Waktu`,
+        desc: `Hitung perkiraan durasi berdasarkan upaya kerja, ketersediaan tim, dan kalender: Aktivitas 1 (3 hr), Aktivitas 2 (6 hr), Aktivitas 3 (5 hr), Aktivitas 4 (9 hr), Aktivitas 5 (4 hr), dan Aktivitas 6 (4 hr).`
+      },
+      {
+        step: 5,
+        kicker: `Langkah 5 dari 7`,
+        title: `Hubungkan Dependensi &amp; Pasang Milestone`,
+        desc: `Sambungkan panah Finish-to-Start antar tugas yang saling menunggu, lalu pasang Milestone “Website Launch” berdurasi nol hari pada 27 September tepat setelah uji coba selesai.`
+      },
+      {
+        step: 6,
+        kicker: `Langkah 6 dari 7`,
+        title: `Tinjau Critical Path &amp; Kelayakan Jadwal`,
+        desc: `Perhatikan sorotan jingga: rangkaian 1 → 2 → 4 → 5 → 6 → Milestone adalah Jalur Kritis. Sementara Aktivitas 3 (Siapkan Konten) selesai 8 Sep namun Aktivitas 5 baru mulai 19 Sep, sehingga ia memiliki kelonggaran (float) 10 hari.`
+      },
+      {
+        step: 7,
+        kicker: `Langkah 7 dari 7`,
+        title: `Tetapkan Baseline &amp; Uji Dampak Keterlambatan`,
+        desc: `Kunci rencana sebagai Baseline (garis abu-abu di bawah batang), lalu gunakan panel simulasi di bawah grafik untuk menguji apa yang terjadi jika Aktivitas 2 atau Aktivitas 3 mengalami keterlambatan.`
+      }
+    ];
+
+    const METHODOLOGY_DATA = {
+      waterfall: {
+        title: `Gantt Chart dalam Perencanaan Waterfall (Prediktif)`,
+        desc: `Cocok secara alami untuk proyek dengan fase berurutan dan terstruktur. Gantt chart menampilkan detail waktu tiap tugas, dependensi, milestone, baseline, dan pemantauan progres sepanjang siklus hidup proyek.`,
+        badges: [`Granularitas: Detail per Aktivitas`, `Kontrol: Baseline &amp; Critical Path Ketat`]
+      },
+      agile: {
+        title: `Gantt Chart dalam Perencanaan Agile (Adaptif)`,
+        desc: `Pekerjaan harian tim Agile tetap dikelola lewat backlog dan papan iterasi (sprint board). Gantt chart dipakai di level lebih tinggi untuk mengomunikasikan jadwal rilis, ketergantungan lintas tim, dan milestone eksternal kepada manajemen.`,
+        badges: [`Granularitas: Level Rilis &amp; Roadmap`, `Fokus: Koordinasi Lintas Tim &amp; Milestone`]
+      },
+      hybrid: {
+        title: `Gantt Chart dalam Pendekatan Hybrid`,
+        desc: `Menggabungkan kestabilan tonggak jadwal tingkat atas pada Gantt chart (untuk kontrak, pengadaan, atau tanggal peluncuran) dengan fleksibilitas papan iterasi di level eksekusi teknis.`,
+        badges: [`Granularitas: Milestone Makro + Sprint`, `Fokus: Keselarasan Eksekutif &amp; Tim Teknis`]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Apa pernyataan yang paling tepat mengenai cara kerja Gantt chart dalam manajemen proyek?`,
+        options: [
+          `Gantt chart adalah alat visualisasi dan kontrol jadwal yang menampilkan hasil perhitungan logika jadwal.`,
+          `Gantt chart otomatis menghitung durasi proyek hanya dari panjang batang tanpa perlu dependensi.`,
+          `Gantt chart menggantikan sepenuhnya fungsi Work Breakdown Structure (WBS) dan estimasi biaya.`
+        ],
+        correct: 0,
+        explain: `Tepat! Gantt chart memvisualisasikan jadwal secara jelas, tetapi tanggal yang tampil tetap bergantung pada logika urutan, kalender, durasi, dan dependensi di balik layar.`
+      },
+      {
+        q: `2. Pada studi kasus Peluncuran Website, mengapa keterlambatan 3 hari pada Aktivitas 3 (Siapkan Konten: 4–8 Sep) tidak langsung menunda peluncuran tanggal 27 September?`,
+        options: [
+          `Karena Aktivitas 3 tidak memiliki dependensi sama sekali dengan tugas lain.`,
+          `Karena Aktivitas 5 masih harus menunggu Aktivitas 4 (Develop Website) selesai 18 Sep, sehingga Aktivitas 3 punya kelonggaran waktu (float).`,
+          `Karena durasi Milestone Website Launch dapat dipendekkan menjadi negatif.`
+        ],
+        correct: 1,
+        explain: `Benar sekali! Aktivitas 3 selesai 8 Sep sementara Aktivitas 5 baru mulai 19 Sep setelah Aktivitas 4 selesai 18 Sep. Kelonggaran waktu 10 hari ini membuat Aktivitas 3 bukan bagian dari Jalur Kritis.`
+      },
+      {
+        q: `3. Mengapa komponen Milestone di Gantt chart digambarkan sebagai simbol berlian, bukan batang panjang?`,
+        options: [
+          `Karena Milestone hanya dipakai di proyek Agile dan bukan proyek Waterfall.`,
+          `Karena Milestone merepresentasikan peristiwa penting, persetujuan, atau serah terima dengan durasi nol hari.`,
+          `Karena Milestone selalu dikerjakan paralel dengan seluruh tugas lainnya.`
+        ],
+        correct: 1,
+        explain: `Tepat! Milestone menandai titik keputusan atau pencapaian penting yang tidak memiliki durasi kerja (zero duration).`
+      },
+      {
+        q: `4. Seorang manajer melihat batang tugas sudah terisi 75% selesai, lalu langsung menyimpulkan proyek pasti tepat waktu. Kesalahan apa yang terjadi?`,
+        options: [
+          `Menganggap persentase selesai (% complete) otomatis membuktikan kinerja jadwal sesuai baseline.`,
+          `Menghilangkan skala waktu dari sisi kanan grafik.`,
+          `Menggunakan Person Loading Chart untuk memeriksa kapasitas sumber daya.`
+        ],
+        correct: 0,
+        explain: `Betul! Persentase selesai hanya melaporkan porsi aktivitas yang dikerjakan, bukan apakah proyek berada di depan atau di belakang baseline (diperlukan Earned Value Management untuk mengukur kinerja jadwal dan biaya bersama).`
+      },
+      {
+        q: `5. Jika seorang direktur hanya membutuhkan ringkasan kronologis tanggal-tanggal besar tanpa detail durasi tiap tugas teknis, visual apa yang paling sesuai?`,
+        options: [
+          `PERT Chart / Network Diagram lengkap`,
+          `Project Timeline sederhana`,
+          `Estimating Worksheet`
+        ],
+        correct: 1,
+        explain: `Tepat! Project Timeline dirancang untuk memberikan gambaran kronologis sederhana atas peristiwa utama dan milestone bagi eksekutif atau pemangku kepentingan.`
+      }
+    ];
+
+    // --- Application State ---
+    let appState = {
+      visitedSections: [`modul-1`],
+      activePurpose: 0,
+      anatomyMode: `both`,
+      activeComponent: 0,
+      builderStep: 1,
+      delay2: 0,
+      delay3: 0,
+      methodology: `waterfall`,
+      revealedMistakes: [],
+      quizAnswers: {}
+    };
+
+    // --- Persistence Helpers ---
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if host rejects transient update
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default initial state
+        }
+      }
+    }
+
+    // --- Roadmap & Section Tracking ---
+    function markSectionVisited(secId) {
+      if (!appState.visitedSections.includes(secId)) {
+        appState.visitedSections.push(secId);
+      }
+      renderRoadmap();
+      saveAppState();
+    }
+
+    function renderRoadmap() {
+      const total = 7;
+      const count = Math.min(total, appState.visitedSections.length);
+      const pct = Math.round((count / total) * 100);
+
+      const bar = document.getElementById(`roadmap-progress-bar`);
+      if (bar) bar.style.width = `${pct}%`;
+
+      const statusText = document.getElementById(`roadmap-status-text`);
+      if (statusText) {
+        statusText.textContent = `Progres Materi: ${count} dari ${total} bagian telah dijelajahi (${pct}%)`;
+      }
+
+      const links = document.querySelectorAll(`.pill-link`);
+      links.forEach(function(link) {
+        const sec = link.getAttribute(`data-sec`);
+        if (sec && appState.visitedSections.includes(sec)) {
+          link.classList.add(`visited-done`);
+        } else {
+          link.classList.remove(`visited-done`);
+        }
+      });
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) score += 1;
+      });
+      const quizBadge = document.getElementById(`quiz-mini-badge`);
+      if (quizBadge) {
+        if (answeredCount === 0) {
+          quizBadge.textContent = `Kuis: Belum Dikerjakan`;
+        } else {
+          quizBadge.textContent = `Kuis: ${score}/5 Benar (${answeredCount}/5 Dijawab)`;
+        }
+      }
+    }
+
+    // --- Module 1: Purpose Explorer ---
+    function selectPurpose(index) {
+      appState.activePurpose = index;
+      const item = PURPOSE_DATA[index];
+      if (!item) return;
+
+      const btns = document.querySelectorAll(`#purpose-buttons .purpose-btn`);
+      btns.forEach(function(btn, i) {
+        if (i === index) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      const titleEl = document.getElementById(`purpose-title`);
+      const descEl = document.getElementById(`purpose-desc`);
+      const svgEl = document.getElementById(`purpose-mini-svg`);
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (svgEl) svgEl.innerHTML = item.svg;
+
+      markSectionVisited(`modul-1`);
+      saveAppState();
+    }
+
+    // --- Module 2: Anatomy X-Ray (Grid vs Timeline) ---
+    function setAnatomyMode(mode) {
+      appState.anatomyMode = mode;
+      const gridPane = document.getElementById(`anatomy-grid-pane`);
+      const timePane = document.getElementById(`anatomy-timeline-pane`);
+      const expTag = document.getElementById(`anatomy-exp-tag`);
+      const expText = document.getElementById(`anatomy-exp-text`);
+
+      const btnIds = [`both`, `grid`, `timeline`, `trap`];
+      btnIds.forEach(function(id) {
+        const b = document.getElementById(`anat-btn-${id}`);
+        if (!b) return;
+        if (id === mode) {
+          b.classList.remove(`btn-sand`);
+          b.classList.add(`btn-primary`);
+        } else {
+          b.classList.remove(`btn-primary`);
+          b.classList.add(`btn-sand`);
+        }
+      });
+
+      const barB = document.getElementById(`anat-bar-b`);
+      const gridRows = document.getElementById(`anatomy-grid-rows`);
+
+      if (gridPane && timePane) {
+        gridPane.classList.remove(`is-focused`, `is-dimmed`, `is-warning`);
+        timePane.classList.remove(`is-focused`, `is-dimmed`, `is-warning`);
+
+        if (mode === `both`) {
+          gridPane.classList.add(`is-focused`);
+          timePane.classList.add(`is-focused`);
+          if (barB) barB.setAttribute(`fill`, `var(--data-2)`);
+          if (expTag) expTag.textContent = `Penjelasan Guru — Keduanya Bekerja Bersama`;
+          if (expText) expText.innerHTML = `Perhatikan bagaimana setiap baris di <strong>Task Grid</strong> sejajar tepat dengan satu batang di <strong>Timeline</strong>. Task Grid menjaga akurasi angka dan tanggung jawab, sementara Timeline menerjemahkannya menjadi pola visual agar tim langsung melihat urutan dan pekerjaan paralel.`;
+        } else if (mode === `grid`) {
+          gridPane.classList.add(`is-focused`);
+          timePane.classList.add(`is-dimmed`);
+          if (barB) barB.setAttribute(`fill`, `var(--data-2)`);
+          if (expTag) expTag.textContent = `Fokus Task Grid — Kualitas Data Menentukan Jadwal`;
+          if (expText) expText.innerHTML = `<strong>Task Grid</strong> adalah sumber kebenaran jadwal. Di sinilah nama tugas, tanggal mulai/selesai, durasi, dependensi, progres, dan pemilik tugas dimasukkan. Jika angka di sini asal-asalan, grafik di kanan hanya akan menipu mata.`;
+        } else if (mode === `timeline`) {
+          gridPane.classList.add(`is-dimmed`);
+          timePane.classList.add(`is-focused`);
+          if (barB) barB.setAttribute(`fill`, `var(--data-2)`);
+          if (expTag) expTag.textContent = `Fokus Timeline — Membaca Panjang, Tumpukan &amp; Simbol`;
+          if (expText) expText.innerHTML = `<strong>Timeline</strong> menerjemahkan angka menjadi posisi dan panjang. Batang yang lebih panjang berarti durasi lebih lama; Tugas B dan C yang sejajar vertikal menunjukkan kerja paralel; ikon berlian kuning menandai Milestone berdurasi nol.`;
+        } else if (mode === `trap`) {
+          gridPane.classList.add(`is-warning`);
+          timePane.classList.add(`is-warning`);
+          if (barB) barB.setAttribute(`fill`, `var(--error)`);
+          if (expTag) expTag.textContent = `Peringatan Penting — Batang Rapi Bukan Jaminan Jadwal Realistis`;
+          if (expText) expText.innerHTML = `Bayangkan di Task Grid seseorang menulis durasi <em>Desain UI hanya 1 hari</em> padahal butuh 6 hari, atau lupa mencatat ketergantungan pada Riset. Timeline tetap terlihat rapi dan meyakinkan, padahal rencananya mustahil dijalankan di lapangan!`;
+        }
+      }
+
+      if (gridRows) {
+        if (mode === `trap`) {
+          gridRows.innerHTML = `
+            <tr><td><strong>A. Riset Kebutuhan</strong></td><td>1 Sep</td><td class="num-col">3 hr</td><td>Rina</td></tr>
+            <tr class="is-highlighted"><td><strong>B. Desain UI (Terlalu Optimistis!)</strong></td><td>2 Sep</td><td class="num-col">1 hr?</td><td>Budi</td></tr>
+            <tr><td><strong>C. Tulis Konten</strong></td><td>4 Sep</td><td class="num-col">5 hr</td><td>Sari</td></tr>
+          `;
+        } else {
+          gridRows.innerHTML = `
+            <tr><td><strong>A. Riset Kebutuhan</strong></td><td>1 Sep</td><td class="num-col">3 hr</td><td>Rina</td></tr>
+            <tr><td><strong>B. Desain UI</strong></td><td>4 Sep</td><td class="num-col">6 hr</td><td>Budi</td></tr>
+            <tr><td><strong>C. Tulis Konten</strong></td><td>4 Sep</td><td class="num-col">5 hr</td><td>Sari</td></tr>
+          `;
+        }
+      }
+
+      markSectionVisited(`modul-2`);
+      saveAppState();
+    }
+
+    // --- Module 3: 9 Core Components ---
+    function selectComponent(index) {
+      appState.activeComponent = index;
+      const comp = COMPONENTS_DATA[index];
+      if (!comp) return;
+
+      const pills = document.querySelectorAll(`.comp-pill`);
+      pills.forEach(function(p, i) {
+        if (i === index) p.classList.add(`is-active`);
+        else p.classList.remove(`is-active`);
+      });
+
+      const badgeEl = document.getElementById(`comp-badge`);
+      const titleEl = document.getElementById(`comp-title`);
+      const funcEl = document.getElementById(`comp-func`);
+      const tipEl = document.getElementById(`comp-tip`);
+      const svgLabel = document.getElementById(`comp-svg-label`);
+
+      if (badgeEl) badgeEl.textContent = comp.badge;
+      if (titleEl) titleEl.innerHTML = comp.title;
+      if (funcEl) funcEl.textContent = comp.func;
+      if (tipEl) tipEl.innerHTML = `<strong>Tips Guru:</strong> ${comp.tip}`;
+      if (svgLabel) svgLabel.textContent = comp.label;
+
+      const zoneIds = [
+        `c-zone-tasklist`, `c-zone-timescale`, `c-zone-bars`,
+        `c-zone-deps`, `c-zone-milestone`, `c-zone-progress`,
+        `c-zone-resources`, `c-zone-baseline`
+      ];
+
+      zoneIds.forEach(function(zid) {
+        const el = document.getElementById(zid);
+        if (!el) return;
+        if (zid === comp.zone) {
+          el.setAttribute(`opacity`, `1`);
+        } else {
+          el.setAttribute(`opacity`, `0.28`);
+        }
+      });
+
+      // Keep bars visible when highlighting progress or critical path
+      const barsEl = document.getElementById(`c-zone-bars`);
+      const bar3 = document.getElementById(`c-bar-3`);
+      if (index === 5 || index === 8) {
+        if (barsEl) barsEl.setAttribute(`opacity`, `1`);
+      }
+      if (bar3) {
+        if (index === 8) {
+          bar3.setAttribute(`stroke-width`, `3`);
+          bar3.setAttribute(`fill`, `var(--data-2)`);
+        } else {
+          bar3.setAttribute(`stroke-width`, `1.5`);
+        }
+      }
+
+      markSectionVisited(`modul-3`);
+      saveAppState();
+    }
+
+    // --- Module 4: 7-Step Builder + Case Study Simulation ---
+    function setBuilderStep(stepNum) {
+      appState.builderStep = Math.max(1, Math.min(7, stepNum));
+      renderBuilderAndCaseStudy();
+      markSectionVisited(`modul-4`);
+      saveAppState();
+    }
+
+    function changeBuilderStep(delta) {
+      setBuilderStep(appState.builderStep + delta);
+    }
+
+    function syncDelay2FromSlider(val) {
+      const parsed = Math.max(0, Math.min(5, parseInt(val, 10) || 0));
+      appState.delay2 = parsed;
+      const numEl = document.getElementById(`input-delay-2`);
+      if (numEl) numEl.value = parsed;
+      if (appState.builderStep < 7) appState.builderStep = 7;
+      renderBuilderAndCaseStudy();
+      saveAppState();
+    }
+
+    function syncDelay2FromNumber(val) {
+      const parsed = Math.max(0, Math.min(5, parseInt(val, 10) || 0));
+      appState.delay2 = parsed;
+      const sliderEl = document.getElementById(`slider-delay-2`);
+      if (sliderEl) sliderEl.value = parsed;
+      if (appState.builderStep < 7) appState.builderStep = 7;
+      renderBuilderAndCaseStudy();
+      saveAppState();
+    }
+
+    function syncDelay3FromSlider(val) {
+      const parsed = Math.max(0, Math.min(13, parseInt(val, 10) || 0));
+      appState.delay3 = parsed;
+      const numEl = document.getElementById(`input-delay-3`);
+      if (numEl) numEl.value = parsed;
+      if (appState.builderStep < 7) appState.builderStep = 7;
+      renderBuilderAndCaseStudy();
+      saveAppState();
+    }
+
+    function syncDelay3FromNumber(val) {
+      const parsed = Math.max(0, Math.min(13, parseInt(val, 10) || 0));
+      appState.delay3 = parsed;
+      const sliderEl = document.getElementById(`slider-delay-3`);
+      if (sliderEl) sliderEl.value = parsed;
+      if (appState.builderStep < 7) appState.builderStep = 7;
+      renderBuilderAndCaseStudy();
+      saveAppState();
+    }
+
+    function resetSimulation() {
+      appState.delay2 = 0;
+      appState.delay3 = 0;
+      const s2 = document.getElementById(`slider-delay-2`);
+      const n2 = document.getElementById(`input-delay-2`);
+      const s3 = document.getElementById(`slider-delay-3`);
+      const n3 = document.getElementById(`input-delay-3`);
+      if (s2) s2.value = 0;
+      if (n2) n2.value = 0;
+      if (s3) s3.value = 0;
+      if (n3) n3.value = 0;
+      renderBuilderAndCaseStudy();
+      saveAppState();
+    }
+
+    function formatSepDay(dayNum) {
+      if (dayNum <= 30) return `${dayNum} Sep`;
+      return `${dayNum - 30} Okt`;
+    }
+
+    function renderBuilderAndCaseStudy() {
+      const s = appState.builderStep;
+      const info = BUILDER_STEPS[s - 1];
+
+      // Update step chips
+      const chips = document.querySelectorAll(`.step-chip`);
+      chips.forEach(function(c, idx) {
+        if (idx + 1 === s) c.classList.add(`is-active`);
+        else c.classList.remove(`is-active`);
+      });
+
+      const kickerEl = document.getElementById(`builder-step-kicker`);
+      const titleEl = document.getElementById(`builder-step-title`);
+      const descEl = document.getElementById(`builder-step-desc`);
+      const prevBtn = document.getElementById(`btn-step-prev`);
+      const nextBtn = document.getElementById(`btn-step-next`);
+
+      if (kickerEl) kickerEl.textContent = info.kicker;
+      if (titleEl) titleEl.innerHTML = info.title;
+      if (descEl) descEl.innerHTML = info.desc;
+      if (prevBtn) prevBtn.disabled = s <= 1;
+      if (nextBtn) {
+        nextBtn.disabled = s >= 7;
+        nextBtn.textContent = s >= 7 ? `Semua 7 Langkah Selesai` : `Langkah Berikutnya`;
+      }
+
+      // Compute dynamic schedule based on delays (only active when step === 7, or synced)
+      const d2 = s >= 7 ? appState.delay2 : 0;
+      const d3 = s >= 7 ? appState.delay3 : 0;
+
+      // Base days in September (1-indexed)
+      // Task 1: 1..3 (dur 3)
+      // Task 2: 4..9 + d2 (dur 6 + d2) -> finishes 9 + d2
+      // Task 3: 4..8 + d3 (dur 5 + d3) -> finishes 8 + d3
+      // Task 4: starts (9+d2)+1 = 10+d2, dur 9 -> finishes 18+d2
+      // Task 5: starts max(finish3, finish4) + 1 = max(8+d3, 18+d2) + 1, dur 4 -> finishes start5 + 3
+      // Task 6: starts finish5 + 1, dur 4 -> finishes start6 + 3
+      // Milestone: finish6 + 1
+
+      const t1Start = 1, t1End = 3;
+      const t2Start = 4, t2End = 9 + d2;
+      const t3Start = 4, t3End = 8 + d3;
+      const t4Start = t2End + 1, t4End = t4Start + 8;
+      const t5Start = Math.max(t3End, t4End) + 1, t5End = t5Start + 3;
+      const t6Start = t5End + 1, t6End = t6Start + 3;
+      const milestoneDay = t6End + 1;
+      const baselineLaunch = 27;
+      const totalDelay = milestoneDay - baselineLaunch;
+      const task3Critical = t3End > t4End;
+
+      // Update simulation readout text
+      const launchDateEl = document.getElementById(`sim-launch-date`);
+      const insightEl = document.getElementById(`sim-insight-text`);
+      if (launchDateEl) {
+        if (totalDelay === 0) {
+          launchDateEl.textContent = `27 September (Tepat Waktu)`;
+          launchDateEl.style.color = `var(--on-primary-container)`;
+        } else {
+          launchDateEl.textContent = `${formatSepDay(milestoneDay)} (Mundur +${totalDelay} Hari)`;
+          launchDateEl.style.color = `var(--error)`;
+        }
+      }
+      if (insightEl) {
+        if (d2 === 0 && d3 === 0) {
+          insightEl.textContent = `Jadwal masih sesuai baseline. Jalur kritis berada pada Aktivitas 1 → 2 → 4 → 5 → 6 → Milestone.`;
+        } else if (d2 > 0 && !task3Critical) {
+          insightEl.textContent = `Karena Aktivitas 2 ada di Jalur Kritis, keterlambatan ${d2} hari langsung mendorong Aktivitas 4, 5, 6 dan menggeser peluncuran ke ${formatSepDay(milestoneDay)}.`;
+        } else if (d3 > 0 && !task3Critical) {
+          const remainingSlack = t4End - t3End;
+          insightEl.textContent = `Aktivitas 3 terlambat ${d3} hari, tetapi masih selesai pada ${formatSepDay(t3End)} (sebelum Pengembangan Web selesai ${formatSepDay(t4End)}). Peluncuran tetap 27 Sep! Sisa kelonggaran: ${remainingSlack} hari.`;
+        } else {
+          insightEl.textContent = `Peringatan! Keterlambatan Aktivitas 3 melampaui batas kelonggaran 10 hari sehingga kini ikut menjadi Jalur Kritis dan menunda peluncuran hingga ${formatSepDay(milestoneDay)}.`;
+        }
+      }
+
+      // Render SVG
+      const svg = document.getElementById(`case-study-svg`);
+      if (!svg) return;
+
+      const labelW = 215;
+      const dayW = 17.5; // enough up to day 34 (215 + 34*17.5 = 810)
+      function xOfStart(day) { return labelW + (day - 1) * dayW; }
+      function wOfSpan(start, end) { return (end - start + 1) * dayW; }
+
+      const showTasks = s >= 2;
+      const showBars = s >= 4;
+      const showDeps = s >= 5;
+      const showCritical = s >= 6;
+      const showBaseline = s >= 7;
+
+      const tasksMeta = [
+        { id: 1, name: `1. Konfirmasi Kebutuhan`, start: t1Start, end: t1End, bStart: 1, bEnd: 3, crit: true, y: 46 },
+        { id: 2, name: `2. Desain Tata Letak`, start: t2Start, end: t2End, bStart: 4, bEnd: 9, crit: !task3Critical, y: 82 },
+        { id: 3, name: `3. Siapkan Konten`, start: t3Start, end: t3End, bStart: 4, bEnd: 8, crit: task3Critical, y: 118 },
+        { id: 4, name: `4. Pengembangan Website`, start: t4Start, end: t4End, bStart: 10, bEnd: 18, crit: !task3Critical, y: 154 },
+        { id: 5, name: `5. Unggah &amp; Tinjau Konten`, start: t5Start, end: t5End, bStart: 19, bEnd: 22, crit: true, y: 190 },
+        { id: 6, name: `6. Uji Coba &amp; Perbaikan`, start: t6Start, end: t6End, bStart: 23, bEnd: 26, crit: true, y: 226 }
+      ];
+
+      let out = ``;
+      // Header bar
+      out += `<rect x="0" y="0" width="820" height="32" fill="var(--surface-container)" rx="4"></rect>`;
+      out += `<text x="10" y="20" class="svg-label" font-weight="600">Aktivitas Proyek</text>`;
+
+      // Calendar ticks every 3 days + 27 Sep
+      const ticks = [1, 4, 7, 10, 13, 16, 19, 22, 25, 27, 30, 33];
+      ticks.forEach(function(d) {
+        const tx = xOfStart(d);
+        const lbl = d <= 30 ? `${d} Sep` : `${d - 30} Okt`;
+        out += `<line x1="${tx}" y1="32" x2="${tx}" y2="296" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>`;
+        out += `<text x="${tx + 2}" y="20" class="svg-label-muted">${lbl}</text>`;
+      });
+      out += `<line x1="0" y1="32" x2="820" y2="32" stroke="var(--outline)" stroke-width="1.5"></line>`;
+
+      // Scope frame at step 1
+      if (s === 1) {
+        out += `<rect x="220" y="55" width="570" height="190" rx="10" fill="var(--mustard-soft)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"></rect>`;
+        out += `<text x="505" y="138" text-anchor="middle" class="svg-label" font-size="16" font-weight="600">Ruang Lingkup: Website Perusahaan Baru Siap Tayang Publik</text>`;
+        out += `<text x="505" y="164" text-anchor="middle" class="svg-label-muted">Klik “Langkah Berikutnya” untuk memecah ruang lingkup menjadi 6 aktivitas di Task Grid.</text>`;
+      }
+
+      if (showTasks) {
+        tasksMeta.forEach(function(t) {
+          out += `<text x="10" y="${t.y + 16}" class="svg-label">${t.name}</text>`;
+          out += `<line x1="0" y1="${t.y + 29}" x2="820" y2="${t.y + 29}" stroke="var(--outline-variant)" stroke-width="0.75"></line>`;
+
+          if (s === 3) {
+            const seqHint = t.id === 1 ? `Mulai Pertama` : t.id <= 3 ? `Paralel setelah #1` : t.id === 4 ? `Setelah #2` : t.id === 5 ? `Menunggu #3 &amp; #4` : `Setelah #5`;
+            out += `<text x="230" y="${t.y + 16}" class="svg-label-muted">Urutan: ${seqHint}</text>`;
+          }
+
+          if (showBars) {
+            if (showBaseline) {
+              const bx = xOfStart(t.bStart);
+              const bw = wOfSpan(t.bStart, t.bEnd);
+              out += `<rect x="${bx}" y="${t.y + 22}" width="${bw}" height="5" rx="2" fill="var(--data-context)"></rect>`;
+            }
+
+            const x = xOfStart(t.start);
+            const w = wOfSpan(t.start, t.end);
+            const fillCol = showCritical ? (t.crit ? `var(--data-2)` : `var(--data-1)`) : `var(--data-1)`;
+            out += `<rect x="${x}" y="${t.y + 2}" width="${w}" height="19" rx="5" fill="${fillCol}" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+            const durDays = t.end - t.start + 1;
+            if (w >= 48) {
+              out += `<text x="${x + 6}" y="${t.y + 15}" class="svg-label-white">${durDays} hr</text>`;
+            }
+
+            // Show float/slack indicator on Task 3 if step >= 6 and t3End < t4End
+            if (showCritical && t.id === 3 && t3End < t4End) {
+              const slackX = xOfStart(t3End + 1);
+              const slackW = wOfSpan(t3End + 1, t4End);
+              out += `<rect x="${slackX}" y="${t.y + 6}" width="${slackW}" height="11" rx="3" fill="var(--mustard-soft)" stroke="var(--data-3)" stroke-dasharray="3 2"></rect>`;
+              if (slackW >= 78) {
+                out += `<text x="${slackX + 6}" y="${t.y + 15}" class="svg-label-muted">Float: ${t4End - t3End} hr</text>`;
+              }
+            }
+          }
+        });
+
+        // Milestone row
+        out += `<text x="10" y="278" class="svg-label" font-weight="600">Milestone: Website Launch</text>`;
+
+        if (showDeps) {
+          // Dependency lines: 1->2, 1->3, 2->4, 4->5, 3->5, 5->6, 6->M
+          const x1End = xOfStart(t1End) + dayW;
+          const x2Start = xOfStart(t2Start);
+          const x2End = xOfStart(t2End) + dayW;
+          const x3End = xOfStart(t3End) + dayW;
+          const x4End = xOfStart(t4End) + dayW;
+          const x5Start = xOfStart(t5Start);
+          const x5End = xOfStart(t5End) + dayW;
+          const x6End = xOfStart(t6End) + dayW;
+          const xm = xOfStart(milestoneDay);
+
+          // 1 -> 2
+          out += `<path d="M ${x1End} 57 L ${x2Start + 5} 57 L ${x2Start + 5} 82" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+          // 1 -> 3
+          out += `<path d="M ${x1End} 57 L ${x2Start - 4} 57 L ${x2Start - 4} 127 L ${x2Start} 127" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+          // 2 -> 4
+          out += `<path d="M ${x2End} 93 L ${x2End + 6} 93 L ${x2End + 6} 154" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+          // 4 -> 5
+          out += `<path d="M ${x4End} 165 L ${x5Start + 4} 165 L ${x5Start + 4} 190" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+          // 3 -> 5
+          out += `<path d="M ${x3End} 129 L ${x5Start - 4} 129 L ${x5Start - 4} 201 L ${x5Start} 201" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 2"></path>`;
+          // 5 -> 6
+          out += `<path d="M ${x5End} 201 L ${x5End + 6} 201 L ${x5End + 6} 226" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+          // 6 -> M
+          out += `<path d="M ${x6End} 237 L ${xm} 237 L ${xm} 262" fill="none" stroke="var(--outline)" stroke-width="1.5"></path>`;
+
+          // Baseline milestone marker if shifted
+          if (showBaseline && totalDelay > 0) {
+            const bmX = xOfStart(baselineLaunch);
+            out += `<polygon points="${bmX},264 ${bmX + 9},274 ${bmX},284 ${bmX - 9},274" fill="var(--data-context)" opacity="0.65"></polygon>`;
+            out += `<text x="${bmX - 58}" y="298" class="svg-label-muted">Baseline 27 Sep</text>`;
+          }
+
+          // Active milestone diamond
+          const mFill = totalDelay > 0 ? `var(--error)` : `var(--tertiary)`;
+          out += `<polygon points="${xm},262 ${xm + 11},274 ${xm},286 ${xm - 11},274" fill="${mFill}" stroke="var(--outline)" stroke-width="2"></polygon>`;
+          out += `<text x="${xm + 16}" y="278" class="svg-label" font-weight="600">${formatSepDay(milestoneDay)}</text>`;
+        }
+      }
+
+      svg.innerHTML = out;
+    }
+
+    // --- Module 5: Agile vs Waterfall ---
+    function selectMethodology(key) {
+      appState.methodology = key;
+      const data = METHODOLOGY_DATA[key];
+      if (!data) return;
+
+      [`waterfall`, `agile`, `hybrid`].forEach(function(k) {
+        const b = document.getElementById(`meth-btn-${k}`);
+        if (!b) return;
+        if (k === key) b.classList.add(`is-active`);
+        else b.classList.remove(`is-active`);
+      });
+
+      const titleEl = document.getElementById(`meth-title`);
+      const descEl = document.getElementById(`meth-desc`);
+      const badgeRow = document.getElementById(`meth-badge-row`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (badgeRow) {
+        badgeRow.innerHTML = data.badges.map(function(txt, i) {
+          return `<span class="chip ${i === 0 ? `chip-teal` : ``}">${txt}</span>`;
+        }).join(``);
+      }
+
+      markSectionVisited(`modul-5`);
+      saveAppState();
+    }
+
+    // --- Module 6: Mistakes Toggle ---
+    function toggleMistake(idx) {
+      const fixEl = document.getElementById(`mistake-fix-${idx}`);
+      const cardEl = document.getElementById(`mistake-card-${idx}`);
+      if (!fixEl || !cardEl) return;
+
+      const btn = cardEl.querySelector(`.mistake-toggle`);
+      const isHidden = fixEl.hasAttribute(`hidden`);
+
+      if (isHidden) {
+        fixEl.removeAttribute(`hidden`);
+        cardEl.classList.add(`is-revealed`);
+        if (btn) {
+          btn.textContent = `Sembunyikan Diagnosis`;
+          btn.setAttribute(`aria-expanded`, `true`);
+        }
+        if (!appState.revealedMistakes.includes(idx)) {
+          appState.revealedMistakes.push(idx);
+        }
+      } else {
+        fixEl.setAttribute(`hidden`, ``);
+        cardEl.classList.remove(`is-revealed`);
+        if (btn) {
+          btn.textContent = `Lihat Diagnosis Guru`;
+          btn.setAttribute(`aria-expanded`, `false`);
+        }
+        appState.revealedMistakes = appState.revealedMistakes.filter(function(x) { return x !== idx; });
+      }
+
+      markSectionVisited(`modul-6`);
+      saveAppState();
+    }
+
+    // --- Module 7: Interactive Quiz ---
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function(item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === `number`;
+
+        html += `<article class="quiz-question-card">`;
+        html += `<h3 style="margin: 0;">${item.q}</h3>`;
+        html += `<div class="quiz-options">`;
+
+        item.options.forEach(function(optText, oIdx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})" ${hasAnswered ? `disabled` : ``}>${optText}</button>`;
+        });
+
+        html += `</div>`;
+
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          html += `<div class="quiz-feedback ${isRight ? `` : `is-error-fb`}">`;
+          html += `<strong>${isRight ? `Benar! ` : `Kurang tepat. `}</strong>${item.explain}`;
+          html += `</div>`;
+        }
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+
+      // Update header scores
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) score += 1;
+      });
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const progEl = document.getElementById(`quiz-progress-display`);
+      if (scoreEl) scoreEl.textContent = `Skor Anda: ${score} / ${QUIZ_QUESTIONS.length}`;
+      if (progEl) progEl.textContent = `${answeredCount} dari ${QUIZ_QUESTIONS.length} soal dijawab`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      markSectionVisited(`modul-7`);
+      renderRoadmap();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengulang`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      renderRoadmap();
+      saveAppState();
+    }
+
+    // --- Scroll Spy to automatically record progress as student reads ---
+    function setupScrollObserver() {
+      if (typeof IntersectionObserver === `undefined`) return;
+      const sections = document.querySelectorAll(`.lesson-section`);
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && entry.target.id) {
+            markSectionVisited(entry.target.id);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      await loadAppState();
+
+      // Hydrate UI from restored or default state
+      selectPurpose(appState.activePurpose || 0);
+      setAnatomyMode(appState.anatomyMode || `both`);
+      selectComponent(appState.activeComponent || 0);
+
+      // Sync delay sliders before rendering builder
+      const s2 = document.getElementById(`slider-delay-2`);
+      const n2 = document.getElementById(`input-delay-2`);
+      const s3 = document.getElementById(`slider-delay-3`);
+      const n3 = document.getElementById(`input-delay-3`);
+      if (s2) s2.value = appState.delay2 || 0;
+      if (n2) n2.value = appState.delay2 || 0;
+      if (s3) s3.value = appState.delay3 || 0;
+      if (n3) n3.value = appState.delay3 || 0;
+
+      renderBuilderAndCaseStudy();
+      selectMethodology(appState.methodology || `waterfall`);
+
+      // Restore revealed mistake cards
+      if (Array.isArray(appState.revealedMistakes)) {
+        appState.revealedMistakes.forEach(function(idx) {
+          const fixEl = document.getElementById(`mistake-fix-${idx}`);
+          const cardEl = document.getElementById(`mistake-card-${idx}`);
+          if (fixEl && cardEl) {
+            fixEl.removeAttribute(`hidden`);
+            cardEl.classList.add(`is-revealed`);
+            const btn = cardEl.querySelector(`.mistake-toggle`);
+            if (btn) {
+              btn.textContent = `Sembunyikan Diagnosis`;
+              btn.setAttribute(`aria-expanded`, `true`);
+            }
+          }
+        });
+      }
+
+      renderQuiz();
+      renderRoadmap();
+      setupScrollObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

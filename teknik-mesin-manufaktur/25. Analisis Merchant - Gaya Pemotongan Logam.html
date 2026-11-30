@@ -1,0 +1,2251 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Analisis Merchant: Membedah Gaya Pemotongan Logam Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces -- Figure */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
+
+      /* Shared tokens */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: #121212;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    /* Figure color-keyed inline highlights */
+    .hl-1 { background: var(--highlight-1); color: var(--tertiary); font-weight: 500; padding: 0 0.15em; }
+    .hl-2 { background: var(--highlight-2); color: var(--secondary); font-weight: 500; padding: 0 0.15em; }
+    .hl-3 { background: var(--highlight-3); color: var(--data-3); font-weight: 500; padding: 0 0.15em; }
+
+    /* Mono numbers & formulas */
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-box .formula-label {
+      display: block;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25em;
+      line-height: 1.15;
+      font-size: 0.9em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid var(--on-surface);
+      padding: 0 0.25em 0.1em;
+    }
+    .frac > span:last-child {
+      padding: 0.1em 0.25em 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--ink-rule);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .roadmap-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-sm) 0;
+      border-top: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-item:hover {
+      border-top-color: var(--data-1);
+    }
+    .roadmap-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .roadmap-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+    }
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+    .lecturer-note {
+      border-left: 3px solid var(--data-1);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+      margin: var(--space-lg) 0;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+    .lecturer-note strong {
+      font-family: var(--font-headline);
+      font-weight: 600;
+    }
+
+    /* Analogies grid */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .analogy-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .analogy-term {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .analogy-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .analogy-svg {
+      width: 100%;
+      height: 112px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      display: block;
+    }
+    .analogy-card p {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Assumptions list */
+    .assumptions-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      align-items: start;
+    }
+    .assumption-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--ink-rule);
+    }
+    .assumption-list li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+      align-items: baseline;
+    }
+    .assumption-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+    .assumption-list strong {
+      font-family: var(--font-headline);
+      font-weight: 600;
+    }
+
+    /* ══ PIN CORE -- Scrollytelling mechanic ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 20vh 0 30vh;
+    }
+    .step {
+      min-height: 72vh;
+      display: grid;
+      align-content: center;
+    }
+
+    .graphic-frame {
+      width: 100%;
+      background: var(--background);
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-md) 0;
+    }
+    .graphic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .scrolly-svg-box {
+      width: 100%;
+      min-height: 360px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+    }
+    .scrolly-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .graphic-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .hud-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .step-card {
+      background: var(--background);
+      border-top: 2px solid var(--outline-variant);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-md);
+      border-left: 3px solid transparent;
+      opacity: 0.42;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-top-color: var(--on-surface);
+      border-left-color: var(--data-1);
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p {
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+    }
+    .step-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .step-jump {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-jump:hover {
+      background: var(--primary-container);
+    }
+    .step-jump.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Layer transitions */
+    .svg-layer {
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-layer.is-hidden { opacity: 0; pointer-events: none; }
+    .svg-layer.is-context { opacity: 0.25; }
+    .svg-layer.is-active { opacity: 1; }
+
+    /* Interactive Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 4.5fr 7.5fr;
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .lab-controls {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 85%, var(--on-surface-variant));
+    }
+    .btn-chip {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.45rem 0.7rem;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+    }
+    .btn-chip:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .btn-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr 5.25rem;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--data-1);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      text-align: right;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .lab-canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-svg-box {
+      width: 100%;
+      min-height: 420px;
+      background: var(--background);
+      border-top: var(--ink-rule);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-sm) 0;
+    }
+    .sim-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Ink-ruled stat blocks (Figure style #4) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-lg) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.is-story { color: var(--tertiary); }
+    .stat-delta.is-compare { color: var(--secondary); }
+    .stat-delta.is-pos { color: var(--data-3); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stat-bar > span.is-blue { background: var(--data-2); }
+    .stat-bar > span.is-green { background: var(--data-3); }
+
+    .diagnostic-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--data-1);
+      padding: var(--space-md);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .diagnostic-box .diag-kicker {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Sensitivity SVG Chart */
+    .chart-wrap {
+      margin-top: var(--space-xl);
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+    .chart-svg-box {
+      width: 100%;
+      min-height: 290px;
+      margin-top: var(--space-sm);
+    }
+    .chart-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables (Figure style: no vertical lines, ink rule header, hairlines rows) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    }
+    td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.96rem;
+    }
+    td.mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Checkpoint Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quiz-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .quiz-opt.is-correct {
+      background: color-mix(in srgb, var(--data-3) 12%, var(--background));
+      border-color: var(--data-3);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .quiz-opt.is-wrong {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--outline-variant);
+      min-height: 1.4em;
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--data-3);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile & container responsiveness */
+    @media (max-width: 900px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 48vh;
+        position: sticky;
+        top: 0;
+        background: var(--background);
+        z-index: 5;
+        border-bottom: var(--hairline);
+      }
+      .steps {
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+      .step {
+        min-height: 55vh;
+      }
+      .assumptions-grid,
+      .lab-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .section { padding: var(--space-xl) 0; }
+      .graphic-hud { grid-template-columns: 1fr; gap: var(--space-xs); }
+      .scrolly-svg-box { min-height: 240px; }
+      .sim-svg-box { min-height: 280px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="kicker">Kuliah Teknologi Produksi · Pemesinan Logam</span>
+      <h1>Membedah Lingkaran Merchant: Dari Intuisi Fisika ke Enam Gaya Pemotongan</h1>
+      <p class="deck">
+        Jangan pernah menghafal enam rumus gaya pemotongan sekaligus. Ikuti konstruksi geometri
+        langkah demi langkah—mulai dari analogi sehari-hari, penyederhanaan bidang geser, hingga
+        membuktikan bagaimana satu diameter lingkaran melahirkan seluruh analisis pemotongan ortogonal.
+      </p>
+
+      <nav class="roadmap" aria-label="Peta Alur Kuliah">
+        <a class="roadmap-item" href="#bagian-analogi">
+          <span class="roadmap-num">01 / INTUISI</span>
+          <span class="roadmap-title">Analogi Fisika &amp; Asumsi Dasar Merchant</span>
+        </a>
+        <a class="roadmap-item" href="#bagian-lingkaran">
+          <span class="roadmap-num">02 / KONSTRUKSI</span>
+          <span class="roadmap-title">7 Langkah Membangun Lingkaran Merchant</span>
+        </a>
+        <a class="roadmap-item" href="#bagian-simulator">
+          <span class="roadmap-num">03 / LABORATORIUM</span>
+          <span class="roadmap-title">Simulator Gaya, Tegangan &amp; Daya Potong</span>
+        </a>
+        <a class="roadmap-item" href="#bagian-ringkasan">
+          <span class="roadmap-num">04 / SINTESIS</span>
+          <span class="roadmap-title">Tabel Relasi &amp; Cek Pemahaman</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: ANALOGI & ASUMSI -->
+    <section class="section" id="bagian-analogi">
+      <div class="section-head">
+        <span class="kicker">Bagian 01 · Membangun Intuisi Sebelum Menggambar</span>
+        <h2>Empat Istilah Mekanika yang Sering Membingungkan—dan Analoginya</h2>
+        <div class="lecturer-note">
+          <strong>Catatan Dosen:</strong> Sebelum masuk ke sinus, kosinus, dan lingkaran, pastikan
+          Anda membayangkan proses fisik di ujung pahat. Ketika pahat menyayat logam, sebenarnya hanya
+          terjadi dua hal: logam <em>tergeser patah</em> di depan mata pahat, lalu geram <em>menggesek</em>
+          muka pahat saat meluncur keluar.
+        </div>
+      </div>
+
+      <div class="analogy-grid">
+        <!-- Card 1: Fc & Ft -->
+        <article class="analogy-card">
+          <span class="analogy-term">Gaya Dinamometer · F<sub>c</sub> &amp; F<sub>t</sub></span>
+          <div class="analogy-title">Analogi Ketam Serut Kayu</div>
+          <svg class="analogy-svg" viewBox="0 0 260 110" aria-hidden="true">
+            <rect x="20" y="68" width="220" height="28" fill="var(--surface-container-high)" stroke="var(--outline)"/>
+            <path d="M120 68 L185 68 L170 30 L132 30 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="172" y1="54" x2="108" y2="54" stroke="var(--data-1)" stroke-width="3"/>
+            <polygon points="108,54 117,49 117,59" fill="var(--data-1)"/>
+            <text x="104" y="44" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">Fc (Mendorong maju)</text>
+            <line x1="152" y1="22" x2="152" y2="62" stroke="var(--data-2)" stroke-width="2.2"/>
+            <polygon points="152,64 147,55 157,55" fill="var(--data-2)"/>
+            <text x="160" y="25" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">Ft (Menekan agar menggigit)</text>
+          </svg>
+          <p>
+            Saat menyerut kayu, tenaga mendorong ke depan agar mata pisau mengiris adalah
+            <span class="hl-1">Gaya Potong (F<sub>c</sub>)</span>. Namun pisau akan terpental ke atas jika
+            tidak ditekan ke bawah—tekanan vertikal itulah <span class="hl-2">Gaya Dorong (F<sub>t</sub>)</span>.
+            Bila F<sub>t</sub> terlalu kecil atau tidak stabil, pahat bergetar (<em>chatter</em>).
+          </p>
+        </article>
+
+        <!-- Card 2: Rake Angle alpha -->
+        <article class="analogy-card">
+          <span class="analogy-term">Geometri Pahat · Sudut Garuk (α)</span>
+          <div class="analogy-title">Analogi Kemiringan Pisau Pengupas</div>
+          <svg class="analogy-svg" viewBox="0 0 260 110" aria-hidden="true">
+            <line x1="115" y1="18" x2="115" y2="92" stroke="var(--outline)" stroke-dasharray="3 3"/>
+            <path d="M115 84 L205 84 L152 24 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M115 44 A40 40 0 0 1 139 48" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+            <text x="122" y="34" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">+α (Tajam &amp; mulus)</text>
+            <path d="M115 84 C118 60, 128 45, 146 32" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="20" y="72" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Garis vertikal referensi</text>
+          </svg>
+          <p>
+            Sudut garuk <strong>α</strong> adalah kemiringan "punggung" pahat tempat geram mengalir.
+            Jika α positif (miring ke belakang seperti pisau cukur), geram mengalir enteng dan F<sub>c</sub>
+            kecil, tapi ujung pahat lebih rapuh. Jika α = 0° atau negatif, pahat kokoh tetapi harus
+            mendorong material secara kasar.
+          </p>
+        </article>
+
+        <!-- Card 3: Shear plane & phi -->
+        <article class="analogy-card">
+          <span class="analogy-term">Deformasi Logam · Bidang &amp; Sudut Geser (φ)</span>
+          <div class="analogy-title">Analogi Tumpukan Kartu Remi</div>
+          <svg class="analogy-svg" viewBox="0 0 260 110" aria-hidden="true">
+            <line x1="25" y1="88" x2="235" y2="88" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="45" y="72" width="60" height="12" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <rect x="57" y="58" width="60" height="12" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <rect x="69" y="44" width="60" height="12" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <rect x="81" y="30" width="60" height="12" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <line x1="115" y1="88" x2="152" y2="26" stroke="var(--data-1)" stroke-width="2.5"/>
+            <path d="M148 88 A33 33 0 0 0 132 59" fill="none" stroke="var(--data-1)" stroke-width="2"/>
+            <text x="155" y="76" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" font-weight="600">φ (Sudut Geser)</text>
+            <text x="156" y="40" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Kartu saling bergeser</text>
+          </svg>
+          <p>
+            Logam tidak meleleh saat dipotong; struktur kristalnya patah oleh <em>geseran</em>—mirip
+            setumpuk kartu remi yang saling tergelincir miring di satu bidang. Itulah
+            <span class="hl-1">Bidang Geser</span> bersudut <strong>φ</strong>. Makin kecil φ (landai),
+            jalur potong makin panjang dan geram menumpuk tebal; makin besar φ (curam), pemotongan makin efisien.
+          </p>
+        </article>
+
+        <!-- Card 4: Friction F & beta -->
+        <article class="analogy-card">
+          <span class="analogy-term">Antarmuka Pahat–Geram · F &amp; Sudut Gesek (β)</span>
+          <div class="analogy-title">Analogi Berjalan &amp; Papan Miring</div>
+          <svg class="analogy-svg" viewBox="0 0 260 110" aria-hidden="true">
+            <line x1="35" y1="90" x2="215" y2="90" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="35" y1="90" x2="205" y2="34" stroke="var(--on-surface)" stroke-width="2"/>
+            <polygon points="120,62 152,51 144,29 112,40" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="136" y1="57" x2="104" y2="67" stroke="var(--data-2)" stroke-width="2.5"/>
+            <polygon points="101,68 110,61 112,69" fill="var(--data-2)"/>
+            <path d="M90 90 A55 55 0 0 0 87 73" fill="none" stroke="var(--data-2)" stroke-width="2"/>
+            <text x="95" y="83" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" font-weight="600">β (tan β = μ)</text>
+            <text x="155" y="25" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Geram meluncur ↑</text>
+          </svg>
+          <p>
+            Seperti kaki Anda yang ditahan oleh lantai ke arah belakang saat melangkah maju, geram panas
+            yang meluncur naik ke atas muka pahat direm ke arah berlawanan oleh
+            <span class="hl-2">Gaya Gesek (F)</span>. Sudut miring kritis tempat balok mulai tergelincir
+            itulah <span class="hl-2">Sudut Gesek (β)</span> dengan hubungan <span class="mono">μ = tan β = F/N</span>.
+          </p>
+        </article>
+      </div>
+
+      <div class="assumptions-grid">
+        <div>
+          <h3>Mengapa Model Merchant Terlihat "Terlalu Sederhana"?</h3>
+          <p>
+            Di bengkel nyata, zona patahnya kristal logam berupa area melengkung yang kompleks
+            (<em>primary deformation zone</em>) dan terjadi pengerasan regangan (<em>work hardening</em>)
+            pada permukaan hasil bubut.
+          </p>
+          <p>
+            Agar gaya-gaya di dalamnya bisa dihitung secara analitik di atas kertas, M.E. Merchant
+            membuat lima penyederhanaan tegas yang menjadi fondasi seluruh penurunan rumus berikutnya.
+          </p>
+        </div>
+
+        <ul class="assumption-list">
+          <li>
+            <span class="assumption-idx">01</span>
+            <div>
+              <strong>Pemotongan Ortogonal Murni (F<sub>r</sub> = 0).</strong>
+              Sisi potong pahat tegak lurus terhadap arah kecepatan potong. Seluruh gaya hanya bekerja
+              pada satu bidang 2D—komponen gaya radial bernilai nol.
+            </div>
+          </li>
+          <li>
+            <span class="assumption-idx">02</span>
+            <div>
+              <strong>Mata Pahat Tajam Sempurna.</strong>
+              Tidak ada radius ujung (<em>nose radius</em>). Begitu ujung pahat menyentuh benda kerja,
+              pemotongan langsung terjadi tanpa efek penggerusan atau gesekan di sisi bawah pahat.
+            </div>
+          </li>
+          <li>
+            <span class="assumption-idx">03</span>
+            <div>
+              <strong>Zona Deformasi Primer Menjadi Satu Bidang Geser.</strong>
+              Seluruh zona patahnya kristal diringkas menjadi satu garis lurus bersudut <strong>φ</strong>.
+              Di depan garis ini logam 0% terpotong; tepat melewatinya logam 100% berubah menjadi geram.
+            </div>
+          </li>
+          <li>
+            <span class="assumption-idx">04</span>
+            <div>
+              <strong>Kegagalan Geser Murni &amp; Geram Kontinu.</strong>
+              Ikatan kristal putus murni karena tegangan geser seragam di bidang geser, tanpa
+              <em>Built-Up Edge (BUE)</em>, dan ketebalan geram terpotong selalu lebih besar (<span class="mono">t<sub>2</sub> &gt; t<sub>1</sub></span>).
+            </div>
+          </li>
+          <li>
+            <span class="assumption-idx">05</span>
+            <div>
+              <strong>Hipotesis Energi Minimum.</strong>
+              Dari sekian banyak kemungkinan sudut bidang geser, alam memilih sudut <strong>φ</strong>
+              yang membuat konsumsi daya dan energi pemotongan total sekecil mungkin.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SCROLLYTELLING LINGKARAN MERCHANT -->
+    <section class="section" id="bagian-lingkaran">
+      <div class="section-head">
+        <span class="kicker">Bagian 02 · Konstruksi Geometri Langkah demi Langkah</span>
+        <h2>Bagaimana Satu Diameter Melahirkan Enam Gaya Pemotongan</h2>
+        <p class="prose-col">
+          Gulir ke bawah secara perlahan. Di sebelah kiri, diagram teknik akan terbangun lapis demi
+          lapis mengikuti penjelasan dosen—dari geometri geram, resultan dinamometer, hingga lingkaran
+          Merchant yang utuh.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="graphic-frame">
+            <div class="graphic-head">
+              <span class="chart-title" id="scrolly-title">Tahap 1: Geometri Pemotongan Ortogonal</span>
+              <span class="chart-sub" id="scrolly-sub">α = 15° · φ = 30° · β = 32°</span>
+            </div>
+
+            <div class="scrolly-svg-box">
+              <svg id="scrolly-svg" viewBox="0 0 620 420" role="img" aria-label="Diagram konstruksi Lingkaran Merchant langkah demi langkah">
+                <defs>
+                  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                  </pattern>
+                  <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--on-surface)"/>
+                  </marker>
+                  <marker id="arr-story" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-1)"/>
+                  </marker>
+                  <marker id="arr-compare" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-2)"/>
+                  </marker>
+                  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-3)"/>
+                  </marker>
+                </defs>
+
+                <!-- Base Workpiece & Tool (always visible) -->
+                <g id="layer-base" class="svg-layer is-active">
+                  <!-- Uncut + machined workpiece block -->
+                  <path d="M 40 130 L 245 130 L 360 196 L 360 390 L 40 390 Z" fill="url(#hatch)" opacity="0.55"/>
+                  <!-- Horizontal machined line -->
+                  <line x1="40" y1="196" x2="575" y2="196" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+                  <!-- Top uncut surface -->
+                  <line x1="40" y1="130" x2="245" y2="130" stroke="var(--on-surface)" stroke-width="1.8"/>
+                  <!-- Machined surface ahead of tool -->
+                  <line x1="360" y1="196" x2="575" y2="196" stroke="var(--on-surface)" stroke-width="1.8"/>
+
+                  <!-- Dimension t1 -->
+                  <line x1="74" y1="130" x2="74" y2="196" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+                  <text x="54" y="167" font-family="var(--font-label)" font-size="13" fill="var(--on-surface)">t1</text>
+
+                  <!-- Cutting tool wedge (alpha = 15 deg from vertical) -->
+                  <polygon points="360,196 404,32 545,32 545,222" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                  <!-- Vertical reference at tool tip O -->
+                  <line x1="360" y1="45" x2="360" y2="355" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <!-- Rake angle alpha arc -->
+                  <path d="M 360 105 A 91 91 0 0 1 384 108" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+                  <text x="366" y="96" font-family="var(--font-label)" font-size="12" fill="var(--on-surface)">α</text>
+
+                  <!-- Tool velocity arrow Vc -->
+                  <line x1="510" y1="168" x2="430" y2="168" stroke="var(--on-surface)" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+                  <text x="458" y="158" font-family="var(--font-label)" font-size="12" font-weight="500" fill="var(--on-surface)">Vc (Pahat)</text>
+                  <circle cx="360" cy="196" r="3.5" fill="var(--on-surface)"/>
+                  <text x="368" y="210" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">O</text>
+                </g>
+
+                <!-- Layer 1: Chip & Shear Plane (t2 > t1, angle phi) -->
+                <g id="layer-chip" class="svg-layer is-active">
+                  <!-- Deformed chip flowing along rake face -->
+                  <path d="M 245 130 L 288 32 L 404 32 L 360 196 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.6"/>
+                  <!-- Shear plane line O-S -->
+                  <line x1="360" y1="196" x2="245" y2="130" stroke="var(--data-1)" stroke-width="3"/>
+                  <text x="234" y="122" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">S</text>
+                  <!-- Shear angle phi arc -->
+                  <path d="M 295 196 A 65 65 0 0 1 304 164" fill="none" stroke="var(--data-1)" stroke-width="2"/>
+                  <text x="275" y="182" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--tertiary)">φ</text>
+                  <!-- Chip thickness t2 perpendicular to rake face -->
+                  <line x1="274" y1="74" x2="386" y2="104" stroke="var(--secondary)" stroke-width="1.5" marker-start="url(#arr-compare)" marker-end="url(#arr-compare)"/>
+                  <text x="308" y="74" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">t2 &gt; t1</text>
+                  <!-- Chip flow direction -->
+                  <line x1="330" y1="125" x2="348" y2="58" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#arr-ink)"/>
+                </g>
+
+                <!-- Layer 2: Shear plane geometry derivation ls -->
+                <g id="layer-ls" class="svg-layer is-hidden">
+                  <text x="270" y="156" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">ls = t1/sin φ</text>
+                  <line x1="245" y1="130" x2="245" y2="196" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <rect x="245" y="186" width="10" height="10" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+                </g>
+
+                <!-- Layer 3: Dynamometer Fc, Ft & Resultant R -->
+                <g id="layer-dynamo" class="svg-layer is-hidden">
+                  <!-- R diameter from O(360, 196) to P(178, 252) -->
+                  <line x1="360" y1="196" x2="178" y2="252" stroke="var(--on-surface)" stroke-width="3" marker-end="url(#arr-ink)"/>
+                  <text x="246" y="242" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--on-surface)">R</text>
+                  <!-- Fc: O(360,196) -> A(178,196) -->
+                  <line x1="360" y1="196" x2="178" y2="196" stroke="var(--data-1)" stroke-width="2.6" marker-end="url(#arr-story)"/>
+                  <text x="235" y="188" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--tertiary)">Fc</text>
+                  <!-- Ft: A(178,196) -> P(178,252) -->
+                  <line x1="178" y1="196" x2="178" y2="252" stroke="var(--data-2)" stroke-width="2.4" marker-end="url(#arr-compare)"/>
+                  <text x="150" y="230" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">Ft</text>
+                  <!-- 90 deg at A -->
+                  <rect x="178" y="196" width="10" height="10" fill="none" stroke="var(--on-surface)" stroke-width="1.2"/>
+                  <circle cx="178" cy="252" r="3.5" fill="var(--on-surface)"/>
+                  <text x="163" y="266" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">P</text>
+                  <text x="166" y="186" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">A</text>
+                </g>
+
+                <!-- Layer 4: Merchant Circle -->
+                <g id="layer-circle" class="svg-layer is-hidden">
+                  <!-- Center M=(269, 224), Radius = 95.2 -->
+                  <circle cx="269" cy="224" r="95.2" fill="none" stroke="var(--on-surface)" stroke-width="1.6" stroke-dasharray="5 3"/>
+                  <circle cx="269" cy="224" r="2.5" fill="var(--on-surface-variant)"/>
+                  <text x="275" y="220" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Pusat (R/2)</text>
+                </g>
+
+                <!-- Layer 5: Shear forces Fs & Fn -->
+                <g id="layer-shear-forces" class="svg-layer is-hidden">
+                  <!-- B = (247.3, 131) on circle & shear plane! -->
+                  <!-- Fs: O(360,196) -> B(247.3,131) -->
+                  <line x1="360" y1="196" x2="247.3" y2="131" stroke="var(--data-1)" stroke-width="3" marker-end="url(#arr-story)"/>
+                  <text x="292" y="152" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--tertiary)">Fs</text>
+                  <!-- Fn: B(247.3,131) -> P(178,252) -->
+                  <line x1="247.3" y1="131" x2="178" y2="252" stroke="var(--data-3)" stroke-width="2.4" marker-end="url(#arr-green)"/>
+                  <text x="188" y="182" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--data-3)">Fn</text>
+                  <!-- Right angle marker at B -->
+                  <circle cx="247.3" cy="131" r="3" fill="var(--data-1)"/>
+                  <text x="252" y="124" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">B (90°)</text>
+                </g>
+
+                <!-- Layer 6: Friction forces F & N -->
+                <g id="layer-friction-forces" class="svg-layer is-hidden">
+                  <!-- Extended rake face line down-left from O(360,196) -->
+                  <line x1="360" y1="196" x2="318" y2="352" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <!-- C = (333.9, 293.5) on circle! -->
+                  <!-- F: O(360,196) -> C(333.9,293.5) -->
+                  <line x1="360" y1="196" x2="333.9" y2="293.5" stroke="var(--data-2)" stroke-width="2.8" marker-end="url(#arr-compare)"/>
+                  <text x="352" y="255" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--secondary)">F</text>
+                  <!-- N: C(333.9,293.5) -> P(178,252) -->
+                  <line x1="333.9" y1="293.5" x2="178" y2="252" stroke="var(--data-4)" stroke-width="2.4" marker-end="url(#arr-ink)"/>
+                  <text x="258" y="294" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--data-4)">N</text>
+                  <!-- Friction angle beta arc near P between R and N -->
+                  <path d="M 222 264 A 46 46 0 0 0 222 238" fill="none" stroke="var(--data-2)" stroke-width="2"/>
+                  <text x="228" y="260" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)">β</text>
+                  <circle cx="333.9" cy="293.5" r="3" fill="var(--data-2)"/>
+                  <text x="342" y="303" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">C (90°)</text>
+                </g>
+
+                <!-- Layer 7: Minimum Energy Highlight -->
+                <g id="layer-energy" class="svg-layer is-hidden">
+                  <rect x="44" y="328" width="248" height="48" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>
+                  <text x="56" y="348" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">HIPOTESIS ENERGI MINIMUM:</text>
+                  <text x="56" y="366" font-family="var(--font-label)" font-size="12.5" font-weight="600" fill="var(--on-surface)">2φ + β − α = 90°  (dFc/dφ = 0)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="graphic-hud">
+              <div class="hud-item">
+                <span class="hud-label">Gaya Aktif</span>
+                <span class="hud-val" id="hud-forces">Geometri t1 &amp; t2</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Sudut Kunci</span>
+                <span class="hud-val" id="hud-angles">α, φ</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Relasi Utama</span>
+                <span class="hud-val" id="hud-eq">r = t1 / t2 &lt; 1</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIMULATOR INTERAKTIF -->
+    <section class="section" id="bagian-simulator">
+      <div class="section-head">
+        <span class="kicker">Bagian 03 · Laboratorium Virtual Pemesinan</span>
+        <h2>Uji Sendiri: Ubah Sudut Pahat &amp; Gesekan, Amati Ukuran Lingkarannya</h2>
+        <p class="prose-col">
+          Cobalah skenario nyata di bawah ini. Perhatikan bagaimana diameter lingkaran (<span class="mono">R</span>)
+          dan sudut geser (<span class="mono">φ</span>) langsung berubah ketika Anda meneteskan cairan
+          pendingin (menurunkan <span class="mono">μ</span>) atau memakai pahat bersudut garuk negatif.
+        </p>
+      </div>
+
+      <div class="lab-layout">
+        <!-- Controls -->
+        <aside class="lab-controls" aria-label="Panel Kendali Simulator">
+          <div class="control-group">
+            <span class="control-label">Skenario Kuliah (Preset)</span>
+            <div class="preset-row" id="preset-buttons">
+              <button type="button" class="btn-chip is-selected" onclick="applyPreset('std', this)">Baja Lunak · HSS (α=10°)</button>
+              <button type="button" class="btn-chip" onclick="applyPreset('coolant', this)">Pakai Coolant (μ turun)</button>
+              <button type="button" class="btn-chip" onclick="applyPreset('neg', this)">Karbida Rake Negatif (α=-5°)</button>
+              <button type="button" class="btn-chip" onclick="applyPreset('alu', this)">Aluminium Ulet (α=22°)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Penentuan Sudut Geser (φ)</span>
+            <div class="mode-switch">
+              <button type="button" class="btn-chip is-selected" id="mode-merchant" onclick="setPhiMode('merchant')">Minimum Energi Merchant</button>
+              <button type="button" class="btn-chip" id="mode-ratio" onclick="setPhiMode('ratio')">Manual via Rasio r = t1/t2</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="group-r" style="display: none;">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-r">Rasio Ketebalan Chip (r = t1/t2)</label>
+              <span class="control-hint">0.25 – 0.80</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-r" min="0.25" max="0.80" step="0.01" value="0.48" oninput="syncRFromSlider(this.value)">
+              <input type="number" id="input-r" min="0.25" max="0.80" step="0.01" value="0.48" oninput="syncRFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-alpha">Sudut Garuk / Rake Angle (α)</label>
+              <span class="control-hint">-15° s.d. +30°</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-alpha" min="-15" max="30" step="1" value="10" oninput="syncAlphaFromSlider(this.value)">
+              <input type="number" id="input-alpha" min="-15" max="30" step="1" value="10" oninput="syncAlphaFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-mu">Koefisien Gesek Antarmuka (μ = tan β)</label>
+              <span class="control-hint">0.20 – 1.15</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-mu" min="0.20" max="1.15" step="0.01" value="0.65" oninput="syncMuFromSlider(this.value)">
+              <input type="number" id="input-mu" min="0.20" max="1.15" step="0.01" value="0.65" oninput="syncMuFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-tau">Tegangan Geser Material (τ<sub>s</sub>, MPa)</label>
+              <span class="control-hint">200 – 750 MPa</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-tau" min="200" max="750" step="10" value="400" oninput="syncTauFromSlider(this.value)">
+              <input type="number" id="input-tau" min="200" max="750" step="10" value="400" oninput="syncTauFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-t1">Tebal Potong Awal t<sub>1</sub> (mm) · Lebar b = 2 mm</label>
+              <span class="control-hint">0.10 – 0.45 mm</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-t1" min="0.10" max="0.45" step="0.01" value="0.25" oninput="syncT1FromSlider(this.value)">
+              <input type="number" id="input-t1" min="0.10" max="0.45" step="0.01" value="0.25" oninput="syncT1FromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-vc">Kecepatan Potong V<sub>c</sub> (m/menit)</label>
+              <span class="control-hint">30 – 200 m/mnt</span>
+            </div>
+            <div class="slider-pair">
+              <input type="range" id="slider-vc" min="30" max="200" step="5" value="90" oninput="syncVcFromSlider(this.value)">
+              <input type="number" id="input-vc" min="30" max="200" step="5" value="90" oninput="syncVcFromNumber(this.value)">
+            </div>
+          </div>
+        </aside>
+
+        <!-- Dynamic SVG + Stats -->
+        <div class="lab-canvas-wrap">
+          <div class="sim-svg-box">
+            <div class="graphic-head">
+              <span class="chart-title">Lingkaran Merchant Dinamis (Skala Proporsional terhadap Gaya)</span>
+              <span class="chart-sub" id="sim-scale-label">R = 1159 N · As = 0.90 mm²</span>
+            </div>
+            <svg id="sim-svg" viewBox="0 0 640 420" role="img" aria-label="Simulator Interaktif Lingkaran Merchant"></svg>
+          </div>
+
+          <div class="diagnostic-box" id="sim-diagnostic">
+            <span class="diag-kicker">Interpretasi Dosen secara Real-Time</span>
+            <span id="sim-diag-text">Memuat analisis pemotongan…</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Sudut &amp; Luas Geser</span>
+              <span class="stat-value" id="out-phi">33.5°</span>
+              <span class="stat-delta is-story" id="out-as">r = 0.60 · t2 = 0.42 mm</span>
+              <div class="stat-bar"><span id="bar-phi" style="width: 45%"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Gaya Potong (F<sub>c</sub>)</span>
+              <span class="stat-value" id="out-fc">1042 N</span>
+              <span class="stat-delta is-story" id="out-ft">F<sub>t</sub> = 434 N · R = 1129 N</span>
+              <div class="stat-bar"><span id="bar-fc" style="width: 55%"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Gaya Geser &amp; Normal</span>
+              <span class="stat-value" id="out-fs">654 N</span>
+              <span class="stat-delta is-pos" id="out-fn">F<sub>n</sub> = 920 N · τ<sub>s</sub> = 400 MPa</span>
+              <div class="stat-bar"><span class="bar-green is-green" id="bar-fs" style="width: 50%"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Gesekan di Pahat</span>
+              <span class="stat-value" id="out-f">615 N</span>
+              <span class="stat-delta is-compare" id="out-n">N = 946 N · β = 33.0°</span>
+              <div class="stat-bar"><span class="is-blue" id="bar-f" style="width: 48%"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Daya Pemotongan Total</span>
+              <span class="stat-value" id="out-power">1.56 kW</span>
+              <span class="stat-delta" id="out-power-split">68% untuk geser · 32% untuk gesek</span>
+              <div class="stat-bar"><span id="bar-power" style="width: 68%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Curve (Figure style chart) -->
+      <div class="chart-wrap">
+        <div class="graphic-head">
+          <div>
+            <span class="chart-title">Bagaimana Koefisien Gesek (μ) Mengerek Naik Gaya Potong F<sub>c</sub> &amp; Gaya Dorong F<sub>t</sub></span>
+            <div class="chart-sub">Kurva sensitivitas pada α, τs, dan t1 pilihan Anda saat ini · Sumbu X: μ (0.20–1.15)</div>
+          </div>
+        </div>
+        <div class="chart-svg-box">
+          <svg id="sensitivity-svg" viewBox="0 0 860 280" role="img" aria-label="Grafik pengaruh koefisien gesek terhadap gaya potong dan gaya dorong"></svg>
+        </div>
+        <div class="source-line">
+          Dihitung langsung dari persamaan Merchant: Fc = (τs · b · t1 / sin φ) · [cos(β − α) / cos(φ + β − α)].
+          Titik oranye menandai posisi operasi Anda saat ini.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RINGKASAN RUMUS & CEK PEMAHAMAN -->
+    <section class="section" id="bagian-ringkasan">
+      <div class="section-head">
+        <span class="kicker">Bagian 04 · Sintesis &amp; Latihan Terbimbing</span>
+        <h2>Peta Hubungan Tiga Sistem Sumbu (Tanpa Menghafal)</h2>
+        <p class="prose-col">
+          Kunci sukses ujian (seperti GATE atau UAS Teknologi Produksi) adalah memahami bahwa
+          ketiga pasangan gaya selalu berbagi resultan <span class="mono">R</span> yang sama. Dari
+          konstruksi segitiga di Lingkaran Merchant, seluruh persamaan turun otomatis:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pasangan Gaya</th>
+              <th>Lokasi Fisik</th>
+              <th>Rumus via Dinamometer (F<sub>c</sub>, F<sub>t</sub>)</th>
+              <th>Rumus via Resultan (R)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>F<sub>c</sub> &amp; F<sub>t</sub></strong></td>
+              <td>Arah gerak potong &amp; arah tegak lurusnya</td>
+              <td class="mono-cell">Diukur langsung · R = √(Fc² + Ft²)</td>
+              <td class="mono-cell">Fc = R cos(β − α) · Ft = R sin(β − α)</td>
+            </tr>
+            <tr>
+              <td><span class="hl-1"><strong>F<sub>s</sub> &amp; F<sub>n</sub></strong></span></td>
+              <td>Sepanjang &amp; tegak lurus Bidang Geser (φ)</td>
+              <td class="mono-cell">Fs = Fc cos φ − Ft sin φ<br>Fn = Fc sin φ + Ft cos φ</td>
+              <td class="mono-cell">Fs = R cos(φ + β − α)<br>Fn = R sin(φ + β − α)</td>
+            </tr>
+            <tr>
+              <td><span class="hl-2"><strong>F &amp; N</strong></span></td>
+              <td>Sepanjang &amp; tegak lurus Muka Garuk (α)</td>
+              <td class="mono-cell">F = Fc sin α + Ft cos α<br>N = Fc cos α − Ft sin α</td>
+              <td class="mono-cell">F = R sin β · N = R cos β<br>μ = tan β = (Ft + Fc tan α) / (Fc − Ft tan α)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <h3>Cek Pemahaman: Tiga Pertanyaan Kritis ala Kuliah</h3>
+        <p class="prose-col">
+          Uji apakah intuisi fisik dan geometri Anda sudah menyatu. Klik satu jawaban untuk melihat
+          penjelasan dosen secara langsung.
+        </p>
+
+        <div class="quiz-grid" id="quiz-container">
+          <!-- Quiz 1 -->
+          <div class="quiz-card" data-q="0">
+            <span class="analogy-term">Pertanyaan 01 · Ketebalan Geram</span>
+            <p>
+              Pada pemotongan ortogonal normal, mengapa ketebalan geram terpotong
+              (<span class="mono">t<sub>2</sub></span>) selalu lebih besar daripada ketebalan
+              sebelum dipotong (<span class="mono">t<sub>1</sub></span>)?
+            </p>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0, this)">A. Karena pahat memanaskan udara di sekitar benda kerja.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1, this)">B. Karena logam mengalami kompresi &amp; deformasi geser saat melewati bidang geser, sehingga rasio r = t1/t2 &lt; 1.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2, this)">C. Karena massa jenis logam menyusut setengahnya saat dipotong.</button>
+            </div>
+            <div class="quiz-feedback" id="qf-0"></div>
+          </div>
+
+          <!-- Quiz 2 -->
+          <div class="quiz-card" data-q="1">
+            <span class="analogy-term">Pertanyaan 02 · Arah Gaya Gesek</span>
+            <p>
+              Jika pahat memiliki sudut garuk <span class="mono">α = 0°</span>, apakah gaya gesek
+              (<span class="mono">F</span>) pada muka pahat sama dengan gaya potong
+              (<span class="mono">F<sub>c</sub></span>)?
+            </p>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, this)">A. Salah. Saat α = 0°, muka pahat vertikal, sehingga F sejajar arah vertikal dan bernilai F = F<sub>t</sub>, sedangkan N = F<sub>c</sub>.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, this)">B. Benar, karena saat α = 0° seluruh gaya potong berubah menjadi gesekan.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, this)">C. Salah, gaya gesek F otomatis menjadi nol saat α = 0°.</button>
+            </div>
+            <div class="quiz-feedback" id="qf-1"></div>
+          </div>
+
+          <!-- Quiz 3 -->
+          <div class="quiz-card" data-q="2">
+            <span class="analogy-term">Pertanyaan 03 · Efek Pelumasan</span>
+            <p>
+              Anda menambahkan cairan pendingin/pelumas sehingga sudut gesek <span class="mono">β</span>
+              turun sebesar <span class="mono">10°</span> (pada <span class="mono">α</span> tetap).
+              Menurut teori energi minimum Merchant, apa yang terjadi pada sudut geser <span class="mono">φ</span>?
+            </p>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, this)">A. φ ikut turun 10° dan gaya potong meningkat.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, this)">B. φ tidak berubah karena hanya bergantung pada jenis baja.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, this)">C. φ naik sebesar 5°, bidang geser menjadi lebih pendek, dan gaya potong F<sub>c</sub> turun.</button>
+            </div>
+            <div class="quiz-feedback" id="qf-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="max-width: 72ch; margin-bottom: var(--space-xs);">
+        <strong>Sumber Materi:</strong> Disarikan dan disusun ulang secara pedagogis dari kuliah
+        <em>Production Technology 04 | Merchant Analysis (Mechanical Engineering — GATE 2024 Series, GATE Wallah)</em>.
+      </p>
+      <p style="max-width: 72ch; margin: 0;">
+        Catatan: Persamaan Merchant mengasumsikan pemotongan ortogonal kontinu tanpa <em>Built-Up Edge</em>
+        dan tegangan geser konstan <span class="mono">τ<sub>s</sub></span> sepanjang bidang geser.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ═══ 1. SCROLLYTELLING STEPS DATA (backtick literals) ═══════════════════
+    const STEPS = [
+      {
+        title: `1. Geram Terpotong Selalu Lebih Tebal (t2 > t1)`,
+        body: `Perhatikan logam yang masuk menuju pahat bersudut garuk <strong>α</strong> dengan ketebalan awal <span class="mono">t1</span>. Setelah tersayat, geram (<em>chip</em>) meluncur ke atas sepanjang muka pahat dengan ketebalan <span class="mono">t2</span> yang selalu lebih besar daripada <span class="mono">t1</span>. Akibatnya, rasio ketebalan geram <span class="mono">r = t1 / t2</span> selalu bernilai kurang dari 1.`,
+        svgTitle: `Tahap 1: Geometri Pemotongan Ortogonal`,
+        svgSub: `Geram menebal akibat deformasi plastik (t2 > t1)`,
+        hudForces: `Geram meluncur di muka pahat`,
+        hudAngles: `α = 15° (Rake angle)`,
+        hudEq: `r = t1 / t2 < 1`,
+        layers: { chip: `is-active`, ls: `is-hidden`, dynamo: `is-hidden`, circle: `is-hidden`, shear: `is-hidden`, friction: `is-hidden`, energy: `is-hidden` }
+      },
+      {
+        title: `2. Bidang Geser (φ) & Rumus Sudut Geser`,
+        body: `Merchant meringkas zona deformasi primer menjadi satu garis lurus <span class="mono">OS</span> sepanjang <span class="mono">ls</span> pada sudut geser <span class="hl-1">φ</span>. Dari kesamaan panjang <span class="mono">ls = t1/sin φ = t2/cos(φ − α)</span>, panjang <span class="mono">ls</span> saling meniadakan dan langsung melahirkan rumus terkenal: <span class="mono">tan φ = (r cos α) / (1 − r sin α)</span>.`,
+        svgTitle: `Tahap 2: Bidang Geser OS & Penurunan tan φ`,
+        svgSub: `Sebelum OS: 0% terpotong · Sesudah OS: 100% geram`,
+        hudForces: `Panjang bidang geser ls`,
+        hudAngles: `φ = 30° · α = 15°`,
+        hudEq: `tan φ = r cos α / (1 − r sin α)`,
+        layers: { chip: `is-active`, ls: `is-active`, dynamo: `is-hidden`, circle: `is-hidden`, shear: `is-hidden`, friction: `is-hidden`, energy: `is-hidden` }
+      },
+      {
+        title: `3. Pasangan Pertama: Fc & Ft Membentuk Diameter R`,
+        body: `Di laboratorium, kita tidak bisa menempelkan sensor di dalam kristal logam—yang bisa kita ukur langsung hanyalah <span class="hl-1">Gaya Potong Fc</span> (searah gerak pahat) dan <span class="hl-2">Gaya Dorong Ft</span> (tegak lurusnya). Kedua vektor siku-siku ini menghasilkan satu gaya resultan total: <span class="mono">R = √(Fc² + Ft²)</span> dari titik <span class="mono">O</span> ke <span class="mono">P</span>.`,
+        svgTitle: `Tahap 3: Gaya Dinamometer Fc, Ft & Resultan R`,
+        svgSub: `Segitiga siku-siku pertama (O-A-P)`,
+        hudForces: `Fc (horizontal), Ft (vertikal)`,
+        hudAngles: `∠OAP = 90°`,
+        hudEq: `R = √(Fc² + Ft²)`,
+        layers: { chip: `is-context`, ls: `is-hidden`, dynamo: `is-active`, circle: `is-hidden`, shear: `is-hidden`, friction: `is-hidden`, energy: `is-hidden` }
+      },
+      {
+        title: `4. Lingkaran Thales: Mengapa Semua Gaya Tinggal di Satu Lingkaran?`,
+        body: `Ingat teorema geometri klasik: jika garis <span class="mono">OP</span> (= <span class="mono">R</span>) dijadikan diameter sebuah lingkaran, maka titik sudut mana pun di keliling lingkaran pasti membentuk sudut <strong>90°</strong> terhadap <span class="mono">O</span> dan <span class="mono">P</span>. Artinya, setiap pasangan gaya yang saling tegak lurus dan menghasilkan resultan <span class="mono">R</span> yang sama pasti menyinggung lingkaran ini.`,
+        svgTitle: `Tahap 4: Lingkaran Merchant Berdiameter R`,
+        svgSub: `Pusat lingkaran di tengah OP · Jari-jari = R / 2`,
+        hudForces: `Diameter = Resultan R`,
+        hudAngles: `Teorema Thales: sudut keliling = 90°`,
+        hudEq: `Semua pasangan siku-siku berdiameter R`,
+        layers: { chip: `is-context`, ls: `is-hidden`, dynamo: `is-active`, circle: `is-active`, shear: `is-hidden`, friction: `is-hidden`, energy: `is-hidden` }
+      },
+      {
+        title: `5. Pasangan Kedua: Gaya Geser (Fs) & Normal (Fn)`,
+        body: `Sekarang tarik garis dari <span class="mono">O</span> tepat berimpit dengan bidang geser bersudut <span class="mono">φ</span> hingga memotong keliling lingkaran di titik <span class="mono">B</span>. Secara otomatis <span class="mono">∠OBP = 90°</span>! Segmen <span class="hl-1">OB adalah Gaya Geser Fs</span> yang mematahkan kristal logam, sedangkan <span class="hl-3">BP adalah Gaya Normal Fn</span>. Dengan proyeksi sederhana: <span class="mono">Fs = Fc cos φ − Ft sin φ</span>.`,
+        svgTitle: `Tahap 5: Memproyeksikan Gaya Geser Fs & Normal Fn`,
+        svgSub: `OB sejajar bidang geser · BP tegak lurus bidang geser`,
+        hudForces: `Fs (geser kristal), Fn (tekan bidang)`,
+        hudAngles: `φ = 30° · ∠OBP = 90°`,
+        hudEq: `Fs = Fc cos φ − Ft sin φ`,
+        layers: { chip: `is-active`, ls: `is-hidden`, dynamo: `is-context`, circle: `is-active`, shear: `is-active`, friction: `is-hidden`, energy: `is-hidden` }
+      },
+      {
+        title: `6. Pasangan Ketiga: Gaya Gesek (F) & Normal Pahat (N)`,
+        body: `Terakhir, perpanjang muka garuk pahat (<span class="mono">α</span>) ke bawah memotong lingkaran di <span class="mono">C</span>. Seperti kaki kita ditahan lantai saat melangkah, geram yang meluncur naik ditahan ke bawah oleh <span class="hl-2">Gaya Gesek F = OC</span>, sedangkan <span class="mono">CP = N</span> menekan tegak lurus muka pahat. Sudut antara <span class="mono">R</span> dan <span class="mono">N</span> di titik <span class="mono">P</span> adalah sudut gesek <span class="hl-2">β</span>, sehingga <span class="mono">μ = tan β = F / N</span>.`,
+        svgTitle: `Tahap 6: Gaya Gesek F & Normal N di Muka Pahat`,
+        svgSub: `OC sejajar muka garuk · Sudut gesek β di titik P`,
+        hudForces: `F (rem geram), N (normal pahat)`,
+        hudAngles: `α = 15° · β = 32° · ∠OCP = 90°`,
+        hudEq: `F = Fc sin α + Ft cos α`,
+        layers: { chip: `is-context`, ls: `is-hidden`, dynamo: `is-context`, circle: `is-active`, shear: `is-context`, friction: `is-active`, energy: `is-hidden` }
+      },
+      {
+        title: `7. Tegangan Geser & Hipotesis Energi Minimum Merchant`,
+        body: `Karena enam gaya kini terhubung oleh satu diameter <span class="mono">R</span>, kita tahu <span class="mono">Fc = (τs · b · t1 / sin φ) · cos(β−α) / cos(φ+β−α)</span>. Pertanyaannya: nilai <span class="mono">φ</span> mana yang terjadi? Merchant berhipotesis bahwa alam memilih <span class="mono">φ</span> agar daya potong minimum (<span class="mono">dFc/dφ = 0</span>), menghasilkan hukum terkenal: <span class="hl-1">2φ + β − α = 90°</span>.`,
+        svgTitle: `Tahap 7: Lingkaran Merchant Lengkap & Optimasi Energi`,
+        svgSub: `Keenam gaya menyatu · 2φ + β − α = 90°`,
+        hudForces: `Fc, Ft · Fs, Fn · F, N`,
+        hudAngles: `φ = 45° + α/2 − β/2`,
+        hudEq: `2φ + β − α = 90°`,
+        layers: { chip: `is-active`, ls: `is-hidden`, dynamo: `is-active`, circle: `is-active`, shear: `is-active`, friction: `is-active`, energy: `is-active` }
+      }
+    ];
+
+    const stepsEl = document.getElementById(`steps`);
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        const pills = STEPS.map((_, idx) =>
+          `<button type="button" class="step-jump ${idx === i ? `is-current` : ``}" onclick="jumpToBeat(${idx})">${idx + 1}</button>`
+        ).join(``);
+        stepsEl.insertAdjacentHTML(`beforeend`,
+          `<div class="step" data-step="${i}">` +
+          `<div class="step-card">` +
+          `<div class="step-idx">Langkah ${i + 1} / ${STEPS.length}</div>` +
+          `<h3>${s.title}</h3>` +
+          `<p>${s.body}</p>` +
+          `<div class="step-nav-pills" aria-label="Lompat ke langkah">${pills}</div>` +
+          `</div></div>`
+        );
+      });
+    }
+
+    function setLayerState(id, stateClass) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove(`is-active`, `is-context`, `is-hidden`);
+      el.classList.add(stateClass);
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+      const tEl = document.getElementById(`scrolly-title`);
+      const subEl = document.getElementById(`scrolly-sub`);
+      const fEl = document.getElementById(`hud-forces`);
+      const aEl = document.getElementById(`hud-angles`);
+      const eEl = document.getElementById(`hud-eq`);
+      if (tEl) tEl.textContent = s.svgTitle;
+      if (subEl) subEl.textContent = s.svgSub;
+      if (fEl) fEl.textContent = s.hudForces;
+      if (aEl) aEl.textContent = s.hudAngles;
+      if (eEl) eEl.textContent = s.hudEq;
+
+      setLayerState(`layer-chip`, s.layers.chip);
+      setLayerState(`layer-ls`, s.layers.ls);
+      setLayerState(`layer-dynamo`, s.layers.dynamo);
+      setLayerState(`layer-circle`, s.layers.circle);
+      setLayerState(`layer-shear-forces`, s.layers.shear);
+      setLayerState(`layer-friction-forces`, s.layers.friction);
+      setLayerState(`layer-energy`, s.layers.energy);
+    }
+
+    function activate(i) {
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      nodes.forEach((n, idx) => {
+        if (idx === i) n.classList.add(`is-active`);
+        else n.classList.remove(`is-active`);
+      });
+      renderGraphic(i);
+    }
+
+    function jumpToBeat(i) {
+      const target = document.querySelector(`.scrolly .step[data-step="${i}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        activate(i);
+      }
+    }
+
+    renderGraphic(0);
+    activate(0);
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: `.scrolly .step`, offset: 0.52 })
+        .onStepEnter(({ index }) => activate(index));
+      window.addEventListener(`resize`, sc.resize);
+    } else {
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (e.isIntersecting) activate(Number(e.target.dataset.step));
+        });
+      }, { rootMargin: `-42% 0px -42% 0px`, threshold: 0 });
+      nodes.forEach((n) => io.observe(n));
+    }
+
+    // ═══ 2. INTERACTIVE MERCHANT CIRCLE LAB ═══════════════════════════════
+    const labState = {
+      phiMode: `merchant`,
+      alpha: 10,
+      mu: 0.65,
+      tau: 400,
+      t1: 0.25,
+      vc: 90,
+      rManual: 0.48,
+      b: 2.0,
+      quizAnswers: {}
+    };
+
+    const PRESETS = {
+      std:     { alpha: 10, mu: 0.65, tau: 400, t1: 0.25, vc: 90,  phiMode: `merchant` },
+      coolant: { alpha: 10, mu: 0.30, tau: 400, t1: 0.25, vc: 110, phiMode: `merchant` },
+      neg:     { alpha: -5, mu: 0.72, tau: 550, t1: 0.25, vc: 130, phiMode: `merchant` },
+      alu:     { alpha: 22, mu: 0.42, tau: 240, t1: 0.30, vc: 160, phiMode: `merchant` }
+    };
+
+    function clamp(val, min, max) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return min;
+      return Math.min(max, Math.max(min, num));
+    }
+
+    function computeMerchant(s) {
+      const aRad = s.alpha * Math.PI / 180;
+      const bRad = Math.atan(s.mu);
+      const betaDeg = bRad * 180 / Math.PI;
+
+      let phiDeg, rChip;
+      if (s.phiMode === `merchant`) {
+        phiDeg = clamp(45 + s.alpha / 2 - betaDeg / 2, 10, 70);
+        const phiRad = phiDeg * Math.PI / 180;
+        rChip = Math.sin(phiRad) / Math.cos(phiRad - aRad);
+      } else {
+        rChip = clamp(s.rManual, 0.25, 0.85);
+        const phiRad = Math.atan((rChip * Math.cos(aRad)) / (1 - rChip * Math.sin(aRad)));
+        phiDeg = phiRad * 180 / Math.PI;
+      }
+
+      const phiRad = phiDeg * Math.PI / 180;
+      const t2 = s.t1 / rChip;
+      const As = (s.b * s.t1) / Math.sin(phiRad); // mm^2
+      const Fs = s.tau * As; // N
+
+      const thetaSum = phiRad + bRad - aRad;
+      const cosTheta = Math.max(0.12, Math.cos(thetaSum));
+      const R = Fs / cosTheta;
+      const Fn = R * Math.sin(thetaSum);
+
+      const baRad = bRad - aRad;
+      const Fc = R * Math.cos(baRad);
+      const Ft = R * Math.sin(baRad);
+      const F = R * Math.sin(bRad);
+      const N = R * Math.cos(bRad);
+
+      const Pc = (Fc * s.vc) / 60; // Watts
+      const Vs = s.vc * (Math.cos(aRad) / Math.cos(phiRad - aRad));
+      const Vchip = s.vc * rChip;
+      const Ps = (Fs * Vs) / 60;
+      const Pf = (F * Vchip) / 60;
+      const shearShare = Pc > 0 ? Math.round((Ps / Pc) * 100) : 0;
+      const fricShare = 100 - shearShare;
+
+      return {
+        alphaDeg: s.alpha, aRad, betaDeg, bRad, phiDeg, phiRad,
+        rChip, t2, As, Fs, Fn, R, Fc, Ft, F, N,
+        Pc, Ps, Pf, shearShare, fricShare
+      };
+    }
+
+    function renderSimSVG(m) {
+      const svg = document.getElementById(`sim-svg`);
+      if (!svg) return;
+
+      // Origin O(380, 185)
+      const ox = 380, oy = 185;
+      // Scale R proportionally to actual force, clamped gently to keep diagram crisp
+      const pxPerN = 0.145;
+      const rPx = clamp(m.R * pxPerN, 105, 225);
+
+      const P_x = ox - rPx * Math.cos(m.bRad - m.aRad);
+      const P_y = oy + rPx * Math.sin(m.bRad - m.aRad);
+
+      const A_x = P_x;
+      const A_y = oy;
+
+      const fsRatio = m.Fs / m.R;
+      const B_x = ox - (rPx * fsRatio) * Math.cos(m.phiRad);
+      const B_y = oy - (rPx * fsRatio) * Math.sin(m.phiRad);
+
+      const fRatio = m.F / m.R;
+      const C_x = ox - (rPx * fRatio) * Math.sin(m.aRad);
+      const C_y = oy + (rPx * fRatio) * Math.cos(m.aRad);
+
+      const cx = (ox + P_x) / 2;
+      const cy = (oy + P_y) / 2;
+      const rad = rPx / 2;
+
+      // Workpiece & shear plane geometry
+      const t1Px = clamp(labState.t1 * 180, 28, 72);
+      const shearTopX = ox - t1Px / Math.tan(m.phiRad);
+      const shearTopY = oy - t1Px;
+
+      // Rake face top point (length 150px along alpha from vertical)
+      const rakeLen = 150;
+      const rakeTopX = ox + rakeLen * Math.sin(m.aRad);
+      const rakeTopY = oy - rakeLen * Math.cos(m.aRad);
+      const chipTopX = shearTopX + rakeLen * Math.sin(m.aRad);
+      const chipTopY = shearTopY - rakeLen * Math.cos(m.aRad);
+
+      // Tool back point
+      const toolBackX = 585;
+      const toolBackY = Math.max(rakeTopY, 35);
+
+      // Ft label position
+      const ftMidY = (A_y + P_y) / 2;
+      const ftSign = m.Ft >= 0 ? `` : ` (negatif)`;
+
+      svg.innerHTML = `
+        <defs>
+          <pattern id="sim-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="var(--outline-variant)" stroke-width="1"/>
+          </pattern>
+          <marker id="sim-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--on-surface)"/>
+          </marker>
+          <marker id="sim-arr-story" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-1)"/>
+          </marker>
+          <marker id="sim-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-2)"/>
+          </marker>
+          <marker id="sim-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-3)"/>
+          </marker>
+        </defs>
+
+        <!-- Workpiece -->
+        <path d="M 30 ${shearTopY.toFixed(1)} L ${shearTopX.toFixed(1)} ${shearTopY.toFixed(1)} L ${ox} ${oy} L ${ox} 395 L 30 395 Z" fill="url(#sim-hatch)" opacity="0.45"/>
+        <line x1="30" y1="${shearTopY.toFixed(1)}" x2="${shearTopX.toFixed(1)}" y2="${shearTopY.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1.6"/>
+        <line x1="30" y1="${oy}" x2="600" y2="${oy}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- Chip -->
+        <polygon points="${shearTopX.toFixed(1)},${shearTopY.toFixed(1)} ${chipTopX.toFixed(1)},${chipTopY.toFixed(1)} ${rakeTopX.toFixed(1)},${rakeTopY.toFixed(1)} ${ox},${oy}" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.4"/>
+
+        <!-- Tool -->
+        <polygon points="${ox},${oy} ${rakeTopX.toFixed(1)},${rakeTopY.toFixed(1)} ${toolBackX},${toolBackY.toFixed(1)} ${toolBackX},212" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.6"/>
+        <line x1="${ox}" y1="30" x2="${ox}" y2="385" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Shear plane line -->
+        <line x1="${ox}" y1="${oy}" x2="${shearTopX.toFixed(1)}" y2="${shearTopY.toFixed(1)}" stroke="var(--data-1)" stroke-width="2.2" opacity="0.6"/>
+
+        <!-- Merchant Circle -->
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+        <!-- Extended rake line -->
+        <line x1="${ox}" y1="${oy}" x2="${(ox - 175 * Math.sin(m.aRad)).toFixed(1)}" y2="${(oy + 175 * Math.cos(m.aRad)).toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Force vectors -->
+        <!-- R -->
+        <line x1="${ox}" y1="${oy}" x2="${P_x.toFixed(1)}" y2="${P_y.toFixed(1)}" stroke="var(--on-surface)" stroke-width="2.6" marker-end="url(#sim-arr-ink)"/>
+        <!-- Fc -->
+        <line x1="${ox}" y1="${oy}" x2="${A_x.toFixed(1)}" y2="${A_y}" stroke="var(--data-1)" stroke-width="2.4" marker-end="url(#sim-arr-story)"/>
+        <!-- Ft -->
+        <line x1="${A_x.toFixed(1)}" y1="${A_y}" x2="${P_x.toFixed(1)}" y2="${P_y.toFixed(1)}" stroke="var(--data-2)" stroke-width="2" marker-end="url(#sim-arr-blue)"/>
+        <!-- Fs -->
+        <line x1="${ox}" y1="${oy}" x2="${B_x.toFixed(1)}" y2="${B_y.toFixed(1)}" stroke="var(--data-1)" stroke-width="3" marker-end="url(#sim-arr-story)"/>
+        <!-- Fn -->
+        <line x1="${B_x.toFixed(1)}" y1="${B_y.toFixed(1)}" x2="${P_x.toFixed(1)}" y2="${P_y.toFixed(1)}" stroke="var(--data-3)" stroke-width="2" marker-end="url(#sim-arr-green)"/>
+        <!-- F -->
+        <line x1="${ox}" y1="${oy}" x2="${C_x.toFixed(1)}" y2="${C_y.toFixed(1)}" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#sim-arr-blue)"/>
+        <!-- N -->
+        <line x1="${C_x.toFixed(1)}" y1="${C_y.toFixed(1)}" x2="${P_x.toFixed(1)}" y2="${P_y.toFixed(1)}" stroke="var(--data-4)" stroke-width="2" marker-end="url(#sim-arr-ink)"/>
+
+        <!-- Points & Direct Labels -->
+        <circle cx="${ox}" cy="${oy}" r="3.5" fill="var(--on-surface)"/>
+        <circle cx="${P_x.toFixed(1)}" cy="${P_y.toFixed(1)}" r="3.5" fill="var(--on-surface)"/>
+        <text x="${(ox + 8)}" y="${(oy - 6)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">O</text>
+        <text x="${(P_x - 16).toFixed(1)}" y="${(P_y + 14).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">P</text>
+
+        <text x="${((ox + A_x) / 2 - 22).toFixed(1)}" y="${oy + 14}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">Fc ${Math.round(m.Fc)}N</text>
+        <text x="${(A_x - 58).toFixed(1)}" y="${ftMidY.toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">Ft ${Math.round(m.Ft)}N${ftSign}</text>
+        <text x="${((ox + B_x) / 2 + 6).toFixed(1)}" y="${((oy + B_y) / 2 - 6).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">Fs ${Math.round(m.Fs)}N</text>
+        <text x="${((B_x + P_x) / 2 - 58).toFixed(1)}" y="${((B_y + P_y) / 2).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-3)">Fn ${Math.round(m.Fn)}N</text>
+        <text x="${((ox + C_x) / 2 + 8).toFixed(1)}" y="${((oy + C_y) / 2 + 4).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">F ${Math.round(m.F)}N</text>
+        <text x="${((C_x + P_x) / 2 - 12).toFixed(1)}" y="${((C_y + P_y) / 2 + 16).toFixed(1)}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">N ${Math.round(m.N)}N</text>
+        <text x="${((ox + P_x) / 2 - 12).toFixed(1)}" y="${((oy + P_y) / 2 - 6).toFixed(1)}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">R=${Math.round(m.R)}N</text>
+
+        <!-- Angle readouts on top-left corner -->
+        <text x="30" y="34" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">α = ${m.alphaDeg.toFixed(0)}°  |  φ = ${m.phiDeg.toFixed(1)}°  |  β = ${m.betaDeg.toFixed(1)}°</text>
+      `;
+    }
+
+    function renderSensitivityChart(currentM) {
+      const svg = document.getElementById(`sensitivity-svg`);
+      if (!svg) return;
+
+      const W = 860, H = 280;
+      const padL = 62, padR = 110, padT = 22, padB = 40;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const muPoints = [];
+      for (let mu = 0.20; mu <= 1.151; mu += 0.05) {
+        const res = computeMerchant({ ...labState, mu: Number(mu.toFixed(2)) });
+        muPoints.push({ mu: Number(mu.toFixed(2)), Fc: res.Fc, Ft: res.Ft });
+      }
+
+      const maxForce = Math.max(2200, ...muPoints.map((d) => Math.ceil(d.Fc / 500) * 500));
+      const xMap = (mu) => padL + ((mu - 0.20) / (1.15 - 0.20)) * plotW;
+      const yMap = (f) => padT + plotH - (clamp(f, 0, maxForce) / maxForce) * plotH;
+
+      const pathFc = muPoints.map((d, i) => `${i === 0 ? `M` : `L`} ${xMap(d.mu).toFixed(1)} ${yMap(d.Fc).toFixed(1)}`).join(` `);
+      const pathFt = muPoints.map((d, i) => `${i === 0 ? `M` : `L`} ${xMap(d.mu).toFixed(1)} ${yMap(Math.max(0, d.Ft)).toFixed(1)}`).join(` `);
+
+      const gridTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(t * maxForce));
+      const gridMarkup = gridTicks.map((val) => {
+        const y = yMap(val).toFixed(1);
+        const isZero = val === 0;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"
+                stroke="${isZero ? `var(--on-surface)` : `var(--outline-variant)`}"
+                stroke-width="1" ${isZero ? `` : `stroke-dasharray="2 3"`}/>
+          <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${val} N</text>
+        `;
+      }).join(``);
+
+      const xTicks = [0.20, 0.40, 0.60, 0.80, 1.00, 1.15].map((mu) => {
+        const x = xMap(mu).toFixed(1);
+        return `<text x="${x}" y="${H - 14}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">μ=${mu.toFixed(2)}</text>`;
+      }).join(``);
+
+      const curX = xMap(labState.mu).toFixed(1);
+      const curYFc = yMap(currentM.Fc).toFixed(1);
+      const curYFt = yMap(Math.max(0, currentM.Ft)).toFixed(1);
+      const last = muPoints[muPoints.length - 1];
+
+      svg.innerHTML = `
+        ${gridMarkup}
+        ${xTicks}
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="${pathFt}" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="${pathFc}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="${curX}" cy="${curYFc}" r="5" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5"/>
+        <circle cx="${curX}" cy="${curYFt}" r="4" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5"/>
+        <text x="${W - padR + 8}" y="${yMap(last.Fc).toFixed(1)}" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--tertiary)">Fc (Potong)</text>
+        <text x="${W - padR + 8}" y="${yMap(Math.max(0, last.Ft)).toFixed(1)}" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--secondary)">Ft (Dorong)</text>
+      `;
+    }
+
+    function updateCalculations() {
+      const m = computeMerchant(labState);
+      renderSimSVG(m);
+      renderSensitivityChart(m);
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      const setWidth = (id, pct) => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = `${clamp(pct, 2, 100)}%`;
+      };
+
+      setTxt(`sim-scale-label`, `R = ${Math.round(m.R)} N · As = ${m.As.toFixed(2)} mm²`);
+      setTxt(`out-phi`, `${m.phiDeg.toFixed(1)}°`);
+      setTxt(`out-as`, `r = ${m.rChip.toFixed(2)} · t2 = ${m.t2.toFixed(2)} mm`);
+      setTxt(`out-fc`, `${Math.round(m.Fc)} N`);
+      setTxt(`out-ft`, `Ft = ${Math.round(m.Ft)} N · R = ${Math.round(m.R)} N`);
+      setTxt(`out-fs`, `${Math.round(m.Fs)} N`);
+      setTxt(`out-fn`, `Fn = ${Math.round(m.Fn)} N · τs = ${labState.tau} MPa`);
+      setTxt(`out-f`, `${Math.round(m.F)} N`);
+      setTxt(`out-n`, `N = ${Math.round(m.N)} N · β = ${m.betaDeg.toFixed(1)}°`);
+      setTxt(`out-power`, `${(m.Pc / 1000).toFixed(2)} kW`);
+      setTxt(`out-power-split`, `${m.shearShare}% untuk geser · ${m.fricShare}% untuk gesek`);
+
+      setWidth(`bar-phi`, (m.phiDeg / 65) * 100);
+      setWidth(`bar-fc`, (m.Fc / 2500) * 100);
+      setWidth(`bar-fs`, (m.Fs / 1800) * 100);
+      setWidth(`bar-f`, (m.F / 1800) * 100);
+      setWidth(`bar-power`, m.shearShare);
+
+      // Diagnostic lecturer insight
+      const diagEl = document.getElementById(`sim-diag-text`);
+      if (diagEl) {
+        let msg = ``;
+        if (m.Ft < 0) {
+          msg = `Menarik! Karena sudut garuk α (${m.alphaDeg}°) lebih besar dari sudut gesek β (${m.betaDeg.toFixed(1)}°), gaya dorong Ft bernilai negatif (${Math.round(m.Ft)} N)—pahat cenderung "tertarik masuk" ke benda kerja.`;
+        } else if (labState.mu <= 0.35) {
+          msg = `Gesekan antarmuka rendah (μ = ${labState.mu.toFixed(2)}, seperti efek pelumasan coolant yang baik). Sudut geser φ naik menjadi ${m.phiDeg.toFixed(1)}°, luas bidang geser mengecil (${m.As.toFixed(2)} mm²), dan gaya potong hanya ${Math.round(m.Fc)} N.`;
+        } else if (labState.alpha < 0) {
+          msg = `Pada sudut garuk negatif (α = ${labState.alpha}°), ujung pahat sangat kokoh namun sudut geser turun menjadi ${m.phiDeg.toFixed(1)}°. Geram menebal drastis menjadi t2 = ${m.t2.toFixed(2)} mm dan gaya dorong melonjak hingga ${Math.round(m.Ft)} N.`;
+        } else {
+          msg = `Pada α = ${labState.alpha}° dan μ = ${labState.mu.toFixed(2)}, bidang geser terbentuk pada φ = ${m.phiDeg.toFixed(1)}°. Sebesar ${m.shearShare}% daya mesin dipakai untuk menggeser kristal logam, dan ${m.fricShare}% sisanya habis untuk melawan gesekan di muka pahat.`;
+        }
+        diagEl.textContent = msg;
+      }
+
+      saveAppStateSafe();
+    }
+
+    // Dedicated slider & number sync handlers (zero snap-back bug)
+    function syncAlphaFromSlider(v) {
+      labState.alpha = clamp(v, -15, 30);
+      const num = document.getElementById(`input-alpha`);
+      if (num) num.value = labState.alpha;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncAlphaFromNumber(v) {
+      labState.alpha = clamp(v, -15, 30);
+      const sl = document.getElementById(`slider-alpha`);
+      if (sl) sl.value = labState.alpha;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncMuFromSlider(v) {
+      labState.mu = clamp(v, 0.20, 1.15);
+      const num = document.getElementById(`input-mu`);
+      if (num) num.value = labState.mu.toFixed(2);
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncMuFromNumber(v) {
+      labState.mu = clamp(v, 0.20, 1.15);
+      const sl = document.getElementById(`slider-mu`);
+      if (sl) sl.value = labState.mu;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncTauFromSlider(v) {
+      labState.tau = clamp(v, 200, 750);
+      const num = document.getElementById(`input-tau`);
+      if (num) num.value = labState.tau;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncTauFromNumber(v) {
+      labState.tau = clamp(v, 200, 750);
+      const sl = document.getElementById(`slider-tau`);
+      if (sl) sl.value = labState.tau;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncT1FromSlider(v) {
+      labState.t1 = clamp(v, 0.10, 0.45);
+      const num = document.getElementById(`input-t1`);
+      if (num) num.value = labState.t1.toFixed(2);
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncT1FromNumber(v) {
+      labState.t1 = clamp(v, 0.10, 0.45);
+      const sl = document.getElementById(`slider-t1`);
+      if (sl) sl.value = labState.t1;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncVcFromSlider(v) {
+      labState.vc = clamp(v, 30, 200);
+      const num = document.getElementById(`input-vc`);
+      if (num) num.value = labState.vc;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncVcFromNumber(v) {
+      labState.vc = clamp(v, 30, 200);
+      const sl = document.getElementById(`slider-vc`);
+      if (sl) sl.value = labState.vc;
+      clearPresetHighlight();
+      updateCalculations();
+    }
+    function syncRFromSlider(v) {
+      labState.rManual = clamp(v, 0.25, 0.80);
+      const num = document.getElementById(`input-r`);
+      if (num) num.value = labState.rManual.toFixed(2);
+      updateCalculations();
+    }
+    function syncRFromNumber(v) {
+      labState.rManual = clamp(v, 0.25, 0.80);
+      const sl = document.getElementById(`slider-r`);
+      if (sl) sl.value = labState.rManual;
+      updateCalculations();
+    }
+
+    function clearPresetHighlight() {
+      document.querySelectorAll(`#preset-buttons .btn-chip`).forEach((b) => b.classList.remove(`is-selected`));
+    }
+
+    function setPhiMode(mode) {
+      labState.phiMode = mode === `ratio` ? `ratio` : `merchant`;
+      const btnM = document.getElementById(`mode-merchant`);
+      const btnR = document.getElementById(`mode-ratio`);
+      const grpR = document.getElementById(`group-r`);
+      if (btnM) btnM.classList.toggle(`is-selected`, labState.phiMode === `merchant`);
+      if (btnR) btnR.classList.toggle(`is-selected`, labState.phiMode === `ratio`);
+      if (grpR) grpR.style.display = labState.phiMode === `ratio` ? `flex` : `none`;
+      updateCalculations();
+    }
+
+    function syncControlsToState() {
+      const pairs = [
+        [`slider-alpha`, `input-alpha`, labState.alpha, 0],
+        [`slider-mu`, `input-mu`, labState.mu, 2],
+        [`slider-tau`, `input-tau`, labState.tau, 0],
+        [`slider-t1`, `input-t1`, labState.t1, 2],
+        [`slider-vc`, `input-vc`, labState.vc, 0],
+        [`slider-r`, `input-r`, labState.rManual, 2]
+      ];
+      pairs.forEach(([sId, iId, val, dec]) => {
+        const sl = document.getElementById(sId);
+        const inp = document.getElementById(iId);
+        if (sl) sl.value = val;
+        if (inp) inp.value = dec > 0 ? Number(val).toFixed(dec) : val;
+      });
+      setPhiMode(labState.phiMode);
+    }
+
+    function applyPreset(key, btnEl) {
+      const p = PRESETS[key];
+      if (!p) return;
+      Object.assign(labState, p);
+      clearPresetHighlight();
+      if (btnEl) btnEl.classList.add(`is-selected`);
+      syncControlsToState();
+    }
+
+    // ═══ 3. CHECKPOINT QUIZ ═══════════════════════════════════════════════
+    const QUIZ_DATA = [
+      {
+        correct: 1,
+        ok: `Tepat! Akibat kompresi plastik dan geseran di bidang geser, panjang geram memendek sehingga ketebalannya menebal (t2 > t1 dan r = t1/t2 < 1).`,
+        no: `Belum tepat. Geram bukan menyusut massanya—karena volumenya tetap konstan saat terkompresi di bidang geser, panjangnya memendek dan ketebalannya menebal (t2 > t1).`
+      },
+      {
+        correct: 0,
+        ok: `Benar sekali! Ketika α = 0°, muka garuk pahat tegak lurus terhadap arah potong. Gesekan F bekerja vertikal (sehingga F = Ft), dan gaya normal N bekerja horizontal (N = Fc).`,
+        no: `Coba bayangkan orientasi muka pahat saat α = 0°: muka pahat tegak vertikal! Gesekan selalu sejajar permukaan geram mengalir (vertikal = Ft), bukan horizontal.`
+      },
+      {
+        correct: 2,
+        ok: `Mantap! Dari persamaan 2φ + β − α = 90°, diperoleh φ = 45° + α/2 − β/2. Jika β turun 10°, maka −β/2 membuat φ naik sebesar +5°, bidang geser memendek, dan Fc turun.`,
+        no: `Ingat relasi energi minimum: φ = 45° + α/2 − β/2. Karena ada tanda minus di depan β/2, penurunan β sebesar 10° justru menaikkan φ sebesar 5°!`
+      }
+    ];
+
+    function answerQuiz(qIdx, optIdx, btnEl) {
+      const q = QUIZ_DATA[qIdx];
+      if (!q) return;
+      const card = document.querySelector(`.quiz-card[data-q="${qIdx}"]`);
+      const fb = document.getElementById(`qf-${qIdx}`);
+      if (card) {
+        card.querySelectorAll(`.quiz-opt`).forEach((b) => b.classList.remove(`is-correct`, `is-wrong`));
+      }
+      const isRight = optIdx === q.correct;
+      if (btnEl) btnEl.classList.add(isRight ? `is-correct` : `is-wrong`);
+      if (fb) {
+        fb.classList.remove(`is-correct`, `is-wrong`);
+        fb.classList.add(isRight ? `is-correct` : `is-wrong`);
+        fb.textContent = isRight ? q.ok : q.no;
+      }
+      labState.quizAnswers[qIdx] = optIdx;
+      saveAppStateSafe();
+    }
+
+    // ═══ 4. STATE PERSISTENCE VIA NOTEBOOK SHIM API ═════════════════════════
+    let persistTimer = null;
+    function saveAppStateSafe() {
+      if (!window.notebookAppApi) return;
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(async () => {
+        try {
+          await window.notebookAppApi.setAppState({
+            phiMode: labState.phiMode,
+            alpha: labState.alpha,
+            mu: labState.mu,
+            tau: labState.tau,
+            t1: labState.t1,
+            vc: labState.vc,
+            rManual: labState.rManual,
+            quizAnswers: labState.quizAnswers
+          });
+        } catch (_) {
+          /* Ignore storage errors outside host */
+        }
+      }, 150);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.phiMode) labState.phiMode = saved.phiMode;
+            if (typeof saved.alpha === `number`) labState.alpha = saved.alpha;
+            if (typeof saved.mu === `number`) labState.mu = saved.mu;
+            if (typeof saved.tau === `number`) labState.tau = saved.tau;
+            if (typeof saved.t1 === `number`) labState.t1 = saved.t1;
+            if (typeof saved.vc === `number`) labState.vc = saved.vc;
+            if (typeof saved.rManual === `number`) labState.rManual = saved.rManual;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              Object.keys(saved.quizAnswers).forEach((qKey) => {
+                const qIdx = Number(qKey);
+                const optIdx = saved.quizAnswers[qKey];
+                const card = document.querySelector(`.quiz-card[data-q="${qIdx}"]`);
+                const btn = card ? card.querySelectorAll(`.quiz-opt`)[optIdx] : null;
+                if (btn) answerQuiz(qIdx, optIdx, btn);
+              });
+            }
+          }
+        } catch (_) {
+          /* Fallback to defaults */
+        }
+      }
+      syncControlsToState();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

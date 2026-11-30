@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Memahami Peran Technical Project Manager (TPM) Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus Style Tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-thin: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --offset-shadow-lg: 7px 7px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 2. Shared Tokens */
+      --positive: #136f3a;
+      --on-positive: #ffffff;
+      --warning: #8f6500;
+      --focus: var(--tertiary);
+
+      /* Narrative Type Scale (Bauhaus display pushed boldly) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Accessibility */
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Bauhaus Title & Hero */
+    .hero-header {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Bauhaus Block (Defining Treatment 1) */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--ink {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Teacher Note Callout */
+    .teacher-note {
+      border-left: 8px solid var(--tertiary);
+      border-top: var(--border-medium);
+      border-right: var(--border-medium);
+      border-bottom: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .teacher-note--red { border-left-color: var(--secondary); }
+    .teacher-note--yellow { border-left-color: var(--primary-container); }
+    .teacher-note__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+    }
+    .figure-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card--highlight {
+      background: var(--primary-container);
+    }
+    .figure-card__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    .figure-card__value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card__caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .figure-card--highlight .figure-card__caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Lesson Index Strip (Quick Jump) */
+    .lesson-roadmap {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lesson-roadmap__title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .lesson-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .nav-chip:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+
+    /* Section Openings (Defining Treatment 3) */
+    .lesson-section {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-section--red { --section-accent: var(--secondary); }
+    .lesson-section--yellow { --section-accent: var(--primary-container); }
+    .lesson-section--black { --section-accent: var(--primary); }
+    .lesson-section--blue { --section-accent: var(--tertiary); }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 28ch;
+    }
+    .section-subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface-variant);
+      max-width: 55ch;
+      font-weight: 500;
+    }
+
+    /* Asymmetric 2-Column Teaching Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-asymmetric--reverse {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+
+    /* Bauhaus Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive SVG Stage */
+    .visual-stage {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .visual-stage__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+    .visual-stage__title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .svg-frame {
+      width: 100%;
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-sm);
+    }
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+
+    /* Detail Panel below/beside SVG */
+    .inspector-box {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-box__tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .inspector-box__tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .inspector-box__tag--ink {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Stepper / Nova Systems Walkthrough */
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+    .step-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .responsibility-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .resp-item {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .resp-item.is-highlighted {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-2px, -2px);
+    }
+    .resp-item__num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .resp-item__title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Project Categories Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .category-tile {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .category-tile__bar {
+      height: 6px;
+      width: 48px;
+      background: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      overflow-x: auto;
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 680px;
+    }
+    table.compare-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+      color: var(--on-surface);
+    }
+    table.compare-table tbody td,
+    table.compare-table tbody th {
+      padding: var(--space-md);
+      border-bottom: var(--border-thin);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    table.compare-table tbody th {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      background: var(--surface-container);
+      width: 18%;
+    }
+    table.compare-table td.is-col-focus,
+    table.compare-table th.is-col-focus {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    table.compare-table td.is-col-dimmed,
+    table.compare-table th.is-col-dimmed {
+      opacity: 0.45;
+    }
+
+    /* Skills Explorer */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .skill-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .skill-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .skill-btn.is-active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-2px, -2px);
+    }
+    .skill-btn__group {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .skill-btn__name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    /* Myth Buster Cards */
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .myth-card {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .myth-card.is-revealed {
+      background: var(--surface-container);
+    }
+    .myth-card__badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-medium);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .myth-card.is-revealed .myth-card__badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Quiz Module */
+    .quiz-box {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .quiz-feedback {
+      border: var(--border-medium);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .footer-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Adjustments */
+    @container (max-width: 520px) {
+      .visual-stage { padding: var(--space-sm); }
+    }
+    @media (max-width: 860px) {
+      .hero-header,
+      .split-asymmetric,
+      .split-asymmetric--reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .quiz-box {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Scroll Reveal (progressive, subtle, Bauhaus slide) */
+    .reveal-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .js-ready .reveal-item {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .js-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO / PEMBUKA -->
+    <header class="hero-header">
+      <div>
+        <span class="kicker">Kelas Terbuka · Kurikulum Peran &amp; Tanggung Jawab TPM</span>
+        <h1 class="title">Memahami Peran <mark>Technical Project Manager</mark> Langkah demi Langkah</h1>
+        <p class="hero-lede">
+          Bayangkan sebuah proyek migrasi sistem ke cloud. Para arsitek merancang infrastruktur, developer menulis kode, dan tim bisnis menunggu layanan tetap berjalan tanpa gangguan. Siapa yang memastikan seluruh keahlian tersebut bergerak selaras menuju satu tujuan? Di situlah <strong>Technical Project Manager (TPM)</strong> berdiri.
+        </p>
+        <div class="teacher-note">
+          <span class="teacher-note__label">Catatan Guru · Cara Menggunakan Halaman Ini</span>
+          <p>
+            Kita akan membedah profesi TPM secara bertahap dari dasar hingga praktik nyata. Ikuti <strong>Langkah 01 sampai 07</strong> secara berurutan, klik diagram dan simulasi di tiap bagian, lalu uji pemahaman Anda melalui kuis skenario di bagian akhir.
+          </p>
+        </div>
+      </div>
+
+      <aside class="lesson-roadmap" aria-label="Peta Pembelajaran">
+        <span class="lesson-roadmap__title">Peta Belajar (7 Langkah)</span>
+        <nav class="lesson-links">
+          <a class="nav-chip" href="#langkah-01">01 · Definisi &amp; Posisi</a>
+          <a class="nav-chip" href="#langkah-02">02 · 9 Tanggung Jawab Inti</a>
+          <a class="nav-chip" href="#langkah-03">03 · Dependensi &amp; Jenis Proyek</a>
+          <a class="nav-chip" href="#langkah-04">04 · Perbandingan Peran</a>
+          <a class="nav-chip" href="#langkah-05">05 · Keterampilan &amp; Coding</a>
+          <a class="nav-chip" href="#langkah-06">06 · Jalur Karier &amp; Mitos</a>
+          <a class="nav-chip" href="#langkah-07">07 · Uji Pemahaman</a>
+        </nav>
+      </aside>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Ringkasan Struktur Peran">
+      <div class="figures-grid">
+        <div class="figure-card figure-card--highlight">
+          <span class="figure-card__label">Pilar Kompetensi</span>
+          <span class="figure-card__value">03</span>
+          <p class="figure-card__caption">Manajemen proyek, literasi teknis, serta kepemimpinan &amp; pemahaman bisnis.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card__label">Tanggung Jawab Utama</span>
+          <span class="figure-card__value">09</span>
+          <p class="figure-card__caption">Dari perumusan ruang lingkup hingga transisi kesiapan operasional.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card__label">Kategori Proyek</span>
+          <span class="figure-card__value">08</span>
+          <p class="figure-card__caption">Perangkat lunak, cloud, keamanan siber, data/AI, integrasi sistem, hingga otomasi.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card__label">Tahap Pembentukan Karier</span>
+          <span class="figure-card__value">04</span>
+          <p class="figure-card__caption">Fondasi teknis, ilmu manajemen proyek, praktik nyata, dan wawasan bisnis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 01: DEFINISI & JEMBATAN DUA DUNIA -->
+    <section id="langkah-01" class="lesson-section lesson-section--blue reveal-item">
+      <div class="section-header">
+        <span class="kicker kicker--blue">Langkah 01 · Fondasi Konsep</span>
+        <h2 class="section-heading">TPM Adalah Jembatan antara Eksekusi Teknis dan Tujuan Bisnis</h2>
+        <p class="section-subhead">
+          Technical Project Manager tidak menggantikan peran programmer atau arsitek, melainkan memastikan seluruh kerja spesialis menyatu menjadi hasil proyek yang terukur.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="prose-stack">
+          <p>
+            <strong>Apa itu Technical Project Manager?</strong> Ia adalah profesional proyek yang merencanakan dan memimpin proyek berbasis teknologi sambil memiliki pemahaman teknis yang memadai untuk mengoordinasikan spesialis, mengatasi risiko pengiriman, serta menerjemahkan kebutuhan antara tim teknis dan pemangku kepentingan bisnis.
+          </p>
+          <p>
+            Di sisi teknis, para spesialis membutuhkan kejelasan <strong>requirement</strong>, prioritas, pemetaan ketergantungan (dependensi), serta keputusan yang cepat. Di sisi lain, pemangku kepentingan bisnis membutuhkan informasi yang mudah dipahami tentang progres, biaya, risiko, nilai, dan hasil yang diharapkan.
+          </p>
+          <p>
+            Sementara itu, <strong>Technical Project Management</strong> adalah penerapan prinsip, proses, dan kepemimpinan manajemen proyek—mulai dari ruang lingkup, jadwal, biaya, kualitas, sumber daya, hingga perubahan—pada proyek yang keberhasilannya sangat bergantung pada arsitektur, infrastruktur, keamanan, data, dan pertimbangan teknis lainnya. Karena sifatnya yang kompleks, TPM dapat menerapkan pendekatan <strong>prediktif (Waterfall)</strong>, <strong>adaptif (Agile)</strong>, atau <strong>hibrida</strong> sesuai kebutuhan proyek.
+          </p>
+          <div class="teacher-note">
+            <span class="teacher-note__label">Poin Kunci Guru</span>
+            <p>
+              Kedalaman teknis yang dibutuhkan bervariasi antarorganisasi. Sebagian posisi menuntut pemahaman mendalam tentang arsitektur perangkat lunak atau rekayasa sistem; sebagian lainnya lebih menekankan literasi teknis yang dipadukan dengan kepemimpinan proyek yang kuat.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE VISUAL 1: JEMBATAN DUA DUNIA (CLOUD MIGRATION EXAMPLE) -->
+        <div class="visual-stage" id="bridge-stage">
+          <div class="visual-stage__header">
+            <span class="visual-stage__title">Ilustrasi Interaktif · Studi Kasus Migrasi Cloud</span>
+            <span class="kicker kicker--yellow" style="margin:0;">Klik Peran pada Diagram</span>
+          </div>
+
+          <div class="svg-frame">
+            <svg viewBox="0 0 680 340" role="img" aria-label="Diagram Jembatan Dua Dunia pada Migrasi Platform ke Cloud" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background zones -->
+              <rect x="12" y="16" width="215" height="308" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="42" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">TIM SPESIALIS TEKNIS</text>
+
+              <rect x="453" y="16" width="215" height="308" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="467" y="42" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">PEMANGKU KEPENTINGAN</text>
+
+              <!-- Connecting Bridge Lines -->
+              <line x1="212" y1="100" x2="275" y2="155" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="212" y1="185" x2="275" y2="175" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="212" y1="270" x2="275" y2="195" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="405" y1="165" x2="468" y2="135" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="405" y1="185" x2="468" y2="235" stroke="var(--outline)" stroke-width="3"/>
+
+              <!-- Node: Cloud Architect -->
+              <g class="svg-node" id="node-architect" tabindex="0" onclick="selectBridgeRole('architect')" onkeydown="handleBridgeKey(event, 'architect')">
+                <rect x="24" y="64" width="188" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="24" y="64" width="10" height="66" fill="var(--tertiary)"/>
+                <text x="44" y="92" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Cloud Architect</text>
+                <text x="44" y="113" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Arsitektur target cloud</text>
+              </g>
+
+              <!-- Node: Developer -->
+              <g class="svg-node" id="node-developer" tabindex="0" onclick="selectBridgeRole('developer')" onkeydown="handleBridgeKey(event, 'developer')">
+                <rect x="24" y="148" width="188" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="24" y="148" width="10" height="66" fill="var(--tertiary)"/>
+                <text x="44" y="176" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Developer</text>
+                <text x="44" y="197" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Modifikasi aplikasi &amp; API</text>
+              </g>
+
+              <!-- Node: Cybersecurity -->
+              <g class="svg-node" id="node-security" tabindex="0" onclick="selectBridgeRole('security')" onkeydown="handleBridgeKey(event, 'security')">
+                <rect x="24" y="232" width="188" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="24" y="232" width="10" height="66" fill="var(--primary)"/>
+                <text x="44" y="260" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Cybersecurity</text>
+                <text x="44" y="281" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Kontrol akses &amp; risiko</text>
+              </g>
+
+              <!-- Center Node: TPM -->
+              <g class="svg-node" id="node-tpm" tabindex="0" onclick="selectBridgeRole('tpm')" onkeydown="handleBridgeKey(event, 'tpm')">
+                <rect x="275" y="114" width="130" height="122" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                <circle cx="340" cy="148" r="14" fill="var(--primary)"/>
+                <text x="340" y="153" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">TPM</text>
+                <text x="340" y="184" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-primary-container)">Technical PM</text>
+                <text x="340" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Jadwal &amp; Risiko</text>
+                <text x="340" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Kesiapan Migrasi</text>
+              </g>
+
+              <!-- Node: Business Team -->
+              <g class="svg-node" id="node-business" tabindex="0" onclick="selectBridgeRole('business')" onkeydown="handleBridgeKey(event, 'business')">
+                <rect x="468" y="88" width="188" height="76" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <rect x="646" y="88" width="10" height="76" fill="var(--primary)"/>
+                <text x="482" y="118" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Tim Bisnis &amp; Sponsor</text>
+                <text x="482" y="140" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Kebutuhan operasional &amp;</text>
+                <text x="482" y="155" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">batas downtime</text>
+              </g>
+
+              <!-- Node: Outcome -->
+              <g class="svg-node" id="node-outcome" tabindex="0" onclick="selectBridgeRole('outcome')" onkeydown="handleBridgeKey(event, 'outcome')">
+                <rect x="468" y="198" width="188" height="76" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+                <text x="482" y="228" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-tertiary)">Hasil Terkoordinasi</text>
+                <text x="482" y="250" font-family="Inter, sans-serif" font-size="12" fill="var(--on-tertiary)">Migrasi sukses sesuai</text>
+                <text x="482" y="265" font-family="Inter, sans-serif" font-size="12" fill="var(--on-tertiary)">target biaya &amp; nilai bisnis</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector-box" id="bridge-inspector" aria-live="polite">
+            <span class="inspector-box__tag" id="bridge-tag">Peran Pusat · Technical Project Manager</span>
+            <h3 id="bridge-title">Mengorkestrasi Seluruh Kerja Menuju Satu Hasil Proyek</h3>
+            <p id="bridge-desc">
+              Dalam migrasi platform pelanggan dari server lokal (on-premises) ke cloud, TPM tidak menulis kode migrasi atau merancang topologi jaringan sendiri. TPM menyelaraskan jadwal, dependensi, risiko, sumber daya, pengujian, keputusan pemangku kepentingan, dan kesiapan migrasi agar pekerjaan semua spesialis bertemu di garis finis yang sama.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 02: TANGGUNG JAWAB INTI & SIMULASI NOVA SYSTEMS -->
+    <section id="langkah-02" class="lesson-section lesson-section--yellow reveal-item">
+      <div class="section-header">
+        <span class="kicker kicker--yellow">Langkah 02 · Peran &amp; Tanggung Jawab Inti</span>
+        <h2 class="section-heading">Bagaimana 9 Tanggung Jawab TPM Bekerja dalam Praktik Nyata?</h2>
+        <p class="section-subhead">
+          Mari ikuti studi kasus <strong>Nova Systems</strong> saat mengimplementasikan platform data perusahaan baru—tahap demi tahap.
+        </p>
+      </div>
+
+      <div class="visual-stage">
+        <div class="visual-stage__header">
+          <span class="visual-stage__title">Simulasi Alur Kerja · Proyek Platform Data Nova Systems</span>
+          <div class="btn-row">
+            <button type="button" class="btn" id="nova-prev" onclick="stepNova(-1)">Sebelumnya</button>
+            <button type="button" class="btn btn--primary" id="nova-next" onclick="stepNova(1)">Tahap Berikutnya</button>
+          </div>
+        </div>
+
+        <div class="stepper-controls" role="tablist" aria-label="Tahapan Studi Kasus Nova Systems">
+          <button type="button" class="step-pill is-active" id="nova-pill-0" onclick="setNovaStep(0)">Tahap 1 · Ruang Lingkup</button>
+          <button type="button" class="step-pill" id="nova-pill-1" onclick="setNovaStep(1)">Tahap 2 · Dependensi</button>
+          <button type="button" class="step-pill" id="nova-pill-2" onclick="setNovaStep(2)">Tahap 3 · Rencana &amp; PIC</button>
+          <button type="button" class="step-pill" id="nova-pill-3" onclick="setNovaStep(3)">Tahap 4 · Risiko Keamanan</button>
+          <button type="button" class="step-pill" id="nova-pill-4" onclick="setNovaStep(4)">Tahap 5 · UAT &amp; Go-Live</button>
+        </div>
+
+        <!-- SVG Process Timeline -->
+        <div class="svg-frame">
+          <svg viewBox="0 0 760 110" role="img" aria-label="Diagram Kemajuan 5 Tahap Nova Systems" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="45" x2="700" y2="45" stroke="var(--outline)" stroke-width="4"/>
+            <g id="nova-svg-nodes">
+              <g class="svg-node" onclick="setNovaStep(0)">
+                <rect x="30" y="20" width="60" height="50" id="nova-box-0" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="60" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--on-surface)">01</text>
+                <text x="60" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">SCOPE</text>
+              </g>
+              <g class="svg-node" onclick="setNovaStep(1)">
+                <rect x="190" y="20" width="60" height="50" id="nova-box-1" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="220" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--on-surface)">02</text>
+                <text x="220" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">DEPENDENSI</text>
+              </g>
+              <g class="svg-node" onclick="setNovaStep(2)">
+                <rect x="350" y="20" width="60" height="50" id="nova-box-2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="380" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--on-surface)">03</text>
+                <text x="380" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">RENCANA</text>
+              </g>
+              <g class="svg-node" onclick="setNovaStep(3)">
+                <rect x="510" y="20" width="60" height="50" id="nova-box-3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="540" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--on-surface)">04</text>
+                <text x="540" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">KEAMANAN</text>
+              </g>
+              <g class="svg-node" onclick="setNovaStep(4)">
+                <rect x="670" y="20" width="60" height="50" id="nova-box-4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="700" y="51" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="var(--on-surface)">05</text>
+                <text x="700" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">OPERASIONAL</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-box" id="nova-detail" aria-live="polite">
+          <span class="inspector-box__tag" id="nova-tag">Tahap 1 dari 5 · Inisiasi &amp; Kesepakatan</span>
+          <h3 id="nova-title">Mengonfirmasi Kebutuhan Bisnis, Ruang Lingkup Teknis, dan Kriteria Penerimaan</h3>
+          <p id="nova-desc">
+            TPM di Nova Systems memulai dengan menyepakati apa yang ingin dicapai bisnis, batasan teknis platform data, tonggak pencapaian (milestones), serta syarat agar proyek dinyatakan selesai dan diterima.
+          </p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--font-label); font-size:var(--label-size); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:var(--space-sm);">
+            9 Tanggung Jawab Inti TPM (Kartu Berwarna Kuning Sedang Aktif di Tahap Ini):
+          </p>
+          <div class="responsibility-checklist" id="resp-grid">
+            <div class="resp-item is-highlighted" data-step="0">
+              <span class="resp-item__num">Tanggung Jawab 01</span>
+              <span class="resp-item__title">Definisi Tujuan &amp; Ruang Lingkup</span>
+              <p>Menetapkan sasaran, deliverables, asumsi, batasan, milestone, dan ekspektasi penerimaan proyek.</p>
+            </div>
+            <div class="resp-item" data-step="2">
+              <span class="resp-item__num">Tanggung Jawab 02</span>
+              <span class="resp-item__title">Jadwal, Anggaran &amp; Dokumentasi</span>
+              <p>Menyusun serta memelihara jadwal kerja, rencana pengiriman, kebutuhan sumber daya, anggaran, dan dokumentasi.</p>
+            </div>
+            <div class="resp-item" data-step="1,2,3">
+              <span class="resp-item__num">Tanggung Jawab 03</span>
+              <span class="resp-item__title">Koordinasi Lintas Spesialis</span>
+              <p>Menyelaraskan developer, engineer, arsitek, analis, vendor, penguji (tester), hingga tim operasional.</p>
+            </div>
+            <div class="resp-item is-highlighted" data-step="0,1">
+              <span class="resp-item__num">Tanggung Jawab 04</span>
+              <span class="resp-item__title">Penerjemah Bisnis ↔ Teknis</span>
+              <p>Mengubah kebutuhan bisnis menjadi arahan yang bisa dieksekusi tim teknis dan menjelaskan kendala teknis secara jernih.</p>
+            </div>
+            <div class="resp-item" data-step="3">
+              <span class="resp-item__num">Tanggung Jawab 05</span>
+              <span class="resp-item__title">Manajemen Risiko Terstruktur</span>
+              <p>Mengidentifikasi risiko teknis maupun proyek, mengevaluasi dampak, menetapkan respons, dan memantau mitigasi.</p>
+            </div>
+            <div class="resp-item" data-step="2,3">
+              <span class="resp-item__num">Tanggung Jawab 06</span>
+              <span class="resp-item__title">Kontrol Perubahan (Change Control)</span>
+              <p>Mengendalikan perubahan pada requirement, scope, arsitektur, jadwal, sumber daya, atau asumsi pengiriman.</p>
+            </div>
+            <div class="resp-item" data-step="1,2">
+              <span class="resp-item__num">Tanggung Jawab 07</span>
+              <span class="resp-item__title">Pemantauan Progres &amp; Dependensi</span>
+              <p>Melacak pencapaian terhadap milestone dan menyelidiki ketergantungan teknis yang berpotensi memicu keterlambatan.</p>
+            </div>
+            <div class="resp-item" data-step="4">
+              <span class="resp-item__num">Tanggung Jawab 08</span>
+              <span class="resp-item__title">Pengujian, Deployment &amp; Transisi</span>
+              <p>Mendukung aktivitas testing, User Acceptance Testing (UAT), implementasi, deployment, hingga kesiapan operasional.</p>
+            </div>
+            <div class="resp-item" data-step="0,3,4">
+              <span class="resp-item__num">Tanggung Jawab 09</span>
+              <span class="resp-item__title">Komunikasi &amp; Eskalasi Stakeholder</span>
+              <p>Menyampaikan keputusan, kendala, kompromi (trade-offs), dan progres secara transparan kepada pemangku kepentingan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <span class="kicker">Ringkasan Deskripsi Pekerjaan (Job Description)</span>
+        <p>
+          Dalam lowongan kerja, deskripsi pekerjaan TPM umumnya menuntut kepemimpinan siklus hidup proyek secara penuh (inisiasi hingga penutupan), penyusunan roadmap &amp; laporan status, evaluasi dampak keputusan teknis terhadap biaya/kualitas/keamanan, pengelolaan log risiko dan keputusan (<strong>decision logs</strong>), serta fasilitasi <strong>handover</strong> dan <strong>lessons learned</strong>. Namun ingat: standar antarperusahaan berbeda—ada yang berfokus pada arsitektur perangkat lunak, ada pula yang memprioritaskan jaringan, keamanan siber, atau integrasi sistem.
+        </p>
+      </div>
+    </section>
+
+    <!-- LANGKAH 03: KATEGORI PROYEK & SIMULASI DEPENDENSI APEX RETAIL -->
+    <section id="langkah-03" class="lesson-section lesson-section--red reveal-item">
+      <div class="section-header">
+        <span class="kicker">Langkah 03 · Peta Proyek &amp; Dependensi Teknis</span>
+        <h2 class="section-heading">Ketika Satu Antarmuka Terlambat, Seluruh Proyek Bisa Tertahan</h2>
+        <p class="section-subhead">
+          TPM bekerja di proyek yang keberhasilannya bergantung pada teknologi dan sistem saling terhubung. Uji bagaimana dependensi bekerja lewat simulasi <strong>Apex Retail</strong>.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:var(--space-md);">8 Kategori Proyek yang Umumnya Dipimpin TPM</h3>
+        <div class="category-grid">
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>1. Pengembangan Perangkat Lunak</h4>
+            <p>Implementasi aplikasi dan pengembangan fitur perangkat lunak baru.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>2. Migrasi Cloud &amp; Modernisasi</h4>
+            <p>Pemindahan infrastruktur dan aplikasi dari sistem lama ke lingkungan cloud.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>3. Keamanan Siber</h4>
+            <p>Implementasi kontrol keamanan informasi, akses, dan kepatuhan sistem.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>4. Data Engineering, AI &amp; Analitik</h4>
+            <p>Pembangunan pipeline data, sistem pelaporan, analitik, dan kecerdasan buatan.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>5. Integrasi Sistem Perusahaan</h4>
+            <p>Menghubungkan sistem ERP, e-commerce, inventaris, dan CRM agar bertukar data mulus.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>6. Jaringan, Hardware &amp; Platform</h4>
+            <p>Proyek infrastruktur fisik, jaringan, perangkat keras, dan platform inti.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>7. Transformasi Digital</h4>
+            <p>Modernisasi proses bisnis berbasis teknologi di tingkat organisasi.</p>
+          </div>
+          <div class="category-tile">
+            <div class="category-tile__bar"></div>
+            <h4>8. Rekayasa Teknis &amp; Otomasi</h4>
+            <p>Proyek teknik khusus dan otomatisasi alur kerja operasional.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE VISUAL 3: APEX RETAIL DEPENDENCY SIMULATOR -->
+      <div class="visual-stage">
+        <div class="visual-stage__header">
+          <span class="visual-stage__title">Simulasi Dependensi · Integrasi E-Commerce Apex Retail</span>
+          <div class="btn-row">
+            <button type="button" class="btn is-active" id="apex-btn-normal" onclick="setApexScenario('normal')">Semua Lancar</button>
+            <button type="button" class="btn" id="apex-btn-payment" onclick="setApexScenario('payment')">Simulasi Delay API Pembayaran</button>
+            <button type="button" class="btn" id="apex-btn-inventory" onclick="setApexScenario('inventory')">Simulasi Gangguan Stok Inventaris</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric--reverse split-asymmetric">
+          <div class="svg-frame">
+            <svg viewBox="0 0 600 300" role="img" aria-label="Peta Dependensi Sistem Apex Retail" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dependency Connectors -->
+              <line id="line-inv" x1="170" y1="68" x2="255" y2="128" stroke="var(--outline)" stroke-width="3"/>
+              <line id="line-pay" x1="170" y1="232" x2="255" y2="172" stroke="var(--outline)" stroke-width="3"/>
+              <line id="line-log" x1="375" y1="128" x2="438" y2="68" stroke="var(--outline)" stroke-width="3"/>
+              <line id="line-crm" x1="375" y1="172" x2="438" y2="232" stroke="var(--outline)" stroke-width="3"/>
+
+              <!-- System 1: Inventaris -->
+              <g>
+                <rect id="box-inv" x="20" y="34" width="150" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="95" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Sistem Inventaris</text>
+                <text id="sub-inv" x="95" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tim A · Siap Integrasi</text>
+              </g>
+
+              <!-- System 2: Pembayaran -->
+              <g>
+                <rect id="box-pay" x="20" y="198" width="150" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="95" y="228" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Sistem Pembayaran</text>
+                <text id="sub-pay" x="95" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tim B · Siap Integrasi</text>
+              </g>
+
+              <!-- Hub: E-Commerce Core -->
+              <g>
+                <rect id="box-ecom" x="255" y="108" width="120" height="84" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="315" y="142" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-primary-container)">Platform</text>
+                <text x="315" y="160" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-primary-container)">E-Commerce</text>
+                <text id="sub-ecom" x="315" y="179" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Uji Checkout: Lancar</text>
+              </g>
+
+              <!-- System 3: Logistik -->
+              <g>
+                <rect id="box-log" x="438" y="34" width="142" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="509" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Sistem Logistik</text>
+                <text id="sub-log" x="509" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tim C · Terhubung</text>
+              </g>
+
+              <!-- System 4: CRM -->
+              <g>
+                <rect id="box-crm" x="438" y="198" width="142" height="66" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="509" y="228" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="var(--on-surface)">Sistem Pelanggan</text>
+                <text id="sub-crm" x="509" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Tim D · Terhubung</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="inspector-box" id="apex-inspector" aria-live="polite">
+            <span class="inspector-box__tag" id="apex-tag">Kondisi Normal · Semua Antarmuka Sinkron</span>
+            <h3 id="apex-title">Urutan Integrasi Terjaga, Pengujian Berjalan Sesuai Jadwal</h3>
+            <p id="apex-desc">
+              Setiap tim teknis di Apex Retail memiliki tanggung jawab pada sistem yang berbeda. Karena TPM telah memetakan urutan desain dan pengujian antarmuka sejak awal, aliran data antara inventaris, pembayaran, logistik, dan pelanggan berjalan lancar.
+            </p>
+            <div class="teacher-note teacher-note--red" style="margin-top:var(--space-sm);">
+              <span class="teacher-note__label">Aksi TPM</span>
+              <p id="apex-action">Memantau milestone integrasi secara berkala dan menjaga dokumentasi antarmuka tetap mutakhir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 04: PERBANDINGAN PERAN (TPM VS PM VS PROGRAM MANAGER VS IT PM) -->
+    <section id="langkah-04" class="lesson-section lesson-section--black reveal-item">
+      <div class="section-header">
+        <span class="kicker">Langkah 04 · Membedakan Peran yang Sering Tertukar</span>
+        <h2 class="section-heading">TPM vs Project Manager vs Technical Program Manager</h2>
+        <p class="section-subhead">
+          Singkatan <strong>TPM</strong> tidak seragam di semua perusahaan—sebagian mengartikannya <strong>Technical Project Manager</strong>, sebagian lain <strong>Technical Program Manager</strong>. Gunakan tombol sorot untuk membandingkan fokus tiap peran.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Sorot Kolom Perbandingan Peran">
+        <button type="button" class="btn is-active" id="cmp-all" onclick="highlightRoleCol('all')">Tampilkan Semua</button>
+        <button type="button" class="btn" id="cmp-tpm" onclick="highlightRoleCol('tpm')">Sorot Technical PM</button>
+        <button type="button" class="btn" id="cmp-pm" onclick="highlightRoleCol('pm')">Sorot Project Manager</button>
+        <button type="button" class="btn" id="cmp-pg" onclick="highlightRoleCol('pg')">Sorot Technical Program Mgr</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Area Perbandingan</th>
+              <th data-col="tpm">Technical Project Manager</th>
+              <th data-col="pm">Project Manager (Umum)</th>
+              <th data-col="pg">Technical Program Manager</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Cakupan Utama</th>
+              <td data-col="tpm">Memimpin satu proyek teknis tertentu dengan deliverables dan kriteria selesai yang jelas.</td>
+              <td data-col="pm">Memimpin satu proyek di lingkungan bisnis teknis maupun non-teknis.</td>
+              <td data-col="pg">Mengoordinasikan beberapa proyek teknis, alur kerja (workstream), atau inisiatif jangka panjang yang saling terkait.</td>
+            </tr>
+            <tr>
+              <th>Kedalaman Teknis</th>
+              <td data-col="tpm">Butuh pengetahuan teknis memadai untuk memahami arsitektur, dependensi, kendala, dan risiko pengiriman.</td>
+              <td data-col="pm">Kedalaman teknis bervariasi bergantung pada industri dan jenis proyek.</td>
+              <td data-col="pg">Membutuhkan pemahaman teknis lintas beberapa sistem, tim, dan inisiatif yang saling terhubung.</td>
+            </tr>
+            <tr>
+              <th>Fokus Utama</th>
+              <td data-col="tpm">Eksekusi proyek teknis, koordinasi, risiko, dependensi, dan keselarasan pemangku kepentingan.</td>
+              <td data-col="pm">Sasaran proyek menyeluruh, ruang lingkup, jadwal, biaya, sumber daya, risiko, dan ekspektasi stakeholder.</td>
+              <td data-col="pg">Dependensi lintas proyek, hasil strategis, koordinasi tingkat program, dan keselarasan jangka panjang.</td>
+            </tr>
+            <tr>
+              <th>Interaksi Tim</th>
+              <td data-col="tpm">Bekerja erat dengan engineer, developer, arsitek, analis, penguji (tester), dan spesialis teknis.</td>
+              <td data-col="pm">Bekerja bersama tim spesialis atau tim bisnis apa pun yang dibutuhkan proyek.</td>
+              <td data-col="pg">Sering mengoordinasikan beberapa tim teknis, para project manager, pimpinan engineering, dan eksekutif senior.</td>
+            </tr>
+            <tr>
+              <th>Horizon Strategis</th>
+              <td data-col="tpm">Berfokus pada keberhasilan pengiriman proyek teknis yang ditugaskan.</td>
+              <td data-col="pm">Berfokus pada keberhasilan pengiriman proyek yang ditugaskan.</td>
+              <td data-col="pg">Bekerja melintasi hasil teknis yang lebih luas dan berjangka panjang.</td>
+            </tr>
+            <tr>
+              <th>Contoh Khas</th>
+              <td data-col="tpm">Migrasi cloud untuk satu aplikasi bisnis tertentu.</td>
+              <td data-col="pm">Relokasi kantor, peluncuran produk, proyek konstruksi, atau implementasi teknologi umum.</td>
+              <td data-col="pg">Transformasi cloud tingkat perusahaan yang mencakup proyek migrasi, keamanan, data, dan platform sekaligus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="block">
+          <span class="kicker kicker--blue">Bagaimana dengan IT Project Manager?</span>
+          <h3 style="margin-bottom:var(--space-sm);">Technical PM vs IT Project Manager</h3>
+          <p>
+            Keduanya sering melakukan pekerjaan yang sangat mirip, tetapi gelarnya tidak selalu bisa dipertukarkan begitu saja. <strong>IT Project Manager</strong> biasanya bekerja khusus pada inisiatif teknologi informasi seperti infrastruktur, aplikasi, jaringan, sistem perusahaan, atau layanan TI. Sementara itu, <strong>Technical Project Manager</strong> dapat bekerja di lingkungan TI maupun merambah ke rekayasa perangkat lunak, platform, keamanan siber, data, hingga otomasi.
+          </p>
+        </div>
+
+        <div class="teacher-note">
+          <span class="teacher-note__label">Saran Praktis Membaca Lowongan</span>
+          <p>
+            Jangan hanya melihat akronim <strong>TPM</strong> pada judul pekerjaan. Selalu baca deskripsi ruang lingkup dan tanggung jawab nyatanya—apakah posisi tersebut memimpin satu proyek pengiriman (Project) atau mengorkestrasi banyak proyek sekaligus (Program).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 05: KETERAMPILAN INTI & MITOS CODING -->
+    <section id="langkah-05" class="lesson-section lesson-section--blue reveal-item">
+      <div class="section-header">
+        <span class="kicker kicker--blue">Langkah 05 · Kompetensi &amp; Pertanyaan Teknis</span>
+        <h2 class="section-heading">3 Pilar Keterampilan TPM dan Jawaban Soal Coding</h2>
+        <p class="section-subhead">
+          Keahlian teknis saja tidak cukup. TPM sukses memadukan kompetensi manajemen proyek, literasi teknis, serta keterampilan interpersonal dan bisnis.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div>
+          <p style="font-family:var(--font-label); font-size:var(--label-size); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:var(--space-sm);">
+            Klik 7 Keterampilan Inti untuk Melihat Penerapan Nyatanya:
+          </p>
+          <div class="skills-grid" id="skills-grid">
+            <button type="button" class="skill-btn is-active" id="skill-0" onclick="selectSkill(0)">
+              <span class="skill-btn__group">Manajemen Proyek</span>
+              <span class="skill-btn__name">1. Project Planning</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-1" onclick="selectSkill(1)">
+              <span class="skill-btn__group">Literasi Teknis</span>
+              <span class="skill-btn__name">2. Technical Literacy</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-2" onclick="selectSkill(2)">
+              <span class="skill-btn__group">Manajemen Proyek</span>
+              <span class="skill-btn__name">3. Risk Management</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-3" onclick="selectSkill(3)">
+              <span class="skill-btn__group">Interpersonal</span>
+              <span class="skill-btn__name">4. Communication</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-4" onclick="selectSkill(4)">
+              <span class="skill-btn__group">Interpersonal</span>
+              <span class="skill-btn__name">5. Leadership</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-5" onclick="selectSkill(5)">
+              <span class="skill-btn__group">Bisnis</span>
+              <span class="skill-btn__name">6. Business Acumen</span>
+            </button>
+            <button type="button" class="skill-btn" id="skill-6" onclick="selectSkill(6)">
+              <span class="skill-btn__group">Ketangkasan</span>
+              <span class="skill-btn__name">7. Adaptability</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div class="visual-stage__header">
+            <span class="visual-stage__title">Detail Keterampilan &amp; Contoh Lapangan</span>
+            <span class="kicker kicker--blue" id="skill-group-badge" style="margin:0;">Kompetensi Manajemen Proyek</span>
+          </div>
+          <div class="inspector-box" aria-live="polite">
+            <h3 id="skill-title">Project Planning (Perencanaan Proyek)</h3>
+            <p><strong>Apa yang Dibutuhkan TPM:</strong> <span id="skill-need">Kemampuan mengorganisasi ruang lingkup, aktivitas, milestone, sumber daya, dependensi, dan komitmen pengiriman.</span></p>
+            <div class="teacher-note" style="margin-top:var(--space-sm);">
+              <span class="teacher-note__label">Contoh Penerapan Praktis</span>
+              <p id="skill-app">Menyusun rencana pengiriman yang realistis dan dapat dieksekusi untuk proyek implementasi perangkat lunak.</p>
+            </div>
+          </div>
+
+          <!-- Compact Bauhaus 3-Pillar Balance SVG -->
+          <div class="svg-frame">
+            <svg viewBox="0 0 520 140" role="img" aria-label="Diagram Keseimbangan Tiga Pilar Kompetensi TPM" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="20" width="150" height="96" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="90" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">MANAJEMEN PROYEK</text>
+              <text x="90" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Rencana, Risiko,</text>
+              <text x="90" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Tata Kelola</text>
+
+              <rect x="185" y="20" width="150" height="96" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="260" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-tertiary)">LITERASI TEKNIS</text>
+              <text x="260" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-tertiary)">Arsitektur, API,</text>
+              <text x="260" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-tertiary)">Cloud &amp; Keamanan</text>
+
+              <rect x="355" y="20" width="150" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="430" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">BISNIS &amp; LEADERSHIP</text>
+              <text x="430" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Komunikasi, Nilai,</text>
+              <text x="430" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Adaptabilitas</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coding Clarification -->
+      <div class="block block--yellow">
+        <span class="kicker" style="margin-bottom:var(--space-sm);">Pertanyaan Paling Sering · Apakah TPM Harus Bisa Coding?</span>
+        <h3 style="margin-bottom:var(--space-sm);">Syarat Praktisnya Adalah Kredibilitas Teknis, Bukan Menggantikan Developer</h3>
+        <p style="margin-bottom:var(--space-md);">
+          Seorang TPM tidak wajib menjadi programmer profesional; kebutuhan kemampuan coding bergantung pada proyek dan perusahaannya. Dalam proyek perangkat lunak intensif, pengalaman coding membantu penilaian teknis. Namun di proyek infrastruktur atau keamanan siber, keahlian domain lain lebih relevan. Yang wajib dipahami TPM adalah diskusi seputar 6 hal ini:
+        </p>
+        <div class="category-grid">
+          <div class="category-tile"><strong>1. Arsitektur &amp; Dependensi Sistem</strong></div>
+          <div class="category-tile"><strong>2. Antarmuka &amp; Integrasi (API)</strong></div>
+          <div class="category-tile"><strong>3. Proses Development, Testing &amp; Release</strong></div>
+          <div class="category-tile"><strong>4. Lingkungan Infrastruktur &amp; Cloud</strong></div>
+          <div class="category-tile"><strong>5. Aliran Data &amp; Kebutuhan Sistem</strong></div>
+          <div class="category-tile"><strong>6. Keamanan, Akses &amp; Batasan Operasional</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 06: JALUR KARIER, SERTIFIKASI & MITOS -->
+    <section id="langkah-06" class="lesson-section lesson-section--yellow reveal-item">
+      <div class="section-header">
+        <span class="kicker kicker--yellow">Langkah 06 · Peta Karier &amp; Pelurusan Mitos</span>
+        <h2 class="section-heading">Bagaimana Menjadi TPM dan Mitos Apa yang Perlu Diluruskan?</h2>
+        <p class="section-subhead">
+          Kompetensi teknis dan kepemimpinan proyek dibangun berdampingan, seperti perjalanan karier <strong>Daniel</strong> dari seorang Systems Engineer menjadi Technical Project Manager.
+        </p>
+      </div>
+
+      <!-- Career Path Interactive Visual -->
+      <div class="visual-stage">
+        <div class="visual-stage__header">
+          <span class="visual-stage__title">Peta Jalan Karier · 4 Tahap Menuju TPM (Studi Kasus Daniel)</span>
+          <div class="btn-row">
+            <button type="button" class="btn is-active" id="career-btn-0" onclick="selectCareerStage(0)">1. Fondasi Teknis</button>
+            <button type="button" class="btn" id="career-btn-1" onclick="selectCareerStage(1)">2. Ilmu Manajemen Proyek</button>
+            <button type="button" class="btn" id="career-btn-2" onclick="selectCareerStage(2)">3. Pengalaman Nyata</button>
+            <button type="button" class="btn" id="career-btn-3" onclick="selectCareerStage(3)">4. Kepemimpinan &amp; Bisnis</button>
+          </div>
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 720 120" role="img" aria-label="Peta Perkembangan Karier Daniel Menuju TPM" xmlns="http://www.w3.org/2000/svg">
+            <line x1="80" y1="54" x2="640" y2="54" stroke="var(--outline)" stroke-width="4"/>
+            <g class="svg-node" onclick="selectCareerStage(0)">
+              <rect id="career-node-0" x="20" y="24" width="130" height="60" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="85" y="50" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Systems Engineer</text>
+              <text x="85" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Upgrade Kecil</text>
+            </g>
+            <g class="svg-node" onclick="selectCareerStage(1)">
+              <rect id="career-node-1" x="195" y="24" width="135" height="60" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="262" y="50" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Belajar Tata Kelola</text>
+              <text x="262" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Scope &amp; Risiko</text>
+            </g>
+            <g class="svg-node" onclick="selectCareerStage(2)">
+              <rect id="career-node-2" x="375" y="24" width="135" height="60" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="442" y="50" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Pimpin Migrasi</text>
+              <text x="442" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Vendor &amp; Security</text>
+            </g>
+            <g class="svg-node" onclick="selectCareerStage(3)">
+              <rect id="career-node-3" x="555" y="24" width="145" height="60" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="627" y="50" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TPM Penuh / Senior</text>
+              <text x="627" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Program &amp; Portofolio</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-box" aria-live="polite">
+          <span class="inspector-box__tag" id="career-tag">Tahap 1 · Membangun Fondasi Teknis</span>
+          <h3 id="career-title">Berangkat dari Keahlian Spesialis dan Memimpin Upgrade Kecil</h3>
+          <p id="career-desc">
+            Banyak profesional masuk ke jalur TPM dari pengembangan perangkat lunak, TI, rekayasa teknik, analisis sistem, infrastruktur, keamanan siber, atau data. Gelar sarjana relevan membantu, namun pengalaman teknis setara juga kuat. Daniel memulai dengan mengoordinasikan peningkatan infrastruktur kecil di samping tugas engineering utamanya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kualifikasi, Sertifikasi & Gaji -->
+      <div class="split-asymmetric">
+        <div class="block">
+          <span class="kicker">Kualifikasi &amp; Sertifikasi</span>
+          <h3 style="margin-bottom:var(--space-sm);">Tidak Ada Satu Sertifikasi Tunggal yang Wajib untuk Semua Posisi</h3>
+          <p>
+            Pemberi kerja menilai kombinasi pendidikan teknis, pengalaman kerja, rekam jejak pengiriman proyek, kemampuan komunikasi, serta keakraban dengan teknologi yang digunakan. Sertifikasi yang berguna meliputi sertifikasi manajemen proyek umum (seperti persiapan PMP), kredensial Agile untuk pengiriman iteratif, atau sertifikasi teknologi spesifik (cloud, jaringan, keamanan siber, data). Ingat: sertifikasi membuktikan pengetahuan terstruktur, bukan pengganti pengalaman lapangan.
+          </p>
+        </div>
+
+        <div class="block">
+          <span class="kicker kicker--blue">Kompensasi &amp; Prospek Karier</span>
+          <h3 style="margin-bottom:var(--space-sm);">Faktor Penentu Gaji dan Arah Pengembangan</h3>
+          <p>
+            Tidak ada angka gaji global tunggal yang akurat karena kompensasi sangat bergantung pada negara, industri, spesialisasi teknis, dan cakupan jabatan. Faktor penentunya antara lain: tahun pengalaman, kompleksitas &amp; nilai finansial proyek, kedalaman spesialisasi, tanggung jawab terhadap banyak tim atau vendor, serta kondisi pasar kerja lokal. Dari TPM, karier dapat berkembang ke Senior PM, Technical Program Manager, PMO Leadership, hingga manajemen portofolio teknologi.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Common Misconceptions -->
+      <div>
+        <h3 style="margin-bottom:var(--space-md);">Klik Kartu di Bawah untuk Membongkar 5 Mitos Umum Tentang TPM</h3>
+        <div class="myth-grid">
+          <div class="myth-card" id="myth-0">
+            <div class="prose-stack">
+              <span class="myth-card__badge" id="myth-badge-0">Mitos 01</span>
+              <h4 id="myth-title-0">Developer yang sangat hebat pasti otomatis menjadi TPM yang hebat.</h4>
+              <p id="myth-body-0" style="display:none;">
+                <strong>Fakta:</strong> Kemampuan coding tidak otomatis menghadirkan keahlian perencanaan proyek, komunikasi lintas pemangku kepentingan, negosiasi, manajemen risiko, dan koordinasi lintas tim.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" id="myth-btn-0" onclick="toggleMyth(0)">Buka Fakta</button>
+          </div>
+
+          <div class="myth-card" id="myth-1">
+            <div class="prose-stack">
+              <span class="myth-card__badge" id="myth-badge-1">Mitos 02</span>
+              <h4 id="myth-title-1">TPM harus mengambil semua keputusan teknis secara pribadi.</h4>
+              <p id="myth-body-1" style="display:none;">
+                <strong>Fakta:</strong> Keputusan teknis spesialis harus tetap berada di tangan ahli yang berkualifikasi (arsitek, developer, keamanan). Peran TPM adalah mengetahui pertanyaan yang tepat dan mengoordinasikan dampaknya ke proyek.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" id="myth-btn-1" onclick="toggleMyth(1)">Buka Fakta</button>
+          </div>
+
+          <div class="myth-card" id="myth-2">
+            <div class="prose-stack">
+              <span class="myth-card__badge" id="myth-badge-2">Mitos 03</span>
+              <h4 id="myth-title-2">Jika pemahaman teknis sudah dalam, pemahaman bisnis tidak terlalu perlu.</h4>
+              <p id="myth-body-2" style="display:none;">
+                <strong>Fakta:</strong> Kedalaman teknis tidak menghapus kebutuhan wawasan bisnis. Setiap keputusan teknis pada akhirnya harus mendukung sasaran proyek dan nilai organisasi.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" id="myth-btn-2" onclick="toggleMyth(2)">Buka Fakta</button>
+          </div>
+
+          <div class="myth-card" id="myth-3">
+            <div class="prose-stack">
+              <span class="myth-card__badge" id="myth-badge-3">Mitos 04</span>
+              <h4 id="myth-title-3">Menguasai software manajemen proyek canggih sudah cukup menggantikan kepemimpinan.</h4>
+              <p id="myth-body-3" style="display:none;">
+                <strong>Fakta:</strong> Alat bantu canggih tidak pernah bisa menggantikan ketajaman penilaian (judgement), komunikasi jernih, tata kelola, dan kepemimpinan manusia.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" id="myth-btn-3" onclick="toggleMyth(3)">Buka Fakta</button>
+          </div>
+
+          <div class="myth-card" id="myth-4">
+            <div class="prose-stack">
+              <span class="myth-card__badge" id="myth-badge-4">Mitos 05</span>
+              <h4 id="myth-title-4">Gelar Technical Project Manager punya satu deskripsi kerja yang seragam di seluruh dunia.</h4>
+              <p id="myth-body-4" style="display:none;">
+                <strong>Fakta:</strong> Tanggung jawab TPM sangat bervariasi antarperusahaan dan sektor. Kandidat harus selalu memeriksa ruang lingkup tugas aktual pada posisi yang dilamar.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary" id="myth-btn-4" onclick="toggleMyth(4)">Buka Fakta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 07: UJI PEMAHAMAN (KUIS INTERAKTIF) -->
+    <section id="langkah-07" class="lesson-section lesson-section--red reveal-item">
+      <div class="section-header">
+        <span class="kicker">Langkah 07 · Evaluasi Pembelajaran</span>
+        <h2 class="section-heading">Uji Pemahaman: Bagaimana Anda Bersikap Sebagai TPM?</h2>
+        <p class="section-subhead">
+          Jawab 4 skenario singkat berikut untuk memastikan seluruh konsep utama dari Langkah 01 hingga 06 telah melekat dengan baik.
+        </p>
+      </div>
+
+      <div class="quiz-box" id="quiz-container">
+        <div class="visual-stage__header">
+          <span class="visual-stage__title" id="quiz-progress">Pertanyaan 1 dari 4</span>
+          <span class="kicker kicker--yellow" id="quiz-score-badge" style="margin:0;">Skor: 0 / 4</span>
+        </div>
+
+        <h3 id="quiz-question">Saat proyek integrasi e-commerce mengalami masalah pada API pembayaran yang mengancam jadwal rilis, apa langkah paling tepat bagi seorang TPM?</h3>
+
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+          <p id="quiz-feedback-text"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Pertanyaan Berikutnya</button>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP & SUMBER -->
+    <footer class="site-footer">
+      <div class="block block--ink">
+        <span class="kicker kicker--yellow">Penutup dari Guru</span>
+        <h3 style="color:var(--on-primary); margin-bottom:var(--space-sm);">Kunci Sukses Menjadi Technical Project Manager</h3>
+        <p style="color:var(--on-primary);">
+          Jangan mengumpulkan sertifikat proyek atau pengetahuan teknis secara terpisah-pisah. Bangun kedalaman teknis yang cukup untuk memahami pekerjaan tim, kuasai kompetensi manajemen proyek untuk menata pelaksanaannya, serta asah kepemimpinan dan pemahaman bisnis agar seluruh tim bergerak menuju hasil yang sukses.
+        </p>
+      </div>
+      <p class="footer-meta">
+        Sumber Materi: Diadaptasi dan disusun secara edukatif dari artikel "Technical Project Manager: Job Description, Roles and Responsibilities" oleh Academy for International Modern Studies (AIMS).
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.documentElement.classList.add('js-ready');
+
+    /* --- 1. DATA UNTUK JEMBATAN DUA DUNIA (LANGKAH 01) --- */
+    const bridgeRoles = {
+      tpm: {
+        tag: `Peran Pusat · Technical Project Manager`,
+        title: `Mengorkestrasi Seluruh Kerja Menuju Satu Hasil Proyek`,
+        desc: `Dalam migrasi platform pelanggan dari server lokal (on-premises) ke cloud, TPM tidak menulis kode migrasi atau merancang topologi jaringan sendiri. TPM menyelaraskan jadwal, dependensi, risiko, sumber daya, pengujian, keputusan pemangku kepentingan, dan kesiapan migrasi agar pekerjaan semua spesialis bertemu di garis finis yang sama.`
+      },
+      architect: {
+        tag: `Tim Teknis · Cloud Architect`,
+        title: `Menentukan Arsitektur Target di Lingkungan Cloud`,
+        desc: `Cloud Architect merancang struktur teknis infrastruktur cloud yang dituju. TPM berdiskusi dengan arsitek untuk memahami dependensi antar komponen dan memastikan desain tersebut selaras dengan jadwal serta batasan proyek.`
+      },
+      developer: {
+        tag: `Tim Teknis · Developer`,
+        title: `Memodifikasi Aplikasi dan Antarmuka Integrasi`,
+        desc: `Developer mengubah kode aplikasi dan integrasi agar berjalan optimal di cloud. TPM memastikan tim developer mendapatkan kejelasan prioritas, kebutuhan (requirements), serta urutan pekerjaan tanpa terhambat masalah non-teknis.`
+      },
+      security: {
+        tag: `Tim Teknis · Cybersecurity Specialist`,
+        title: `Mengevaluasi Kontrol Akses dan Risiko Keamanan`,
+        desc: `Spesialis keamanan siber memeriksa celah akses dan kepatuhan keamanan selama migrasi. TPM memasukkan temuan risiko keamanan ke dalam rencana mitigasi dan memfasilitasi keputusan bersama sponsor bisnis.`
+      },
+      business: {
+        tag: `Bisnis · Pemangku Kepentingan`,
+        title: `Menetapkan Kebutuhan Operasional & Toleransi Downtime`,
+        desc: `Tim bisnis mendefinisikan kebutuhan operasional serta seberapa lama sistem boleh berhenti (downtime) saat migrasi berlangsung. TPM menerjemahkan batasan bisnis ini ke dalam rencana teknis tim.`
+      },
+      outcome: {
+        tag: `Tujuan Akhir · Hasil Proyek Terpadu`,
+        title: `Konvergensi Teknologi Menjadi Nilai Bisnis`,
+        desc: `Keberhasilan proyek tercapai ketika platform pelanggan resmi beroperasi di cloud dengan risiko terkendali, biaya sesuai rencana, dan gangguan operasional minimal.`
+      }
+    };
+
+    function selectBridgeRole(roleKey) {
+      const data = bridgeRoles[roleKey];
+      if (!data) return;
+      const tagEl = document.getElementById('bridge-tag');
+      const titleEl = document.getElementById('bridge-title');
+      const descEl = document.getElementById('bridge-desc');
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+
+      const allNodes = ['architect', 'developer', 'security', 'tpm', 'business', 'outcome'];
+      allNodes.forEach(function (key) {
+        const g = document.getElementById('node-' + key);
+        if (!g) return;
+        const rect = g.querySelector('rect');
+        if (!rect) return;
+        if (key === roleKey) {
+          rect.setAttribute('stroke-width', '5');
+        } else {
+          rect.setAttribute('stroke-width', key === 'tpm' ? '3' : '2.5');
+        }
+      });
+    }
+
+    function handleBridgeKey(event, roleKey) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectBridgeRole(roleKey);
+      }
+    }
+
+    /* --- 2. DATA UNTUK SIMULASI NOVA SYSTEMS (LANGKAH 02) --- */
+    const novaSteps = [
+      {
+        tag: `Tahap 1 dari 5 · Inisiasi & Kesepakatan`,
+        title: `Mengonfirmasi Kebutuhan Bisnis, Ruang Lingkup Teknis, dan Kriteria Penerimaan`,
+        desc: `TPM di Nova Systems memulai dengan menyepakati apa yang ingin dicapai bisnis, batasan teknis platform data, tonggak pencapaian (milestones), serta syarat agar proyek dinyatakan selesai dan diterima.`
+      },
+      {
+        tag: `Tahap 2 dari 5 · Pemetaan Teknis`,
+        title: `Data Architect Mengidentifikasi Dependensi Database, Aplikasi & Pelaporan`,
+        desc: `Data Architect memetakan ketergantungan antara basis data sumber, aplikasi bisnis, dan sistem pelaporan. TPM memastikan suara teknis ini terdokumentasi jelas dan tidak ada prasyarat yang terlewat.`
+      },
+      {
+        tag: `Tahap 3 dari 5 · Penjadwalan & Penugasan`,
+        title: `Memasukkan Dependensi ke Rencana Proyek dan Menunjuk Pemilik Tugas`,
+        desc: `TPM memperbarui jadwal induk proyek berdasarkan urutan dependensi tersebut, menetapkan pemilik (owner) yang tepat untuk setiap komponen, serta menjaga kontrol perubahan bila ada pergeseran asumsi.`
+      },
+      {
+        tag: `Tahap 4 dari 5 · Mitigasi Risiko Keamanan`,
+        title: `Mengoordinasikan Tim Keamanan, Tim Teknis, dan Sponsor Bisnis`,
+        desc: `Ketika celah keamanan muncul dan berpotensi menghambat implementasi, TPM mempertemukan tim keamanan siber, tim teknis, dan sponsor bisnis untuk menentukan respons mitigasi dan keputusan kompromi terbaik.`
+      },
+      {
+        tag: `Tahap 5 dari 5 · Pengujian & Go-Live`,
+        title: `Melacak Pengujian, Kesiapan Migrasi, UAT, dan Deployment hingga Operasional`,
+        desc: `TPM memantau proses pengujian sistem, kesiapan migrasi data, User Acceptance Testing (UAT) bersama pengguna bisnis, hingga peluncuran resmi agar platform data benar-benar siap digunakan secara operasional.`
+      }
+    ];
+
+    let currentNovaStep = 0;
+
+    function setNovaStep(index) {
+      if (index < 0 || index >= novaSteps.length) return;
+      currentNovaStep = index;
+      const stepData = novaSteps[index];
+
+      const tagEl = document.getElementById('nova-tag');
+      const titleEl = document.getElementById('nova-title');
+      const descEl = document.getElementById('nova-desc');
+      if (tagEl) tagEl.textContent = stepData.tag;
+      if (titleEl) titleEl.textContent = stepData.title;
+      if (descEl) descEl.textContent = stepData.desc;
+
+      for (let i = 0; i < novaSteps.length; i++) {
+        const pill = document.getElementById('nova-pill-' + i);
+        const box = document.getElementById('nova-box-' + i);
+        if (pill) {
+          if (i === index) pill.classList.add('is-active');
+          else pill.classList.remove('is-active');
+        }
+        if (box) {
+          box.setAttribute('fill', i === index ? 'var(--primary-container)' : 'var(--surface-container-low)');
+        }
+      }
+
+      const prevBtn = document.getElementById('nova-prev');
+      const nextBtn = document.getElementById('nova-next');
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === novaSteps.length - 1;
+
+      const respItems = document.querySelectorAll('#resp-grid .resp-item');
+      respItems.forEach(function (item) {
+        const stepsStr = item.getAttribute('data-step') || '';
+        const activeSteps = stepsStr.split(',');
+        if (activeSteps.indexOf(String(index)) !== -1) {
+          item.classList.add('is-highlighted');
+        } else {
+          item.classList.remove('is-highlighted');
+        }
+      });
+    }
+
+    function stepNova(delta) {
+      setNovaStep(currentNovaStep + delta);
+    }
+
+    /* --- 3. DATA UNTUK SIMULASI APEX RETAIL (LANGKAH 03) --- */
+    const apexScenarios = {
+      normal: {
+        tag: `Kondisi Normal · Semua Antarmuka Sinkron`,
+        title: `Urutan Integrasi Terjaga, Pengujian Berjalan Sesuai Jadwal`,
+        desc: `Setiap tim teknis di Apex Retail memiliki tanggung jawab pada sistem yang berbeda. Karena TPM telah memetakan urutan desain dan pengujian antarmuka sejak awal, aliran data antara inventaris, pembayaran, logistik, dan pelanggan berjalan lancar.`,
+        action: `Memantau milestone integrasi secara berkala dan menjaga dokumentasi antarmuka tetap mutakhir.`,
+        invFill: `var(--surface-container-low)`, invSub: `Tim A · Siap Integrasi`,
+        payFill: `var(--surface-container-low)`, paySub: `Tim B · Siap Integrasi`,
+        ecomFill: `var(--primary-container)`, ecomSub: `Uji Checkout: Lancar`,
+        logFill: `var(--surface-container-low)`, logSub: `Tim C · Terhubung`,
+        crmFill: `var(--surface-container-low)`, crmSub: `Tim D · Terhubung`
+      },
+      payment: {
+        tag: `Peringatan Risiko · Keterlambatan API Pembayaran`,
+        title: `Uji Checkout Tertahan, Tim Logistik dan Pelanggan Ikut Terdampak`,
+        desc: `Karena API sistem pembayaran terlambat selesai, platform e-commerce tidak dapat menguji proses transaksi hingga tuntas. Akibatnya, pemicu otomatis ke sistem logistik dan pencatatan riwayat pelanggan pun ikut tertunda.`,
+        action: `TPM segera memetakan ulang urutan pengujian (misalnya memakai simulasi/mock pembayaran untuk logistik), mengoordinasikan Tim B dan Tim E-Commerce, serta menginformasikan dampak jadwal ke sponsor bisnis.`,
+        invFill: `var(--surface-container-low)`, invSub: `Tim A · Menunggu`,
+        payFill: `var(--error)`, paySub: `Tim B · Terlambat 5 Hari`,
+        ecomFill: `var(--surface-container-high)`, ecomSub: `Uji Checkout: Tertahan`,
+        logFill: `var(--surface-container)`, logSub: `Tim C · Terdampak`,
+        crmFill: `var(--surface-container)`, crmSub: `Tim D · Terdampak`
+      },
+      inventory: {
+        tag: `Peringatan Risiko · Ketidakcocokan Data Stok Inventaris`,
+        title: `Antarmuka Inventaris Tidak Sinkron, Risiko Kesalahan Pengiriman`,
+        desc: `Format data stok dari sistem inventaris lama tidak cocok dengan kebutuhan platform e-commerce baru. Jika dipaksakan tayang, pelanggan bisa membeli barang yang sebenarnya sudah habis di gudang.`,
+        action: `TPM memfasilitasi pertemuan cepat antara arsitek data, Tim Inventaris, dan Tim Logistik untuk menyepakati penyesuaian skema data serta memperbarui log perubahan dan kriteria penerimaan.`,
+        invFill: `var(--error)`, invSub: `Tim A · Skema Tidak Cocok`,
+        payFill: `var(--surface-container-low)`, paySub: `Tim B · Siap`,
+        ecomFill: `var(--surface-container-high)`, ecomSub: `Stok Akurat: Terblokir`,
+        logFill: `var(--surface-container)`, logSub: `Tim C · Risiko Salah Kirim`,
+        crmFill: `var(--surface-container-low)`, crmSub: `Tim D · Menunggu`
+      }
+    };
+
+    function setApexScenario(key) {
+      const sc = apexScenarios[key];
+      if (!sc) return;
+
+      const tagEl = document.getElementById('apex-tag');
+      const titleEl = document.getElementById('apex-title');
+      const descEl = document.getElementById('apex-desc');
+      const actEl = document.getElementById('apex-action');
+      if (tagEl) tagEl.textContent = sc.tag;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (descEl) descEl.textContent = sc.desc;
+      if (actEl) actEl.textContent = sc.action;
+
+      const boxInv = document.getElementById('box-inv');
+      const boxPay = document.getElementById('box-pay');
+      const boxEcom = document.getElementById('box-ecom');
+      const boxLog = document.getElementById('box-log');
+      const boxCrm = document.getElementById('box-crm');
+
+      if (boxInv) boxInv.setAttribute('fill', sc.invFill);
+      if (boxPay) boxPay.setAttribute('fill', sc.payFill);
+      if (boxEcom) boxEcom.setAttribute('fill', sc.ecomFill);
+      if (boxLog) boxLog.setAttribute('fill', sc.logFill);
+      if (boxCrm) boxCrm.setAttribute('fill', sc.crmFill);
+
+      const subInv = document.getElementById('sub-inv');
+      const subPay = document.getElementById('sub-pay');
+      const subEcom = document.getElementById('sub-ecom');
+      const subLog = document.getElementById('sub-log');
+      const subCrm = document.getElementById('sub-crm');
+
+      if (subInv) {
+        subInv.textContent = sc.invSub;
+        subInv.setAttribute('fill', key === 'inventory' ? 'var(--on-error)' : 'var(--on-surface-variant)');
+      }
+      if (subPay) {
+        subPay.textContent = sc.paySub;
+        subPay.setAttribute('fill', key === 'payment' ? 'var(--on-error)' : 'var(--on-surface-variant)');
+      }
+      if (subEcom) subEcom.textContent = sc.ecomSub;
+      if (subLog) subLog.textContent = sc.logSub;
+      if (subCrm) subCrm.textContent = sc.crmSub;
+
+      // Update text fill for error boxes to guarantee high contrast
+      const invTitle = boxInv ? boxInv.parentNode.querySelector('text') : null;
+      const payTitle = boxPay ? boxPay.parentNode.querySelector('text') : null;
+      if (invTitle) invTitle.setAttribute('fill', key === 'inventory' ? 'var(--on-error)' : 'var(--on-surface)');
+      if (payTitle) payTitle.setAttribute('fill', key === 'payment' ? 'var(--on-error)' : 'var(--on-surface)');
+
+      const btnIds = { normal: 'apex-btn-normal', payment: 'apex-btn-payment', inventory: 'apex-btn-inventory' };
+      Object.keys(btnIds).forEach(function (k) {
+        const b = document.getElementById(btnIds[k]);
+        if (!b) return;
+        if (k === key) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+    }
+
+    /* --- 4. TABEL PERBANDINGAN PERAN (LANGKAH 04) --- */
+    function highlightRoleCol(targetCol) {
+      const cells = document.querySelectorAll('.compare-table [data-col]');
+      cells.forEach(function (cell) {
+        const col = cell.getAttribute('data-col');
+        cell.classList.remove('is-col-focus', 'is-col-dimmed');
+        if (targetCol !== 'all') {
+          if (col === targetCol) cell.classList.add('is-col-focus');
+          else cell.classList.add('is-col-dimmed');
+        }
+      });
+
+      const btns = { all: 'cmp-all', tpm: 'cmp-tpm', pm: 'cmp-pm', pg: 'cmp-pg' };
+      Object.keys(btns).forEach(function (k) {
+        const b = document.getElementById(btns[k]);
+        if (!b) return;
+        if (k === targetCol) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+    }
+
+    /* --- 5. EKSPLORASI KETERAMPILAN (LANGKAH 05) --- */
+    const skillsData = [
+      {
+        group: `Kompetensi Manajemen Proyek`,
+        title: `Project Planning (Perencanaan Proyek)`,
+        need: `Kemampuan mengorganisasi ruang lingkup, aktivitas, milestone, sumber daya, dependensi, dan komitmen pengiriman.`,
+        app: `Menyusun rencana pengiriman yang realistis dan dapat dieksekusi untuk proyek implementasi perangkat lunak.`
+      },
+      {
+        group: `Literasi Teknis`,
+        title: `Technical Literacy (Literasi Teknis)`,
+        need: `Pemahaman terhadap sistem, arsitektur, alat bantu, antarmuka, infrastruktur, atau lingkungan rekayasa yang relevan dengan proyek.`,
+        app: `Mengenali sejak dini bahwa ketergantungan pada sebuah API berpotensi menunda integrasi antarsistem.`
+      },
+      {
+        group: `Kompetensi Manajemen Proyek`,
+        title: `Risk Management (Manajemen Risiko)`,
+        need: `Kemampuan mengidentifikasi, menganalisis, memprioritaskan, merespons, dan memantau risiko proyek serta risiko teknis.`,
+        app: `Menyiapkan strategi cadangan (fallback strategy) sebelum melakukan migrasi platform yang kritis.`
+      },
+      {
+        group: `Keterampilan Interpersonal`,
+        title: `Communication (Komunikasi Lintas Audiens)`,
+        need: `Kemampuan berkomunikasi secara jelas kepada pemangku kepentingan teknis maupun non-teknis.`,
+        app: `Menjelaskan keterbatasan teknis kepada sponsor bisnis secara lugas tanpa istilah teknis yang membingungkan.`
+      },
+      {
+        group: `Keterampilan Interpersonal`,
+        title: `Leadership (Kepemimpinan & Keselarasan)`,
+        need: `Kemampuan memengaruhi, mengoordinasikan, menyelesaikan konflik, mendukung pengambilan keputusan, dan menjaga kekompakan tim.`,
+        app: `Mengoordinasikan beberapa tim sekaligus ketika masalah teknis mendadak mengganggu rencana rilis.`
+      },
+      {
+        group: `Wawasan Bisnis`,
+        title: `Business Acumen (Ketajaman Bisnis)`,
+        need: `Memahami mengapa proyek dijalankan serta bagaimana keputusan teknis memengaruhi nilai organisasi dan prioritas bisnis.`,
+        app: `Menilai apakah peningkatan teknis berbiaya mahal benar-benar menghasilkan manfaat bisnis yang sepadan.`
+      },
+      {
+        group: `Ketangkasan Pengiriman`,
+        title: `Adaptability (Adaptabilitas)`,
+        need: `Kemampuan merespons secara konstruktif ketika teknologi, kebutuhan, risiko, atau prioritas berubah di tengah jalan.`,
+        app: `Menyusun ulang rencana pengiriman setelah vendor mengubah persyaratan implementasi yang krusial.`
+      }
+    ];
+
+    function selectSkill(idx) {
+      const s = skillsData[idx];
+      if (!s) return;
+      const badge = document.getElementById('skill-group-badge');
+      const title = document.getElementById('skill-title');
+      const need = document.getElementById('skill-need');
+      const app = document.getElementById('skill-app');
+      if (badge) badge.textContent = s.group;
+      if (title) title.textContent = s.title;
+      if (need) need.textContent = s.need;
+      if (app) app.textContent = s.app;
+
+      for (let i = 0; i < skillsData.length; i++) {
+        const b = document.getElementById('skill-' + i);
+        if (!b) continue;
+        if (i === idx) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      }
+    }
+
+    /* --- 6. PETA KARIER & MITOS (LANGKAH 06) --- */
+    const careerStages = [
+      {
+        tag: `Tahap 1 · Membangun Fondasi Teknis`,
+        title: `Berangkat dari Keahlian Spesialis dan Memimpin Upgrade Kecil`,
+        desc: `Banyak profesional masuk ke jalur TPM dari pengembangan perangkat lunak, TI, rekayasa teknik, analisis sistem, infrastruktur, keamanan siber, atau data. Gelar sarjana relevan membantu, namun pengalaman teknis setara juga kuat. Daniel memulai dengan mengoordinasikan peningkatan infrastruktur kecil di samping tugas engineering utamanya.`
+      },
+      {
+        tag: `Tahap 2 · Pengetahuan Formal Manajemen Proyek`,
+        title: `Menguasai Scope, Jadwal, Risiko, Stakeholder, dan Tata Kelola`,
+        desc: `Keahlian teknis harus dilengkapi kompetensi manajemen proyek yang terstruktur: perencanaan, penjadwalan, ruang lingkup, risiko, kualitas, sumber daya, komunikasi, manajemen perubahan, dan tata kelola. Studi terstruktur seperti diploma atau pelatihan manajemen proyek mempercepat tahap ini.`
+      },
+      {
+        tag: `Tahap 3 · Pengalaman Koordinasi Proyek Nyata`,
+        title: `Memimpin Migrasi Infrastruktur Lintas Vendor & Keamanan`,
+        desc: `Pengalaman mengajarkan bagaimana keputusan proyek bekerja di lapangan. Daniel mulai bertanggung jawab memimpin migrasi infrastruktur yang melibatkan engineer, vendor cloud, spesialis keamanan siber, dan pengguna bisnis—mengelola dependensi nyata serta eskalasi masalah.`
+      },
+      {
+        tag: `Tahap 4 · Transisi Penuh ke Kepemimpinan & Bisnis`,
+        title: `Menjadi TPM Dedikasi dan Berkembang ke Program atau Portofolio`,
+        desc: `Beralih dari spesialis teknis menjadi pemimpin proyek menuntut perubahan sudut pandang: fokus utama bergeser ke hasil terkoordinasi seluruh tim. Setelah membuktikan konsistensi pengiriman, Daniel resmi menjadi TPM penuh, dan berpeluang melangkah ke Senior PM, Technical Program Manager, hingga pimpinan PMO.`
+      }
+    ];
+
+    function selectCareerStage(idx) {
+      const st = careerStages[idx];
+      if (!st) return;
+      const tag = document.getElementById('career-tag');
+      const title = document.getElementById('career-title');
+      const desc = document.getElementById('career-desc');
+      if (tag) tag.textContent = st.tag;
+      if (title) title.textContent = st.title;
+      if (desc) desc.textContent = st.desc;
+
+      for (let i = 0; i < careerStages.length; i++) {
+        const b = document.getElementById('career-btn-' + i);
+        const n = document.getElementById('career-node-' + i);
+        if (b) {
+          if (i === idx) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+        if (n) {
+          n.setAttribute('fill', i === idx ? 'var(--primary-container)' : 'var(--surface-container-low)');
+        }
+      }
+    }
+
+    function toggleMyth(idx) {
+      const card = document.getElementById('myth-' + idx);
+      const body = document.getElementById('myth-body-' + idx);
+      const btn = document.getElementById('myth-btn-' + idx);
+      const badge = document.getElementById('myth-badge-' + idx);
+      if (!card || !body || !btn || !badge) return;
+
+      const isShown = body.style.display === 'block';
+      if (isShown) {
+        body.style.display = 'none';
+        card.classList.remove('is-revealed');
+        btn.textContent = `Buka Fakta`;
+        badge.textContent = `Mitos 0` + (idx + 1);
+      } else {
+        body.style.display = 'block';
+        card.classList.add('is-revealed');
+        btn.textContent = `Sembunyikan`;
+        badge.textContent = `Fakta 0` + (idx + 1);
+      }
+    }
+
+    /* --- 7. KUIS UJI PEMAHAMAN (LANGKAH 07) --- */
+    const quizData = [
+      {
+        q: `Saat proyek integrasi e-commerce mengalami masalah pada API pembayaran yang mengancam jadwal rilis, apa langkah paling tepat bagi seorang TPM?`,
+        options: [
+          `Langsung menulis ulang kode API pembayaran sendiri agar cepat selesai.`,
+          `Memetakan dampak dependensi ke sistem lain, mengoordinasikan tim terkait untuk solusi teknis, dan menginformasikan opsi serta risiko ke pemangku kepentingan.`,
+          `Menunggu hingga tim pembayaran selesai sendiri tanpa mengubah jadwal sistem lain.`
+        ],
+        correct: 1,
+        explanation: `Tepat! TPM tidak menggantikan developer menulis kode, tetapi menjaga koordinasi lintas tim, memetakan dependensi yang terdampak, dan menyelaraskan keputusan bisnis.`
+      },
+      {
+        q: `Sebuah perusahaan membuka lowongan bertitel "TPM" untuk memimpin 5 proyek cloud, keamanan, dan data yang saling terhubung secara bersamaan dalam jangka panjang. Peran apakah yang sebenarnya dimaksud?`,
+        options: [
+          `Technical Program Manager`,
+          `Technical Project Manager`,
+          `Junior System Administrator`
+        ],
+        correct: 0,
+        explanation: `Benar! Jika fokusnya mengoordinasikan banyak proyek atau alur kerja terkait sekaligus demi hasil strategis jangka panjang, peran tersebut adalah Technical Program Manager.`
+      },
+      {
+        q: `Manakah pernyataan yang paling akurat mengenai kebutuhan kemampuan coding bagi seorang Technical Project Manager?`,
+        options: [
+          `Semua TPM wajib mahir membuat program tingkat lanjut di semua bahasa pemrograman.`,
+          `TPM tidak perlu tahu konsep arsitektur, integrasi, atau keamanan sama sekali.`,
+          `TPM perlu kredibilitas teknis untuk memahami arsitektur, dependensi, dan implikasi keputusan, meski tidak wajib menjadi programmer profesional.`
+        ],
+        correct: 2,
+        explanation: `Tepat sekali! Kredibilitas teknis membantu TPM mengajukan pertanyaan yang tepat dan mengarahkan keputusan ke spesialis yang berwenang.`
+      },
+      {
+        q: `Dalam studi kasus Nova Systems, siapa yang bertugas mengidentifikasi ketergantungan teknis antara database, aplikasi, dan sistem pelaporan?`,
+        options: [
+          `Data Architect, lalu TPM memasukkan dependensi tersebut ke rencana proyek dan menetapkan pemilik tugasnya.`,
+          `Tim Sponsor Bisnis secara sepihak tanpa melibatkan tim teknis.`,
+          `TPM menebak sendiri tanpa berkonsultasi dengan arsitek data.`
+        ],
+        correct: 0,
+        explanation: `Sempurna! Spesialis teknis (Data Architect) mengidentifikasi detail teknisnya, dan TPM menyatukannya ke dalam tata kelola jadwal serta penugasan proyek.`
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const qEl = document.getElementById('quiz-question');
+      const optWrap = document.getElementById('quiz-options');
+      const progEl = document.getElementById('quiz-progress');
+      const scoreEl = document.getElementById('quiz-score-badge');
+      const fbBox = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (!qEl || !optWrap || !progEl || !scoreEl || !fbBox || !nextBtn) return;
+
+      scoreEl.textContent = `Skor: ` + quizScore + ` / ` + quizData.length;
+
+      if (quizIdx >= quizData.length) {
+        progEl.textContent = `Evaluasi Selesai`;
+        qEl.textContent = `Selamat! Anda menyelesaikan kuis pemahaman TPM dengan skor ` + quizScore + ` dari ` + quizData.length + `.`;
+        optWrap.innerHTML = '';
+        fbBox.classList.add('is-visible');
+        const fbText = document.getElementById('quiz-feedback-text');
+        if (fbText) {
+          fbText.textContent = quizScore === quizData.length
+            ? `Luar biasa! Anda memahami peran strategis, koordinasi dependensi, perbedaan peran, serta pola pikir seorang Technical Project Manager.`
+            : `Bagus! Anda dapat mengulang kuis atau meninjau kembali bagian yang ingin diperdalam pada Langkah 01–06.`;
+        }
+        nextBtn.disabled = true;
+        nextBtn.textContent = `Selesai`;
+        return;
+      }
+
+      const item = quizData[quizIdx];
+      progEl.textContent = `Pertanyaan ` + (quizIdx + 1) + ` dari ` + quizData.length;
+      qEl.textContent = item.q;
+      fbBox.classList.remove('is-visible');
+      nextBtn.disabled = true;
+      nextBtn.textContent = quizIdx === quizData.length - 1 ? `Lihat Hasil Akhir` : `Pertanyaan Berikutnya`;
+      quizAnswered = false;
+
+      optWrap.innerHTML = '';
+      const letters = [`A`, `B`, `C`];
+      item.options.forEach(function (optText, i) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.textContent = letters[i] + `. ` + optText;
+        btn.onclick = function () { submitQuizAnswer(i); };
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = quizData[quizIdx];
+      const buttons = document.querySelectorAll('#quiz-options .quiz-option');
+      buttons.forEach(function (btn, i) {
+        btn.disabled = true;
+        if (i === item.correct) btn.classList.add('is-correct');
+        else if (i === selectedIdx) btn.classList.add('is-wrong');
+      });
+
+      if (selectedIdx === item.correct) {
+        quizScore += 1;
+      }
+
+      const scoreEl = document.getElementById('quiz-score-badge');
+      const fbBox = document.getElementById('quiz-feedback');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (scoreEl) scoreEl.textContent = `Skor: ` + quizScore + ` / ` + quizData.length;
+      if (fbBox) fbBox.classList.add('is-visible');
+      if (fbText) {
+        const prefix = selectedIdx === item.correct ? `Jawaban Benar — ` : `Kurang Tepat — `;
+        fbText.textContent = prefix + item.explanation;
+      }
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function nextQuizQuestion() {
+      if (!quizAnswered && quizIdx < quizData.length) return;
+      quizIdx += 1;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true' && quizIdx > 0) {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    /* --- 8. SCROLL REVEAL OBSERVER --- */
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      setNovaStep(0);
+      renderQuiz();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

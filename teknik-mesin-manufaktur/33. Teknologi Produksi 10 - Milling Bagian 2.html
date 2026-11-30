@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Kuliah Teknik Mesin: Teknologi Produksi 10 — Milling Bagian 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ea;
+      --warning: #9a4a00;
+      --warning-container: #fef3c7;
+      --error-container: #fdecea;
+      --focus: #ffdd00;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--data-2);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Handbook Top Index Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-lg);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title-row h2 {
+      margin: 0;
+    }
+
+    /* Module Navigation Bar */
+    .module-nav {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .nav-jump-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-jump-btn.is-active .step-badge {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+    .nav-jump-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Lecture Sections */
+    .lecture-section {
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--on-surface);
+    }
+    .lecture-section--first {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+
+    /* Inset Callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+    }
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+      background: var(--warning-container);
+    }
+    .inset-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .inset p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Buttons (Handbook Grounded Style) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: end;
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid--equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .key-figure__label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Visual Schematic Box */
+    .schematic-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .schematic-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .schematic-caption {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables (Handbook: no vertical lines, grey hairline under rows) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    thead th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    tbody tr.is-highlighted {
+      background: var(--primary-container);
+    }
+
+    /* Tabs inside Sections */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .subtab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .subtab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .subtab-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Form Controls */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group.has-error {
+      border-left: 5px solid var(--error);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Math Formula Blocks */
+    .formula-box {
+      background: var(--surface-container-low);
+      border-left: 5px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-xs);
+    }
+    .formula-line:last-child {
+      margin-bottom: 0;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 var(--space-xs);
+      font-size: 0.95em;
+    }
+    .frac-num {
+      border-bottom: 2px solid var(--on-surface);
+      padding: 0 var(--space-xs);
+      line-height: 1.25;
+    }
+    .frac-den {
+      padding: 0 var(--space-xs);
+      line-height: 1.25;
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+    }
+    .quiz-card:last-of-type {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+    }
+    .quiz-opt.is-chosen-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-chosen-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-opt.is-reveal-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-opt:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .quiz-opt-letter {
+      font-weight: 800;
+      flex-shrink: 0;
+      width: 24px;
+    }
+
+    /* Summary list */
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details */
+    details.lecturer-more {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    details.lecturer-more summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--tertiary);
+    }
+    details.lecturer-more summary:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid--equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr) 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Index Header & Hero -->
+    <header>
+      <div class="index-header">
+        <span>Teknologi Produksi 10 · Kuliah Milling Bagian 2</span>
+        <span>Panduan Langkah demi Langkah · Persiapan Ujian &amp; Wawancara</span>
+      </div>
+      <span class="status-tag">Catatan Kuliah Interaktif Teknik Mesin</span>
+      <h1>Memahami Mesin Milling, Dinamika Potong, dan Waktu Pemesinan</h1>
+      <p>
+        Selamat datang di sesi lanjutan <strong>Milling Part-2</strong>! Hari ini kita tidak sekadar menghafal istilah, melainkan membangun fondasi pemahaman dari nol hingga mahir menghitung soal setingkat ujian <strong>GATE</strong> dan menjawab pertanyaan jebakan wawancara riset seperti di <strong>DRDO</strong> maupun <strong>ISRO</strong>. Ikuti empat langkah sistematis di bawah ini secara berurutan.
+      </p>
+
+      <nav class="module-nav" aria-label="Navigasi Modul Kuliah">
+        <a href="#langkah-1" class="nav-jump-btn is-active" id="nav-1" onclick="markActiveNav(1)">
+          <span class="step-badge">1</span>
+          <span>Mesin &amp; Sumbu Gerak</span>
+        </a>
+        <a href="#langkah-2" class="nav-jump-btn" id="nav-2" onclick="markActiveNav(2)">
+          <span class="step-badge">2</span>
+          <span>Up vs Down Milling</span>
+        </a>
+        <a href="#langkah-3" class="nav-jump-btn" id="nav-3" onclick="markActiveNav(3)">
+          <span class="step-badge">3</span>
+          <span>Geometri Face Milling</span>
+        </a>
+        <a href="#langkah-4" class="nav-jump-btn" id="nav-4" onclick="markActiveNav(4)">
+          <span class="step-badge">4</span>
+          <span>Kalkulator Machining Time</span>
+        </a>
+        <a href="#catatan-dosen" class="nav-jump-btn" id="nav-5" onclick="markActiveNav(5)">
+          <span class="step-badge">C</span>
+          <span>Catatan &amp; Analogi</span>
+        </a>
+        <a href="#kuis-mini" class="nav-jump-btn" id="nav-6" onclick="markActiveNav(6)">
+          <span class="step-badge">K</span>
+          <span>Kuis Pemahaman</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- LANGKAH 1 -->
+    <section id="langkah-1" class="lecture-section lecture-section--first">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">1</span>
+        <div>
+          <h2>Mengapa Mesin Milling Bisa Mengerjakan Semua Tugas Bubut (Lathe), Tapi Tidak Sebaliknya?</h2>
+          <p class="caption">Taksonomi Mesin Milling, Klasifikasi Sumbu (1,5-Axis vs Multi-Axis), serta Perbedaan Plano-Miller dengan Planer</p>
+        </div>
+      </div>
+
+      <p>
+        Dalam wawancara masuk lembaga riset atau seleksi teknik, dosen dan penguji sering melontarkan pertanyaan pemancing fondasi: <em>"Sebutkan pekerjaan yang bisa dilakukan mesin bubut (Lathe), tetapi tidak bisa dilakukan mesin Milling!"</em> Banyak mahasiswa panik dan menebak macam-macam. Padahal jawabannya tegas: <strong>tidak ada pekerjaan bubut yang tidak bisa dikerjakan oleh mesin Milling!</strong>
+      </p>
+
+      <div class="inset">
+        <div class="inset-title">Analogi Sendi &amp; Tangan Pemahat (Fleksibilitas Sumbu Gerak)</div>
+        <p>
+          Bayangkan Anda sedang memahat balok kayu. <strong>Mesin Bubut (1,5-Axis)</strong> ibarat tangan pemahat yang sendinya dikunci sehingga hanya bebas bergerak di <strong>1 sumbu interpolasi linier penuh</strong> ditambah 1 gerakan bantu tambahan (setengah sumbu). Sebaliknya, <strong>Mesin Milling Multi-Axis</strong> (3, 4, hingga 5 sumbu) ibarat kombinasi lengkap bahu, siku, dan pergelangan tangan: meja bisa bergerak melintang, memanjang, naik-turun, bahkan berputar 360°. Semakin kompleks geometri benda kerja yang ingin dibuat, semakin banyak jumlah sumbu yang dibutuhkan—tentu dengan konsekuensi biaya mesin yang juga meningkat.
+        </p>
+      </div>
+
+      <h3>Eksplorasi Interaktif Tipe Mesin &amp; Konfigurasi Sumbu</h3>
+      <p>Pilih salah satu tipe mesin di bawah ini untuk melihat skema kinematika, letak benda kerja, dudukan pahat (<em>arbor</em> vs <em>spindle</em>), dan kemampuan geraknya:</p>
+
+      <div class="btn-row" role="group" aria-label="Pilih Tipe Mesin">
+        <button type="button" class="button button--secondary is-selected" id="mach-btn-lathe" onclick="selectMachine('lathe')">Lathe (1,5 Sumbu)</button>
+        <button type="button" class="button button--secondary" id="mach-btn-fixed" onclick="selectMachine('fixed')">Fixed Bed Milling (Asli)</button>
+        <button type="button" class="button button--secondary" id="mach-btn-knee" onclick="selectMachine('knee')">Column &amp; Knee</button>
+        <button type="button" class="button button--secondary" id="mach-btn-universal" onclick="selectMachine('universal')">Universal Milling</button>
+        <button type="button" class="button button--secondary" id="mach-btn-rotary" onclick="selectMachine('rotary')">Rotary Milling (360°)</button>
+        <button type="button" class="button button--secondary" id="mach-btn-plano" onclick="selectMachine('plano')">Plano-Miller</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="schematic-box">
+          <svg id="machine-svg" viewBox="0 0 540 310" aria-label="Skema Kinematika Mesin"></svg>
+          <p class="schematic-caption" id="machine-svg-caption">Skema mesin bubut dengan pahat titik tunggal dan 1,5 sumbu gerak.</p>
+        </div>
+
+        <div>
+          <span class="status-tag" id="machine-tag">Pembanding Dasar</span>
+          <h3 id="machine-title">Mesin Bubut (Lathe) — Mesin 1,5 Sumbu</h3>
+          <p id="machine-desc"></p>
+          <ul class="summary-list" id="machine-specs"></ul>
+          <div class="inset inset--warning" id="machine-note-box">
+            <div class="inset-title" id="machine-note-title">Catatan Penting Dosen</div>
+            <p id="machine-note-body"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipe Mesin</th>
+              <th>Dudukan Benda Kerja</th>
+              <th>Pemasangan Pahat / Kutter</th>
+              <th>Ciri Utama &amp; Fungsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fixed Bed (Mesin Awal)</strong></td>
+              <td>Langsung di atas <em>bed</em> (tanpa meja gerak)</td>
+              <td>Spindel vertikal tetap</td>
+              <td>Mesin awal mula sejarah milling; efektif untuk membuat alur (<em>slot</em>) sederhana.</td>
+            </tr>
+            <tr>
+              <td><strong>Column &amp; Knee</strong></td>
+              <td>Di atas meja (<em>table</em>) yang ditopang <em>knee</em></td>
+              <td>Kutter dipasang pada <em>arbor</em> di bawah <em>overarm</em></td>
+              <td>Standar laboratorium perguruan tinggi; meja dapat bergerak 3 arah ortogonal.</td>
+            </tr>
+            <tr>
+              <td><strong>Universal Milling</strong></td>
+              <td>Meja dapat disetel miring &amp; vertikal</td>
+              <td><em>Arbor</em> / Spindel</td>
+              <td>Variasi <em>Column &amp; Knee</em> dengan penyesuaian sudut meja untuk profil miring/heliks.</td>
+            </tr>
+            <tr>
+              <td><strong>Rotary Milling</strong></td>
+              <td>Meja berputar <strong>360° penuh</strong></td>
+              <td>Spindel vertikal</td>
+              <td>Mendukung pemesinan melingkar kontinu tanpa melepas pencekaman benda kerja.</td>
+            </tr>
+            <tr class="is-highlighted">
+              <td><strong>Plano-Miller</strong></td>
+              <td>Meja bergerak bolak-balik seperti Planer</td>
+              <td><strong>Spindel</strong> multi-pahat (bukan <em>arbor</em>)</td>
+              <td>Masuk kategori <strong>Milling</strong> karena gerak potong dihasilkan oleh putaran kutter, bukan gerak meja.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2 -->
+    <section id="langkah-2" class="lecture-section">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">2</span>
+        <div>
+          <h2>Kapan Harus Memilih Down Milling? Melindungi Kutter Mahal dan Mendapat Surface Finish Halus</h2>
+          <p class="caption">Dinamika Pembentukan Geram (Chip Thickness), Arah Gaya Potong, dan Pertimbangan Pemilihan Metode</p>
+        </div>
+      </div>
+
+      <p>
+        Saat kutter berputar menyayat benda kerja yang bergerak maju (<em>feed</em>), ada dua kemungkinan hubungan arah putaran kutter terhadap arah gerak meja: <strong>berlawanan arah</strong> (<em>Up Milling</em>) atau <strong>searah</strong> (<em>Down Milling</em>). Pilihan ini bukan soal selera—melainkan soal umur pahat dan kualitas permukaan benda kerja.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="Pilih Mode Pemotongan">
+        <button type="button" class="button button--secondary is-selected" id="mill-btn-up" onclick="setMillingMode('up')">Up Milling (Melawan Feed)</button>
+        <button type="button" class="button button--secondary" id="mill-btn-down" onclick="setMillingMode('down')">Down Milling (Searah Feed)</button>
+        <button type="button" class="button button--secondary" id="mill-play-btn" onclick="toggleMillingAnim()">Jeda Simulasi</button>
+      </div>
+
+      <div class="subtab-bar" role="tablist" aria-label="Tampilan Simulasi atau Analogi">
+        <button type="button" class="subtab-btn" id="mill-tab-sim" role="tab" aria-selected="true" onclick="setMillingView('sim')">1. Simulasi Geram &amp; Gaya Potong</button>
+        <button type="button" class="subtab-btn" id="mill-tab-analogy" role="tab" aria-selected="false" onclick="setMillingView('analogy')">2. Analogi Serut Kayu &amp; Sisir Rambut</button>
+      </div>
+
+      <div id="mill-panel-sim" class="split-grid">
+        <div class="schematic-box">
+          <svg id="milling-svg" viewBox="0 0 540 310" aria-label="Simulasi Up Milling vs Down Milling"></svg>
+          <div class="field-group" style="margin-top: var(--space-md);">
+            <label class="field-label" for="mill-phase-slider">Posisi Sudut Gigi Kutter (Geser manual atau putar otomatis)</label>
+            <input type="range" id="mill-phase-slider" min="0" max="100" value="45" oninput="scrubMillingPhase(this.value)">
+          </div>
+          <p class="schematic-caption" id="milling-svg-caption">Perhatikan profil ketebalan geram berwarna oranye dan arah panah gaya potong.</p>
+        </div>
+
+        <div>
+          <span class="status-tag" id="milling-tag">Mode Aktif: Up Milling</span>
+          <h3 id="milling-title">Up Milling (Conventional Milling)</h3>
+          <p id="milling-desc"></p>
+
+          <div class="figure-grid">
+            <div class="key-figure">
+              <div class="key-figure__label">Ketebalan Geram (Chip)</div>
+              <div class="key-figure__value" id="milling-chip-val">0 → Maks</div>
+              <div class="key-figure__desc" id="milling-chip-desc">Menebal dari nol saat masuk hingga maksimum saat keluar.</div>
+            </div>
+            <div class="key-figure">
+              <div class="key-figure__label">Arah Gaya Vertikal</div>
+              <div class="key-figure__value" id="milling-force-val">Mengangkat</div>
+              <div class="key-figure__desc" id="milling-force-desc">Cenderung menarik benda kerja terangkat dari meja.</div>
+            </div>
+          </div>
+
+          <div class="inset" id="milling-lecturer-tip">
+            <div class="inset-title">Aturan Emas Kuliah untuk Ujian</div>
+            <p id="milling-tip-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="mill-panel-analogy" style="display: none;">
+        <div class="split-grid--equal">
+          <div class="inset inset--warning">
+            <div class="inset-title">Analogi Up Milling: Menyerut Melawan Serat / Menyisir Rambut Kusut dari Bawah</div>
+            <p>
+              Bayangkan Anda menyisir rambut atau menyerut kayu melawan arah serat dari ujung yang tipis sekali. Awalnya mata sisir/serut hanya menggesek permukaan (<em>rubbing</em>) tanpa langsung memotong, lalu mendadak tersangkut di bagian yang makin tebal. Akibatnya: gaya cenderung <strong>menarik ke atas</strong>, mata pahat cepat tumpul karena gesekan awal, dan permukaan kayu/benda kerja lebih kasar.
+            </p>
+          </div>
+          <div class="inset inset--positive">
+            <div class="inset-title">Analogi Down Milling: Menyerut Searah Serat / Menyisir Searah Jatuhnya Rambut</div>
+            <p>
+              Sekarang bayangkan Anda menyerut kayu searah serat dari bagian tebal ke tipis. Begitu menyentuh benda kerja, mata pahat langsung menggigit penuh lalu menipis halus hingga nol di akhir lintasan. Tidak ada gesekan sia-sia di awal! Gaya tekan mengarah <strong>ke bawah</strong> (membantu menahan benda kerja menempel pada meja), permukaan sangat halus, dan <strong>kutter mahal Anda jauh lebih awet</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid--equal" style="margin-top: var(--space-lg);">
+        <div class="schematic-box">
+          <h3>Ringkasan Up Milling</h3>
+          <ul class="summary-list">
+            <li><span>Arah Putar vs Feed</span><strong>Berlawanan</strong></li>
+            <li><span>Ketebalan Geram (Chip)</span><strong>Nol (0) → Maksimum</strong></li>
+            <li><span>Gaya terhadap Benda Kerja</span><strong>Mengangkat ke atas</strong></li>
+            <li><span>Ketahanan Kutter Mahal</span><strong>Lebih cepat aus</strong></li>
+            <li><span>Kualitas Permukaan</span><strong>Lebih kasar (ada rubbing)</strong></li>
+          </ul>
+        </div>
+        <div class="schematic-box">
+          <h3>Ringkasan Down Milling</h3>
+          <ul class="summary-list">
+            <li><span>Arah Putar vs Feed</span><strong>Searah (Climb)</strong></li>
+            <li><span>Ketebalan Geram (Chip)</span><strong>Maksimum → Nol (0)</strong></li>
+            <li><span>Gaya terhadap Benda Kerja</span><strong>Menekan ke bawah</strong></li>
+            <li><span>Ketahanan Kutter Mahal</span><strong>Sangat direkomendasikan</strong></li>
+            <li><span>Kualitas Permukaan</span><strong>Sangat halus (Superior)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3 -->
+    <section id="langkah-3" class="lecture-section">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">3</span>
+        <div>
+          <h2>Membongkar Rahasia Pythagoras pada Lintasan Kutter Face Milling</h2>
+          <p class="caption">Anatomi Approach, Overrun, Simetris vs Asimetris (Offset), dan Rumus Kecepatan Pemakanan Meja</p>
+        </div>
+      </div>
+
+      <p>
+        Di ujian teknik mesin seperti GATE, soal perhitungan waktu pemesinan (<em>Machining Time</em>) pada <strong>Face Milling</strong> hampir selalu menguji satu kesalahan umum mahasiswa: mengira panjang potong sama persis dengan panjang benda kerja (<em>L</em> = 160 mm). Padahal kutter berbentuk lingkaran berdiameter <em>D</em>—ia harus menempuh jarak masuk wajib (<em>x</em>) sebelum menyapu seluruh lebar benda kerja, ditambah jarak pengaman!
+      </p>
+
+      <div class="inset">
+        <div class="inset-title">Analogi Landasan Pacu Pesawat: Approach (Take-off) &amp; Overrun (Landing)</div>
+        <p>
+          Mengapa di pabrik atau soal ujian sering muncul <strong>Approach (<em>A</em>)</strong> dan <strong>Overrun (<em>O</em>)</strong>? Anggap meja mesin seperti landasan pacu pesawat:
+          <br>1) <strong>Approach (<em>A</em>)</strong> adalah jarak ancang-ancang sebelum roda pesawat terangkat—gerak makan (<em>feed</em>) sudah dinyalakan beberapa milimeter <em>sebelum</em> gigi kutter menyentuh sisi depan benda kerja.
+          <br>2) <strong>Overrun (<em>O</em>)</strong> adalah jarak pengereman setelah mendarat. Jika pemesinan selesai dan Anda langsung menarik naik kutter saat kutter masih menyentuh benda kerja, <strong>permukaan benda kerja akan langsung rusak/tergores (<em>surface finish spoiled</em>)</strong>! Kutter harus keluar melewati tepi benda kerja sejauh <em>overrun</em> baru boleh diangkat.
+        </p>
+      </div>
+
+      <h3>Eksplorasi Geometri Tampak Atas Face Milling</h3>
+      <p>Ubah konfigurasi di bawah untuk melihat bagaimana sumbu kutter simetris vs asimetris (<em>offset</em>) mengubah segitiga Pythagoras dan jarak masuk <em>x</em>:</p>
+
+      <div class="btn-row" role="group" aria-label="Pengaturan Geometri Face Milling">
+        <button type="button" class="button button--secondary is-selected" id="geo-btn-sym" onclick="setGeoMode('sym')">Simetris (Offset = 0 mm)</button>
+        <button type="button" class="button button--secondary" id="geo-btn-offset" onclick="setGeoMode('offset')">Asimetris (Offset = 15 mm)</button>
+        <button type="button" class="button button--secondary" id="geo-btn-ao" onclick="toggleGeoAO()">Tambah Approach &amp; Overrun (5 mm)</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="schematic-box">
+          <svg id="geo-svg" viewBox="0 0 560 320" aria-label="Geometri Tampak Atas Face Milling"></svg>
+          <p class="schematic-caption" id="geo-svg-caption">Tampak atas lintasan kutter diameter 150 mm terhadap benda kerja 160 × 80 mm.</p>
+        </div>
+
+        <div>
+          <span class="status-tag" id="geo-tag">Kondisi Simetris</span>
+          <h3 id="geo-title">Lintasan Minimum Simetris (L<sub>c</sub> = 171,56 mm)</h3>
+          <p id="geo-desc"></p>
+
+          <div class="formula-box" id="geo-formula-box"></div>
+
+          <details class="lecturer-more">
+            <summary>Lihat Rumus Kecepatan Spindel &amp; Pemakanan Meja</summary>
+            <div style="padding-top: var(--space-sm);">
+              <p>Untuk mengubah kecepatan potong keliling <em>V</em> (m/menit) menjadi putaran spindel <em>N</em> (RPM):</p>
+              <div class="formula-box">
+                <div class="formula-line">
+                  <span>N =</span>
+                  <span class="frac"><span class="frac-num">1000 · V</span><span class="frac-den">&pi; · D</span></span>
+                  <span>(RPM)</span>
+                </div>
+                <div class="formula-line">
+                  <span>f<sub>m</sub> = f<sub>z</sub> · z · N</span>
+                  <span>(mm/menit)</span>
+                </div>
+                <div class="formula-line">
+                  <span>T<sub>m</sub> =</span>
+                  <span class="frac"><span class="frac-num">L<sub>c</sub></span><span class="frac-den">f<sub>z</sub> · z · N</span></span>
+                  <span>(menit)</span>
+                </div>
+              </div>
+              <p class="caption">Keterangan: <em>f<sub>z</sub></em> = gerak makan per gigi (mm/gigi), <em>z</em> = jumlah gigi kutter, <em>N</em> = putaran spindel (RPM).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 4 -->
+    <section id="langkah-4" class="lecture-section">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">4</span>
+        <div>
+          <h2>Kalkulator Interaktif Waktu Pemesinan (Machining Time)</h2>
+          <p class="caption">Uji Langsung Soal Kuliah GATE dengan Parameter Diameter, Lebar, Offset, Approach, Overrun, Feed, dan RPM</p>
+        </div>
+      </div>
+
+      <p>
+        Sekarang giliran Anda bereksperimen sebagai insinyur produksi! Kalkulator ini sudah dimuat dengan <strong>angka soal asli dari kuliah</strong> (<em>L</em> = 160 mm, <em>W</em> = 80 mm, <em>D</em> = 150 mm, <em>z</em> = 10, <em>f<sub>z</sub></em> = 0,25 mm/gigi, <em>V</em> = 20 m/menit). Gunakan tombol preset untuk membandingkan langsung tiga skenario yang dibahas dosen, atau geser parameter sesuka hati.
+      </p>
+
+      <div class="btn-row" role="group" aria-label="Preset Soal Kuliah">
+        <button type="button" class="button" onclick="applyCalcPreset('sym')">Preset 1: Simetris Kuliah (Lc = 171,56 mm)</button>
+        <button type="button" class="button button--secondary" onclick="applyCalcPreset('offset')">Preset 2: Offset 15 mm (Lc = 184,01 mm)</button>
+        <button type="button" class="button button--secondary" onclick="applyCalcPreset('ao')">Preset 3: Approach &amp; Overrun (Lc = 320 mm)</button>
+      </div>
+
+      <div class="calc-controls">
+        <div class="field-group">
+          <label class="field-label" for="calc-mode">Konvensi Lintasan Potong (L<sub>c</sub>)</label>
+          <select id="calc-mode" onchange="onCalcInputChange('mode', this.value)">
+            <option value="finish">Finish Pass (L + x + A + O)</option>
+            <option value="full">Full Clearance (L + D + A + O)</option>
+          </select>
+          <span class="field-hint">Finish Pass berhenti saat seluruh lebar tersapu; Full Clearance hingga kutter keluar penuh.</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-D">Diameter Kutter, D (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-D" min="60" max="260" step="2" value="150" oninput="syncCalcFromSlider('D', this.value)">
+            <input type="number" id="num-D" min="60" max="260" step="1" value="150" oninput="syncCalcFromNumber('D', this.value)">
+          </div>
+          <span class="field-hint">Jari-jari R = D / 2</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-L">Panjang Benda Kerja, L (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-L" min="40" max="400" step="5" value="160" oninput="syncCalcFromSlider('L', this.value)">
+            <input type="number" id="num-L" min="40" max="400" step="1" value="160" oninput="syncCalcFromNumber('L', this.value)">
+          </div>
+          <span class="field-hint">Panjang arah gerak makan meja</span>
+        </div>
+
+        <div class="field-group" id="group-W">
+          <label class="field-label" for="num-W">Lebar Benda Kerja, W (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-W" min="20" max="200" step="2" value="80" oninput="syncCalcFromSlider('W', this.value)">
+            <input type="number" id="num-W" min="20" max="200" step="1" value="80" oninput="syncCalcFromNumber('W', this.value)">
+          </div>
+          <span class="field-hint">Setengah lebar W/2 = <span id="hint-halfW">40</span> mm</span>
+        </div>
+
+        <div class="field-group" id="group-e">
+          <label class="field-label" for="num-e">Offset Sumbu Kutter, e (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-e" min="0" max="60" step="1" value="0" oninput="syncCalcFromSlider('e', this.value)">
+            <input type="number" id="num-e" min="0" max="60" step="1" value="0" oninput="syncCalcFromNumber('e', this.value)">
+          </div>
+          <span class="field-hint">0 mm = simetris tepat di tengah lebar W</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-A">Approach, A (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-A" min="0" max="30" step="1" value="0" oninput="syncCalcFromSlider('A', this.value)">
+            <input type="number" id="num-A" min="0" max="30" step="1" value="0" oninput="syncCalcFromNumber('A', this.value)">
+          </div>
+          <span class="field-hint">Jarak bebas sebelum menyentuh benda kerja</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-O">Overrun, O (mm)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-O" min="0" max="30" step="1" value="0" oninput="syncCalcFromSlider('O', this.value)">
+            <input type="number" id="num-O" min="0" max="30" step="1" value="0" oninput="syncCalcFromNumber('O', this.value)">
+          </div>
+          <span class="field-hint">Jarak keluar aman setelah pemesinan</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-fz">Feed per Gigi, f<sub>z</sub> (mm/gigi)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-fz" min="0.05" max="0.80" step="0.05" value="0.25" oninput="syncCalcFromSlider('fz', this.value)">
+            <input type="number" id="num-fz" min="0.05" max="0.80" step="0.05" value="0.25" oninput="syncCalcFromNumber('fz', this.value)">
+          </div>
+          <span class="field-hint">Contoh kuliah: 0,25 mm/gigi</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-z">Jumlah Gigi Kutter, z</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-z" min="2" max="24" step="1" value="10" oninput="syncCalcFromSlider('z', this.value)">
+            <input type="number" id="num-z" min="2" max="24" step="1" value="10" oninput="syncCalcFromNumber('z', this.value)">
+          </div>
+          <span class="field-hint">Contoh kuliah: 10 gigi (f<sub>rev</sub> = 2,5 mm/putaran)</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="num-N">Putaran Spindel, N (RPM)</label>
+          <div class="dual-input-row">
+            <input type="range" id="slider-N" min="15" max="300" step="0.1" value="42.44" oninput="syncCalcFromSlider('N', this.value)">
+            <input type="number" id="num-N" min="15" max="300" step="0.1" value="42.44" oninput="syncCalcFromNumber('N', this.value)">
+          </div>
+          <span class="field-hint">Kecepatan potong V setara: <strong id="calc-V-equiv">20,0</strong> m/menit</span>
+        </div>
+      </div>
+
+      <div id="calc-error-banner" class="inset inset--error" style="display: none;">
+        <div class="inset-title">Peringatan Geometri: Kutter Tidak Mencakup Lebar Penuh!</div>
+        <p id="calc-error-msg"></p>
+      </div>
+
+      <div class="figure-grid">
+        <div class="key-figure">
+          <div class="key-figure__label">Waktu Pemesinan (T<sub>m</sub>)</div>
+          <div class="key-figure__value" id="out-Tm">1,62 menit</div>
+          <div class="key-figure__desc" id="out-Tm-sec">Setara 97,0 detik per lintasan</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Panjang Lintasan Efektif (L<sub>c</sub>)</div>
+          <div class="key-figure__value" id="out-Lc">171,56 mm</div>
+          <div class="key-figure__desc" id="out-Lc-detail">L (160) + x (11,56) + A (0) + O (0)</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Jarak Masuk Pythagoras (x)</div>
+          <div class="key-figure__value" id="out-x">11,56 mm</div>
+          <div class="key-figure__desc" id="out-x-detail">R − &radic;(R&sup2; − (W/2 + e)&sup2;)</div>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Table Feed Rate (f<sub>m</sub>)</div>
+          <div class="key-figure__value" id="out-fm">106,10 mm/mnt</div>
+          <div class="key-figure__desc" id="out-fm-detail">0,25 &times; 10 &times; 42,44 RPM</div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="schematic-box">
+          <svg id="calc-svg" viewBox="0 0 560 300" aria-label="Visualisasi Langsung Kalkulator Face Milling"></svg>
+          <p class="schematic-caption">Diagram memperbarui jarak kutter, offset, approach, dan overrun secara langsung mengikuti input Anda.</p>
+        </div>
+        <div>
+          <h3>Papan Tulis Langkah Perhitungan</h3>
+          <div class="formula-box" id="calc-steps-board"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: CATATAN DOSEN & ANALOGI -->
+    <section id="catatan-dosen" class="lecture-section">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">C</span>
+        <div>
+          <h2>Catatan Penting Dosen &amp; Peta Analogi Kuliah</h2>
+          <p class="caption">Ringkasan Kunci Ujian GATE, Wawancara Riset, dan Jembatan Intuisi Sehari-hari</p>
+        </div>
+      </div>
+
+      <div class="subtab-bar" role="tablist" aria-label="Pilih Ringkasan Catatan atau Analogi">
+        <button type="button" class="subtab-btn" id="notes-tab-tips" role="tab" aria-selected="true" onclick="setNotesTab('tips')">Catatan Penting Dosen &amp; Tips Ujian</button>
+        <button type="button" class="subtab-btn" id="notes-tab-analogies" role="tab" aria-selected="false" onclick="setNotesTab('analogies')">Visualisasi Peta Analogi Lengkap</button>
+      </div>
+
+      <div id="notes-panel-tips">
+        <div class="split-grid--equal">
+          <div class="inset">
+            <div class="inset-title">1. Jebakan Wawancara DRDO / ISRO</div>
+            <p>Jangan terjebak saat ditanya apa yang bisa dikerjakan Lathe tapi tidak bisa dikerjakan Milling. Jawab dengan percaya diri: <strong>tidak ada</strong>, karena Lathe hanyalah mesin <strong>1,5 sumbu</strong> sedangkan Milling memiliki kendali multi-sumbu yang jauh lebih fleksibel.</p>
+          </div>
+          <div class="inset">
+            <div class="inset-title">2. Identitas Plano-Miller</div>
+            <p>Walau bentuk rangkanya mirip Planer dan mejanya bergerak bolak-balik, Plano-Miller masuk keluarga <strong>Milling</strong> karena gerak potong utamanya berasal dari <strong>kutter yang berputar pada spindel</strong> (bukan pahat titik tunggal diam).</p>
+          </div>
+          <div class="inset inset--positive">
+            <div class="inset-title">3. Kutter Mahal &amp; Surface Finish = Down Milling</div>
+            <p>Gunakan <strong>Down Milling</strong> setiap kali soal menyinggung kutter yang mahal atau tuntutan kehalusan permukaan tinggi, karena ketebalan geram dimulai dari maksimum ke nol tanpa efek penggesekan (<em>rubbing</em>) di awal.</p>
+          </div>
+          <div class="inset inset--warning">
+            <div class="inset-title">4. Jangan Lupa Approach &amp; Overrun</div>
+            <p>Selalu periksa apakah soal menyebutkan <em>approach</em> dan <em>overrun</em>. Tanpa <em>overrun</em>, menarik kutter saat masih menempel di benda kerja akan langsung merusak hasil akhir permukaan (<em>surface finish spoiled</em>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="notes-panel-analogies" style="display: none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Konsep Teknik Milling</th>
+                <th>Analogi Sehari-hari</th>
+                <th>Inti Pemahaman yang Menempel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sumbu Gerak (1,5-Axis Lathe vs Multi-Axis Milling)</strong></td>
+                <td>Sendi tangan pemahat: gerak terkunci vs kombinasi bebas bahu, siku, dan pergelangan</td>
+                <td>Makin banyak sumbu interpolasi &amp; putaran meja (Universal / Rotary 360°), makin rumit kontur yang bisa dibuat.</td>
+              </tr>
+              <tr>
+                <td><strong>Up Milling vs Down Milling</strong></td>
+                <td>Menyerut kayu melawan vs searah serat / menyisir rambut kusut vs searah</td>
+                <td>Melawan arah = geram 0 → maks (gesekan awal, mengangkat benda); Searah = maks → 0 (menekan ke meja, kutter awet, halus).</td>
+              </tr>
+              <tr>
+                <td><strong>Approach &amp; Overrun</strong></td>
+                <td>Ancang-ancang pesawat <em>take-off</em> &amp; jarak pengereman saat <em>landing</em></td>
+                <td>Kutter perlu ruang sebelum menyentuh benda kerja dan harus keluar penuh sebelum ditarik agar permukaan tidak tergores.</td>
+              </tr>
+              <tr>
+                <td><strong>Simetris vs Offset pada Face Milling</strong></td>
+                <td>Menyapu jalan dengan sapu bulat selebar <em>D</em> tepat di tengah vs digeser ke pinggir</td>
+                <td>Jika sumbu digeser (<em>offset e</em>), sisi terjauh menjadi (<em>W</em>/2 + <em>e</em>) sehingga jarak masuk <em>x</em> membesar sesuai Pythagoras.</td>
+              </tr>
+              <tr>
+                <td><strong>Table Feed Rate (f<sub>m</sub> = f<sub>z</sub> &middot; z &middot; N)</strong></td>
+                <td>Kecepatan langkah per menit = panjang tiap gigitan &times; jumlah gigi &times; putaran per menit</td>
+                <td>Jangan tertukar satuan: <em>f<sub>z</sub></em> (mm/gigi) dikali <em>z</em> menghasilkan <em>f<sub>rev</sub></em> (mm/putaran), baru dikali <em>N</em> (RPM) menjadi mm/menit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: KUIS INTERAKTIF MINI -->
+    <section id="kuis-mini" class="lecture-section">
+      <div class="section-title-row">
+        <span class="step-badge" aria-hidden="true">K</span>
+        <div>
+          <h2>Kuis Interaktif Mini: Uji Pemahaman Mahasiswa</h2>
+          <p class="caption">5 Pertanyaan Konsep &amp; Hitungan ala Dosen Teknik Mesin (Dilengkapi Pembahasan Langsung)</p>
+        </div>
+      </div>
+
+      <div class="figure-grid">
+        <div class="key-figure">
+          <div class="key-figure__label">Skor Kuis Anda</div>
+          <div class="key-figure__value" id="quiz-score-val">0 / 5</div>
+          <div class="key-figure__desc" id="quiz-score-desc">Belum ada soal yang dijawab—mulailah dari Soal 1 di bawah.</div>
+        </div>
+        <div class="key-figure" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="key-figure__label">Kontrol Kuis</div>
+          <div style="margin-top: var(--space-sm);">
+            <button type="button" class="button button--secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          </div>
+          <div class="key-figure__desc" style="margin-top: var(--space-xs);">Progres kuis tersimpan otomatis selama sesi belajar Anda.</div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--outline-variant); padding: var(--space-lg) 0 var(--space-xl); color: var(--on-surface-variant); font-size: 0.9375rem;">
+      <p style="margin-bottom: var(--space-xs);">
+        <strong>Sumber Materi:</strong> Disusun sepenuhnya berdasarkan transkrip kuliah <em>Production Technology 10 | Milling Part-2</em> (Seri Mechanical Engineering GATE 2024, kanal GATE Wallah - ME, CE, XE, CH, PI &amp; ES).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE APLIKASI (disimpan melalui notebookAppApi)
+    // =========================================================================
+    var appState = {
+      activeNav: 1,
+      machine: 'lathe',
+      millingMode: 'up',
+      millingView: 'sim',
+      millingPhase: 45,
+      geoMode: 'sym',
+      geoAO: false,
+      notesTab: 'tips',
+      calc: {
+        mode: 'finish',
+        D: 150,
+        L: 160,
+        W: 80,
+        e: 0,
+        A: 0,
+        O: 0,
+        fz: 0.25,
+        z: 10,
+        N: 42.44
+      },
+      quizAnswers: {}
+    };
+
+    var animRunning = true;
+    var animTimerId = null;
+
+    // =========================================================================
+    // DATA KONFIGURASI MESIN (LANGKAH 1)
+    // =========================================================================
+    var MACHINE_DATA = {
+      lathe: {
+        tag: `Pembanding Dasar · 1,5 Sumbu`,
+        title: `Mesin Bubut (Lathe) — Mesin 1,5 Sumbu`,
+        desc: `Mesin bubut memutar benda kerja sementara pahat titik tunggal bergerak di sepanjang sumbu utama dan sumbu melintang secara terbatas. Karena keterbatasan gerak interpolasi simultan, mesin ini tergolong 1,5 sumbu.`,
+        specs: [
+          [`Jumlah Sumbu`, `1,5 Sumbu (1 sumbu interpolasi + 1 bantu)`],
+          [`Gerak Potong Utama`, `Putaran benda kerja`],
+          [`Jenis Pahat`, `Pahat titik tunggal (Single-point tool)`],
+          [`Cakupan Pekerjaan`, `Dapat seluruhnya ditiru oleh Milling multi-sumbu`]
+        ],
+        noteTitle: `Jawaban Wawancara DRDO / ISRO`,
+        noteBody: `Jika penguji bertanya pekerjaan apa yang bisa dilakukan Lathe tapi tidak bisa dilakukan Milling, jawablah: tidak ada! Milling memiliki kebebasan sumbu lebih banyak daripada mesin bubut 1,5 sumbu.`,
+        caption: `Skema Lathe: benda kerja berputar pada chuck, pahat titik tunggal hanya punya kendali 1,5 sumbu.`
+      },
+      fixed: {
+        tag: `Sejarah Awal Milling`,
+        title: `Fixed Bed Milling Machine (Mesin Tipe Bed Tetap)`,
+        desc: `Ini adalah bentuk mesin milling paling awal. Benda kerja diletakkan langsung di atas bed yang kokoh tanpa meja (table) yang naik-turun seperti tipe modern. Cocok untuk pembuatan alur (slot) yang kaku dan stabil.`,
+        specs: [
+          [`Dudukan Benda Kerja`, `Langsung di atas bed tetap (tanpa meja angkat)`],
+          [`Pemasangan Kutter`, `Spindel vertikal`],
+          [`Aplikasi Khas`, `Pembuatan alur (slotting) dengan kekakuan tinggi`],
+          [`Karakteristik`, `Desain historis awal mula mesin milling`]
+        ],
+        noteTitle: `Mengapa Disebut Fixed Type?`,
+        noteBody: `Karena tidak memiliki mekanisme meja dan knee yang bergerak bebas seperti mesin modern, benda kerja langsung ditumpu oleh bed mesin yang sangat stabil.`,
+        caption: `Skema Fixed Bed Milling: benda kerja langsung berada di atas bed tetap di bawah spindel vertikal.`
+      },
+      knee: {
+        tag: `Standar Laboratorium Kampus`,
+        title: `Column & Knee Milling Machine`,
+        desc: `Tipe yang paling umum dijumpai di laboratorium perguruan tinggi teknik. Memiliki tiang utama (column) dengan overarm/pelat atas di puncaknya, poros arbor tempat kutter dipasang dan berputar, serta meja di atas penopang lutut (knee).`,
+        specs: [
+          [`Struktur Utama`, `Column, Overarm, Knee, Saddle, Table`],
+          [`Pemasangan Kutter`, `Dipasang pada Arbor horizontal yang berputar`],
+          [`Dudukan Benda Kerja`, `Meja (Table) di atas penopang knee`],
+          [`Arah Gerak Meja`, `3 arah sumbu gerak ortogonal`]
+        ],
+        noteTitle: `Anatomi Penting di Kuliah`,
+        noteBody: `Ingat urutan komponennya: di puncak column terdapat overarm/base plate penyangga, di bawahnya berputar arbor yang mengikat kutter, sementara benda kerja dijepit pada table di atas knee.`,
+        caption: `Skema Column & Knee: kutter berputar pada arbor horizontal di atas meja yang ditopang knee.`
+      },
+      universal: {
+        tag: `Fleksibilitas Sudut`,
+        title: `Universal Milling Machine`,
+        desc: `Variasi canggih dari mesin Column & Knee di mana meja (table) tidak hanya bergerak lurus 3 sumbu, tetapi juga dapat diatur secara vertikal maupun diputar miring pada sudut tertentu.`,
+        specs: [
+          [`Basis Desain`, `Pengembangan dari Column & Knee`],
+          [`Kemampuan Meja`, `Penyesuaian vertikal + pemutaran sudut meja`],
+          [`Pemasangan Kutter`, `Arbor atau spindel`],
+          [`Keunggulan`, `Mampu memotong profil miring dan alur heliks`]
+        ],
+        noteTitle: `Perbedaan dengan Column & Knee Biasa`,
+        noteBody: `Tambahan kemampuan memiringkan dan menyetel meja secara vertikal inilah yang membuat mesin ini menyandang nama "Universal".`,
+        caption: `Skema Universal Milling: meja dapat disetel miring/vertikal untuk memotong profil bersudut.`
+      },
+      rotary: {
+        tag: `Rotasi Penuh 360°`,
+        title: `Rotary Milling Machine`,
+        desc: `Mesin milling khusus yang memiliki meja berputar 360° penuh secara kontinu. Benda kerja yang dicekam pada meja bundar dapat disayat melingkar tanpa harus berhenti dan menyetel ulang pencekaman.`,
+        specs: [
+          [`Gerakan Meja`, `Rotasi penuh 360° secara kontinu`],
+          [`Pemasangan Kutter`, `Spindel vertikal`],
+          [`Produktivitas`, `Cocok untuk pemesinan melingkar & produksi kontinu`],
+          [`Analogi Sendi`, `Pergelangan tangan yang berputar 360° penuh`]
+        ],
+        noteTitle: `Kapan Disebut Rotary Milling?`,
+        noteBody: `Kuncinya ada pada satu ciri tegas yang ditekankan dosen: apabila meja kerja mampu melakukan rotasi penuh 360°, maka mesin tersebut diklasifikasikan sebagai Rotary Milling Machine.`,
+        caption: `Skema Rotary Milling: meja kerja berputar 360° penuh di bawah kutter spindel.`
+      },
+      plano: {
+        tag: `Konsep Pembeda Klasik`,
+        title: `Plano-Miller (Planer Milling Machine)`,
+        desc: `Secara visual terlihat persis seperti mesin Planer dengan meja panjang yang bergerak bolak-balik. Namun alih-alih memakai pahat titik tunggal, mesin ini memakai kutter multi-gigi yang dipasang pada spindel (menggantikan arbor).`,
+        specs: [
+          [`Tampilan Rangka`, `Menyerupai mesin Planer berukuran besar`],
+          [`Pemasangan Kutter`, `Multi-spindel (menggantikan arbor)`],
+          [`Gerak Potong Utama`, `Putaran kutter milling`],
+          [`Gerak Makan (Feed)`, `Gerakan meja membawa benda kerja`]
+        ],
+        noteTitle: `Mengapa Masuk Kategori Milling, Bukan Planer?`,
+        noteBody: `Pada Planer murni, gerak potong berasal dari benda kerja yang bolak-balik. Pada Plano-Miller, gerak potong tetap berasal dari kutter berputar, sementara gerakan meja hanya berfungsi memberi umpan (feed)!`,
+        caption: `Skema Plano-Miller: meja panjang memberi gerak makan, kutter berputar pada spindel memberi gerak potong.`
+      }
+    };
+
+    // =========================================================================
+    // DATA KUIS INTERAKTIF (5 SOAL GROUNDED TRANSKRIP)
+    // =========================================================================
+    var QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `Dalam wawancara DRDO/ISRO, seorang penguji bertanya: "Pekerjaan apa yang bisa dilakukan mesin Bubut (Lathe), tetapi tidak bisa dilakukan mesin Milling?" Apa jawaban yang paling tepat beserta alasannya?`,
+        options: [
+          `Pembuatan ulir luar, karena milling tidak bisa menyinkronkan putaran.`,
+          `Tidak ada pekerjaan yang tidak bisa dilakukan Milling, karena Lathe hanya 1,5 sumbu sedangkan Milling memiliki kemampuan multi-sumbu lebih tinggi.`,
+          `Pembubutan silinder panjang, karena milling hanya memakai meja datar.`,
+          `Pembuatan lubang bor presisi, karena arbor milling tidak bisa berputar cepat.`
+        ],
+        correct: 1,
+        explanation: `Tepat sekali! Seperti yang ditekankan dosen di kuliah: tidak ada pekerjaan Lathe yang tidak bisa dikerjakan oleh Milling. Mesin bubut adalah mesin 1,5 sumbu (interpolasi linier sangat terbatas), sedangkan Milling memiliki lebih banyak sumbu terkendali sehingga mampu membentuk geometri sederhana hingga sangat kompleks.`
+      },
+      {
+        id: `q2`,
+        prompt: `Secara tampilan luar, Plano-Miller sangat mirip dengan mesin Planer. Mengapa Plano-Miller tetap diklasifikasikan ke dalam kategori mesin Milling?`,
+        options: [
+          `Karena Plano-Miller memakai pahat titik tunggal yang bergerak lebih cepat.`,
+          `Karena Plano-Miller selalu memiliki meja yang berputar 360 derajat penuh.`,
+          `Karena gerak potong utama dihasilkan oleh putaran kutter pada spindel, sementara gerakan benda kerja hanya memberikan gerak makan (feed).`,
+          `Karena Plano-Miller tidak membutuhkan motor penggerak meja.`
+        ],
+        correct: 2,
+        explanation: `Benar! Pada mesin Planer biasa, gerak potong berasal dari gerakan bolak-balik benda kerja dengan pahat titik tunggal. Pada Plano-Miller, pahat titik tunggal diganti kutter milling yang berputar pada spindel sebagai gerak potong utama, sehingga masuk kategori Milling.`
+      },
+      {
+        id: `q3`,
+        prompt: `Anda diminta memproduksi komponen dengan tuntutan kehalusan permukaan (surface finish) tinggi menggunakan kutter karbida yang sangat mahal. Metode manakah yang sebaiknya dipilih?`,
+        options: [
+          `Up Milling, karena ketebalan geram mulai dari nol sehingga beban awal sangat kecil.`,
+          `Down Milling, karena ketebalan geram mulai dari maksimum ke nol sehingga menghindari gesekan (rubbing), menjaga keawetan kutter mahal, dan menghasilkan permukaan halus.`,
+          `Up Milling, karena gaya potongnya menekan benda kerja erat ke meja.`,
+          `Keduanya sama persis terhadap umur kutter mahal dan kehalusan permukaan.`
+        ],
+        correct: 1,
+        explanation: `Brilian! Dosen menegaskan dua aturan emas: jika kutter Anda mahal DAN jika Anda menginginkan surface finish yang bagus, pilihlah Down Milling. Gaya potongnya juga menekan benda kerja ke bawah, bukan mengangkatnya.`
+      },
+      {
+        id: `q4`,
+        prompt: `Dalam perhitungan waktu pemesinan Face Milling, mengapa jarak Overrun penting dan tidak boleh diabaikan saat mengoperasikan mesin?`,
+        options: [
+          `Agar kecepatan spindel (RPM) otomatis meningkat dua kali lipat di ujung benda kerja.`,
+          `Agar saat pemesinan selesai, kutter tidak ditarik mendadak ketika masih bersentuhan dengan benda kerja yang dapat merusak surface finish.`,
+          `Agar ketebalan benda kerja bertambah secara otomatis setelah pemotongan.`,
+          `Agar jumlah gigi kutter (z) tidak mempengaruhi kecepatan pemakanan meja.`
+        ],
+        correct: 1,
+        explanation: `Persis seperti analogi pendaratan pesawat! Jika Anda langsung menarik naik kutter ketika ia masih berkontak dengan benda kerja, permukaan yang sudah halus akan langsung tergores dan rusak (surface finish spoiled). Overrun memastikan kutter bebas kontak terlebih dahulu.`
+      },
+      {
+        id: `q5`,
+        prompt: `Pada soal kuliah Face Milling (L = 160 mm, W = 80 mm, D = 150 mm atau R = 75 mm), berapakah jarak masuk Pythagoras (x) dan panjang lintasan finish (Lc) ketika posisi kutter simetris (offset = 0, tanpa approach/overrun)?`,
+        options: [
+          `x = 11,56 mm dan Lc = 171,56 mm`,
+          `x = 24,01 mm dan Lc = 184,01 mm`,
+          `x = 40,00 mm dan Lc = 200,00 mm`,
+          `x = 75,00 mm dan Lc = 235,00 mm`
+        ],
+        correct: 0,
+        explanation: `Hitungannya sempurna! Setengah lebar W/2 = 40 mm dan jari-jari R = 75 mm. Dengan Pythagoras: akar(75^2 - 40^2) = akar(5625 - 1600) = 63,44 mm. Maka jarak masuk x = 75 - 63,44 = 11,56 mm, sehingga panjang lintasan finish Lc = 160 + 11,56 = 171,56 mm! (Nilai 184 mm muncul ketika ada offset 15 mm).`
+      }
+    ];
+
+    // =========================================================================
+    // HELPER SIMPAN STATE & NAVIGASI
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+    }
+
+    function renderActiveNav(idx) {
+      for (var i = 1; i <= 6; i++) {
+        var btn = document.getElementById('nav-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    function markActiveNav(idx) {
+      appState.activeNav = idx;
+      renderActiveNav(idx);
+      saveAppState();
+    }
+
+    // =========================================================================
+    // LANGKAH 1: MESIN & SUMBU GERAK
+    // =========================================================================
+    function selectMachine(key) {
+      if (!MACHINE_DATA[key]) return;
+      appState.machine = key;
+      renderMachineSection();
+      saveAppState();
+    }
+
+    function renderMachineSection() {
+      var key = appState.machine;
+      var data = MACHINE_DATA[key] || MACHINE_DATA.lathe;
+      var keys = ['lathe', 'fixed', 'knee', 'universal', 'rotary', 'plano'];
+
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('mach-btn-' + keys[i]);
+        if (btn) {
+          if (keys[i] === key) btn.classList.add('is-selected');
+          else btn.classList.remove('is-selected');
+        }
+      }
+
+      var tagEl = document.getElementById('machine-tag');
+      var titleEl = document.getElementById('machine-title');
+      var descEl = document.getElementById('machine-desc');
+      var specsEl = document.getElementById('machine-specs');
+      var noteTitleEl = document.getElementById('machine-note-title');
+      var noteBodyEl = document.getElementById('machine-note-body');
+      var capEl = document.getElementById('machine-svg-caption');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (noteTitleEl) noteTitleEl.textContent = data.noteTitle;
+      if (noteBodyEl) noteBodyEl.textContent = data.noteBody;
+      if (capEl) capEl.textContent = data.caption;
+
+      if (specsEl) {
+        var html = '';
+        for (var j = 0; j < data.specs.length; j++) {
+          html += `<li><span>${data.specs[j][0]}</span><strong>${data.specs[j][1]}</strong></li>`;
+        }
+        specsEl.innerHTML = html;
+      }
+
+      renderMachineSvg(key);
+    }
+
+    function renderMachineSvg(key) {
+      var svg = document.getElementById('machine-svg');
+      if (!svg) return;
+
+      var inner = '';
+      // Background grid subtle
+      inner += `<rect x="0" y="0" width="540" height="310" fill="var(--surface-container-low)"/>`;
+
+      if (key === 'lathe') {
+        inner += `
+          <rect x="40" y="210" width="460" height="34" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="55" y="95" width="75" height="115" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="130" y="118" width="22" height="68" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="152" y="132" width="180" height="40" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <path d="M 168 118 A 28 28 0 0 1 168 186" fill="none" stroke="var(--data-2)" stroke-width="3"/>
+          <polygon points="168,186 161,176 175,176" fill="var(--data-2)"/>
+          <text x="180" y="114" font-size="12" font-weight="700" fill="var(--data-2)">Benda Berputar</text>
+          <polygon points="270,174 282,202 258,202" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="252" y="202" width="36" height="22" fill="var(--on-surface)"/>
+          <line x1="220" y1="265" x2="340" y2="265" stroke="var(--data-1)" stroke-width="3"/>
+          <polygon points="340,265 330,259 330,271" fill="var(--data-1)"/>
+          <polygon points="220,265 230,259 230,271" fill="var(--data-1)"/>
+          <text x="230" y="286" font-size="13" font-weight="700" fill="var(--on-surface)">Pahat Titik Tunggal · 1,5 Sumbu</text>
+        `;
+      } else if (key === 'fixed') {
+        inner += `
+          <rect x="70" y="215" width="400" height="42" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="70" y="60" width="70" height="155" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="140" y="70" width="170" height="36" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="245" y="106" width="34" height="44" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="225" y="150" width="74" height="22" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="185" y="175" width="170" height="40" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="215" y="200" font-size="13" font-weight="700" fill="var(--on-primary-container)">Benda Kerja di Bed</text>
+          <text x="210" y="242" font-size="13" font-weight="700" fill="var(--on-surface)">Bed Tetap (Tanpa Meja Naik-Turun)</text>
+          <text x="320" y="138" font-size="12" font-weight="700" fill="var(--data-2)">Kutter Slot Vertikal</text>
+        `;
+      } else if (key === 'knee') {
+        inner += `
+          <rect x="70" y="245" width="380" height="24" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="70" y="45" width="76" height="200" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="146" y="52" width="210" height="26" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="175" y="70" font-size="12" font-weight="700" fill="var(--on-primary)">Overarm / Base Plate</text>
+          <line x1="146" y1="108" x2="340" y2="108" stroke="var(--on-surface)" stroke-width="8"/>
+          <rect x="330" y="78" width="18" height="44" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="222" y="84" width="36" height="48" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="266" y="102" font-size="12" font-weight="700" fill="var(--data-2)">Arbor + Kutter</text>
+          <rect x="146" y="168" width="210" height="22" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="180" y="136" width="135" height="32" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="198" y="157" font-size="12" font-weight="700" fill="var(--on-primary-container)">Workpiece di Table</text>
+          <polygon points="146,190 280,190 250,245 146,245" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="172" y="224" font-size="13" font-weight="700" fill="var(--on-surface)">Knee (Lutut Penopang)</text>
+        `;
+      } else if (key === 'universal') {
+        inner += `
+          <rect x="70" y="245" width="380" height="24" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="70" y="50" width="76" height="195" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="146" y="56" width="180" height="26" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="235" y="82" width="28" height="36" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="220" y="118" width="58" height="18" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <g transform="rotate(-10 265 180)">
+            <rect x="168" y="172" width="205" height="22" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="200" y="142" width="135" height="30" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="218" y="162" font-size="12" font-weight="700" fill="var(--on-primary-container)">Meja Miring &amp; Vertikal</text>
+          </g>
+          <path d="M 380 150 A 38 38 0 0 1 392 195" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+          <polygon points="392,195 384,185 397,183" fill="var(--data-1)"/>
+          <text x="398" y="176" font-size="12" font-weight="700" fill="var(--data-1)">Sudut Meja Fleksibel</text>
+        `;
+      } else if (key === 'rotary') {
+        inner += `
+          <rect x="90" y="230" width="360" height="34" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <ellipse cx="270" cy="200" rx="140" ry="30" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <ellipse cx="270" cy="182" rx="70" ry="16" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <rect x="242" y="55" width="56" height="70" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="228" y="125" width="84" height="24" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M 150 205 A 120 35 0 0 0 390 205" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-dasharray="6 4"/>
+          <polygon points="390,205 378,200 383,212" fill="var(--data-1)"/>
+          <text x="198" y="252" font-size="13" font-weight="700" fill="var(--on-surface)">Meja Berputar Penuh 360°</text>
+          <text x="322" y="115" font-size="12" font-weight="700" fill="var(--data-2)">Spindel Vertikal</text>
+        `;
+      } else {
+        inner += `
+          <rect x="65" y="218" width="410" height="38" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="105" y="55" width="32" height="163" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="405" y="55" width="32" height="163" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="105" y="65" width="332" height="30" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="180" y="95" width="36" height="44" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="320" y="95" width="36" height="44" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="166" y="139" width="64" height="20" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="306" y="139" width="64" height="20" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="155" y="180" width="230" height="38" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="195" y="204" font-size="12" font-weight="700" fill="var(--on-primary-container)">Meja Bergerak (Feed)</text>
+          <text x="172" y="85" font-size="12" font-weight="700" fill="var(--on-primary)">Rangka Gantry Mirip Planer · Spindel Ganda</text>
+          <text x="155" y="276" font-size="12" font-weight="700" fill="var(--data-2)">Kutter berputar pada spindel (bukan arbor) memberi gerak potong</text>
+        `;
+      }
+
+      svg.innerHTML = inner;
+    }
+
+    // =========================================================================
+    // LANGKAH 2: UP MILLING VS DOWN MILLING
+    // =========================================================================
+    function setMillingMode(mode) {
+      appState.millingMode = mode === 'down' ? 'down' : 'up';
+      renderMillingSection();
+      saveAppState();
+    }
+
+    function setMillingView(view) {
+      appState.millingView = view === 'analogy' ? 'analogy' : 'sim';
+      renderMillingSection();
+      saveAppState();
+    }
+
+    function scrubMillingPhase(val) {
+      animRunning = false;
+      appState.millingPhase = Number(val);
+      updatePlayButtonLabel();
+      renderMillingSvg();
+      saveAppState();
+    }
+
+    function toggleMillingAnim() {
+      animRunning = !animRunning;
+      updatePlayButtonLabel();
+      if (animRunning) startMillingLoop();
+      else if (animTimerId) {
+        cancelAnimationFrame(animTimerId);
+        animTimerId = null;
+      }
+    }
+
+    function updatePlayButtonLabel() {
+      var btn = document.getElementById('mill-play-btn');
+      if (btn) btn.textContent = animRunning ? `Jeda Simulasi` : `Putar Simulasi`;
+    }
+
+    function startMillingLoop() {
+      if (animTimerId) cancelAnimationFrame(animTimerId);
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        animRunning = false;
+        updatePlayButtonLabel();
+        renderMillingSvg();
+        return;
+      }
+      function tick() {
+        if (!animRunning) return;
+        appState.millingPhase = (appState.millingPhase + 0.65) % 100;
+        var slider = document.getElementById('mill-phase-slider');
+        if (slider) slider.value = Math.round(appState.millingPhase);
+        renderMillingSvg();
+        animTimerId = requestAnimationFrame(tick);
+      }
+      animTimerId = requestAnimationFrame(tick);
+    }
+
+    function renderMillingSection() {
+      var isDown = appState.millingMode === 'down';
+      var btnUp = document.getElementById('mill-btn-up');
+      var btnDown = document.getElementById('mill-btn-down');
+      if (btnUp && btnDown) {
+        if (isDown) {
+          btnDown.className = 'button button--secondary is-selected';
+          btnUp.className = 'button button--secondary';
+        } else {
+          btnUp.className = 'button button--secondary is-selected';
+          btnDown.className = 'button button--secondary';
+        }
+      }
+
+      var tabSim = document.getElementById('mill-tab-sim');
+      var tabAna = document.getElementById('mill-tab-analogy');
+      var panelSim = document.getElementById('mill-panel-sim');
+      var panelAna = document.getElementById('mill-panel-analogy');
+      if (tabSim && tabAna && panelSim && panelAna) {
+        var showSim = appState.millingView === 'sim';
+        tabSim.setAttribute('aria-selected', showSim ? 'true' : 'false');
+        tabAna.setAttribute('aria-selected', showSim ? 'false' : 'true');
+        panelSim.style.display = showSim ? 'grid' : 'none';
+        panelAna.style.display = showSim ? 'none' : 'block';
+      }
+
+      var tagEl = document.getElementById('milling-tag');
+      var titleEl = document.getElementById('milling-title');
+      var descEl = document.getElementById('milling-desc');
+      var chipVal = document.getElementById('milling-chip-val');
+      var chipDesc = document.getElementById('milling-chip-desc');
+      var forceVal = document.getElementById('milling-force-val');
+      var forceDesc = document.getElementById('milling-force-desc');
+      var tipEl = document.getElementById('milling-tip-text');
+
+      if (isDown) {
+        if (tagEl) tagEl.textContent = `Mode Aktif: Down Milling (Climb)`;
+        if (titleEl) titleEl.textContent = `Down Milling — Searah Gerak Makan`;
+        if (descEl) descEl.textContent = `Gigi kutter berputar searah dengan arah gerak makan meja. Gigi langsung menggigit dari ketebalan maksimum lalu menipis mulus menuju nol saat keluar dari benda kerja.`;
+        if (chipVal) chipVal.textContent = `Maks → 0`;
+        if (chipDesc) chipDesc.textContent = `Menyayat dari tebal ke tipis tanpa gesekan sia-sia di awal kontak.`;
+        if (forceVal) forceVal.textContent = `Menekan`;
+        if (forceDesc) forceDesc.textContent = `Gaya potong menekan benda kerja mantap ke atas meja mesin.`;
+        if (tipEl) tipEl.textContent = `Pilih DOWN MILLING kapan pun: (1) Anda memakai kutter yang mahal agar tidak cepat aus, dan (2) Anda membutuhkan surface finish paling halus setelah pemesinan!`;
+      } else {
+        if (tagEl) tagEl.textContent = `Mode Aktif: Up Milling (Konvensional)`;
+        if (titleEl) titleEl.textContent = `Up Milling — Berlawanan Arah Gerak Makan`;
+        if (descEl) descEl.textContent = `Gigi kutter berputar melawan arah gerak makan meja. Pada awal masuk, ketebalan geram adalah nol sehingga mata pahat sempat bergesekan (rubbing) sebelum menebal hingga maksimum di titik keluar.`;
+        if (chipVal) chipVal.textContent = `0 → Maks`;
+        if (chipDesc) chipDesc.textContent = `Dimulai dari ketebalan nol (bergesekan dulu) lalu menebal hingga maksimum.`;
+        if (forceVal) forceVal.textContent = `Mengangkat`;
+        if (forceDesc) forceDesc.textContent = `Komponen gaya vertikal menarik benda kerja terangkat dari meja.`;
+        if (tipEl) tipEl.textContent = `Perhatikan bahwa gesekan awal saat ketebalan geram = 0 mempercepat keausan tepi potong kutter dan menghasilkan permukaan yang lebih kasar dibanding Down Milling.`;
+      }
+
+      renderMillingSvg();
+    }
+
+    function renderMillingSvg() {
+      var svg = document.getElementById('milling-svg');
+      if (!svg) return;
+
+      var isDown = appState.millingMode === 'down';
+      var phase = appState.millingPhase / 100; // 0..1
+      var cx = 270;
+      var cy = 128;
+      var R = 82;
+      var topY = 178; // top surface of workpiece uncut
+      var cutY = 210; // finished surface height
+
+      var rotDeg = isDown ? (phase * 60) : (-phase * 60);
+      var teeth = 8;
+
+      var html = `<rect x="0" y="0" width="540" height="310" fill="var(--surface-container-low)"/>`;
+
+      // Workpiece block (uncut right/left depending on mode)
+      if (isDown) {
+        // Feed -> right, or feed <- left while clockwise. Let's have Workpiece feed moving RIGHT, cutter rotating CLOCKWISE (tangent at bottom moves LEFT? Wait: Clockwise bottom moves LEFT! So to be SAME direction at bottom, workpiece must move LEFT, or cutter CCW and workpiece RIGHT!)
+        // Let's make Workpiece Feed ALWAYS to the RIGHT (left-to-right), so:
+        // At bottom of cutter (contact zone), tooth moves RIGHT when cutter rotates COUNTER-CLOCKWISE (CCW)!
+        // Wait: on a clock face, 6 o'clock moves LEFT when going clockwise, and moves RIGHT when going counter-clockwise!
+        // Let's double check! Clockwise: 12->3->6->9->12. At 6 o'clock it moves toward 9 (LEFT).
+        // So if Feed moves RIGHT:
+        //   Down Milling (cutter teeth at bottom move WITH feed = RIGHT): Cutter rotates CCW! Uncut material is on the RIGHT side waiting to meet cutter, OR cutter climbs over uncut shoulder on the RIGHT! Wait: if workpiece feeds LEFT -> RIGHT toward cutter, uncut material is on the LEFT! At bottom moving RIGHT, tooth enters from LEFT (top of uncut shoulder) down to bottom (finished surface on RIGHT)!
+        // Let's check geometry clearly:
+        // Workpiece moves LEFT to RIGHT (Feed -> RIGHT). Uncut material (tall = topY) is on the LEFT (x = 40..270), Finished cut (cutY) is on the RIGHT (x = 270..500)!
+        // Wait: if uncut is on the LEFT and finished is on the RIGHT, at the cut zone:
+        //   If cutter rotates CLOCKWISE (bottom moves LEFT, AGAINST feed -> RIGHT):
+        //     Tooth enters at bottom (finished surface, thickness = 0) and sweeps UPWARD to the LEFT (exits at top of uncut shoulder, thickness = MAX)! That is UP MILLING!
+        //   If cutter rotates COUNTER-CLOCKWISE (bottom moves RIGHT, WITH feed -> RIGHT):
+        //     Tooth enters at top of uncut shoulder on the LEFT (thickness = MAX) and sweeps DOWNWARD to the RIGHT (exits at bottom finished surface, thickness = 0)! That is DOWN MILLING!
+        // Let's verify this! Uncut on LEFT (x=50..265), Finished on RIGHT (x=275..490), Feed arrow -> RIGHT!
+        //   UP MILLING: Cutter Clockwise (bottom moves LEFT, opposing Feed RIGHT). Enters bottom (chip=0) -> Exits top-left (chip=max). Lifting force UP!
+        //   DOWN MILLING: Cutter Counter-Clockwise (bottom moves RIGHT, same direction as Feed RIGHT). Enters top-left (chip=max) -> Exits bottom (chip=0). Pressing force DOWN!
+        // 100% physically accurate!
+      }
+
+      // Draw workpiece: Uncut on left (40..255), curved arc cut from (220,178) to (270,210), finished on right (270..500)
+      html += `<path d="M 45 275 L 45 ${topY} L 222 ${topY} Q 242 204 270 ${cutY} L 495 ${cutY} L 495 275 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>`;
+
+      // Highlighted comma-shaped chip being formed!
+      html += `<path d="M 222 ${topY} Q 242 204 270 ${cutY} Q 246 196 232 ${topY} Z" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+
+      // Cutter wheel + teeth
+      html += `<g transform="translate(${cx}, ${cy}) rotate(${rotDeg})">`;
+      html += `<circle cx="0" cy="0" r="${R - 12}" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/>`;
+      html += `<circle cx="0" cy="0" r="14" fill="var(--primary)"/>`;
+      for (var t = 0; t < teeth; t++) {
+        var ang = (t * 360) / teeth;
+        html += `<g transform="rotate(${ang})">
+          <polygon points="-6,-${R - 12} 4,-${R} 10,-${R - 13}" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        </g>`;
+      }
+      html += `</g>`;
+
+      // Rotation curved arrow on cutter
+      if (isDown) {
+        // CCW arrow
+        html += `<path d="M 218 74 A 72 72 0 0 0 218 182" fill="none" stroke="var(--data-1)" stroke-width="3.5"/>`;
+        html += `<polygon points="218,182 208,172 222,170" fill="var(--data-1)"/>`;
+        html += `<text x="92" y="96" font-size="13" font-weight="800" fill="var(--data-1)">Putar Searah Feed (CCW)</text>`;
+      } else {
+        // CW arrow
+        html += `<path d="M 322 74 A 72 72 0 0 1 322 182" fill="none" stroke="var(--data-1)" stroke-width="3.5"/>`;
+        html += `<polygon points="322,182 318,170 332,172" fill="var(--data-1)"/>`;
+        html += `<text x="334" y="96" font-size="13" font-weight="800" fill="var(--data-1)">Putar Melawan Feed (CW)</text>`;
+      }
+
+      // Feed arrow on workpiece (always -> RIGHT)
+      html += `<line x1="90" y1="248" x2="210" y2="248" stroke="var(--on-surface)" stroke-width="3.5"/>`;
+      html += `<polygon points="210,248 198,241 198,255" fill="var(--on-surface)"/>`;
+      html += `<text x="90" y="238" font-size="13" font-weight="800" fill="var(--on-surface)">Arah Gerak Makan (Feed)</text>`;
+
+      // Chip thickness callout & Force arrow
+      if (isDown) {
+        html += `<line x1="238" y1="165" x2="238" y2="225" stroke="var(--positive)" stroke-width="3.5"/>`;
+        html += `<polygon points="238,225 231,214 245,214" fill="var(--positive)"/>`;
+        html += `<text x="290" y="246" font-size="13" font-weight="800" fill="var(--positive)">Gaya Menekan ke Meja</text>`;
+        html += `<text x="285" y="168" font-size="12" font-weight="700" fill="var(--data-2)">Chip: Maks (Masuk) → 0 (Keluar)</text>`;
+      } else {
+        html += `<line x1="238" y1="215" x2="238" y2="155" stroke="var(--error)" stroke-width="3.5"/>`;
+        html += `<polygon points="238,155 231,166 245,166" fill="var(--error)"/>`;
+        html += `<text x="290" y="246" font-size="13" font-weight="800" fill="var(--error)">Gaya Mengangkat Benda Kerja</text>`;
+        html += `<text x="285" y="168" font-size="12" font-weight="700" fill="var(--data-2)">Chip: 0 (Masuk) → Maks (Keluar)</text>`;
+      }
+
+      // Active moving indicator dot on arc
+      var dotT = isDown ? phase : (1 - phase);
+      var dotX = 222 + dotT * (270 - 222);
+      var dotY = topY + Math.pow(dotT, 0.8) * (cutY - topY);
+      html += `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="6" fill="var(--focus-yellow)" stroke="var(--on-surface)" stroke-width="2"/>`;
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // LANGKAH 3: GEOMETRI FACE MILLING
+    // =========================================================================
+    function setGeoMode(mode) {
+      appState.geoMode = mode === 'offset' ? 'offset' : 'sym';
+      renderGeoSection();
+      saveAppState();
+    }
+
+    function toggleGeoAO() {
+      appState.geoAO = !appState.geoAO;
+      renderGeoSection();
+      saveAppState();
+    }
+
+    function renderGeoSection() {
+      var isOffset = appState.geoMode === 'offset';
+      var hasAO = appState.geoAO;
+
+      var btnSym = document.getElementById('geo-btn-sym');
+      var btnOff = document.getElementById('geo-btn-offset');
+      var btnAO = document.getElementById('geo-btn-ao');
+      if (btnSym && btnOff) {
+        btnSym.className = isOffset ? 'button button--secondary' : 'button button--secondary is-selected';
+        btnOff.className = isOffset ? 'button button--secondary is-selected' : 'button button--secondary';
+      }
+      if (btnAO) {
+        btnAO.className = hasAO ? 'button button--secondary is-selected' : 'button button--secondary';
+        btnAO.textContent = hasAO ? `Approach & Overrun: AKTIF (5 mm)` : `Tambah Approach & Overrun (5 mm)`;
+      }
+
+      var R = 75;
+      var halfW = 40;
+      var e = isOffset ? 15 : 0;
+      var leg = halfW + e; // 40 or 55
+      var adj = Math.sqrt(R * R - leg * leg);
+      var xVal = R - adj;
+      var L = 160;
+      var A = hasAO ? 5 : 0;
+      var O = hasAO ? 5 : 0;
+      var Lc = L + xVal + A + O;
+
+      var tagEl = document.getElementById('geo-tag');
+      var titleEl = document.getElementById('geo-title');
+      var descEl = document.getElementById('geo-desc');
+      var fbox = document.getElementById('geo-formula-box');
+
+      if (tagEl) tagEl.textContent = isOffset ? `Kondisi Asimetris (Offset 15 mm)` : `Kondisi Simetris (Offset 0 mm)`;
+      if (titleEl) titleEl.textContent = `Panjang Lintasan Finish: ${Lc.toFixed(2).replace('.', ',')} mm`;
+      if (descEl) {
+        descEl.textContent = isOffset
+          ? `Karena sumbu kutter digeser 15 mm, tepi terjauh benda kerja berjarak (W/2 + e) = 40 + 15 = 55 mm dari sumbu kutter. Ini memperkecil alas segitiga dan memperbesar jarak wajib x menjadi 24,01 mm.`
+          : `Saat kutter tepat berada di garis tengah benda kerja (e = 0), sisi tegak segitiga Pythagoras hanyalah setengah lebar benda kerja (W/2 = 40 mm), menghasilkan jarak masuk minimum x = 11,56 mm.`;
+      }
+
+      if (fbox) {
+        fbox.innerHTML = `
+          <div class="formula-line"><span>R = D / 2 = 150 / 2 = 75 mm</span></div>
+          <div class="formula-line"><span>Sisi terjauh = W/2 + e = 40 + ${e} = ${leg} mm</span></div>
+          <div class="formula-line"><span>&radic;(R&sup2; &minus; ${leg}&sup2;) = &radic;(5625 &minus; ${leg * leg}) = ${adj.toFixed(2).replace('.', ',')} mm</span></div>
+          <div class="formula-line"><span>x = 75 &minus; ${adj.toFixed(2).replace('.', ',')} = ${xVal.toFixed(2).replace('.', ',')} mm</span></div>
+          <div class="formula-line"><span>L<sub>c</sub> = L + x${hasAO ? ' + A + O' : ''} = 160 + ${xVal.toFixed(2).replace('.', ',')}${hasAO ? ' + 5 + 5' : ''} = ${Lc.toFixed(2).replace('.', ',')} mm</span></div>
+        `;
+      }
+
+      drawTopFaceMillingSvg('geo-svg', { D: 150, L: 160, W: 80, e: e, A: A, O: O, mode: 'finish' });
+    }
+
+    // =========================================================================
+    // SHARED TOP-VIEW FACE MILLING SVG RENDERER (Langkah 3 & Langkah 4)
+    // =========================================================================
+    function drawTopFaceMillingSvg(svgId, p) {
+      var svg = document.getElementById(svgId);
+      if (!svg) return;
+
+      var R = p.D / 2;
+      var halfW = p.W / 2;
+      var leg = halfW + p.e;
+      var invalid = leg > R;
+
+      // Map mm to SVG pixels cleanly inside 560x300
+      var totalSpanX = p.L + p.D + p.A + p.O + 40;
+      var totalSpanY = Math.max(p.D + p.e * 2, p.W + p.e * 2) + 40;
+      var scale = Math.min(460 / totalSpanX, 210 / totalSpanY);
+      scale = Math.max(0.7, Math.min(scale, 2.2));
+
+      var wpX = 240; // workpiece left edge in px
+      var cyCenter = 152; // workpiece centerline Y
+      var wpWpx = p.L * scale;
+      var wpHpx = p.W * scale;
+      var wpY = cyCenter - wpHpx / 2;
+
+      var cutterCy = cyCenter - p.e * scale; // shifted up by offset e
+      var Rpx = R * scale;
+
+      var adj = invalid ? 0 : Math.sqrt(R * R - leg * leg);
+      var xVal = invalid ? R : (R - adj);
+      var cutterCxStart = wpX - (R - xVal) * scale; // position where cutter touches full width at entry
+      var entryEdgePx = wpX - xVal * scale;
+      var approachPx = p.A * scale;
+      var overrunPx = p.O * scale;
+
+      var html = `<rect x="0" y="0" width="560" height="310" fill="var(--surface-container-low)"/>`;
+
+      // Approach & Overrun shaded bands
+      if (p.A > 0) {
+        html += `<rect x="${(wpX - approachPx).toFixed(1)}" y="${wpY.toFixed(1)}" width="${approachPx.toFixed(1)}" height="${wpHpx.toFixed(1)}" fill="var(--warning-container)" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        html += `<text x="${(wpX - approachPx).toFixed(1)}" y="${(wpY - 8).toFixed(1)}" font-size="11" font-weight="700" fill="var(--data-2)">A=${p.A}</text>`;
+      }
+      if (p.O > 0) {
+        html += `<rect x="${(wpX + wpWpx).toFixed(1)}" y="${wpY.toFixed(1)}" width="${overrunPx.toFixed(1)}" height="${wpHpx.toFixed(1)}" fill="var(--warning-container)" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        html += `<text x="${(wpX + wpWpx + 2).toFixed(1)}" y="${(wpY - 8).toFixed(1)}" font-size="11" font-weight="700" fill="var(--data-2)">O=${p.O}</text>`;
+      }
+
+      // Workpiece
+      html += `<rect x="${wpX}" y="${wpY.toFixed(1)}" width="${wpWpx.toFixed(1)}" height="${wpHpx.toFixed(1)}" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>`;
+      html += `<text x="${(wpX + wpWpx / 2).toFixed(1)}" y="${(cyCenter + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary-container)">L=${p.L} × W=${p.W}</text>`;
+
+      // Workpiece centerline
+      html += `<line x1="30" y1="${cyCenter}" x2="530" y2="${cyCenter}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+
+      // Cutter centerline if offset
+      if (p.e > 0) {
+        html += `<line x1="30" y1="${cutterCy.toFixed(1)}" x2="530" y2="${cutterCy.toFixed(1)}" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        html += `<text x="36" y="${(cutterCy - 6).toFixed(1)}" font-size="11" font-weight="700" fill="var(--data-2)">Offset e=${p.e} mm</text>`;
+      }
+
+      // Cutter circle at initial full-engagement position
+      var cxDraw = wpX - adj * scale;
+      html += `<circle cx="${cxDraw.toFixed(1)}" cy="${cutterCy.toFixed(1)}" r="${Rpx.toFixed(1)}" fill="none" stroke="${invalid ? 'var(--error)' : 'var(--primary)'}" stroke-width="3"/>`;
+      html += `<circle cx="${cxDraw.toFixed(1)}" cy="${cutterCy.toFixed(1)}" r="4" fill="var(--primary)"/>`;
+
+      if (p.mode === 'full' && !invalid) {
+        var cxExit = wpX + wpWpx + Rpx;
+        html += `<circle cx="${cxExit.toFixed(1)}" cy="${cutterCy.toFixed(1)}" r="${Rpx.toFixed(1)}" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>`;
+        html += `<text x="${cxExit.toFixed(1)}" y="${(cutterCy - Rpx - 8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">Posisi Keluar Penuh</text>`;
+      }
+
+      // Pythagoras Triangle inside circle (from cutter center to workpiece far bottom corner!)
+      if (!invalid) {
+        var bottomEdgeY = wpY + wpHpx;
+        // Horizontal leg (adj)
+        html += `<line x1="${cxDraw.toFixed(1)}" y1="${cutterCy.toFixed(1)}" x2="${wpX}" y2="${cutterCy.toFixed(1)}" stroke="var(--data-3)" stroke-width="2.5"/>`;
+        // Vertical leg (W/2 + e)
+        html += `<line x1="${wpX}" y1="${cutterCy.toFixed(1)}" x2="${wpX}" y2="${bottomEdgeY.toFixed(1)}" stroke="var(--data-2)" stroke-width="2.5"/>`;
+        // Hypotenuse (R)
+        html += `<line x1="${cxDraw.toFixed(1)}" y1="${cutterCy.toFixed(1)}" x2="${wpX}" y2="${bottomEdgeY.toFixed(1)}" stroke="var(--data-1)" stroke-width="2.5"/>`;
+
+        // Gap x indicator (from cutter center to wpX? Wait: x is R - adj! When cutter center is at wpX - R, cutter edge touches wpX. To reach wpX, center moves R; wait: at cxDraw = wpX - adj, cutter leading edge is at cxDraw + R = wpX + xVal!)
+        // Wait let's clarify the geometry cleanly!
+        // When cutter edge FIRST touches workpiece start edge (x_edge = wpX), the cutter center is at wpX - R!
+        // For the cutter to cover the FULL width W, the cutter center must move forward until cx = wpX - adj (which is distance x = R - adj from wpX - R!).
+        // Then from cx = wpX - adj to the far end (Finish pass = wpX + L - adj, total travel = L + (R - adj) = L + x)!
+        html += `<text x="${(cxDraw - Rpx).toFixed(1)}" y="${(cutterCy - Rpx - 8).toFixed(1)}" font-size="12" font-weight="800" fill="var(--primary)">Kutter D=${p.D} (R=${R})</text>`;
+        html += `<text x="${((cxDraw + wpX) / 2 - 14).toFixed(1)}" y="${(cutterCy - 7).toFixed(1)}" font-size="11" font-weight="700" fill="var(--data-3)">&radic;(R&sup2;&minus;${leg}&sup2;)=${adj.toFixed(1)}</text>`;
+        html += `<text x="${(cxDraw + 4).toFixed(1)}" y="${((cutterCy + bottomEdgeY) / 2 + 12).toFixed(1)}" font-size="11" font-weight="700" fill="var(--data-1)">R=${R}</text>`;
+      } else {
+        html += `<text x="280" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--error)">Sisi terjauh (${leg} mm) &gt; R (${R} mm)! Kutter terlalu kecil.</text>`;
+      }
+
+      // Feed direction arrow at bottom
+      html += `<line x1="120" y1="286" x2="360" y2="286" stroke="var(--on-surface)" stroke-width="2.5"/>`;
+      html += `<polygon points="360,286 349,280 349,292" fill="var(--on-surface)"/>`;
+      html += `<text x="120" y="276" font-size="12" font-weight="700" fill="var(--on-surface)">Arah Pemakanan Meja (Feed)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================================
+    // LANGKAH 4: KALKULATOR WAKTU PEMESINAN (DEDICATED SYNC HANDLERS)
+    // =========================================================================
+    function syncCalcFromSlider(key, val) {
+      var numInput = document.getElementById('num-' + key);
+      if (numInput) numInput.value = val;
+      appState.calc[key] = Number(val);
+      updateCalculator();
+      saveAppState();
+    }
+
+    function syncCalcFromNumber(key, val) {
+      var num = Number(val);
+      if (isNaN(num)) return;
+      var slider = document.getElementById('slider-' + key);
+      if (slider) slider.value = num;
+      appState.calc[key] = num;
+      updateCalculator();
+      saveAppState();
+    }
+
+    function onCalcInputChange(key, val) {
+      appState.calc[key] = val;
+      updateCalculator();
+      saveAppState();
+    }
+
+    function applyCalcPreset(preset) {
+      if (preset === 'sym') {
+        appState.calc = { mode: 'finish', D: 150, L: 160, W: 80, e: 0, A: 0, O: 0, fz: 0.25, z: 10, N: 42.44 };
+      } else if (preset === 'offset') {
+        appState.calc = { mode: 'finish', D: 150, L: 160, W: 80, e: 15, A: 0, O: 0, fz: 0.25, z: 10, N: 42.44 };
+      } else {
+        appState.calc = { mode: 'full', D: 150, L: 160, W: 80, e: 0, A: 5, O: 5, fz: 0.25, z: 10, N: 42.44 };
+      }
+      syncAllCalcInputsFromState();
+      updateCalculator();
+      saveAppState();
+    }
+
+    function syncAllCalcInputsFromState() {
+      var c = appState.calc;
+      var modeEl = document.getElementById('calc-mode');
+      if (modeEl) modeEl.value = c.mode;
+
+      var keys = ['D', 'L', 'W', 'e', 'A', 'O', 'fz', 'z', 'N'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var s = document.getElementById('slider-' + k);
+        var n = document.getElementById('num-' + k);
+        if (s) s.value = c[k];
+        if (n) n.value = c[k];
+      }
+    }
+
+    function updateCalculator() {
+      var c = appState.calc;
+      var D = Math.max(10, Number(c.D) || 150);
+      var L = Math.max(1, Number(c.L) || 160);
+      var W = Math.max(1, Number(c.W) || 80);
+      var e = Math.max(0, Number(c.e) || 0);
+      var A = Math.max(0, Number(c.A) || 0);
+      var O = Math.max(0, Number(c.O) || 0);
+      var fz = Math.max(0.01, Number(c.fz) || 0.25);
+      var z = Math.max(1, Number(c.z) || 10);
+      var N = Math.max(1, Number(c.N) || 42.44);
+
+      var R = D / 2;
+      var halfW = W / 2;
+      var leg = halfW + e;
+      var Vequiv = (Math.PI * D * N) / 1000;
+
+      var hintHalfW = document.getElementById('hint-halfW');
+      if (hintHalfW) hintHalfW.textContent = halfW.toFixed(1).replace('.0', '');
+      var vEqEl = document.getElementById('calc-V-equiv');
+      if (vEqEl) vEqEl.textContent = Vequiv.toFixed(1).replace('.', ',');
+
+      var errBanner = document.getElementById('calc-error-banner');
+      var errMsg = document.getElementById('calc-error-msg');
+      var groupW = document.getElementById('group-W');
+      var groupE = document.getElementById('group-e');
+
+      var fm = fz * z * N;
+      var outTm = document.getElementById('out-Tm');
+      var outTmSec = document.getElementById('out-Tm-sec');
+      var outLc = document.getElementById('out-Lc');
+      var outLcDet = document.getElementById('out-Lc-detail');
+      var outX = document.getElementById('out-x');
+      var outXDet = document.getElementById('out-x-detail');
+      var outFm = document.getElementById('out-fm');
+      var outFmDet = document.getElementById('out-fm-detail');
+      var board = document.getElementById('calc-steps-board');
+
+      if (leg > R) {
+        if (errBanner) errBanner.style.display = 'block';
+        if (errMsg) errMsg.textContent = `Jarak sisi terjauh (W/2 + e = ${leg.toFixed(1)} mm) melebihi jari-jari kutter R (${R.toFixed(1)} mm). Kutter tidak dapat menyapu seluruh lebar benda kerja dalam satu lintasan. Perbesar diameter kutter D atau kurangi lebar/offset.`;
+        if (groupW) groupW.classList.add('has-error');
+        if (groupE) groupE.classList.add('has-error');
+
+        if (outTm) outTm.textContent = `Tidak Valid`;
+        if (outTmSec) outTmSec.textContent = `Periksa ukuran D, W, dan Offset`;
+        if (outLc) outLc.textContent = `—`;
+        if (outX) outX.textContent = `—`;
+        if (board) board.innerHTML = `<p>Perhitungan dihentikan karena syarat geometri R &ge; (W/2 + e) tidak terpenuhi (${R.toFixed(1)} &lt; ${leg.toFixed(1)}).</p>`;
+      } else {
+        if (errBanner) errBanner.style.display = 'none';
+        if (groupW) groupW.classList.remove('has-error');
+        if (groupE) groupE.classList.remove('has-error');
+
+        var adj = Math.sqrt(R * R - leg * leg);
+        var x = R - adj;
+        var Lc = c.mode === 'full' ? (L + D + A + O) : (L + x + A + O);
+        var Tm = Lc / fm;
+        var TmSec = Tm * 60;
+
+        if (outTm) outTm.textContent = `${Tm.toFixed(2).replace('.', ',')} menit`;
+        if (outTmSec) outTmSec.textContent = `Setara ${TmSec.toFixed(1).replace('.', ',')} detik per lintasan`;
+        if (outLc) outLc.textContent = `${Lc.toFixed(2).replace('.', ',')} mm`;
+        if (outLcDet) {
+          outLcDet.textContent = c.mode === 'full'
+            ? `L (${L}) + D (${D}) + A (${A}) + O (${O})`
+            : `L (${L}) + x (${x.toFixed(2).replace('.', ',')}) + A (${A}) + O (${O})`;
+        }
+        if (outX) outX.textContent = `${x.toFixed(2).replace('.', ',')} mm`;
+        if (outXDet) outXDet.textContent = `${R.toFixed(1)} − √(${R.toFixed(1)}² − ${leg.toFixed(1)}²)`;
+        if (outFm) outFm.textContent = `${fm.toFixed(2).replace('.', ',')} mm/mnt`;
+        if (outFmDet) outFmDet.textContent = `${fz} × ${z} × ${N.toFixed(2).replace('.', ',')} RPM`;
+
+        if (board) {
+          var stepLcLine = c.mode === 'full'
+            ? `L<sub>c</sub> = A + L + O + D = ${A} + ${L} + ${O} + ${D} = ${Lc.toFixed(2).replace('.', ',')} mm`
+            : `L<sub>c</sub> = L + x + A + O = ${L} + ${x.toFixed(2).replace('.', ',')} + ${A} + ${O} = ${Lc.toFixed(2).replace('.', ',')} mm`;
+
+          board.innerHTML = `
+            <div class="formula-line">1. R = ${D} / 2 = ${R.toFixed(1).replace('.', ',')} mm ; Sisi terjauh = ${halfW.toFixed(1).replace('.', ',')} + ${e} = ${leg.toFixed(1).replace('.', ',')} mm</div>
+            <div class="formula-line">2. x = ${R.toFixed(1).replace('.', ',')} &minus; &radic;(${R.toFixed(1).replace('.', ',')}&sup2; &minus; ${leg.toFixed(1).replace('.', ',')}&sup2;) = ${x.toFixed(2).replace('.', ',')} mm</div>
+            <div class="formula-line">3. ${stepLcLine}</div>
+            <div class="formula-line">4. f<sub>m</sub> = f<sub>z</sub> &middot; z &middot; N = ${fz} &times; ${z} &times; ${N.toFixed(2).replace('.', ',')} = ${fm.toFixed(2).replace('.', ',')} mm/menit</div>
+            <div class="formula-line">
+              <span>5. T<sub>m</sub> =</span>
+              <span class="frac"><span class="frac-num">${Lc.toFixed(2).replace('.', ',')}</span><span class="frac-den">${fm.toFixed(2).replace('.', ',')}</span></span>
+              <span>= ${Tm.toFixed(2).replace('.', ',')} menit</span>
+            </div>
+          `;
+        }
+      }
+
+      drawTopFaceMillingSvg('calc-svg', { D: D, L: L, W: W, e: e, A: A, O: O, mode: c.mode });
+    }
+
+    // =========================================================================
+    // BAGIAN 5: TAB CATATAN DOSEN & PETA ANALOGI
+    // =========================================================================
+    function setNotesTab(tab) {
+      appState.notesTab = tab === 'analogies' ? 'analogies' : 'tips';
+      renderNotesTab();
+      saveAppState();
+    }
+
+    function renderNotesTab() {
+      var isTips = appState.notesTab === 'tips';
+      var t1 = document.getElementById('notes-tab-tips');
+      var t2 = document.getElementById('notes-tab-analogies');
+      var p1 = document.getElementById('notes-panel-tips');
+      var p2 = document.getElementById('notes-panel-analogies');
+      if (t1 && t2 && p1 && p2) {
+        t1.setAttribute('aria-selected', isTips ? 'true' : 'false');
+        t2.setAttribute('aria-selected', isTips ? 'false' : 'true');
+        p1.style.display = isTips ? 'block' : 'none';
+        p2.style.display = isTips ? 'none' : 'block';
+      }
+    }
+
+    // =========================================================================
+    // BAGIAN 6: KUIS INTERAKTIF MINI
+    // =========================================================================
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik sekali lagi untuk mengulang`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var letters = ['A', 'B', 'C', 'D'];
+      var html = '';
+      var answeredCount = 0;
+      var correctCount = 0;
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var hasAnswered = typeof chosen === 'number';
+        if (hasAnswered) {
+          answeredCount++;
+          if (chosen === q.correct) correctCount++;
+        }
+
+        html += `<div class="quiz-card">`;
+        html += `<h3>Soal ${i + 1}: ${q.prompt}</h3>`;
+        html += `<div class="quiz-options">`;
+
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = 'quiz-opt';
+          if (hasAnswered) {
+            if (j === chosen && j === q.correct) cls += ' is-chosen-correct';
+            else if (j === chosen && j !== q.correct) cls += ' is-chosen-wrong';
+            else if (j === q.correct) cls += ' is-reveal-correct';
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${j})">
+            <span class="quiz-opt-letter">${letters[j]}.</span>
+            <span>${q.options[j]}</span>
+          </button>`;
+        }
+        html += `</div>`;
+
+        if (hasAnswered) {
+          var isRight = chosen === q.correct;
+          html += `<div class="inset ${isRight ? 'inset--positive' : 'inset--error'}">
+            <div class="inset-title">${isRight ? 'Jawaban Anda Benar!' : 'Belum Tepat — Simak Penjelasan Dosen:'}</div>
+            <p>${q.explanation}</p>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      var scoreEl = document.getElementById('quiz-score-val');
+      var descEl = document.getElementById('quiz-score-desc');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (descEl) {
+        if (answeredCount === 0) {
+          descEl.textContent = `Belum ada soal yang dijawab—mulailah dari Soal 1 di bawah.`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          descEl.textContent = `Sudah terjawab ${answeredCount} dari ${QUIZ_QUESTIONS.length} soal. Lanjutkan hingga selesai!`;
+        } else {
+          descEl.textContent = correctCount >= 4
+            ? `Luar biasa! Fondasi Milling Part-2 Anda sudah sangat kuat untuk ujian GATE & wawancara.`
+            : `Bagus sudah mencoba! Tinjau kembali penjelasan dosen pada soal yang masih keliru.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI & RESTORE STATE
+    // =========================================================================
+    function restoreAppState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.activeNav === 'number') appState.activeNav = saved.activeNav;
+      if (saved.machine && MACHINE_DATA[saved.machine]) appState.machine = saved.machine;
+      if (saved.millingMode === 'up' || saved.millingMode === 'down') appState.millingMode = saved.millingMode;
+      if (saved.millingView === 'sim' || saved.millingView === 'analogy') appState.millingView = saved.millingView;
+      if (typeof saved.millingPhase === 'number') appState.millingPhase = saved.millingPhase;
+      if (saved.geoMode === 'sym' || saved.geoMode === 'offset') appState.geoMode = saved.geoMode;
+      if (typeof saved.geoAO === 'boolean') appState.geoAO = saved.geoAO;
+      if (saved.notesTab === 'tips' || saved.notesTab === 'analogies') appState.notesTab = saved.notesTab;
+      if (saved.calc && typeof saved.calc === 'object') {
+        appState.calc = Object.assign({}, appState.calc, saved.calc);
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    function renderAll() {
+      renderActiveNav(appState.activeNav);
+      renderMachineSection();
+      renderMillingSection();
+      renderGeoSection();
+      syncAllCalcInputsFromState();
+      updateCalculator();
+      renderNotesTab();
+      renderQuiz();
+      startMillingLoop();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreAppState(saved);
+        } catch (e) {}
+      }
+      renderAll();
+      if (window.notebookAppApi) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

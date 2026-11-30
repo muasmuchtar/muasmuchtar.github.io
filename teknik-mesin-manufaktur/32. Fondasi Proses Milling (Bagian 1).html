@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Fondasi Proses Milling (Bagian 1) — Kuliah Interaktif Teknik Mesin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fbeae8;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --coolant-tint: #d8eef4;
+      --chip-fill-up: rgba(31, 78, 95, 0.28);
+      --chip-fill-down: rgba(217, 144, 0, 0.32);
+      --positive-bg: #e7f3ec;
+      --warning-bg: #fdf3dc;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .sub-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Navigation Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Callouts & Cards */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric Layout Helpers */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-tile-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .metric-tile-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-tile-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-gold.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-danger-arm {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    select.form-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    select.form-select:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-blue {
+      background: var(--coolant-tint);
+      color: var(--secondary);
+    }
+    .tag-green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-red {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Interactive Stage Containers */
+    .viz-frame {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 240px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .canvas-stage-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    canvas#milling-canvas {
+      display: block;
+      width: 100%;
+      height: 340px;
+    }
+
+    /* Analogy & Phenomenon Cards */
+    .phenom-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .phenom-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .analogy-strip {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+    .analogy-strip strong {
+      color: var(--tertiary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.comp-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.comp-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.comp-table tbody tr:hover td {
+      background: var(--surface-container);
+    }
+    .col-up { color: var(--secondary); font-weight: 600; }
+    .col-down { color: var(--tertiary); font-weight: 600; }
+
+    /* Case Study & Quiz */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+    .feedback-box.is-pass {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-fail {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Reveal */
+    .lecture-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .divider-rule {
+      border: 0;
+      border-top: 1px solid var(--outline-variant);
+      margin: var(--space-md) 0;
+    }
+
+    /* Container queries for internal card layout */
+    @container (min-width: 520px) {
+      .phenom-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .phenom-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .split-panel,
+      .card-grid-2,
+      .case-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card,
+      .aside-box,
+      .phenom-card {
+        padding: var(--space-md);
+      }
+      canvas#milling-canvas {
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD / HERO -->
+    <header class="lecture-section" style="padding-top: 0;">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">KULIAH TEKNIK PRODUKSI · 09</span>
+          <span class="dossier-meta">PROSES MILLING (BAGIAN 1) · FONDASI MEKANIKA PEMOTONGAN</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-badge">PROGRES KUIS: 0 / 5</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Memahami Proses Milling: Logika di Balik Pahat Berputar</h1>
+          <p class="standfirst">
+            Panduan kuliah langkah demi langkah—mulai dari orientasi sumbu pahat, operasi multi-pahat, hingga rahasia fisika di balik pertarungan Up Milling melawan Down Milling.
+          </p>
+          <nav class="chapter-nav" aria-label="Navigasi Bab Kuliah">
+            <a class="chapter-link" href="#bab-1"><span class="index-num">01</span> Orientasi Pahat</a>
+            <a class="chapter-link" href="#bab-2"><span class="index-num">02</span> Straddle &amp; Gang</a>
+            <a class="chapter-link" href="#bab-3"><span class="index-num">03</span> Lab Up vs Down</a>
+            <a class="chapter-link" href="#bab-4"><span class="index-num">04</span> 5 Logika Fisika</a>
+            <a class="chapter-link" href="#bab-5"><span class="index-num">05</span> Studi Kasus &amp; Kuis</a>
+          </nav>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-label">Sapaan &amp; Pesan Dosen</span>
+          <p class="prose" style="font-size: 0.95rem;">
+            Selamat datang di kuliah perdana mengenai <strong>Milling</strong>. Hari ini kita tidak langsung menghafal rumus rumit—kita bangun dulu <em>fondasi intuisi mekanika pembuangan materialnya</em>.
+          </p>
+          <p class="prose" style="font-size: 0.95rem;">
+            Perhatikan baik-baik bagian <strong>Up Milling vs. Down Milling</strong> di Bab 03 dan 04. Dalam ujian teknik mesin, hampir <strong>90% soal teoretis</strong> berasal dari sana, dan mahasiswa sering terjebak karena menghafal tanpa memahami logikanya.
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <!-- BAB 01: KLASIFIKASI PRINSIP PEMBUANGAN MATERIAL -->
+    <section id="bab-1" class="lecture-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 01</span>
+          <span class="dossier-meta">KLASIFIKASI BERDASARKAN ORIENTASI SUMBU &amp; MEKANIKA GERAM</span>
+        </div>
+        <span class="index-num">01 / 05</span>
+      </div>
+
+      <h2 class="section-title">Bagaimana Arah Sumbu Pahat Menentukan Cara Logam Terkelupas</h2>
+      <p class="prose">
+        Jika dilihat secara luas dari sudut pandang <em>mekanika pembuangan material</em>, proses <strong>milling</strong> dibagi menjadi dua prinsip utama—ditambah satu operasi gabungan yang sangat populer di bengkel. Kuncinya hanya satu: <strong>lihat posisi sumbu putar pahat terhadap permukaan benda kerja</strong>.
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="aside-label" style="margin-bottom: 0;">EKSPLORASI INTERAKTIF 01</span>
+            <h3 class="sub-title">Pilih Operasi untuk Mengamati Sumbu Pahat &amp; Aliran Geram</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih Jenis Milling">
+            <button type="button" class="btn btn-tab is-active" id="btn-mode-slab" onclick="selectMillingType('slab')">Peripheral (Slab)</button>
+            <button type="button" class="btn btn-tab" id="btn-mode-face" onclick="selectMillingType('face')">Face Milling</button>
+            <button type="button" class="btn btn-tab" id="btn-mode-end" onclick="selectMillingType('end')">End Milling</button>
+          </div>
+        </div>
+
+        <div class="split-panel">
+          <div class="viz-frame">
+            <svg id="svg-orientation" class="svg-stage" viewBox="0 0 600 320" role="img" aria-label="Diagram orientasi pahat milling">
+              <!-- Rendered dynamically by JS -->
+            </svg>
+            <p class="muted-caption" id="orient-caption" style="margin-top: var(--space-sm);">
+              Sumbu putar pahat sejajar (parallel) dengan permukaan benda kerja.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="tag" id="orient-tag">PRINSIP DASAR 01</span>
+              <h4 class="sub-title" id="orient-title" style="margin-top: var(--space-xs);">Peripheral Milling (Slab Milling)</h4>
+              <p class="prose" id="orient-desc" style="font-size: 0.95rem; margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div class="analogy-strip">
+              <strong>Analogi Dunia Nyata:</strong>
+              <span id="orient-analogy"></span>
+            </div>
+
+            <div class="aside-box" style="padding: var(--space-md);">
+              <span class="aside-label">Catatan Sudut Rake (Axial vs Radial)</span>
+              <p class="prose" id="orient-rake" style="font-size: 0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01A</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Peripheral / Slab Milling</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            Sumbu putar pahat <strong>sejajar</strong> permukaan benda kerja. Gigi-gigi di sepanjang keliling silinder pahat menyayat bidang datar secara melintang.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">01B</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Face Milling</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            Sumbu putar pahat <strong>tegak lurus</strong> permukaan benda kerja. Geram tersayat melingkar dan tersapu <strong>menuju ke arah pusat pahat</strong>, seperti gerakan cangkul di ladang.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">01C</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">End Milling (Hibrida)</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            Gabungan keduanya: gigi sisi samping menyayat layaknya <em>slab milling</em> untuk dinding vertikal, sedangkan gigi ujung muka menyayat layaknya <em>face milling</em> untuk lantai datar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02: STRADDLE MILLING VS GANG MILLING -->
+    <section id="bab-2" class="lecture-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 02</span>
+          <span class="dossier-meta">KLASIFIKASI OPERASI MULTI-PAHAT PADA SATU ARBOR</span>
+        </div>
+        <span class="index-num">02 / 05</span>
+      </div>
+
+      <h2 class="section-title">Memasang Banyak Pahat Sekaligus: Straddle Milling vs. Gang Milling</h2>
+      <p class="prose">
+        Di lantai produksi, kita sering ingin menyelesaikan beberapa bidang sekaligus dalam satu kali jalan agar hemat waktu. Caranya? Memasang lebih dari satu pahat pada satu poros pemegang pahat (<strong>arbor</strong>). Namun, mahasiswa sering tertukar antara istilah <em>Straddle</em> dan <em>Gang Milling</em>. Mari kita bedakan lewat analogi sederhana.
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="aside-label" style="margin-bottom: 0;">SIMULASI MULTI-PAHAT 02</span>
+            <h3 class="sub-title">Amati Susunan Pahat pada Arbor &amp; Bentuk Benda Kerja yang Terbentuk</h3>
+          </div>
+          <div class="btn-row">
+            <span class="tag">KOMPARASI ARBOR</span>
+            <button type="button" class="btn btn-primary" id="btn-multi-animate" onclick="toggleMultiCut()">Simulasikan Penyayatan</button>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <!-- Straddle Panel -->
+          <div class="viz-frame">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="tag tag-blue">STRADDLE MILLING</span>
+              <span class="muted-caption">2 Sisi Sejajar Bersamaan</span>
+            </div>
+            <svg id="svg-straddle" class="svg-stage" viewBox="0 0 420 230" role="img" aria-label="Skema Straddle Milling"></svg>
+            <p class="prose" style="font-size: 0.92rem; margin-top: var(--space-sm);">
+              <strong>Definisi:</strong> Pemesinan berlangsung di <strong>dua tempat berbeda secara bersamaan</strong> dengan memasang <strong>dua pahat</strong> pada satu arbor yang mengapit benda kerja.
+            </p>
+            <div class="analogy-strip" style="margin-top: var(--space-sm);">
+              <strong>Analogi:</strong> Seperti merapikan sisi kiri dan kanan pagar tanaman secara serempak dalam satu kali dorong.
+            </div>
+          </div>
+
+          <!-- Gang Panel -->
+          <div class="viz-frame">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="tag">GANG MILLING</span>
+              <span class="muted-caption">Beragam Tingkat (Steps) Sekaligus</span>
+            </div>
+            <svg id="svg-gang" class="svg-stage" viewBox="0 0 420 230" role="img" aria-label="Skema Gang Milling"></svg>
+            <p class="prose" style="font-size: 0.92rem; margin-top: var(--space-sm);">
+              <strong>Definisi:</strong> Memasang <strong>beberapa pahat dengan ukuran/profil berbeda</strong> pada satu arbor untuk memotong <strong>berbagai tingkat ketinggian (<em>different steps</em>)</strong> secara bersamaan.
+            </p>
+            <div class="analogy-strip" style="margin-top: var(--space-sm);">
+              <strong>Analogi Dosen ("Group vs. Gang"):</strong> Saat situasi kota memanas dan pemerintah melarang 3 orang berjalan berkerumun bersama, kelompok yang bergerak serempak itulah yang disebut <em>gang</em>—banyak anggota berbeda yang bekerja berbarengan dalam satu barisan!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03: LABORATORIUM INTERAKTIF UP VS DOWN MILLING -->
+    <section id="bab-3" class="lecture-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 03 · INTI KULIAH</span>
+          <span class="dossier-meta">LABORATORIUM VIRTUAL: UP MILLING VS. DOWN MILLING</span>
+        </div>
+        <span class="index-num">03 / 05</span>
+      </div>
+
+      <h2 class="section-title">Pertarungan Utama: Up Milling (Conventional) vs. Down Milling (Climb)</h2>
+      <p class="prose">
+        Bagian inilah yang menyumbang sekitar <strong>90% pertanyaan konsep</strong> di berbagai ujian Teknik Mesin. Perbedaan arah putaran pahat terhadap arah makan (<em>feed</em>) benda kerja mengubah segalanya: mulai dari ketebalan geram, arah gaya potong, getaran (<em>chatter</em>), keausan pahat, hingga kehalusan permukaan akhir.
+      </p>
+      <p class="prose">
+        Gunakan simulator di bawah ini untuk memperlambat gerak gigi pahat, membandingkan keduanya secara langsung, serta menguji pengaruh <strong>cairan pendingin (cutting fluid)</strong> dan <strong>celah ulir meja (backlash)</strong>.
+      </p>
+
+      <div class="figure-card">
+        <!-- Simulation Controls -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div class="btn-row" style="justify-content: space-between;">
+            <div class="btn-row" role="group" aria-label="Mode Simulasi Milling">
+              <button type="button" class="btn btn-tab is-active" id="sim-mode-up" onclick="setSimMode('up')">Up Milling (Conventional)</button>
+              <button type="button" class="btn btn-tab" id="sim-mode-down" onclick="setSimMode('down')">Down Milling (Climb)</button>
+              <button type="button" class="btn btn-gold" id="sim-mode-split" onclick="setSimMode('split')">Bandingkan Keduanya</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-sim-play" onclick="toggleSimPlay()">Jeda Animasi</button>
+              <button type="button" class="btn" id="btn-sim-step" onclick="stepSimTooth()">Geser +10°</button>
+            </div>
+          </div>
+
+          <div class="card-grid" style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded);">
+            <div class="control-group">
+              <label class="control-label" for="slider-vc">
+                <span>Kecepatan Potong (Vc)</span>
+                <span class="control-val" id="val-vc">45 m/mnt</span>
+              </label>
+              <input type="range" id="slider-vc" min="20" max="80" step="5" value="45" oninput="updateVcSlider(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-vf">
+                <span>Kecepatan Makan / Feed (Vf)</span>
+                <span class="control-val" id="val-vf">6.0 m/mnt</span>
+              </label>
+              <input type="range" id="slider-vf" min="2" max="15" step="1" value="6" oninput="updateVfSlider(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-angle">
+                <span>Inspeksi Sudut Gigi (θ)</span>
+                <span class="control-val" id="val-angle">Otomatis</span>
+              </label>
+              <input type="range" id="slider-angle" min="0" max="60" step="2" value="30" oninput="scrubToothAngle(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="select-coolant">Cairan Pendingin (Cutting Fluid)</label>
+              <select id="select-coolant" class="form-select" onchange="updateEnvOptions()">
+                <option value="on">Aktif (Menyapu Geram)</option>
+                <option value="off">Mati (Kering)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="select-backlash">Kondisi Ulir Meja (Backlash)</label>
+              <select id="select-backlash" class="form-select" onchange="updateEnvOptions()">
+                <option value="modern">Ball Screw (Tanpa Backlash)</option>
+                <option value="old">Ulir Longgar (Ada Backlash)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Canvas Simulation -->
+        <div class="canvas-stage-wrap">
+          <canvas id="milling-canvas"></canvas>
+        </div>
+
+        <!-- Real-time Status & Warning Strip -->
+        <div id="sim-alert-banner" class="feedback-box" style="margin-top: var(--space-md);">
+          <!-- Updated by JS -->
+        </div>
+
+        <!-- Real-time Metrics Strip -->
+        <div class="metric-strip" style="margin-top: var(--space-md);">
+          <div class="metric-tile">
+            <span class="metric-tile-label">Kecepatan Relatif (V_rel)</span>
+            <div class="metric-tile-val" id="metric-vrel">51.0 m/mnt</div>
+            <div class="metric-tile-note" id="metric-vrel-note">Vc + Vf (Lebih Besar)</div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile-label">Ketebalan Geram (Awal → Akhir)</span>
+            <div class="metric-tile-val" id="metric-chip">0 → Maksimum</div>
+            <div class="metric-tile-note" id="metric-chip-note">Diawali fase menggesek (rubbing)</div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile-label">Arah Gaya Vertikal (Fy)</span>
+            <div class="metric-tile-val" id="metric-force">Ke Atas (Menarik)</div>
+            <div class="metric-tile-note" id="metric-force-note">Cenderung mengangkat benda kerja</div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-tile-label">Prediksi Surface Finish</span>
+            <div class="metric-tile-val" id="metric-finish">Lebih Kasar</div>
+            <div class="metric-tile-note" id="metric-finish-note">Gigi menggesek permukaan jadi</div>
+          </div>
+        </div>
+
+        <!-- Synchronized Chip Thickness Curve (SVG) -->
+        <div style="margin-top: var(--space-lg); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <h4 class="sub-title">Profil Ketebalan Geram Tak Terpotong (<em>Uncut Chip Thickness</em>) Sepanjang Busur Kontak</h4>
+              <p class="muted-caption">Perhatikan perbedaan titik awal kontak gigi (θ = 0°) hingga gigi terlepas (θ = 60°).</p>
+            </div>
+            <span class="muted-caption" id="chip-phase-readout">Posisi Aktif: —</span>
+          </div>
+          <svg id="svg-chip-chart" class="svg-stage" viewBox="0 0 760 210" style="min-height: 190px;" role="img" aria-label="Grafik ketebalan geram Up Milling vs Down Milling"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04: 5 FENOMENA FISIKA & LOGIKA MENDALAM -->
+    <section id="bab-4" class="lecture-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 04</span>
+          <span class="dossier-meta">MEMBEDAH LOGIKA FISIKA &amp; ANALOGI KEHIDUPAN NYATA</span>
+        </div>
+        <span class="index-num">04 / 05</span>
+      </div>
+
+      <h2 class="section-title">Jangan Menghafal! Ini 5 Logika Fisika di Balik Up vs. Down Milling</h2>
+      <p class="prose">
+        Di kelas, dosen menekankan satu prinsip emas: <em>"Setiap jawaban harus punya logika, supaya Anda tidak akan pernah lupa seumur hidup."</em> Mari kita bedah lima fenomena yang paling sering membuat mahasiswa terkecoh.
+      </p>
+
+      <div class="card-grid">
+        <!-- 1. Kecepatan Relatif -->
+        <article class="phenom-card">
+          <div class="phenom-header">
+            <span class="index-num">01</span>
+            <h3 class="sub-title">Kecepatan Relatif &amp; Arah Gerak</h3>
+          </div>
+          <p class="prose" style="font-size: 0.94rem;">
+            Pada <strong>Up Milling</strong>, arah gerak gigi menyayat <strong>berlawanan</strong> dengan arah makan (<em>feed</em>) benda kerja, sehingga kecepatan relatifnya saling menjumlah (<strong>lebih besar</strong>). Pada <strong>Down Milling</strong>, keduanya bergerak <strong>searah</strong> sehingga kecepatan relatifnya <strong>lebih kecil</strong>.
+          </p>
+          <div class="analogy-strip">
+            <strong>Analogi Eskalator:</strong> Berjalan melawan arah eskalator membuat laju relatif terhadap anak tangga terasa jauh lebih cepat dibandingkan berjalan searah laju eskalator.
+          </div>
+        </article>
+
+        <!-- 2. Chip Thickness, Rubbing, Chatter, & Shock Load -->
+        <article class="phenom-card">
+          <div class="phenom-header">
+            <span class="index-num">02</span>
+            <h3 class="sub-title">Ketebalan Geram: Rubbing vs. Shock Load</h3>
+          </div>
+          <p class="prose" style="font-size: 0.94rem;">
+            Pada <strong>Up Milling</strong>, ketebalan geram berawal dari <strong>nol (0)</strong> menuju <strong>maksimum</strong>. Karena ketebalan awal nol, mata potong tidak langsung menancap—ia <strong>tergelincir dan menggesek (<em>rubbing</em>)</strong> dulu! Gesekan awal ini memicu keausan pahat dan <strong>getaran (<em>chatter</em>)</strong> saat transisi dari menggesek ke memotong.
+          </p>
+          <p class="prose" style="font-size: 0.94rem;">
+            Sebaliknya pada <strong>Down Milling</strong>, ketebalan geram berawal dari <strong>maksimum</strong> ke <strong>nol</strong>. Gigi langsung menggigit ketebalan penuh sejak awal, menimbulkan <strong>beban kejut (<em>shock load</em>)</strong> tinggi—berisiko merusak pahat jika kulit benda kerja kasar atau berkerak.
+          </p>
+          <div class="analogy-strip">
+            <strong>Analogi Pisau &amp; Es:</strong> Menggores balok es dari ketebalan nol membuat pisau terpeleset licin dulu (<em>rubbing</em>); menancapkan pisau langsung dalam menimbulkan hentakan kejut (<em>shock</em>).
+          </div>
+        </article>
+
+        <!-- 3. Arah Gaya Potong & Pencekaman -->
+        <article class="phenom-card">
+          <div class="phenom-header">
+            <span class="index-num">03</span>
+            <h3 class="sub-title">Arah Gaya Potong &amp; Kestabilan Ragum</h3>
+          </div>
+          <p class="prose" style="font-size: 0.94rem;">
+            Pada <strong>Up Milling</strong>, gigi bergerak naik dari bawah ke atas, sehingga gaya potong mengarah <strong>ke atas</strong> dan cenderung <strong>mengangkat benda kerja</strong> lepas dari meja. Penjepitan (<em>clamping</em>) harus ekstra kuat!
+          </p>
+          <p class="prose" style="font-size: 0.94rem;">
+            Pada <strong>Down Milling</strong>, gigi menyayat turun dari atas ke bawah, sehingga gaya potong mengarah <strong>ke bawah</strong>—membantu <strong>menekan benda kerja</strong> agar duduk stabil di atas meja mesin.
+          </p>
+          <div class="analogy-strip">
+            <strong>Analogi Paku:</strong> <em>Up Milling</em> seperti mencongkel papan ke atas (butuh pegangan ekstra kuat), sedangkan <em>Down Milling</em> seperti menekan papan rapat-rapat ke meja kerja.
+          </div>
+        </article>
+
+        <!-- 4. Jebakan Surface Finish & Cutting Fluid -->
+        <article class="phenom-card">
+          <div class="phenom-header">
+            <span class="index-num">04</span>
+            <h3 class="sub-title">Jebakan Klasik: Surface Finish &amp; Cutting Fluid</h3>
+          </div>
+          <p class="prose" style="font-size: 0.94rem;">
+            Mayoritas mahasiswa sering keliru mengira <em>Up Milling</em> menghasilkan permukaan lebih halus karena geram panas tidak jatuh ke permukaan jadi. <strong>Faktanya terbalik!</strong>
+          </p>
+          <p class="prose" style="font-size: 0.94rem;">
+            Pada <strong>Up Milling</strong>, setiap gigi di awal kontak menggesek <strong>bagian permukaan yang baru saja diselesaikan</strong> (<em>rubbing the finished part</em>), meninggalkan bekas goresan dan panas. Pada <strong>Down Milling</strong>, gigi meninggalkan permukaan jadi dengan ketebalan nol tanpa <em>rubbing</em>, sementara geram panasnya langsung <strong>disapu bersih oleh cairan pendingin (<em>cutting fluid</em>)</strong>. Hasilnya: <strong>Down Milling memiliki surface finish yang lebih baik!</strong>
+          </p>
+          <div class="analogy-strip">
+            <strong>Analogi Menyapu Lantai:</strong> <em>Cutting fluid</em> bertindak seperti semprotan air yang langsung membilas serpihan geram sebelum sempat mengotori permukaan akhir.
+          </div>
+        </article>
+      </div>
+
+      <!-- 5. Backlash (Full Width Featured Card) -->
+      <article class="phenom-card">
+        <div class="phenom-header">
+          <span class="index-num">05</span>
+          <h3 class="sub-title">Fenomena Backlash: Mengapa Mesin Lama Takut pada Down Milling?</h3>
+        </div>
+        <div class="phenom-split">
+          <div>
+            <p class="prose" style="font-size: 0.95rem;">
+              <strong>Apa itu Backlash?</strong> Pada mekanisme penggerak meja mesin konvensional, selalu ada sedikit celah bebas atau kelonggaran antara <strong>ulir jantan (poros sekrup) dan ulir betina (mur meja)</strong>. Celah kecil inilah yang disebut <em>backlash</em>.
+            </p>
+            <p class="prose" style="font-size: 0.95rem;">
+              Pada <strong>Up Milling</strong>, gaya potong selalu <strong>melawan</strong> gerak meja, sehingga sisi ulir jantan dan betina terus saling menekan rapat ke satu arah—celah <em>backlash</em> tidak pernah menimbulkan lonjakan. Sebaliknya pada <strong>Down Milling</strong>, karena gaya potong <strong>searah</strong> laju meja, gigi pahat dapat tiba-tiba <strong>menarik meja melompati celah backlash</strong>, merusak akurasi dimensi bahkan mematahkan gigi pahat (kecuali mesin dilengkapi eliminator backlash atau <em>ball screw</em> presisi).
+            </p>
+          </div>
+          <div class="viz-frame" style="display: flex; flex-direction: column; justify-content: center;">
+            <svg id="svg-backlash" class="svg-stage" viewBox="0 0 420 175" style="min-height: 165px;" role="img" aria-label="Ilustrasi celah ulir backlash"></svg>
+            <p class="muted-caption" style="margin-top: var(--space-xs);">
+              Celah antara ulir jantan &amp; betina dapat membuat meja tersentak maju pada Down Milling.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Side-by-side Summary Table -->
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Parameter Mekanika</th>
+              <th>Up Milling (Conventional)</th>
+              <th>Down Milling (Climb)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Arah Putar Gigi vs. Feed</strong></td>
+              <td class="col-up">Berlawanan arah</td>
+              <td class="col-down">Searah</td>
+            </tr>
+            <tr>
+              <td><strong>Kecepatan Relatif (V_rel)</strong></td>
+              <td>Lebih besar (<em>Vc + Vf</em>)</td>
+              <td>Lebih kecil (<em>Vc − Vf</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>Ketebalan Geram (Chip Thickness)</strong></td>
+              <td class="col-up">Nol (0) di awal → Maksimum di akhir</td>
+              <td class="col-down">Maksimum di awal → Nol (0) di akhir</td>
+            </tr>
+            <tr>
+              <td><strong>Beban Awal &amp; Keausan Pahat</strong></td>
+              <td>Terjadi <em>rubbing</em> (menggesek) &amp; keausan gesek di awal kontak</td>
+              <td>Terjadi <em>shock load</em> (beban kejut) saat menghantam tebal maksimum</td>
+            </tr>
+            <tr>
+              <td><strong>Arah Gaya Vertikal (Stabilitas)</strong></td>
+              <td class="col-up">Ke atas — menarik/mengangkat benda kerja (butuh pencekaman kuat)</td>
+              <td class="col-down">Ke bawah — menekan benda kerja ke meja (lebih stabil)</td>
+            </tr>
+            <tr>
+              <td><strong>Getaran (Chatter)</strong></td>
+              <td>Rentan getar akibat transisi <em>rubbing</em> ke penyayatan &amp; gaya angkat</td>
+              <td>Lebih tenang jika bebas <em>backlash</em>, namun peka kerak keras</td>
+            </tr>
+            <tr>
+              <td><strong>Kualitas Permukaan (Surface Finish)</strong></td>
+              <td>Lebih kasar (gigi menggesek bagian permukaan jadi)</td>
+              <td class="col-down">Lebih halus (<em>cutting fluid</em> membilas geram &amp; tanpa <em>rubbing</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>Sensitivitas Backlash (Celah Ulir)</strong></td>
+              <td class="col-up">Aman — gaya potong menahan ulir tetap rapat di satu sisi</td>
+              <td>Berisiko meja tersentak maju jika ada celah <em>backlash</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAB 05: STUDI KASUS & LATIHAN INTERAKTIF -->
+    <section id="bab-5" class="lecture-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAGIAN 05</span>
+          <span class="dossier-meta">STUDI KASUS BENGKEL &amp; KUIS PEMAHAMAN KONSEP</span>
+        </div>
+        <span class="index-num">05 / 05</span>
+      </div>
+
+      <h2 class="section-title">Uji Intuisi Anda: Studi Kasus Lapangan &amp; Kuis Jebakan Ujian</h2>
+      <p class="prose">
+        Sekarang mari kita uji apakah logika fisika di atas sudah benar-benar menancap. Mulailah dengan dua skenario keputusan di bengkel, lalu selesaikan lima soal jebakan ujian yang sering membuat mayoritas mahasiswa salah langkah.
+      </p>
+
+      <!-- Studi Kasus -->
+      <div class="case-grid">
+        <div class="figure-card">
+          <span class="tag">STUDI KASUS 01 · MESIN KONVENSIONAL TUA</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Baja Cor Berkerak pada Mesin dengan Backlash</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            Anda harus meratakan balok baja hasil pengecoran yang permukaannya masih keras dan tidak rata. Mesin frais yang tersedia adalah mesin konvensional lama yang memiliki <strong>backlash</strong> pada ulir mejanya. Strategi apa yang paling aman?
+          </p>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="case1-method">Pilih Metode Penyayatan</label>
+              <select id="case1-method" class="form-select">
+                <option value="">— Pilih metode —</option>
+                <option value="up">Up Milling (Conventional Milling)</option>
+                <option value="down">Down Milling (Climb Milling)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="case1-clamp">Kebutuhan Pencekaman (Fixture)</label>
+              <select id="case1-clamp" class="form-select">
+                <option value="">— Pilih tipe pencekaman —</option>
+                <option value="strong">Pencekaman ekstra kuat menahan gaya angkat</option>
+                <option value="light">Pencekaman ringan sudah cukup</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="evaluateCase(1)">Evaluasi Keputusan Kasus 01</button>
+            <div id="case1-feedback" class="feedback-box" style="display: none;"></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-blue">STUDI KASUS 02 · FINISHING PRESISI CNC</span>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Mengejar Surface Finish Terbaik Tanpa Backlash</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+            Mesin CNC modern di bengkel memakai <em>ball screw</em> presisi tinggi (bebas <em>backlash</em>) dan dilengkapi semprotan cairan pendingin bertekanan. Anda diminta melakukan penyayatan akhir agar <strong>surface finish paling halus</strong> dan benda kerja tertekan stabil ke meja.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="case2-method">Pilih Metode Penyayatan</label>
+              <select id="case2-method" class="form-select">
+                <option value="">— Pilih metode —</option>
+                <option value="up">Up Milling (Conventional Milling)</option>
+                <option value="down">Down Milling (Climb Milling)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="case2-fluid">Peran Cairan Pendingin (Cutting Fluid)</label>
+              <select id="case2-fluid" class="form-select">
+                <option value="">— Pilih peran utama —</option>
+                <option value="flush">Wajib aktif untuk menyapu geram panas dari permukaan jadi</option>
+                <option value="ignore">Tidak berpengaruh pada pembuangan geram</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="evaluateCase(2)">Evaluasi Keputusan Kasus 02</button>
+            <div id="case2-feedback" class="feedback-box" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Quiz -->
+      <div class="figure-card">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <span class="aside-label" style="margin-bottom: 0;">KUIS PEMAHAMAN KONSEP (5 SOAL)</span>
+            <h3 class="sub-title">Uji Logika Mekanika Milling</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+            <span class="index-num" id="quiz-score-text">SKOR: 0 / 5 TERJAWAB BENAR</span>
+            <button type="button" class="btn" id="btn-reset-quiz" onclick="handleQuizReset(this)">Reset Kuis</button>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom: var(--space-lg);">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER MATERI -->
+    <footer class="aside-box" style="margin-top: var(--space-md);">
+      <span class="aside-label">Catatan Sumber &amp; Cakupan Materi</span>
+      <p class="prose" style="font-size: 0.9rem; max-width: none;">
+        Seluruh konsep, klasifikasi operasi, analogi mekanika, dan logika perbandingan pada modul pembelajaran interaktif ini disusun secara ketat berdasarkan transkrip kuliah <strong>Production Technology 09 | Milling Part 1 | Mechanical Engineering | GATE 2024 Series</strong>. Gunakan simulator di Bab 03 berulang kali hingga Anda dapat memvisualisasikan bentuk geram dan arah vektor gaya secara otomatis di kepala Anda.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE
+    ============================================================ */
+    let appState = {
+      orientMode: 'slab',
+      multiCutActive: false,
+      simMode: 'up',
+      vc: 45,
+      vf: 6,
+      coolant: 'on',
+      backlash: 'modern',
+      quizAnswers: {},
+      casesEvaluated: {}
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ============================================================
+       BAB 01: ORIENTASI PAHAT (PERIPHERAL / FACE / END)
+    ============================================================ */
+    const ORIENT_DATA = {
+      slab: {
+        tag: `PRINSIP DASAR 01`,
+        title: `Peripheral Milling (Slab Milling)`,
+        caption: `Sumbu putar pahat sejajar (parallel) dengan permukaan benda kerja.`,
+        desc: `Pada Peripheral atau Slab Milling, sumbu rotasi pahat diposisikan sejajar dengan permukaan atas benda kerja. Seluruh penyayatan dilakukan oleh gigi-gigi pada keliling luar (circumference) silinder pahat.`,
+        analogy: `Bayangkan mesin penggilas atau gergaji drum yang berputar mendatar di atas balok kayu—gigi di bagian tepi luarnya mengikis permukaan papan lapisan demi lapisan.`,
+        rake: `Pahat milling memiliki dua sudut rake: axial rake angle dan radial rake angle. Karena pemotongan terjadi di arah keliling dan geram terkelupas oleh gigi silinder, profil radial dan heliks gigi sangat menentukan kelancaran pembuangan geram.`
+      },
+      face: {
+        tag: `PRINSIP DASAR 02`,
+        title: `Face Milling`,
+        caption: `Sumbu putar pahat tegak lurus (perpendicular) terhadap permukaan benda kerja.`,
+        desc: `Pada Face Milling, sumbu rotasi pahat berdiri tegak lurus terhadap permukaan yang disayat. Gerakan pemotongan berlangsung melingkar (circumferential), dan permukaan datar dihasilkan oleh ujung muka pahat.`,
+        analogy: `Seperti gerakan mengayunkan cangkul di ladang! Ketika pahat berputar di atas benda kerja, serpihan geram tersapu dan terdorong bergerak menuju ke arah pusat (center) pahat.`,
+        rake: `Karena dalam Face Milling geram mengalir menuju arah pusat pahat saat pemotongan melingkar berlangsung, pemilihan kombinasi axial rake dan radial rake angle berperan penting mengarahkan aliran geram agar tidak tersumbat.`
+      },
+      end: {
+        tag: `KOMBINASI HIBRIDA`,
+        title: `End Milling (Slab + Face Sekaligus)`,
+        caption: `Sumbu tegak lurus permukaan dasar, memotong dengan sisi keliling sekaligus ujung muka.`,
+        desc: `End Milling menggabungkan sebagian karakteristik Slab Milling dan sebagian karakteristik Face Milling dalam satu pahat. Pahat bergerak melintasi benda kerja untuk membentuk dinding tegak, alur, atau kantong.`,
+        analogy: `Bayangkan pisau serbaguna yang sisi sampingnya meratakan dinding tebing (seperti slab milling) sambil ujung bawahnya meratakan lantai dasar lembah secara bersamaan (seperti face milling).`,
+        rake: `Gigi pada sisi keliling bekerja layaknya peripheral/slab milling untuk membentuk dinding vertikal, sedangkan gigi pada ujung bawah bekerja layaknya face milling untuk meratakan lantai dasar.`
+      }
+    };
+
+    function selectMillingType(mode) {
+      appState.orientMode = mode;
+      ['slab', 'face', 'end'].forEach(function(m) {
+        const btn = document.getElementById(`btn-mode-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+      renderOrientationSection();
+      saveState();
+    }
+
+    function renderOrientationSection() {
+      const data = ORIENT_DATA[appState.orientMode] || ORIENT_DATA.slab;
+      const tagEl = document.getElementById('orient-tag');
+      const titleEl = document.getElementById('orient-title');
+      const descEl = document.getElementById('orient-desc');
+      const analogyEl = document.getElementById('orient-analogy');
+      const rakeEl = document.getElementById('orient-rake');
+      const captionEl = document.getElementById('orient-caption');
+      const svg = document.getElementById('svg-orientation');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (analogyEl) analogyEl.textContent = data.analogy;
+      if (rakeEl) rakeEl.textContent = data.rake;
+      if (captionEl) captionEl.textContent = data.caption;
+      if (!svg) return;
+
+      let markup = `
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+          </marker>
+          <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"/>
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+          </marker>
+        </defs>
+      `;
+
+      if (appState.orientMode === 'slab') {
+        markup += `
+          <!-- Workpiece -->
+          <polygon points="80,210 470,210 520,175 130,175" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="80" y="210" width="390" height="65" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="470,210 520,175 520,240 470,275" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Machined step -->
+          <polygon points="80,192 285,192 335,157 130,157" fill="var(--coolant-tint)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <!-- Slab Cutter (horizontal axis) -->
+          <ellipse cx="325" cy="135" rx="46" ry="52" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <ellipse cx="265" cy="135" rx="46" ry="52" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <line x1="265" y1="83" x2="325" y2="83" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="265" y1="187" x2="325" y2="187" stroke="var(--secondary)" stroke-width="2"/>
+          <!-- Teeth marks -->
+          <path d="M222,120 L236,115 M220,145 L235,148 M235,170 L248,166 M265,187 L270,174 M295,180 L295,168" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <!-- Horizontal Axis of Rotation -->
+          <line x1="175" y1="135" x2="425" y2="135" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="7 4"/>
+          <text x="432" y="139" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">SUMBU PUTAR SEJAJAR</text>
+          <!-- Feed Arrow -->
+          <line x1="120" y1="295" x2="255" y2="295" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+          <text x="120" y="312" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ARAH FEED BENDA KERJA</text>
+          <!-- Rotation Arrow -->
+          <path d="M 245 70 A 35 35 0 0 1 295 70" fill="none" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#arrow-gold)"/>
+          <text x="235" y="55" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">GIGI KELILING MENYAYAT</text>
+        `;
+      } else if (appState.orientMode === 'face') {
+        markup += `
+          <!-- Workpiece -->
+          <polygon points="85,195 465,195 515,160 135,160" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="85" y="195" width="380" height="72" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="465,195 515,160 515,232 465,267" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Machined path -->
+          <polygon points="105,195 315,195 355,167 145,167" fill="var(--coolant-tint)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <!-- Face Milling Cutter (vertical axis) -->
+          <rect x="275" y="38" width="42" height="58" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <ellipse cx="296" cy="148" rx="68" ry="20" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <path d="M228,118 L228,148 A68,20 0 0 0 364,148 L364,118" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <ellipse cx="296" cy="118" rx="68" ry="20" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <!-- Vertical Axis -->
+          <line x1="296" y1="20" x2="296" y2="215" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="7 4"/>
+          <text x="372" y="54" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">SUMBU PUTAR TEGAK LURUS</text>
+          <!-- Chips moving toward center (shovel/cangkul analogy) -->
+          <path d="M 244 166 Q 268 158 290 156" fill="none" stroke="var(--data-2)" stroke-width="2.2" marker-end="url(#arrow-gold)"/>
+          <path d="M 348 166 Q 324 158 303 156" fill="none" stroke="var(--data-2)" stroke-width="2.2" marker-end="url(#arrow-gold)"/>
+          <text x="372" y="146" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">GERAM TERSAPU KE PUSAT</text>
+          <text x="372" y="160" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">(Seperti ayunan cangkul)</text>
+          <!-- Feed -->
+          <line x1="115" y1="295" x2="255" y2="295" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+          <text x="115" y="312" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ARAH FEED BENDA KERJA</text>
+        `;
+      } else {
+        markup += `
+          <!-- Workpiece with pocket/step -->
+          <rect x="95" y="165" width="380" height="105" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="95,165 475,165 515,135 135,135" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <polygon points="475,165 515,135 515,240 475,270" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Pocket Cutout -->
+          <rect x="175" y="165" width="145" height="46" fill="var(--coolant-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <line x1="175" y1="211" x2="320" y2="211" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <!-- End Mill Cutter -->
+          <rect x="276" y="36" width="38" height="172" rx="3" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5"/>
+          <!-- Helical flutes -->
+          <path d="M276,82 L314,104 M276,118 L314,140 M276,154 L314,176" stroke="var(--secondary)" stroke-width="2"/>
+          <!-- Axis -->
+          <line x1="295" y1="18" x2="295" y2="232" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="7 4"/>
+          <text x="330" y="54" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">SUMBU TEGAK (HIBRIDA)</text>
+          <!-- Callout Side & Bottom -->
+          <line x1="274" y1="186" x2="180" y2="120" stroke="var(--secondary)" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+          <text x="42" y="114" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">SISI: SEPERTI SLAB MILLING</text>
+          <line x1="295" y1="214" x2="375" y2="246" stroke="var(--data-2)" stroke-width="1.5" marker-end="url(#arrow-gold)"/>
+          <text x="380" y="252" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">UJUNG: SEPERTI FACE MILLING</text>
+          <!-- Feed -->
+          <line x1="120" y1="295" x2="245" y2="295" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+          <text x="120" y="312" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ARAH FEED</text>
+        `;
+      }
+      svg.innerHTML = markup;
+    }
+
+    /* ============================================================
+       BAB 02: STRADDLE VS GANG MILLING
+    ============================================================ */
+    function toggleMultiCut() {
+      appState.multiCutActive = !appState.multiCutActive;
+      const btn = document.getElementById('btn-multi-animate');
+      if (btn) {
+        btn.textContent = appState.multiCutActive ? `Reset ke Bahan Awal` : `Simulasikan Penyayatan`;
+      }
+      renderMultiMillings();
+      saveState();
+    }
+
+    function renderMultiMillings() {
+      const cut = appState.multiCutActive;
+      const sSvg = document.getElementById('svg-straddle');
+      const gSvg = document.getElementById('svg-gang');
+
+      if (sSvg) {
+        sSvg.innerHTML = `
+          <!-- Arbor -->
+          <rect x="30" y="64" width="360" height="16" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <text x="34" y="54" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface-variant)">POROS ARBOR (2 PAHAT IDENTIK MENGAPIT)</text>
+          <!-- Cutter 1 & Cutter 2 -->
+          <rect x="132" y="32" width="24" height="106" rx="2" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="264" y="32" width="24" height="106" rx="2" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Spacer -->
+          <rect x="156" y="58" width="108" height="28" fill="var(--outline-variant)" stroke="var(--on-surface)" stroke-width="1"/>
+          <text x="182" y="76" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">SPACER</text>
+          <!-- Workpiece -->
+          ${cut ? `
+            <!-- Raw ghost outline -->
+            <rect x="132" y="118" width="156" height="82" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Machined T-profile -->
+            <rect x="156" y="118" width="108" height="44" fill="var(--coolant-tint)" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="132" y="162" width="156" height="38" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="164" y="144" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">2 BIDANG SEJAJAR</text>
+          ` : `
+            <rect x="132" y="118" width="156" height="82" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="158" y="164" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">BENDA KERJA AWAL</text>
+          `}
+          <text x="115" y="218" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">PAHAT 1</text>
+          <text x="256" y="218" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">PAHAT 2</text>
+        `;
+      }
+
+      if (gSvg) {
+        gSvg.innerHTML = `
+          <!-- Arbor -->
+          <rect x="30" y="64" width="360" height="16" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <text x="34" y="54" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface-variant)">POROS ARBOR (BARISAN PAHAT BERBEDA PROFIL)</text>
+          <!-- 4 Different Cutters -->
+          <rect x="98" y="42" width="48" height="72" rx="2" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="156" y="28" width="44" height="100" rx="2" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="210" y="48" width="52" height="58" rx="2" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="272" y="34" width="42" height="88" rx="2" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Workpiece -->
+          ${cut ? `
+            <rect x="98" y="108" width="216" height="92" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="98,114 146,114 146,128 200,128 200,108 262,108 262,122 314,122 314,200 98,200" fill="var(--tag-bg)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="128" y="172" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)">PROFIL BERTINGKAT (MULTI-STEPS)</text>
+          ` : `
+            <rect x="98" y="108" width="216" height="92" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="148" y="160" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">BENDA KERJA AWAL</text>
+          `}
+          <text x="108" y="218" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">K1</text>
+          <text x="170" y="218" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">K2</text>
+          <text x="228" y="218" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">K3</text>
+          <text x="285" y="218" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">K4</text>
+        `;
+      }
+    }
+
+    /* ============================================================
+       BAB 03: UP MILLING VS DOWN MILLING LAB (CANVAS + SVG)
+    ============================================================ */
+    let simAnimId = null;
+    let simPlaying = true;
+    let simAngleDeg = 28; // active contact angle 0..60
+    let simLastTime = 0;
+
+    function setSimMode(mode) {
+      appState.simMode = mode;
+      ['up', 'down', 'split'].forEach(function(m) {
+        const btn = document.getElementById(`sim-mode-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+      updateSimMetrics();
+      renderChipChart();
+      saveState();
+    }
+
+    function toggleSimPlay() {
+      simPlaying = !simPlaying;
+      const btn = document.getElementById('btn-sim-play');
+      if (btn) btn.textContent = simPlaying ? `Jeda Animasi` : `Putar Animasi`;
+      const lbl = document.getElementById('val-angle');
+      if (lbl) lbl.textContent = simPlaying ? `Otomatis` : `${Math.round(simAngleDeg)}°`;
+    }
+
+    function stepSimTooth() {
+      simPlaying = false;
+      const btn = document.getElementById('btn-sim-play');
+      if (btn) btn.textContent = `Putar Animasi`;
+      simAngleDeg = (simAngleDeg + 10) % 62;
+      const slider = document.getElementById('slider-angle');
+      if (slider) slider.value = Math.round(simAngleDeg);
+      const lbl = document.getElementById('val-angle');
+      if (lbl) lbl.textContent = `${Math.round(simAngleDeg)}°`;
+      renderChipChart();
+    }
+
+    function updateVcSlider(val) {
+      appState.vc = Number(val);
+      const lbl = document.getElementById('val-vc');
+      if (lbl) lbl.textContent = `${val} m/mnt`;
+      updateSimMetrics();
+      saveState();
+    }
+
+    function updateVfSlider(val) {
+      appState.vf = Number(val);
+      const lbl = document.getElementById('val-vf');
+      if (lbl) lbl.textContent = `${Number(val).toFixed(1)} m/mnt`;
+      updateSimMetrics();
+      saveState();
+    }
+
+    function scrubToothAngle(val) {
+      simPlaying = false;
+      const btn = document.getElementById('btn-sim-play');
+      if (btn) btn.textContent = `Putar Animasi`;
+      simAngleDeg = Number(val);
+      const lbl = document.getElementById('val-angle');
+      if (lbl) lbl.textContent = `${Math.round(simAngleDeg)}°`;
+      renderChipChart();
+    }
+
+    function updateEnvOptions() {
+      const coolantSel = document.getElementById('select-coolant');
+      const backlashSel = document.getElementById('select-backlash');
+      if (coolantSel) appState.coolant = coolantSel.value;
+      if (backlashSel) appState.backlash = backlashSel.value;
+      updateSimMetrics();
+      saveState();
+    }
+
+    function updateSimMetrics() {
+      const vrelEl = document.getElementById('metric-vrel');
+      const vrelNoteEl = document.getElementById('metric-vrel-note');
+      const chipEl = document.getElementById('metric-chip');
+      const chipNoteEl = document.getElementById('metric-chip-note');
+      const forceEl = document.getElementById('metric-force');
+      const forceNoteEl = document.getElementById('metric-force-note');
+      const finishEl = document.getElementById('metric-finish');
+      const finishNoteEl = document.getElementById('metric-finish-note');
+      const bannerEl = document.getElementById('sim-alert-banner');
+
+      const vUp = (appState.vc + appState.vf).toFixed(1);
+      const vDown = (appState.vc - appState.vf).toFixed(1);
+
+      if (appState.simMode === 'up') {
+        if (vrelEl) vrelEl.textContent = `${vUp} m/mnt`;
+        if (vrelNoteEl) vrelNoteEl.textContent = `Vc + Vf (Arah berlawanan → lebih tinggi)`;
+        if (chipEl) chipEl.textContent = `0 → Maksimum`;
+        if (chipNoteEl) chipNoteEl.textContent = `Mulai dari nol: gigi menggesek (rubbing) dulu`;
+        if (forceEl) forceEl.textContent = `Ke Atas (↑)`;
+        if (forceNoteEl) forceNoteEl.textContent = `Cenderung mengangkat benda kerja dari ragum`;
+        if (finishEl) finishEl.textContent = `Lebih Kasar`;
+        if (finishNoteEl) finishNoteEl.textContent = `Gigi menggesek bagian yang sudah jadi`;
+        if (bannerEl) {
+          bannerEl.className = 'feedback-box';
+          bannerEl.innerHTML = appState.backlash === 'old'
+            ? `<strong>Diagnosa Dosen (Up Milling + Ulir Longgar):</strong> Aman dari hentakan <em>backlash</em>! Karena gaya potong melawan arah feed, ulir meja terus tertekan rapat. Pastikan saja ragum mencekam kuat karena gaya vertikal menarik benda kerja ke atas.`
+            : `<strong>Diagnosa Dosen (Up Milling):</strong> Perhatikan bagaimana gigi mengawali pemotongan pada ketebalan 0 (menggesek permukaan jadi terlebih dulu), lalu gaya vertikal menarik ke atas saat geram menebal.`;
+        }
+      } else if (appState.simMode === 'down') {
+        if (vrelEl) vrelEl.textContent = `${vDown} m/mnt`;
+        if (vrelNoteEl) vrelNoteEl.textContent = `Vc − Vf (Searah → lebih rendah)`;
+        if (chipEl) chipEl.textContent = `Maksimum → 0`;
+        if (chipNoteEl) chipNoteEl.textContent = `Langsung menghantam tebal penuh (shock load)`;
+        if (forceEl) forceEl.textContent = `Ke Bawah (↓)`;
+        if (forceNoteEl) forceNoteEl.textContent = `Menekan benda kerja stabil ke meja mesin`;
+        if (finishEl) finishEl.textContent = appState.coolant === 'on' ? `Lebih Halus` : `Berisiko Tergores Geram`;
+        if (finishNoteEl) finishNoteEl.textContent = appState.coolant === 'on'
+          ? `Tanpa rubbing & cutting fluid menyapu geram panas`
+          : `Nyalakan cutting fluid agar geram panas terbilas bersih!`;
+
+        if (bannerEl) {
+          if (appState.backlash === 'old') {
+            bannerEl.className = 'feedback-box is-fail';
+            bannerEl.innerHTML = `<strong>PERINGATAN BACKLASH!</strong> Pada mesin berulir longgar, Down Milling berbahaya karena gaya potong yang searah feed bisa menarik meja melompati celah ulir secara mendadak—lihat efek tersentak pada animasi!`;
+          } else if (appState.coolant === 'off') {
+            bannerEl.className = 'feedback-box';
+            bannerEl.innerHTML = `<strong>Catatan Cutting Fluid:</strong> Mahasiswa sering ragu soal geram jatuh di permukaan jadi pada Down Milling. Aktifkan <em>Cutting Fluid</em> di atas untuk melihat bagaimana cairan pendingin menyapu bersih geram sehingga surface finish unggul!`;
+          } else {
+            bannerEl.className = 'feedback-box is-pass';
+            bannerEl.innerHTML = `<strong>Diagnosa Dosen (Down Milling Optimal):</strong> Dengan bebas <em>backlash</em> dan <em>cutting fluid</em> aktif, gaya tekan ke bawah menjaga benda kerja stabil, tidak ada fase <em>rubbing</em> di permukaan jadi, dan geram terbilas bersih—menghasilkan <em>surface finish</em> terbaik.`;
+          }
+        }
+      } else {
+        if (vrelEl) vrelEl.textContent = `${vUp} vs ${vDown}`;
+        if (vrelNoteEl) vrelNoteEl.textContent = `Up lebih tinggi · Down lebih rendah`;
+        if (chipEl) chipEl.textContent = `0→Max vs Max→0`;
+        if (chipNoteEl) chipNoteEl.textContent = `Rubbing awal (Up) vs Shock awal (Down)`;
+        if (forceEl) forceEl.textContent = `↑ Angkat vs ↓ Tekan`;
+        if (forceNoteEl) forceNoteEl.textContent = `Menarik benda kerja vs Menekan ke meja`;
+        if (finishEl) finishEl.textContent = `Down Lebih Baik`;
+        if (finishNoteEl) finishNoteEl.textContent = appState.coolant === 'on'
+          ? `Dengan cutting fluid aktif membilas geram`
+          : `Aktifkan cutting fluid untuk keunggulan penuh Down`;
+        if (bannerEl) {
+          bannerEl.className = appState.backlash === 'old' ? 'feedback-box is-fail' : 'feedback-box';
+          bannerEl.innerHTML = appState.backlash === 'old'
+            ? `<strong>Mode Perbandingan (Ulir Longgar):</strong> Amati sisi kanan (Down Milling) mengalami risiko sentakan <em>backlash</em>, sedangkan sisi kiri (Up Milling) tetap stabil melawan arah feed.`
+            : `<strong>Mode Perbandingan Sinkron:</strong> Bandingkan kedua panel sekaligus—amati arah panah gaya vertikal (↑ vs ↓) dan bentuk geram koma yang berlawanan.`;
+        }
+      }
+    }
+
+    function renderMillingCanvas() {
+      const canvas = document.getElementById('milling-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      const targetW = Math.floor(rect.width * dpr);
+      const targetH = Math.floor(340 * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = 340;
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (appState.simMode === 'split' && W >= 560) {
+        drawAccurateMillingPanel(ctx, 0, 0, W / 2, H, 'up', simAngleDeg);
+        // Divider line
+        ctx.strokeStyle = cssVar('--outline-variant');
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 12);
+        ctx.lineTo(W / 2, H - 12);
+        ctx.stroke();
+        drawAccurateMillingPanel(ctx, W / 2, 0, W / 2, H, 'down', simAngleDeg);
+      } else if (appState.simMode === 'split') {
+        // Narrow viewport fallback: show active mode or stack note
+        drawAccurateMillingPanel(ctx, 0, 0, W, H, simAngleDeg % 120 < 60 ? 'up' : 'down', simAngleDeg % 60);
+      } else {
+        drawAccurateMillingPanel(ctx, 0, 0, W, H, appState.simMode, simAngleDeg);
+      }
+    }
+
+    function drawAccurateMillingPanel(ctx, x0, y0, w, h, kind, angleDeg) {
+      const ink = cssVar('--on-surface');
+      const muted = cssVar('--on-surface-variant');
+      const blue = cssVar('--data-1');
+      const gold = cssVar('--data-2');
+      const green = cssVar('--data-3');
+      const red = cssVar('--data-4');
+      const stone = cssVar('--surface-container');
+      const stoneHigh = cssVar('--surface-container-high');
+      const coolantColor = cssVar('--coolant-tint');
+      const bg = cssVar('--surface-container-low');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0, w, h);
+      ctx.clip();
+
+      // Header Label
+      ctx.fillStyle = kind === 'up' ? blue : cssVar('--tertiary');
+      ctx.font = `600 12px "Geist Mono", monospace`;
+      ctx.fillText(kind === 'up' ? `UP MILLING · CONVENTIONAL` : `DOWN MILLING · CLIMB`, x0 + 16, y0 + 24);
+
+      const cx = x0 + w * 0.50;
+      const cy = y0 + h * 0.36;
+      const R = Math.min(w * 0.21, 66);
+      const uncutTop = cy + R * 0.25;
+      const finishTop = cy + R * 0.72;
+      const workBottom = y0 + h - 46;
+
+      // Backlash jump in Down Milling on old machine
+      let jitterX = 0;
+      if (kind === 'down' && appState.backlash === 'old' && angleDeg > 10 && angleDeg < 28) {
+        jitterX = Math.sin(angleDeg * 1.5) * 6;
+      }
+
+      // Workpiece: Feed moves LEFT -> RIGHT
+      // Left side is UNCUT (higher, uncutTop), Right side is FINISHED (lower, finishTop)
+      const shiftX = cx + jitterX;
+      const leftEdge = x0 + 26 + jitterX * 0.3;
+      const rightEdge = x0 + w - 26 + jitterX * 0.3;
+
+      // Vise / Table base
+      ctx.fillStyle = stoneHigh;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(x0 + 20, workBottom, w - 40, 14);
+      ctx.strokeRect(x0 + 20, workBottom, w - 40, 14);
+
+      // Clamping arrow indicator on table
+      ctx.fillStyle = muted;
+      ctx.font = `500 10px "Geist Mono", monospace`;
+      ctx.fillText(`MEJA MESIN & RAGUM`, x0 + 24, workBottom + 28);
+
+      // Workpiece polygon
+      ctx.fillStyle = stone;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(leftEdge, uncutTop);
+      // Curved transition arc under cutter (from 10 o'clock/8 o'clock down to 6 o'clock)
+      const arcStartX = shiftX - R * 0.72;
+      const arcEndX = shiftX;
+      ctx.lineTo(arcStartX, uncutTop);
+      ctx.quadraticCurveTo(shiftX - R * 0.45, finishTop - 2, arcEndX, finishTop);
+      ctx.lineTo(rightEdge, finishTop);
+      ctx.lineTo(rightEdge, workBottom);
+      ctx.lineTo(leftEdge, workBottom);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Labels on Workpiece
+      ctx.fillStyle = muted;
+      ctx.font = `500 10px "Geist Mono", monospace`;
+      ctx.fillText(`BELUM DISAYAT`, leftEdge + 6, uncutTop - 6);
+      ctx.fillText(`PERMUKAAN JADI`, rightEdge - 98, finishTop - 6);
+
+      // Highlighted Comma-Shaped Chip Zone
+      ctx.fillStyle = kind === 'up' ? cssVar('--chip-fill-up') : cssVar('--chip-fill-down');
+      ctx.strokeStyle = kind === 'up' ? blue : gold;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(arcStartX, uncutTop);
+      ctx.quadraticCurveTo(shiftX - R * 0.45, finishTop - 2, arcEndX, finishTop);
+      ctx.quadraticCurveTo(shiftX - R * 0.38, finishTop - 14, arcStartX + 12, uncutTop);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cutting Fluid Stream & Chips
+      const chipProg = (angleDeg % 60) / 60;
+      if (kind === 'down' && appState.coolant === 'on') {
+        // Coolant jet washing chips off finished surface to the right
+        ctx.fillStyle = coolantColor;
+        ctx.beginPath();
+        ctx.moveTo(cx + R * 0.65, cy + R * 0.3);
+        ctx.lineTo(cx + R * 1.45, finishTop - 2);
+        ctx.lineTo(cx + R * 1.15, finishTop + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = blue;
+        ctx.font = `600 9.5px "Geist Mono", monospace`;
+        ctx.fillText(`CUTTING FLUID`, cx + R * 0.72, cy + R * 0.18);
+      }
+
+      // Flying chips
+      for (let i = 0; i < 3; i++) {
+        const p = (chipProg + i * 0.33) % 1;
+        let chX, chY;
+        if (kind === 'up') {
+          // Thrown upward & left
+          chX = shiftX - R * 0.75 - p * 46;
+          chY = uncutTop - p * 36 + p * p * 18;
+        } else {
+          // Thrown toward finished side (right); washed away if coolant ON
+          chX = shiftX + p * (appState.coolant === 'on' ? 76 : 36);
+          chY = finishTop - 4 - (1 - p) * 14 + p * 8;
+        }
+        ctx.fillStyle = kind === 'up' ? blue : gold;
+        ctx.beginPath();
+        ctx.arc(chX, chY, appState.coolant === 'on' && kind === 'down' && p > 0.7 ? 1.5 : 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Cutter Rotation & Teeth
+      // Up Milling: Clockwise (+angle) when feed is Right
+      // Down Milling: Counter-Clockwise (-angle) when feed is Right
+      const numTeeth = 8;
+      const toothStep = (Math.PI * 2) / numTeeth;
+      const baseAngle = ((angleDeg * Math.PI) / 180) * (kind === 'up' ? 1 : -1);
+
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < numTeeth; i++) {
+        const a = baseAngle + i * toothStep;
+        const aMid = a + toothStep * 0.48;
+        const rOuter = R;
+        const rInner = R * 0.78;
+        const px1 = cx + Math.cos(a) * rOuter;
+        const py1 = cy + Math.sin(a) * rOuter;
+        const px2 = cx + Math.cos(aMid) * rInner;
+        const py2 = cy + Math.sin(aMid) * rInner;
+        if (i === 0) ctx.moveTo(px1, py1);
+        else ctx.lineTo(px1, py1);
+        ctx.lineTo(px2, py2);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Arbor hub
+      ctx.fillStyle = stoneHigh;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Rotation Direction Arc Arrow above cutter
+      ctx.strokeStyle = kind === 'up' ? blue : gold;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      if (kind === 'up') {
+        ctx.arc(cx, cy, R + 12, -Math.PI * 0.75, -Math.PI * 0.25, false);
+        ctx.stroke();
+        drawArrowHead(ctx, cx + (R + 12) * Math.cos(-Math.PI * 0.25), cy + (R + 12) * Math.sin(-Math.PI * 0.25), 0.75, kind === 'up' ? blue : gold);
+      } else {
+        ctx.arc(cx, cy, R + 12, -Math.PI * 0.25, -Math.PI * 0.75, true);
+        ctx.stroke();
+        drawArrowHead(ctx, cx + (R + 12) * Math.cos(-Math.PI * 0.75), cy + (R + 12) * Math.sin(-Math.PI * 0.75), Math.PI - 0.75, gold);
+      }
+
+      // Active Contact Tooth Highlight (angleDeg 0..60 along contact arc)
+      const frac = (angleDeg % 60) / 60;
+      // Contact arc spans from 6 o'clock (PI/2) to ~8:30 (PI*0.86)
+      const aContact = kind === 'up'
+        ? (Math.PI * 0.5) + frac * (Math.PI * 0.34)
+        : (Math.PI * 0.84) - frac * (Math.PI * 0.34);
+
+      const tx = cx + Math.cos(aContact) * R;
+      const ty = cy + Math.sin(aContact) * R;
+
+      // Rubbing or Shock Flash
+      if (kind === 'up' && frac < 0.22) {
+        ctx.strokeStyle = red;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = red;
+        ctx.font = `600 10px "Geist Mono", monospace`;
+        ctx.fillText(`RUBBING (t ≈ 0)`, tx + 10, ty + 4);
+      } else if (kind === 'down' && frac < 0.25) {
+        ctx.strokeStyle = red;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = red;
+        ctx.font = `600 10px "Geist Mono", monospace`;
+        ctx.fillText(`SHOCK LOAD (t = MAX)`, tx - 135, ty - 6);
+      }
+
+      // Cutting Force Vector Arrow (Upward for Up Milling, Downward for Down Milling)
+      const fyDir = kind === 'up' ? -1 : 1;
+      const fx1 = shiftX - R * 0.25;
+      const fy1 = finishTop - 4;
+      const fx2 = fx1 + (kind === 'up' ? -22 : 22);
+      const fy2 = fy1 + fyDir * 44;
+
+      ctx.strokeStyle = red;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(fx1, fy1);
+      ctx.lineTo(fx2, fy2);
+      ctx.stroke();
+      drawArrowHead(ctx, fx2, fy2, Math.atan2(fy2 - fy1, fx2 - fx1), red);
+
+      ctx.fillStyle = red;
+      ctx.font = `600 10.5px "Geist Mono", monospace`;
+      ctx.fillText(kind === 'up' ? `GAYA POTONG ↑ (MENGANGKAT)` : `GAYA POTONG ↓ (MENEKAN)`, fx2 - (kind === 'up' ? 75 : 40), fy2 + (kind === 'up' ? -10 : 16));
+
+      // Feed Arrow at bottom
+      const feedY = workBottom - 18;
+      ctx.strokeStyle = green;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x0 + 36, feedY);
+      ctx.lineTo(x0 + 132, feedY);
+      ctx.stroke();
+      drawArrowHead(ctx, x0 + 132, feedY, 0, green);
+      ctx.fillStyle = green;
+      ctx.font = `600 10px "Geist Mono", monospace`;
+      ctx.fillText(`FEED (Vf →)`, x0 + 36, feedY - 7);
+
+      ctx.restore();
+    }
+
+    function drawArrowHead(ctx, x, y, angle, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-9, -4.5);
+      ctx.lineTo(-9, 4.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderChipChart() {
+      const svg = document.getElementById('svg-chip-chart');
+      const readout = document.getElementById('chip-phase-readout');
+      if (!svg) return;
+
+      const frac = (simAngleDeg % 60) / 60;
+      if (readout) {
+        readout.textContent = `Sudut Kontak Aktif: ${Math.round(simAngleDeg % 60)}° dari 60°`;
+      }
+
+      const xStart = 70;
+      const xEnd = 700;
+      const yBottom = 168;
+      const yTop = 36;
+      const currX = xStart + frac * (xEnd - xStart);
+      const currYUp = yBottom - frac * (yBottom - yTop);
+      const currYDown = yTop + frac * (yBottom - yTop);
+
+      const showUp = appState.simMode === 'up' || appState.simMode === 'split';
+      const showDown = appState.simMode === 'down' || appState.simMode === 'split';
+
+      svg.innerHTML = `
+        <!-- Grid & Baseline -->
+        <line x1="${xStart}" y1="${yTop}" x2="${xEnd}" y2="${yTop}" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1"/>
+        <line x1="${xStart}" y1="${(yTop + yBottom)/2}" x2="${xEnd}" y2="${(yTop + yBottom)/2}" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1"/>
+        <line x1="${xStart}" y1="${yBottom}" x2="${xEnd}" y2="${yBottom}" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+        <!-- Axis Labels -->
+        <text x="16" y="${yTop + 4}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">t_max</text>
+        <text x="16" y="${yBottom + 4}" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">t = 0</text>
+        <text x="${xStart}" y="190" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0° (Awal Kontak)</text>
+        <text x="${(xStart + xEnd)/2 - 42}" y="190" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">30° (Tengah)</text>
+        <text x="${xEnd - 88}" y="190" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">60° (Gigi Lepas)</text>
+
+        <!-- Up Milling Line -->
+        <line x1="${xStart}" y1="${yBottom}" x2="${xEnd}" y2="${yTop}"
+          stroke="${showUp ? 'var(--data-1)' : 'var(--data-context)'}"
+          stroke-width="${showUp ? '3' : '1.5'}"
+          stroke-dasharray="${showUp ? 'none' : '4 4'}"/>
+        <text x="${xEnd - 150}" y="${yTop - 10}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="${showUp ? 'var(--data-1)' : 'var(--on-surface-variant)'}">
+          UP MILLING (0 → MAX)
+        </text>
+
+        <!-- Down Milling Line -->
+        <line x1="${xStart}" y1="${yTop}" x2="${xEnd}" y2="${yBottom}"
+          stroke="${showDown ? 'var(--data-2)' : 'var(--data-context)'}"
+          stroke-width="${showDown ? '3' : '1.5'}"
+          stroke-dasharray="${showDown ? 'none' : '4 4'}"/>
+        <text x="${xStart + 8}" y="${yTop - 10}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="${showDown ? 'var(--tertiary)' : 'var(--on-surface-variant)'}">
+          DOWN MILLING (MAX → 0)
+        </text>
+
+        <!-- Active Marker Line -->
+        <line x1="${currX}" y1="${yTop - 6}" x2="${currX}" y2="${yBottom + 6}" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        ${showUp ? `<circle cx="${currX}" cy="${currYUp}" r="5.5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2"/>` : ''}
+        ${showDown ? `<circle cx="${currX}" cy="${currYDown}" r="5.5" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2"/>` : ''}
+      `;
+    }
+
+    function renderBacklashSvg() {
+      const svg = document.getElementById('svg-backlash');
+      if (!svg) return;
+      svg.innerHTML = `
+        <!-- Male Leadscrew -->
+        <path d="M 30 70 L 80 70 L 92 46 L 116 46 L 128 70 L 160 70 L 172 46 L 196 46 L 208 70 L 240 70 L 252 46 L 276 46 L 288 70 L 385 70 L 385 112 L 30 112 Z"
+          fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <!-- Female Nut above with visible gap -->
+        <path d="M 110 20 L 310 20 L 310 42 L 288 42 L 276 66 L 266 66 L 254 42 L 208 42 L 196 66 L 186 66 L 174 42 L 128 42 L 116 66 L 110 66 Z"
+          fill="var(--coolant-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+        <!-- Highlight Backlash Gap -->
+        <rect x="242" y="46" width="12" height="22" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.2"/>
+        <line x1="248" y1="74" x2="270" y2="138" stroke="var(--data-4)" stroke-width="1.5"/>
+        <text x="155" y="152" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">CELAH BACKLASH (ULIR JANTAN VS BETINA)</text>
+        <text x="34" y="96" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface)">POROS ULIR JANTAN (LEADSCREW)</text>
+        <text x="122" y="34" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">MUR MEJA (ULIR BETINA)</text>
+      `;
+    }
+
+    function simLoop(timestamp) {
+      if (!simLastTime) simLastTime = timestamp;
+      const dt = (timestamp - simLastTime) / 1000;
+      simLastTime = timestamp;
+
+      if (simPlaying) {
+        const speedFactor = (appState.vc / 45) * 26;
+        simAngleDeg = (simAngleDeg + dt * speedFactor) % 60;
+        const slider = document.getElementById('slider-angle');
+        if (slider) slider.value = Math.round(simAngleDeg);
+        renderChipChart();
+      }
+      renderMillingCanvas();
+      simAnimId = requestAnimationFrame(simLoop);
+    }
+
+    /* ============================================================
+       BAB 05: STUDI KASUS & KUIS INTERAKTIF
+    ============================================================ */
+    function evaluateCase(num) {
+      if (num === 1) {
+        const methodEl = document.getElementById('case1-method');
+        const clampEl = document.getElementById('case1-clamp');
+        const fb = document.getElementById('case1-feedback');
+        if (!methodEl || !clampEl || !fb) return;
+
+        const m = methodEl.value;
+        const c = clampEl.value;
+        if (!m || !c) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-box';
+          fb.textContent = `Silakan lengkapi kedua pilihan keputusan terlebih dahulu sebelum melakukan evaluasi.`;
+          return;
+        }
+        fb.style.display = 'block';
+        if (m === 'up' && c === 'strong') {
+          fb.className = 'feedback-box is-pass';
+          fb.innerHTML = `<strong>Tepat Sekali!</strong> Pada mesin konvensional ber-<em>backlash</em> dan benda cor berkulit keras, <strong>Up Milling</strong> adalah pilihan teraman karena gaya potong melawan feed (menutup celah backlash) dan menghindari hantaman <em>shock load</em> di awal kontak. Karena gaya potongnya menarik ke atas, pencekaman wajib ekstra kuat!`;
+        } else if (m === 'down') {
+          fb.className = 'feedback-box is-fail';
+          fb.innerHTML = `<strong>Kurang Aman untuk Kondisi Ini.</strong> Memakai <em>Down Milling</em> pada mesin dengan <em>backlash</em> akan menarik meja melompati celah ulir, ditambah kerak coran yang keras akan menghantam ujung pahat dengan <em>shock load</em> tinggi di ketebalan maksimum.`;
+        } else {
+          fb.className = 'feedback-box is-fail';
+          fb.innerHTML = `<strong>Metode sudah tepat, namun pencekaman keliru!</strong> Ingat bahwa pada <em>Up Milling</em> gaya potong mengarah <strong>ke atas</strong> (cenderung mencabut benda kerja), sehingga pencekaman ringan berisiko membuat benda kerja terangkat.`;
+        }
+        appState.casesEvaluated.case1 = { m, c };
+      } else {
+        const methodEl = document.getElementById('case2-method');
+        const fluidEl = document.getElementById('case2-fluid');
+        const fb = document.getElementById('case2-feedback');
+        if (!methodEl || !fluidEl || !fb) return;
+
+        const m = methodEl.value;
+        const f = fluidEl.value;
+        if (!m || !f) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-box';
+          fb.textContent = `Silakan lengkapi kedua pilihan keputusan terlebih dahulu sebelum melakukan evaluasi.`;
+          return;
+        }
+        fb.style.display = 'block';
+        if (m === 'down' && f === 'flush') {
+          fb.className = 'feedback-box is-pass';
+          fb.innerHTML = `<strong>Keputusan Sempurna!</strong> Karena mesin sudah memakai <em>ball screw</em> (bebas backlash), <strong>Down Milling</strong> aman digunakan. Gaya tekan ke bawah menstabilkan benda kerja, tidak ada fase <em>rubbing</em> di permukaan jadi, dan <em>cutting fluid</em> membilas bersih geram panas—menghasilkan <em>surface finish</em> terbaik.`;
+        } else {
+          fb.className = 'feedback-box is-fail';
+          fb.innerHTML = `<strong>Masih Bisa Lebih Optimal.</strong> Pada mesin bebas <em>backlash</em> dengan target <em>surface finish</em> terbaik, <strong>Down Milling</strong> mengungguli <em>Up Milling</em> karena terbebas dari fase <em>rubbing</em> di permukaan akhir, asalkan <strong>cutting fluid aktif</strong> untuk membilas geram panas.`;
+        }
+        appState.casesEvaluated.case2 = { m, f };
+      }
+      saveState();
+    }
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        q: `Dalam operasi Up Milling (Conventional Milling), bagaimana variasi ketebalan geram tak terpotong (uncut chip thickness) dari awal hingga akhir kontak gigi pahat?`,
+        options: [
+          `Dimulai dari maksimum saat masuk, lalu mengecil hingga nol saat keluar`,
+          `Dimulai dari nol saat masuk, lalu membesar hingga maksimum saat keluar`,
+          `Selalu konstan dari awal hingga akhir kontak`,
+          `Nol di awal dan nol kembali di akhir kontak`
+        ],
+        correct: 1,
+        explain: `Pada Up Milling, gigi menyentuh permukaan benda kerja mulai dari ketebalan nol (sehingga sempat menggesek/rubbing), lalu menebal hingga mencapai maksimum tepat sebelum gigi terlepas.`
+      },
+      {
+        id: 'q2',
+        q: `Mengapa kualitas permukaan (surface finish) pada Down Milling lebih baik dibandingkan Up Milling (dengan syarat cutting fluid aktif)?`,
+        options: [
+          `Karena pada Down Milling kecepatan relatifnya jauh lebih tinggi`,
+          `Karena pada Up Milling gigi pahat menggesek bagian yang sudah jadi (rubbing), sedangkan pada Down Milling cutting fluid membilas bersih geram panas`,
+          `Karena Down Milling tidak menghasilkan panas sama sekali`,
+          `Karena gaya potong Up Milling selalu menekan benda kerja ke bawah`
+        ],
+        correct: 1,
+        explain: `Ini adalah jebakan klasik! Geram panas pada Down Milling memang mengarah ke permukaan jadi, tetapi cutting fluid akan menyapunya bersih. Sementara pada Up Milling, setiap gigi mengawali sayatan dengan menggesek (rubbing) permukaan yang baru saja diselesaikan.`
+      },
+      {
+        id: 'q3',
+        q: `Bagaimana arah gaya potong vertikal pada Up Milling dan apa dampaknya terhadap benda kerja?`,
+        options: [
+          `Mengarah ke bawah — menekan benda kerja agar stabil di meja`,
+          `Mengarah ke atas — cenderung mengangkat benda kerja sehingga butuh pencekaman kuat`,
+          `Mengarah ke samping — mendorong benda kerja menjauhi arbor`,
+          `Tidak ada komponen gaya vertikal sama sekali`
+        ],
+        correct: 1,
+        explain: `Karena gigi menyayat ke atas, gaya potong pada Up Milling menarik benda kerja ke atas. Pencekaman (clamping) harus kuat agar benda kerja tidak terangkat dari ragum.`
+      },
+      {
+        id: 'q4',
+        q: `Apa perbedaan mendasar antara Face Milling dan Peripheral (Slab) Milling ditinjau dari sumbu putar pahat?`,
+        options: [
+          `Pada Face Milling sumbu putar sejajar permukaan benda kerja; pada Slab Milling tegak lurus`,
+          `Pada Face Milling sumbu putar tegak lurus permukaan benda kerja (geram tersapu ke pusat); pada Slab Milling sejajar permukaan`,
+          `Keduanya memiliki sumbu putar sejajar permukaan benda kerja`,
+          `Face Milling hanya memotong dua sisi vertikal sekaligus`
+        ],
+        correct: 1,
+        explain: `Pada Peripheral/Slab Milling sumbu rotasi sejajar permukaan benda kerja, sedangkan pada Face Milling sumbu rotasi tegak lurus permukaan benda kerja dan geram terdorong menuju pusat (seperti mengayunkan cangkul).`
+      },
+      {
+        id: 'q5',
+        q: `Sebuah poros arbor dipasangi empat buah pahat dengan diameter dan bentuk berbeda untuk menyayat berbagai ketinggian bertingkat (different steps) pada benda kerja secara serempak. Operasi ini disebut…`,
+        options: [
+          `Straddle Milling`,
+          `End Milling`,
+          `Gang Milling`,
+          `Face Milling`
+        ],
+        correct: 2,
+        explain: `Gang Milling menggunakan beberapa pahat dengan profil/ukuran berbeda yang disusun bersama di satu arbor untuk memotong berbagai tingkat (steps) secara simultan. Sedangkan Straddle Milling memakai dua pahat untuk memotong dua sisi paralel secara bersamaan.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function(item, idx) {
+        const chosen = appState.quizAnswers[item.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isRight = hasAnswered && chosen === item.correct;
+
+        html += `
+          <div style="border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-lg);">
+            <div style="display: flex; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="index-num">SOAL 0${idx + 1}</span>
+              <p class="prose" style="font-weight: 600;">${item.q}</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+              ${item.options.map(function(opt, oIdx) {
+                let cls = 'quiz-option';
+                if (hasAnswered) {
+                  if (oIdx === item.correct) cls += ' is-correct';
+                  else if (oIdx === chosen) cls += ' is-wrong';
+                }
+                const letter = ['A', 'B', 'C', 'D'][oIdx];
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz('${item.id}', ${oIdx})">
+                    <span class="index-num" style="min-width: 1.5rem;">${letter}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${hasAnswered ? `
+              <div class="feedback-box ${isRight ? 'is-pass' : 'is-fail'}">
+                <strong>${isRight ? 'Benar!' : 'Belum Tepat.'}</strong> ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateQuizScoreUI();
+    }
+
+    function answerQuiz(qid, optIdx) {
+      appState.quizAnswers[qid] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizScoreUI() {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(item) {
+        if (appState.quizAnswers[item.id] === item.correct) correctCount++;
+      });
+
+      const scoreEl = document.getElementById('quiz-score-text');
+      const badgeEl = document.getElementById('header-progress-badge');
+      const barEl = document.getElementById('quiz-progress-bar');
+
+      if (scoreEl) scoreEl.textContent = `SKOR: ${correctCount} / ${QUIZ_QUESTIONS.length} TERJAWAB BENAR`;
+      if (badgeEl) badgeEl.textContent = `PROGRES KUIS: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (barEl) barEl.style.width = `${(correctCount / QUIZ_QUESTIONS.length) * 100}%`;
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-arm');
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-arm');
+      btn.textContent = `Reset Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    /* ============================================================
+       INITIALIZATION
+    ============================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {}
+      }
+
+      // Sync UI controls from loaded state
+      const sliderVc = document.getElementById('slider-vc');
+      const valVc = document.getElementById('val-vc');
+      if (sliderVc) sliderVc.value = appState.vc;
+      if (valVc) valVc.textContent = `${appState.vc} m/mnt`;
+
+      const sliderVf = document.getElementById('slider-vf');
+      const valVf = document.getElementById('val-vf');
+      if (sliderVf) sliderVf.value = appState.vf;
+      if (valVf) valVf.textContent = `${Number(appState.vf).toFixed(1)} m/mnt`;
+
+      const coolantSel = document.getElementById('select-coolant');
+      const backlashSel = document.getElementById('select-backlash');
+      if (coolantSel) coolantSel.value = appState.coolant;
+      if (backlashSel) backlashSel.value = appState.backlash;
+
+      const btnMulti = document.getElementById('btn-multi-animate');
+      if (btnMulti) {
+        btnMulti.textContent = appState.multiCutActive ? `Reset ke Bahan Awal` : `Simulasikan Penyayatan`;
+      }
+
+      if (appState.casesEvaluated && appState.casesEvaluated.case1) {
+        const c1m = document.getElementById('case1-method');
+        const c1c = document.getElementById('case1-clamp');
+        if (c1m) c1m.value = appState.casesEvaluated.case1.m || '';
+        if (c1c) c1c.value = appState.casesEvaluated.case1.c || '';
+        evaluateCase(1);
+      }
+      if (appState.casesEvaluated && appState.casesEvaluated.case2) {
+        const c2m = document.getElementById('case2-method');
+        const c2f = document.getElementById('case2-fluid');
+        if (c2m) c2m.value = appState.casesEvaluated.case2.m || '';
+        if (c2f) c2f.value = appState.casesEvaluated.case2.f || '';
+        evaluateCase(2);
+      }
+
+      selectMillingType(appState.orientMode || 'slab');
+      renderMultiMillings();
+      renderBacklashSvg();
+      setSimMode(appState.simMode || 'up');
+      renderQuiz();
+
+      // Start single animation loop
+      cancelAnimationFrame(simAnimId);
+      simAnimId = requestAnimationFrame(simLoop);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

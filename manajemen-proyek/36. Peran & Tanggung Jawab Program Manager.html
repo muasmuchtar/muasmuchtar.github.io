@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Memahami Peran Program Manager — Panduan Interaktif</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Derived surface washes */
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --teal-soft-tint: color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-low));
+      --orange-soft-tint: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      --error-soft-tint: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+      --rounded-control: 0.75rem;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --hairline-border: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Shared tokens */
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.625rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      max-width: 16ch;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      max-width: 24ch;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .accent-word {
+      color: var(--secondary);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .stamp-label {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .lead-line {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.55;
+      color: var(--primary);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .teacher-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-lg);
+      max-width: 48ch;
+      margin: var(--space-md) 0;
+    }
+
+    /* Title block with multiplied orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-inline-end: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Leaf cards (Moderne treatment 1) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .leaf--cream {
+      background: var(--surface-container-low);
+    }
+    .leaf--cream:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+
+    .leaf-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .leaf-caption {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Chips & Buttons */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      width: fit-content;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--on-surface);
+    }
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container);
+    }
+    .btn-tab.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Sections & Dividers */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-border);
+    }
+    .story-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-split--reverse {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    /* Inset panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel--mirror {
+      border-radius: var(--leaf-mirror);
+    }
+
+    /* Interactive 1: Role Detective */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .quiz-choice {
+      flex: 1 1 140px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-choice:hover {
+      background: var(--surface-container);
+    }
+    .quiz-choice.is-selected-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .quiz-choice.is-selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded-control);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+    }
+    .feedback-box.is-correct {
+      background: var(--teal-soft-tint);
+      border-color: var(--primary);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-soft-tint);
+      border-color: var(--error);
+    }
+
+    /* Interactive 2: Hierarchy SVG & Inspector */
+    .hierarchy-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .svg-tier {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-tier:focus-visible {
+      outline: 3px solid var(--focus);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--ink-border);
+    }
+    td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--hairline-border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr.highlight-row td {
+      background: var(--mustard-wash);
+    }
+
+    /* Interactive 3: Responsibility Pillars */
+    .pillar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive 4: Meridian College Dependency Simulator */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .meridian-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .meridian-node {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .meridian-node:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .meridian-node.status-ok {
+      background: var(--primary-container);
+    }
+    .meridian-node.status-warn {
+      background: var(--mustard-wash);
+    }
+    .meridian-node.status-blocked {
+      background: var(--error-soft-tint);
+      border-color: var(--error);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      width: fit-content;
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .status-tag--ok {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .status-tag--warn {
+      background: var(--data-3);
+      color: var(--on-primary);
+    }
+    .status-tag--blocked {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive 5: Competency Self-Assessment + Roadmap Checklist */
+    .skill-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline-border);
+    }
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.96rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .skill-hint {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .rating-group {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .rating-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 500;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rating-btn:hover {
+      background: var(--surface-container);
+    }
+    .rating-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .step-item:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .step-item.is-done {
+      background: var(--primary-container);
+    }
+
+    .step-check {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-item.is-done .step-check {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 1.05rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item[open] summary {
+      color: var(--primary);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline-border);
+      margin-bottom: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .asymmetric-split,
+      .asymmetric-split--reverse {
+        grid-template-columns: 1fr;
+      }
+      .title-block > * {
+        padding-inline-end: 0;
+      }
+      .title-block {
+        background-image: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .skill-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING TITLE BLOCK -->
+    <header class="title-block">
+      <span class="kicker">PANDUAN BELAJAR INTERAKTIF · KEPEMIMPINAN STRATEGIS</span>
+      <h1>Mengenal Peran <span class="accent-word">Program</span> Manager</h1>
+      <p class="lead-line">
+        Halo, mari kita pelajari bersama sebuah peran penting yang sering membuat bingung: apa sebenarnya tugas seorang Program Manager, mengapa ia berbeda dari Project Manager, dan bagaimana langkah nyata meniti kariernya dari nol.
+      </p>
+      <nav class="nav-pills" aria-label="Navigasi bagian pembelajaran">
+        <a class="nav-pill" href="#bagian-definisi">01. Apa Itu Program?</a>
+        <a class="nav-pill" href="#bagian-perbandingan">02. Project vs Program vs Portfolio</a>
+        <a class="nav-pill" href="#bagian-tanggung-jawab">03. Tanggung Jawab &amp; Studi Kasus</a>
+        <a class="nav-pill" href="#bagian-langkah">04. Keahlian &amp; Langkah Karier</a>
+        <a class="nav-pill" href="#bagian-faq">05. Tanya Jawab</a>
+      </nav>
+    </header>
+
+    <!-- BAGIAN 1: DEFINISI & INTUISI -->
+    <section id="bagian-definisi" class="story-section">
+      <div class="section-header">
+        <span class="stamp-label">Bagian 01 · Fondasi Konsep</span>
+        <h2>Menghubungkan proyek-proyek terpisah menjadi satu manfaat nyata</h2>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="prose-stack">
+          <p>
+            Bayangkan Anda sedang membangun sebuah orkestra. Ada pemain biola, pemain cello, dan peniup seruling. Setiap pemain sudah sangat ahli memainkan partiturnya masing-masing—nah, di dunia kerja, merekalah para <strong>Project Manager</strong> yang fokus menuntaskan satu proyek spesifik.
+          </p>
+          <p>
+            Namun, musik yang indah tidak lahir hanya karena masing-masing pemain bermain cepat. Harus ada yang menjaga tempo bersama, memastikan bagian biola masuk tepat setelah seruling berhenti, dan menjaga agar seluruh pertunjukan mencapai tujuan emosional bagi penonton. Itulah peran <strong>Program Manager</strong>.
+          </p>
+          <blockquote class="teacher-quote">
+            “Program Manager bukan sekadar pengelola satu jadwal atau satu tim—ia adalah penjaga jembatan antara hasil proyek dan manfaat bisnis jangka panjang.”
+          </blockquote>
+          <p>
+            Secara formal, <strong>Program Manager</strong> adalah profesional senior yang mengoordinasikan sekumpulan proyek yang saling berkaitan agar bersama-sama menghasilkan manfaat strategis dan dampak organisasi yang tidak mungkin tercapai bila proyek-proyek tersebut berjalan sendiri-sendiri.
+          </p>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+          <article class="leaf reveal-item">
+            <span class="chip">Definisi Kunci</span>
+            <div class="leaf-value">Bukan Sekadar Kumpulan Proyek</div>
+            <p class="leaf-caption">
+              Sepuluh proyek konstruksi di sepuluh kota berbeda <strong>belum tentu</strong> membentuk sebuah program. Tetapi jika proyek gudang, teknologi armada, <em>onboarding</em> pemasok, dan optimasi rute dibangun bersama untuk melahirkan kapabilitas logistik nasional baru—barulah itu disebut <strong>Program</strong>.
+            </p>
+          </article>
+          <article class="leaf reveal-item">
+            <span class="chip">Jangkauan Kerja</span>
+            <div class="leaf-value">Lintas Tim &amp; Tata Kelola</div>
+            <p class="leaf-caption">
+              Program Manager bekerja bersama para Project Manager, tim operasional, keuangan, pengadaan, kepatuhan, pelanggan, vendor, sekaligus melapor kepada sponsor atau komite pengarah (<em>steering committee</em>).
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERAKTIF 1: LATIHAN DETEKSI PERAN -->
+      <div class="panel reveal-item">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <div>
+            <span class="kicker">LATIHAN 01 · UJI INTUISI BERSAMA GURU</span>
+            <h3 style="margin-top: var(--space-xs);">Proyek Tunggal atau Sebuah Program?</h3>
+          </div>
+          <span class="chip" id="quiz-score-badge">Skor latihan: 0 / 4</span>
+        </div>
+        <p>
+          Sebelum melangkah lebih jauh, mari uji pemahaman awal Anda. Pilih peran mana yang paling tepat memimpin masing-masing situasi di bawah ini, lalu baca penjelasan singkatnya.
+        </p>
+
+        <div class="quiz-grid" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: PROJECT VS PROGRAM VS PORTFOLIO -->
+    <section id="bagian-perbandingan" class="story-section">
+      <div class="section-header">
+        <span class="stamp-label">Bagian 02 · Peta Hierarki</span>
+        <h2>Bagaimana strategi berubah menjadi hasil lewat Portfolio, Program, dan Project</h2>
+      </div>
+
+      <div class="asymmetric-split asymmetric-split--reverse">
+        <div class="hierarchy-svg-wrap reveal-item">
+          <span class="kicker">DIAGRAM INTERAKTIF · KLIK LAPISAN UNTUK MEMBEDAH</span>
+          <h3 style="margin: var(--space-xs) 0 var(--space-md);">Tiga Lapisan Eksekusi Strategi</h3>
+          <svg viewBox="0 0 460 330" width="100%" style="display: block; min-height: 280px;" role="img" aria-label="Diagram hierarki Portfolio, Program, dan Project">
+            <!-- Portfolio Outer Box -->
+            <g class="svg-tier" id="tier-portfolio" tabindex="0" role="button" aria-label="Pilih lapisan Portfolio" onclick="selectHierarchyTier('portfolio')" onkeydown="handleTierKey(event, 'portfolio')">
+              <rect x="14" y="14" width="432" height="302" rx="18" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5"></rect>
+              <text x="34" y="44" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface-variant)" letter-spacing="1.2">LAPISAN 01 · PORTFOLIO</text>
+              <text x="34" y="70" font-family="DM Serif Display, serif" font-size="22" fill="var(--on-surface)">Memilih &amp; Memprioritaskan Investasi</text>
+            </g>
+
+            <!-- Program Middle Box -->
+            <g class="svg-tier" id="tier-program" tabindex="0" role="button" aria-label="Pilih lapisan Program" onclick="selectHierarchyTier('program')" onkeydown="handleTierKey(event, 'program')">
+              <rect x="36" y="92" width="388" height="202" rx="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"></rect>
+              <text x="56" y="120" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary-container)" letter-spacing="1.2">LAPISAN 02 · PROGRAM</text>
+              <text x="56" y="146" font-family="DM Serif Display, serif" font-size="21" fill="var(--on-surface)">Menyatukan Perubahan &amp; Manfaat</text>
+            </g>
+
+            <!-- Project Inner Boxes -->
+            <g class="svg-tier" id="tier-project" tabindex="0" role="button" aria-label="Pilih lapisan Project" onclick="selectHierarchyTier('project')" onkeydown="handleTierKey(event, 'project')">
+              <rect x="58" y="170" width="104" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="72" y="198" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--primary)">PROYEK A</text>
+              <text x="72" y="218" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">Booking</text>
+              <text x="72" y="236" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">Online</text>
+
+              <rect x="178" y="170" width="104" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="192" y="198" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--primary)">PROYEK B</text>
+              <text x="192" y="218" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">Rekam</text>
+              <text x="192" y="236" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">Medis</text>
+
+              <rect x="298" y="170" width="104" height="100" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="312" y="198" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--primary)">PROYEK C</text>
+              <text x="312" y="218" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">Pelatihan</text>
+              <text x="312" y="236" font-family="Lexend, sans-serif" font-size="12" fill="var(--on-surface)">&amp; Privasi</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel panel--mirror reveal-item">
+          <div class="pillar-controls" role="group" aria-label="Pilih lapisan hierarki">
+            <button type="button" class="btn btn-tab" id="btn-tier-portfolio" onclick="selectHierarchyTier('portfolio')">Portfolio</button>
+            <button type="button" class="btn btn-tab is-active" id="btn-tier-program" onclick="selectHierarchyTier('program')">Program</button>
+            <button type="button" class="btn btn-tab" id="btn-tier-project" onclick="selectHierarchyTier('project')">Project</button>
+          </div>
+          <div id="tier-detail-box" class="prose-stack"></div>
+        </div>
+      </div>
+
+      <!-- TABEL PERBANDINGAN LANGSUNG -->
+      <div class="prose-stack">
+        <h3>Perbedaan Harian: Program Manager vs Project Manager</h3>
+        <p>
+          Kesalahan yang paling sering terjadi adalah menganggap Program Manager hanyalah “Project Manager yang lebih senior”. Senioritas memang sering menyertai, tetapi pembeda utamanya adalah <strong>apa yang dijaga dan bagaimana keberhasilan diukur</strong>.
+        </p>
+      </div>
+
+      <div class="table-wrap reveal-item">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Program Manager</th>
+              <th>Project Manager</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ruang Lingkup</strong></td>
+              <td>Mengoordinasikan beberapa proyek terkait, sub-program, dan aktivitas pendukung secara bersamaan.</td>
+              <td>Mengelola satu proyek terdefinisi dengan hasil keluaran (<em>deliverable</em>) yang spesifik.</td>
+            </tr>
+            <tr>
+              <td><strong>Rentang Waktu</strong></td>
+              <td>Berlangsung lebih panjang, bersifat iteratif, dan berorientasi pada perubahan berkelanjutan.</td>
+              <td>Mengikuti siklus hidup proyek yang lebih terbatas dan memiliki batas akhir yang jelas.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Ukuran Sukses</strong></td>
+              <td>Diukur dari <strong>manfaat nyata (benefits)</strong>, keselarasan strategi, adopsi pengguna, dan nilai jangka panjang.</td>
+              <td>Diukur dari ketepatan pengiriman <em>output</em> sesuai ruang lingkup, waktu, biaya, dan mutu yang disepakati.</td>
+            </tr>
+            <tr>
+              <td><strong>Fokus Utama</strong></td>
+              <td>Integrasi lintas tim, pengelolaan ketergantungan, tata kelola, penyelarasan pemangku kepentingan, dan manfaat bisnis.</td>
+              <td>Perencanaan detail, eksekusi, pengendalian tugas, koordinasi tim, dan penyelesaian <em>output</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PERAN TERKAIT -->
+      <div class="card-grid reveal-item">
+        <article class="leaf leaf--cream">
+          <span class="chip">Peran Tetangga</span>
+          <h3>Product Manager</h3>
+          <p class="leaf-caption">
+            Memegang kendali atas arah produk, proposisi nilai, fitur, dan siklus hidup sebuah produk atau layanan—menjawab pertanyaan: <em>“Apa yang dibutuhkan pelanggan?”</em>
+          </p>
+        </article>
+        <article class="leaf leaf--cream">
+          <span class="chip">Peran Tetangga</span>
+          <h3>Portfolio Manager</h3>
+          <p class="leaf-caption">
+            Memprioritaskan alokasi sumber daya dan investasi di seluruh proyek, program, dan operasional—menjawab pertanyaan: <em>“Di mana organisasi harus berinvestasi?”</em>
+          </p>
+        </article>
+        <article class="leaf leaf--cream">
+          <span class="chip">Catatan Penting</span>
+          <h3>Apakah Selalu Lebih Tinggi?</h3>
+          <p class="leaf-caption">
+            Cakupan Program Manager memang lebih luas karena berurusan dengan strategi dan tata kelola lintas proyek. Namun, paling akurat menyebut perannya <strong>lebih luas</strong>, bukan otomatis lebih superior di setiap struktur perusahaan.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: TANGGUNG JAWAB & STUDI KASUS -->
+    <section id="bagian-tanggung-jawab" class="story-section">
+      <div class="section-header">
+        <span class="stamp-label">Bagian 03 · Tanggung Jawab &amp; Praktik</span>
+        <h2>Lima pilar kerja Program Manager dan cara menyelamatkan proyek yang saling bergantung</h2>
+      </div>
+
+      <p>
+        Jika diringkas dalam satu pertanyaan pengingat: <em>“Siapa yang bertanggung jawab memastikan hasil proyek benar-benar berubah menjadi manfaat bisnis?”</em> Di banyak organisasi, tugas tersebut dipegang oleh Program Manager bersama sponsor, PMO, dan tim operasional. Klik lima pilar di bawah ini untuk melihat aktivitas nyatanya.
+      </p>
+
+      <!-- INTERAKTIF: 5 PILAR TANGGUNG JAWAB -->
+      <div class="panel reveal-item">
+        <div class="pillar-controls" role="group" aria-label="Pilih pilar tanggung jawab Program Manager">
+          <button type="button" class="btn btn-tab is-active" id="pillar-btn-0" onclick="selectPillar(0)">01. Strategi &amp; Business Case</button>
+          <button type="button" class="btn btn-tab" id="pillar-btn-1" onclick="selectPillar(1)">02. Ketergantungan</button>
+          <button type="button" class="btn btn-tab" id="pillar-btn-2" onclick="selectPillar(2)">03. Pemangku Kepentingan</button>
+          <button type="button" class="btn btn-tab" id="pillar-btn-3" onclick="selectPillar(3)">04. Risiko Sistemik</button>
+          <button type="button" class="btn btn-tab" id="pillar-btn-4" onclick="selectPillar(4)">05. Transisi &amp; Manfaat</button>
+        </div>
+        <div id="pillar-detail" class="asymmetric-split" style="padding-top: var(--space-sm);"></div>
+      </div>
+
+      <!-- STUDI KASUS MERIDIAN COLLEGE -->
+      <div class="prose-stack">
+        <h3>Simulasi Kasus Nyata: Transformasi Digital Meridian College (£1,8 Juta)</h3>
+        <p>
+          Mari kita lihat bagaimana koordinasi bekerja di lapangan melalui studi kasus <strong>Meridian College</strong>—sebuah institusi pendidikan yang menyetujui program transformasi digital berdurasi <strong>2 tahun</strong> dengan anggaran <strong>£1,8 juta</strong> demi meningkatkan keberhasilan mahasiswa daring. Program ini terdiri dari 4 proyek komponen yang saling terhubung erat.
+        </p>
+      </div>
+
+      <div class="panel panel--mirror reveal-item">
+        <span class="kicker">SIMULATOR KETERGANTUNGAN · UJI SKENARIO RISIKO</span>
+        <p style="font-size: 0.96rem;">
+          Coba klik skenario di bawah ini untuk melihat bagaimana kendala pada satu proyek memengaruhi proyek lain, serta keputusan apa yang diambil seorang Program Manager:
+        </p>
+        <div class="sim-controls" role="group" aria-label="Pilih skenario simulasi Meridian College">
+          <button type="button" class="btn btn-tab is-active" id="sim-btn-normal" onclick="runMeridianSim('normal')">Semua Terkoordinasi</button>
+          <button type="button" class="btn btn-tab" id="sim-btn-lms" onclick="runMeridianSim('lms')">Platform LMS Terlambat</button>
+          <button type="button" class="btn btn-tab" id="sim-btn-privacy" onclick="runMeridianSim('privacy')">Izin Privasi Data Tertunda</button>
+          <button type="button" class="btn btn-tab" id="sim-btn-training" onclick="runMeridianSim('training')">Pelatihan Dosen Dilewati</button>
+        </div>
+
+        <div class="meridian-nodes" id="meridian-nodes-grid"></div>
+
+        <div class="feedback-box" id="meridian-teacher-note"></div>
+      </div>
+
+      <!-- DUA CONTOH JOB DESCRIPTION & BATASAN -->
+      <div class="prose-stack">
+        <h3>Gambaran Job Description di Dua Industri Berbeda</h3>
+        <p>
+          Walaupun sering diasosiasikan dengan perangkat lunak (<em>Technical Program Manager</em>), peran ini hadir di mana pun perubahan besar membutuhkan orkestrasi: kesehatan, pemerintahan, pendidikan, infrastruktur, hingga manufaktur.
+        </p>
+      </div>
+
+      <div class="card-grid reveal-item">
+        <article class="leaf">
+          <span class="chip">Contoh 01 · Transformasi Digital</span>
+          <h3>Program Manager Transformasi Digital</h3>
+          <p class="leaf-caption">
+            Mengawasi proyek sistem <em>cloud</em>, keamanan siber, manajemen data, dan pelatihan karyawan secara terpadu. Mengelola ketergantungan antara kesiapan teknologi dan kesiapan staf agar efisiensi serta pengalaman pelanggan meningkat bersama.
+          </p>
+        </article>
+        <article class="leaf">
+          <span class="chip">Contoh 02 · Pengembangan Produk</span>
+          <h3>Program Manager Peluncuran Produk</h3>
+          <p class="leaf-caption">
+            Menyatukan tim desain produk, manufaktur, pemasaran, pengujian mutu, dan distribusi. Mengelola sumber daya bersama serta menuntaskan hambatan lintas fungsi agar peluncuran produk membuahkan hasil komersial sesuai target.
+          </p>
+        </article>
+      </div>
+
+      <div class="panel reveal-item">
+        <span class="kicker">CATATAN KRITIS GURU · KAPAN TIDAK PERLU PROGRAM MANAGER?</span>
+        <p>
+          Manajemen program menciptakan nilai besar ketika koordinasi lintas proyek menghasilkan manfaat ekstra. Sebaliknya, jika suatu organisasi hanya menjalankan satu proyek mandiri dengan ruang lingkup jelas dan dampak lintas divisi yang minim, memaksakan struktur program justru hanya akan <strong>menambah birokrasi</strong> tanpa nilai tambah.
+        </p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: KEAHLIAN & LANGKAH DEMI LANGKAH -->
+    <section id="bagian-langkah" class="story-section">
+      <div class="section-header">
+        <span class="stamp-label">Bagian 04 · Peta Jalan Karier</span>
+        <h2>Keahlian yang dicari pemberi kerja dan 5 langkah menjadi Program Manager</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Pemberi kerja mencari sosok yang sanggup menavigasi ketidakpastian. Pengetahuan teknis di bidang tertentu memang membantu, tetapi kemampuan terpenting seorang Program Manager adalah <strong>penilaian terintegrasi</strong>—melihat kaitan antara anggaran, risiko, politik pemangku kepentingan, dan dampak operasional.
+        </p>
+      </div>
+
+      <!-- INTERAKTIF: PETA KEAHLIAN DIRI -->
+      <div class="asymmetric-split">
+        <div class="panel reveal-item">
+          <span class="kicker">REFLEKSI DIRI · NILAI KEAHLIAN ANDA SAAT INI (1–5)</span>
+          <h3>Lima Pilar Kompetensi Inti</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            Klik angka 1 (pemula) sampai 5 (mahir) untuk melihat profil kekuatan Anda saat ini. Progres tersimpan otomatis di ruang belajar Anda.
+          </p>
+          <div id="skills-assessment-list"></div>
+        </div>
+
+        <div class="panel panel--mirror reveal-item">
+          <span class="kicker">RINGKASAN PROFIL KOMPETENSI</span>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm);">
+            <div class="leaf-value" id="skill-avg-display">3.0 / 5.0</div>
+            <span class="chip" id="skill-level-badge">Tahap Transisi</span>
+          </div>
+          <svg id="skills-bar-svg" viewBox="0 0 380 220" width="100%" style="display: block; min-height: 210px;" role="img" aria-label="Grafik tingkat kompetensi diri untuk peran Program Manager"></svg>
+          <p id="skill-teacher-advice" style="font-size: 0.95rem; line-height: 1.55;"></p>
+        </div>
+      </div>
+
+      <!-- 5 LANGKAH BERURUTAN + CHECKLIST -->
+      <div class="prose-stack">
+        <h3>Panduan 5 Langkah Meniti Karier Menjadi Program Manager</h3>
+        <p>
+          Mayoritas Program Manager tidak memulai karier langsung di posisi ini. Mereka berangkat dari manajemen proyek, operasional, rekayasa (<em>engineering</em>), konsultansi, analisis bisnis, atau pengiriman produk, lalu memperluas jangkauannya secara bertahap. Tandai langkah yang sudah Anda jalani di bawah ini:
+        </p>
+      </div>
+
+      <div class="panel reveal-item">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="kicker">PROGRES LANGKAH KARIER ANDA</span>
+            <h3 id="roadmap-progress-title" style="margin-top: var(--space-xs);">0 dari 5 langkah ditandai selesai</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="exportLearningPlan()">Unduh Rencana Belajar (.txt)</button>
+            <button type="button" class="btn btn-tertiary" id="reset-progress-btn" onclick="resetUserProgress(this)">Reset Progres</button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="roadmap-progressbar">
+          <div class="progress-fill" id="roadmap-progress-fill"></div>
+        </div>
+        <p id="export-status-msg" style="font-size: 0.9rem; color: var(--primary); min-height: 1.4em;"></p>
+
+        <div class="roadmap-list" id="roadmap-steps-list"></div>
+      </div>
+
+      <div class="card-grid reveal-item">
+        <article class="leaf">
+          <span class="chip">Jalur Transisi 01</span>
+          <div class="leaf-value">PM → Senior PM → Program Manager</div>
+          <p class="leaf-caption">
+            Jalur paling umum bagi praktisi manajemen proyek yang mulai memimpin proyek-proyek saling terhubung dan berinteraksi dengan sponsor eksekutif.
+          </p>
+        </article>
+        <article class="leaf">
+          <span class="chip">Jalur Transisi 02</span>
+          <div class="leaf-value">Spesialis Teknis → Technical PM</div>
+          <p class="leaf-caption">
+            Cocok bagi insinyur atau arsitek sistem yang mengoordinasikan integrasi sistem, keamanan, serta platform produk di bidang teknologi.
+          </p>
+        </article>
+        <article class="leaf">
+          <span class="chip">Jalur Transisi 03</span>
+          <div class="leaf-value">Pemimpin Operasi → Transformation PM</div>
+          <p class="leaf-caption">
+            Ideal bagi manajer operasional yang terbiasa menjaga adopsi proses baru dan memastikan keberlanjutan layanan di organisasi.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: FAQ -->
+    <section id="bagian-faq" class="story-section">
+      <div class="section-header">
+        <span class="stamp-label">Bagian 05 · Tanya Jawab Ringkas</span>
+        <h2>Pertanyaan yang paling sering diajukan pemula</h2>
+      </div>
+
+      <div class="faq-list reveal-item" id="faq-container"></div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Catatan Sumber &amp; Referensi Materi</strong>
+      <p>
+        Seluruh definisi, perbandingan peran, studi kasus Meridian College, serta panduan pengembangan karier pada halaman ini disusun dan diadaptasi ke dalam bahasa Indonesia berdasarkan artikel referensi: <em>“What Is a Program Manager? Role, Responsibilities &amp; Job Description”</em> (Academy for International Modern Studies / AIMS, 2026).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (backtick template literals for safety)
+       ============================================================ */
+    const QUIZ_SCENARIOS = [
+      {
+        id: `q1`,
+        title: `1. Situs Web Profil Sekolah`,
+        desc: `Sebuah sekolah membutuhkan situs web profil baru dengan jadwal peluncuran 3 bulan, satu tim pengembang, dan ruang lingkup yang sudah jelas.`,
+        correct: `pm`,
+        explainCorrect: `Tepat sekali! Ini adalah satu proyek tunggal yang mandiri tanpa ketergantungan lintas inisiatif besar, sehingga cukup ditangani oleh seorang Project Manager.`,
+        explainWrong: `Belum tepat. Karena hanya ada satu hasil spesifik dengan batas waktu dan ruang lingkup jelas tanpa koordinasi lintas proyek terkait, Project Manager sudah memadai.`
+      },
+      {
+        id: `q2`,
+        title: `2. Layanan Pasien Digital Terpadu`,
+        desc: `Grup rumah sakit meluncurkan aplikasi booking janji temu, rekam medis elektronik, konsultasi jarak jauh, pelatihan staf, dan kepatuhan privasi data sekaligus.`,
+        correct: `pgm`,
+        explainCorrect: `Benar! Kelima proyek ini harus menyatu agar pasien merasakan satu pengalaman layanan yang lebih baik—perlu Program Manager untuk menjaga integrasinya.`,
+        explainWrong: `Coba perhatikan keterkaitannya: booking, rekam medis, pelatihan staf, dan privasi data tidak bisa berjalan terpisah jika ingin menciptakan pengalaman pasien yang utuh. Ini butuh Program Manager.`
+      },
+      {
+        id: `q3`,
+        title: `3. Sepuluh Renovasi Kantor Terpisah`,
+        desc: `Perusahaan merenovasi atap dan cat pada sepuluh kantor cabang berbeda. Masing-masing renovasi berdiri sendiri dan tidak saling memengaruhi.`,
+        correct: `pm`,
+        explainCorrect: `Betul! Proyek yang sekadar mirip atau berjumlah banyak tidak otomatis menjadi program jika hasil antar-proyeknya tidak saling terhubung.`,
+        explainWrong: `Hati-hati terkecoh jumlahnya! Meskipun ada 10 proyek, ketidakterkaitan hasil membuat struktur program justru berisiko menambah birokrasi yang tidak perlu.`
+      },
+      {
+        id: `q4`,
+        title: `4. Kapabilitas Logistik Nasional`,
+        desc: `Perusahaan membangun gudang baru, teknologi pelacakan armada, sistem onboarding pemasok, serta optimasi rute untuk membentuk jaringan pengiriman nasional baru.`,
+        correct: `pgm`,
+        explainCorrect: `Sangat tepat! Keempat inisiatif ini hanya menghasilkan kapabilitas logistik nasional yang utuh bila dikelola sebagai satu Program terkoordinasi.`,
+        explainWrong: `Perhatikan tujuan akhirnya: gudang, armada, pemasok, dan rute baru menciptakan nilai maksimal hanya jika bergerak serentak. Itulah tugas Program Manager.`
+      }
+    ];
+
+    const HIERARCHY_DATA = {
+      portfolio: {
+        badge: `Lapisan 01 · Arah Investasi`,
+        title: `Portfolio Management — Memilih Investasi yang Tepat`,
+        summary: `Portfolio mengelompokkan proyek, program, dan operasional untuk menjawab pertanyaan strategis: investasi mana yang paling layak didanai agar risiko seimbang dan nilai organisasi maksimal.`,
+        question: `Pertanyaan inti: “Apakah inisiatif ini layak mendapat anggaran dan sumber daya?”`,
+        example: `Contoh Layanan Kesehatan: Grup rumah sakit menyetujui sebuah “Portfolio Pengalaman Pasien” sebagai prioritas strategis tahunan sebelum menentukan program apa saja yang masuk di dalamnya.`
+      },
+      program: {
+        badge: `Lapisan 02 · Jembatan Strategi & Manfaat`,
+        title: `Program Management — Menyatukan Perubahan`,
+        summary: `Program Manager berada di tengah—antara arahan eksekutif dan eksekusi lapangan. Tugasnya memastikan beberapa proyek terkait berjalan selaras sehingga menghasilkan manfaat yang tak bisa diraih secara terpisah.`,
+        question: `Pertanyaan inti: “Bagaimana proyek-proyek ini bekerja bersama agar manfaat bisnis benar-benar terwujud?”`,
+        example: `Contoh Layanan Kesehatan: Di dalam portofolio tadi, dibentuk “Program Layanan Digital” yang menyatukan proyek booking, rekam medis elektronik, konsultasi jarak jauh, pelatihan staf, dan privasi data.`
+      },
+      project: {
+        badge: `Lapisan 03 · Eksekusi Hasil Nyata`,
+        title: `Project Management — Mengirim Output Spesifik`,
+        summary: `Project adalah upaya sementara untuk menghasilkan produk, layanan, atau hasil tertentu. Project Manager menjaga ruang lingkup, jadwal, anggaran, mutu, dan risiko pada tingkat proyek tunggal.`,
+        question: `Pertanyaan inti: “Apakah output proyek ini selesai tepat waktu, sesuai anggaran, dan memenuhi mutu?”`,
+        example: `Contoh Layanan Kesehatan: Tim Proyek Rekam Medis fokus membangun modul rekam medis digital hingga siap digunakan sesuai spesifikasi.`
+      }
+    };
+
+    const PILLARS_DATA = [
+      {
+        title: `01. Penyelarasan Strategis & Business Case`,
+        role: `Dimulai dari pertanyaan “Mengapa program ini ada?”`,
+        desc: `Program Manager mengklarifikasi business case, merumuskan manfaat terukur yang diharapkan, menyusun struktur proyek-proyek komponen, membantu pemilihan Project Manager, serta membangun peta jalan (roadmap) yang menunjukkan bagaimana seluruh hasil akan menyatu seiring waktu.`,
+        takeaway: `Fokus utama: memastikan setiap komponen proyek tetap setia pada tujuan strategis organisasi.`
+      },
+      {
+        title: `02. Koordinasi & Manajemen Ketergantungan`,
+        role: `Menjaga ritme antar-proyek agar tidak saling menjegal`,
+        desc: `Di dalam program, hasil dari Proyek A sering kali menjadi bahan baku bagi Proyek B. Program Manager menyelaraskan jadwal, alokasi sumber daya bersama, kebutuhan pengadaan (procurement), serta komunikasi lintas tim agar tidak terjadi kemacetan.`,
+        takeaway: `Fokus utama: output satu proyek harus siap tepat waktu dan tepat mutu bagi proyek berikutnya.`
+      },
+      {
+        title: `03. Manajemen Pemangku Kepentingan`,
+        role: `Menyelaraskan kepentingan yang kerap bertabrakan`,
+        desc: `Sponsor biasanya menginginkan manfaat cepat, tim keuangan menuntut pengendalian biaya, tim operasional khawatir gangguan kerja, dan pengguna akhir mungkin menolak cara kerja baru. Program Manager menerjemahkan seluruh kekhawatiran ini menjadi keputusan realistis.`,
+        takeaway: `Fokus utama: membangun kesepakatan bersama dan melaporkan progres terpadu ke sponsor serta komite tata kelola.`
+      },
+      {
+        title: `04. Tata Kelola Risiko Sistemik`,
+        role: `Melihat efek riak di luar batas satu proyek`,
+        desc: `Risiko proyek biasanya hanya berdampak pada satu deliverable. Sebaliknya, risiko program bersifat sistemik: dapat memengaruhi beberapa proyek sekaligus, mengguncang kelayakan business case, menghambat persetujuan regulasi, hingga merusak adopsi operasional.`,
+        takeaway: `Fokus utama: mendeteksi dan memitigasi risiko lintas proyek sebelum mengganggu nilai keseluruhan program.`
+      },
+      {
+        title: `05. Realisasi Manfaat & Transisi ke Operasional`,
+        role: `Pekerjaan belum selesai saat proyek selesai dibangun`,
+        desc: `Keberhasilan program diukur melampaui waktu dan anggaran—yakni tercapainya peningkatan kapabilitas, efisiensi biaya, kualitas layanan, kepatuhan, atau kepuasan pengguna. Program Manager mengawal transisi ke tim operasional agar manfaat terus bertahan setelah tim proyek bubar.`,
+        takeaway: `Fokus utama: memastikan hasil proyek benar-benar dipakai dan menghasilkan nilai jangka panjang.`
+      }
+    ];
+
+    const MERIDIAN_SCENARIOS = {
+      normal: {
+        nodes: [
+          { name: `1. Platform LMS`, target: `Target: 9 Bulan`, status: `ok`, badge: `Siap Tepat Waktu`, note: `LMS dipilih dan terpasang sebelum proses migrasi mata kuliah dimulai.` },
+          { name: `2. Kurikulum (30 Mata Kuliah)`, target: `Rubrik & Interaktif`, status: `ok`, badge: `Terintegrasi`, note: `Pelatihan dosen tuntas sebelum peluncuran dan konten siap masuk LMS.` },
+          { name: `3. Dukungan Mahasiswa`, target: `Live Chat & Peringatan Dini`, status: `ok`, badge: `Beroperasi`, note: `Alur bimbingan dan live chat aktif sebelum penerimaan mahasiswa baru.` },
+          { name: `4. Dasbor Analitik`, target: `Retensi & Kepuasan`, status: `ok`, badge: `Disetujui Privasi`, note: `Izin privasi data beres sehingga dasbor keterlibatan berjalan lancar.` }
+        ],
+        teacherNote: `<strong>Analisis Guru:</strong> Inilah kondisi ideal berkat koordinasi Program Manager. Empat output terpisah berubah menjadi satu kapabilitas institusional baru senilai £1,8 juta yang terukur.`
+      },
+      lms: {
+        nodes: [
+          { name: `1. Platform LMS`, target: `Target: 9 Bulan`, status: `blocked`, badge: `Terlambat 3 Bulan`, note: `Pemilihan vendor dan implementasi LMS mundur dari jadwal bulan ke-9.` },
+          { name: `2. Kurikulum (30 Mata Kuliah)`, target: `Rubrik & Interaktif`, status: `warn`, badge: `Tertahan Migrasi`, note: `30 mata kuliah selesai dirancang, namun belum bisa diunggah ke platform.` },
+          { name: `3. Dukungan Mahasiswa`, target: `Live Chat & Peringatan Dini`, status: `warn`, badge: `Integrasi Tertunda`, note: `Fitur peringatan dini gagal terhubung karena LMS belum aktif.` },
+          { name: `4. Dasbor Analitik`, target: `Retensi & Kepuasan`, status: `blocked`, badge: `Kehilangan Data`, note: `Tidak ada data aktivitas belajar untuk dianalisis pada awal semester.` }
+        ],
+        teacherNote: `<strong>Tindakan Program Manager:</strong> Karena ketergantungan hulu macet, Program Manager menggeser urutan pelatihan dosen ke lingkungan uji coba (<em>sandbox</em>), meninjau ulang jadwal rilis bersama sponsor, dan menyiapkan rencana kontingensi sebelum mahasiswa masuk.`
+      },
+      privacy: {
+        nodes: [
+          { name: `1. Platform LMS`, target: `Target: 9 Bulan`, status: `ok`, badge: `Berjalan`, note: `Platform teknis siap digunakan.` },
+          { name: `2. Kurikulum (30 Mata Kuliah)`, target: `Rubrik & Interaktif`, status: `ok`, badge: `Berjalan`, note: `Materi pembelajaran daring tersedia.` },
+          { name: `3. Dukungan Mahasiswa`, target: `Live Chat & Peringatan Dini`, status: `warn`, badge: `Fitur Terbatas`, note: `Peringatan risiko dini tertahan karena belum boleh memproses data keterlibatan.` },
+          { name: `4. Dasbor Analitik`, target: `Retensi & Kepuasan`, status: `blocked`, badge: `Diblokir Regulasi`, note: `Persetujuan privasi data belum terbit sehingga dasbor dilarang meluncur.` }
+        ],
+        teacherNote: `<strong>Tindakan Program Manager:</strong> Risiko kepatuhan dan privasi bukan urusan satu proyek saja. Program Manager segera melibatkan tim hukum dan kepatuhan sejak awal agar persetujuan privasi mendahului tahap integrasi analitik.`
+      },
+      training: {
+        nodes: [
+          { name: `1. Platform LMS`, target: `Target: 9 Bulan`, status: `ok`, badge: `Terpasang`, note: `Sistem LMS aktif secara teknis.` },
+          { name: `2. Kurikulum (30 Mata Kuliah)`, target: `Rubrik & Interaktif`, status: `blocked`, badge: `Adopsi Rendah`, note: `Dosen belum terlatih sehingga fitur interaktif dan rubrik gagal dimanfaatkan.` },
+          { name: `3. Dukungan Mahasiswa`, target: `Live Chat & Peringatan Dini`, status: `warn`, badge: `Beban Melonjak`, note: `Tim dukungan kebanjiran pertanyaan teknis dari kelas yang bingung.` },
+          { name: `4. Dasbor Analitik`, target: `Retensi & Kepuasan`, status: `warn`, badge: `Manfaat Turun`, note: `Skor kepuasan mahasiswa anjlok meski proyek teknologi selesai tepat waktu.` }
+        ],
+        teacherNote: `<strong>Tindakan Program Manager:</strong> Proyek bisa selesai tepat waktu di atas kertas, tetapi <em>manfaat program gagal terwujud</em> tanpa adopsi manusia! Program Manager wajib mengawal manajemen perubahan dan pelatihan sebelum peluncuran.`
+      }
+    };
+
+    const SKILLS_LIST = [
+      { id: `leadership`, name: `Kepemimpinan Lintas Tim`, hint: `Memandu banyak tim tanpa melakukan micromanagement.` },
+      { id: `communication`, name: `Komunikasi & Negosiasi`, hint: `Menyelaraskan sponsor, PM, vendor, regulator, dan pengguna.` },
+      { id: `analytical`, name: `Berpikir Analitis`, hint: `Menimbang progres, risiko, manfaat, dan trade-off lintas komponen.` },
+      { id: `systems`, name: `Berpikir Sistemik (Systems Thinking)`, hint: `Melihat bagaimana perubahan di satu proyek memengaruhi seluruh program.` },
+      { id: `change`, name: `Manajemen Perubahan`, hint: `Mendukung adopsi pengguna dan transisi ke operasional jangka panjang.` }
+    ];
+
+    const ROADMAP_STEPS = [
+      {
+        id: `step1`,
+        num: `01`,
+        title: `Bangun Fondasi Manajemen Proyek yang Kuat`,
+        desc: `Kuasai metode perencanaan, pengendalian jadwal dan biaya, manajemen risiko dasar, serta komunikasi pemangku kepentingan pada satu proyek terlebih dahulu.`
+      },
+      {
+        id: `step2`,
+        num: `02`,
+        title: `Cari Pengalaman Lintas Proyek yang Saling Bergantung`,
+        desc: `Ambil peran mengelola beberapa proyek sekaligus, terutama situasi di mana tim berbagi sumber daya dan hasil satu proyek menentukan proyek lain.`
+      },
+      {
+        id: `step3`,
+        num: `03`,
+        title: `Kembangkan Ketajaman Bisnis & Tata Kelola`,
+        desc: `Pelajari strategi organisasi, penyusunan anggaran (business case), tata kelola (governance), pengukuran realisasi manfaat, serta adopsi perubahan.`
+      },
+      {
+        id: `step4`,
+        num: `04`,
+        title: `Perkuat Kredensial Pendidikan & Sertifikasi`,
+        desc: `Gelar di bidang bisnis, teknik, sistem informasi, manajemen, atau administrasi publik—ditambah sertifikasi profesional atau studi pascasarjana—membantu memformalkan keahlian.`
+      },
+      {
+        id: `step5`,
+        num: `05`,
+        title: `Terapkan Pembelajaran Berkelanjutan`,
+        desc: `Lingkungan program terus bergeser akibat perubahan teknologi, regulasi, dan dinamika pasar. Terus perbarui wawasan lintas industri dan kepemimpinan strategis.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `Apa definisi Program Manager yang paling mudah dipahami pemula?`,
+        a: `Program Manager adalah peran yang menghubungkan strategi organisasi dengan eksekusi di lapangan dengan cara mengoordinasikan beberapa proyek terkait. Tujuannya memastikan hasil proyek yang terpisah menyatu menjadi manfaat nyata, seperti kualitas layanan lebih baik, efisiensi, atau kepatuhan.`
+      },
+      {
+        q: `Apakah Programme Manager sama dengan Program Manager?`,
+        a: `Ya, dalam praktik profesional keduanya merujuk pada peran koordinasi strategis yang sama. Istilah “Programme Manager” lebih umum digunakan di Inggris, Eropa, dan negara Persemakmuran, sedangkan “Program Manager” lebih umum di Amerika Serikat dan perusahaan teknologi global.`
+      },
+      {
+        q: `Apa saja yang dilakukan Program Manager setiap hari?`,
+        a: `Sehari-hari seorang Program Manager meninjau progres proyek komponen, menyelesaikan hambatan ketergantungan antar-tim, menyiapkan laporan tata kelola bagi sponsor, mengelola risiko lintas proyek, menyelaraskan sumber daya, mendampingi para Project Manager, dan memeriksa apakah manfaat program masih sesuai jalur.`
+      },
+      {
+        q: `Bisakah Program Manager hanya mengelola satu proyek saja?`,
+        a: `Di organisasi kecil hal itu terkadang terjadi, tetapi bukan penggunaan peran yang ideal. Jika hanya ada satu proyek mandiri tanpa ketergantungan lintas proyek yang kompleks, seorang Project Manager biasanya sudah cukup.`
+      },
+      {
+        q: `Apa yang dimaksud dengan Benefits Realization dalam Program Management?`,
+        a: `Benefits realization adalah proses merencanakan, mengukur, mewujudkan, dan menjaga keberlanjutan nilai yang diharapkan dari suatu program. Proses ini memastikan output proyek benar-benar menghasilkan perbaikan nyata—bukan sekadar selesai dibangun lalu ditinggalkan.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE
+       ============================================================ */
+    let appState = {
+      quizAnswers: {},
+      selectedTier: `program`,
+      selectedPillar: 0,
+      selectedSim: `normal`,
+      skillRatings: {
+        leadership: 3,
+        communication: 3,
+        analytical: 3,
+        systems: 3,
+        change: 3
+      },
+      completedSteps: []
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail gracefully in standalone preview */
+      }
+    }
+
+    /* ============================================================
+       RENDERERS & HOISTED HANDLERS
+       ============================================================ */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+
+      for (let i = 0; i < QUIZ_SCENARIOS.length; i++) {
+        const item = QUIZ_SCENARIOS[i];
+        const chosen = appState.quizAnswers[item.id] || ``;
+        const isAnswered = chosen !== ``;
+        const isRight = chosen === item.correct;
+        if (isAnswered && isRight) correctCount++;
+
+        const pmClass = chosen === `pm` ? (isRight ? `is-selected-correct` : `is-selected-wrong`) : ``;
+        const pgmClass = chosen === `pgm` ? (isRight ? `is-selected-correct` : `is-selected-wrong`) : ``;
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const msg = isRight ? item.explainCorrect : item.explainWrong;
+          const fbClass = isRight ? `feedback-box is-correct` : `feedback-box is-wrong`;
+          feedbackHtml = `<div class="${fbClass}">${msg}</div>`;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <div class="prose-stack" style="gap: var(--space-xs);">
+              <h4 style="margin: 0; font-size: 1.05rem; font-weight: 600;">${item.title}</h4>
+              <p style="font-size: 0.94rem; color: var(--on-surface-variant);">${item.desc}</p>
+            </div>
+            <div class="prose-stack" style="gap: var(--space-sm);">
+              <div class="quiz-actions">
+                <button type="button" class="quiz-choice ${pmClass}" onclick="answerQuiz('${item.id}', 'pm')">Project Manager</button>
+                <button type="button" class="quiz-choice ${pgmClass}" onclick="answerQuiz('${item.id}', 'pgm')">Program Manager</button>
+              </div>
+              ${feedbackHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) {
+        badge.textContent = `Skor latihan: ${correctCount} / ${QUIZ_SCENARIOS.length}`;
+      }
+    }
+
+    function answerQuiz(id, choice) {
+      appState.quizAnswers[id] = choice;
+      renderQuiz();
+      persistState();
+    }
+
+    function selectHierarchyTier(tierKey) {
+      if (!HIERARCHY_DATA[tierKey]) return;
+      appState.selectedTier = tierKey;
+
+      const keys = [`portfolio`, `program`, `project`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`btn-tier-${k}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, k === tierKey);
+        }
+        const svgGroup = document.getElementById(`tier-${k}`);
+        if (svgGroup) {
+          svgGroup.style.opacity = k === tierKey ? `1` : `0.55`;
+        }
+      }
+
+      const detailBox = document.getElementById(`tier-detail-box`);
+      if (detailBox) {
+        const data = HIERARCHY_DATA[tierKey];
+        detailBox.innerHTML = `
+          <span class="chip">${data.badge}</span>
+          <h3>${data.title}</h3>
+          <p>${data.summary}</p>
+          <p style="font-weight: 500; color: var(--primary);">${data.question}</p>
+          <div class="feedback-box" style="background: var(--surface-container);">
+            ${data.example}
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function handleTierKey(event, tierKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectHierarchyTier(tierKey);
+      }
+    }
+
+    function selectPillar(index) {
+      if (index < 0 || index >= PILLARS_DATA.length) return;
+      appState.selectedPillar = index;
+
+      for (let i = 0; i < PILLARS_DATA.length; i++) {
+        const btn = document.getElementById(`pillar-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === index);
+        }
+      }
+
+      const detail = document.getElementById(`pillar-detail`);
+      if (detail) {
+        const p = PILLARS_DATA[index];
+        detail.innerHTML = `
+          <div class="prose-stack">
+            <h3>${p.title}</h3>
+            <p style="font-weight: 500; color: var(--primary);">${p.role}</p>
+            <p>${p.desc}</p>
+          </div>
+          <article class="leaf" style="margin: 0;">
+            <span class="chip">Inti Pembelajaran</span>
+            <p class="leaf-caption" style="font-size: 1rem;">${p.takeaway}</p>
+          </article>
+        `;
+      }
+      persistState();
+    }
+
+    function runMeridianSim(scenarioKey) {
+      if (!MERIDIAN_SCENARIOS[scenarioKey]) return;
+      appState.selectedSim = scenarioKey;
+
+      const keys = [`normal`, `lms`, `privacy`, `training`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`sim-btn-${k}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, k === scenarioKey);
+        }
+      }
+
+      const data = MERIDIAN_SCENARIOS[scenarioKey];
+      const grid = document.getElementById(`meridian-nodes-grid`);
+      if (grid) {
+        let html = ``;
+        for (let i = 0; i < data.nodes.length; i++) {
+          const n = data.nodes[i];
+          const nodeClass = n.status === `ok` ? `status-ok` : (n.status === `warn` ? `status-warn` : `status-blocked`);
+          const tagClass = n.status === `ok` ? `status-tag--ok` : (n.status === `warn` ? `status-tag--warn` : `status-tag--blocked`);
+          html += `
+            <article class="meridian-node ${nodeClass}">
+              <span class="kicker">${n.target}</span>
+              <h4 style="margin: 0; font-size: 1.02rem; font-weight: 600;">${n.name}</h4>
+              <span class="status-tag ${tagClass}">${n.badge}</span>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">${n.note}</p>
+            </article>
+          `;
+        }
+        grid.innerHTML = html;
+      }
+
+      const noteBox = document.getElementById(`meridian-teacher-note`);
+      if (noteBox) {
+        noteBox.innerHTML = data.teacherNote;
+      }
+      persistState();
+    }
+
+    function renderSkillsAssessment() {
+      const container = document.getElementById(`skills-assessment-list`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < SKILLS_LIST.length; i++) {
+        const s = SKILLS_LIST[i];
+        const current = appState.skillRatings[s.id] || 3;
+        let btns = ``;
+        for (let val = 1; val <= 5; val++) {
+          const activeClass = current === val ? `is-active` : ``;
+          btns += `<button type="button" class="rating-btn ${activeClass}" aria-label="Nilai ${val} untuk ${s.name}" onclick="setSkillRating('${s.id}', ${val})">${val}</button>`;
+        }
+        html += `
+          <div class="skill-row">
+            <div>
+              <span class="skill-label">${s.name}</span>
+              <span class="skill-hint">${s.hint}</span>
+            </div>
+            <div class="rating-group">${btns}</div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      updateSkillsChart();
+    }
+
+    function setSkillRating(skillId, value) {
+      appState.skillRatings[skillId] = value;
+      renderSkillsAssessment();
+      persistState();
+    }
+
+    function updateSkillsChart() {
+      let sum = 0;
+      let weakest = SKILLS_LIST[0];
+      let weakestVal = 6;
+
+      for (let i = 0; i < SKILLS_LIST.length; i++) {
+        const s = SKILLS_LIST[i];
+        const v = appState.skillRatings[s.id] || 3;
+        sum += v;
+        if (v < weakestVal) {
+          weakestVal = v;
+          weakest = s;
+        }
+      }
+
+      const avg = (sum / SKILLS_LIST.length).toFixed(1);
+      const avgDisplay = document.getElementById(`skill-avg-display`);
+      if (avgDisplay) avgDisplay.textContent = `${avg} / 5.0`;
+
+      const badge = document.getElementById(`skill-level-badge`);
+      if (badge) {
+        const numAvg = parseFloat(avg);
+        if (numAvg >= 4.2) badge.textContent = `Siap Memimpin Program`;
+        else if (numAvg >= 3.2) badge.textContent = `Tahap Transisi Kuat`;
+        else badge.textContent = `Membangun Fondasi`;
+      }
+
+      const advice = document.getElementById(`skill-teacher-advice`);
+      if (advice) {
+        advice.innerHTML = `<strong>Saran Guru:</strong> Area yang paling potensial Anda latih selanjutnya adalah <strong>${weakest.name}</strong> (${weakestVal}/5). Cobalah ambil tanggung jawab lintas tim kecil di proyek Anda sekarang untuk mengasahnya.`;
+      }
+
+      const svg = document.getElementById(`skills-bar-svg`);
+      if (svg) {
+        const shortLabels = [`Kepemimpinan`, `Komunikasi`, `Analitis`, `Sistemik`, `Perubahan`];
+        const colors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-1)`, `var(--data-4)`];
+        let barsHtml = `<line x1="120" y1="16" x2="120" y2="202" stroke="var(--outline)" stroke-width="2"></line>`;
+
+        for (let i = 0; i < SKILLS_LIST.length; i++) {
+          const s = SKILLS_LIST[i];
+          const val = appState.skillRatings[s.id] || 3;
+          const y = 24 + i * 36;
+          const maxBarW = 210;
+          const barW = (val / 5) * maxBarW;
+
+          barsHtml += `
+            <text x="110" y="${y + 18}" text-anchor="end" font-family="Lexend, sans-serif" font-size="12" font-weight="500" fill="var(--on-surface)">${shortLabels[i]}</text>
+            <rect x="120" y="${y + 4}" width="${maxBarW}" height="18" rx="9" fill="var(--surface-container)"></rect>
+            <rect x="120" y="${y + 4}" width="${barW}" height="18" rx="9" fill="${colors[i]}"></rect>
+            <text x="${128 + barW}" y="${y + 17}" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">${val}</text>
+          `;
+        }
+        svg.innerHTML = barsHtml;
+      }
+    }
+
+    function renderRoadmapSteps() {
+      const container = document.getElementById(`roadmap-steps-list`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < ROADMAP_STEPS.length; i++) {
+        const step = ROADMAP_STEPS[i];
+        const isDone = appState.completedSteps.indexOf(step.id) !== -1;
+        const itemClass = isDone ? `step-item is-done` : `step-item`;
+        const checkMark = isDone
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+          : `<span style="font-size: 0.85rem; font-weight: 600;">${step.num}</span>`;
+
+        html += `
+          <div class="${itemClass}">
+            <button type="button" class="step-check" aria-pressed="${isDone ? `true` : `false`}" aria-label="Tandai ${step.title} selesai" onclick="toggleRoadmapStep('${step.id}')">
+              ${checkMark}
+            </button>
+            <div class="prose-stack" style="gap: var(--space-xs);">
+              <h4 style="margin: 0; font-size: 1.06rem; font-weight: 600;">Langkah ${step.num}: ${step.title}</h4>
+              <p style="font-size: 0.94rem;">${step.desc}</p>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+
+      const doneCount = appState.completedSteps.length;
+      const pct = Math.round((doneCount / ROADMAP_STEPS.length) * 100);
+      const titleEl = document.getElementById(`roadmap-progress-title`);
+      if (titleEl) titleEl.textContent = `${doneCount} dari ${ROADMAP_STEPS.length} langkah ditandai selesai`;
+
+      const fillEl = document.getElementById(`roadmap-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const barEl = document.getElementById(`roadmap-progressbar`);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function toggleRoadmapStep(stepId) {
+      const idx = appState.completedSteps.indexOf(stepId);
+      if (idx === -1) {
+        appState.completedSteps.push(stepId);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      renderRoadmapSteps();
+      persistState();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < FAQ_ITEMS.length; i++) {
+        const f = FAQ_ITEMS[i];
+        html += `
+          <details class="faq-item">
+            <summary>
+              <span>${f.q}</span>
+              <span aria-hidden="true" style="font-size: 1.2rem; font-weight: 400;">+</span>
+            </summary>
+            <p style="font-size: 0.96rem; color: var(--on-surface-variant);">${f.a}</p>
+          </details>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function exportLearningPlan() {
+      const lines = [
+        `RENCANA BELAJAR & KESIAPAN KARIER PROGRAM MANAGER`,
+        `==================================================`,
+        ``,
+        `1. PROFIL KOMPETENSI SAAT INI (Skala 1-5):`
+      ];
+
+      for (let i = 0; i < SKILLS_LIST.length; i++) {
+        const s = SKILLS_LIST[i];
+        const v = appState.skillRatings[s.id] || 3;
+        lines.push(`- ${s.name}: ${v}/5`);
+      }
+
+      lines.push(``);
+      lines.push(`2. PROGRES LANGKAH KARIER:`);
+      for (let i = 0; i < ROADMAP_STEPS.length; i++) {
+        const st = ROADMAP_STEPS[i];
+        const mark = appState.completedSteps.indexOf(st.id) !== -1 ? `[SELESAI]` : `[BELUM]`;
+        lines.push(`${mark} Langkah ${st.num}: ${st.title}`);
+      }
+
+      lines.push(``);
+      lines.push(`Diadaptasi dari panduan peran & tanggung jawab Program Manager (AIMS, 2026).`);
+
+      const content = lines.join(`\n`);
+      const msgEl = document.getElementById(`export-status-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `rencana-program-manager.txt`
+        });
+        if (msgEl) msgEl.textContent = `Rencana belajar berhasil diunduh sebagai rencana-program-manager.txt.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `rencana-program-manager.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `Rencana belajar berhasil diunduh.`;
+      }
+    }
+
+    function resetUserProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres`;
+
+      appState = {
+        quizAnswers: {},
+        selectedTier: `program`,
+        selectedPillar: 0,
+        selectedSim: `normal`,
+        skillRatings: {
+          leadership: 3,
+          communication: 3,
+          analytical: 3,
+          systems: 3,
+          change: 3
+        },
+        completedSteps: []
+      };
+
+      renderQuiz();
+      selectHierarchyTier(appState.selectedTier);
+      selectPillar(appState.selectedPillar);
+      runMeridianSim(appState.selectedSim);
+      renderSkillsAssessment();
+      renderRoadmapSteps();
+      persistState();
+
+      const msgEl = document.getElementById(`export-status-msg`);
+      if (msgEl) msgEl.textContent = `Semua progres latihan dan checklist telah direset.`;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function initRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.add(`is-visible`);
+        }
+        return;
+      }
+
+      const observer = new IntersectionObserver(function(entries, obs) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (saved.selectedTier) appState.selectedTier = saved.selectedTier;
+            if (typeof saved.selectedPillar === `number`) appState.selectedPillar = saved.selectedPillar;
+            if (saved.selectedSim) appState.selectedSim = saved.selectedSim;
+            if (saved.skillRatings) appState.skillRatings = saved.skillRatings;
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+          }
+        }
+      } catch (err) {
+        /* Proceed with default state */
+      }
+
+      renderQuiz();
+      selectHierarchyTier(appState.selectedTier);
+      selectPillar(appState.selectedPillar);
+      runMeridianSim(appState.selectedSim);
+      renderSkillsAssessment();
+      renderRoadmapSteps();
+      renderFaq();
+      initRevealObserver();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore in standalone preview */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

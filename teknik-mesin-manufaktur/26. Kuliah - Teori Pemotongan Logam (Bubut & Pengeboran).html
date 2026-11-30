@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliah Interaktif: Teori Pemotongan Logam (Bubut & Pengeboran)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .analogy-card {
+            transition: all 0.3s ease;
+        }
+        .analogy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+        }
+        .tab-btn.active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+        }
+        .step-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-indigo-950 p-3 rounded-xl font-black text-2xl">
+                    <i class="fa-solid fa-gear fa-spin-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Kuliah Interaktif: Pemotongan Logam</h1>
+                    <p class="text-xs text-indigo-200">Modul Mesin Bubut (Lathe) & Pengeboran (Drilling) • Berdasarkan GATE 2023</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-indigo-800/80 px-3 py-1.5 rounded-lg border border-indigo-700 text-xs text-indigo-100">
+                <i class="fa-solid fa-user-graduate text-amber-300"></i>
+                <span>Gaya Pembelajaran: <strong>Dosen + Analogi Realitas</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-3 space-y-2">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 sticky top-24">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Daftar Modul Pembelajaran</h3>
+                <nav class="space-y-1" id="nav-tabs">
+                    <button onclick="switchTab('modul1')" id="btn-modul1" class="tab-btn active w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-cubes text-indigo-500 w-5"></i> 1. Anatomi & Analogi Lathe
+                    </button>
+                    <button onclick="switchTab('modul2')" id="btn-modul2" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-sliders text-blue-500 w-5"></i> 2. Gearbox & Step Ratio (GP)
+                    </button>
+                    <button onclick="switchTab('modul3')" id="btn-modul3" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-scissors text-emerald-500 w-5"></i> 3. Operasi Bubut & Formula
+                    </button>
+                    <button onclick="switchTab('modul4')" id="btn-modul4" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-drafting-compass text-amber-500 w-5"></i> 4. Pembubutan Tirus (Taper)
+                    </button>
+                    <button onclick="switchTab('modul5')" id="btn-modul5" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-bore-hole text-purple-500 w-5"></i> 5. Geometri Bor & Sudut Aksial
+                    </button>
+                    <button onclick="switchTab('modul6')" id="btn-modul6" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-calculator text-rose-500 w-5"></i> 6. Kalkulator Laboratorium
+                    </button>
+                    <button onclick="switchTab('modul7')" id="btn-modul7" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 border border-transparent hover:bg-slate-100 text-slate-700 transition">
+                        <i class="fa-solid fa-circle-question text-teal-500 w-5"></i> 7. Kuis Dosen & Evaluasi
+                    </button>
+                </nav>
+
+                <div class="mt-6 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                    <p class="text-xs text-amber-900 leading-relaxed">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>
+                        <strong>Catatan Dosen:</strong> Pelajari setiap tahap secara berurutan. Klik tombol kalkulator untuk mencoba simulasi numerik langsung!
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="lg:col-span-9 space-y-6">
+
+            <!-- Welcome Banner / Dosen Greeting -->
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-indigo-700/60 border border-indigo-500/40 px-3 py-1 rounded-full text-xs font-medium text-indigo-200">
+                        <i class="fa-solid fa-chalkboard-user"></i> Pengantar Kuliah Dosen
+                    </div>
+                    <h2 class="text-2xl font-extrabold">Selamat Datang di Kelas Teori Pemotongan Logam!</h2>
+                    <p class="text-slate-200 text-sm leading-relaxed max-w-3xl">
+                        "Halo rekan-rekan mahasiswa! Banyak yang merasa istilah seperti <em>Headstock</em>, <em>Acme Thread 29°</em>, <em>Step Ratio GP</em>, hingga <em>Axial Rake Angle</em> sangat abstrak. Di ruang kuliah interaktif ini, kita akan membongkarnya langkah demi langkah menggunakan <strong>analogi dunia nyata</strong> yang biasa kita temui sehari-hari. Mari kita mulai!"
+                    </p>
+                </div>
+            </div>
+
+            <!-- MODUL 1: ANATOMI MESIN BUBUT -->
+            <section id="modul1" class="tab-content space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-cubes text-indigo-600"></i>
+                            Modul 1: Anatomi Utama Mesin Bubut (Lathe Machine)
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Prinsip kerja dasar: Benda kerja berputar, pahat potong bergerak lurus [1].</p>
+                    </div>
+
+                    <!-- Step-by-Step Anatomy Cards with Analogies -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <!-- Headstock -->
+                        <div class="analogy-card bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-indigo-100 text-indigo-800 font-bold text-xs px-2.5 py-1 rounded-md">Komponen 1</span>
+                                <span class="text-xs text-slate-400">[Passage 2]</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Headstock (Kepala Tetap)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Berisi motor penggerak dan roda gigi (gears) yang menyalurkan daya untuk memutar chuck/benda kerja [2]. Dilengkapi tuas untuk mengatur kecepatan putar ($N$) dan hantaran ($f$) [2].
+                            </p>
+                            <div class="bg-indigo-50 border-l-4 border-indigo-600 p-3 rounded-r-lg">
+                                <p class="text-xs text-indigo-900 font-medium">
+                                    <i class="fa-solid fa-car text-indigo-600 mr-1"></i>
+                                    <strong>Analogi Dosen:</strong> "Bayangkan Headstock seperti <em>Kap Mesin & Transmisi Gigi Mobil</em>. Di sinilah pusat tenaga berada yang mengatur seberapa cepat roda (benda kerja) berputar."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tailstock -->
+                        <div class="analogy-card bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-blue-100 text-blue-800 font-bold text-xs px-2.5 py-1 rounded-md">Komponen 2</span>
+                                <span class="text-xs text-slate-400">[Passage 3]</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Tailstock (Kepala Lepas)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Terletak di ujung kanan mesin untuk menopang benda kerja yang panjang agar tidak melengkung, atau dipasangi mata bor (drill/reamer) [3].
+                            </p>
+                            <div class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-r-lg">
+                                <p class="text-xs text-blue-900 font-medium">
+                                    <i class="fa-solid fa-hand-holding text-blue-600 mr-1"></i>
+                                    <strong>Analogi Dosen:</strong> "Tailstock seperti <em>Tangan Penopang Kedua saat Memegang Kayu Panjang</em>. Tanpa penopang di ujung satunya, batang akan goyang dan melengkung saat dipahat."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bed & Ways -->
+                        <div class="analogy-card bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-2.5 py-1 rounded-md">Komponen 3</span>
+                                <span class="text-xs text-slate-400">[Passage 3, 4]</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Bed & Ways (Meja & Pemandu Rel)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                <strong>Bed:</strong> Menampung tatal pemotongan (chips) dan cairan pendingin serta meredam getaran [4].<br>
+                                <strong>Ways:</strong> Rel baja keras (hardened rails) tempat meluncur eretan (carriage) [3].
+                            </p>
+                            <div class="bg-emerald-50 border-l-4 border-emerald-600 p-3 rounded-r-lg">
+                                <p class="text-xs text-emerald-900 font-medium">
+                                    <i class="fa-solid fa-train text-emerald-600 mr-1"></i>
+                                    <strong>Analogi Dosen:</strong> "Ways adalah <em>Rel Kereta Presisi Tinggi</em>, sedangkan Bed adalah <em>Pondasi Betonnya</em>. Memastikan carriage meluncur sangat lurus tanpa goyang 1 milimeter pun."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Lead Screw 29° Acme Thread -->
+                        <div class="analogy-card bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-100 text-amber-800 font-bold text-xs px-2.5 py-1 rounded-md">Komponen 4</span>
+                                <span class="text-xs text-slate-400">[Passage 5, 6]</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Lead Screw & Acme Thread 29°</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Poros berulir trapesium khusus (Acme Thread) dengan sudut sudut 29° [6]. Digunakan untuk menarik carriage secara presisi saat membuat ulir [5, 6].
+                            </p>
+                            <div class="bg-amber-50 border-l-4 border-amber-600 p-3 rounded-r-lg">
+                                <p class="text-xs text-amber-900 font-medium">
+                                    <i class="fa-solid fa-zipper text-amber-600 mr-1"></i>
+                                    <strong>Analogi Dosen:</strong> "Ulir Acme 29° seperti <em>Mekanisme Resleting Raksasa Tahan Beban</em>. Sudut 29° dibuat miring agar setengah mur (half nut) mudah 'mencengkeram' dan 'melepas' tanpa tersangkut."
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Work Holding Devices Sub-section -->
+                    <div class="mt-6 pt-6 border-t border-slate-200">
+                        <h4 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-grip text-indigo-600"></i> Alat Pencekam Benda Kerja (Work Holding Devices)
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <strong class="text-slate-900 block mb-1">3-Jaw Chuck (Self-Centering)</strong>
+                                Menjepit benda kerja silindris/disk secara otomatis berada di tengah [22].
+                            </div>
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <strong class="text-slate-900 block mb-1">4-Jaw Chuck (Independen)</strong>
+                                Setiap rahang diatur terpisah, cocok untuk benda tidak simetris [22].
+                            </div>
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <strong class="text-slate-900 block mb-1">Face Plate & Lathe Dog</strong>
+                                Untuk benda berbentuk rumit/kompleks yang tidak bisa dijepit chuck biasa [23, 25].
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 2: GEARBOX & STEP RATIO -->
+            <section id="modul2" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i>
+                            Modul 2: Kotak Gigi & Rasio Deret Geometri (Spindle Speed GP)
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Mengapa tingkatan kecepatan spindel mesin bubut dirancang dalam Deret Geometri (GP)? [9, 10]</p>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-950 space-y-2">
+                        <p class="font-bold text-sm text-blue-900">
+                            <i class="fa-solid fa-chalkboard-user mr-1"></i> Penjelasan Dosen: Mengapa Menggunakan Deret Geometri (GP)?
+                        </p>
+                        <p class="leading-relaxed">
+                            "Mahasiswa sekalian, dalam pemesinan, diameter benda kerja berubah dari kecil ke besar. Jika perpindahan kecepatan menggunakan Deret Aritmatika ($+100$, $+100$), persentase perubahan kecepatan potong pada diameter kecil akan terlalu ekstrem! Oleh karena itu, rasio perpindahan antar gigi ($r$) dirancang mengalikan kecepatan sebelumnya [9, 10]."
+                        </p>
+                    </div>
+
+                    <!-- Formula Box -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-900 text-white p-5 rounded-xl space-y-3">
+                            <h4 class="font-bold text-amber-400 text-sm">Persamaan Tingkatan Kecepatan Spindel</h4>
+                            <p class="text-xs text-slate-300">Urutan tingkatan kecepatan sebanyak $n$ langkah [9]:</p>
+                            <div class="bg-slate-800 p-3 rounded-lg text-center font-mono text-emerald-400 text-sm">
+                                $$N_1, \, N_1 r, \, N_1 r^2, \, N_1 r^3, \, \dots, \, N_1 r^{n-1}$$
+                            </div>
+                            <p class="text-xs text-slate-400">Dimana $N_1 = N_{\min}$ dan $N_{\max} = N_1 r^{n-1}$ [9, 10].</p>
+                        </div>
+
+                        <div class="bg-slate-900 text-white p-5 rounded-xl space-y-3">
+                            <h4 class="font-bold text-amber-400 text-sm">Rumus Step Ratio ($r$)</h4>
+                            <p class="text-xs text-slate-300">Rasio rasio kelipatan antar tingkatan gigi [11]:</p>
+                            <div class="bg-slate-800 p-3 rounded-lg text-center font-mono text-emerald-400 text-sm">
+                                $$r = \left( rac{N_{\max}}{N_{\min}} ight)^{rac{1}{n-1}}$$
+                            </div>
+                            <p class="text-xs text-slate-400">
+                                $N_{\min} = rac{V_{\min} \cdot 1000}{\pi \cdot D_{\max}}$, $N_{\max} = rac{V_{\max} \cdot 1000}{\pi \cdot D_{\min}}$ [12].
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Example Walkthrough -->
+                    <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 space-y-3">
+                        <h4 class="font-bold text-slate-900 text-sm">
+                            <i class="fa-solid fa-list-check text-indigo-600 mr-1"></i> Studi Kasus Soal GATE (Perhitungan Step Ratio) [13-16]
+                        </h4>
+                        <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <p><strong>Diketahui:</strong> Gearbox $n = 6$ kecepatan. $D_{\min} = 100	ext{ mm}$, $D_{\max} = 200	ext{ mm}$. Kecepatan potong $V_{\min} = 40	ext{ m/menit}$, $V_{\max} = 120	ext{ m/menit}$ [14].</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-2">
+                                <div class="bg-white p-2.5 rounded border border-slate-200">
+                                    <strong class="text-indigo-900 block">Langkah 1: Hitung $N_{\min}$ & $N_{\max}$</strong>
+                                    $$N_{\min} = rac{40 	imes 1000}{\pi 	imes 200} = 63.66	ext{ RPM}$$ [15]
+                                    $$N_{\max} = rac{120 	imes 1000}{\pi 	imes 100} = 381.97	ext{ RPM}$$ [15]
+                                </div>
+                                <div class="bg-white p-2.5 rounded border border-slate-200">
+                                    <strong class="text-indigo-900 block">Langkah 2: Hitung Step Ratio $r$</strong>
+                                    $$r = \left(rac{381.97}{63.66}ight)^{rac{1}{6-1}} = (6.00)^{rac{1}{5}} = 1.43$$ [15]
+                                </div>
+                                <div class="bg-white p-2.5 rounded border border-slate-200">
+                                    <strong class="text-indigo-900 block">Langkah 3: 6 Kecepatan Spindel</strong>
+                                    63.66, 91.0, 130.17, 186.15, 266.20, 380.66 RPM [15, 16].
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 3: OPERASI BUBUT & FORMULA -->
+            <section id="modul3" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-scissors text-emerald-600"></i>
+                            Modul 3: Operasi Bubut (Facing, Threading, Machining Time)
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Memahami perbedaan pergerakan pahat dan perhitungan waktu permesinan [20, 27-29].</p>
+                    </div>
+
+                    <!-- Facing vs Turning Comparison -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="bg-emerald-50/60 border border-emerald-200 p-4 rounded-xl space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-emerald-600 text-white font-bold text-xs px-2 py-0.5 rounded">Operasi 1</span>
+                                <h4 class="font-bold text-emerald-950 text-sm">Turning (Pembubutan Lurus)</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pahat bergerak sejajar sumbu putar [20]. Kecepatan potong $V = rac{\pi D N}{1000}$ konstan jika diameter konstan [7, 30].
+                            </p>
+                            <div class="bg-white p-2.5 rounded border border-emerald-100 text-xs text-slate-800">
+                                <strong>Kecepatan Aksial Pahat ($v_x$):</strong> $v_x = f 	imes N 	ext{ (mm/menit)}$ [29].<br>
+                                <strong>Waktu Pemesinan ($T_m$):</strong> $T_m = rac{L + a + o}{f 	imes N}$ [29].
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/60 border border-amber-200 p-4 rounded-xl space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-600 text-white font-bold text-xs px-2 py-0.5 rounded">Operasi 2</span>
+                                <h4 class="font-bold text-amber-950 text-sm">Facing (Pembubutan Muka)</h4>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pahat bergerak tegak lurus dari luar menuju pusat [20]. Kecepatan potong $V$ menurun linier hingga 0 di pusat [21]! Maka digunakan $D_{	ext{rata-rata}} = rac{D_1 + D_2}{2}$ [33, 34].
+                            </p>
+                            <div class="bg-white p-2.5 rounded border border-amber-100 text-xs text-slate-800">
+                                <strong>Kecepatan Potong Rata-rata:</strong> $V_{	ext{avg}} = rac{\pi \cdot D_{	ext{avg}} \cdot N}{1000}$ [34].<br>
+                                <strong>Panjang Lintasan Facing:</strong> $L_{	ext{facing}} = rac{D_{	ext{outer}} - D_{	ext{inner}}}{2}$ [35].
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Thread Cutting Formula Card -->
+                    <div class="bg-slate-900 text-white p-5 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-amber-400 text-sm">
+                                <i class="fa-solid fa-screw-driver text-amber-400 mr-1"></i> Persamaan Pemotongan Ulir (Thread Cutting Relation)
+                            </h4>
+                            <span class="text-xs text-slate-400">[Passage 18]</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Agar pitch ulir yang dihasilkan pada benda kerja ($P$) sesuai dengan pergerakan lead screw ($L$), hubungan berikut harus terpenuhi [18]:
+                        </p>
+                        <div class="bg-slate-800 p-3 rounded-lg text-center font-mono text-emerald-400 text-sm">
+                            $$N_s \cdot P \cdot Z_s = N_l \cdot L \cdot Z_l$$
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-slate-300 border-t border-slate-800 pt-3">
+                            <div>$N_s$: RPM Spindel / Benda Kerja [17]</div>
+                            <div>$P$: Pitch Ulir Benda Kerja [17]</div>
+                            <div>$Z_s$: Jumlah Start Ulir Benda Kerja [17]</div>
+                            <div>$N_l, L, Z_l$: RPM, Pitch & Start Lead Screw [17, 18]</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 4: PEMBUBUTAN TIRUS -->
+            <section id="modul4" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-drafting-compass text-amber-600"></i>
+                            Modul 4: Pembubutan Tirus (Taper Turning)
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Dua metode utama: Compound Slide & Tailstock Offset [35, 38].</p>
+                    </div>
+
+                    <!-- Methods Comparison -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 text-sm">1. Metode Compound Slide</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Eretan atas diputar sebesar sudut setengah tirus $lpha$ [35, 37]. Hantaran dilakukan manual dengan tangan [36].
+                            </p>
+                            <div class="bg-white p-3 rounded border border-slate-200 text-xs">
+                                <strong>Sudut Setengah Kerucut ($lpha$):</strong>
+                                $$	an lpha = rac{D - d}{2L_{	ext{taper}}}$$ [37]
+                                <span class="text-slate-500 block mt-1">• Cocok untuk tirus pendek dengan sudut besar [36].</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 text-sm">2. Metode Tailstock Offset (Set Over $H$)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Kepala lepas diatur bergeser sejauh jarak $H$ [39, 40]. Memungkinkan hantaran otomatis untuk benda kerja panjang [40].
+                            </p>
+                            <div class="bg-white p-3 rounded border border-slate-200 text-xs">
+                                <strong>Besar Pergeseran Offset ($H$):</strong>
+                                $$H = rac{D - d}{2L_{	ext{taper}}} 	imes L_{	ext{total}}$$ [41, 42]
+                                <span class="text-slate-500 block mt-1">• $L_{	ext{total}}$ adalah total panjang benda kerja [41].</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-r-xl text-xs text-amber-950">
+                        <p class="font-bold mb-1">
+                            <i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> Analogi Dosen (Tailstock Offset):
+                        </p>
+                        <p class="leading-relaxed">
+                            "Membayangkan Tailstock Offset itu seperti <em>Menggeser Tiang Gawang Sebelah Kanan Sedikit ke Depan</em>. Saat bola menggelinding dari tiang kiri ke tiang kanan, jalurnya akan miring (tirus) terhadap garis lapangan!"
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 5: GEOMETRI PENGEBORAN -->
+            <section id="modul5" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bore-hole text-purple-600"></i>
+                            Modul 5: Geometri Mata Bor & Sudut Aksial (Drilling Geometry)
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Anatomi mata bor pilin (twist drill) dan konsep Axial Rake Angle [43, 47].</p>
+                    </div>
+
+                    <!-- Conceptual Deep Dive: Axial Rake Angle -->
+                    <div class="bg-purple-950 text-white p-5 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-purple-800 text-purple-200 text-xs font-bold px-3 py-1 rounded-full">Konsep Kunci GATE</span>
+                            <span class="text-xs text-purple-300">[Passage 47, 48]</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-purple-200">Perubahan Axial Rake Angle dari Pusat ke Tepi Luar</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Mata bor memutar alur heliks (helical flute). Perhatikan sudut garuk aksial (axial rake angle) sepanjang mata bor [46, 47]:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-purple-900/80 p-3.5 rounded-xl border border-purple-700 space-y-1">
+                                <strong class="text-amber-300 block"><i class="fa-solid fa-dot-circle mr-1"></i> Di Pusat / Sumbu Putar (Center):</strong>
+                                <p class="text-purple-100">
+                                    Axial Rake Angle $= 0^\circ$ [47]. Karena pada sumbu putar belum terbentuk alur heliks melengkung [46, 47].
+                                </p>
+                            </div>
+                            <div class="bg-purple-900/80 p-3.5 rounded-xl border border-purple-700 space-y-1">
+                                <strong class="text-amber-300 block"><i class="fa-solid fa-circle-notch mr-1"></i> Di Tepi Luar (Periphery):</strong>
+                                <p class="text-purple-100">
+                                    Axial Rake Angle bernilai <strong>Maksimum</strong> dan nilainya <strong>sama dengan Helix Angle</strong> mata bor! [48]
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-900 p-3 rounded-xl border-l-4 border-amber-400 text-xs text-amber-200">
+                            <strong>Analogi Dosen:</strong> "Bayangkan Tangga Melingkar (Spiral Staircase). Di pusat tiang poros, kemiringan tangga berdiri tegak lurus ($0^\circ$). Semakin Anda berjalan ke luar menuju pegangan tangga, kemiringan tangga makin melengkung tajam (mencapai Helix Angle)."
+                        </div>
+                    </div>
+
+                    <!-- Point Angle & Drilling Machining Time -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div class="border border-slate-200 p-4 rounded-xl bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm">Point Angle ($2eta$) & Material</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Sudut kerucut mata bor [49].<br>
+                                • <strong>Material Keras:</strong> Membutuhkan Point Angle yang LEBIH BESAR [49].<br>
+                                • <strong>Material Lunak:</strong> Membutuhkan Point Angle yang LEBIH KECIL [49].
+                            </p>
+                        </div>
+
+                        <div class="border border-slate-200 p-4 rounded-xl bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm">Tinggi Kerucut Bor (Cone Height $L_3$)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Jarak tambahan yang harus ditempuh mata bor agar bagian kerucut menembus benda kerja [53, 54]:
+                            </p>
+                            <div class="bg-white p-2 rounded border border-slate-200 text-center font-mono text-indigo-900 text-xs">
+                                $$L_3 = rac{D/2}{	an eta}$$ [54]
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 6: KALKULATOR LABORATORIUM -->
+            <section id="modul6" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-rose-600"></i>
+                            Modul 6: Kalkulator Interaktif Laboratorium Pemesinan
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Uji perhitungan parameter pemesinan secara otomatis dengan memasukkan angka Anda sendiri!</p>
+                    </div>
+
+                    <!-- Calculator 1: Step Ratio GP -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i> 1. Kalkulator Step Ratio Deret Geometri ($r$)
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">N_min (RPM):</label>
+                                <input type="number" id="calc-nmin" value="63.66" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">N_max (RPM):</label>
+                                <input type="number" id="calc-nmax" value="381.97" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Gigi (n):</label>
+                                <input type="number" id="calc-steps" value="6" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                        </div>
+                        <button onclick="calculateGP()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-calculator mr-1"></i> Hitung Step Ratio & Tingkat Kecepatan
+                        </button>
+                        <div id="res-gp" class="hidden bg-white p-4 rounded-xl border border-blue-200 text-xs text-slate-800 space-y-1"></div>
+                    </div>
+
+                    <!-- Calculator 2: Drilling Machining Time -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-bore-hole text-purple-600"></i> 2. Kalkulator Waktu Pengeboran (Drilling Machining Time)
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tebal Plat L1 (mm):</label>
+                                <input type="number" id="calc-l1" value="20" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Diameter Bor D (mm):</label>
+                                <input type="number" id="calc-d" value="10" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Point Angle 2β (°):</label>
+                                <input type="number" id="calc-angle" value="120" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">RPM (N):</label>
+                                <input type="number" id="calc-rpm" value="300" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Hantaran f (mm/rev):</label>
+                                <input type="number" id="calc-feed" value="0.2" step="0.01" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Approach L2 (mm):</label>
+                                <input type="number" id="calc-l2" value="0" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Overtravel L4 (mm):</label>
+                                <input type="number" id="calc-l4" value="2" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                            </div>
+                        </div>
+                        <button onclick="calculateDrillingTime()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-clock mr-1"></i> Hitung Waktu Pemesinan (Detik & Menit)
+                        </button>
+                        <div id="res-drilling" class="hidden bg-white p-4 rounded-xl border border-purple-200 text-xs text-slate-800 space-y-1"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MODUL 7: KUIS DOSEN & EVALUASI -->
+            <section id="modul7" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-teal-600"></i>
+                            Modul 7: Kuis Evaluasi Pemahaman Mahasiswa
+                        </h3>
+                        <p class="text-sm text-slate-500 mt-1">Uji pemahaman Anda pada soal-soal standar ujian GATE & Industri.</p>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50 space-y-3">
+                            <p class="font-bold text-slate-900 text-sm">
+                                1. Mengapa ulir pada Lead Screw mesin bubut menggunakan jenis Acme Thread dengan sudut 29°? [6]
+                            </p>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q1" value="A"> A. Agar bisa memotong benda kerja secara langsung tanpa pahat.
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q1" value="B"> B. Untuk kemudahan mengaitkan dan melepaskan engsel mur (half nut) pada carriage [6].
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q1" value="C"> C. Agar spindle dapat berputar tanpa menggunakan transmisi gigi.
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q1', 'B', 'ans1', 'Benar! Sudut 29° pada Acme Thread dirancang khusus untuk kemudahan engagement & disengagement mur half-nut [6].')" class="bg-indigo-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Periksa Jawaban</button>
+                            <div id="ans1" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50 space-y-3">
+                            <p class="font-bold text-slate-900 text-sm">
+                                2. Bagaimana nilai Axial Rake Angle pada mata bor pilin (twist drill) saat diukur dari pusat sumbu hingga ke tepi luar (periphery)? [48]
+                            </p>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q2" value="A"> A. Meningkat dari 0° di pusat hingga bernilai maksimum (sama dengan Helix Angle) di tepi luar [48].
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q2" value="B"> B. Konstan di semua titik sepanjang mata bor.
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q2" value="C"> C. Menurun dari tepi luar menuju pusat.
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q2', 'A', 'ans2', 'Tepat sekali! Di pusat sumbu rake angle adalah 0°, dan meningkat hingga bernilai maksimum (Helix Angle) di periphery [48].')" class="bg-indigo-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Periksa Jawaban</button>
+                            <div id="ans2" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="p-5 border border-slate-200 rounded-xl bg-slate-50 space-y-3">
+                            <p class="font-bold text-slate-900 text-sm">
+                                3. Pada operasi facing (bubut muka), jika RPM ($N$) dijaga konstan, bagaimana perubahan kecepatan potong ($V$) saat pahat bergerak menuju pusat benda kerja? [21]
+                            </p>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q3" value="A"> A. Kecepatan potong meningkat tajam saat mendekati pusat.
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q3" value="B"> B. Kecepatan potong menurun linier dan bernilai 0 tepat di pusat benda kerja [21].
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100">
+                                    <input type="radio" name="q3" value="C"> C. Kecepatan potong tidak mengalami perubahan sama sekali.
+                                </label>
+                            </div>
+                            <button onclick="checkAnswer('q3', 'B', 'ans3', 'Sempurna! Karena V = pi*D*N/1000, saat D berkurang mendekati 0 di pusat, V juga menurun linier hingga 0 [21].')" class="bg-indigo-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">Periksa Jawaban</button>
+                            <div id="ans3" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© Kuliah Interaktif Teori Pemotongan Logam (Lathe & Drilling). Berdasarkan Sumber Video GATE 2023.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        function calculateGP() {
+            const nmin = parseFloat(document.getElementById('calc-nmin').value);
+            const nmax = parseFloat(document.getElementById('calc-nmax').value);
+            const steps = parseInt(document.getElementById('calc-steps').value);
+
+            if (!nmin || !nmax || !steps || steps < 2) {
+                alert('Mohon masukkan angka valid!');
+                return;
+            }
+
+            const r = Math.pow(nmax / nmin, 1 / (steps - 1));
+            let speeds = [];
+            for (let i = 0; i < steps; i++) {
+                speeds.push((nmin * Math.pow(r, i)).toFixed(2));
+            }
+
+            const resDiv = document.getElementById('res-gp');
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = `
+                <p><strong>Step Ratio (r):</strong> <span class="text-blue-600 font-bold">${r.toFixed(4)}</span></p>
+                <p><strong>Tingkat Kecepatan Spindel (${steps} Gigi):</strong> ${speeds.join(' RPM, ')} RPM</p>
+            `;
+        }
+
+        function calculateDrillingTime() {
+            const l1 = parseFloat(document.getElementById('calc-l1').value);
+            const d = parseFloat(document.getElementById('calc-d').value);
+            const angleDeg = parseFloat(document.getElementById('calc-angle').value);
+            const rpm = parseFloat(document.getElementById('calc-rpm').value);
+            const feed = parseFloat(document.getElementById('calc-feed').value);
+            const l2 = parseFloat(document.getElementById('calc-l2').value) || 0;
+            const l4 = parseFloat(document.getElementById('calc-l4').value) || 0;
+
+            const betaRad = (angleDeg / 2) * (Math.PI / 180);
+            const l3 = (d / 2) / Math.tan(betaRad);
+            const totalL = l1 + l2 + l3 + l4;
+            const toolVelocity = feed * rpm; // mm/min
+            const timeMin = totalL / toolVelocity;
+            const timeSec = timeMin * 60;
+
+            const resDiv = document.getElementById('res-drilling');
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = `
+                <p><strong>Tinggi Kerucut Bor (L3):</strong> ${l3.toFixed(3)} mm</p>
+                <p><strong>Total Panjang Lintasan (LT):</strong> ${totalL.toFixed(3)} mm</p>
+                <p><strong>Kecepatan Aksial Pahat (vy):</strong> ${toolVelocity.toFixed(2)} mm/menit</p>
+                <p><strong>Waktu Pemesinan (Tm):</strong> <span class="text-purple-700 font-bold">${timeMin.toFixed(3)} Menit (${timeSec.toFixed(2)} Detik)</span></p>
+            `;
+        }
+
+        function checkAnswer(qName, correctVal, resultId, msg) {
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const resDiv = document.getElementById(resultId);
+            resDiv.classList.remove('hidden');
+
+            if (!selected) {
+                resDiv.className = 'text-xs font-semibold p-3 rounded-lg bg-amber-100 text-amber-900 border border-amber-300';
+                resDiv.innerHTML = '<i class="fa-solid fa-exclamation-triangle mr-1"></i> Silakan pilih salah satu jawaban terlebih dahulu!';
+                return;
+            }
+
+            if (selected.value === correctVal) {
+                resDiv.className = 'text-xs font-semibold p-3 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300';
+                resDiv.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${msg}`;
+            } else {
+                resDiv.className = 'text-xs font-semibold p-3 rounded-lg bg-rose-100 text-rose-900 border border-rose-300';
+                resDiv.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> Jawaban Anda belum tepat. Coba periksa kembali materi pada modul terkait!';
+            }
+        }
+    </script>
+</body>
+</html>

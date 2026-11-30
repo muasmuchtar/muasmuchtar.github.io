@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Merakit Dunia: Panduan Langkah demi Langkah Metode Penyambungan Teknik Mesin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & interaction tokens */
+      --positive: #0d6832;
+      --warning: #7a5200;
+      --focus: var(--tertiary);
+
+      /* Narrative type scale (adjusted for Indonesian + Bauhaus display punch) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Bauhaus blocks & panels */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--blue h3, .block--blue p, .block--blue .label-voice {
+      color: var(--on-primary);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: 0;
+    }
+
+    /* Section openings (One-accent per section) */
+    .lesson-section {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lesson-section--blue { --section-accent: var(--tertiary); }
+    .lesson-section--red { --section-accent: var(--secondary); }
+    .lesson-section--yellow { --section-accent: var(--primary-container); }
+    .lesson-section--black { --section-accent: var(--primary); }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Asymmetric grids */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-lesson {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-lesson--reverse {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Teacher voice callout */
+    .teacher-note {
+      border-left: var(--space-sm) solid var(--primary);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .teacher-note__tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Workshop experiment card */
+    .workshop-box {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .workshop-box__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Navigation strip */
+    .curriculum-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--primary-container);
+      transform: translateY(-2px);
+    }
+    .nav-chip.is-completed {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      height: 18px;
+      border: var(--border-medium);
+      background: var(--background);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-container);
+      border-right: var(--border-medium);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Interactive Lab Controls */
+    .lab-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    select.bauhaus-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    select.bauhaus-select:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* SVG Diagram Stage */
+    .svg-stage {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Readout metrics */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-tile__val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .status-good { color: var(--positive); }
+    .status-warn { color: var(--warning); }
+    .status-bad { color: var(--error); }
+
+    /* Process cards inside Lesson 1 */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .process-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .process-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .process-btn.is-selected {
+      background: var(--primary-container);
+      border-width: 3px;
+    }
+    .process-btn__cat {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .process-btn__name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+    }
+    table.bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.bauhaus-table thead th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    table.bauhaus-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.bauhaus-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Quiz blocks */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container-high); }
+    .quiz-opt.is-picked-right {
+      background: var(--primary-container);
+      border-width: 3px;
+    }
+    .quiz-opt.is-picked-wrong {
+      background: var(--surface-container-high);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm);
+      border-left: 4px solid var(--primary);
+      background: var(--background);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Key figure strip */
+    .figure-row {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-item__num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Container query adaptation for lab panels */
+    .lab-container { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .metric-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile page breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-hero,
+      .split-lesson,
+      .split-lesson--reverse {
+        grid-template-columns: 1fr;
+      }
+      .block,
+      .lab-panel {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & PEMBUKAAN GURU -->
+    <header id="pengantar">
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+        <span class="kicker">Kelas Bengkel Teknik Mesin</span>
+        <span class="kicker kicker--yellow">7 Metode + Lab Keputusan</span>
+      </div>
+
+      <h1 class="hero-title">Cara Insinyur Mesin <mark>Menyambung</mark> Komponen</h1>
+
+      <div class="split-hero">
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Selamat datang di kelas perancangan manufaktur. Coba lihat sekeliling Anda: setiap produk teknik sebenarnya hanyalah kumpulan komponen terpisah yang disatukan. Jika kita membongkar satu unit mobil, Anda akan menemukan setidaknya <strong>10 cara berbeda</strong> untuk menyatukan logam, plastik, dan komposit—dan baut serta sekrup hanya menyumbang sebagian kecil saja.
+          </p>
+          <p>
+            Sebagai insinyur mesin, pertanyaan terpenting setelah Anda selesai membuat komponen adalah: <em>bagaimana cara menyambungnya dengan andal?</em> Dalam panduan interaktif ini, saya akan membimbing Anda langkah demi langkah memahami mekanisme fisika, parameter kritis desain, hingga praktik bengkel dari 7 metode penyambungan utama.
+          </p>
+
+          <div class="teacher-note">
+            <span class="teacher-note__tag">Catatan Awal Guru — Peta Lengkap Sambungan</span>
+            <p>
+              Sebelum kita mulai ke Pelajaran 01, perlu dicatat bahwa tiga metode sambungan mekanis populer lainnya—<strong>fasteners</strong> (baut, <em>stud</em>, sekrup, sisipan berulir, paku keling/<em>rivet</em>, <em>set screw</em>), <strong>press fits</strong> (suaian sesak), dan <strong>snap fits</strong> (kancing jepit plastik pada trim pintu)—tidak dibahas mendalam di modul ini, tetapi tetap menjadi bagian penting dalam kotak peralatan perancangan Anda.
+            </p>
+          </div>
+        </div>
+
+        <aside style="display: grid; gap: var(--space-md);">
+          <div class="block block--yellow">
+            <span class="kicker">Studi Kasus Pembuka: 1 Mobil</span>
+            <h2 class="subhead" style="margin-top: var(--space-sm);">Di Mana Tiap Sambungan Bekerja?</h2>
+            <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+              <li><strong>Rangka Sasis:</strong> Disatukan dengan <em>pengelasan (welding)</em> demi kekakuan struktural maksimal.</li>
+              <li><strong>Kaca Depan:</strong> Direkatkan ke bodi memakai <em>perekat poliuretan (adhesive)</em> agar meredam benturan dan kedap air.</li>
+              <li><strong>Kabel Kelistrikan:</strong> Setiap sinyal di <em>wiring harness</em> mengalir melalui sambungan <em>crimping</em>.</li>
+              <li><strong>Panel Trim Pintu:</strong> Ditahan oleh <em>snap fits</em> agar cepat dipasang di lini perakitan.</li>
+            </ul>
+          </div>
+
+          <div class="progress-bar-wrap" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-voice">Progres Belajar Anda</span>
+              <strong id="progress-text" style="font-family: var(--font-headline); font-variant-numeric: tabular-nums;">0 / 7 Pelajaran Selesai</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span id="save-status" class="label-voice" style="color: var(--on-surface-variant);">Tersimpan otomatis</span>
+              <button type="button" class="btn" id="reset-progress-btn" onclick="handleResetProgress(this)" style="padding: var(--space-xs) var(--space-sm);">Reset Progres</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Kurikulum Navigation Strip -->
+      <nav aria-label="Peta Pelajaran" style="margin-top: var(--space-lg);">
+        <div class="label-voice" style="margin-bottom: var(--space-xs);">Lompat ke Langkah Pelajaran:</div>
+        <div class="curriculum-nav" id="curriculum-nav">
+          <button type="button" class="nav-chip" data-lesson-nav="1" onclick="jumpToSection('pelajaran-1')">01 Pengelasan</button>
+          <button type="button" class="nav-chip" data-lesson-nav="2" onclick="jumpToSection('pelajaran-2')">02 Brazing</button>
+          <button type="button" class="nav-chip" data-lesson-nav="3" onclick="jumpToSection('pelajaran-3')">03 Soldering</button>
+          <button type="button" class="nav-chip" data-lesson-nav="4" onclick="jumpToSection('pelajaran-4')">04 Perekat</button>
+          <button type="button" class="nav-chip" data-lesson-nav="5" onclick="jumpToSection('pelajaran-5')">05 Two-Shot</button>
+          <button type="button" class="nav-chip" data-lesson-nav="6" onclick="jumpToSection('pelajaran-6')">06 Crimping</button>
+          <button type="button" class="nav-chip" data-lesson-nav="7" onclick="jumpToSection('pelajaran-7')">07 Staking</button>
+          <button type="button" class="nav-chip" onclick="jumpToSection('lab-keputusan')">08 Lab Keputusan</button>
+        </div>
+      </nav>
+    </header>
+
+    <hr class="divider">
+
+    <!-- PELAJARAN 01: WELDING -->
+    <section id="pelajaran-1" class="lesson-section lesson-section--blue">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker kicker--blue">Pelajaran 01 · Sambungan Terkuat</span>
+          <h2 class="section-title">Pengelasan (Welding): Melelehkan atau Memplastiskan Logam</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="1" onclick="toggleLessonComplete(1)">Tandai Pelajaran 01 Selesai</button>
+      </div>
+
+      <div class="split-lesson">
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Mari kita mulai dari metode yang paling kuat secara struktural. Pengelasan terbagi menjadi <strong>dua mekanisme yang sangat berbeda</strong> tergantung pada satu pertanyaan: <em>apakah logam induknya ikut meleleh?</em>
+          </p>
+          <p>
+            Pada <strong>pengelasan fusi (<em>fusion welding</em>)</strong>—seperti las busur (<em>arc</em>), laser, gas, dan las titik resistansi—kedua logam induk beserta material pengisi (<em>filler</em>) meleleh lalu memadat menjadi satu kesatuan kontinu. Itulah sebabnya hasil las yang sempurna bisa lebih kuat daripada material induknya sendiri.
+          </p>
+          <p>
+            Namun ada harga yang harus dibayar: <strong>panas</strong>. Setiap las fusi menciptakan <strong>Heat Affected Zone (HAZ)</strong>, zona tempat struktur mikro logam berubah. Di sinilah tegangan sisa (<em>residual stress</em>), pelengkungan (<em>warping</em>), dan penggetasan (<em>embrittlement</em>) berkumpul. Untuk menghindari pelelehan, insinyur menciptakan <strong>solid-state welding</strong> (<em>Friction Stir</em> dan <em>Ultrasonic</em>).
+          </p>
+
+          <div class="teacher-note">
+            <span class="teacher-note__tag">Aturan Emas Desain Las dari Guru</span>
+            <p>
+              Selalu rancang sambungan las untuk menahan <strong>tegangan geser (<em>shear stress</em>)</strong>, bukan tegangan tarik (<em>tension</em>) melintasi akar las (<em>weld root</em>). Cacat porositas dan peleburan tak sempurna (<em>incomplete fusion</em>) akan memusatkan tegangan tepat di akar las!
+            </p>
+          </div>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 01</span>
+              <span class="label-voice">Baja Lunak (Mild Steel)</span>
+            </div>
+            <p>
+              Las MIG dua buah sambungan di bengkel: satu <strong>butt joint</strong> dan satu <strong>lap joint</strong> pada pelat baja lunak. Jepit di ragum (<em>vise</em>) lalu tekuk hingga patah. Anda akan melihat langsung bahwa <strong>orientasi sambungan</strong> sering kali lebih menentukan kegagalan dibanding sekadar kerapian manik lasnya.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-lg);" class="lab-container">
+          <!-- Lab 1A: 6 Welding Processes -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="label-voice">Eksplorasi Interaktif 1A</span>
+                <h3 class="subhead" style="margin: 0;">Bandingkan 6 Proses Pengelasan</h3>
+              </div>
+              <span class="kicker" id="weld-proc-badge">FUSION WELDING</span>
+            </div>
+
+            <div class="process-grid" role="group" aria-label="Pilih Proses Las">
+              <button type="button" class="process-btn is-selected" data-weld-proc="arc" onclick="selectWeldProcess('arc')">
+                <span class="process-btn__cat">Fusion · Listrik</span>
+                <span class="process-btn__name">Arc Welding</span>
+              </button>
+              <button type="button" class="process-btn" data-weld-proc="laser" onclick="selectWeldProcess('laser')">
+                <span class="process-btn__cat">Fusion · Foton</span>
+                <span class="process-btn__name">Laser Welding</span>
+              </button>
+              <button type="button" class="process-btn" data-weld-proc="gas" onclick="selectWeldProcess('gas')">
+                <span class="process-btn__cat">Fusion · Api</span>
+                <span class="process-btn__name">Gas Welding</span>
+              </button>
+              <button type="button" class="process-btn" data-weld-proc="spot" onclick="selectWeldProcess('spot')">
+                <span class="process-btn__cat">Fusion · Hambatan</span>
+                <span class="process-btn__name">Resistance Spot</span>
+              </button>
+              <button type="button" class="process-btn" data-weld-proc="fsw" onclick="selectWeldProcess('fsw')">
+                <span class="process-btn__cat">Solid-State · Putar</span>
+                <span class="process-btn__name">Friction Stir</span>
+              </button>
+              <button type="button" class="process-btn" data-weld-proc="ultrasonic" onclick="selectWeldProcess('ultrasonic')">
+                <span class="process-btn__cat">Solid-State · Getar</span>
+                <span class="process-btn__name">Ultrasonic</span>
+              </button>
+            </div>
+
+            <div id="weld-proc-detail" style="border: var(--border-medium); background: var(--background); padding: var(--space-md); display: grid; gap: var(--space-sm);">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: baseline;">
+                <strong id="weld-proc-title" style="font-family: var(--font-headline); font-size: 1.25rem;">Arc Welding (Las Busur Listrik)</strong>
+                <span id="weld-proc-haz" class="label-voice" style="color: var(--on-surface);">Logam Induk: Meleleh · HAZ: Sedang</span>
+              </div>
+              <p id="weld-proc-desc">
+                Busur listrik terbentuk antara elektroda dan benda kerja pada suhu jauh di atas titik leleh baja. Elektroda dapat menyuplai <em>filler</em> sementara gas pelindung (<em>shielding gas</em>) melindungi kolam las cair dari oksigen dan nitrogen di atmosfer.
+              </p>
+              <div style="background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-left: 4px solid var(--tertiary);">
+                <span class="label-voice">Contoh Dunia Nyata:</span>
+                <div id="weld-proc-app" style="font-weight: 600;">Lengan <em>boom</em> dan <em>bucket</em> ekskavator Caterpillar disambung melalui alur V-groove yang dalam.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 1B: Weld Orientation Simulator -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="label-voice">Simulator 1B · Arah Beban</span>
+                <h3 class="subhead" style="margin: 0;">Mengapa Orientasi Mengalahkan Kualitas Las</h3>
+              </div>
+            </div>
+
+            <div class="tab-row">
+              <button type="button" class="btn btn--active" id="btn-weld-butt" onclick="setWeldOrientation('butt')">Butt Joint (Beban Tarik)</button>
+              <button type="button" class="btn" id="btn-weld-lap" onclick="setWeldOrientation('lap')">Lap Joint (Beban Geser)</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="weld-load-slider">
+                <span>Beban Uji Tarik Bengkel</span>
+                <span id="weld-load-val">60% Beban Kritis</span>
+              </label>
+              <input type="range" id="weld-load-slider" min="10" max="100" value="60" oninput="updateWeldStressSim(this.value)">
+            </div>
+
+            <div class="svg-stage" aria-label="Diagram Tegangan Sambungan Las">
+              <svg id="weld-stress-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <span class="label-voice">Mode Tegangan Dominan</span>
+                <span class="metric-tile__val" id="weld-mode-readout" style="font-size: 1.15rem;">Tarik pada Akar Las</span>
+              </div>
+              <div class="metric-tile">
+                <span class="label-voice">Status Risiko Patah</span>
+                <span class="metric-tile__val status-bad" id="weld-risk-readout" style="font-size: 1.15rem;">Konsentrasi Tegangan Tinggi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 02: BRAZING -->
+    <section id="pelajaran-2" class="lesson-section lesson-section--red">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker">Pelajaran 02 · Aksi Kapiler &gt; 450 °C</span>
+          <h2 class="section-title">Pematerian Keras (Brazing): Kuat Tanpa Melelehkan Logam Induk</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="2" onclick="toggleLessonComplete(2)">Tandai Pelajaran 02 Selesai</button>
+      </div>
+
+      <div class="split-lesson split-lesson--reverse">
+        <div class="lab-panel lab-container">
+          <div class="lab-header">
+            <div>
+              <span class="label-voice">Simulator Celah Kapiler</span>
+              <h3 class="subhead" style="margin: 0;">Pengaruh Lebar Celah terhadap Kekuatan Brazing</h3>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="brazing-gap-slider">
+              <span>Lebar Celah Sambungan (Joint Clearance)</span>
+              <span id="brazing-gap-val">0.003 inci (Optimal)</span>
+            </label>
+            <input type="range" id="brazing-gap-slider" min="1" max="100" value="25" oninput="updateBrazingSim(this.value)">
+          </div>
+
+          <div class="tab-row">
+            <button type="button" class="btn" onclick="setBrazingPreset(4)">Terlalu Rapat (0.0005")</button>
+            <button type="button" class="btn btn--primary" onclick="setBrazingPreset(25)">Celah Pas (0.003")</button>
+            <button type="button" class="btn" onclick="setBrazingPreset(92)">Terlalu Longgar (1/16")</button>
+          </div>
+
+          <div class="svg-stage" aria-label="Diagram Aksi Kapiler Brazing">
+            <svg id="brazing-svg" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="label-voice">Aliran Filler (Perak/Tembaga)</span>
+              <span class="metric-tile__val status-good" id="brazing-flow-out" style="font-size: 1.15rem;">Penuh via Aksi Kapiler</span>
+            </div>
+            <div class="metric-tile">
+              <span class="label-voice">Integritas Sambungan</span>
+              <span class="metric-tile__val status-good" id="brazing-strength-out" style="font-size: 1.15rem;">98% · Bebas Rongga</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Berbeda total dengan pengelasan, pada proses <strong>brazing</strong>, material induk <strong>tidak pernah meleleh</strong>. Hal ini membuka keunggulan besar: Anda jauh lebih mudah menyambung <strong>dua material yang berbeda jenis</strong> (<em>dissimilar materials</em>).
+          </p>
+          <p>
+            <em>Brazing</em> melelehkan logam pengisi—biasanya paduan perak atau tembaga—pada suhu <strong>di atas 450 °C</strong>. Begitu mencair, gaya <strong>aksi kapiler</strong> menyedot logam pengisi masuk jauh ke celah sempit di antara dua permukaan yang berhadapan.
+          </p>
+          <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+            <li><strong>Rangka Sepeda <em>Lugged</em>:</strong> Di-<em>braze</em> alih-alih dilas supaya pipa baja berdinding tipis tidak melengkung akibat panas berlebih.</li>
+            <li><strong>Pahat Potong Karbida:</strong> Mata karbida ditempel ke tangkai baja dengan <em>brazing</em> karena mengelas dua material berbeda ini akan langsung meretakkan karbida.</li>
+          </ul>
+
+          <div class="teacher-note">
+            <span class="teacher-note__tag">Parameter Desain Kritis</span>
+            <p>
+              Kunci <em>brazing</em> adalah <strong>celah sambungan (<em>joint clearance</em>)</strong>. Aksi kapiler hanya bekerja efektif pada jarak beberapa seperseribu inci. Jika terlalu rapat, <em>filler</em> tertahan di mulut celah; jika terlalu longgar, aksi kapiler hilang, muncul rongga udara (<em>voids</em>), dan kekuatan jatuh drastis.
+            </p>
+          </div>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 02</span>
+              <span class="label-voice">Uji Celah 1/16 Inci</span>
+            </div>
+            <p>
+              Lakukan <em>brazing</em> pada dua pasang pelat baja lunak berbentuk <em>lap joint</em>: pasangan pertama dengan celah rapat presisi, pasangan kedua dengan celah yang sengaja dilebihkan sekitar <strong>1/16 inci</strong>. Patahkan keduanya—sambungan yang sempit dan pas akan mengungguli yang longgar secara telak meski memakai <em>filler</em> dan panas yang sama!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 03: SOLDERING -->
+    <section id="pelajaran-3" class="lesson-section lesson-section--yellow">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker kicker--yellow">Pelajaran 03 · Di Bawah 450 °C</span>
+          <h2 class="section-title">Penyolderan (Soldering): Tulang Punggung Sirkuit Elektronik</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="3" onclick="toggleLessonComplete(3)">Tandai Pelajaran 03 Selesai</button>
+      </div>
+
+      <div class="split-lesson">
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Jika <em>brazing</em> bekerja di atas 450 °C, maka <strong>soldering</strong> menggunakan logam pengisi yang meleleh <strong>di bawah 450 °C</strong>. Metode ini dirancang khusus untuk sambungan penghantar listrik serta sambungan mekanis bertegangan rendah (<em>low-stress</em>).
+          </p>
+          <p>
+            Buka laptop, ponsel pintar, atau modul kontrol otomotif di mobil: Anda akan melihat ribuan titik solder di sana. Di pabrik elektronik modern, pasta solder (<em>solder paste</em>) dicetak terlebih dahulu ke papan PCB sebelum semua komponen diletakkan, lalu seluruh rakitan masuk ke <strong>oven <em>reflow</em></strong> agar ratusan sambungan meleleh dan memadat serentak.
+          </p>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 03</span>
+              <span class="label-voice">Proyek PCB KiCad</span>
+            </div>
+            <p>
+              Jika Anda belum pernah menyolder, unduh desain PCB sederhana dari <strong>KiCad</strong>, pesan ke manufaktur PCB, dan solder sendiri seluruh komponennya. Ujian sesungguhnya adalah merakit tanpa membuat komponen kepanasan (<em>overheating</em>), tanpa jembatan timah (<em>solder bridge</em>), dan tanpa sambungan dingin (<em>cold joint</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-panel lab-container">
+          <div class="lab-header">
+            <div>
+              <span class="label-voice">Inspektor Mikro Sambungan PCB</span>
+              <h3 class="subhead" style="margin: 0;">Simulasi Tahap Reflow &amp; Cacat Solder</h3>
+            </div>
+          </div>
+
+          <div>
+            <div class="label-voice" style="margin-bottom: var(--space-xs);">1. Pilih Tahap Oven Reflow:</div>
+            <div class="tab-row">
+              <button type="button" class="btn btn--active" data-reflow-step="1" onclick="setReflowStep(1)">1. Pasta Solder</button>
+              <button type="button" class="btn" data-reflow-step="2" onclick="setReflowStep(2)">2. Pasang Komponen</button>
+              <button type="button" class="btn" data-reflow-step="3" onclick="setReflowStep(3)">3. Oven Reflow (&lt;450°C)</button>
+              <button type="button" class="btn" data-reflow-step="4" onclick="setReflowStep(4)">4. Inspeksi Hasil</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="label-voice" style="margin-bottom: var(--space-xs);">2. Uji Kondisi Kualitas Sambungan (Aktif di Tahap 4):</div>
+            <div class="tab-row">
+              <button type="button" class="btn btn--active" data-solder-cond="ideal" onclick="setSolderCondition('ideal')">Solder Ideal</button>
+              <button type="button" class="btn" data-solder-cond="bridge" onclick="setSolderCondition('bridge')">Solder Bridge</button>
+              <button type="button" class="btn" data-solder-cond="cold" onclick="setSolderCondition('cold')">Cold Joint</button>
+              <button type="button" class="btn" data-solder-cond="overheat" onclick="setSolderCondition('overheat')">Overheating</button>
+            </div>
+          </div>
+
+          <div class="svg-stage" aria-label="Diagram Penampang Sambungan Solder PCB">
+            <svg id="solder-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div id="solder-diagnosis" style="border-left: 4px solid var(--primary); background: var(--background); padding: var(--space-sm) var(--space-md);">
+            <strong id="solder-diag-title">Tahap 1: Deposit Pasta Solder</strong>
+            <p id="solder-diag-desc" style="margin-top: var(--space-xs);">Pasta solder berisi butiran timah mikro dan fluks dioleskan tepat di atas bantalan tembaga (<em>pad</em>) papan PCB.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 04: ADHESIVE BONDING -->
+    <section id="pelajaran-4" class="lesson-section lesson-section--black">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker">Pelajaran 04 · Tanpa Panas Sama Sekali</span>
+          <h2 class="section-title">Ikatan Perekat (Adhesive Bonding): Geser Merata &amp; Tantangan Suhu</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="4" onclick="toggleLessonComplete(4)">Tandai Pelajaran 04 Selesai</button>
+      </div>
+
+      <div class="split-lesson split-lesson--reverse">
+        <div style="display: grid; gap: var(--space-lg);" class="lab-container">
+          <!-- Lab 4A: Rivet vs Adhesive stress distribution -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="label-voice">Simulator 4A · Jalur Tegangan</span>
+                <h3 class="subhead" style="margin: 0;">Mengapa Perekat Mengalahkan Rivet pada Umur Kelelahan</h3>
+              </div>
+            </div>
+            <div class="tab-row">
+              <button type="button" class="btn btn--active" id="btn-bond-adhesive" onclick="setBondCompare('adhesive')">Ikatan Perekat (Merata)</button>
+              <button type="button" class="btn" id="btn-bond-rivet" onclick="setBondCompare('rivet')">Baut / Rivet (Terpusat)</button>
+            </div>
+            <div class="svg-stage" aria-label="Perbandingan Distribusi Tegangan Perekat vs Rivet">
+              <svg id="bond-compare-svg" viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <p id="bond-compare-text" style="font-size: 0.95rem;">
+              <strong>Perekat mendistribusikan beban melalui tegangan geser</strong> di seluruh luas area sambungan. Meski kekuatan tarik mentahnya lebih rendah, tidak adanya konsentrasi tegangan di lubang membuat umur kelelahannya (<em>fatigue life</em>) melampaui paku keling!
+            </p>
+          </div>
+
+          <!-- Lab 4B: Adhesive Chemistry + Temp + Surface Prep -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="label-voice">Simulator 4B · Pemilihan Kimia &amp; Permukaan</span>
+                <h3 class="subhead" style="margin: 0;">Uji Ketahanan Suhu &amp; Kebersihan Permukaan</h3>
+              </div>
+            </div>
+
+            <div class="tab-row">
+              <button type="button" class="btn btn--active" data-adh-type="epoxy" onclick="setAdhesiveType('epoxy')">Epoxy (Kaku &amp; Kuat)</button>
+              <button type="button" class="btn" data-adh-type="pu" onclick="setAdhesiveType('pu')">Polyurethane (Lentur)</button>
+              <button type="button" class="btn" data-adh-type="silicone" onclick="setAdhesiveType('silicone')">Silicone (Ekstrem)</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="adh-temp-slider">
+                <span>Suhu Operasi Lingkungan</span>
+                <span id="adh-temp-val">25 °C (Ruang Bengkel)</span>
+              </label>
+              <input type="range" id="adh-temp-slider" min="-20" max="100" value="25" oninput="updateAdhesiveEnv()">
+            </div>
+
+            <div>
+              <div class="label-voice" style="margin-bottom: var(--space-xs);">Kondisi Permukaan Logam:</div>
+              <div class="tab-row">
+                <button type="button" class="btn btn--active" id="btn-surf-clean" onclick="setSurfacePrep('clean')">Bersih &amp; Diamplas</button>
+                <button type="button" class="btn" id="btn-surf-oily" onclick="setSurfacePrep('oily')">Langsung dari Rak (Oli/Oksida)</button>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <span class="label-voice">Kekuatan Ikatan Efektif</span>
+                <span class="metric-tile__val status-good" id="adh-strength-out">100% Terkunci</span>
+              </div>
+              <div class="metric-tile">
+                <span class="label-voice">Diagnosis Guru</span>
+                <span id="adh-diag-out" style="font-size: 0.9375rem; font-weight: 600;">Adhesi molekuler terbentuk penuh; cocok untuk panel kaku di suhu normal.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Sejauh ini tiga metode pertama mengandalkan panas. Sekarang kita masuk ke dunia penyambungan tanpa melelehkan apa pun. <strong>Ikatan perekat (<em>adhesive bonding</em>)</strong> mentransfer beban secara luas lewat tegangan geser di seluruh permukaan, bukan memusatkannya di satu titik seperti baut atau <em>rivet</em>.
+          </p>
+          <p>
+            Tiga keluarga perekat yang wajib Anda kuasai karakteristiknya:
+          </p>
+          <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+            <li><strong>Epoxy:</strong> Kekuatan dan kekakuan sangat tinggi, namun getas (<em>brittle</em>) dan butuh pengeringan (<em>cure</em>) terkontrol. Banyak produsen mobil memakainya bersama las titik pada panel bodi untuk menaikkan kekakuan, meredam getaran, menyegel korosi, dan meratakan beban.</li>
+            <li><strong>Polyurethane:</strong> Lebih fleksibel dan unggul menyerap tumbukan—itulah sebabnya kaca depan mobil (<em>windshield</em>) direkatkan dengan poliuretan.</li>
+            <li><strong>Silicone:</strong> Tetap lentur dan kedap pada rentang suhu ekstrem. Kotak sambungan panel surya di atap bisa membeku di <strong>−20 °C</strong> saat malam musim dingin dan memanas hingga <strong>100 °C</strong> di siang musim panas—suhu yang akan meretakkan epoxy kaku, tetapi aman bagi silikon.</li>
+          </ul>
+
+          <div class="teacher-note">
+            <span class="teacher-note__tag">Rahasia Tingkat Molekuler</span>
+            <p>
+              Perubahan kecil pada geometri sambungan bisa melompatkan keawetan tanpa mengganti jenis lemnya. Namun ingat: epoxy termahal pun akan gagal pada fraksi kecil kekuatannya jika dioleskan ke permukaan berminyak atau teroksidasi, karena adhesi terjadi di <strong>tingkat molekuler</strong>!
+            </p>
+          </div>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 04</span>
+              <span class="label-voice">2 Kupon Aluminium</span>
+            </div>
+            <p>
+              Rekatkan dua kupon aluminium dengan epoxy: kupon pertama Anda bersihkan dan amplas (<em>abraded</em>) terlebih dahulu, sementara kupon kedua langsung diambil dari rak tanpa dibersihkan. Tarik keduanya hingga lepas—perbedaan kekuatannya akan sangat dramatis!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 05: TWO-SHOT MOLDING -->
+    <section id="pelajaran-5" class="lesson-section lesson-section--blue">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker kicker--blue">Pelajaran 05 · Pencetakan Injeksi Berurutan</span>
+          <h2 class="section-title">Two-Shot Molding: Dua Polimer Menjadi Satu Komponen</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="5" onclick="toggleLessonComplete(5)">Tandai Pelajaran 05 Selesai</button>
+      </div>
+
+      <div class="split-lesson">
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Ini adalah metode yang sering terlewat oleh banyak insinyur pemula: <strong>two-shot molding</strong>. Sebenarnya ini adalah proses <em>injection molding</em> di mana dua jenis polimer disuntikkan secara berurutan ke dalam cetakan untuk membentuk satu kesatuan komponen tunggal.
+          </p>
+          <p>
+            Material pertama membentuk rangka struktural yang keras. <strong>Sebelum material pertama mendingin sepenuhnya</strong>, material kedua disuntikkan ke area terpilih. Tergantung kecocokan kimia kedua polimer, sambungan permanen terbentuk melalui <strong>ikatan molekuler</strong> atau melalui <strong>penguncian mikro mekanis (<em>mechanical micro-interlocks</em>)</strong>.
+          </p>
+          <p>
+            Di mana Anda melihatnya setiap hari? Pada <strong>gagang perkakas listrik (<em>power tool handles</em>)</strong> dan <strong>pegangan sikat gigi</strong> yang menggabungkan plastik keras dan karet empuk anti-selip.
+          </p>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 05</span>
+              <span class="label-voice">Bedah Gagang Sikat Gigi</span>
+            </div>
+            <p>
+              Metode ini sulit direplikasi dengan alat rumahan. Pengganti terbaiknya: ambil sikat gigi bekas atau gagang perkakas tua, potong/bongkar perlahan, dan amati batas pertemuan kedua materialnya. Coba identifikasi apakah ia menyatu lewat penguncian mekanis, ikatan kimia, atau kombinasi keduanya!
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-panel lab-container">
+          <div class="lab-header">
+            <div>
+              <span class="label-voice">Simulator Proses Cetakan</span>
+              <h3 class="subhead" style="margin: 0;">Urutan Injeksi &amp; Mekanisme Penguncian</h3>
+            </div>
+          </div>
+
+          <div class="tab-row">
+            <button type="button" class="btn btn--active" data-molding-step="1" onclick="setMoldingStep(1)">Shot 1: Inti Keras</button>
+            <button type="button" class="btn" data-molding-step="2" onclick="setMoldingStep(2)">Shot 2: Sebelum Dingin</button>
+            <button type="button" class="btn" data-molding-step="3" onclick="setMoldingStep(3)">Mikro: Ikatan Molekuler</button>
+            <button type="button" class="btn" data-molding-step="4" onclick="setMoldingStep(4)">Mikro: Interlock Mekanis</button>
+          </div>
+
+          <div class="svg-stage" aria-label="Diagram Two-Shot Molding">
+            <svg id="molding-svg" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div id="molding-desc" style="border-left: 4px solid var(--tertiary); background: var(--background); padding: var(--space-sm) var(--space-md);">
+            <strong>Tahap 1 — Pencetakan Struktur Utama:</strong> Polimer struktural keras disuntikkan ke rongga cetakan pertama untuk membentuk badan utama gagang.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 06: CRIMPING -->
+    <section id="pelajaran-6" class="lesson-section lesson-section--red">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker">Pelajaran 06 · Pembentukan Dingin (Cold Forming)</span>
+          <h2 class="section-title">Crimping: Mengunci Kabel Melewati Batas Luluh Logam</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="6" onclick="toggleLessonComplete(6)">Tandai Pelajaran 06 Selesai</button>
+      </div>
+
+      <div class="split-lesson split-lesson--reverse">
+        <div class="lab-panel lab-container">
+          <div class="lab-header">
+            <div>
+              <span class="label-voice">Kalibrator Tinggi Crimp</span>
+              <h3 class="subhead" style="margin: 0;">Temukan Titik Deformasi Optimal</h3>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="crimp-slider">
+              <span>Penekanan / Tinggi Crimp (Crimp Height)</span>
+              <span id="crimp-val">Optimal (Terkunci Pas)</span>
+            </label>
+            <input type="range" id="crimp-slider" min="1" max="100" value="55" oninput="updateCrimpSim(this.value)">
+          </div>
+
+          <div class="svg-stage" aria-label="Diagram Penampang Terminal Crimping">
+            <svg id="crimp-svg" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-tile">
+              <span class="label-voice">Kekuatan Tarik &amp; Fatigue</span>
+              <span class="metric-tile__val status-good" id="crimp-pull-out" style="font-size: 1.15rem;">Maksimal (Stabil)</span>
+            </div>
+            <div class="metric-tile">
+              <span class="label-voice">Hambatan Listrik</span>
+              <span class="metric-tile__val status-good" id="crimp-res-out" style="font-size: 1.15rem;">Sangat Rendah</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Metode keenam adalah <strong>crimping</strong>—sebuah proses pembentukan dingin (<em>cold forming</em>) di mana Anda menekan logam yang lebih lunak (biasanya tembaga atau aluminium) secara permanen <strong>melewati titik luluhnya (<em>yield point</em>)</strong> di sekeliling komponen lain hingga tidak bisa kembali ke bentuk semula.
+          </p>
+          <p>
+            Hampir setiap terminal kabel dalam rangkaian kabel mobil (<em>car harness</em>) maupun jalur kabel pesawat terbang (<em>aircraft wiring loom</em>) dibuat dengan metode ini.
+          </p>
+          <p>
+            Kualitas sambungan <em>crimp</em> ditentukan oleh satu ukuran presisi: <strong>tinggi <em>crimp</em> (<em>crimp height</em>)</strong>:
+          </p>
+          <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+            <li><strong>Under-crimping (Kurang Tekan):</strong> Hambatan listrik melonjak naik dan serabut kabel masih bisa bergeser atau tercabut.</li>
+            <li><strong>Over-crimping (Terlalu Tekan):</strong> Merusak dan memipihkan urat tembaga sehingga sambungan melemah serta menurunkan umur kelelahan (<em>fatigue life</em>).</li>
+          </ul>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 06</span>
+              <span class="label-voice">Uji Tarik Terminal</span>
+            </div>
+            <p>
+              Buat beberapa sambungan terminal kabel dengan variasi tinggi tekan <em>crimp</em> yang berbeda, lalu lakukan uji tarik sederhana (<em>pull test</em>). Anda akan langsung melihat adanya kurva titik optimal deformasi!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELAJARAN 07: STAKING -->
+    <section id="pelajaran-7" class="lesson-section lesson-section--yellow">
+      <div class="section-head-row">
+        <div>
+          <span class="kicker kicker--yellow">Pelajaran 07 · Penguncian Permanen Hemat Biaya</span>
+          <h2 class="section-title">Staking: Menangkap Komponen Tanpa Sekrup</h2>
+        </div>
+        <button type="button" class="btn" data-complete-btn="7" onclick="toggleLessonComplete(7)">Tandai Pelajaran 07 Selesai</button>
+      </div>
+
+      <div class="split-lesson">
+        <div style="display: grid; gap: var(--space-md);">
+          <p>
+            Terakhir dalam daftar inti kita adalah <strong>staking</strong>—proses pembentukan dingin yang masih berkerabat dekat dengan <em>crimping</em> untuk menangkap dan mengunci satu komponen secara permanen di dalam komponen lain. Contoh klasiknya: mendeformasikan ujung tonjolan plastik (<em>plastic boss</em>) di atas ring logam (<em>metal washer</em>) agar terkunci rapat tanpa perlu sekrup.
+          </p>
+          <p>
+            Metode ini sangat populer pada perakitan peralatan rumah tangga (<em>appliance assembly</em>) ketika Anda membutuhkan sambungan permanen yang tahan bongkar (<em>tamper-resistant</em>) dengan biaya serendah mungkin.
+          </p>
+          <p>
+            <strong>Batasan desain terpenting:</strong> pastikan material <em>boss</em> memiliki cukup <strong>duktilitas (<em>ductility</em>)</strong> agar mau berubah bentuk tanpa pecah atau retak saat ditekan!
+          </p>
+
+          <div class="workshop-box">
+            <div class="workshop-box__head">
+              <span class="kicker">Praktik Bengkel Mandiri 07</span>
+              <span class="label-voice">Boss Cetak 3D + Ring Logam</span>
+            </div>
+            <p>
+              Coba pasang ring logam ke dalam dua <em>boss</em> plastik hasil cetak 3D. Pada <em>boss</em> pertama, gunakan ujung besi solder panas untuk melunakkan dan meratakan plastik di atas ring; pada <em>boss</em> kedua, pukul dengan penekan dingin (<em>unheated punch</em>). Bandingkan kerapian penguncian dan seberapa besar gaya tarik untuk melepaskannya!
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-panel lab-container">
+          <div class="lab-header">
+            <div>
+              <span class="label-voice">Perbandingan Eksperimen</span>
+              <h3 class="subhead" style="margin: 0;">Cold Punch vs. Ujung Solder Panas</h3>
+            </div>
+          </div>
+
+          <div class="tab-row">
+            <button type="button" class="btn btn--active" id="btn-stake-heated" onclick="setStakingMode('heated')">Ujung Solder Panas (Reflow)</button>
+            <button type="button" class="btn" id="btn-stake-cold" onclick="setStakingMode('cold')">Cold Punch (Tanpa Panas)</button>
+          </div>
+
+          <div class="tab-row">
+            <button type="button" class="btn btn--active" id="btn-duct-high" onclick="setStakingDuctility('high')">Material Ulet (Ductile)</button>
+            <button type="button" class="btn" id="btn-duct-low" onclick="setStakingDuctility('low')">Material Getas (Brittle)</button>
+          </div>
+
+          <div class="svg-stage" aria-label="Diagram Proses Staking Boss Plastik">
+            <svg id="staking-svg" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div id="staking-diagnosis" style="border-left: 4px solid var(--primary); background: var(--background); padding: var(--space-sm) var(--space-md);">
+            <strong id="staking-diag-title">Reflow Panas pada Plastik Ulet: Tangkapan Rapi</strong>
+            <p id="staking-diag-desc" style="margin-top: var(--space-xs);">Panas lokal melunakkan ujung boss sehingga membentuk kepala jamur rata mengunci ring logam tanpa menimbulkan retak tegangan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- BAGIAN 08: ASISTEN KEPUTUSAN GURU + KUIS + TABEL -->
+    <section id="lab-keputusan" class="lesson-section lesson-section--black">
+      <div>
+        <span class="kicker">Penutup &amp; Laboratorium Keputusan</span>
+        <h2 class="section-title">Tidak Ada Metode Terbaik Universal: Jawab 4 Pertanyaan Ini</h2>
+        <p>
+          Jika hanya ada satu pelajaran terpenting yang perlu Anda bawa pulang hari ini, ingatlah ini: <strong>tidak ada satu metode penyambungan yang unggul untuk semua kasus</strong>. Setiap pilihan adalah kompromi (<em>trade-off</em>) antara kekuatan, bobot, biaya, kebutuhan bongkar-pasang, dan kecocokan material. Sebelum Anda otomatis memakai metode yang paling biasa Anda gunakan, jawab empat pertanyaan perancangan di bawah ini!
+        </p>
+      </div>
+
+      <!-- 4-Question Interactive Decision Matrix -->
+      <div class="block" style="display: grid; gap: var(--space-lg);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: var(--space-md);">
+          <div class="control-group">
+            <label class="control-label" for="q-load">1. Jalur Beban (Load Path)?</label>
+            <select id="q-load" class="bauhaus-select" onchange="evaluateDecision()">
+              <option value="heavy-shear">Struktural Berat / Tegangan Geser</option>
+              <option value="fatigue">Panel Luas / Tahan Kelelahan (Fatigue)</option>
+              <option value="electrical">Sinyal Listrik / Arus Daya</option>
+              <option value="seal-flex">Segel Cuaca / Penyerap Tumbukan</option>
+              <option value="low-cost-lock">Penguncian Permanen Biaya Minimal</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="q-disassembly">2. Perlu Dibongkar-Pasang?</label>
+            <select id="q-disassembly" class="bauhaus-select" onchange="evaluateDecision()">
+              <option value="no">Permanen (Tidak Perlu Dibongkar)</option>
+              <option value="yes">Ya (Untuk Servis / Perawatan)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="q-material">3. Kecocokan Material?</label>
+            <select id="q-material" class="bauhaus-select" onchange="evaluateDecision()">
+              <option value="similar-metal">Logam Sejenis (Baja–Baja / Al–Al)</option>
+              <option value="dissimilar-metal">Logam/Material Tak Sejenis (Karbida–Baja)</option>
+              <option value="wire-terminal">Kabel Tembaga/Al ke Terminal</option>
+              <option value="polymer-polymer">Dua Polimer Berbeda (Grip + Rangka)</option>
+              <option value="plastic-metal">Boss Plastik + Ring/Sisipan Logam</option>
+              <option value="pcb-lead">Komponen Elektronik ke PCB</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="q-env">4. Lingkungan &amp; Siklus Kerja?</label>
+            <select id="q-env" class="bauhaus-select" onchange="evaluateDecision()">
+              <option value="normal">Suhu Ruang &amp; Beban Statis</option>
+              <option value="extreme-temp">Suhu Ekstrem (−20 °C hingga 100 °C)</option>
+              <option value="pressurized">Tangki Bertekanan / Sensitif Cacat Leleh</option>
+              <option value="vibration">Getaran &amp; Beban Berulang Tinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="decision-result" class="block--yellow" style="border: var(--border-thick); padding: var(--space-lg); display: grid; gap: var(--space-sm);">
+          <span class="kicker">Rekomendasi Insinyur Mesin</span>
+          <h3 id="dec-method" class="subhead" style="margin: 0; font-size: 1.6rem;">Pengelasan Fusi (Arc / Laser / Spot Welding)</h3>
+          <p id="dec-reason" style="font-weight: 500;">
+            Untuk sambungan permanen logam sejenis yang memikul beban struktural tinggi, pengelasan memberikan kekuatan sambungan tertinggi—pastikan geometri memikul tegangan geser, bukan tarik pada akar las.
+          </p>
+          <div id="dec-caution" style="border-top: var(--border-medium); padding-top: var(--space-sm); font-size: 0.95rem;">
+            <strong>Catatan Trade-off:</strong> Perhatikan efek panas (HAZ) yang bisa memicu pelengkungan pada pelat tipis.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-Quiz: Uji Pemahaman Siswa -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div>
+          <span class="kicker kicker--blue">Uji Pemahaman Siswa</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">4 Kasus Nyata di Meja Insinyur: Apa Pilihan Anda?</h3>
+        </div>
+
+        <div class="quiz-grid">
+          <!-- Quiz 1 -->
+          <div class="quiz-card" data-quiz="1">
+            <span class="label-voice">Kasus 01 · Dirgantara</span>
+            <strong>Kubah tangki propelan roket paduan Al-Li bertekanan tinggi tidak boleh memiliki cacat pelelehan. Metode mana yang tepat?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'a', this)">A. Gas Welding</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'b', this)">B. Friction Stir Welding (Solid-State)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 'c', this)">C. Soldering &lt; 450 °C</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1"></div>
+          </div>
+
+          <!-- Quiz 2 -->
+          <div class="quiz-card" data-quiz="2">
+            <span class="label-voice">Kasus 02 · Perkakas Mesin</span>
+            <strong>Anda harus menyambung mata potong karbida ke tangkai baja tanpa meretakkan karbida akibat panas berlebih. Pilih apa?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'a', this)">A. Brazing (&gt; 450 °C, Celah Kapiler)</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'b', this)">B. Arc Welding V-Groove</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 'c', this)">C. Crimping</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2"></div>
+          </div>
+
+          <!-- Quiz 3 -->
+          <div class="quiz-card" data-quiz="3">
+            <span class="label-voice">Kasus 03 · Energi Surya</span>
+            <strong>Kotak sambungan panel surya di atap mengalami −20 °C di malam hari hingga 100 °C di siang hari. Perekat mana yang tidak akan retak?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'a', this)">A. Epoxy Kaku</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'b', this)">B. Silicone</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, 'c', this)">C. Two-Shot Molding</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-3"></div>
+          </div>
+
+          <!-- Quiz 4 -->
+          <div class="quiz-card" data-quiz="4">
+            <span class="label-voice">Kasus 04 · Kabel Pesawat</span>
+            <strong>Pada terminal kabel tembaga, apa akibat langsung jika penekanan terlalu lemah (under-crimping)?</strong>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, 'a', this)">A. Hambatan listrik naik &amp; kabel bergeser</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, 'b', this)">B. Muncul zona HAZ dan warping</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, 'c', this)">C. Terjadi solder bridge di terminal</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Referensi Cepat -->
+      <div style="display: grid; gap: var(--space-sm);">
+        <h3 class="subhead">Ringkasan Perbandingan Cepat 7 Metode Penyambungan</h3>
+        <div class="table-wrap">
+          <table class="bauhaus-table">
+            <thead>
+              <tr>
+                <th>Metode</th>
+                <th>Mekanisme / Suhu</th>
+                <th>Logam Induk Meleleh?</th>
+                <th>Parameter Desain Kritis</th>
+                <th>Aplikasi Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Pengelasan (Welding)</strong></td>
+                <td>Fusi (leleh) atau Solid-State (gesek/ultrasonik 20–40 kHz)</td>
+                <td>Ya (Fusi) / Tidak (Solid-State)</td>
+                <td>Orientasi beban geser (hindari tarik akar las) &amp; kendali HAZ</td>
+                <td>Ekskavator Caterpillar, baterai EV Tesla, tangki Falcon 9 SpaceX</td>
+              </tr>
+              <tr>
+                <td><strong>2. Brazing</strong></td>
+                <td>Filler perak/tembaga &gt; 450 °C lewat aksi kapiler</td>
+                <td>Tidak</td>
+                <td>Celah sambungan sempit (beberapa seperseribu inci)</td>
+                <td>Rangka sepeda <em>lugged</em>, mata pahat karbida pada tangkai baja</td>
+              </tr>
+              <tr>
+                <td><strong>3. Soldering</strong></td>
+                <td>Filler &lt; 450 °C (oven <em>reflow</em> untuk PCB)</td>
+                <td>Tidak</td>
+                <td>Hindari <em>overheating</em>, <em>solder bridge</em>, dan <em>cold joint</em></td>
+                <td>Ribuan titik sambungan pada laptop, smartphone, modul kontrol mobil</td>
+              </tr>
+              <tr>
+                <td><strong>4. Perekat (Adhesive)</strong></td>
+                <td>Ikatan molekuler tanpa panas (Epoxy, PU, Silicone)</td>
+                <td>Tidak</td>
+                <td>Kebersihan &amp; pengamplasan permukaan, geometri geser, suhu</td>
+                <td>Panel bodi mobil, kaca depan mobil (PU), panel surya (Silicone)</td>
+              </tr>
+              <tr>
+                <td><strong>5. Two-Shot Molding</strong></td>
+                <td>Injeksi berurutan dua polimer sebelum dingin penuh</td>
+                <td>N/A (Polimer)</td>
+                <td>Kompatibilitas kimia atau penguncian mikro mekanis</td>
+                <td>Gagang sikat gigi dan pegangan perkakas listrik</td>
+              </tr>
+              <tr>
+                <td><strong>6. Crimping</strong></td>
+                <td>Deformasi dingin melewati titik luluh logam lunak</td>
+                <td>Tidak</td>
+                <td>Tinggi <em>crimp</em> (<em>crimp height</em>) optimal</td>
+                <td>Terminal kabel <em>car harness</em> dan jaringan kabel pesawat</td>
+              </tr>
+              <tr>
+                <td><strong>7. Staking</strong></td>
+                <td>Deformasi dingin/panas ujung <em>boss</em> di atas komponen</td>
+                <td>Tidak (lunak lokal jika dipanaskan)</td>
+                <td>Duktilitas material <em>boss</em> agar tidak retak</td>
+                <td>Penguncian ring logam pada peralatan rumah tangga tahan bongkar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ringkasan Angka Penting -->
+      <div class="figure-row">
+        <div>
+          <span class="label-voice">Batas Suhu Brazing vs Soldering</span>
+          <div class="figure-item__num">450 °C</div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Di atas 450 °C adalah <em>brazing</em>; di bawah 450 °C adalah <em>soldering</em>.</p>
+        </div>
+        <div>
+          <span class="label-voice">Frekuensi Ultrasonic Welding</span>
+          <div class="figure-item__num">20–40 kHz</div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Getaran intens untuk filter infus IV hingga foil baterai.</p>
+        </div>
+        <div>
+          <span class="label-voice">Rentang Suhu Panel Surya</span>
+          <div class="figure-item__num">−20–100 °C</div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Rentang ekstrem tempat silikon tetap fleksibel tanpa retak.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <div class="label-voice">Sumber Materi</div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0;">
+          Disusun untuk pembelajaran teknik mesin berdasarkan materi video <em>"Every Way Mechanical Engineers Join Parts"</em> oleh kanal Engineering Gone Wild.
+        </p>
+      </div>
+      <button type="button" class="btn" onclick="jumpToSection('pengantar')">Kembali ke Atas</button>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Global state (persisted via notebookAppApi)
+    var appState = {
+      completedLessons: [],
+      weldProc: 'arc',
+      weldOrientation: 'butt',
+      weldLoad: 60,
+      brazingSlider: 25,
+      reflowStep: 1,
+      solderCond: 'ideal',
+      bondCompare: 'adhesive',
+      adhesiveType: 'epoxy',
+      adhesiveTemp: 25,
+      surfacePrep: 'clean',
+      moldingStep: 1,
+      crimpVal: 55,
+      stakingMode: 'heated',
+      stakingDuctility: 'high',
+      quizAnswers: {}
+    };
+
+    var weldProcesses = {
+      arc: {
+        badge: `FUSION WELDING`,
+        title: `Arc Welding (Las Busur Listrik)`,
+        haz: `Logam Induk: Meleleh · HAZ: Sedang`,
+        desc: `Busur listrik terbentuk antara elektroda dan benda kerja pada suhu jauh di atas titik leleh baja. Elektroda dapat menyuplai filler sementara gas pelindung (shielding gas) melindungi kolam las cair dari oksigen dan nitrogen di atmosfer.`,
+        app: `Lengan boom dan bucket ekskavator Caterpillar disambung melalui alur V-groove yang dalam.`
+      },
+      laser: {
+        badge: `FUSION WELDING`,
+        title: `Laser Welding (Las Laser Presisi)`,
+        haz: `Logam Induk: Meleleh · HAZ: Sangat Sempit`,
+        desc: `Memanfaatkan sinar laser sangat terfokus yang mengirimkan energi luar biasa besar ke titik super kecil dan mudah diotomatisasi dengan presisi tinggi.`,
+        app: `Tesla dan produsen EV menyambung battery tabs ke bus bars di paket baterai berisi ribuan sel yang hanya berjarak beberapa milimeter.`
+      },
+      gas: {
+        badge: `FUSION WELDING`,
+        title: `Gas Welding (Las Gas)`,
+        haz: `Logam Induk: Meleleh · HAZ: Paling Lebar`,
+        desc: `Merupakan metode fusi paling lambat dan menghasilkan Heat Affected Zone (HAZ) paling lebar. Namun tetap menjadi standar perbaikan lapangan dan bengkel skala kecil karena murah dan tidak membutuhkan listrik.`,
+        app: `Perbaikan struktur lapangan dan bengkel fabrikasi kecil tanpa pasokan daya listrik besar.`
+      },
+      spot: {
+        badge: `FUSION WELDING`,
+        title: `Resistance Spot Welding (Las Titik)`,
+        haz: `Logam Induk: Meleleh Lokal · Tanpa Filler/Busur`,
+        desc: `Dua elektroda mengalirkan arus listrik melewati dua pelat logam yang tumpang-tindih, melelehkan nugget kecil tepat di antarmuka murni dari hambatan listrik—tanpa filler, busur, atau nyala api.`,
+        app: `Metode utama penyambungan panel bodi mobil; satu kendaraan tipikal memiliki ribuan titik las individu.`
+      },
+      fsw: {
+        badge: `SOLID-STATE WELDING`,
+        title: `Friction Stir Welding (FSW)`,
+        haz: `Logam Induk: Tidak Meleleh (Plastis) · Minim Cacat`,
+        desc: `Alat yang berputar memplastiskan dua logam secara mekanis lewat gesekan dan tekanan tanpa melelehkan apa pun, sehingga jauh terhindar dari cacat las fusi.`,
+        app: `SpaceX menggunakannya pada kubah tangki bahan bakar aluminum-lithium roket Falcon 9, karena sambungan leleh pada tangki propelan bertekanan tidak dapat diterima.`
+      },
+      ultrasonic: {
+        badge: `SOLID-STATE WELDING`,
+        title: `Ultrasonic Welding (20–40 kHz)`,
+        haz: `Logam/Plastik: Tidak Meleleh · Gesekan Lokal`,
+        desc: `Memanfaatkan getaran frekuensi tinggi antara 20 hingga 40 kHz untuk memicu gesekan lokal intens tepat di antarmuka—efektif untuk logam, plastik, dan material tak sejenis.`,
+        app: `Menyambung dua belahan rumah filter cairan infus (IV fluid filter) sekali pakai dan foil logam tipis pada manufaktur baterai.`
+      }
+    };
+
+    var quizData = {
+      1: {
+        correct: 'b',
+        rightMsg: `Tepat! SpaceX memilih Friction Stir Welding untuk tangki Al-Li Falcon 9 karena mekanisme solid-state tidak melelehkan logam, sehingga bebas cacat pelelehan.`,
+        wrongMsg: `Kurang tepat. Gas welding menghasilkan HAZ sangat lebar dan pelelehan penuh, sedangkan soldering bukan untuk beban tangki roket. Jawabannya adalah Friction Stir Welding.`
+      },
+      2: {
+        correct: 'a',
+        rightMsg: `Benar sekali! Brazing tidak melelehkan material induk, sehingga aman menyambung karbida dan baja tanpa meretakkan karbida, asalkan celah kapilernya pas.`,
+        wrongMsg: `Hati-hati! Mengelas dua material berbeda seperti karbida dan baja akan langsung meretakkan karbida karena panas dan perbedaan termal. Pilihan tepatnya adalah Brazing.`
+      },
+      3: {
+        correct: 'b',
+        rightMsg: `Tepat! Silicone tetap lentur dan kedap dari −20 °C hingga 100 °C, sedangkan epoxy kaku akan retak akibat muai-susut ekstrem tersebut.`,
+        wrongMsg: `Belum tepat. Epoxy yang kaku rentan retak pada perubahan suhu −20 °C hingga 100 °C. Untuk penyegelan rentang suhu ekstrem, insinyur memilih Silicone.`
+      },
+      4: {
+        correct: 'a',
+        rightMsg: `Benar! Under-crimping membuat kontak logam kurang rapat sehingga hambatan listrik naik dan kabel masih berisiko bergerak saat ditarik.`,
+        wrongMsg: `Kurang tepat. Crimping adalah proses dingin (tidak ada zona HAZ atau timah solder). Jika kurang tekan (under-crimping), hambatan listrik meningkat dan kabel bisa bergerak.`
+      }
+    };
+
+    function jumpToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateProgressUI() {
+      var count = appState.completedLessons.length;
+      var pct = Math.round((count / 7) * 100);
+      var txt = document.getElementById('progress-text');
+      var fill = document.getElementById('progress-fill');
+      if (txt) txt.textContent = count + ` / 7 Pelajaran Selesai`;
+      if (fill) fill.style.width = pct + `%`;
+
+      for (var i = 1; i <= 7; i++) {
+        var isDone = appState.completedLessons.indexOf(i) !== -1;
+        var btn = document.querySelector('[data-complete-btn="' + i + '"]');
+        var nav = document.querySelector('[data-lesson-nav="' + i + '"]');
+        if (btn) {
+          btn.textContent = isDone ? `Pelajaran 0` + i + ` Selesai ✓` : `Tandai Pelajaran 0` + i + ` Selesai`;
+          if (isDone) {
+            btn.classList.add('btn--done');
+          } else {
+            btn.classList.remove('btn--done');
+          }
+        }
+        if (nav) {
+          if (isDone) {
+            nav.classList.add('is-completed');
+          } else {
+            nav.classList.remove('is-completed');
+          }
+        }
+      }
+    }
+
+    function toggleLessonComplete(num) {
+      var idx = appState.completedLessons.indexOf(num);
+      if (idx === -1) {
+        appState.completedLessons.push(num);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Progres`;
+      appState.completedLessons = [];
+      appState.quizAnswers = {};
+      updateProgressUI();
+      restoreQuizzes();
+      persistState();
+    }
+
+    // Lesson 1A: Welding Processes
+    function selectWeldProcess(key) {
+      var proc = weldProcesses[key];
+      if (!proc) return;
+      appState.weldProc = key;
+
+      var btns = document.querySelectorAll('[data-weld-proc]');
+      btns.forEach(function (b) {
+        if (b.getAttribute('data-weld-proc') === key) {
+          b.classList.add('is-selected');
+        } else {
+          b.classList.remove('is-selected');
+        }
+      });
+
+      var badge = document.getElementById('weld-proc-badge');
+      var title = document.getElementById('weld-proc-title');
+      var haz = document.getElementById('weld-proc-haz');
+      var desc = document.getElementById('weld-proc-desc');
+      var app = document.getElementById('weld-proc-app');
+
+      if (badge) {
+        badge.textContent = proc.badge;
+        if (key === 'fsw' || key === 'ultrasonic') {
+          badge.className = 'kicker kicker--yellow';
+        } else {
+          badge.className = 'kicker';
+        }
+      }
+      if (title) title.textContent = proc.title;
+      if (haz) haz.textContent = proc.haz;
+      if (desc) desc.textContent = proc.desc;
+      if (app) app.textContent = proc.app;
+
+      persistState();
+    }
+
+    // Lesson 1B: Weld Orientation Simulator
+    function setWeldOrientation(mode) {
+      appState.weldOrientation = mode;
+      var bButt = document.getElementById('btn-weld-butt');
+      var bLap = document.getElementById('btn-weld-lap');
+      if (bButt) bButt.classList.toggle('btn--active', mode === 'butt');
+      if (bLap) bLap.classList.toggle('btn--active', mode === 'lap');
+      renderWeldStressSVG();
+      persistState();
+    }
+
+    function updateWeldStressSim(val) {
+      appState.weldLoad = parseInt(val, 10) || 60;
+      var lbl = document.getElementById('weld-load-val');
+      if (lbl) lbl.textContent = appState.weldLoad + `% Beban Kritis`;
+      renderWeldStressSVG();
+      persistState();
+    }
+
+    function renderWeldStressSVG() {
+      var svg = document.getElementById('weld-stress-svg');
+      if (!svg) return;
+      var mode = appState.weldOrientation;
+      var load = appState.weldLoad;
+      var modeOut = document.getElementById('weld-mode-readout');
+      var riskOut = document.getElementById('weld-risk-readout');
+
+      var stressScale = (load / 100);
+      var crackLen = Math.round(stressScale * 26);
+
+      if (mode === 'butt') {
+        if (modeOut) modeOut.textContent = `Tarik pada Akar Las`;
+        if (riskOut) {
+          if (load >= 65) {
+            riskOut.textContent = `Tinggi · Retak di Akar Las`;
+            riskOut.className = `metric-tile__val status-bad`;
+          } else {
+            riskOut.textContent = `Waspada Konsentrasi Akar`;
+            riskOut.className = `metric-tile__val status-warn`;
+          }
+        }
+        svg.innerHTML =
+          `<rect x="70" y="75" width="190" height="50" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="300" y="75" width="190" height="50" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<polygon points="260,75 300,75 285,125 275,125" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<circle cx="280" cy="118" r="` + (4 + stressScale * 6) + `" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<line x1="280" y1="125" x2="280" y2="` + (125 - crackLen) + `" stroke="var(--error)" stroke-width="4"/>` +
+          `<line x1="65" y1="100" x2="22" y2="100" stroke="var(--secondary)" stroke-width="5"/>` +
+          `<polygon points="15,100 32,90 32,110" fill="var(--secondary)"/>` +
+          `<line x1="495" y1="100" x2="538" y2="100" stroke="var(--secondary)" stroke-width="5"/>` +
+          `<polygon points="545,100 528,90 528,110" fill="var(--secondary)"/>` +
+          `<text x="280" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">BUTT JOINT: TEGANGAN TARIK TERPUSAT DI AKAR LAS</text>` +
+          `<text x="280" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--error)">Porositas &amp; celah akar membuka saat ditarik (` + load + `%)</text>`;
+      } else {
+        if (modeOut) modeOut.textContent = `Tegangan Geser (Shear)`;
+        if (riskOut) {
+          if (load >= 90) {
+            riskOut.textContent = `Beban Maks · Mulai Luluh`;
+            riskOut.className = `metric-tile__val status-warn`;
+          } else {
+            riskOut.textContent = `Aman · Geser Terdistribusi`;
+            riskOut.className = `metric-tile__val status-good`;
+          }
+        }
+        svg.innerHTML =
+          `<rect x="70" y="58" width="250" height="40" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="240" y="98" width="250" height="40" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<polygon points="320,58 355,98 320,98" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<polygon points="240,138 205,98 240,98" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<line x1="255" y1="98" x2="305" y2="98" stroke="var(--positive)" stroke-width="5" stroke-dasharray="6 4"/>` +
+          `<line x1="65" y1="78" x2="22" y2="78" stroke="var(--tertiary)" stroke-width="5"/>` +
+          `<polygon points="15,78 32,68 32,88" fill="var(--tertiary)"/>` +
+          `<line x1="495" y1="118" x2="538" y2="118" stroke="var(--tertiary)" stroke-width="5"/>` +
+          `<polygon points="545,118 528,108 528,128" fill="var(--tertiary)"/>` +
+          `<text x="280" y="32" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">LAP JOINT: BEBAN DITERIMA SEBAGAI TEGANGAN GESER</text>` +
+          `<text x="280" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--positive)">Dua manik las berbagi beban geser secara stabil (` + load + `%)</text>`;
+      }
+    }
+
+    // Lesson 2: Brazing Capillary Simulator
+    function setBrazingPreset(val) {
+      var slider = document.getElementById('brazing-gap-slider');
+      if (slider) slider.value = val;
+      updateBrazingSim(val);
+    }
+
+    function updateBrazingSim(val) {
+      var v = parseInt(val, 10) || 25;
+      appState.brazingSlider = v;
+      var gapLabel = document.getElementById('brazing-gap-val');
+      var flowOut = document.getElementById('brazing-flow-out');
+      var strOut = document.getElementById('brazing-strength-out');
+      var svg = document.getElementById('brazing-svg');
+
+      var pxGap = Math.max(2, Math.round((v / 100) * 44));
+      var topY = 82;
+      var botY = topY + 34 + pxGap;
+
+      var inchText = ``;
+      var fillerMarkup = ``;
+
+      if (v < 12) {
+        inchText = `0.0005 inci (Terlalu Rapat)`;
+        if (flowOut) {
+          flowOut.textContent = `Tertahan di Mulut Celah`;
+          flowOut.className = `metric-tile__val status-warn`;
+        }
+        if (strOut) {
+          strOut.textContent = `32% · Penetrasi Gagal`;
+          strOut.className = `metric-tile__val status-bad`;
+        }
+        fillerMarkup =
+          `<rect x="190" y="` + (topY + 34) + `" width="40" height="` + pxGap + `" fill="var(--primary-container)"/>` +
+          `<text x="300" y="` + (topY + 34 + pxGap / 2 + 4) + `" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="var(--error)">Celah tercekik: filler gagal mengalir</text>`;
+      } else if (v <= 45) {
+        inchText = `0.003 inci (Optimal)`;
+        if (flowOut) {
+          flowOut.textContent = `Penuh via Aksi Kapiler`;
+          flowOut.className = `metric-tile__val status-good`;
+        }
+        if (strOut) {
+          strOut.textContent = `98% · Bebas Rongga`;
+          strOut.className = `metric-tile__val status-good`;
+        }
+        fillerMarkup =
+          `<rect x="190" y="` + (topY + 34) + `" width="180" height="` + pxGap + `" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<text x="280" y="` + (botY + 58) + `" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--positive)">Aksi kapiler menyedot paduan perak/tembaga penuh merata</text>`;
+      } else {
+        inchText = `~1/16 inci (Terlalu Longgar)`;
+        if (flowOut) {
+          flowOut.textContent = `Kapiler Putus · Berongga`;
+          flowOut.className = `metric-tile__val status-bad`;
+        }
+        if (strOut) {
+          strOut.textContent = `24% · Penuh Voids`;
+          strOut.className = `metric-tile__val status-bad`;
+        }
+        fillerMarkup =
+          `<rect x="190" y="` + (topY + 34) + `" width="45" height="` + pxGap + `" fill="var(--primary-container)"/>` +
+          `<rect x="265" y="` + (topY + 34 + pxGap * 0.45) + `" width="42" height="` + (pxGap * 0.55) + `" fill="var(--primary-container)"/>` +
+          `<rect x="330" y="` + (topY + 34) + `" width="40" height="` + pxGap + `" fill="var(--primary-container)"/>` +
+          `<circle cx="252" cy="` + (topY + 34 + pxGap * 0.5) + `" r="7" fill="var(--background)" stroke="var(--error)" stroke-width="2"/>` +
+          `<circle cx="318" cy="` + (topY + 34 + pxGap * 0.45) + `" r="8" fill="var(--background)" stroke="var(--error)" stroke-width="2"/>` +
+          `<text x="280" y="` + (botY + 56) + `" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--error)">Celah terlalu lebar: timbul rongga udara (voids) &amp; rapuh</text>`;
+      }
+
+      if (gapLabel) gapLabel.textContent = inchText;
+      if (svg) {
+        svg.innerHTML =
+          `<text x="280" y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">PENAMPANG LAP JOINT BRAZING (&gt; 450 °C)</text>` +
+          `<text x="280" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Logam induk tetap padat · hanya filler yang mencair</text>` +
+          `<rect x="70" y="` + topY + `" width="300" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="190" y="` + botY + `" width="300" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          fillerMarkup;
+      }
+      persistState();
+    }
+
+    // Lesson 3: Soldering Reflow & Defects
+    function setReflowStep(step) {
+      appState.reflowStep = step;
+      var btns = document.querySelectorAll('[data-reflow-step]');
+      btns.forEach(function (b) {
+        b.classList.toggle('btn--active', parseInt(b.getAttribute('data-reflow-step'), 10) === step);
+      });
+      renderSolderSVG();
+      persistState();
+    }
+
+    function setSolderCondition(cond) {
+      appState.solderCond = cond;
+      appState.reflowStep = 4;
+      var stepBtns = document.querySelectorAll('[data-reflow-step]');
+      stepBtns.forEach(function (b) {
+        b.classList.toggle('btn--active', parseInt(b.getAttribute('data-reflow-step'), 10) === 4);
+      });
+      var condBtns = document.querySelectorAll('[data-solder-cond]');
+      condBtns.forEach(function (b) {
+        b.classList.toggle('btn--active', b.getAttribute('data-solder-cond') === cond);
+      });
+      renderSolderSVG();
+      persistState();
+    }
+
+    function renderSolderSVG() {
+      var svg = document.getElementById('solder-svg');
+      var titleEl = document.getElementById('solder-diag-title');
+      var descEl = document.getElementById('solder-diag-desc');
+      if (!svg) return;
+
+      var step = appState.reflowStep;
+      var cond = appState.solderCond;
+
+      var baseBoard =
+        `<rect x="50" y="135" width="460" height="28" fill="var(--positive)" stroke="var(--outline)" stroke-width="3"/>` +
+        `<rect x="120" y="125" width="90" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>` +
+        `<rect x="350" y="125" width="90" height="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>`;
+
+      if (step === 1) {
+        if (titleEl) titleEl.textContent = `Tahap 1: Deposit Pasta Solder`;
+        if (descEl) descEl.textContent = `Pasta solder berisi butiran timah mikro dan fluks dioleskan tepat di atas bantalan tembaga (pad) papan PCB.`;
+        svg.innerHTML =
+          baseBoard +
+          `<rect x="135" y="114" width="60" height="11" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="365" y="114" width="60" height="11" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<text x="280" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">PASTA SOLDER DI ATAS PAD TEMBAGA PCB</text>`;
+      } else if (step === 2) {
+        if (titleEl) titleEl.textContent = `Tahap 2: Penempatan Komponen`;
+        if (descEl) descEl.textContent = `Mesin pick-and-place menaruh kaki komponen di atas pasta solder yang masih lunak sebelum dipanaskan.`;
+        svg.innerHTML =
+          baseBoard +
+          `<rect x="135" y="114" width="60" height="11" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="365" y="114" width="60" height="11" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="175" y="65" width="210" height="52" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="150" y="88" width="25" height="29" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="385" y="88" width="25" height="29" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<text x="280" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">KOMPONEN DUDUK DI ATAS PASTA SOLDER</text>`;
+      } else if (step === 3) {
+        if (titleEl) titleEl.textContent = `Tahap 3: Pemanasan Oven Reflow (< 450 °C)`;
+        if (descEl) descEl.textContent = `Seluruh rakitan melewati oven reflow; pasta solder meleleh di bawah 450 °C dan membasahi ratusan kaki komponen secara bersamaan.`;
+        svg.innerHTML =
+          baseBoard +
+          `<rect x="175" y="68" width="210" height="52" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<path d="M135 125 Q155 100 175 95 L175 125 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<path d="M425 125 Q405 100 385 95 L385 125 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="150" y="88" width="25" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="385" y="88" width="25" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<text x="280" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">OVEN REFLOW: RATUSAN TITIK MELELEH SERENTAK (&lt; 450 °C)</text>`;
+      } else {
+        var chipColor = 'var(--primary)';
+        var solderMarkup = ``;
+        var headline = ``;
+        if (cond === 'ideal') {
+          if (titleEl) titleEl.textContent = `Hasil Ideal: Meniskus Cekung Mengilap`;
+          if (descEl) descEl.textContent = `Timah membasahi pad dan kaki komponen mulus membentuk kurva cekung—konduktivitas listrik optimal dan tanpa hubung singkat.`;
+          headline = `SAMBUNGAN IDEAL: MENISKUS CEKUNG BERSIH`;
+          solderMarkup =
+            `<path d="M130 125 Q150 112 162 88 L175 88 L175 125 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>` +
+            `<path d="M430 125 Q410 112 398 88 L385 88 L385 125 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>`;
+        } else if (cond === 'bridge') {
+          if (titleEl) titleEl.textContent = `Cacat: Solder Bridge (Jembatan Timah)`;
+          if (descEl) descEl.textContent = `Terlalu banyak timah menyambungkan dua pad berdekatan menjadi satu gumpalan—menyebabkan hubung singkat (short circuit)!`;
+          headline = `CACAT SOLDER BRIDGE: DUA PAD TERHUBUNG SINGKAT`;
+          solderMarkup =
+            `<path d="M130 125 Q280 95 430 125 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>`;
+        } else if (cond === 'cold') {
+          if (titleEl) titleEl.textContent = `Cacat: Cold Joint (Sambungan Dingin)`;
+          if (descEl) descEl.textContent = `Panas kurang atau komponen bergerak saat pendinginan. Timah tidak membasahi pad, terlihat menggumpal kusam, rapuh, dan berhambatan tinggi.`;
+          headline = `CACAT COLD JOINT: MENGGUMPAL &amp; TIDAK MEMBASAHI PAD`;
+          solderMarkup =
+            `<ellipse cx="162" cy="112" rx="22" ry="13" fill="var(--data-context)" stroke="var(--error)" stroke-width="2.5"/>` +
+            `<ellipse cx="398" cy="112" rx="22" ry="13" fill="var(--data-context)" stroke="var(--error)" stroke-width="2.5"/>`;
+        } else {
+          if (titleEl) titleEl.textContent = `Cacat: Overheating (Komponen Terpanggang)`;
+          if (descEl) descEl.textContent = `Suhu solder terlalu tinggi atau terlalu lama menempel sehingga merusak chip komponen dan mengelupas jalur tembaga PCB.`;
+          headline = `CACAT OVERHEATING: KOMPONEN &amp; PAD TERBAKAR`;
+          chipColor = 'var(--secondary)';
+          solderMarkup =
+            `<path d="M130 125 Q155 110 175 95 L175 125 Z" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2"/>` +
+            `<path d="M430 125 Q405 110 385 95 L385 125 Z" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2"/>`;
+        }
+        svg.innerHTML =
+          baseBoard +
+          `<rect x="175" y="68" width="210" height="52" fill="` + chipColor + `" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="150" y="88" width="25" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="385" y="88" width="25" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>` +
+          solderMarkup +
+          `<text x="280" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">` + headline + `</text>`;
+      }
+    }
+
+    // Lesson 4A: Adhesive vs Rivet
+    function setBondCompare(mode) {
+      appState.bondCompare = mode;
+      var bAdh = document.getElementById('btn-bond-adhesive');
+      var bRiv = document.getElementById('btn-bond-rivet');
+      if (bAdh) bAdh.classList.toggle('btn--active', mode === 'adhesive');
+      if (bRiv) bRiv.classList.toggle('btn--active', mode === 'rivet');
+      renderBondCompareSVG();
+      persistState();
+    }
+
+    function renderBondCompareSVG() {
+      var svg = document.getElementById('bond-compare-svg');
+      var txt = document.getElementById('bond-compare-text');
+      if (!svg) return;
+
+      if (appState.bondCompare === 'adhesive') {
+        if (txt) {
+          txt.innerHTML = `<strong>Perekat mendistribusikan beban melalui tegangan geser</strong> di seluruh luas area sambungan. Meski kekuatan tarik mentahnya lebih rendah, tidak adanya konsentrasi tegangan di lubang membuat umur kelelahannya (<em>fatigue life</em>) melampaui paku keling!`;
+        }
+        svg.innerHTML =
+          `<rect x="60" y="55" width="260" height="30" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="240" y="95" width="260" height="30" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="240" y="85" width="80" height="10" fill="var(--tertiary)"/>` +
+          `<line x1="248" y1="90" x2="264" y2="90" stroke="var(--on-primary)" stroke-width="2"/>` +
+          `<line x1="272" y1="90" x2="288" y2="90" stroke="var(--on-primary)" stroke-width="2"/>` +
+          `<line x1="296" y1="90" x2="312" y2="90" stroke="var(--on-primary)" stroke-width="2"/>` +
+          `<text x="280" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">PEREKAT: BEBAN TERSEBAR MERATA DI AREA OVERLAP</text>` +
+          `<text x="280" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--positive)">Tanpa lubang bor = tanpa puncak tegangan = fatigue life jauh lebih panjang</text>`;
+      } else {
+        if (txt) {
+          txt.innerHTML = `<strong>Baut dan paku keling (rivet) memusatkan seluruh gaya</strong> tepat di tepi lubang bor. Konsentrasi tegangan lokal inilah yang lebih cepat memicu retak kelelahan saat mengalami getaran berulang.`;
+        }
+        svg.innerHTML =
+          `<rect x="60" y="55" width="260" height="30" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="240" y="85" width="260" height="30" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="272" y="45" width="16" height="80" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<circle cx="280" cy="85" r="22" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-dasharray="5 3"/>` +
+          `<text x="280" y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">RIVET / BAUT: KONSENTRASI TEGANGAN TAJAM DI LUBANG</text>` +
+          `<text x="280" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="var(--error)">Seluruh beban bertumpu pada satu titik pin &amp; dinding lubang</text>`;
+      }
+    }
+
+    // Lesson 4B: Adhesive Chemistry + Temp + Surface Prep
+    function setAdhesiveType(type) {
+      appState.adhesiveType = type;
+      var btns = document.querySelectorAll('[data-adh-type]');
+      btns.forEach(function (b) {
+        b.classList.toggle('btn--active', b.getAttribute('data-adh-type') === type);
+      });
+      updateAdhesiveEnv();
+    }
+
+    function setSurfacePrep(prep) {
+      appState.surfacePrep = prep;
+      var bClean = document.getElementById('btn-surf-clean');
+      var bOily = document.getElementById('btn-surf-oily');
+      if (bClean) bClean.classList.toggle('btn--active', prep === 'clean');
+      if (bOily) bOily.classList.toggle('btn--active', prep === 'oily');
+      updateAdhesiveEnv();
+    }
+
+    function updateAdhesiveEnv() {
+      var slider = document.getElementById('adh-temp-slider');
+      var temp = slider ? parseInt(slider.value, 10) : appState.adhesiveTemp;
+      appState.adhesiveTemp = temp;
+
+      var tempVal = document.getElementById('adh-temp-val');
+      if (tempVal) {
+        var note = temp <= -10 ? `(Dingin Ekstrem)` : (temp >= 80 ? `(Panas Ekstrem)` : `(Suhu Operasi Normal)`);
+        tempVal.textContent = temp + ` °C ` + note;
+      }
+
+      var strOut = document.getElementById('adh-strength-out');
+      var diagOut = document.getElementById('adh-diag-out');
+      var adh = appState.adhesiveType;
+      var surf = appState.surfacePrep;
+
+      if (surf === 'oily') {
+        if (strOut) {
+          strOut.textContent = `~15% · Gagal Dini`;
+          strOut.className = `metric-tile__val status-bad`;
+        }
+        if (diagOut) {
+          diagOut.textContent = `Oksida dan oli menghalangi kontak di tingkat molekuler. Perekat paling mahal pun langsung terkelupas!`;
+        }
+      } else if (adh === 'epoxy') {
+        if (temp < -5 || temp > 75) {
+          if (strOut) {
+            strOut.textContent = `Retak Termal!`;
+            strOut.className = `metric-tile__val status-bad`;
+          }
+          if (diagOut) {
+            diagOut.textContent = `Epoxy sangat kaku dan getas. Perubahan suhu ekstrem (−20 °C s/d 100 °C) membuat sambungan epoxy retak.`;
+          }
+        } else {
+          if (strOut) {
+            strOut.textContent = `100% Kaku & Kuat`;
+            strOut.className = `metric-tile__val status-good`;
+          }
+          if (diagOut) {
+            diagOut.textContent = `Ideal untuk panel struktural bersama las titik: meningkatkan kekakuan, meredam getaran, dan menyegel korosi.`;
+          }
+        }
+      } else if (adh === 'pu') {
+        if (temp < -15 || temp > 85) {
+          if (strOut) {
+            strOut.textContent = `70% · Mendekati Batas`;
+            strOut.className = `metric-tile__val status-warn`;
+          }
+          if (diagOut) {
+            diagOut.textContent = `Polyurethane cukup fleksibel, namun untuk siklus ekstrem panel surya −20–100 °C, Silicone lebih aman.`;
+          }
+        } else {
+          if (strOut) {
+            strOut.textContent = `95% · Tahan Tumbukan`;
+            strOut.className = `metric-tile__val status-good`;
+          }
+          if (diagOut) {
+            diagOut.textContent = `Fleksibel dan menyerap energi tumbukan dengan baik—pilihan utama untuk kaca depan mobil (windshield).`;
+          }
+        }
+      } else {
+        if (strOut) {
+          strOut.textContent = `92% · Tetap Kedap`;
+          strOut.className = `metric-tile__val status-good`;
+        }
+        if (diagOut) {
+          diagOut.textContent = `Silicone mempertahankan elastisitas dan segel penuh dari −20 °C hingga 100 °C—standar kotak sambungan panel surya atap.`;
+        }
+      }
+
+      persistState();
+    }
+
+    // Lesson 5: Two-Shot Molding
+    function setMoldingStep(step) {
+      appState.moldingStep = step;
+      var btns = document.querySelectorAll('[data-molding-step]');
+      btns.forEach(function (b) {
+        b.classList.toggle('btn--active', parseInt(b.getAttribute('data-molding-step'), 10) === step);
+      });
+      renderMoldingSVG();
+      persistState();
+    }
+
+    function renderMoldingSVG() {
+      var svg = document.getElementById('molding-svg');
+      var desc = document.getElementById('molding-desc');
+      if (!svg) return;
+      var step = appState.moldingStep;
+
+      if (step === 1) {
+        if (desc) desc.innerHTML = `<strong>Tahap 1 — Pencetakan Struktur Utama:</strong> Polimer struktural keras disuntikkan ke rongga cetakan pertama untuk membentuk badan utama gagang.`;
+        svg.innerHTML =
+          `<rect x="70" y="60" width="420" height="80" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="110" y="75" width="340" height="50" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<text x="280" y="105" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-primary)">POLIMER 1: INTI STRUKTURAL KERAS</text>` +
+          `<text x="280" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">SHOT 1: CETAKAN RANGKA UTAMA</text>`;
+      } else if (step === 2) {
+        if (desc) desc.innerHTML = `<strong>Tahap 2 — Injeksi Polimer Kedua Sebelum Dingin:</strong> Sebelum polimer pertama mendingin penuh, polimer elastomer empuk disuntikkan ke zona pegangan agar menyatu permanen.`;
+        svg.innerHTML =
+          `<rect x="70" y="50" width="420" height="100" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<rect x="110" y="75" width="340" height="50" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="200" y="60" width="180" height="15" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="200" y="125" width="180" height="15" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<polygon points="290,58 282,42 298,42" fill="var(--tertiary)"/>` +
+          `<text x="280" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">SHOT 2: INJEKSI POLIMER GRIP DI AREA TERPILIH</text>`;
+      } else if (step === 3) {
+        if (desc) desc.innerHTML = `<strong>Mekanisme A — Ikatan Molekuler:</strong> Jika kedua polimer kompatibel secara kimia, rantai polimernya saling berdifusi dan berikatan di level molekuler.`;
+        svg.innerHTML =
+          `<rect x="90" y="55" width="380" height="45" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<rect x="90" y="100" width="380" height="45" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<line x1="120" y1="100" x2="440" y2="100" stroke="var(--primary-container)" stroke-width="6" stroke-dasharray="10 6"/>` +
+          `<text x="280" y="83" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary)">POLIMER 2 (GRIP EMPUK)</text>` +
+          `<text x="280" y="128" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary)">POLIMER 1 (INTI STRUKTURAL)</text>` +
+          `<text x="280" y="32" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">ANTARMUKA KIMIA: DIFUSI RANTAI MOLEKULER</text>`;
+      } else {
+        if (desc) desc.innerHTML = `<strong>Mekanisme B — Penguncian Mikro Mekanis:</strong> Jika dua polimer tidak saling berikatan kimia, cetakan membentuk alur/kait mikro agar polimer kedua mengunci secara mekanis.`;
+        svg.innerHTML =
+          `<path d="M90 55 L470 55 L470 100 L420 100 L405 118 L375 118 L360 100 L290 100 L275 118 L245 118 L230 100 L160 100 L145 118 L115 118 L90 100 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<path d="M90 100 L115 118 L145 118 L160 100 L230 100 L245 118 L275 118 L290 100 L360 100 L375 118 L405 118 L420 100 L470 100 L470 148 L90 148 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<text x="280" y="32" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">ANTARMUKA MEKANIS: ALUR MICRO-INTERLOCK</text>`;
+      }
+    }
+
+    // Lesson 6: Crimping Simulator
+    function updateCrimpSim(val) {
+      var v = parseInt(val, 10) || 55;
+      appState.crimpVal = v;
+      var lbl = document.getElementById('crimp-val');
+      var pullOut = document.getElementById('crimp-pull-out');
+      var resOut = document.getElementById('crimp-res-out');
+      var svg = document.getElementById('crimp-svg');
+
+      var squish = Math.round((v / 100) * 34);
+      var barrelH = 74 - squish;
+      var barrelY = 72 + Math.round(squish / 2);
+
+      var statusText = ``;
+      var zoneColor = `var(--positive)`;
+      if (v < 35) {
+        statusText = `Under-Crimp (Kurang Tekan)`;
+        zoneColor = `var(--warning)`;
+        if (pullOut) { pullOut.textContent = `Rendah · Kabel Bergeser`; pullOut.className = `metric-tile__val status-bad`; }
+        if (resOut) { resOut.textContent = `Tinggi (Kontak Longgar)`; resOut.className = `metric-tile__val status-bad`; }
+      } else if (v <= 72) {
+        statusText = `Optimal (Melewati Yield Point)`;
+        zoneColor = `var(--positive)`;
+        if (pullOut) { pullOut.textContent = `Maksimal · Terkunci Rapat`; pullOut.className = `metric-tile__val status-good`; }
+        if (resOut) { resOut.textContent = `Sangat Rendah (Ideal)`; resOut.className = `metric-tile__val status-good`; }
+      } else {
+        statusText = `Over-Crimp (Terlalu Pipih)`;
+        zoneColor = `var(--error)`;
+        if (pullOut) { pullOut.textContent = `Turun · Fatigue Life Rusak`; pullOut.className = `metric-tile__val status-bad`; }
+        if (resOut) { resOut.textContent = `Urat Kawat Terjepit`; resOut.className = `metric-tile__val status-warn`; }
+      }
+
+      if (lbl) lbl.textContent = statusText;
+      if (svg) {
+        var dotX = 60 + Math.round((v / 100) * 180);
+        var curveY = v < 35 ? 150 - v : (v <= 72 ? 95 : 95 + (v - 72) * 1.6);
+        svg.innerHTML =
+          `<text x="280" y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">PENAMPANG TERMINAL CRIMP &amp; KURVA KUALITAS</text>` +
+          `<rect x="330" y="` + barrelY + `" width="160" height="` + barrelH + `" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>` +
+          `<circle cx="375" cy="` + (barrelY + barrelH * 0.35) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<circle cx="400" cy="` + (barrelY + barrelH * 0.35) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<circle cx="425" cy="` + (barrelY + barrelH * 0.35) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<circle cx="387" cy="` + (barrelY + barrelH * 0.65) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<circle cx="412" cy="` + (barrelY + barrelH * 0.65) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<circle cx="438" cy="` + (barrelY + barrelH * 0.65) + `" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>` +
+          `<text x="410" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="` + zoneColor + `">Deformasi Barrel Tembaga</text>` +
+          `<rect x="55" y="70" width="190" height="95" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>` +
+          `<rect x="122" y="70" width="68" height="95" fill="var(--primary-container)" opacity="0.5"/>` +
+          `<path d="M60 150 Q155 75 240 145" fill="none" stroke="var(--primary)" stroke-width="3"/>` +
+          `<circle cx="` + dotX + `" cy="` + Math.round(curveY) + `" r="7" fill="` + zoneColor + `" stroke="var(--outline)" stroke-width="2"/>` +
+          `<text x="150" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">Kurva Uji Tarik (Zona Optimal di Tengah)</text>`;
+      }
+      persistState();
+    }
+
+    // Lesson 7: Staking Simulator
+    function setStakingMode(mode) {
+      appState.stakingMode = mode;
+      var bH = document.getElementById('btn-stake-heated');
+      var bC = document.getElementById('btn-stake-cold');
+      if (bH) bH.classList.toggle('btn--active', mode === 'heated');
+      if (bC) bC.classList.toggle('btn--active', mode === 'cold');
+      renderStakingSVG();
+      persistState();
+    }
+
+    function setStakingDuctility(duct) {
+      appState.stakingDuctility = duct;
+      var bHi = document.getElementById('btn-duct-high');
+      var bLo = document.getElementById('btn-duct-low');
+      if (bHi) bHi.classList.toggle('btn--active', duct === 'high');
+      if (bLo) bLo.classList.toggle('btn--active', duct === 'low');
+      renderStakingSVG();
+      persistState();
+    }
+
+    function renderStakingSVG() {
+      var svg = document.getElementById('staking-svg');
+      var titleEl = document.getElementById('staking-diag-title');
+      var descEl = document.getElementById('staking-diag-desc');
+      if (!svg) return;
+
+      var mode = appState.stakingMode;
+      var duct = appState.stakingDuctility;
+
+      var base =
+        `<rect x="120" y="140" width="320" height="25" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>` +
+        `<rect x="200" y="116" width="55" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>` +
+        `<rect x="305" y="116" width="55" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>`;
+
+      if (mode === 'heated') {
+        if (titleEl) titleEl.textContent = `Ujung Solder Panas (` + (duct === 'high' ? `Plastik Ulet` : `Plastik Getas`) + `): Reflow Merata`;
+        if (descEl) descEl.textContent = `Panas melunakkan ujung boss plastik sehingga mengalir rapi membentuk kepala pengunci di atas ring logam tanpa risiko retak akibat tekanan dingin.`;
+        svg.innerHTML =
+          base +
+          `<rect x="255" y="88" width="50" height="52" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<path d="M225 88 Q280 68 335 88 L335 114 L225 114 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<text x="280" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">HEATED STAKING: KEPALA BOSS MELEBUR RAPI DI ATAS RING</text>`;
+      } else if (duct === 'high') {
+        if (titleEl) titleEl.textContent = `Cold Punch pada Plastik Ulet: Deformasi Dingin Berhasil`;
+        if (descEl) descEl.textContent = `Karena material boss cukup ulet (ductile), penekan dingin mampu melebarkan ujung boss di atas ring tanpa pecah.`;
+        svg.innerHTML =
+          base +
+          `<rect x="255" y="88" width="50" height="52" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<polygon points="232,96 328,96 312,115 248,115" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<text x="280" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">COLD STAKING (DUKTIL): MENGUNCI TANPA PEMANASAN</text>`;
+      } else {
+        if (titleEl) titleEl.textContent = `Cold Punch pada Plastik Getas: RETAK & GAGAL!`;
+        if (descEl) descEl.textContent = `Peringatan desain: material yang kurang ulet langsung retak dan pecah ketika dipaksa terdeformasi dingin! Ring logam akan mudah tercabut.`;
+        svg.innerHTML =
+          base +
+          `<rect x="255" y="92" width="50" height="48" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>` +
+          `<polygon points="242,88 276,92 268,114 242,112" fill="var(--tertiary)" stroke="var(--error)" stroke-width="3"/>` +
+          `<polygon points="284,92 318,88 318,112 292,114" fill="var(--tertiary)" stroke="var(--error)" stroke-width="3"/>` +
+          `<line x1="280" y1="84" x2="280" y2="122" stroke="var(--error)" stroke-width="4"/>` +
+          `<text x="280" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--error)">COLD STAKING (GETAS): BOSS RETAK KARENA KURANG DUKTIL</text>`;
+      }
+    }
+
+    // Section 8: 4-Question Decision Engine
+    function evaluateDecision() {
+      var loadEl = document.getElementById('q-load');
+      var disEl = document.getElementById('q-disassembly');
+      var matEl = document.getElementById('q-material');
+      var envEl = document.getElementById('q-env');
+
+      var outMethod = document.getElementById('dec-method');
+      var outReason = document.getElementById('dec-reason');
+      var outCaution = document.getElementById('dec-caution');
+      if (!loadEl || !disEl || !matEl || !envEl || !outMethod) return;
+
+      var load = loadEl.value;
+      var dis = disEl.value;
+      var mat = matEl.value;
+      var env = envEl.value;
+
+      var method = ``;
+      var reason = ``;
+      var caution = ``;
+
+      if (dis === 'yes') {
+        method = `Fasteners (Baut, Sekrup, Stud, atau Snap Fit)`;
+        reason = `Karena komponen harus dibongkar untuk servis atau perawatan, ketujuh metode permanen di modul ini (welding, brazing, adhesive, crimping, staking) akan merusak komponen jika dipaksa lepas. Gunakan baut/sekrup atau snap fit.`;
+        caution = `<strong>Catatan Trade-off:</strong> Baut memusatkan beban di lubang dan menambah bobot, tetapi memberi fleksibilitas servis penuh.`;
+      } else if (mat === 'wire-terminal' || load === 'electrical') {
+        if (mat === 'pcb-lead') {
+          method = `Soldering (< 450 °C · Oven Reflow)`;
+          reason = `Untuk kaki komponen elektronik pada PCB dan beban mekanis ringan, penyolderan menyambung ratusan titik konduktif secara bersamaan pada suhu di bawah 450 °C.`;
+          caution = `<strong>Catatan Desain:</strong> Kendalikan profil suhu untuk mencegah cold joint, solder bridge, atau overheating komponen.`;
+        } else {
+          method = `Crimping (Deformasi Dingin Terminal)`;
+          reason = `Untuk terminal kabel tembaga atau aluminium pada harness kendaraan dan pesawat, crimping mendeformasikan terminal melewati batas luluh tanpa panas.`;
+          caution = `<strong>Catatan Desain:</strong> Kalibrasi tinggi crimp (crimp height) secara ketat agar hambatan listrik rendah tanpa merusak urat kabel.`;
+        }
+      } else if (mat === 'polymer-polymer') {
+        method = `Two-Shot Molding (atau Ultrasonic Welding untuk plastik terpisah)`;
+        reason = `Dua polimer yang dicetak berurutan menyatu sejak di cetakan lewat ikatan molekuler atau penguncian mikro mekanis—ideal untuk pegangan perkakas atau sikat gigi.`;
+        caution = `<strong>Catatan Trade-off:</strong> Biaya cetakan injeksi dua tahap tinggi di awal, sangat ekonomis untuk produksi massal.`;
+      } else if (mat === 'plastic-metal' && load === 'low-cost-lock') {
+        method = `Staking (Boss Plastik + Washer Logam)`;
+        reason = `Staking memberi sambungan permanen yang tahan bongkar (tamper-resistant) untuk menangkap komponen logam pada peralatan rumah tangga dengan biaya minimal.`;
+        caution = `<strong>Catatan Desain:</strong> Pastikan material boss plastik memiliki duktilitas cukup (atau gunakan pemanasan lokal) agar tidak retak.`;
+      } else if (env === 'pressurized') {
+        method = `Solid-State Welding (Friction Stir Welding)`;
+        reason = `Tangki bertekanan tinggi tidak mentoleransi cacat pelelehan atau porositas las fusi. Friction Stir Welding memplastiskan logam secara mekanis tanpa meleleh.`;
+        caution = `<strong>Catatan Aplikasi:</strong> Teknologi ini dipakai SpaceX pada tangki propelan aluminum-lithium Falcon 9.`;
+      } else if (env === 'extreme-temp' || load === 'seal-flex') {
+        method = `Adhesive Bonding — Silicone atau Polyurethane`;
+        reason = `Untuk segel kedap di suhu ekstrem (−20 °C hingga 100 °C) gunakan Silicone; untuk menyerap benturan seperti kaca depan mobil gunakan Polyurethane.`;
+        caution = `<strong>Catatan Desain:</strong> Persiapan permukaan (pembersihan &amp; pengamplasan) mutlak diperlukan agar adhesi molekuler berhasil.`;
+      } else if (mat === 'dissimilar-metal') {
+        method = `Brazing (> 450 °C) atau Adhesive Struktural`;
+        reason = `Brazing menyambung material berbeda (seperti mata karbida ke baja) tanpa melelehkan logam induk sehingga mencegah retak termal.`;
+        caution = `<strong>Catatan Desain:</strong> Jaga celah sambungan dalam kisaran beberapa seperseribu inci agar aksi kapiler bekerja penuh.`;
+      } else if (load === 'fatigue' || env === 'vibration') {
+        method = `Adhesive Struktural (Epoxy) + Spot Welding (Hybrid)`;
+        reason = `Perekat meratakan tegangan geser sehingga unggul dalam umur kelelahan (fatigue life), meredam getaran, dan mencegah korosi; dipadukan dengan las titik seperti pada bodi mobil.`;
+        caution = `<strong>Catatan Desain:</strong> Jangan gunakan epoxy kaku pada rentang suhu ekstrem karena sifatnya yang getas.`;
+      } else {
+        method = `Pengelasan Fusi (Arc, Laser, atau Resistance Spot Welding)`;
+        reason = `Untuk sambungan permanen logam sejenis yang menahan beban struktural berat, pengelasan memberikan kekuatan sambungan tertinggi.`;
+        caution = `<strong>Catatan Desain:</strong> Orientasikan sambungan agar menahan tegangan geser (lap joint), bukan tegangan tarik di akar las, dan perhitungkan zona HAZ.`;
+      }
+
+      outMethod.textContent = method;
+      outReason.textContent = reason;
+      outCaution.innerHTML = caution;
+    }
+
+    // Quiz Handler
+    function answerQuiz(qNum, choice, btn) {
+      var data = quizData[qNum];
+      if (!data) return;
+
+      appState.quizAnswers[qNum] = choice;
+      var card = document.querySelector('[data-quiz="' + qNum + '"]');
+      if (card) {
+        var opts = card.querySelectorAll('.quiz-opt');
+        opts.forEach(function (o) {
+          o.classList.remove('is-picked-right', 'is-picked-wrong');
+        });
+      }
+
+      var isRight = choice === data.correct;
+      if (btn) {
+        btn.classList.add(isRight ? 'is-picked-right' : 'is-picked-wrong');
+      }
+
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (fb) {
+        fb.textContent = isRight ? data.rightMsg : data.wrongMsg;
+        fb.style.borderLeftColor = isRight ? 'var(--positive)' : 'var(--error)';
+        fb.classList.add('is-visible');
+      }
+      persistState();
+    }
+
+    function restoreQuizzes() {
+      for (var q = 1; q <= 4; q++) {
+        var card = document.querySelector('[data-quiz="' + q + '"]');
+        var fb = document.getElementById('quiz-fb-' + q);
+        if (card) {
+          var opts = card.querySelectorAll('.quiz-opt');
+          opts.forEach(function (o) {
+            o.classList.remove('is-picked-right', 'is-picked-wrong');
+          });
+        }
+        if (fb) {
+          fb.textContent = '';
+          fb.classList.remove('is-visible');
+        }
+        var saved = appState.quizAnswers[q];
+        if (saved && card) {
+          var idxMap = { a: 0, b: 1, c: 2 };
+          var targetBtn = card.querySelectorAll('.quiz-opt')[idxMap[saved]];
+          if (targetBtn) {
+            var isRight = saved === quizData[q].correct;
+            targetBtn.classList.add(isRight ? 'is-picked-right' : 'is-picked-wrong');
+            if (fb) {
+              fb.textContent = isRight ? quizData[q].rightMsg : quizData[q].wrongMsg;
+              fb.style.borderLeftColor = isRight ? 'var(--positive)' : 'var(--error)';
+              fb.classList.add('is-visible');
+            }
+          }
+        }
+      }
+    }
+
+    async function persistState() {
+      var status = document.getElementById('save-status');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (status) status.textContent = `Progres tersimpan`;
+        }
+      } catch (err) {
+        if (status) status.textContent = `Mode pratinjau lokal`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback safely to default state
+      }
+
+      // Restore all interactive views
+      updateProgressUI();
+      selectWeldProcess(appState.weldProc);
+      setWeldOrientation(appState.weldOrientation);
+      var wSlider = document.getElementById('weld-load-slider');
+      if (wSlider) wSlider.value = appState.weldLoad;
+      updateWeldStressSim(appState.weldLoad);
+
+      var bSlider = document.getElementById('brazing-gap-slider');
+      if (bSlider) bSlider.value = appState.brazingSlider;
+      updateBrazingSim(appState.brazingSlider);
+
+      setReflowStep(appState.reflowStep);
+      setBondCompare(appState.bondCompare);
+      setAdhesiveType(appState.adhesiveType);
+      setSurfacePrep(appState.surfacePrep);
+      var aSlider = document.getElementById('adh-temp-slider');
+      if (aSlider) aSlider.value = appState.adhesiveTemp;
+      updateAdhesiveEnv();
+
+      setMoldingStep(appState.moldingStep);
+
+      var cSlider = document.getElementById('crimp-slider');
+      if (cSlider) cSlider.value = appState.crimpVal;
+      updateCrimpSim(appState.crimpVal);
+
+      setStakingMode(appState.stakingMode);
+      setStakingDuctility(appState.stakingDuctility);
+      evaluateDecision();
+      restoreQuizzes();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Memahami Earned Value Management (EVM) Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #146c53;
+      --positive-bg: color-mix(in srgb, var(--data-3) 12%, var(--background));
+      --warning: #9a5b00;
+      --warning-bg: color-mix(in srgb, var(--data-1) 10%, var(--background));
+      --error-bg: color-mix(in srgb, var(--error) 9%, var(--background));
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose & editorial rhythm */
+    .prose-col {
+      max-width: 66ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+    .kicker-neutral {
+      color: var(--on-surface-variant);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md);
+      max-width: 30ch;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.325rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .chapter-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+
+    /* Section framing */
+    .story-section {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Teacher aside / callout */
+    .teacher-note {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 65ch;
+    }
+    .teacher-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .teacher-note.tone-orange { border-left-color: var(--data-1); }
+    .teacher-note.tone-blue { border-left-color: var(--data-2); }
+    .teacher-note.tone-green { border-left-color: var(--data-3); }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-chip[aria-pressed="true"],
+    .btn-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Ink-ruled stat blocks */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      display: block;
+      line-height: 1.15;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+      display: block;
+      color: var(--on-surface-variant);
+    }
+    .stat-delta.is-positive { color: var(--positive); }
+    .stat-delta.is-negative { color: var(--tertiary); }
+    .stat-delta.is-compare { color: var(--secondary); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.bar-pv > span { background: var(--data-2); }
+    .stat-bar.bar-ev > span { background: var(--data-3); }
+    .stat-bar.bar-ac > span { background: var(--data-1); }
+
+    /* Interactive Hook: Two-project comparison */
+    .hook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .project-card {
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-pair {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .track {
+      height: 10px;
+      background: var(--surface-container-high);
+      width: 100%;
+    }
+    .fill-ac { height: 100%; background: var(--data-1); }
+    .fill-ev { height: 100%; background: var(--data-3); }
+
+    .verdict-box {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-size: 0.98rem;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .verdict-box.revealed-bad {
+      border-left-color: var(--tertiary);
+      background: var(--warning-bg);
+    }
+    .verdict-box.revealed-good {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Pillar Explorer (PV, EV, AC) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pillar-detail {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .formula-strip {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Formula anatomy cards */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .formula-panel {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .equation-box {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+    .fraction .num {
+      border-bottom: 1.5px solid var(--on-surface);
+      padding: 0 var(--space-xs) var(--space-xs);
+    }
+    .fraction .den {
+      padding: var(--space-xs) var(--space-xs) 0;
+    }
+    .rule-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Newsroom Chart Furniture */
+    .chart-figure {
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-box {
+      width: 100%;
+      min-height: 320px;
+      margin-top: var(--space-sm);
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1; }
+    .axis-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; }
+    .series-ev { stroke: var(--data-3); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-forecast { stroke: var(--data-1); stroke-width: 2px; stroke-dasharray: 5 4; fill: none; }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .label-ev { fill: var(--positive); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .label-ink { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+
+    /* Case Study Stepper */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      border-color: var(--on-surface);
+      color: var(--on-surface);
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-pill.done {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .step-card {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Tables (Figure style: no vertical lines, no zebra) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+    }
+    td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    td.mono, th.mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .num-col {
+      text-align: right;
+      padding-right: 0;
+      padding-left: var(--space-md);
+    }
+
+    /* EAC assumption selector */
+    .eac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .eac-option {
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .eac-option:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .eac-option[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      border-top-color: var(--data-1);
+    }
+    .eac-option-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .eac-option-formula {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .eac-option-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Simulator */
+    .sim-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sim-controls {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule-heavy);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .sim-viz-col {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .sim-charts-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-diagnosis {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .status-tag.good { background: var(--positive-bg); color: var(--positive); }
+    .status-tag.warn { background: var(--warning-bg); color: var(--warning); }
+    .status-tag.bad { background: var(--error-bg); color: var(--error); }
+
+    /* Quiz */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .quiz-item {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      max-width: 72ch;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding-top: 2px;
+    }
+    .quiz-feedback {
+      font-size: 0.98rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      display: none;
+    }
+    .quiz-feedback.visible { display: block; }
+    .quiz-feedback.ok { border-left-color: var(--positive); }
+    .quiz-feedback.err { border-left-color: var(--error); }
+
+    /* Collapsible details */
+    details.inline-detail {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+      max-width: 65ch;
+    }
+    details.inline-detail summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+    details.inline-detail .detail-body {
+      padding: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive container & media */
+    .card-wrapper { container-type: inline-size; }
+    @media (max-width: 920px) {
+      .split-layout,
+      .stepper-layout,
+      .sim-shell,
+      .sim-charts-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .slider-pair {
+        grid-template-columns: minmax(0, 1fr) 92px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <span class="kicker">Panduan Interaktif Manajemen Proyek</span>
+      <h1>Memahami Earned Value Management (EVM) Langkah demi Langkah</h1>
+      <p class="deck">Mengapa mengetahui berapa banyak uang yang sudah keluar tidak cukup untuk menilai kesehatan proyek — dan bagaimana menyatukan lingkup, jadwal, serta biaya dalam satu bahasa angka yang jujur.</p>
+      <nav class="chapter-nav" aria-label="Daftar Bagian">
+        <a class="chapter-link" href="#bagian-1">1. Masalah Klasik</a>
+        <a class="chapter-link" href="#bagian-2">2. Pilar PV, EV, AC</a>
+        <a class="chapter-link" href="#bagian-3">3. Rumus SV, CV, SPI, CPI</a>
+        <a class="chapter-link" href="#bagian-4">4. Studi Kasus 9 Langkah</a>
+        <a class="chapter-link" href="#bagian-5">5. Peramalan &amp; Tabel Rumus</a>
+        <a class="chapter-link" href="#bagian-6">6. Simulator EVM</a>
+        <a class="chapter-link" href="#bagian-7">7. Praktik &amp; Kuis</a>
+      </nav>
+    </header>
+
+    <!-- BAGIAN 1: HOOK -->
+    <section id="bagian-1" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 1 · Mengapa EVM Penting</span>
+        <h2>Menghabiskan 50% anggaran bisa berarti proyek Anda sehat — atau justru sedang krisis</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Bayangkan Anda adalah manajer proyek yang sedang memimpin sebuah pekerjaan bernilai total £100.000. Di pertengahan jalan, bagian keuangan mengirim laporan singkat: <em>&ldquo;Selamat siang, sampai hari ini kita sudah membelanjakan tepat 50% dari anggaran.&rdquo;</em></p>
+        <p>Sebagai guru manajemen proyek, pertanyaan pertama yang ingin saya tanyakan kepada Anda adalah: <strong>apakah laporan keuangan itu kabar baik atau kabar buruk?</strong> Jawabannya: <em>kita belum tahu</em>, karena laporan pengeluaran tradisional tidak menceritakan berapa banyak pekerjaan yang benar-benar sudah selesai.</p>
+      </div>
+
+      <div class="hook-grid">
+        <article class="project-card">
+          <div>
+            <span class="kicker kicker-neutral">Skenario A</span>
+            <h3>Proyek A: Anggaran 50%, Progres Baru 30%</h3>
+          </div>
+          <div class="progress-pair">
+            <div class="progress-row">
+              <div class="progress-meta"><span>Anggaran Terpakai (AC)</span><span>50% (£50.000)</span></div>
+              <div class="track"><div class="fill-ac" style="width: 50%;"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><span>Pekerjaan Selesai (EV)</span><span>30% (£30.000)</span></div>
+              <div class="track"><div class="fill-ev" style="width: 30%;"></div></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-hook-a" onclick="revealHook('a')">Tanya Guru: Bagaimana Status Proyek A?</button>
+          <div class="verdict-box" id="verdict-hook-a">Klik tombol di atas untuk melihat diagnosis guru terhadap Proyek A.</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="kicker kicker-neutral">Skenario B</span>
+            <h3>Proyek B: Anggaran 50%, Progres Sudah 60%</h3>
+          </div>
+          <div class="progress-pair">
+            <div class="progress-row">
+              <div class="progress-meta"><span>Anggaran Terpakai (AC)</span><span>50% (£50.000)</span></div>
+              <div class="track"><div class="fill-ac" style="width: 50%;"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta"><span>Pekerjaan Selesai (EV)</span><span>60% (£60.000)</span></div>
+              <div class="track"><div class="fill-ev" style="width: 60%;"></div></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-hook-b" onclick="revealHook('b')">Tanya Guru: Bagaimana Status Proyek B?</button>
+          <div class="verdict-box" id="verdict-hook-b">Klik tombol di atas untuk melihat diagnosis guru terhadap Proyek B.</div>
+        </article>
+      </div>
+
+      <div class="teacher-note">
+        <span class="teacher-note-label">Inti Pelajaran Pembuka</span>
+        <p><strong>Earned Value Management (EVM)</strong> adalah metode pengukuran kinerja proyek yang mengintegrasikan <strong>ruang lingkup (scope)</strong>, <strong>jadwal (schedule)</strong>, dan <strong>biaya (cost)</strong>. Tujuannya bukan sekadar menghafal rumus, melainkan menghubungkan setiap rupiah atau poundsterling yang dibelanjakan dengan hasil kerja nyata yang telah diselesaikan terhadap baseline resmi (umumnya ditopang oleh Work Breakdown Structure atau WBS yang jelas).</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: TIGA PILAR -->
+    <section id="bagian-2" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 2 · Fondasi EVM</span>
+        <h2>Tiga angka dasar yang menjawab tiga pertanyaan berbeda di tanggal status</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Sebelum menyentuh rumus apa pun, Anda hanya perlu menguasai tiga ukuran dasar pada satu titik waktu pemeriksaan (disebut <strong>Tanggal Status</strong>). Perhatikan kode warna ini, karena warna yang sama akan kita pakai terus di seluruh grafik halaman ini:</p>
+        <p><span class="hl-2">Planned Value (PV)</span> mencatat nilai anggaran dari pekerjaan yang <em>seharusnya</em> selesai; <span class="hl-3">Earned Value (EV)</span> mengukur nilai anggaran dari pekerjaan yang <em>benar-benar</em> selesai; dan <span class="hl-1">Actual Cost (AC)</span> mencatat uang nyata yang <em>telah keluar</em> dari kas proyek.</p>
+      </div>
+
+      <div class="split-layout">
+        <figure class="chart-figure">
+          <p class="chart-title">Perbandingan Visual PV, EV, dan AC pada Proyek £100.000</p>
+          <p class="chart-sub">Ilustrasi di bulan ke-6 dari total durasi 12 bulan (klik pilar di kanan untuk menyorot)</p>
+          <div class="chart-box" style="min-height: 280px;">
+            <svg id="svg-pillars" viewBox="0 0 560 280" role="img" aria-label="Diagram perbandingan batang Planned Value £50.000, Earned Value £40.000, dan Actual Cost £60.000">
+              <!-- Gridlines -->
+              <line class="gridline" x1="120" y1="30" x2="120" y2="230"></line>
+              <line class="gridline" x1="220" y1="30" x2="220" y2="230"></line>
+              <line class="gridline" x1="320" y1="30" x2="320" y2="230"></line>
+              <line class="gridline" x1="420" y1="30" x2="420" y2="230"></line>
+              <line class="gridline" x1="520" y1="30" x2="520" y2="230"></line>
+
+              <!-- Axis labels -->
+              <text class="axis-label" x="120" y="250" text-anchor="middle">£0</text>
+              <text class="axis-label" x="220" y="250" text-anchor="middle">£25k</text>
+              <text class="axis-label" x="320" y="250" text-anchor="middle">£50k</text>
+              <text class="axis-label" x="420" y="250" text-anchor="middle">£75k</text>
+              <text class="axis-label" x="520" y="250" text-anchor="middle">£100k (BAC)</text>
+
+              <!-- Baseline -->
+              <line class="baseline" x1="120" y1="30" x2="120" y2="230"></line>
+
+              <!-- PV Bar (50k -> width 200) -->
+              <g id="bar-group-pv" onclick="selectPillar('pv')" style="cursor:pointer;">
+                <rect x="120" y="45" width="400" height="34" fill="var(--surface-container-high)"></rect>
+                <rect id="bar-pv" x="120" y="45" width="200" height="34" fill="var(--data-2)"></rect>
+                <text class="label-compare" x="110" y="67" text-anchor="end">PV (Rencana)</text>
+                <text class="label-compare" x="330" y="67">£50.000 (50%)</text>
+              </g>
+
+              <!-- EV Bar (40k -> width 160) -->
+              <g id="bar-group-ev" onclick="selectPillar('ev')" style="cursor:pointer;">
+                <rect x="120" y="105" width="400" height="34" fill="var(--surface-container-high)"></rect>
+                <rect id="bar-ev" x="120" y="105" width="160" height="34" fill="var(--data-3)"></rect>
+                <text class="label-ev" x="110" y="127" text-anchor="end">EV (Hasil)</text>
+                <text class="label-ev" x="290" y="127">£40.000 (40%)</text>
+              </g>
+
+              <!-- AC Bar (60k -> width 240) -->
+              <g id="bar-group-ac" onclick="selectPillar('ac')" style="cursor:pointer;">
+                <rect x="120" y="165" width="400" height="34" fill="var(--surface-container-high)"></rect>
+                <rect id="bar-ac" x="120" y="165" width="240" height="34" fill="var(--data-1)"></rect>
+                <text class="label-story" x="110" y="187" text-anchor="end">AC (Biaya)</text>
+                <text class="label-story" x="370" y="187">£60.000</text>
+              </g>
+
+              <!-- Direct gap annotations -->
+              <line x1="280" y1="88" x2="320" y2="88" stroke="var(--secondary)" stroke-width="1.5"></line>
+              <text class="label-ink" x="300" y="99" text-anchor="middle">Selisih Jadwal (SV = -£10k)</text>
+              <line x1="280" y1="152" x2="360" y2="152" stroke="var(--tertiary)" stroke-width="1.5"></line>
+              <text class="label-ink" x="320" y="216" text-anchor="middle">Selisih Biaya (CV = -£20k)</text>
+            </svg>
+          </div>
+          <p class="source">Contoh proyek £100.000 pada bulan ke-6. Klik tiap batang atau tombol pilar untuk penjelasan rinci.</p>
+        </figure>
+
+        <div>
+          <div class="pillar-tabs" role="group" aria-label="Pilih Pilar EVM">
+            <button type="button" class="btn-chip active" id="tab-pv" aria-pressed="true" onclick="selectPillar('pv')">1. Planned Value (PV)</button>
+            <button type="button" class="btn-chip" id="tab-ev" aria-pressed="false" onclick="selectPillar('ev')">2. Earned Value (EV)</button>
+            <button type="button" class="btn-chip" id="tab-ac" aria-pressed="false" onclick="selectPillar('ac')">3. Actual Cost (AC)</button>
+          </div>
+
+          <div class="pillar-detail" id="pillar-detail-box">
+            <span class="kicker kicker-neutral" id="pillar-question">Pertanyaan: Berapa banyak pekerjaan yang seharusnya sudah selesai?</span>
+            <h3 id="pillar-title">Planned Value (PV) — Nilai Rencana</h3>
+            <p id="pillar-desc">PV adalah anggaran resmi yang dialokasikan untuk pekerjaan yang dijadwalkan selesai pada tanggal status tertentu. Angka ini berasal dari rencana jadwal dan anggaran dasar proyek (Budget at Completion / BAC).</p>
+            <div class="formula-strip" id="pillar-formula">PV = BAC &times; % Rencana Selesai = £100.000 &times; 50% = £50.000</div>
+            <p id="pillar-tip" class="source">Catatan guru: Anggap PV sebagai target nilai kerja di kalender proyek Anda pada hari pemeriksaan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ukuran Dasar</th>
+              <th>Definisi</th>
+              <th>Cara Memperoleh</th>
+              <th>Pertanyaan Manajerial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="hl-2">Planned Value (PV)</span></td>
+              <td>Anggaran resmi untuk pekerjaan yang dijadwalkan selesai pada tanggal tertentu.</td>
+              <td class="mono">BAC &times; % Rencana Selesai</td>
+              <td>Berapa nilai pekerjaan yang seharusnya sudah beres sekarang?</td>
+            </tr>
+            <tr>
+              <td><span class="hl-3">Earned Value (EV)</span></td>
+              <td>Nilai anggaran dari pekerjaan sah yang benar-benar telah diselesaikan.</td>
+              <td class="mono">BAC &times; % Aktual Selesai</td>
+              <td>Berapa nilai anggaran yang berhasil kita hasilkan?</td>
+            </tr>
+            <tr>
+              <td><span class="hl-1">Actual Cost (AC)</span></td>
+              <td>Biaya aktual yang benar-benar dikeluarkan untuk menyelesaikan pekerjaan tersebut.</td>
+              <td class="mono">Catatan akuntansi / biaya riil</td>
+              <td>Berapa uang nyata yang sudah keluar untuk hasil itu?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: VARIANS & INDEKS -->
+    <section id="bagian-3" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 3 · Membaca Kesehatan Proyek</span>
+        <h2>Jadikan Earned Value (EV) sebagai jangkar: kurangi untuk selisih, bagi untuk efisiensi</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Banyak pelajar EVM tertukar urutan rumus ketika ujian atau bekerja. Rahasia menghafalnya sangat sederhana: <strong>selalu letakkan <span class="hl-3">EV</span> di depan (pada pengurangan) dan di atas (pada pembagian)</strong>. Mengapa? Karena kita selalu menilai seberapa besar <em>hasil nyata</em> (EV) dibanding <em>rencana</em> (PV) atau dibanding <em>uang yang keluar</em> (AC).</p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-panel">
+          <span class="kicker kicker-neutral">Dimensi Jadwal (EV vs PV)</span>
+          <h3>Apakah progres kita sesuai jadwal?</h3>
+          <div class="equation-box">
+            <div class="eq-row">
+              <span>SV =</span>
+              <span class="hl-3">EV</span>
+              <span>&minus;</span>
+              <span class="hl-2">PV</span>
+            </div>
+            <p class="source">Schedule Variance: selisih nilai pekerjaan yang selesai dibanding rencana (dalam satuan mata uang).</p>
+          </div>
+          <div class="equation-box">
+            <div class="eq-row">
+              <span>SPI =</span>
+              <div class="fraction">
+                <span class="num"><span class="hl-3">EV</span></span>
+                <span class="den"><span class="hl-2">PV</span></span>
+              </div>
+            </div>
+            <p class="source">Schedule Performance Index: rasio kecepatan progres. Contoh: SPI 0,80 berarti baru tercapai 80% target progres.</p>
+          </div>
+          <div class="teacher-note tone-blue">
+            <span class="teacher-note-label">Klarifikasi Penting Guru</span>
+            <p><strong>SV diukur dalam satuan anggaran (£ atau Rp), bukan hari atau minggu!</strong> Nilai SV negatif memberi sinyal keterlambatan dalam bobot nilai kerja, tetapi untuk mengetahui berapa hari sebuah tonggak kritis akan mundur, manajer tetap memerlukan analisis jadwal aktivitas dan <em>critical path</em>.</p>
+          </div>
+        </div>
+
+        <div class="formula-panel">
+          <span class="kicker kicker-neutral">Dimensi Biaya (EV vs AC)</span>
+          <h3>Apakah uang kita dipakai secara efisien?</h3>
+          <div class="equation-box">
+            <div class="eq-row">
+              <span>CV =</span>
+              <span class="hl-3">EV</span>
+              <span>&minus;</span>
+              <span class="hl-1">AC</span>
+            </div>
+            <p class="source">Cost Variance: selisih nilai hasil kerja dengan pengeluaran riil. Negatif berarti melebihi anggaran.</p>
+          </div>
+          <div class="equation-box">
+            <div class="eq-row">
+              <span>CPI =</span>
+              <div class="fraction">
+                <span class="num"><span class="hl-3">EV</span></span>
+                <span class="den"><span class="hl-1">AC</span></span>
+              </div>
+            </div>
+            <p class="source">Cost Performance Index: efisiensi biaya. Contoh: CPI 0,67 berarti tiap £1 keluar hanya menghasilkan nilai £0,67.</p>
+          </div>
+          <div class="teacher-note tone-orange">
+            <span class="teacher-note-label">Aturan Baca Cepat</span>
+            <p>Untuk <strong>Varians (SV &amp; CV)</strong>, cari angka di atas nol (<span class="mono">&gt; 0</span> = baik, <span class="mono">&lt; 0</span> = bermasalah). Untuk <strong>Indeks (SPI &amp; CPI)</strong>, patokannya adalah angka satu (<span class="mono">&gt; 1,00</span> = baik, <span class="mono">&lt; 1,00</span> = bermasalah).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: STUDI KASUS 9 LANGKAH -->
+    <section id="bagian-4" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 4 · Studi Kasus Aplikatif</span>
+        <h2>Ikuti perhitungan lengkap proyek £100.000 pada bulan ke-6, langkah demi langkah</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Mari kita praktikkan semua rumus pada satu skenario utuh. Sebuah proyek memiliki anggaran total (<strong>BAC</strong>) sebesar <strong>£100.000</strong> dengan rencana durasi <strong>12 bulan</strong>. Saat evaluasi di <strong>bulan ke-6</strong>, jadwal awal mengharapkan <strong>50%</strong> pekerjaan rampung, namun kenyataannya baru <strong>40%</strong> yang selesai dengan pengeluaran aktual mencapai <strong>£60.000</strong>.</p>
+      </div>
+
+      <div class="stepper-layout">
+        <figure class="chart-figure">
+          <p class="chart-title">Kurva-S &amp; Proyeksi EVM Proyek £100.000</p>
+          <p class="chart-sub" id="case-chart-sub">Langkah 1 dari 9: Menentukan Planned Value (PV) pada bulan ke-6</p>
+          <div class="chart-box" style="min-height: 340px;">
+            <svg id="svg-case-study" viewBox="0 0 600 350" role="img" aria-label="Grafik Kurva-S EVM studi kasus 9 langkah"></svg>
+          </div>
+          <p class="source">Kurva biru: Rencana (PV). Titik hijau: Nilai Hasil (EV). Garis oranye: Biaya Aktual (AC) &amp; ramalan EAC.</p>
+        </figure>
+
+        <div>
+          <div class="step-pills" id="case-step-pills" role="group" aria-label="Pilih Langkah Perhitungan"></div>
+          <div class="step-card">
+            <div>
+              <span class="kicker kicker-neutral" id="case-step-kicker">Langkah 1 dari 9</span>
+              <h3 id="case-step-title">Hitung Planned Value (PV)</h3>
+            </div>
+            <div class="formula-strip" id="case-step-math">PV = £100.000 &times; 50% = £50.000</div>
+            <div class="stat">
+              <span class="stat-label" id="case-stat-label">Planned Value (PV)</span>
+              <span class="stat-value" id="case-stat-value">£50.000</span>
+              <span class="stat-delta" id="case-stat-delta">Target nilai kerja di bulan ke-6</span>
+            </div>
+            <p id="case-step-explain">Pada bulan ke-6, jadwal resmi menargetkan 50% proyek sudah tuntas. Jadi secara rencana, proyek seharusnya telah menghasilkan pekerjaan senilai £50.000.</p>
+            <div class="step-controls">
+              <button type="button" class="btn btn-secondary" id="btn-case-prev" onclick="changeCaseStep(-1)">&larr; Sebelumnya</button>
+              <button type="button" class="btn" id="btn-case-next" onclick="changeCaseStep(1)">Langkah Berikutnya &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: PERAMALAN & TABEL -->
+    <section id="bagian-5" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 5 · Peramalan Biaya Akhir</span>
+        <h2>Menaksir biaya akhir (EAC), dana tersisa (ETC), dan target efisiensi (TCPI)</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Kekuatan terbesar EVM adalah melihat ke depan. Dalam studi kasus bulan ke-6 tadi, tim baru mendapat hasil £40.000 padahal sudah keluar £60.000. Pertanyaan manajemen berikutnya pasti: <strong>&ldquo;Kalau begini terus, total proyek ini akan habis berapa di akhir nanti?&rdquo;</strong></p>
+        <p>Pilihan rumus <strong>Estimate at Completion (EAC)</strong> harus mengikuti asumsi Anda terhadap sisa pekerjaan. Coba klik tiga skenario di bawah untuk melihat bagaimana asumsi mengubah ramalan biaya akhir proyek £100.000 tadi:</p>
+      </div>
+
+      <div class="eac-grid" role="group" aria-label="Pemilih Asumsi Peramalan EAC">
+        <button type="button" class="eac-option" id="eac-opt-1" aria-pressed="true" onclick="selectEacMode(1)">
+          <span class="eac-option-title">1. Efisiensi Saat Ini Terus Berlanjut</span>
+          <span class="eac-option-formula">EAC = BAC &divide; CPI</span>
+          <span class="eac-option-val">£150.000</span>
+          <span class="source">Jika CPI = 0,6667 tetap bertahan (atau £149.254 bila memakai 0,67 dibulatkan).</span>
+        </button>
+        <button type="button" class="eac-option" id="eac-opt-2" aria-pressed="false" onclick="selectEacMode(2)">
+          <span class="eac-option-title">2. Sisa Kerja Kembali ke Tarif Awal</span>
+          <span class="eac-option-formula">EAC = AC + (BAC &minus; EV)</span>
+          <span class="eac-option-val">£120.000</span>
+          <span class="source">Menganggap pembengkakan £20k hanya insiden sekali lewat, sisa £60k kerja berjalan normal.</span>
+        </button>
+        <button type="button" class="eac-option" id="eac-opt-3" aria-pressed="false" onclick="selectEacMode(3)">
+          <span class="eac-option-title">3. Biaya &amp; Jadwal Sama-Sama Berpengaruh</span>
+          <span class="eac-option-formula">EAC = AC + (BAC &minus; EV) &divide; (CPI &times; SPI)</span>
+          <span class="eac-option-val">£172.500</span>
+          <span class="source">Skenario pesimistis: proyek juga mengejar ketertinggalan jadwal sehingga biaya makin tertekan.</span>
+        </button>
+      </div>
+
+      <div class="stat-grid" id="eac-derived-stats">
+        <div class="stat">
+          <span class="stat-label">EAC (Perkiraan Total Akhir)</span>
+          <span class="stat-value" id="eac-val-total">£150.000</span>
+          <span class="stat-delta is-negative" id="eac-val-note">Berdasarkan asumsi efisiensi berlanjut</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">ETC = EAC &minus; AC (Sisa Biaya)</span>
+          <span class="stat-value" id="etc-val-total">£90.000</span>
+          <span class="stat-delta">Dana tambahan yang masih harus disiapkan</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">VAC = BAC &minus; EAC (Selisih Akhir)</span>
+          <span class="stat-value" id="vac-val-total">-£50.000</span>
+          <span class="stat-delta is-negative" id="vac-val-note">Perkiraan pembengkakan anggaran akhir</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">TCPI (Target Efisiensi ke BAC)</span>
+          <span class="stat-value">1,50</span>
+          <span class="stat-delta is-negative">Lonjakan berat dari CPI saat ini 0,67</span>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <span class="teacher-note-label">Cara Membaca TCPI seperti Manajer Berpengalaman</span>
+        <p><strong>TCPI = (BAC &minus; EV) &divide; (BAC &minus; AC)</strong> menguji apakah anggaran asli masih realistis. Pada kasus kita, sisa pekerjaan bernilai £60.000 harus diselesaikan dengan sisa uang hanya £40.000, sehingga <strong>TCPI = 1,50</strong>. Jika manajemen menerima EAC baru sebagai target resmi, rumusnya menjadi <span class="mono">TCPI = (BAC &minus; EV) &divide; (EAC &minus; AC)</span>.</p>
+      </div>
+
+      <div>
+        <h3>Ringkasan Seluruh Formula Penting EVM</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metrik</th>
+                <th>Formula</th>
+                <th>Apa yang Diukur</th>
+                <th>Cara Menafsirkan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cost Variance (CV)</strong></td>
+                <td class="mono">CV = EV &minus; AC</td>
+                <td>Selisih nilai hasil kerja dengan pengeluaran riil.</td>
+                <td>Positif = hemat; Negatif = melebihi anggaran.</td>
+              </tr>
+              <tr>
+                <td><strong>Schedule Variance (SV)</strong></td>
+                <td class="mono">SV = EV &minus; PV</td>
+                <td>Selisih nilai pekerjaan selesai dengan rencana.</td>
+                <td>Positif = lebih cepat; Negatif = tertinggal (dalam satuan biaya).</td>
+              </tr>
+              <tr>
+                <td><strong>Cost Performance Index (CPI)</strong></td>
+                <td class="mono">CPI = EV &divide; AC</td>
+                <td>Efisiensi biaya untuk tiap unit uang yang keluar.</td>
+                <td>&gt; 1,00 = efisien; &lt; 1,00 = boros.</td>
+              </tr>
+              <tr>
+                <td><strong>Schedule Performance Index (SPI)</strong></td>
+                <td class="mono">SPI = EV &divide; PV</td>
+                <td>Efisiensi progres fisik dibanding rencana jadwal.</td>
+                <td>&gt; 1,00 = lebih cepat; &lt; 1,00 = lambat.</td>
+              </tr>
+              <tr>
+                <td><strong>Budget at Completion (BAC)</strong></td>
+                <td class="mono">Total Anggaran Resmi</td>
+                <td>Total nilai anggaran yang disetujui untuk seluruh proyek.</td>
+                <td>Menjadi patokan utama seluruh peramalan biaya.</td>
+              </tr>
+              <tr>
+                <td><strong>Estimate at Completion (EAC)</strong></td>
+                <td class="mono">EAC = BAC &divide; CPI</td>
+                <td>Ramalan biaya akhir jika efisiensi saat ini berlanjut.</td>
+                <td>Bandingkan dengan BAC untuk melihat potensi defisit/surplus.</td>
+              </tr>
+              <tr>
+                <td><strong>Estimate to Complete (ETC)</strong></td>
+                <td class="mono">ETC = EAC &minus; AC</td>
+                <td>Perkiraan biaya tambahan untuk menuntaskan sisa proyek.</td>
+                <td>Menunjukkan kebutuhan dana dari tanggal status hingga selesai.</td>
+              </tr>
+              <tr>
+                <td><strong>Variance at Completion (VAC)</strong></td>
+                <td class="mono">VAC = BAC &minus; EAC</td>
+                <td>Perkiraan selisih akhir anggaran saat proyek selesai.</td>
+                <td>Positif = perkiraan sisa dana; Negatif = perkiraan defisit.</td>
+              </tr>
+              <tr>
+                <td><strong>To-Complete Performance Index (TCPI)</strong></td>
+                <td class="mono">(BAC &minus; EV) &divide; (BAC &minus; AC)</td>
+                <td>Efisiensi biaya yang wajib dicapai pada sisa pekerjaan agar masuk BAC.</td>
+                <td>Semakin jauh di atas CPI saat ini, semakin sulit dicapai.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: SIMULATOR INTERAKTIF -->
+    <section id="bagian-6" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 6 · Laboratorium Simulasi Interaktif</span>
+        <h2>Ubah angka proyek dan amati pergeseran Kurva-S serta diagnosis manajerialnya</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Sekarang giliran Anda memegang kendali. Geser parameter proyek di bawah ini — atau pilih salah satu skenario cepat — untuk melihat bagaimana perubahan progres dan pengeluaran langsung menggeser kurva <span class="hl-2">PV</span>, <span class="hl-3">EV</span>, dan <span class="hl-1">AC</span> serta posisi proyek di matriks kesehatan.</p>
+      </div>
+
+      <div class="sim-shell">
+        <div class="sim-controls">
+          <div>
+            <span class="kicker kicker-neutral">Skenario Cepat</span>
+            <div class="preset-group">
+              <button type="button" class="btn-chip active" id="preset-base" onclick="applySimPreset('base')">Kasus Dasar</button>
+              <button type="button" class="btn-chip" id="preset-healthy" onclick="applySimPreset('healthy')">Proyek Sehat</button>
+              <button type="button" class="btn-chip" id="preset-fast-costly" onclick="applySimPreset('fastCostly')">Cepat Tapi Boros</button>
+              <button type="button" class="btn-chip" id="preset-slow-cheap" onclick="applySimPreset('slowCheap')">Hemat Tapi Molor</button>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="sim-currency">Satuan Mata Uang</label>
+            <select id="sim-currency" onchange="updateSimCurrency()">
+              <option value="GBP">Poundsterling (£ Ribu) — Sesuai Kasus</option>
+              <option value="IDR">Rupiah (Rp Juta)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="num-bac">
+              <span>Total Anggaran (BAC)</span>
+              <span class="control-hint" id="hint-bac">£100.000</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="range-bac" min="20" max="300" step="5" value="100" oninput="syncBacFromSlider(this.value)">
+              <input type="number" id="num-bac" min="20" max="300" step="5" value="100" oninput="syncBacFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="num-plan">
+              <span>Rencana Progres di Bulan ke-6 (%)</span>
+              <span class="control-hint" id="hint-plan">50%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="range-plan" min="10" max="90" step="5" value="50" oninput="syncPlanFromSlider(this.value)">
+              <input type="number" id="num-plan" min="10" max="90" step="5" value="50" oninput="syncPlanFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="num-actual">
+              <span>Progres Aktual Selesai (%)</span>
+              <span class="control-hint" id="hint-actual">40%</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="range-actual" min="5" max="100" step="1" value="40" oninput="syncActualFromSlider(this.value)">
+              <input type="number" id="num-actual" min="5" max="100" step="1" value="40" oninput="syncActualFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="num-ac">
+              <span>Biaya Aktual Dikeluarkan (AC)</span>
+              <span class="control-hint" id="hint-ac">£60.000</span>
+            </label>
+            <div class="slider-pair">
+              <input type="range" id="range-ac" min="5" max="350" step="2" value="60" oninput="syncAcFromSlider(this.value)">
+              <input type="number" id="num-ac" min="5" max="350" step="2" value="60" oninput="syncAcFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-viz-col">
+          <div class="sim-charts-pair">
+            <figure class="chart-figure">
+              <p class="chart-title">Grafik Kurva-S &amp; Proyeksi Biaya</p>
+              <p class="chart-sub" id="sim-chart-sub">Evaluasi Bulan ke-6 dari 12 Bulan</p>
+              <div class="chart-box" style="min-height: 290px;">
+                <svg id="svg-sim-scurve" viewBox="0 0 460 300" role="img" aria-label="Grafik Kurva-S EVM Interaktif"></svg>
+              </div>
+            </figure>
+
+            <figure class="chart-figure">
+              <p class="chart-title">Matriks Kesehatan (SPI vs CPI)</p>
+              <p class="chart-sub">Garis 1,00 membagi 4 kuadran kinerja</p>
+              <div class="chart-box" style="min-height: 290px;">
+                <svg id="svg-sim-quadrant" viewBox="0 0 320 300" role="img" aria-label="Matriks kuadran SPI dan CPI"></svg>
+              </div>
+            </figure>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">Planned Value (PV)</span>
+              <span class="stat-value" id="sim-out-pv">£50.000</span>
+              <span class="stat-delta is-compare" id="sim-out-pv-pct">50% dari BAC</span>
+              <div class="stat-bar bar-pv"><span id="sim-bar-pv" style="width: 50%;"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Earned Value (EV)</span>
+              <span class="stat-value" id="sim-out-ev">£40.000</span>
+              <span class="stat-delta is-positive" id="sim-out-ev-pct">40% selesai</span>
+              <div class="stat-bar bar-ev"><span id="sim-bar-ev" style="width: 40%;"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Actual Cost (AC)</span>
+              <span class="stat-value" id="sim-out-ac">£60.000</span>
+              <span class="stat-delta is-negative" id="sim-out-ac-pct">60% dari BAC</span>
+              <div class="stat-bar bar-ac"><span id="sim-bar-ac" style="width: 60%;"></span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">CV &amp; CPI (Biaya)</span>
+              <span class="stat-value" id="sim-out-cpi">0,67</span>
+              <span class="stat-delta is-negative" id="sim-out-cv">CV: -£20.000</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">SV &amp; SPI (Jadwal)</span>
+              <span class="stat-value" id="sim-out-spi">0,80</span>
+              <span class="stat-delta is-negative" id="sim-out-sv">SV: -£10.000</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">EAC &amp; TCPI (Ramalan)</span>
+              <span class="stat-value" id="sim-out-eac">£150.000</span>
+              <span class="stat-delta is-negative" id="sim-out-tcpi">TCPI ke BAC: 1,50</span>
+            </div>
+          </div>
+
+          <div class="sim-diagnosis">
+            <span class="status-tag bad" id="sim-status-tag">Perlu Tindakan Segera</span>
+            <p id="sim-diagnosis-text">Proyek berjalan lebih lambat dari rencana (SPI 0,80) dan mengalami pembengkakan biaya (CPI 0,67). Jika efisiensi biaya saat ini berlanjut, proyek diperkirakan menghabiskan £150.000 atau membengkak £50.000 di atas BAC. Tim membutuhkan TCPI 1,50 untuk kembali ke anggaran awal — sebuah target yang sangat berat tanpa perubahan strategi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 7: PRAKTIK, BATASAN & KUIS -->
+    <section id="bagian-7" class="story-section">
+      <div class="section-header">
+        <span class="kicker">Bagian 7 · Penerapan Nyata &amp; Uji Pemahaman</span>
+        <h2>Menempatkan EVM secara bijak: Predictive, Agile, dan batasannya</h2>
+      </div>
+
+      <div class="prose-col">
+        <p>Di dunia profesional, Anda akan mendengar tiga istilah yang mirip namun berbeda peran: <strong>EVM</strong> adalah metodologi manajemennya secara keseluruhan; <strong>Earned Value Analysis (EVA)</strong> adalah kegiatan analisis angka varians, indeks, dan ramalannya; sedangkan <strong>EVMS (Earned Value Management System)</strong> adalah sistem organisasi lengkap yang mencakup WBS, kontrol perubahan baseline, pengumpulan biaya yang akurat, serta tata kelola pelaporan.</p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-panel">
+          <span class="kicker kicker-neutral">Lingkungan Proyek</span>
+          <h3>Predictive, Agile, dan Hybrid</h3>
+          <p>Pada proyek <strong>Predictive</strong>, paket kerja dipecah sejak awal dengan anggaran bertahap sehingga PV, EV, dan AC langsung terbentuk. Pada proyek <strong>Agile</strong> atau <strong>Hybrid</strong>, EVM tetap dapat diterapkan per iterasi asalkan tim menyepakati aturan objektif kapan suatu fitur dianggap selesai — hindari menganggap jam kerja semata sebagai nilai yang telah dihasilkan.</p>
+        </div>
+        <div class="formula-panel">
+          <span class="kicker kicker-neutral">Sikap Kritis Manajer</span>
+          <h3>Keterbatasan yang Perlu Diwaspadai</h3>
+          <p>EVM hanya sebaik kualitas baseline dan akurasi pencatatan biayanya. Selain itu, angka CPI atau SPI yang hijau sekalipun <strong>tidak otomatis</strong> menjamin kualitas produk bagus, risiko teknis terkendali, pemangku kepentingan puas, atau nilai bisnis tercapai. <em>Earned Value</em> berarti nilai anggaran pekerjaan yang selesai, bukan profit atau nilai bisnis.</p>
+        </div>
+      </div>
+
+      <details class="inline-detail">
+        <summary>Lihat 10 Praktik Terbaik Sebelum Menerapkan EVM di Proyek Anda</summary>
+        <div class="detail-body">
+          <p>1. Definisikan ruang lingkup melalui WBS yang jelas. 2. Susun jadwal terpadu beserta ketergantungan aktivitas. 3. Buat anggaran bertahap waktu agar PV bermakna. 4. Tetapkan aturan objektif pengukuran progres sebelum proyek jalan. 5. Gunakan tanggal status yang konsisten untuk PV, EV, dan AC. 6. Kumpulkan biaya aktual (AC) yang sepadan dengan pekerjaan pada EV. 7. Selidiki akar masalah di balik varians negatif, bukan hanya mencatat angkanya. 8. Pantau tren CPI/SPI dari periode ke periode. 9. Kendalikan perubahan baseline secara disiplin, jangan mengubah baseline demi menyembunyikan kinerja buruk. 10. Padukan angka EVM dengan analisis risiko, kualitas, dan umpan balik pemangku kepentingan.</p>
+        </div>
+      </details>
+
+      <div>
+        <span class="kicker">Uji Pemahaman Singkat</span>
+        <h3>Tiga Soal Praktis Ala Manajer Proyek</h3>
+        <div class="quiz-list" id="quiz-container">
+          <!-- Q1 -->
+          <div class="quiz-item" data-q="0">
+            <p><strong>1.</strong> Sebuah proyek beranggaran £200.000 menargetkan 50% selesai hari ini (PV = £100.000). Kenyataannya baru 45% selesai (EV = £90.000) dengan pengeluaran aktual £90.000 (AC = £90.000). Bagaimana kondisi proyek tersebut?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0)"><span class="quiz-opt-letter">A.</span><span>Tepat anggaran, tetapi progres tertinggal dari jadwal.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1)"><span class="quiz-opt-letter">B.</span><span>Lebih cepat dari jadwal, tetapi melebihi anggaran.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2)"><span class="quiz-opt-letter">C.</span><span>Tepat jadwal dan lebih hemat dari anggaran.</span></button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-0"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-item" data-q="1">
+            <p><strong>2.</strong> Jika Schedule Variance (SV) bernilai -&pound;15.000, kesimpulan manakah yang paling tepat?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0)"><span class="quiz-opt-letter">A.</span><span>Proyek pasti terlambat tepat 15 hari kalender.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1)"><span class="quiz-opt-letter">B.</span><span>Nilai anggaran pekerjaan yang selesai lebih kecil £15.000 daripada yang direncanakan.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2)"><span class="quiz-opt-letter">C.</span><span>Proyek pasti mengalami pembengkakan biaya sebesar £15.000.</span></button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-item" data-q="2">
+            <p><strong>3.</strong> Sebuah proyek memiliki CPI = 0,75 dan hasil perhitungan TCPI menuju BAC = 1,40. Apa sinyal utamanya bagi manajemen?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0)"><span class="quiz-opt-letter">A.</span><span>Anggaran awal sangat mudah dicapai tanpa perubahan apa pun.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1)"><span class="quiz-opt-letter">B.</span><span>Tim harus bekerja hampir dua kali lebih efisien di sisa pekerjaan agar tidak melampaui BAC, sehingga target perlu ditinjau ulang.</span></button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2)"><span class="quiz-opt-letter">C.</span><span>Proyek sudah dipastikan selesai lebih cepat dari jadwal.</span></button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="source-footer">
+      <p class="source">Sumber materi konseptual, definisi formula, dan studi kasus proyek £100.000 diadaptasi dari artikel <em>Earned Value Management (EVM) in Project Management: Formulas, Calculations, and Examples</em> oleh Academy for International Modern Studies (AIMS).</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const appState = {
+      hookA: false,
+      hookB: false,
+      pillar: `pv`,
+      caseStep: 0,
+      eacMode: 1,
+      currency: `GBP`,
+      preset: `base`,
+      bac: 100,
+      planPct: 50,
+      actualPct: 40,
+      ac: 60,
+      quizAnswers: {}
+    };
+
+    const pillarData = {
+      pv: {
+        question: `Pertanyaan: Berapa banyak pekerjaan yang seharusnya sudah selesai?`,
+        title: `Planned Value (PV) — Nilai Rencana`,
+        desc: `PV adalah anggaran resmi yang dialokasikan untuk pekerjaan yang dijadwalkan selesai pada tanggal status tertentu. Angka ini berasal dari rencana jadwal dan anggaran dasar proyek (Budget at Completion / BAC).`,
+        formula: `PV = BAC × % Rencana Selesai = £100.000 × 50% = £50.000`,
+        tip: `Catatan guru: Anggap PV sebagai target nilai kerja di kalender proyek Anda pada hari pemeriksaan.`
+      },
+      ev: {
+        question: `Pertanyaan: Berapa nilai anggaran dari pekerjaan yang benar-benar selesai?`,
+        title: `Earned Value (EV) — Nilai Hasil Kerja`,
+        desc: `EV adalah nilai anggaran yang disetujui untuk pekerjaan sah yang betul-betul telah diselesaikan. EV bukan uang masuk atau profit. EV boleh lebih besar dari PV bila tim bekerja lebih cepat dari rencana, tetapi tidak boleh melebihi total anggaran komponen kerja tersebut.`,
+        formula: `EV = BAC × % Aktual Selesai = £100.000 × 40% = £40.000`,
+        tip: `Catatan guru: EV adalah jembatan utama EVM karena menerjemahkan progres fisik menjadi nilai anggaran.`
+      },
+      ac: {
+        question: `Pertanyaan: Berapa uang nyata yang sudah dibelanjakan untuk hasil itu?`,
+        title: `Actual Cost (AC) — Biaya Aktual`,
+        desc: `AC adalah jumlah biaya yang benar-benar telah dikeluarkan untuk menyelesaikan pekerjaan hingga tanggal status. Tidak ada rumus khusus untuk AC; angka ini diambil langsung dari catatan akuntansi, penggajian, dan pengadaan proyek.`,
+        formula: `AC = £60.000 (berdasarkan catatan pengeluaran riil hingga bulan ke-6)`,
+        tip: `Catatan guru: Bandingkan EV dengan AC, bukan PV dengan AC, agar Anda melihat efisiensi biaya terhadap hasil nyata.`
+      }
+    };
+
+    const caseSteps = [
+      {
+        title: `Hitung Planned Value (PV)`,
+        math: `PV = £100.000 × 50% = £50.000`,
+        label: `Planned Value (PV)`,
+        value: `£50.000`,
+        delta: `Target progres 50% di bulan ke-6`,
+        deltaClass: `is-compare`,
+        explain: `Pada bulan ke-6 dari rencana 12 bulan, jadwal resmi mengharapkan separuh proyek selesai. Artinya, seharusnya sudah ada pekerjaan bernilai anggaran £50.000 yang tuntas.`
+      },
+      {
+        title: `Hitung Earned Value (EV)`,
+        math: `EV = £100.000 × 40% = £40.000`,
+        label: `Earned Value (EV)`,
+        value: `£40.000`,
+        delta: `Realisasi progres fisik 40%`,
+        deltaClass: `is-positive`,
+        explain: `Setelah memeriksa hasil kerja di lapangan, baru 40% lingkup proyek yang sah selesai. Jadi nilai hasil kerja yang berhasil diraih adalah £40.000.`
+      },
+      {
+        title: `Identifikasi Actual Cost (AC)`,
+        math: `AC = £60.000 (dari buku kas proyek)`,
+        label: `Actual Cost (AC)`,
+        value: `£60.000`,
+        delta: `Pengeluaran riil hingga bulan ke-6`,
+        deltaClass: `is-negative`,
+        explain: `Bagian keuangan mencatat total biaya yang sudah terpakai sebesar £60.000 untuk meraih hasil kerja yang nilainya hanya £40.000.`
+      },
+      {
+        title: `Hitung Cost Variance (CV)`,
+        math: `CV = EV − AC = £40.000 − £60.000 = -£20.000`,
+        label: `Cost Variance (CV)`,
+        value: `-£20.000`,
+        delta: `Melebihi anggaran sebesar £20.000`,
+        deltaClass: `is-negative`,
+        explain: `Angka negatif ini memberi peringatan tegas: pekerjaan yang sudah selesai memakan biaya £20.000 lebih mahal daripada anggaran yang dialokasikan untuknya.`
+      },
+      {
+        title: `Hitung Schedule Variance (SV)`,
+        math: `SV = EV − PV = £40.000 − £50.000 = -£10.000`,
+        label: `Schedule Variance (SV)`,
+        value: `-£10.000`,
+        delta: `Tertinggal nilai kerja £10.000`,
+        deltaClass: `is-negative`,
+        explain: `Proyek tertinggal dari target jadwal: jumlah pekerjaan yang berhasil diselesaikan lebih sedikit senilai £10.000 dibanding target bulan ke-6.`
+      },
+      {
+        title: `Hitung Cost Performance Index (CPI)`,
+        math: `CPI = EV ÷ AC = £40.000 ÷ £60.000 = 0,67`,
+        label: `Cost Performance Index (CPI)`,
+        value: `0,67`,
+        delta: `Hanya meraih £0,67 per £1 belanja`,
+        deltaClass: `is-negative`,
+        explain: `Setiap £1 uang yang keluar hanya menghasilkan nilai pekerjaan sebesar £0,67. Efisiensi biaya saat ini jauh di bawah patokan sehat 1,00.`
+      },
+      {
+        title: `Hitung Schedule Performance Index (SPI)`,
+        math: `SPI = EV ÷ PV = £40.000 ÷ £50.000 = 0,80`,
+        label: `Schedule Performance Index (SPI)`,
+        value: `0,80`,
+        delta: `Baru tercapai 80% kecepatan rencana`,
+        deltaClass: `is-negative`,
+        explain: `Dari seluruh progres yang direncanakan sampai bulan ke-6, tim baru mampu menuntaskan 80%-nya.`
+      },
+      {
+        title: `Ramalkan Estimate at Completion (EAC)`,
+        math: `EAC = BAC ÷ CPI = £100.000 ÷ 0,6667 ≈ £150.000`,
+        label: `Estimate at Completion (EAC)`,
+        value: `£150.000`,
+        delta: `Potensi defisit akhir -£50.000 (ETC: £90.000)`,
+        deltaClass: `is-negative`,
+        explain: `Bila efisiensi biaya 0,67 (atau £149.254 jika memakai angka dibulatkan 0,67) berlanjut hingga akhir, proyek akan menelan biaya sekitar £150.000 — membengkak £50.000 di atas BAC.`
+      },
+      {
+        title: `Hitung To-Complete Performance Index (TCPI)`,
+        math: `TCPI = (£100.000 − £40.000) ÷ (£100.000 − £60.000) = 1,50`,
+        label: `TCPI menuju BAC £100.000`,
+        value: `1,50`,
+        delta: `Wajib naik dari CPI 0,67 ke 1,50`,
+        deltaClass: `is-negative`,
+        explain: `Untuk tetap menutup proyek di £100.000, sisa pekerjaan £60.000 harus diselesaikan dengan sisa uang £40.000. Artinya efisiensi harus melonjak ke 1,50 — nyaris mustahil tanpa perubahan rencana.`
+      }
+    ];
+
+    const quizSolutions = [
+      {
+        correct: 0,
+        okMsg: `Benar! CV = £90.000 − £90.000 = £0 (CPI = 1,00, artinya biaya tepat sesuai nilai kerja). Namun SV = £90.000 − £100.000 = -£10.000 (SPI = 0,90), artinya progres tertinggal dari jadwal.`,
+        errMsg: `Belum tepat. Mari cek EV sebagai jangkar: CV = EV − AC = £90k − £90k = £0 (tepat anggaran), sedangkan SV = EV − PV = £90k − £100k = -£10k (tertinggal dari jadwal).`
+      },
+      {
+        correct: 1,
+        okMsg: `Tepat sekali! SV = EV − PV selalu dinyatakan dalam satuan nilai anggaran (£ atau Rp), bukan hari kalender. Analisis jalur kritis tetap dibutuhkan untuk mengetahui keterlambatan hari.`,
+        errMsg: `Hati-hati pada jebakan klasik EVM: SV tidak mengukur hari kalender, melainkan selisih nilai anggaran pekerjaan antara EV dan PV.`
+      },
+      {
+        correct: 1,
+        okMsg: `Benar! Jarak antara efisiensi saat ini (CPI 0,75) dan efisiensi wajib (TCPI 1,40) sangat lebar. Manajer perlu mengkaji ulang apakah target BAC masih realistis atau butuh persetujuan revisi anggaran.`,
+        errMsg: `Belum tepat. TCPI 1,40 dibandingkan CPI historis 0,75 menunjukkan sisa pekerjaan menuntut lonjakan efisiensi hampir dua kali lipat agar anggaran asli BAC tidak jebol.`
+      }
+    ];
+
+    function formatMoney(valThousands, currency) {
+      const rounded = Math.round(valThousands * 10) / 10;
+      const absVal = Math.abs(rounded);
+      const sign = rounded < 0 ? `-` : ``;
+      if (currency === `IDR`) {
+        const formatted = absVal.toLocaleString(`id-ID`, { maximumFractionDigits: 1 });
+        return `${sign}Rp ${formatted} jt`;
+      }
+      const gbpVal = Math.round(absVal * 1000);
+      return `${sign}£${gbpVal.toLocaleString(`id-ID`)}`;
+    }
+
+    function formatDecimal(val) {
+      if (!isFinite(val)) return `—`;
+      return val.toFixed(2).replace(`.`, `,`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient storage errors in preview
+        }
+      }
+    }
+
+    function revealHook(which) {
+      if (which === `a`) {
+        appState.hookA = true;
+        const boxA = document.getElementById(`verdict-hook-a`);
+        if (boxA) {
+          boxA.className = `verdict-box revealed-bad`;
+          boxA.innerHTML = `<strong>Diagnosis Guru: Masalah Serius!</strong> Uang sudah habis 50%, tetapi hasil kerja baru 30%. Setiap £1 yang keluar hanya menghasilkan pekerjaan £0,60. Tanpa EVM, masalah ini sering terlambat disadari.`;
+        }
+      } else {
+        appState.hookB = true;
+        const boxB = document.getElementById(`verdict-hook-b`);
+        if (boxB) {
+          boxB.className = `verdict-box revealed-good`;
+          boxB.innerHTML = `<strong>Diagnosis Guru: Efisiensi Bagus!</strong> Dengan pengeluaran 50%, tim justru sudah menuntaskan 60% pekerjaan. Artinya biaya per unit pekerjaan lebih hemat dari rencana.`;
+        }
+      }
+      persistState();
+    }
+
+    function selectPillar(key) {
+      if (!pillarData[key]) return;
+      appState.pillar = key;
+      const item = pillarData[key];
+      const qEl = document.getElementById(`pillar-question`);
+      const tEl = document.getElementById(`pillar-title`);
+      const dEl = document.getElementById(`pillar-desc`);
+      const fEl = document.getElementById(`pillar-formula`);
+      const tipEl = document.getElementById(`pillar-tip`);
+      if (qEl) qEl.textContent = item.question;
+      if (tEl) tEl.textContent = item.title;
+      if (dEl) dEl.textContent = item.desc;
+      if (fEl) fEl.textContent = item.formula;
+      if (tipEl) tipEl.textContent = item.tip;
+
+      [`pv`, `ev`, `ac`].forEach(function (k) {
+        const btn = document.getElementById(`tab-${k}`);
+        const bar = document.getElementById(`bar-group-${k}`);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle(`active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+        if (bar) {
+          bar.setAttribute(`opacity`, k === key ? `1` : `0.45`);
+        }
+      });
+      persistState();
+    }
+
+    function renderCaseStudy() {
+      const idx = appState.caseStep;
+      const step = caseSteps[idx];
+      if (!step) return;
+
+      const pillsWrap = document.getElementById(`case-step-pills`);
+      if (pillsWrap) {
+        let html = ``;
+        for (let i = 0; i < caseSteps.length; i++) {
+          const cls = i === idx ? `step-pill active` : (i < idx ? `step-pill done` : `step-pill`);
+          html += `<button type="button" class="${cls}" onclick="goToCaseStep(${i})">${i + 1}</button>`;
+        }
+        pillsWrap.innerHTML = html;
+      }
+
+      const sub = document.getElementById(`case-chart-sub`);
+      const kicker = document.getElementById(`case-step-kicker`);
+      const title = document.getElementById(`case-step-title`);
+      const math = document.getElementById(`case-step-math`);
+      const sLabel = document.getElementById(`case-stat-label`);
+      const sVal = document.getElementById(`case-stat-value`);
+      const sDelta = document.getElementById(`case-stat-delta`);
+      const explain = document.getElementById(`case-step-explain`);
+      const prevBtn = document.getElementById(`btn-case-prev`);
+      const nextBtn = document.getElementById(`btn-case-next`);
+
+      if (sub) sub.textContent = `Langkah ${idx + 1} dari 9: ${step.title}`;
+      if (kicker) kicker.textContent = `Langkah ${idx + 1} dari 9`;
+      if (title) title.textContent = step.title;
+      if (math) math.textContent = step.math;
+      if (sLabel) sLabel.textContent = step.label;
+      if (sVal) sVal.textContent = step.value;
+      if (sDelta) {
+        sDelta.textContent = step.delta;
+        sDelta.className = `stat-delta ${step.deltaClass}`;
+      }
+      if (explain) explain.textContent = step.explain;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === caseSteps.length - 1;
+
+      drawCaseSvg(idx);
+    }
+
+    function drawCaseSvg(stepIdx) {
+      const svg = document.getElementById(`svg-case-study`);
+      if (!svg) return;
+
+      const padL = 62;
+      const padR = 520;
+      const padT = 28;
+      const padB = 295;
+      const xAt = function (m) { return padL + (m / 12) * (padR - padL); };
+      const yAt = function (k) { return padB - (k / 160) * (padB - padT); };
+
+      let markup = ``;
+      [0, 40, 80, 100, 120, 160].forEach(function (v) {
+        const y = yAt(v);
+        const cls = v === 0 ? `baseline` : `gridline`;
+        markup += `<line class="${cls}" x1="${padL}" y1="${y}" x2="${padR}" y2="${y}"></line>`;
+        markup += `<text class="axis-label" x="${padL - 8}" y="${y + 4}" text-anchor="end">£${v}k</text>`;
+      });
+
+      [0, 3, 6, 9, 12].forEach(function (m) {
+        const x = xAt(m);
+        markup += `<text class="axis-label" x="${x}" y="${padB + 18}" text-anchor="middle">Bln ${m}</text>`;
+      });
+
+      // BAC reference line
+      markup += `<line x1="${padL}" y1="${yAt(100)}" x2="${padR}" y2="${yAt(100)}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"></line>`;
+      markup += `<text class="axis-label" x="${padR + 6}" y="${yAt(100) + 4}">BAC £100k</text>`;
+
+      // Status date vertical line
+      markup += `<line x1="${xAt(6)}" y1="${padT}" x2="${xAt(6)}" y2="${padB}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 2"></line>`;
+      markup += `<text class="label-ink" x="${xAt(6)}" y="${padT - 8}" text-anchor="middle">Tanggal Status (Bln 6)</text>`;
+
+      // PV S-curve (always shown lightly, highlighted from step 0)
+      const pvPath = `M ${xAt(0)} ${yAt(0)} C ${xAt(2.5)} ${yAt(12)}, ${xAt(4.2)} ${yAt(30)}, ${xAt(6)} ${yAt(50)} C ${xAt(8)} ${yAt(74)}, ${xAt(10)} ${yAt(94)}, ${xAt(12)} ${yAt(100)}`;
+      markup += `<path class="series-compare" d="${pvPath}" opacity="${stepIdx >= 0 ? 1 : 0.3}"></path>`;
+      markup += `<circle cx="${xAt(6)}" cy="${yAt(50)}" r="5" fill="var(--data-2)"></circle>`;
+      markup += `<text class="label-compare" x="${xAt(6) - 10}" y="${yAt(50) - 10}" text-anchor="end">PV £50k</text>`;
+
+      // EV curve (shown from step 1)
+      if (stepIdx >= 1) {
+        const evPath = `M ${xAt(0)} ${yAt(0)} Q ${xAt(3)} ${yAt(16)}, ${xAt(6)} ${yAt(40)}`;
+        markup += `<path class="series-ev" d="${evPath}"></path>`;
+        markup += `<circle cx="${xAt(6)}" cy="${yAt(40)}" r="5.5" fill="var(--data-3)"></circle>`;
+        markup += `<text class="label-ev" x="${xAt(6) + 10}" y="${yAt(40) + 14}">EV £40k</text>`;
+      }
+
+      // AC curve (shown from step 2)
+      if (stepIdx >= 2) {
+        const acPath = `M ${xAt(0)} ${yAt(0)} Q ${xAt(3)} ${yAt(25)}, ${xAt(6)} ${yAt(60)}`;
+        markup += `<path class="series-story" d="${acPath}"></path>`;
+        markup += `<circle cx="${xAt(6)}" cy="${yAt(60)}" r="5.5" fill="var(--data-1)"></circle>`;
+        markup += `<text class="label-story" x="${xAt(6) - 10}" y="${yAt(60) - 8}" text-anchor="end">AC £60k</text>`;
+      }
+
+      // CV annotation (step 3 or step 5)
+      if (stepIdx >= 3) {
+        const xGap = xAt(6) + 18;
+        markup += `<line x1="${xGap}" y1="${yAt(60)}" x2="${xGap}" y2="${yAt(40)}" stroke="var(--tertiary)" stroke-width="2"></line>`;
+        markup += `<text class="label-story" x="${xGap + 6}" y="${yAt(50) + 4}">CV = -£20k</text>`;
+      }
+
+      // SV annotation (step 4 or step 6)
+      if (stepIdx >= 4) {
+        const xGapSv = xAt(6) - 18;
+        markup += `<line x1="${xGapSv}" y1="${yAt(50)}" x2="${xGapSv}" y2="${yAt(40)}" stroke="var(--secondary)" stroke-width="2"></line>`;
+        markup += `<text class="label-compare" x="${xGapSv - 6}" y="${yAt(45) + 4}" text-anchor="end">SV = -£10k</text>`;
+      }
+
+      // EAC forecast (step 7 & 8)
+      if (stepIdx >= 7) {
+        markup += `<line class="series-forecast" x1="${xAt(6)}" y1="${yAt(60)}" x2="${xAt(12)}" y2="${yAt(150)}"></line>`;
+        markup += `<circle cx="${xAt(12)}" cy="${yAt(150)}" r="5" fill="var(--data-1)"></circle>`;
+        markup += `<text class="label-story" x="${xAt(12) + 6}" y="${yAt(150) + 4}">EAC £150k</text>`;
+        markup += `<line x1="${xAt(12) - 8}" y1="${yAt(150)}" x2="${xAt(12) - 8}" y2="${yAt(100)}" stroke="var(--tertiary)" stroke-width="1.5"></line>`;
+        markup += `<text class="label-story" x="${xAt(12) - 14}" y="${yAt(125)}" text-anchor="end">VAC -£50k</text>`;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    function changeCaseStep(delta) {
+      const next = Math.max(0, Math.min(caseSteps.length - 1, appState.caseStep + delta));
+      appState.caseStep = next;
+      renderCaseStudy();
+      persistState();
+    }
+
+    function goToCaseStep(idx) {
+      appState.caseStep = idx;
+      renderCaseStudy();
+      persistState();
+    }
+
+    function selectEacMode(mode) {
+      appState.eacMode = mode;
+      [1, 2, 3].forEach(function (m) {
+        const btn = document.getElementById(`eac-opt-${m}`);
+        if (btn) btn.setAttribute(`aria-pressed`, m === mode ? `true` : `false`);
+      });
+
+      const eacEl = document.getElementById(`eac-val-total`);
+      const eacNoteEl = document.getElementById(`eac-val-note`);
+      const etcEl = document.getElementById(`etc-val-total`);
+      const vacEl = document.getElementById(`vac-val-total`);
+      const vacNoteEl = document.getElementById(`vac-val-note`);
+
+      if (mode === 1) {
+        if (eacEl) eacEl.textContent = `£150.000`;
+        if (eacNoteEl) eacNoteEl.textContent = `Berdasarkan asumsi CPI 0,6667 berlanjut`;
+        if (etcEl) etcEl.textContent = `£90.000`;
+        if (vacEl) vacEl.textContent = `-£50.000`;
+        if (vacNoteEl) vacNoteEl.textContent = `Perkiraan pembengkakan anggaran akhir`;
+      } else if (mode === 2) {
+        if (eacEl) eacEl.textContent = `£120.000`;
+        if (eacNoteEl) eacNoteEl.textContent = `Sisa pekerjaan berjalan pada tarif awal`;
+        if (etcEl) etcEl.textContent = `£60.000`;
+        if (vacEl) vacEl.textContent = `-£20.000`;
+        if (vacNoteEl) vacNoteEl.textContent = `Defisit terbatas pada pembengkakan saat ini`;
+      } else {
+        if (eacEl) eacEl.textContent = `£172.500`;
+        if (eacNoteEl) eacNoteEl.textContent = `Kombinasi tekanan biaya (CPI) dan jadwal (SPI)`;
+        if (etcEl) etcEl.textContent = `£112.500`;
+        if (vacEl) vacEl.textContent = `-£72.500`;
+        if (vacNoteEl) vacNoteEl.textContent = `Risiko defisit tinggi bila mengejar keterlambatan`;
+      }
+      persistState();
+    }
+
+    // Simulator dual-input sync handlers
+    function syncBacFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById(`num-bac`);
+      if (numEl) numEl.value = n;
+      appState.bac = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+    function syncBacFromNumber(val) {
+      const n = Math.max(20, Math.min(300, Number(val) || 20));
+      const rngEl = document.getElementById(`range-bac`);
+      if (rngEl) rngEl.value = n;
+      appState.bac = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+
+    function syncPlanFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById(`num-plan`);
+      if (numEl) numEl.value = n;
+      appState.planPct = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+    function syncPlanFromNumber(val) {
+      const n = Math.max(10, Math.min(90, Number(val) || 10));
+      const rngEl = document.getElementById(`range-plan`);
+      if (rngEl) rngEl.value = n;
+      appState.planPct = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+
+    function syncActualFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById(`num-actual`);
+      if (numEl) numEl.value = n;
+      appState.actualPct = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+    function syncActualFromNumber(val) {
+      const n = Math.max(5, Math.min(100, Number(val) || 5));
+      const rngEl = document.getElementById(`range-actual`);
+      if (rngEl) rngEl.value = n;
+      appState.actualPct = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+
+    function syncAcFromSlider(val) {
+      const n = Number(val);
+      const numEl = document.getElementById(`num-ac`);
+      if (numEl) numEl.value = n;
+      appState.ac = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+    function syncAcFromNumber(val) {
+      const n = Math.max(5, Math.min(350, Number(val) || 5));
+      const rngEl = document.getElementById(`range-ac`);
+      if (rngEl) rngEl.value = n;
+      appState.ac = n;
+      appState.preset = `custom`;
+      updateSimulator();
+    }
+
+    function updateSimCurrency() {
+      const sel = document.getElementById(`sim-currency`);
+      if (sel) appState.currency = sel.value;
+      updateSimulator();
+    }
+
+    function applySimPreset(name) {
+      const presets = {
+        base: { bac: 100, planPct: 50, actualPct: 40, ac: 60 },
+        healthy: { bac: 100, planPct: 50, actualPct: 60, ac: 50 },
+        fastCostly: { bac: 100, planPct: 50, actualPct: 65, ac: 80 },
+        slowCheap: { bac: 100, planPct: 50, actualPct: 35, ac: 30 }
+      };
+      const p = presets[name];
+      if (!p) return;
+      appState.preset = name;
+      appState.bac = p.bac;
+      appState.planPct = p.planPct;
+      appState.actualPct = p.actualPct;
+      appState.ac = p.ac;
+      syncInputsFromState();
+      updateSimulator();
+    }
+
+    function syncInputsFromState() {
+      const pairs = [
+        [`range-bac`, `num-bac`, appState.bac],
+        [`range-plan`, `num-plan`, appState.planPct],
+        [`range-actual`, `num-actual`, appState.actualPct],
+        [`range-ac`, `num-ac`, appState.ac]
+      ];
+      pairs.forEach(function (pair) {
+        const r = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (r) r.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+      const curSel = document.getElementById(`sim-currency`);
+      if (curSel) curSel.value = appState.currency;
+    }
+
+    function updateSimulator() {
+      const presetMap = { base: `preset-base`, healthy: `preset-healthy`, fastCostly: `preset-fast-costly`, slowCheap: `preset-slow-cheap` };
+      Object.keys(presetMap).forEach(function (k) {
+        const b = document.getElementById(presetMap[k]);
+        if (b) b.classList.toggle(`active`, appState.preset === k);
+      });
+
+      const bac = appState.bac;
+      const pv = bac * (appState.planPct / 100);
+      const ev = bac * (appState.actualPct / 100);
+      const ac = appState.ac;
+      const cv = ev - ac;
+      const sv = ev - pv;
+      const cpi = ac > 0 ? ev / ac : 1;
+      const spi = pv > 0 ? ev / pv : 1;
+      const eac = cpi > 0 ? bac / cpi : bac;
+      const vac = bac - eac;
+      const remWork = bac - ev;
+      const remBudget = bac - ac;
+      const tcpi = remBudget > 0 ? remWork / remBudget : Infinity;
+
+      const cur = appState.currency;
+      const setText = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText(`hint-bac`, formatMoney(bac, cur));
+      setText(`hint-plan`, `${appState.planPct}%`);
+      setText(`hint-actual`, `${appState.actualPct}%`);
+      setText(`hint-ac`, formatMoney(ac, cur));
+
+      setText(`sim-out-pv`, formatMoney(pv, cur));
+      setText(`sim-out-pv-pct`, `${appState.planPct}% dari BAC`);
+      setText(`sim-out-ev`, formatMoney(ev, cur));
+      setText(`sim-out-ev-pct`, `${appState.actualPct}% selesai`);
+      setText(`sim-out-ac`, formatMoney(ac, cur));
+      setText(`sim-out-ac-pct`, `${Math.round((ac / bac) * 100)}% dari BAC`);
+
+      const barPv = document.getElementById(`sim-bar-pv`);
+      const barEv = document.getElementById(`sim-bar-ev`);
+      const barAc = document.getElementById(`sim-bar-ac`);
+      if (barPv) barPv.style.width = `${Math.min(100, appState.planPct)}%`;
+      if (barEv) barEv.style.width = `${Math.min(100, appState.actualPct)}%`;
+      if (barAc) barAc.style.width = `${Math.min(100, (ac / bac) * 100)}%`;
+
+      setText(`sim-out-cpi`, formatDecimal(cpi));
+      const cvEl = document.getElementById(`sim-out-cv`);
+      if (cvEl) {
+        cvEl.textContent = `CV: ${formatMoney(cv, cur)}`;
+        cvEl.className = `stat-delta ${cv >= 0 ? `is-positive` : `is-negative`}`;
+      }
+
+      setText(`sim-out-spi`, formatDecimal(spi));
+      const svEl = document.getElementById(`sim-out-sv`);
+      if (svEl) {
+        svEl.textContent = `SV: ${formatMoney(sv, cur)}`;
+        svEl.className = `stat-delta ${sv >= 0 ? `is-positive` : `is-negative`}`;
+      }
+
+      setText(`sim-out-eac`, formatMoney(eac, cur));
+      const tcpiEl = document.getElementById(`sim-out-tcpi`);
+      if (tcpiEl) {
+        const tcpiStr = isFinite(tcpi) ? formatDecimal(tcpi) : `Dana Habis`;
+        tcpiEl.textContent = `TCPI ke BAC: ${tcpiStr}`;
+        tcpiEl.className = `stat-delta ${isFinite(tcpi) && tcpi <= 1.05 ? `is-positive` : `is-negative`}`;
+      }
+
+      // Diagnosis text
+      const tag = document.getElementById(`sim-status-tag`);
+      const diag = document.getElementById(`sim-diagnosis-text`);
+      if (tag && diag) {
+        let statusTitle = ``;
+        let tagCls = `good`;
+        let advice = ``;
+
+        if (cpi >= 1 && spi >= 1) {
+          statusTitle = `Kinerja Prima — Hemat & Cepat`;
+          tagCls = `good`;
+          advice = `Proyek berada di kuadran ideal: progres melampaui rencana (SPI ${formatDecimal(spi)}) dan biaya lebih efisien dari anggaran (CPI ${formatDecimal(cpi)}). Proyek diperkirakan selesai dengan total ${formatMoney(eac, cur)} (surplus ${formatMoney(vac, cur)}).`;
+        } else if (cpi < 1 && spi >= 1) {
+          statusTitle = `Cepat Namun Boros`;
+          tagCls = `warn`;
+          advice = `Jadwal Anda terjaga atau lebih cepat (SPI ${formatDecimal(spi)}), tetapi pengeluaran membengkak (CPI ${formatDecimal(cpi)}). Jika berlanjut, total biaya akhir mencapai ${formatMoney(eac, cur)}. Evaluasi apakah percepatan kerja menggunakan lembur atau vendor mahal perlu dikendalikan.`;
+        } else if (cpi >= 1 && spi < 1) {
+          statusTitle = `Hemat Namun Terlambat`;
+          tagCls = `warn`;
+          advice = `Pengeluaran terkendali (CPI ${formatDecimal(cpi)}), namun laju pekerjaan tertinggal dari target (SPI ${formatDecimal(spi)}). Periksa jalur kritis jadwal: apakah tim kekurangan sumber daya atau ada hambatan persetujuan?`;
+        } else {
+          statusTitle = `Kritis — Lambat & Melebihi Anggaran`;
+          tagCls = `bad`;
+          advice = `Proyek tertinggal jadwal (SPI ${formatDecimal(spi)}) sekaligus boros biaya (CPI ${formatDecimal(cpi)}). Jika efisiensi tidak membaik, proyek berpotensi menelan ${formatMoney(eac, cur)} atau defisit ${formatMoney(Math.abs(vac), cur)}.`;
+        }
+
+        if (!isFinite(tcpi)) {
+          advice += ` Perhatikan bahwa biaya aktual sudah menyamai atau melewati BAC sehingga TCPI tidak terdefinisi — revisi anggaran resmi perlu dibahas.`;
+        } else if (tcpi > cpi + 0.25) {
+          advice += ` Target TCPI (${formatDecimal(tcpi)}) jauh di atas CPI saat ini, sehingga kembali ke anggaran awal akan sangat berat.`;
+        }
+
+        tag.textContent = statusTitle;
+        tag.className = `status-tag ${tagCls}`;
+        diag.textContent = advice;
+      }
+
+      drawSimScurve(bac, pv, ev, ac, eac);
+      drawSimQuadrant(spi, cpi);
+      persistState();
+    }
+
+    function drawSimScurve(bac, pv, ev, ac, eac) {
+      const svg = document.getElementById(`svg-sim-scurve`);
+      if (!svg) return;
+
+      const maxVal = Math.max(bac * 1.5, ac * 1.2, Math.min(eac * 1.08, bac * 2.2));
+      const padL = 56;
+      const padR = 385;
+      const padT = 26;
+      const padB = 255;
+      const xAt = function (m) { return padL + (m / 12) * (padR - padL); };
+      const yAt = function (v) { return padB - (v / maxVal) * (padB - padT); };
+
+      let markup = ``;
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const val = (maxVal / ticks) * i;
+        const y = yAt(val);
+        markup += `<line class="${i === 0 ? `baseline` : `gridline`}" x1="${padL}" y1="${y}" x2="${padR}" y2="${y}"></line>`;
+        const labelShort = appState.currency === `IDR` ? `${Math.round(val)}jt` : `£${Math.round(val)}k`;
+        markup += `<text class="axis-label" x="${padL - 6}" y="${y + 4}" text-anchor="end">${labelShort}</text>`;
+      }
+
+      [0, 3, 6, 9, 12].forEach(function (m) {
+        markup += `<text class="axis-label" x="${xAt(m)}" y="${padB + 18}" text-anchor="middle">B${m}</text>`;
+      });
+
+      // BAC line
+      markup += `<line x1="${padL}" y1="${yAt(bac)}" x2="${padR}" y2="${yAt(bac)}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"></line>`;
+      markup += `<text class="axis-label" x="${padR + 4}" y="${yAt(bac) + 4}">BAC</text>`;
+
+      // Status line
+      markup += `<line x1="${xAt(6)}" y1="${padT}" x2="${xAt(6)}" y2="${padB}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 2"></line>`;
+
+      // PV S-curve passing through (6, pv) to (12, bac)
+      const pvPath = `M ${xAt(0)} ${yAt(0)} Q ${xAt(3)} ${yAt(pv * 0.42)}, ${xAt(6)} ${yAt(pv)} T ${xAt(12)} ${yAt(bac)}`;
+      markup += `<path class="series-compare" d="${pvPath}"></path>`;
+      markup += `<circle cx="${xAt(6)}" cy="${yAt(pv)}" r="4.5" fill="var(--data-2)"></circle>`;
+      markup += `<text class="label-compare" x="${xAt(6) - 8}" y="${yAt(pv) - 8}" text-anchor="end">PV</text>`;
+
+      // EV curve to month 6
+      const evPath = `M ${xAt(0)} ${yAt(0)} Q ${xAt(3)} ${yAt(ev * 0.42)}, ${xAt(6)} ${yAt(ev)}`;
+      markup += `<path class="series-ev" d="${evPath}"></path>`;
+      markup += `<circle cx="${xAt(6)}" cy="${yAt(ev)}" r="5" fill="var(--data-3)"></circle>`;
+      markup += `<text class="label-ev" x="${xAt(6) + 8}" y="${yAt(ev) + 4}">EV</text>`;
+
+      // AC curve to month 6 & EAC forecast to month 12
+      const acPath = `M ${xAt(0)} ${yAt(0)} Q ${xAt(3)} ${yAt(ac * 0.45)}, ${xAt(6)} ${yAt(ac)}`;
+      markup += `<path class="series-story" d="${acPath}"></path>`;
+      markup += `<circle cx="${xAt(6)}" cy="${yAt(ac)}" r="5" fill="var(--data-1)"></circle>`;
+      markup += `<text class="label-story" x="${xAt(6) - 8}" y="${yAt(ac) - 8}" text-anchor="end">AC</text>`;
+
+      const eacClamped = Math.min(maxVal, eac);
+      markup += `<line class="series-forecast" x1="${xAt(6)}" y1="${yAt(ac)}" x2="${xAt(12)}" y2="${yAt(eacClamped)}"></line>`;
+      markup += `<circle cx="${xAt(12)}" cy="${yAt(eacClamped)}" r="4.5" fill="var(--data-1)"></circle>`;
+      markup += `<text class="label-story" x="${xAt(12) + 4}" y="${yAt(eacClamped) + 4}">EAC</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function drawSimQuadrant(spi, cpi) {
+      const svg = document.getElementById(`svg-sim-quadrant`);
+      if (!svg) return;
+
+      const padL = 44;
+      const padR = 296;
+      const padT = 26;
+      const padB = 255;
+      const minR = 0.4;
+      const maxR = 1.6;
+      const clamp = function (v) { return Math.max(minR, Math.min(maxR, v)); };
+      const xAt = function (v) { return padL + ((clamp(v) - minR) / (maxR - minR)) * (padR - padL); };
+      const yAt = function (v) { return padB - ((clamp(v) - minR) / (maxR - minR)) * (padB - padT); };
+
+      const x1 = xAt(1.0);
+      const y1 = yAt(1.0);
+
+      let markup = ``;
+      // Subtle quadrant shading
+      markup += `<rect x="${x1}" y="${padT}" width="${padR - x1}" height="${y1 - padT}" fill="var(--positive-bg)"></rect>`;
+      markup += `<rect x="${padL}" y="${y1}" width="${x1 - padL}" height="${padB - y1}" fill="var(--error-bg)"></rect>`;
+
+      // Outer frame rules & 1.0 crosshairs
+      markup += `<line class="gridline" x1="${padL}" y1="${padT}" x2="${padR}" y2="${padT}"></line>`;
+      markup += `<line class="baseline" x1="${padL}" y1="${padB}" x2="${padR}" y2="${padB}"></line>`;
+      markup += `<line class="baseline" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padB}"></line>`;
+      markup += `<line x1="${x1}" y1="${padT}" x2="${x1}" y2="${padB}" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="3 3"></line>`;
+      markup += `<line x1="${padL}" y1="${y1}" x2="${padR}" y2="${y1}" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="3 3"></line>`;
+
+      // Quadrant labels
+      markup += `<text class="label-ev" x="${padR - 6}" y="${padT + 16}" text-anchor="end">Hemat &amp; Cepat</text>`;
+      markup += `<text class="axis-label" x="${padL + 6}" y="${padT + 16}">Hemat, Lambat</text>`;
+      markup += `<text class="axis-label" x="${padR - 6}" y="${padB - 10}" text-anchor="end">Cepat, Boros</text>`;
+      markup += `<text class="label-story" x="${padL + 6}" y="${padB - 10}">Kritis</text>`;
+
+      // Axis ticks
+      [0.5, 1.0, 1.5].forEach(function (t) {
+        markup += `<text class="axis-label" x="${xAt(t)}" y="${padB + 16}" text-anchor="middle">${t.toFixed(1).replace(`.`, `,`)}</text>`;
+        markup += `<text class="axis-label" x="${padL - 6}" y="${yAt(t) + 4}" text-anchor="end">${t.toFixed(1).replace(`.`, `,`)}</text>`;
+      });
+      markup += `<text class="axis-label" x="${(padL + padR) / 2}" y="${padB + 32}" text-anchor="middle">SPI (Jadwal) &rarr;</text>`;
+      markup += `<text class="axis-label" x="${padL}" y="${padT - 8}">CPI (Biaya) &uarr;</text>`;
+
+      // Current project point
+      const px = xAt(spi);
+      const py = yAt(cpi);
+      markup += `<circle cx="${px}" cy="${py}" r="8" fill="var(--data-1)" stroke="var(--background)" stroke-width="2"></circle>`;
+      markup += `<text class="label-ink" x="${px}" y="${py - 12}" text-anchor="middle">Proyek Anda</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuizItem(qIdx, optIdx);
+      persistState();
+    }
+
+    function renderQuizItem(qIdx, optIdx) {
+      const container = document.querySelector(`.quiz-item[data-q="${qIdx}"]`);
+      const fb = document.getElementById(`quiz-fb-${qIdx}`);
+      const sol = quizSolutions[qIdx];
+      if (!container || !fb || !sol) return;
+
+      const btns = container.querySelectorAll(`.quiz-opt`);
+      btns.forEach(function (btn, idx) {
+        btn.classList.remove(`is-correct`, `is-wrong`);
+        if (idx === optIdx) {
+          btn.classList.add(idx === sol.correct ? `is-correct` : `is-wrong`);
+        }
+      });
+
+      const isOk = optIdx === sol.correct;
+      fb.textContent = isOk ? sol.okMsg : sol.errMsg;
+      fb.className = `quiz-feedback visible ${isOk ? `ok` : `err`}`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      if (appState.hookA) revealHook(`a`);
+      if (appState.hookB) revealHook(`b`);
+      selectPillar(appState.pillar || `pv`);
+      renderCaseStudy();
+      selectEacMode(appState.eacMode || 1);
+      syncInputsFromState();
+      updateSimulator();
+
+      if (appState.quizAnswers && typeof appState.quizAnswers === `object`) {
+        Object.keys(appState.quizAnswers).forEach(function (qKey) {
+          renderQuizItem(Number(qKey), appState.quizAnswers[qKey]);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

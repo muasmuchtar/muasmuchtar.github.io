@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Cara Kerja Sistem Pengereman — Panduan Interaktif Teknik Mesin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared tokens */
+      --positive: #136f3a;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.75rem, 1.5rem + 4.5vw, 5.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      max-width: 16ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Bauhaus containers and rules */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--paper {
+      background: var(--background);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--blue h3,
+    .block--blue p,
+    .block--blue .label-voice {
+      color: var(--on-primary);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-2xl);
+    }
+
+    /* Section openings */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    /* Hero Masthead */
+    .masthead {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-heavy);
+    }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .masthead-deck {
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin-top: var(--space-lg);
+      max-width: 56ch;
+    }
+
+    /* Roadmap strip (in-flow jump links) */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .roadmap-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .roadmap-link:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .roadmap-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .roadmap-link:hover .roadmap-num {
+      color: var(--on-surface);
+    }
+    .roadmap-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    /* Asymmetric teaching layout */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lesson-grid--reverse-weight {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Teacher note callout */
+    .teacher-note {
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .teacher-note__head {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Equation display block */
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--border-thick);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .formula-math {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.72em;
+      line-height: 1.05;
+      margin-inline: 0.15em;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: 1px;
+    }
+
+    /* Key figures */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .figure-item {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .figure-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .figure-cap {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.35;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn--blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      margin-block: var(--space-sm);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    select, input[type="number"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    select:focus, input[type="number"]:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .tag--black {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tag--paper {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Interactive Lab Frame */
+    .lab-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thick);
+    }
+    .lab-stage {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lab-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Bars for comparison */
+    .bar-track {
+      height: 28px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-2);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill--red { background: var(--data-1); }
+    .bar-fill--black { background: var(--data-3); }
+    .bar-fill--ochre { background: var(--data-4); }
+
+    .stacked-bar {
+      display: flex;
+      height: 32px;
+      width: 100%;
+      border: var(--border-medium);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .stacked-seg {
+      height: 100%;
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stacked-seg:last-child { border-right: 0; }
+
+    /* Trade-off cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* DIY Project Collapsible */
+    details.diy-box {
+      border: var(--border-thick);
+      background: var(--background);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    details.diy-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      min-height: 44px;
+    }
+    details.diy-box summary::-webkit-details-marker { display: none; }
+    details.diy-box[open] summary {
+      background: var(--primary-container);
+      border-bottom: var(--border-thick);
+    }
+    .diy-content {
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.96rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+      box-shadow: var(--offset-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Quiz styles */
+    .quiz-item {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-left: 5px solid var(--outline);
+      background: var(--surface-container);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback--correct {
+      border-left-color: var(--positive);
+      background: var(--primary-container);
+    }
+    .quiz-feedback--wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container queries */
+    @container (max-width: 480px) {
+      .controls-grid { grid-template-columns: 1fr; }
+      .figure-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 860px) {
+      .masthead-grid,
+      .lesson-grid,
+      .lesson-grid--reverse-weight {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .block, .lab-panel {
+        padding: var(--space-md);
+      }
+      .divider {
+        margin-block: var(--space-xl);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / PEMBUKAAN GURU -->
+    <header class="masthead">
+      <div class="kicker kicker--yellow">Modul Teknik Mesin • Langkah Demi Langkah</div>
+      <div class="masthead-grid">
+        <div>
+          <h1 class="title">Cara Kerja <mark>Sistem Pengereman</mark></h1>
+          <p class="masthead-deck">
+            Setiap mobil yang berhenti di lampu merah, roller coaster yang melambat sebelum lintasan berputar, hingga lift yang tertahan saat listrik padam bergantung pada satu prinsip fisika yang sama: <strong>membuang atau mengubah energi kinetik secara cepat, berulang, dan aman tanpa merusak mesinnya sendiri.</strong>
+          </p>
+        </div>
+        <aside class="block block--yellow">
+          <div class="label-voice">Catatan Pengajar</div>
+          <h2 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Apa yang Akan Kamu Kuasai?</h2>
+          <p style="font-size: 0.96rem;">
+            Dalam panduan interaktif ini, kita akan membedah 6 arsitektur rem utama yang wajib dipahami insinyur mekanik. Di setiap langkah, kamu bisa langsung menguji rumusnya lewat simulator interaktif dan merancang proyek bengkel mininya.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Peta Langkah Belajar -->
+      <nav aria-label="Peta Pembelajaran" style="margin-top: var(--space-xl);">
+        <div class="label-voice">Peta Pembelajaran — 8 Langkah Terstruktur</div>
+        <div class="roadmap-grid">
+          <a class="roadmap-link" href="#langkah-1">
+            <span class="roadmap-num">Langkah 01</span>
+            <span class="roadmap-name">Fisika Energi &amp; Panas</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-2">
+            <span class="roadmap-num">Langkah 02</span>
+            <span class="roadmap-name">Rem Cakram (Disc)</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-3">
+            <span class="roadmap-num">Langkah 03</span>
+            <span class="roadmap-name">Rem Tromol (Drum)</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-4">
+            <span class="roadmap-num">Langkah 04</span>
+            <span class="roadmap-name">Rem Pita &amp; Capstan</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-5">
+            <span class="roadmap-num">Langkah 05</span>
+            <span class="roadmap-name">Rem Arus Eddy</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-6">
+            <span class="roadmap-num">Langkah 06</span>
+            <span class="roadmap-name">Rem Elektromagnetik</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-7">
+            <span class="roadmap-num">Langkah 07</span>
+            <span class="roadmap-name">Pengereman Regeneratif</span>
+          </a>
+          <a class="roadmap-link" href="#langkah-8">
+            <span class="roadmap-num">Langkah 08</span>
+            <span class="roadmap-name">Konsultan &amp; Uji Paham</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 1: FONDASI ENERGI                                 -->
+      <!-- ========================================================= -->
+      <section id="langkah-1" class="reveal">
+        <div class="section-open section-open--red">
+          <span class="kicker">Langkah 01 • Fondasi Fisika</span>
+          <h2 class="section-title">Kecepatan Berlipat Dua, Beban Energi Rem Melonjak Empat Kali Lipat</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose-col">
+            <div class="teacher-note">
+              <div class="teacher-note__head">Pertanyaan Pertama Seorang Insinyur</div>
+              <p>
+                Sebelum memilih jenis rem, jangan langsung memikirkan bentuk kampasnya. Selalu tanyakan lebih dulu: <strong>“Seberapa besar energi yang harus dibuang?”</strong>
+              </p>
+            </div>
+
+            <p>
+              Pada rem gesek konvensional, hampir seluruh energi gerak (energi kinetik) benda diubah menjadi <strong>energi panas</strong>. Masalahnya, energi kinetik tidak tumbuh secara linier terhadap kecepatan, melainkan secara <strong>kuadratik</strong>.
+            </p>
+
+            <div class="formula-box">
+              <div>
+                <div class="label-voice">Gerak Translasi (Mobil)</div>
+                <div class="formula-math">E<sub>k</sub> = <span class="frac"><span>1</span><span>2</span></span> m &middot; v<sup>2</sup></div>
+              </div>
+              <div>
+                <div class="label-voice">Gerak Rotasi (Roda Gila)</div>
+                <div class="formula-math">E<sub>k</sub> = <span class="frac"><span>1</span><span>2</span></span> I &middot; &omega;<sup>2</sup></div>
+              </div>
+            </div>
+
+            <p>
+              Artinya sangat krusial bagi keselamatan: jika kamu menggandakan kecepatan kendaraan dari 50 km/jam menjadi 100 km/jam, rem tidak bekerja dua kali lebih keras—rem harus menyerap panas <strong>empat kali lebih besar</strong>. Rem yang bekerja sempurna di jalan kota bisa mengalami kelebihan panas (<em>thermal overload</em>) secara fatal di kecepatan tol.
+            </p>
+          </div>
+
+          <!-- Lab 1 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Simulator Energi Kinetik &amp; Lonjakan 4&times;</h3>
+              <span class="tag tag--blue" id="lab1-status">Beban Termal Normal</span>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Mode Gerak">
+              <button type="button" class="btn is-active" id="btn-mode-trans" onclick="setEnergyMode('trans')">Gerak Lurus (Translasi)</button>
+              <button type="button" class="btn btn--secondary" id="btn-mode-rot" onclick="setEnergyMode('rot')">Poros Berputar (Rotasi)</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="slider-mass">
+                  <span id="lbl-mass">Massa Kendaraan (m)</span>
+                  <span class="field-readout" id="val-mass">1200 kg</span>
+                </label>
+                <input type="range" id="slider-mass" min="200" max="2500" step="50" value="1200" oninput="updateLab1()">
+              </div>
+
+              <div class="field">
+                <label for="slider-speed">
+                  <span id="lbl-speed">Kecepatan (v)</span>
+                  <span class="field-readout" id="val-speed">60 km/jam</span>
+                </label>
+                <input type="range" id="slider-speed" min="20" max="160" step="5" value="60" oninput="updateLab1()">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                  <span class="label-voice" id="lbl-bar-1v">Kecepatan 1&times; (60 km/jam)</span>
+                  <span class="field-readout" id="val-ek-1v">166,7 kJ</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="bar-1v" style="width: 25%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                  <span class="label-voice" id="lbl-bar-2v">Jika Kecepatan 2&times; (120 km/jam)</span>
+                  <span class="field-readout" id="val-ek-2v" style="color: var(--error);">666,7 kJ (4&times; Lipat!)</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill--red" id="bar-2v" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="figure-row">
+              <div class="figure-item">
+                <div class="label-voice">Energi Dibuang (1&times;)</div>
+                <div class="figure-val" id="fig-ek">167 kJ</div>
+                <div class="figure-cap">Energi kinetik saat berhenti total</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Kenaikan Suhu Cakram</div>
+                <div class="figure-val" id="fig-temp">+46 &deg;C</div>
+                <div class="figure-cap">Asumsi rotor besi cor 8 kg</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Jika Kecepatan 2&times;</div>
+                <div class="figure-val" id="fig-temp-2x">+185 &deg;C</div>
+                <div class="figure-cap">Sekali berhenti penuh dari 2&times; laju</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 2: REM CAKRAM (DISC BRAKE)                        -->
+      <!-- ========================================================= -->
+      <section id="langkah-2" class="reveal">
+        <div class="section-open section-open--blue">
+          <span class="kicker kicker--blue">Langkah 02 • Rem Friksi Terbuka</span>
+          <h2 class="section-title">Rem Cakram: Menukar Gaya Jepit, Diameter Rotor, dan Suhu</h2>
+        </div>
+
+        <div class="lesson-grid lesson-grid--reverse-weight">
+          <!-- Lab 2 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Laboratorium Torsi &amp; Panas Rem Cakram</h3>
+              <span class="tag tag--paper" id="disc-state-tag">Siap Diuji</span>
+            </div>
+
+            <div class="lab-stage">
+              <svg id="svg-disc" viewBox="0 0 460 260" aria-hidden="true">
+                <!-- Background framing grid -->
+                <line x1="20" y1="130" x2="440" y2="130" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="150" y1="15" x2="150" y2="245" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Left view: Rotor face -->
+                <g id="disc-rotor-group" transform="translate(150, 130)">
+                  <circle id="disc-outer-ring" r="95" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                  <circle id="disc-heat-ring" r="78" fill="none" stroke="var(--outline-variant)" stroke-width="26"/>
+                  <circle r="48" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+                  <!-- Rotating vents / spokes -->
+                  <g id="disc-spokes">
+                    <line x1="0" y1="-92" x2="0" y2="-52" stroke="var(--outline)" stroke-width="3"/>
+                    <line x1="92" y1="0" x2="52" y2="0" stroke="var(--outline)" stroke-width="3"/>
+                    <line x1="0" y1="92" x2="0" y2="52" stroke="var(--outline)" stroke-width="3"/>
+                    <line x1="-92" y1="0" x2="-52" y2="0" stroke="var(--outline)" stroke-width="3"/>
+                    <line x1="65" y1="-65" x2="37" y2="-37" stroke="var(--outline)" stroke-width="2"/>
+                    <line x1="65" y1="65" x2="37" y2="37" stroke="var(--outline)" stroke-width="2"/>
+                    <line x1="-65" y1="65" x2="-37" y2="37" stroke="var(--outline)" stroke-width="2"/>
+                    <line x1="-65" y1="-65" x2="-37" y2="-37" stroke="var(--outline)" stroke-width="2"/>
+                  </g>
+                  <circle r="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Caliper block on top-right -->
+                  <rect id="disc-caliper-face" x="54" y="-36" width="52" height="72" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+                  <rect x="62" y="-22" width="18" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Effective radius line -->
+                  <line x1="0" y1="0" x2="72" y2="0" stroke="var(--outline)" stroke-width="2" stroke-dasharray="3 3"/>
+                </g>
+
+                <!-- Right view: Cross-section clamp -->
+                <g transform="translate(360, 130)">
+                  <rect x="-8" y="-95" width="16" height="190" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                  <rect x="-8" y="-95" width="16" height="22" id="disc-cross-heat-top" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <rect x="-8" y="73" width="16" height="22" id="disc-cross-heat-bot" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Left & Right Caliper Pads -->
+                  <rect id="pad-left" x="-36" y="-88" width="18" height="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                  <rect id="pad-right" x="18" y="-88" width="18" height="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                  <!-- Caliper Housing Bridge -->
+                  <path d="M -52,-98 L 52,-98 L 52,-42 L 36,-42 L 36,-88 L -36,-88 L -36,-42 L -52,-42 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+                  <!-- Force arrows -->
+                  <line id="fn-arrow-l" x1="-68" y1="-68" x2="-40" y2="-68" stroke="var(--secondary)" stroke-width="4" opacity="0.25"/>
+                  <line id="fn-arrow-r" x1="68" y1="-68" x2="40" y2="-68" stroke="var(--secondary)" stroke-width="4" opacity="0.25"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="slider-fn">
+                  <span>Gaya Penjepit (F<sub>n</sub>)</span>
+                  <span class="field-readout" id="val-fn">3500 N</span>
+                </label>
+                <input type="range" id="slider-fn" min="1000" max="8000" step="250" value="3500" oninput="updateDiscParams()">
+              </div>
+
+              <div class="field">
+                <label for="slider-reff">
+                  <span>Radius Efektif (r<sub>eff</sub>)</span>
+                  <span class="field-readout" id="val-reff">0,12 m</span>
+                </label>
+                <input type="range" id="slider-reff" min="0.08" max="0.18" step="0.01" value="0.12" oninput="updateDiscParams()">
+              </div>
+
+              <div class="field">
+                <label for="select-pad">Material Kampas (&mu;)</label>
+                <select id="select-pad" onchange="updateDiscParams()">
+                  <option value="0.32">Organik Halus (&mu; = 0,32)</option>
+                  <option value="0.42" selected>Semi-Metalik (&mu; = 0,42)</option>
+                  <option value="0.52">Keramik Performa (&mu; = 0,52)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--blue" id="btn-disc-brake" onclick="toggleDiscBrake()">Tekan Pedal Rem</button>
+              <button type="button" class="btn btn--secondary" onclick="resetDiscWheel()">Putar Ulang Roda</button>
+            </div>
+
+            <div class="figure-row">
+              <div class="figure-item">
+                <div class="label-voice">Torsi Rem (2 Sisi)</div>
+                <div class="figure-val" id="fig-disc-torque">353 N&middot;m</div>
+                <div class="figure-cap">T = 2 &middot; &mu; &middot; F<sub>n</sub> &middot; r<sub>eff</sub></div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Kecepatan Rotor</div>
+                <div class="figure-val" id="fig-disc-omega">120 rad/s</div>
+                <div class="figure-cap" id="fig-disc-time">Estimasi henti: 0,41 detik</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Panas Terakumulasi</div>
+                <div class="figure-val" id="fig-disc-heat">0,0 kJ</div>
+                <div class="figure-cap" id="fig-disc-tradeoff">Beban bearing: Sedang</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="prose-col">
+            <p>
+              Rem cakram adalah pilihan standar di hampir semua mobil penumpang, sepeda motor, hingga mesin industri modern. Cara kerjanya lugas: kaliper hidrolik menjepit dua kampas (<em>pads</em>) terhadap piringan cakram (<em>rotor</em>) yang berputar bersama roda.
+            </p>
+
+            <div class="formula-box">
+              <div>
+                <div class="label-voice">Rumus Dasar Torsi Rem Cakram</div>
+                <div class="formula-math">T = 2 &middot; &mu; &middot; F<sub>n</sub> &middot; r<sub>eff</sub></div>
+              </div>
+            </div>
+
+            <p>
+              Sebagai perancang mesin, kamu punya tiga tuas untuk memperbesar torsi pengereman, tetapi <strong>setiap tuas membawa kompromi (<em>trade-off</em>) teknik</strong>:
+            </p>
+            <ul style="padding-left: var(--space-lg); margin: 0; display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li><strong>Memperbesar gaya jepit (F<sub>n</sub>):</strong> Torsi langsung naik, tetapi beban mekanis pada kaliper, baut dudukan, aktuator, dan <em>bearing</em> roda ikut melonjak.</li>
+              <li><strong>Memperbesar diameter rotor (r<sub>eff</sub>):</strong> Torsi dan kapasitas serap panas meningkat, tetapi memakan ruang di dalam pelek (<em>packaging</em>) dan menambah massa tak terpegas (<em>unsprung mass</em>).</li>
+              <li><strong>Mengganti material kampas (&mu;):</strong> Memengaruhi daya cengkeram, keausan, batas suhu kerja, bunyi (<em>noise</em>), serta stabilitas saat panas ekstrem.</li>
+            </ul>
+
+            <div class="teacher-note">
+              <div class="teacher-note__head">Mengapa Cakram Mobil Berlubang Ventilasi?</div>
+              <p>
+                Pada rem cakram, <strong>panas adalah faktor pembatas utama</strong>. Desain rotor yang terbuka ke udara bebas—sering ditambah sirip pendingin di bagian dalam—membuat panas bisa dibuang cepat ke aliran udara.
+              </p>
+            </div>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Uji Rotor &amp; Flywheel</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                Buat rig mini menggunakan motor listrik dan <em>flywheel</em> (roda gila) yang dipasangi cakram tipis, kampas gesek sederhana, dan klem pengatur tekanan. Ukur waktu henti saat kamu mengubah gaya jepit klem dan radius posisi kampas. Hitung energi rotasi awal <em>flywheel</em> (&frac12;I&omega;&sup2;) lalu bandingkan dengan energi panas yang timbul di cakram!
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 3: REM TROMOL (DRUM BRAKE)                        -->
+      <!-- ========================================================= -->
+      <section id="langkah-3" class="reveal">
+        <div class="section-open section-open--yellow">
+          <span class="kicker kicker--yellow">Langkah 03 • Geometri Self-Energizing</span>
+          <h2 class="section-title">Rem Tromol: Tenaga Pedal Kecil, Tetapi Panas Terjebak di Dalam</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose-col">
+            <p>
+              Sebelum rem cakram mendominasi, rem tromol (<em>drum brake</em>) lebih dulu digunakan dan hingga kini masih bertahan di <strong>roda belakang mobil ekonomi serta trailer</strong> karena biaya produksinya lebih murah.
+            </p>
+            <p>
+              Di dalamnya, sebuah aktuator (silinder roda) mendorong dua sepatu rem melengkung ke arah luar agar menekan dinding dalam tromol yang berputar. Di sinilah terjadi fenomena mekanik yang cerdas bernama <strong>aksi <em>self-energizing</em> (penguatan sendiri)</strong>.
+            </p>
+
+            <div class="teacher-note">
+              <div class="teacher-note__head">Rahasia Geometri Sepatu Primer</div>
+              <p>
+                Ketika dinding tromol berputar melewati sepatu rem yang berporos di bawah, gaya gesek justru <strong>menarik sepatu itu semakin kuat menempel ke dinding tromol</strong>. Artinya, gaya pengereman berlipat ganda tanpa pengemudi harus menginjak pedal lebih dalam!
+              </p>
+            </div>
+
+            <p>
+              Lalu mengapa rem tromol jarang dipasang di roda depan mobil modern? Karena roda depan menanggung beban pengereman dan panas terbesar. Desain tromol yang <strong>tertutup rapat memerangkap panas jauh lebih buruk</strong> dibandingkan cakram terbuka, sehingga rem lebih cepat mengalami <em>brake fade</em> (kehilangan daya cengkeram akibat terlalu panas).
+            </p>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Uji Putaran Dua Arah</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                Rakit miniatur rem tromol dengan sepatu rem yang dapat diatur posisinya. Jalankan drum searah jarum jam, lalu balikkan arah putarannya, dan ukur gaya aktuator yang dibutuhkan untuk menghasilkan torsi henti yang sama. Perbedaan gaya tersebut membuktikan secara langsung mengapa <strong>geometri dudukan rem sama pentingnya dengan bahan kampas</strong>.
+              </div>
+            </details>
+          </div>
+
+          <!-- Lab 3 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Eksperimen Arah Putaran &amp; Self-Energizing</h3>
+              <span class="tag" id="drum-status-tag">Sepatu Kiri Menguat</span>
+            </div>
+
+            <div class="lab-stage">
+              <svg id="svg-drum" viewBox="0 0 420 270" aria-hidden="true">
+                <g transform="translate(210, 135)">
+                  <!-- Outer enclosed drum housing -->
+                  <circle r="112" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="4"/>
+                  <circle id="drum-inner-wall" r="98" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+
+                  <!-- Rotation indicator ring -->
+                  <g id="drum-spin-marks">
+                    <rect x="-4" y="-110" width="8" height="10" fill="var(--primary)"/>
+                    <rect x="100" y="-4" width="10" height="8" fill="var(--primary)"/>
+                    <rect x="-4" y="100" width="8" height="10" fill="var(--primary)"/>
+                    <rect x="-110" y="-4" width="10" height="8" fill="var(--primary)"/>
+                  </g>
+
+                  <!-- Top Actuator (Wheel Cylinder) -->
+                  <rect x="-26" y="-82" width="52" height="22" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <rect id="drum-piston-l" x="-34" y="-78" width="12" height="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <rect id="drum-piston-r" x="22" y="-78" width="12" height="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+
+                  <!-- Left Shoe (Anchored at bottom) -->
+                  <path id="drum-shoe-l" d="M -22,74 A 78,78 0 0,1 -28,-66 L -40,-60 A 64,64 0 0,0 -34,68 Z" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+                  <!-- Right Shoe -->
+                  <path id="drum-shoe-r" d="M 22,74 A 78,78 0 0,0 28,-66 L 40,-60 A 64,64 0 0,1 34,68 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+
+                  <!-- Bottom Anchor Pins -->
+                  <circle cx="-18" cy="72" r="8" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <circle cx="18" cy="72" r="8" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+
+                  <!-- Direction arrow -->
+                  <path id="drum-dir-arrow" d="M -28,-12 L 28,-12 M 18,-20 L 28,-12 L 18,-4" fill="none" stroke="var(--outline)" stroke-width="4" stroke-linecap="square"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Kontrol Arah Tromol">
+              <button type="button" class="btn is-active" id="btn-drum-cw" onclick="setDrumDir('cw')">Putar Searah Jarum Jam</button>
+              <button type="button" class="btn btn--secondary" id="btn-drum-ccw" onclick="setDrumDir('ccw')">Putar Berlawanan Arah</button>
+              <button type="button" class="btn btn--blue" id="btn-drum-act" onclick="toggleDrumApply()">Tekan Sepatu Rem</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="slider-drum-act">
+                  <span>Gaya Aktuator (F<sub>akt</sub>)</span>
+                  <span class="field-readout" id="val-drum-act">300 N</span>
+                </label>
+                <input type="range" id="slider-drum-act" min="100" max="600" step="25" value="300" oninput="updateDrumReadout()">
+              </div>
+            </div>
+
+            <div class="figure-row">
+              <div class="figure-item">
+                <div class="label-voice">Sepatu Primer (Leading)</div>
+                <div class="figure-val" id="fig-drum-lead">Kiri (1,85&times;)</div>
+                <div class="figure-cap">Tergigit putaran drum, gaya menguat sendiri</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Sepatu Sekunder (Trailing)</div>
+                <div class="figure-val" id="fig-drum-trail">Kanan (0,65&times;)</div>
+                <div class="figure-cap">Terdorong menjauh dari dinding drum</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Perangkap Panas</div>
+                <div class="figure-val" id="fig-drum-heat">Tinggi</div>
+                <div class="figure-cap">Rumah tertutup menahan sirkulasi udara</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 4: REM PITA (BAND BRAKE) & CAPSTAN                -->
+      <!-- ========================================================= -->
+      <section id="langkah-4" class="reveal">
+        <div class="section-open section-open--red">
+          <span class="kicker">Langkah 04 • Penguatan Eksponensial</span>
+          <h2 class="section-title">Rem Pita &amp; Persamaan Capstan: Mengubah Tarikan Kecil Menjadi Daya Tahan Raksasa</h2>
+        </div>
+
+        <div class="lesson-grid lesson-grid--reverse-weight">
+          <!-- Lab 4 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Eksperimen Persamaan Capstan</h3>
+              <span class="tag tag--blue" id="capstan-ratio-tag">Rasio: 3,51&times;</span>
+            </div>
+
+            <div class="lab-stage" style="flex-direction: column; gap: var(--space-md);">
+              <svg id="svg-band" viewBox="0 0 460 220" aria-hidden="true">
+                <!-- Left: Drum and wrapped band -->
+                <g transform="translate(115, 110)">
+                  <circle r="62" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                  <circle r="14" fill="var(--primary)"/>
+                  <!-- Dynamic wrap arc -->
+                  <path id="band-wrap-arc" d="" fill="none" stroke="var(--secondary)" stroke-width="10" stroke-linecap="butt"/>
+                  <path id="band-wrap-extra" d="" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="butt" opacity="0"/>
+                  <!-- Slack & Tight Anchor Tails -->
+                  <line x1="-62" y1="0" x2="-62" y2="85" stroke="var(--outline)" stroke-width="5"/>
+                  <line id="band-tight-line" x1="62" y1="0" x2="62" y2="85" stroke="var(--secondary)" stroke-width="7"/>
+                  <!-- Spring scale blocks -->
+                  <rect x="-82" y="75" width="40" height="24" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                  <rect x="42" y="75" width="40" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                </g>
+
+                <!-- Right: Exponential Capstan Plot -->
+                <g transform="translate(245, 25)">
+                  <!-- Axes -->
+                  <line x1="25" y1="150" x2="195" y2="150" stroke="var(--outline)" stroke-width="2"/>
+                  <line x1="25" y1="15" x2="25" y2="150" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Horizontal Gridlines -->
+                  <line x1="25" y1="115" x2="195" y2="115" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="25" y1="80" x2="195" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="25" y1="45" x2="195" y2="45" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <!-- Exponential curve path -->
+                  <path id="capstan-curve" d="" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+                  <!-- Current operating point square marker -->
+                  <rect id="capstan-point" x="80" y="90" width="12" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="30" y="12" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">RASIO e^(&mu;&theta;)</text>
+                  <text x="145" y="168" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">SUDUT (&theta;)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="slider-theta">
+                  <span>Sudut Lilitan (&theta;)</span>
+                  <span class="field-readout" id="val-theta">270&deg; (4,71 rad)</span>
+                </label>
+                <input type="range" id="slider-theta" min="90" max="540" step="15" value="270" oninput="updateBandLab()">
+              </div>
+
+              <div class="field">
+                <label for="slider-mu-band">
+                  <span>Koefisien Gesek (&mu;)</span>
+                  <span class="field-readout" id="val-mu-band">0,30</span>
+                </label>
+                <input type="range" id="slider-mu-band" min="0.15" max="0.50" step="0.05" value="0.30" oninput="updateBandLab()">
+              </div>
+
+              <div class="field">
+                <label for="slider-tslack">
+                  <span>Gaya Tarik Kendur (T<sub>slack</sub>)</span>
+                  <span class="field-readout" id="val-tslack">50 N</span>
+                </label>
+                <input type="range" id="slider-tslack" min="10" max="100" step="5" value="50" oninput="updateBandLab()">
+              </div>
+            </div>
+
+            <div class="figure-row">
+              <div class="figure-item">
+                <div class="label-voice">Tegangan Kencang (T<sub>tight</sub>)</div>
+                <div class="figure-val" id="fig-ttight">205 N</div>
+                <div class="figure-cap">Hasil penguatan gesek lilitan</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Faktor Penguatan</div>
+                <div class="figure-val" id="fig-band-gain">4,11&times;</div>
+                <div class="figure-cap">Rasio T<sub>tight</sub> / T<sub>slack</sub> = e<sup>&mu;&theta;</sup></div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Torsi Drum (r = 0,15 m)</div>
+                <div class="figure-val" id="fig-band-torque">23,3 N&middot;m</div>
+                <div class="figure-cap">T = (T<sub>tight</sub> &minus; T<sub>slack</sub>) &middot; r</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-col">
+            <p>
+              Ada mekanisme yang jauh lebih sederhana tetapi memperlihatkan amplifikasi gesek secara dramatis: <strong>rem pita (<em>band brake</em>)</strong>. Pita gesek fleksibel dililitkan mengelilingi drum yang berputar.
+            </p>
+            <p>
+              Ketika salah satu ujung pita ditarik, gesekan di sepanjang permukaan lilitan menciptakan perbedaan tegangan antara sisi kencang (<em>T<sub>tight</sub></em>) dan sisi kendur (<em>T<sub>slack</sub></em>). Hubungan keduanya tunduk pada <strong>Persamaan Capstan</strong>:
+            </p>
+
+            <div class="formula-box">
+              <div>
+                <div class="label-voice">Persamaan Capstan</div>
+                <div class="formula-math"><span class="frac"><span>T<sub>tight</sub></span><span>T<sub>slack</sub></span></span> = e<sup>&mu; &middot; &theta;</sup></div>
+              </div>
+            </div>
+
+            <p>
+              Perhatikan pangkat eksponensialnya! Karena sudut lilitan (&theta; dalam radian) dan koefisien gesek (&mu;) berada di eksponen, <strong>gaya input kecil pada sisi kendur sanggup menghasilkan gaya tahan jauh lebih besar</strong> asalkan pita melilit drum cukup jauh. Itulah sebabnya rem pita dipakai pada <em>hoist winch</em> (katrol beban berat) dan kopling transmisi otomatis.
+            </p>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Drum &amp; Dua Neraca Pegas</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                Buat rem pita sederhana dengan drum logam dan sabuk gesek, lalu pasang neraca pegas (<em>spring scale</em>) di kedua ujung sabuk. Ubah sudut lilitan (misal 180&deg;, 270&deg;, 360&deg;) dan catat pembacaan kedua neraca. Bandingkan kurva pengukuranmu dengan persamaan eksponensial Capstan!
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 5: REM ARUS EDDY (EDDY CURRENT)                   -->
+      <!-- ========================================================= -->
+      <section id="langkah-5" class="reveal">
+        <div class="section-open section-open--blue">
+          <span class="kicker kicker--blue">Langkah 05 • Pengereman Tanpa Sentuhan</span>
+          <h2 class="section-title">Rem Arus Eddy: Memperlambat Roller Coaster Tanpa Satu Kampas Pun</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose-col">
+            <p>
+              Semua rem sebelumnya mengandalkan kontak fisik—yang berarti pasti ada <strong>gesekan dan keausan kampas</strong>. Bagaimana cara memperlambat benda berputar tanpa menyentuhnya sama sekali?
+            </p>
+            <p>
+              Jawabannya adalah <strong>rem arus eddy (<em>eddy current brake</em>)</strong>. Ketika konduktor non-magnetik seperti <strong>tembaga atau aluminium</strong> bergerak memotong medan magnet (atau sebaliknya), <strong>Hukum Induksi Faraday</strong> memicu arus listrik melingkar di dalam logam tersebut.
+            </p>
+
+            <div class="teacher-note">
+              <div class="teacher-note__head">Hukum Lenz: Medan Lawan yang Menahan Gerak</div>
+              <p>
+                Berdasarkan <strong>Hukum Lenz</strong>, arus pusar (<em>eddy current</em>) itu otomatis menghasilkan medan magnet baru yang <strong>arahnya melawan gerak penyebabnya</strong>. Hasilnya adalah gaya pengereman yang super halus dengan <strong>nol sentuhan fisik dan nol keausan mekanis</strong>—itulah alasan kereta <em>roller coaster</em> menggunakan sirip tembaga yang meluncur di antara deretan magnet permanen!
+              </p>
+            </div>
+
+            <p>
+              Namun, efektivitas arus eddy sangat sensitif terhadap <strong>jarak celah udara (<em>air gap</em>)</strong> antara magnet dan pelat konduktor. Jika celah udara diperlebar sedikit saja, gaya pengeremannya jatuh secara drastis.
+            </p>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Pipa Tembaga vs Cakram Berputar</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                <strong>Proyek 1:</strong> Jatuhkan magnet neodymium kuat ke dalam pipa tembaga dan pipa PVC dengan panjang sama—lihat betapa lambatnya magnet jatuh di dalam tembaga.<br>
+                <strong>Proyek 2:</strong> Pasang cakram aluminium pada poros motor, putar hingga kecepatan tertentu, matikan motor, dan ukur waktu henti pada beberapa jarak celah magnet yang berbeda. Plot grafik perlambatan terhadap jarak celah udara!
+              </div>
+            </details>
+          </div>
+
+          <!-- Lab 5 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Eksperimen Pipa Tembaga &amp; Celah Udara</h3>
+              <span class="tag tag--black" id="eddy-gap-tag">Celah: 3 mm (Kuat)</span>
+            </div>
+
+            <!-- Part A: Copper vs PVC Tube Drop -->
+            <div style="border-bottom: var(--border-thick); padding-bottom: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-sm);">
+                <span class="label-voice">Uji A: Jatuh Bebas Magnet Neodymium</span>
+                <button type="button" class="btn btn--blue" onclick="dropMagnets()">Jatuhkan Magnet Sekarang</button>
+              </div>
+
+              <div class="lab-stage" style="min-height: 200px;">
+                <svg id="svg-eddy-drop" viewBox="0 0 420 190" aria-hidden="true">
+                  <!-- PVC Pipe -->
+                  <rect x="65" y="25" width="38" height="145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+                  <text x="84" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">PIPA PVC</text>
+                  <rect id="mag-pvc" x="72" y="32" width="24" height="16" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <text id="time-pvc" x="115" y="102" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)">0,00 s</text>
+
+                  <!-- Copper Pipe -->
+                  <rect x="245" y="25" width="38" height="145" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+                  <text x="264" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">PIPA TEMBAGA</text>
+                  <!-- Induced eddy loop visual -->
+                  <ellipse id="eddy-ring" cx="264" cy="40" rx="24" ry="7" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="5 3" opacity="0"/>
+                  <rect id="mag-copper" x="252" y="32" width="24" height="16" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <text id="time-copper" x="295" y="102" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">0,00 s</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Part B: Air Gap Sensitivity -->
+            <div>
+              <div class="field">
+                <label for="slider-airgap">
+                  <span>Uji B: Jarak Celah Udara Magnet ke Cakram Aluminium</span>
+                  <span class="field-readout" id="val-airgap">3 mm</span>
+                </label>
+                <input type="range" id="slider-airgap" min="1" max="15" step="1" value="3" oninput="updateEddyGap()">
+              </div>
+
+              <div style="margin-top: var(--space-sm);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                  <span class="label-voice">Kekuatan Gaya Rem Arus Eddy Relatif</span>
+                  <span class="field-readout" id="val-eddy-force">69%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="bar-eddy-force" style="width: 69%;"></div>
+                </div>
+              </div>
+
+              <div class="figure-row" style="margin-top: var(--space-md);">
+                <div class="figure-item">
+                  <div class="label-voice">Waktu Berhenti Cakram</div>
+                  <div class="figure-val" id="fig-eddy-time">2,4 dtk</div>
+                  <div class="figure-cap">Dari 1500 RPM hingga berhenti</div>
+                </div>
+                <div class="figure-item">
+                  <div class="label-voice">Keausan Kampas</div>
+                  <div class="figure-val">0,0 mm</div>
+                  <div class="figure-cap">Nol kontak mekanis</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 6: REM FRIKSI ELEKTROMAGNETIK (FAIL-SAFE)         -->
+      <!-- ========================================================= -->
+      <section id="langkah-6" class="reveal">
+        <div class="section-open section-open--black">
+          <span class="kicker">Langkah 06 • Keamanan Fail-Safe</span>
+          <h2 class="section-title">Rem Elektromagnetik: Mengunci Otomatis Saat Listrik Padam</h2>
+        </div>
+
+        <div class="lesson-grid lesson-grid--reverse-weight">
+          <!-- Lab 6 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Simulator Siklus Daya &amp; Kegagalan Lift</h3>
+              <span class="tag tag--blue" id="em-status-tag">DAYA ON: POROS BEBAS</span>
+            </div>
+
+            <div class="lab-stage">
+              <svg id="svg-em" viewBox="0 0 460 220" aria-hidden="true">
+                <!-- Shaft passing through -->
+                <rect x="30" y="96" width="400" height="28" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                <g id="em-shaft-stripes">
+                  <line x1="60" y1="96" x2="72" y2="124" stroke="var(--outline)" stroke-width="3"/>
+                  <line x1="100" y1="96" x2="112" y2="124" stroke="var(--outline)" stroke-width="3"/>
+                  <line x1="350" y1="96" x2="362" y2="124" stroke="var(--outline)" stroke-width="3"/>
+                  <line x1="390" y1="96" x2="402" y2="124" stroke="var(--outline)" stroke-width="3"/>
+                </g>
+
+                <!-- Friction Rotor Disc attached to shaft -->
+                <rect x="260" y="42" width="16" height="136" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+
+                <!-- Electromagnet Stator Housing (left) -->
+                <rect x="130" y="34" width="76" height="152" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+                <!-- Copper Coil inside housing -->
+                <rect id="em-coil-top" x="150" y="48" width="44" height="36" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+                <rect id="em-coil-bot" x="150" y="136" width="44" height="36" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+
+                <!-- Compression Springs -->
+                <path id="em-springs" d="M 140,66 L 218,66 M 140,154 L 218,154" stroke="var(--primary-container)" stroke-width="6" stroke-dasharray="6 4"/>
+
+                <!-- Movable Armature Plate + Friction Pad -->
+                <g id="em-armature" transform="translate(0, 0)">
+                  <rect x="218" y="42" width="18" height="136" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+                  <rect x="236" y="46" width="10" height="128" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                </g>
+
+                <!-- Fixed Backplate -->
+                <rect x="288" y="42" width="18" height="136" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--blue is-active" id="btn-em-on" onclick="setEmPower(true)">Nyalakan Listrik (Energize)</button>
+              <button type="button" class="btn" id="btn-em-off" onclick="setEmPower(false)">Putus Listrik (Simulasi Padam!)</button>
+            </div>
+
+            <div class="figure-row">
+              <div class="figure-item">
+                <div class="label-voice">Status Kumparan</div>
+                <div class="figure-val" id="fig-em-coil">Aktif (24V DC)</div>
+                <div class="figure-cap" id="fig-em-coil-cap">Magnet menarik pelat melawan pegas</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Posisi Pegas</div>
+                <div class="figure-val" id="fig-em-spring">Tertekan</div>
+                <div class="figure-cap" id="fig-em-spring-cap">Celah terbuka, cakram bebas</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Torsi Penahan</div>
+                <div class="figure-val" id="fig-em-hold">0 N&middot;m</div>
+                <div class="figure-cap">Kapasitas maksimum saat terkunci: 180 N&middot;m</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prose-col">
+            <p>
+              Bagaimana jika mesin butuh rem yang bisa dikendalikan secara elektrik, tetapi <strong>wajib tetap mengunci poros meskipun aliran listrik tiba-tiba terputus</strong>?
+            </p>
+            <p>
+              Inilah peran <strong>rem friksi elektromagnetik (<em>power-off / fail-safe brake</em>)</strong>. Cara kerjanya justru berkebalikan dengan dugaan banyak pemula:
+            </p>
+            <ul style="padding-left: var(--space-lg); margin: 0; display: flex; flex-direction: column; gap: var(--space-sm);">
+              <li><strong>Saat listrik menyala:</strong> Kumparan elektromagnet menarik pelat jangkar melawan tekanan pegas, sehingga permukaan gesek <strong>terlepas</strong> dan poros bebas berputar.</li>
+              <li><strong>Saat listrik padam:</strong> Tanpa daya apa pun, pegas mekanis langsung mendorong dan menjepit pelat gesek secara otomatis sehingga poros <strong>terkunci aman</strong>.</li>
+            </ul>
+
+            <div class="teacher-note">
+              <div class="teacher-note__head">Mengapa Lift &amp; Lengan Robot Wajib Memakainya?</div>
+              <p>
+                Bayangkan sebuah lift gedung atau lengan robot industri membawa beban berat di udara. Jika terjadi pemadaman listrik, kita tidak boleh membiarkan kabin lift atau lengan robot jatuh bebas! Rem pegas-aktif memastikan sistem selalu berhenti pada kondisi paling aman (<em>fail-safe</em>).
+              </p>
+            </div>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Uji Torsi Tahan Tanpa Listrik</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                Buat modul mini dengan poros motor, cakram gesek, mekanisme pegas penjepit, dan aktuator solenoid/elektromagnet. Rancang agar listrik membuka jepitan dan matinya listrik mengunci cakram. Lalu ukur torsi maksimum yang mampu ditahan poros saat catu daya dilepas sepenuhnya.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 7: PENGEREMAN REGENERATIF                         -->
+      <!-- ========================================================= -->
+      <section id="langkah-7" class="reveal">
+        <div class="section-open section-open--blue">
+          <span class="kicker kicker--blue">Langkah 07 • Pemulihan Energi</span>
+          <h2 class="section-title">Pengereman Regeneratif: Memanen Energi Gerak Kembali ke Baterai</h2>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="prose-col">
+            <p>
+              Semua rem yang kita bahas sejauh ini membuang energi kinetik menjadi panas atau sekadar menahan gerak. Namun pada kendaraan listrik (EV) dan hibrida, insinyur bertanya: <em>“Mengapa energi berharga ini tidak kita simpan kembali?”</em>
+            </p>
+            <p>
+              Pada <strong>pengereman regeneratif</strong>, motor listrik yang biasanya memutar roda dijalankan secara <strong>terbalik sebagai generator</strong>. Momentum kendaraan memutar rotor motor, lalu <em>controller</em> mengatur beban listriknya untuk melawan putaran dan mengalirkan listrik kembali ke paket baterai.
+            </p>
+
+            <div class="teacher-note">
+              <div class="teacher-note__head">Mengapa Mobil Listrik Masih Wajib Punya Rem Cakram?</div>
+              <p>
+                Pengereman regeneratif punya tiga batasan nyata: (1) baterai tidak dapat menerima arus pengisian tanpa batas (terutama saat hampir penuh), (2) torsi regeneratif berubah tergantung kondisi operasi, dan (3) efektivitasnya turun drastis pada <strong>kecepatan sangat rendah</strong>. Karena itu, EV tetap memakai rem friksi konvensional, dan transisi (<em>brake blending</em>) antara keduanya harus terasa mulus agar pengemudi merasa aman.
+              </p>
+            </div>
+
+            <details class="diy-box">
+              <summary>
+                <span>Proyek Praktik Bengkel: Flywheel Motor-Generator</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <div class="diy-content">
+                Percepat sebuah <em>flywheel</em> memakai motor DC, lalu alihkan mode motor menjadi generator yang terhubung ke beban resistor/pengisi daya. Ukur tegangan dan arus selama perlambatan untuk menghitung energi listrik yang berhasil dipulihkan, lalu bandingkan dengan energi kinetik awal <em>flywheel</em> (&frac12;I&omega;&sup2;). Selisihnya adalah total rugi-rugi sistem!
+              </div>
+            </details>
+          </div>
+
+          <!-- Lab 7 -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h3 class="subhead">Simulator Brake Blending &amp; Pemulihan Energi</h3>
+              <span class="tag tag--blue" id="regen-mode-tag">Regen Dominan</span>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <label for="slider-ev-speed">
+                  <span>Kecepatan Kendaraan</span>
+                  <span class="field-readout" id="val-ev-speed">70 km/jam</span>
+                </label>
+                <input type="range" id="slider-ev-speed" min="5" max="120" step="5" value="70" oninput="updateRegenLab()">
+              </div>
+
+              <div class="field">
+                <label for="slider-ev-soc">
+                  <span>Isi Baterai (SoC)</span>
+                  <span class="field-readout" id="val-ev-soc">60%</span>
+                </label>
+                <input type="range" id="slider-ev-soc" min="20" max="100" step="5" value="60" oninput="updateRegenLab()">
+              </div>
+
+              <div class="field">
+                <label for="slider-ev-brake">
+                  <span>Kekuatan Injak Rem</span>
+                  <span class="field-readout" id="val-ev-brake">45%</span>
+                </label>
+                <input type="range" id="slider-ev-brake" min="15" max="100" step="5" value="45" oninput="updateRegenLab()">
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <span class="label-voice">Pembagian Aliran Energi Pengereman</span>
+                <span class="field-readout" id="val-regen-split">68% Baterai / 17% Panas</span>
+              </div>
+              <div class="stacked-bar" aria-label="Proporsi aliran energi pengereman">
+                <div class="stacked-seg" id="seg-regen" style="width: 68%; background: var(--data-2);" title="Dipulihkan ke Baterai"></div>
+                <div class="stacked-seg" id="seg-fric" style="width: 17%; background: var(--data-1);" title="Dibuang ke Rem Friksi (Panas)"></div>
+                <div class="stacked-seg" id="seg-loss" style="width: 15%; background: var(--data-context);" title="Rugi-rugi Konversi"></div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-sm); font-size: 0.85rem;">
+                <span><strong style="color: var(--tertiary);">&#9632;</strong> Dipulihkan ke Baterai</span>
+                <span><strong style="color: var(--error);">&#9632;</strong> Rem Cakram (Panas)</span>
+                <span><strong style="color: var(--on-surface-variant);">&#9632;</strong> Rugi-rugi Sistem (15%)</span>
+              </div>
+            </div>
+
+            <div class="teacher-note" id="regen-explain-box">
+              <div class="teacher-note__head">Analisis Sistem Kendali EV</div>
+              <p id="regen-explain-text">Pada kecepatan menengah dan baterai belum penuh, motor generator menyerap sebagian besar energi perlambatan dan mengisi ulang baterai.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ========================================================= -->
+      <!-- LANGKAH 8: SINTESIS INSINYUR, KONSULTAN & KUIS            -->
+      <!-- ========================================================= -->
+      <section id="langkah-8" class="reveal">
+        <div class="section-open section-open--yellow">
+          <span class="kicker kicker--yellow">Langkah 08 • Sintesis Insinyur</span>
+          <h2 class="section-title">Mulailah dari Mesinnya, Bukan dari Remnya</h2>
+        </div>
+
+        <p style="margin-bottom: var(--space-lg);">
+          Setiap mekanisme di atas hanyalah strategi berbeda untuk mengubah energi kinetik menjadi panas dan/atau listrik. Saat merancang mesin baru, selalu hitung terlebih dahulu: <strong>torsi yang dibutuhkan, total energi kinetik, waktu henti, dan siklus kerja (<em>duty cycle</em>)</strong>—lalu timbang panas, keausan, ruang (<em>packaging</em>), mode kegagalan, dan biaya.
+        </p>
+
+        <!-- Matriks Perbandingan -->
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">1. Matriks Perbandingan 6 Mekanisme Pengereman</h3>
+        <div class="table-wrap" style="margin-bottom: var(--space-2xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>Mekanisme</th>
+                <th>Prinsip Kerja</th>
+                <th>Keunggulan Utama</th>
+                <th>Batasan / Trade-Off</th>
+                <th>Aplikasi Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rem Cakram</strong></td>
+                <td>Kaliper menjepit rotor terbuka</td>
+                <td>Pembuangan panas baik, respons terprediksi</td>
+                <td>Panas membatasi performa; diameter menambah massa &amp; ruang</td>
+                <td>Mobil penumpang, motor, sepeda, mesin industri</td>
+              </tr>
+              <tr>
+                <td><strong>Rem Tromol</strong></td>
+                <td>Sepatu menekan dinding dalam drum</td>
+                <td>Murah &amp; efek <em>self-energizing</em> hemat tenaga pedal</td>
+                <td>Desain tertutup memerangkap panas (rentan <em>fade</em>)</td>
+                <td>Roda belakang mobil ekonomi, trailer</td>
+              </tr>
+              <tr>
+                <td><strong>Rem Pita</strong></td>
+                <td>Sabuk melilit drum (Persamaan Capstan)</td>
+                <td>Amplifikasi torsi eksponensial dengan tarikan kecil</td>
+                <td>Keausan pita tidak merata &amp; rentan panas pada lilitan penuh</td>
+                <td><em>Hoist winch</em>, transmisi otomatis</td>
+              </tr>
+              <tr>
+                <td><strong>Rem Arus Eddy</strong></td>
+                <td>Induksi Faraday &amp; Hukum Lenz non-kontak</td>
+                <td>Nol sentuhan fisik, nol keausan kampas, sangat halus</td>
+                <td>Sangat sensitif celah udara; tidak bisa menahan posisi diam (0 RPM)</td>
+                <td><em>Roller coaster</em>, kereta cepat, dinamometer</td>
+              </tr>
+              <tr>
+                <td><strong>Friksi Elektromagnetik</strong></td>
+                <td>Pegas mengunci, kumparan listrik melepas</td>
+                <td><em>Fail-safe</em> otomatis mengunci saat listrik padam</td>
+                <td>Tetap mengalami keausan gesek saat pengereman darurat</td>
+                <td>Lift gedung, mesin perkakas, sumbu robot</td>
+              </tr>
+              <tr>
+                <td><strong>Regeneratif</strong></td>
+                <td>Motor penggerak bekerja balik jadi generator</td>
+                <td>Memulihkan energi kinetik kembali ke baterai</td>
+                <td>Lemah di kecepatan sangat rendah &amp; terbatas kapasitas baterai</td>
+                <td>Kendaraan listrik (EV) &amp; hibrida</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Konsultan Pemilihan Rem -->
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">2. Konsultan Arsitektur Rem: Pilih Skenario Mesinmu</h3>
+        <div class="block" style="margin-bottom: var(--space-2xl);">
+          <div class="label-voice" style="margin-bottom: var(--space-sm);">Pilih Kebutuhan Aplikasi Nyata:</div>
+          <div class="btn-row" style="margin-bottom: var(--space-lg);">
+            <button type="button" class="btn is-active" id="rec-car" onclick="selectScenario('car')">Mobil Penumpang (Roda Depan)</button>
+            <button type="button" class="btn btn--secondary" id="rec-coaster" onclick="selectScenario('coaster')">Roller Coaster</button>
+            <button type="button" class="btn btn--secondary" id="rec-elevator" onclick="selectScenario('elevator')">Lift &amp; Sumbu Robot</button>
+            <button type="button" class="btn btn--secondary" id="rec-winch" onclick="selectScenario('winch')">Hoist Winch / Derek</button>
+            <button type="button" class="btn btn--secondary" id="rec-ev" onclick="selectScenario('ev')">Mobil Listrik (EV)</button>
+            <button type="button" class="btn btn--secondary" id="rec-trailer" onclick="selectScenario('trailer')">Trailer / Roda Belakang</button>
+          </div>
+
+          <div class="lesson-grid">
+            <div class="block block--yellow">
+              <div class="label-voice">Rekomendasi Arsitektur</div>
+              <h4 class="section-title" id="rec-title" style="font-size: var(--headline-size); margin-bottom: var(--space-sm);">Rem Cakram Berventilasi</h4>
+              <p id="rec-reason" style="font-size: 1rem;">
+                Roda depan menanggung beban pengereman dan energi panas tertinggi. Rotor terbuka dengan saluran ventilasi memastikan panas dari pengulangan pengereman tinggi dapat terbuang ke udara dengan stabil dan terprediksi.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="figure-item">
+                <div class="label-voice">Parameter Kritis Desain</div>
+                <div class="figure-val" id="rec-param" style="font-size: 1.35rem;">Kapasitas Termal &amp; r<sub>eff</sub></div>
+                <div class="figure-cap" id="rec-param-cap">Pastikan pelek cukup menampung diameter cakram dan kaliper</div>
+              </div>
+              <div class="figure-item">
+                <div class="label-voice">Pendamping / Cadangan Wajib</div>
+                <div class="figure-val" id="rec-backup" style="font-size: 1.35rem;">Rem Parkir Mekanis</div>
+                <div class="figure-cap" id="rec-backup-cap">Untuk menahan kendaraan tetap diam saat mesin mati</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kuis Pemahaman Guru -->
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">3. Cek Pemahaman Bersama Guru (4 Pertanyaan Cepat)</h3>
+        <div class="card-grid" id="quiz-container">
+          <!-- Question 1 -->
+          <div class="quiz-item">
+            <div class="label-voice">Soal 01 • Energi Kinetik</div>
+            <p style="font-weight: 600; margin-top: var(--space-xs);">Jika kecepatan kendaraan naik dari 40 km/jam menjadi 80 km/jam, berapa kali lipat energi panas yang harus diserap rem?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(1, false, this)">A. 2 kali lipat</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(1, true, this)">B. 4 kali lipat</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(1, false, this)">C. 8 kali lipat</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-1" hidden></div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-item">
+            <div class="label-voice">Soal 02 • Rem Tromol vs Cakram</div>
+            <p style="font-weight: 600; margin-top: var(--space-xs);">Mengapa rem tromol jarang digunakan di roda depan mobil modern meskipun memiliki efek <em>self-energizing</em>?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(2, false, this)">A. Biaya produksinya paling mahal</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(2, true, this)">B. Desain tertutupnya memerangkap panas</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(2, false, this)">C. Tidak bisa berputar ke dua arah</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-2" hidden></div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-item">
+            <div class="label-voice">Soal 03 • Rem Arus Eddy</div>
+            <p style="font-weight: 600; margin-top: var(--space-xs);">Material apa yang tepat digunakan untuk sirip atau cakram pada rem arus eddy?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(3, true, this)">A. Konduktor non-magnetik (tembaga/aluminium)</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(3, false, this)">B. Isolator plastik PVC</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(3, false, this)">C. Kampas organik berbahan resin</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-3" hidden></div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-item">
+            <div class="label-voice">Soal 04 • Keamanan Lift</div>
+            <p style="font-weight: 600; margin-top: var(--space-xs);">Pada rem elektromagnetik <em>fail-safe</em> di lift, apa yang mengunci poros saat terjadi pemadaman listrik?</p>
+            <div class="quiz-options">
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(4, false, this)">A. Kumparan elektromagnet menarik pelat</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(4, true, this)">B. Pegas mekanis langsung menekan pelat gesek</button>
+              <button type="button" class="btn btn--secondary quiz-opt" onclick="answerQuiz(4, false, this)">C. Generator baterai darurat</button>
+            </div>
+            <div class="quiz-feedback" id="qfb-4" hidden></div>
+          </div>
+        </div>
+
+        <div class="block block--yellow" style="margin-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <div class="label-voice">Skor Cek Pemahaman</div>
+            <div class="subhead" id="quiz-score-text">0 dari 4 soal terjawab benar</div>
+          </div>
+          <button type="button" class="btn btn--secondary" onclick="resetQuiz()">Ulangi Kuis</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer style="border-top: var(--rule-heavy); padding-top: var(--space-lg); padding-bottom: var(--space-xl); color: var(--on-surface-variant); font-size: 0.9rem;">
+      <p>
+        <strong>Sumber Materi:</strong> Diadaptasi secara pedagogis dari transkrip video teknik mesin <em>“Braking Systems EVERY Mechanical Engineer Should Know”</em> oleh kanal YouTube Engineering Gone Wild. Disusun menjadi modul pembelajaran interaktif berbahasa Indonesia.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // =====================================================
+    // UTILITAS FORMAT ANGKA INDONESIA
+    // =====================================================
+    function fmtId(num, decimals) {
+      if (decimals === undefined) decimals = 1;
+      return num.toFixed(decimals).replace('.', ',');
+    }
+
+    // =====================================================
+    // LAB 1: ENERGI KINETIK (TRANSLASI & ROTASI)
+    // =====================================================
+    var energyMode = 'trans';
+
+    function setEnergyMode(mode) {
+      energyMode = mode;
+      var btnT = document.getElementById('btn-mode-trans');
+      var btnR = document.getElementById('btn-mode-rot');
+      var sMass = document.getElementById('slider-mass');
+      var sSpeed = document.getElementById('slider-speed');
+      var lMass = document.getElementById('lbl-mass');
+      var lSpeed = document.getElementById('lbl-speed');
+
+      if (!btnT || !btnR || !sMass || !sSpeed || !lMass || !lSpeed) return;
+
+      if (mode === 'trans') {
+        btnT.classList.add('is-active');
+        btnT.classList.remove('btn--secondary');
+        btnR.classList.remove('is-active');
+        btnR.classList.add('btn--secondary');
+
+        lMass.textContent = `Massa Kendaraan (m)`;
+        sMass.min = `200`; sMass.max = `2500`; sMass.step = `50`; sMass.value = `1200`;
+
+        lSpeed.textContent = `Kecepatan (v)`;
+        sSpeed.min = `20`; sSpeed.max = `160`; sSpeed.step = `5`; sSpeed.value = `60`;
+      } else {
+        btnR.classList.add('is-active');
+        btnR.classList.remove('btn--secondary');
+        btnT.classList.remove('is-active');
+        btnT.classList.add('btn--secondary');
+
+        lMass.textContent = `Momen Inersia (I)`;
+        sMass.min = `1`; sMass.max = `20`; sMass.step = `1`; sMass.value = `6`;
+
+        lSpeed.textContent = `Kecepatan Sudut (ω)`;
+        sSpeed.min = `20`; sSpeed.max = `200`; sSpeed.step = `10`; sSpeed.value = `100`;
+      }
+      updateLab1();
+    }
+
+    function updateLab1() {
+      var sMass = document.getElementById('slider-mass');
+      var sSpeed = document.getElementById('slider-speed');
+      if (!sMass || !sSpeed) return;
+
+      var param1 = parseFloat(sMass.value);
+      var param2 = parseFloat(sSpeed.value);
+      var ek1 = 0;
+
+      var valMass = document.getElementById('val-mass');
+      var valSpeed = document.getElementById('val-speed');
+      var lbl1v = document.getElementById('lbl-bar-1v');
+      var lbl2v = document.getElementById('lbl-bar-2v');
+
+      if (energyMode === 'trans') {
+        var vMs = param2 / 3.6;
+        ek1 = 0.5 * param1 * vMs * vMs / 1000; // kJ
+        if (valMass) valMass.textContent = param1 + ` kg`;
+        if (valSpeed) valSpeed.textContent = param2 + ` km/jam`;
+        if (lbl1v) lbl1v.textContent = `Kecepatan 1× (` + param2 + ` km/jam)`;
+        if (lbl2v) lbl2v.textContent = `Jika Kecepatan 2× (` + (param2 * 2) + ` km/jam)`;
+      } else {
+        ek1 = 0.5 * param1 * param2 * param2 / 1000; // kJ
+        if (valMass) valMass.textContent = param1 + ` kg·m²`;
+        if (valSpeed) valSpeed.textContent = param2 + ` rad/s`;
+        if (lbl1v) lbl1v.textContent = `Putaran 1× (` + param2 + ` rad/s)`;
+        if (lbl2v) lbl2v.textContent = `Jika Putaran 2× (` + (param2 * 2) + ` rad/s)`;
+      }
+
+      var ek2 = ek1 * 4;
+      // Scale bar widths dynamically while preserving exact 1:4 visual ratio
+      var maxRefEk = energyMode === 'trans' ? 3500 : 1600;
+      var w2 = Math.min(100, Math.max(8, (ek2 / maxRefEk) * 100));
+      var w1 = w2 / 4;
+      var bar1 = document.getElementById('bar-1v');
+      var bar2 = document.getElementById('bar-2v');
+      if (bar1) bar1.style.width = w1.toFixed(1) + `%`;
+      if (bar2) bar2.style.width = w2.toFixed(1) + `%`;
+
+      // Specific heat cast iron ~0.45 kJ/(kg·K), 8 kg rotor => 3.6 kJ/K
+      var dT1 = ek1 / 3.6;
+      var dT2 = ek2 / 3.6;
+
+      var v1 = document.getElementById('val-ek-1v');
+      var v2 = document.getElementById('val-ek-2v');
+      var fEk = document.getElementById('fig-ek');
+      var fT1 = document.getElementById('fig-temp');
+      var fT2 = document.getElementById('fig-temp-2x');
+      var status = document.getElementById('lab1-status');
+
+      if (v1) v1.textContent = fmtId(ek1, 1) + ` kJ`;
+      if (v2) v2.textContent = fmtId(ek2, 1) + ` kJ (4× Lipat!)`;
+      if (fEk) fEk.textContent = Math.round(ek1) + ` kJ`;
+      if (fT1) fT1.textContent = `+` + Math.round(dT1) + ` °C`;
+      if (fT2) fT2.textContent = `+` + Math.round(dT2) + ` °C`;
+
+      if (status) {
+        if (dT2 > 450) {
+          status.textContent = `Bahaya Overload Termal!`;
+          status.className = `tag tag--black`;
+        } else if (dT2 > 220) {
+          status.textContent = `Beban Panas Tinggi`;
+          status.className = `tag`;
+        } else {
+          status.textContent = `Beban Termal Aman`;
+          status.className = `tag tag--blue`;
+        }
+      }
+    }
+
+    // =====================================================
+    // LAB 2: REM CAKRAM (DISC BRAKE)
+    // =====================================================
+    var discState = {
+      omega: 120,
+      angle: 0,
+      braking: false,
+      heatKJ: 0,
+      inertia: 1.2,
+      fn: 3500,
+      reff: 0.12,
+      mu: 0.42
+    };
+
+    function updateDiscParams() {
+      var fnEl = document.getElementById('slider-fn');
+      var rEl = document.getElementById('slider-reff');
+      var padEl = document.getElementById('select-pad');
+      if (!fnEl || !rEl || !padEl) return;
+
+      discState.fn = parseFloat(fnEl.value);
+      discState.reff = parseFloat(rEl.value);
+      discState.mu = parseFloat(padEl.value);
+
+      var valFn = document.getElementById('val-fn');
+      var valReff = document.getElementById('val-reff');
+      if (valFn) valFn.textContent = discState.fn + ` N`;
+      if (valReff) valReff.textContent = fmtId(discState.reff, 2) + ` m`;
+
+      var torque = 2 * discState.mu * discState.fn * discState.reff;
+      var figT = document.getElementById('fig-disc-torque');
+      if (figT) figT.textContent = Math.round(torque) + ` N·m`;
+
+      var alpha = torque / discState.inertia;
+      var estTime = alpha > 0 ? (120 / alpha) : 0;
+      var figTime = document.getElementById('fig-disc-time');
+      if (figTime) figTime.textContent = `Estimasi henti: ` + fmtId(estTime, 2) + ` detik`;
+
+      var tradeoff = document.getElementById('fig-disc-tradeoff');
+      if (tradeoff) {
+        if (discState.fn >= 6000) {
+          tradeoff.textContent = `Beban bearing & kaliper: TINGGI`;
+        } else if (discState.reff >= 0.16) {
+          tradeoff.textContent = `Massa & ruang pelek: BESAR`;
+        } else {
+          tradeoff.textContent = `Kompromi struktur: Seimbang`;
+        }
+      }
+
+      // Scale visual rotor diameter slightly with reff
+      var scale = 0.85 + (discState.reff - 0.08) * 2.2;
+      var outer = document.getElementById('disc-outer-ring');
+      if (outer) outer.setAttribute('r', (82 * scale).toFixed(1));
+    }
+
+    function toggleDiscBrake() {
+      discState.braking = !discState.braking;
+      var btn = document.getElementById('btn-disc-brake');
+      var padL = document.getElementById('pad-left');
+      var padR = document.getElementById('pad-right');
+      var arrL = document.getElementById('fn-arrow-l');
+      var arrR = document.getElementById('fn-arrow-r');
+      var tag = document.getElementById('disc-state-tag');
+
+      if (discState.braking) {
+        if (btn) { btn.textContent = `Lepas Pedal Rem`; btn.classList.add('is-active'); }
+        if (padL) padL.setAttribute('x', '-26');
+        if (padR) padR.setAttribute('x', '8');
+        if (arrL) arrL.setAttribute('opacity', '1');
+        if (arrR) arrR.setAttribute('opacity', '1');
+        if (tag) { tag.textContent = `Mengerem Aktif`; tag.className = `tag`; }
+      } else {
+        if (btn) { btn.textContent = `Tekan Pedal Rem`; btn.classList.remove('is-active'); }
+        if (padL) padL.setAttribute('x', '-36');
+        if (padR) padR.setAttribute('x', '18');
+        if (arrL) arrL.setAttribute('opacity', '0.25');
+        if (arrR) arrR.setAttribute('opacity', '0.25');
+        if (tag) { tag.textContent = discState.omega > 0.5 ? `Berputar Bebas` : `Berhenti Total`; tag.className = `tag tag--paper`; }
+      }
+    }
+
+    function resetDiscWheel() {
+      discState.omega = 120;
+      discState.heatKJ = 0;
+      discState.braking = false;
+      var btn = document.getElementById('btn-disc-brake');
+      var padL = document.getElementById('pad-left');
+      var padR = document.getElementById('pad-right');
+      var arrL = document.getElementById('fn-arrow-l');
+      var arrR = document.getElementById('fn-arrow-r');
+      var tag = document.getElementById('disc-state-tag');
+      if (btn) { btn.textContent = `Tekan Pedal Rem`; btn.classList.remove('is-active'); }
+      if (padL) padL.setAttribute('x', '-36');
+      if (padR) padR.setAttribute('x', '18');
+      if (arrL) arrL.setAttribute('opacity', '0.25');
+      if (arrR) arrR.setAttribute('opacity', '0.25');
+      if (tag) { tag.textContent = `Berputar 120 rad/s`; tag.className = `tag tag--paper`; }
+      updateDiscHeatColor();
+    }
+
+    function updateDiscHeatColor() {
+      var ring = document.getElementById('disc-heat-ring');
+      var topH = document.getElementById('disc-cross-heat-top');
+      var botH = document.getElementById('disc-cross-heat-bot');
+      var col = `var(--outline-variant)`;
+      if (discState.heatKJ > 5.5) {
+        col = `var(--secondary)`;
+      } else if (discState.heatKJ > 2.0) {
+        col = `var(--primary-container)`;
+      }
+      if (ring) ring.setAttribute('stroke', col);
+      if (topH) topH.setAttribute('fill', discState.heatKJ > 2.0 ? col : `var(--surface-container)`);
+      if (botH) botH.setAttribute('fill', discState.heatKJ > 2.0 ? col : `var(--surface-container)`);
+
+      var figHeat = document.getElementById('fig-disc-heat');
+      if (figHeat) figHeat.textContent = fmtId(discState.heatKJ, 1) + ` kJ`;
+    }
+
+    // =====================================================
+    // LAB 3: REM TROMOL (DRUM BRAKE)
+    // =====================================================
+    var drumState = {
+      dir: 'cw',
+      applied: false,
+      angle: 0,
+      actForce: 300
+    };
+
+    function setDrumDir(dir) {
+      drumState.dir = dir;
+      var btnCw = document.getElementById('btn-drum-cw');
+      var btnCcw = document.getElementById('btn-drum-ccw');
+      var arrow = document.getElementById('drum-dir-arrow');
+      var shoeL = document.getElementById('drum-shoe-l');
+      var shoeR = document.getElementById('drum-shoe-r');
+      var fLead = document.getElementById('fig-drum-lead');
+      var fTrail = document.getElementById('fig-drum-trail');
+      var tag = document.getElementById('drum-status-tag');
+
+      if (dir === 'cw') {
+        if (btnCw) { btnCw.classList.add('is-active'); btnCw.classList.remove('btn--secondary'); }
+        if (btnCcw) { btnCcw.classList.remove('is-active'); btnCcw.classList.add('btn--secondary'); }
+        if (arrow) arrow.setAttribute('d', `M -28,-12 L 28,-12 M 18,-20 L 28,-12 L 18,-4`);
+        if (shoeL) shoeL.setAttribute('fill', `var(--tertiary)`);
+        if (shoeR) shoeR.setAttribute('fill', `var(--surface-container)`);
+        if (fLead) fLead.textContent = `Kiri (1,85×)`;
+        if (fTrail) fTrail.textContent = `Kanan (0,65×)`;
+        if (tag) tag.textContent = `Sepatu Kiri Menguat`;
+      } else {
+        if (btnCcw) { btnCcw.classList.add('is-active'); btnCcw.classList.remove('btn--secondary'); }
+        if (btnCw) { btnCw.classList.remove('is-active'); btnCw.classList.add('btn--secondary'); }
+        if (arrow) arrow.setAttribute('d', `M 28,-12 L -28,-12 M -18,-20 L -28,-12 L -18,-4`);
+        if (shoeR) shoeR.setAttribute('fill', `var(--tertiary)`);
+        if (shoeL) shoeL.setAttribute('fill', `var(--surface-container)`);
+        if (fLead) fLead.textContent = `Kanan (1,85×)`;
+        if (fTrail) fTrail.textContent = `Kiri (0,65×)`;
+        if (tag) tag.textContent = `Sepatu Kanan Menguat`;
+      }
+      updateDrumReadout();
+    }
+
+    function toggleDrumApply() {
+      drumState.applied = !drumState.applied;
+      var btn = document.getElementById('btn-drum-act');
+      var pL = document.getElementById('drum-piston-l');
+      var pR = document.getElementById('drum-piston-r');
+      var wall = document.getElementById('drum-inner-wall');
+
+      if (drumState.applied) {
+        if (btn) { btn.textContent = `Lepas Sepatu Rem`; btn.classList.add('is-active'); }
+        if (pL) pL.setAttribute('x', '-42');
+        if (pR) pR.setAttribute('x', '30');
+        if (wall) wall.setAttribute('stroke', `var(--secondary)`);
+      } else {
+        if (btn) { btn.textContent = `Tekan Sepatu Rem`; btn.classList.remove('is-active'); }
+        if (pL) pL.setAttribute('x', '-34');
+        if (pR) pR.setAttribute('x', '22');
+        if (wall) wall.setAttribute('stroke', `var(--outline)`);
+      }
+    }
+
+    function updateDrumReadout() {
+      var sAct = document.getElementById('slider-drum-act');
+      var vAct = document.getElementById('val-drum-act');
+      if (!sAct) return;
+      drumState.actForce = parseFloat(sAct.value);
+      if (vAct) vAct.textContent = drumState.actForce + ` N`;
+      var fHeat = document.getElementById('fig-drum-heat');
+      if (fHeat) {
+        fHeat.textContent = drumState.actForce >= 450 ? `Sangat Tinggi!` : `Tinggi`;
+      }
+    }
+
+    // =====================================================
+    // LAB 4: REM PITA & CAPSTAN
+    // =====================================================
+    function describeArc(cx, cy, r, startAngle, endAngle) {
+      var startRad = (startAngle - 90) * Math.PI / 180;
+      var endRad = (endAngle - 90) * Math.PI / 180;
+      var x1 = cx + r * Math.cos(startRad);
+      var y1 = cy + r * Math.sin(startRad);
+      var x2 = cx + r * Math.cos(endRad);
+      var y2 = cy + r * Math.sin(endRad);
+      var largeArc = (endAngle - startAngle) > 180 ? 1 : 0;
+      return `M ` + x1.toFixed(1) + ` ` + y1.toFixed(1) + ` A ` + r + ` ` + r + ` 0 ` + largeArc + ` 1 ` + x2.toFixed(1) + ` ` + y2.toFixed(1);
+    }
+
+    function updateBandLab() {
+      var sTheta = document.getElementById('slider-theta');
+      var sMu = document.getElementById('slider-mu-band');
+      var sSlack = document.getElementById('slider-tslack');
+      if (!sTheta || !sMu || !sSlack) return;
+
+      var deg = parseFloat(sTheta.value);
+      var theta = deg * Math.PI / 180;
+      var mu = parseFloat(sMu.value);
+      var tSlack = parseFloat(sSlack.value);
+
+      var ratio = Math.exp(mu * theta);
+      var tTight = tSlack * ratio;
+      var torque = (tTight - tSlack) * 0.15;
+
+      var vT = document.getElementById('val-theta');
+      var vM = document.getElementById('val-mu-band');
+      var vS = document.getElementById('val-tslack');
+      var fTight = document.getElementById('fig-ttight');
+      var fGain = document.getElementById('fig-band-gain');
+      var fTorq = document.getElementById('fig-band-torque');
+      var tag = document.getElementById('capstan-ratio-tag');
+
+      if (vT) vT.textContent = deg + `° (` + fmtId(theta, 2) + ` rad)`;
+      if (vM) vM.textContent = fmtId(mu, 2);
+      if (vS) vS.textContent = tSlack + ` N`;
+      if (fTight) fTight.textContent = Math.round(tTight) + ` N`;
+      if (fGain) fGain.textContent = fmtId(ratio, 2) + `×`;
+      if (fTorq) fTorq.textContent = fmtId(torque, 1) + ` N·m`;
+      if (tag) tag.textContent = `Rasio: ` + fmtId(ratio, 2) + `×`;
+
+      // Update SVG wrap arc
+      var wrapArc = document.getElementById('band-wrap-arc');
+      var extraArc = document.getElementById('band-wrap-extra');
+      if (wrapArc) {
+        var mainDeg = Math.min(deg, 355);
+        wrapArc.setAttribute('d', describeArc(0, 0, 67, -90, -90 + mainDeg));
+      }
+      if (extraArc) {
+        if (deg > 360) {
+          extraArc.setAttribute('opacity', '1');
+          extraArc.setAttribute('d', describeArc(0, 0, 74, -90, -90 + Math.min(deg - 360, 355)));
+        } else {
+          extraArc.setAttribute('opacity', '0');
+        }
+      }
+
+      // Plot Capstan Curve (90 to 540 deg)
+      var curve = document.getElementById('capstan-curve');
+      var pt = document.getElementById('capstan-point');
+      var maxRatio = Math.exp(0.50 * (540 * Math.PI / 180)); // ~111
+      var maxYPlot = Math.max(15, Math.exp(mu * (540 * Math.PI / 180)) * 1.1);
+
+      if (curve) {
+        var pts = [];
+        for (var d = 90; d <= 540; d += 15) {
+          var rad = d * Math.PI / 180;
+          var rVal = Math.exp(mu * rad);
+          var px = 25 + ((d - 90) / 450) * 165;
+          var py = 150 - Math.min(130, (rVal / maxYPlot) * 130);
+          pts.push((d === 90 ? `M ` : `L `) + px.toFixed(1) + ` ` + py.toFixed(1));
+        }
+        curve.setAttribute('d', pts.join(' '));
+      }
+
+      if (pt) {
+        var curX = 25 + ((deg - 90) / 450) * 165;
+        var curY = 150 - Math.min(130, (ratio / maxYPlot) * 130);
+        pt.setAttribute('x', (curX - 6).toFixed(1));
+        pt.setAttribute('y', (curY - 6).toFixed(1));
+      }
+    }
+
+    // =====================================================
+    // LAB 5: REM ARUS EDDY (PIPA & AIR GAP)
+    // =====================================================
+    var dropAnim = { active: false, startTime: 0 };
+
+    function dropMagnets() {
+      dropAnim.active = true;
+      dropAnim.startTime = performance.now();
+    }
+
+    function updateEddyGap() {
+      var sGap = document.getElementById('slider-airgap');
+      if (!sGap) return;
+      var gap = parseFloat(sGap.value);
+      var vGap = document.getElementById('val-airgap');
+      var vForce = document.getElementById('val-eddy-force');
+      var bar = document.getElementById('bar-eddy-force');
+      var fTime = document.getElementById('fig-eddy-time');
+      var tag = document.getElementById('eddy-gap-tag');
+
+      if (vGap) vGap.textContent = gap + ` mm`;
+      // Exponential/inverse-square falloff
+      var relForce = Math.round(100 * Math.exp(-0.18 * (gap - 1)));
+      var coastTime = 1.6 / (relForce / 100);
+
+      if (vForce) vForce.textContent = relForce + `%`;
+      if (bar) bar.style.width = relForce + `%`;
+      if (fTime) fTime.textContent = fmtId(coastTime, 1) + ` dtk`;
+
+      if (tag) {
+        if (gap <= 4) {
+          tag.textContent = `Celah: ` + gap + ` mm (Kuat)`;
+          tag.className = `tag tag--blue`;
+        } else if (gap <= 9) {
+          tag.textContent = `Celah: ` + gap + ` mm (Sedang)`;
+          tag.className = `tag`;
+        } else {
+          tag.textContent = `Celah: ` + gap + ` mm (Lemah)`;
+          tag.className = `tag tag--black`;
+        }
+      }
+    }
+
+    // =====================================================
+    // LAB 6: REM ELEKTROMAGNETIK FAIL-SAFE
+    // =====================================================
+    var emPowerOn = true;
+    var emShaftOffset = 0;
+
+    function setEmPower(isOn) {
+      emPowerOn = isOn;
+      var btnOn = document.getElementById('btn-em-on');
+      var btnOff = document.getElementById('btn-em-off');
+      var tag = document.getElementById('em-status-tag');
+      var arm = document.getElementById('em-armature');
+      var coilT = document.getElementById('em-coil-top');
+      var coilB = document.getElementById('em-coil-bot');
+      var fCoil = document.getElementById('fig-em-coil');
+      var fCoilCap = document.getElementById('fig-em-coil-cap');
+      var fSpr = document.getElementById('fig-em-spring');
+      var fSprCap = document.getElementById('fig-em-spring-cap');
+      var fHold = document.getElementById('fig-em-hold');
+
+      if (isOn) {
+        if (btnOn) { btnOn.classList.add('is-active', 'btn--blue'); }
+        if (btnOff) { btnOff.classList.remove('is-active'); btnOff.classList.add('btn--secondary'); }
+        if (tag) { tag.textContent = `DAYA ON: POROS BEBAS`; tag.className = `tag tag--blue`; }
+        if (arm) arm.setAttribute('transform', 'translate(0, 0)');
+        if (coilT) coilT.setAttribute('fill', `var(--tertiary)`);
+        if (coilB) coilB.setAttribute('fill', `var(--tertiary)`);
+        if (fCoil) fCoil.textContent = `Aktif (24V DC)`;
+        if (fCoilCap) fCoilCap.textContent = `Magnet menarik pelat melawan pegas`;
+        if (fSpr) fSpr.textContent = `Tertekan`;
+        if (fSprCap) fSprCap.textContent = `Celah terbuka, cakram bebas`;
+        if (fHold) fHold.textContent = `0 N·m`;
+      } else {
+        if (btnOff) { btnOff.classList.add('is-active'); btnOff.classList.remove('btn--secondary'); }
+        if (btnOn) { btnOn.classList.remove('is-active'); }
+        if (tag) { tag.textContent = `LISTRIK PADAM: TERKUNCI AMAN!`; tag.className = `tag`; }
+        if (arm) arm.setAttribute('transform', 'translate(14, 0)');
+        if (coilT) coilT.setAttribute('fill', `var(--surface-container-high)`);
+        if (coilB) coilB.setAttribute('fill', `var(--surface-container-high)`);
+        if (fCoil) fCoil.textContent = `Mati (0V)`;
+        if (fCoilCap) fCoilCap.textContent = `Medan magnet hilang seketika`;
+        if (fSpr) fSpr.textContent = `Mengunci`;
+        if (fSprCap) fSprCap.textContent = `Pegas menjepit cakram otomatis`;
+        if (fHold) fHold.textContent = `180 N·m`;
+      }
+    }
+
+    // =====================================================
+    // LAB 7: PENGEREMAN REGENERATIF
+    // =====================================================
+    function updateRegenLab() {
+      var sSpeed = document.getElementById('slider-ev-speed');
+      var sSoc = document.getElementById('slider-ev-soc');
+      var sBrake = document.getElementById('slider-ev-brake');
+      if (!sSpeed || !sSoc || !sBrake) return;
+
+      var speed = parseFloat(sSpeed.value);
+      var soc = parseFloat(sSoc.value);
+      var brake = parseFloat(sBrake.value);
+
+      var vSp = document.getElementById('val-ev-speed');
+      var vSo = document.getElementById('val-ev-soc');
+      var vBr = document.getElementById('val-ev-brake');
+      if (vSp) vSp.textContent = speed + ` km/jam`;
+      if (vSo) vSo.textContent = soc + `%`;
+      if (vBr) vBr.textContent = brake + `%`;
+
+      var losses = 15;
+      var avail = 85;
+
+      // Speed factor: drops rapidly below 20 km/h
+      var speedFactor = speed < 15 ? (speed / 25) : 1.0;
+      // Battery acceptance factor: drops above 85% SoC
+      var socFactor = soc >= 95 ? 0.05 : (soc > 80 ? (100 - soc) / 20 : 1.0);
+      // Max regen capability ~ 65% brake demand
+      var demandFactor = brake > 65 ? (65 / brake) : 1.0;
+
+      var regenShare = Math.round(avail * speedFactor * socFactor * demandFactor);
+      var fricShare = 100 - losses - regenShare;
+
+      var segR = document.getElementById('seg-regen');
+      var segF = document.getElementById('seg-fric');
+      var segL = document.getElementById('seg-loss');
+      var split = document.getElementById('val-regen-split');
+      var tag = document.getElementById('regen-mode-tag');
+      var exp = document.getElementById('regen-explain-text');
+
+      if (segR) segR.style.width = regenShare + `%`;
+      if (segF) segF.style.width = fricShare + `%`;
+      if (segL) segL.style.width = losses + `%`;
+      if (split) split.textContent = regenShare + `% Baterai / ` + fricShare + `% Panas`;
+
+      if (tag && exp) {
+        if (soc >= 95) {
+          tag.textContent = `Baterai Penuh — Friksi Aktif`;
+          tag.className = `tag`;
+          exp.textContent = `Baterai hampir penuh (SoC ${soc}%) dan tidak dapat menerima daya pengisian besar. Sistem kendali otomatis mengalihkan beban pengereman ke rem cakram agar daya henti tetap aman.`;
+        } else if (speed < 15) {
+          tag.textContent = `Kecepatan Rendah — Friksi Dominan`;
+          tag.className = `tag tag--black`;
+          exp.textContent = `Di bawah 15 km/jam, tegangan generator motor terlalu rendah untuk melawan baterai. Rem cakram konvensional mengambil alih secara mulus agar mobil bisa berhenti total.`;
+        } else if (brake > 70) {
+          tag.textContent = `Pengereman Keras — Brake Blending`;
+          tag.className = `tag`;
+          exp.textContent = `Permintaan perlambatan melebihi batas torsi generator. Motor memanen energi semaksimal mungkin, sementara rem cakram menutup sisa kebutuhan torsi secara instan.`;
+        } else {
+          tag.textContent = `Regeneratif Optimal`;
+          tag.className = `tag tag--blue`;
+          exp.textContent = `Kondisi ideal! Motor bekerja terbalik sebagai generator dan mengembalikan mayoritas energi gerak ke baterai tanpa membebani kampas rem.`;
+        }
+      }
+    }
+
+    // =====================================================
+    // LANGKAH 8: KONSULTAN ARSITEKTUR & KUIS
+    // =====================================================
+    var scenarioData = {
+      car: {
+        title: `Rem Cakram Berventilasi`,
+        reason: `Roda depan menanggung beban pengereman dan panas tertinggi. Rotor terbuka dengan saluran ventilasi memastikan panas dari pengulangan pengereman dapat dibuang cepat ke udara secara terprediksi.`,
+        param: `Kapasitas Termal & Radius Efektif`,
+        paramCap: `Pastikan pelek cukup menampung diameter cakram dan kaliper`,
+        backup: `Rem Parkir Mekanis`,
+        backupCap: `Untuk menahan kendaraan tetap diam saat parkir`
+      },
+      coaster: {
+        title: `Rem Arus Eddy (Non-Kontak)`,
+        reason: `Kereta meluncur dengan kecepatan tinggi dan berulang sepanjang hari. Sirip tembaga yang melewati magnet permanen memperlambat kereta dengan mulus tanpa aus kampas dan tanpa biaya perawatan gesek.`,
+        param: `Celah Udara (Air Gap)`,
+        paramCap: `Jaga jarak sirip ke magnet seketat mungkin agar gaya tidak anjlok`,
+        backup: `Rem Penjepit Friksi di Stasiun`,
+        backupCap: `Arus eddy tidak menghasilkan gaya saat kecepatan nol (diam)`
+      },
+      elevator: {
+        title: `Rem Friksi Elektromagnetik Fail-Safe`,
+        reason: `Keselamatan adalah syarat mutlak. Dengan susunan pegas-mengunci dan listrik-melepas, kabin lift atau lengan robot akan langsung terkunci seketika apabila listrik gedung terputus.`,
+        param: `Torsi Penahan Statis (Holding Torque)`,
+        paramCap: `Harus melampaui beban penuh dikalikan faktor keamanan`,
+        backup: `Gubernur Kecepatan Mekanis`,
+        backupCap: `Pengaman sekunder jika kabel baja putus`
+      },
+      winch: {
+        title: `Rem Pita (Band Brake)`,
+        reason: `Memanfaatkan Persamaan Capstan: melilitkan pita gesek mengelilingi drum menghasilkan rasio penguatan eksponensial, sehingga tuas kontrol kecil sanggup menahan beban katrol yang sangat berat.`,
+        param: `Sudut Lilitan (θ) & Koefisien Gesek (μ)`,
+        paramCap: `Tambahan sudut lilitan menggandakan daya tahan secara eksponensial`,
+        backup: `Roda Gigi Ratchet Pengunci`,
+        backupCap: `Mencegah beban merosot saat katrol berhenti`
+      },
+      ev: {
+        title: `Pengereman Regeneratif + Cakram (Blending)`,
+        reason: `Motor listrik beroperasi sebagai generator untuk mengembalikan energi ke baterai, sambil tetap mengandalkan rem cakram pada kecepatan sangat rendah, baterai penuh, atau pengereman mendadak.`,
+        param: `Transisi Halus (Seamless Blending)`,
+        paramCap: `Perpindahan regeneratif ke friksi tidak boleh terasa menyentak`,
+        backup: `Rem Cakram Hidrolik`,
+        backupCap: `Wajib ada untuk keselamatan di kecepatan nol & kondisi darurat`
+      },
+      trailer: {
+        title: `Rem Tromol (Drum Brake)`,
+        reason: `Beban panas roda belakang dan trailer lebih rendah daripada as depan. Efek self-energizing menghasilkan gaya henti besar per unit tenaga aktuator dengan biaya manufaktur yang sangat ekonomis.`,
+        param: `Geometri Sepatu Primer (Leading)`,
+        paramCap: `Pastikan orientasi poros sepatu sesuai arah gerak utama`,
+        backup: `Kabel Breakaway Darurat`,
+        backupCap: `Mengaktifkan aktuator jika gandengan terlepas`
+      }
+    };
+
+    function selectScenario(key) {
+      var ids = ['car', 'coaster', 'elevator', 'winch', 'ev', 'trailer'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById('rec-' + ids[i]);
+        if (b) {
+          if (ids[i] === key) {
+            b.classList.add('is-active');
+            b.classList.remove('btn--secondary');
+          } else {
+            b.classList.remove('is-active');
+            b.classList.add('btn--secondary');
+          }
+        }
+      }
+      var d = scenarioData[key];
+      if (!d) return;
+      var t = document.getElementById('rec-title');
+      var r = document.getElementById('rec-reason');
+      var p = document.getElementById('rec-param');
+      var pc = document.getElementById('rec-param-cap');
+      var bk = document.getElementById('rec-backup');
+      var bkc = document.getElementById('rec-backup-cap');
+
+      if (t) t.textContent = d.title;
+      if (r) r.textContent = d.reason;
+      if (p) p.textContent = d.param;
+      if (pc) pc.textContent = d.paramCap;
+      if (bk) bk.textContent = d.backup;
+      if (bkc) bkc.textContent = d.backupCap;
+    }
+
+    var quizAnswers = { 1: null, 2: null, 3: null, 4: null };
+    var quizExplanations = {
+      1: `Benar! Energi kinetik adalah ½mv². Menggandakan kecepatan (2v) berarti (2)² = 4 kali lipat energi panas yang harus dibuang rem.`,
+      2: `Tepat sekali! Rumah tromol yang tertutup memerangkap panas jauh lebih buruk daripada cakram terbuka, sehingga rentan overheat di roda depan.`,
+      3: `Benar! Tembaga atau aluminium adalah konduktor non-magnetik yang mudah dialiri arus pusar (eddy current) saat memotong medan magnet.`,
+      4: `Tepat! Dalam sistem fail-safe, pegas selalu berusaha menjepit cakram. Listrik hanya dipakai untuk membuka rem; saat listrik padam, pegas langsung mengunci.`
+    };
+    var quizWrong = {
+      1: `Belum tepat. Ingat rumus E_k = ½mv²: kecepatan berpangkat dua, sehingga 2× kecepatan menghasilkan 4× energi.`,
+      2: `Belum tepat. Rem tromol justru lebih murah diproduksi. Masalah utamanya adalah panas terperangkap di dalam rumah tromol tertutup.`,
+      3: `Belum tepat. Agar arus eddy terbentuk menurut Hukum Faraday, bahannya harus konduktor listrik non-magnetik seperti tembaga atau aluminium.`,
+      4: `Belum tepat. Saat listrik padam, kumparan tidak mendapat daya; pegas mekanislah yang otomatis menjepit pelat gesek.`
+    };
+
+    function answerQuiz(qNum, isCorrect, btnEl) {
+      var parent = btnEl.parentNode;
+      if (parent) {
+        var btns = parent.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.remove('is-active');
+          btns[i].classList.add('btn--secondary');
+        }
+      }
+      btnEl.classList.add('is-active');
+      btnEl.classList.remove('btn--secondary');
+
+      quizAnswers[qNum] = isCorrect;
+      var fb = document.getElementById('qfb-' + qNum);
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `quiz-feedback ` + (isCorrect ? `quiz-feedback--correct` : `quiz-feedback--wrong`);
+        fb.textContent = isCorrect ? quizExplanations[qNum] : quizWrong[qNum];
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      var correctCount = 0;
+      for (var k = 1; k <= 4; k++) {
+        if (quizAnswers[k] === true) correctCount++;
+      }
+      var scoreEl = document.getElementById('quiz-score-text');
+      if (scoreEl) scoreEl.textContent = correctCount + ` dari 4 soal terjawab benar`;
+    }
+
+    function resetQuiz() {
+      quizAnswers = { 1: null, 2: null, 3: null, 4: null };
+      for (var k = 1; k <= 4; k++) {
+        var fb = document.getElementById('qfb-' + k);
+        if (fb) { fb.hidden = true; fb.textContent = ``; }
+      }
+      var allBtns = document.querySelectorAll('#quiz-container .quiz-opt');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove('is-active');
+        allBtns[i].classList.add('btn--secondary');
+      }
+      updateQuizScore();
+    }
+
+    // =====================================================
+    // SINGLE ANIMATION LOOP OWNER
+    // =====================================================
+    var lastFrame = performance.now();
+    var animId = null;
+
+    function tick(now) {
+      var dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+
+      // 1. Disc brake physics update
+      if (discState.braking && discState.omega > 0) {
+        var torque = 2 * discState.mu * discState.fn * discState.reff;
+        var alpha = torque / discState.inertia;
+        var prevEk = 0.5 * discState.inertia * discState.omega * discState.omega / 1000;
+        discState.omega = Math.max(0, discState.omega - alpha * dt);
+        var newEk = 0.5 * discState.inertia * discState.omega * discState.omega / 1000;
+        discState.heatKJ += (prevEk - newEk);
+        updateDiscHeatColor();
+        if (discState.omega === 0) {
+          var tag = document.getElementById('disc-state-tag');
+          if (tag) { tag.textContent = `Berhenti Total`; tag.className = `tag tag--blue`; }
+        }
+      }
+      discState.angle = (discState.angle + discState.omega * dt * 15) % 360;
+      var spokes = document.getElementById('disc-spokes');
+      if (spokes) spokes.setAttribute('transform', `rotate(` + discState.angle.toFixed(1) + `)`);
+      var fOmega = document.getElementById('fig-disc-omega');
+      if (fOmega) fOmega.textContent = Math.round(discState.omega) + ` rad/s`;
+
+      // 2. Drum brake slow rotation visual
+      var drumSpeed = drumState.applied ? 25 : 110;
+      var dirMult = drumState.dir === 'cw' ? 1 : -1;
+      drumState.angle = (drumState.angle + dirMult * drumSpeed * dt) % 360;
+      var drumMarks = document.getElementById('drum-spin-marks');
+      if (drumMarks) drumMarks.setAttribute('transform', `rotate(` + drumState.angle.toFixed(1) + `)`);
+
+      // 3. Eddy drop animation
+      if (dropAnim.active) {
+        var elapsed = (now - dropAnim.startTime) / 1000;
+        var pvcDur = 0.48;
+        var cuDur = 3.2;
+
+        var pvcProg = Math.min(1, (elapsed / pvcDur) * (elapsed / pvcDur));
+        var cuProg = Math.min(1, elapsed / cuDur);
+
+        var pvcY = 32 + pvcProg * 116;
+        var cuY = 32 + cuProg * 116;
+
+        var mPvc = document.getElementById('mag-pvc');
+        var mCu = document.getElementById('mag-copper');
+        var eRing = document.getElementById('eddy-ring');
+        var tPvc = document.getElementById('time-pvc');
+        var tCu = document.getElementById('time-copper');
+
+        if (mPvc) mPvc.setAttribute('y', pvcY.toFixed(1));
+        if (mCu) mCu.setAttribute('y', cuY.toFixed(1));
+        if (eRing) {
+          eRing.setAttribute('cy', (cuY + 8).toFixed(1));
+          eRing.setAttribute('opacity', cuProg < 1 ? '1' : '0');
+        }
+        if (tPvc) tPvc.textContent = fmtId(Math.min(elapsed, pvcDur), 2) + ` s`;
+        if (tCu) tCu.textContent = fmtId(Math.min(elapsed, cuDur), 2) + ` s`;
+
+        if (elapsed >= cuDur) dropAnim.active = false;
+      }
+
+      // 4. EM Shaft animation when power ON
+      if (emPowerOn) {
+        emShaftOffset = (emShaftOffset + 60 * dt) % 40;
+        var stripes = document.getElementById('em-shaft-stripes');
+        if (stripes) stripes.setAttribute('transform', `translate(` + emShaftOffset.toFixed(1) + `, 0)`);
+      }
+
+      animId = requestAnimationFrame(tick);
+    }
+
+    // =====================================================
+    // SCROLL REVEAL & INIT
+    // =====================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      updateLab1();
+      updateDiscParams();
+      updateDrumReadout();
+      updateBandLab();
+      updateEddyGap();
+      setEmPower(true);
+      updateRegenLab();
+      selectScenario('car');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries, observer) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.1 });
+        for (var j = 0; j < reveals.length; j++) {
+          obs.observe(reveals[j]);
+        }
+      } else {
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add('is-visible');
+        }
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>

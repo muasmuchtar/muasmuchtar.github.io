@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Kuliah Interaktif Metalurgi Serbuk — Teknik Produksi 13</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Semantic & Focus */
+      --positive: #13683b;
+      --on-positive: #ffffff;
+      --warning: #8f6800;
+      --focus: var(--tertiary);
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Title */
+    .lecture-hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-heavy);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+    }
+
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 18ch;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lead-copy {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    /* Bauhaus Blocks & Cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block-dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .block-flat {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    /* Progress & Navigation Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container);
+      border: var(--border-thick);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .progress-bar-track {
+      height: 16px;
+      background: var(--background);
+      border: var(--border-medium);
+      width: 100%;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-start;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .jump-link.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section Openings */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-accent-red { --accent: var(--secondary); }
+    .section-accent-blue { --accent: var(--tertiary); }
+    .section-accent-yellow { --accent: var(--primary-container); }
+    .section-accent-black { --accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0 0 0;
+      max-width: 24ch;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-blue.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Asymmetric Layout Grids */
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-1-13 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+
+    /* Lecturer Note Callout */
+    .lecturer-note {
+      border: var(--border-thick);
+      border-left: var(--space-md) solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .lecturer-note-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .analogy-tag {
+      display: inline-block;
+      border: var(--border-medium);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Key Figure & Stat Blocks */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+
+    .stat-item {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+      display: block;
+    }
+
+    .stat-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Stage Frames */
+    .viz-frame {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 220px;
+    }
+
+    .viz-caption {
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Range & Number Controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      height: 44px;
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+
+    input[type="number"]:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Challenge & Quiz Cards */
+    .challenge-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    .feedback-box.is-correct {
+      border-color: var(--positive);
+      background: var(--surface-container-low);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: var(--error);
+      background: var(--surface-container-low);
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .status-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .status-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .quiz-option.selected-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .quiz-option.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-option.reveal-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-sm);
+    }
+
+    .footer-source {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .reveal-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .split-2-1,
+      .split-1-13,
+      .progress-strip,
+      .footer-source {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .control-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER KULIAH -->
+    <header class="lecture-hero">
+      <div class="kicker-row">
+        <span class="kicker">Teknik Produksi 13</span>
+        <span class="kicker kicker-yellow">Metalurgi Serbuk</span>
+        <span class="kicker kicker-blue">Panduan Kuliah Interaktif</span>
+      </div>
+      <h1 class="title">Seni <mark>Perjodohan Paksa</mark> Dua Logam</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lead-copy">
+            Selamat datang di kelas! Hari ini kita membahas <strong>Metalurgi Serbuk (Powder Metallurgy)</strong>—cara cerdik insinyur teknik mesin menggabungkan dua material yang mustahil menyatu lewat peleburan biasa, dengan mengubahnya menjadi serbuk, menekan, lalu memanggangnya di bawah titik leleh.
+          </p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">Tahapan Inti</span>
+              <span class="stat-value">04</span>
+              <p class="stat-caption">Serbuk, Blending, Kompaksi, Sintering</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Suhu Sintering</span>
+              <span class="stat-value">60–70%</span>
+              <p class="stat-caption">Dari titik leleh logam basis</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Syarat Pelumas</span>
+              <span class="stat-value">0%</span>
+              <p class="stat-caption">Residu setelah proses pemanasan</p>
+            </div>
+          </div>
+        </div>
+        <aside class="block block-yellow" aria-label="Pesan Pembuka Dosen">
+          <div class="lecturer-note-title">
+            <i data-lucide="message-square" width="18" height="18" aria-hidden="true"></i>
+            <span>Pesan Dosen di Awal Kelas</span>
+          </div>
+          <p style="margin: 0 0 var(--space-sm) 0;">
+            Jangan jadi <em>silent observer</em> (penonton pasif) di kelas. Ilmu teknik baru benar-benar masuk ke kepala saat kamu mendengarkan dengan terbuka, mau bertanya, dan menguji intuisimu langsung.
+          </p>
+          <p style="margin: 0;">
+            Di setiap modul di bawah ini, cobalah simulasi dan tebak pertanyaan kelasnya lebih dulu sebelum membuka kunci penjelasannya!
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR & NAVIGASI MODUL -->
+    <section class="progress-strip" aria-label="Progres Belajar dan Navigasi Modul">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="field-label" id="progress-text">Progres Kuliah: 0 dari 5 Modul Ditandai Selesai</span>
+          <span class="field-label" id="quiz-score-badge">Skor Kuis: 0/8</span>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <nav class="jump-links" aria-label="Lompat ke Modul">
+        <a class="jump-link" href="#modul-1" id="nav-m1">01 Fondasi</a>
+        <a class="jump-link" href="#modul-2" id="nav-m2">02 Serbuk</a>
+        <a class="jump-link" href="#modul-3" id="nav-m3">03 Pelumas</a>
+        <a class="jump-link" href="#modul-4" id="nav-m4">04 Kompaksi</a>
+        <a class="jump-link" href="#modul-5" id="nav-m5">05 Sintering</a>
+        <a class="jump-link" href="#modul-6" id="nav-m6">06 Kuis</a>
+      </nav>
+    </section>
+
+    <!-- MODUL 1: KONSEP PERJODOHAN PAKSA & APLIKASI -->
+    <section id="modul-1" class="section-open section-accent-red">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Modul 01 • Latar Belakang</span>
+          <h2 class="section-title">Mengapa Kita Butuh "Perjodohan Paksa" Dua Logam?</h2>
+        </div>
+        <button type="button" class="btn" id="btn-done-m1" onclick="toggleModuleDone('m1')">
+          <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="split-2-1">
+        <div class="prose-col">
+          <p>
+            Setiap material teknik punya keunggulan spesifik. Sebagai contoh sederhana: <strong>Kromium</strong> sangat hebat meningkatkan ketahanan korosi, sedangkan <strong>Tembaga</strong> (hingga batas tertentu) mampu mendongkrak kekuatan secara signifikan. Masalahnya, bagaimana jika kamu ingin mengambil sifat unggul dari dua material sekaligus, tetapi keduanya <strong>tidak mau bercampur membentuk paduan (<em>alloy</em>)</strong> saat dilebur bersama?
+          </p>
+          <p>
+            Di sinilah <strong>Metalurgi Serbuk</strong> berperan. Kita tidak menunggu mereka "cocok" secara alami—kita melakukan <strong>perjodohan paksa</strong>! Keduanya digiling menjadi serbuk halus, dicampur paksa, ditekan bersama dalam cetakan, lalu dipanaskan hingga partikel-partikelnya berikatan erat.
+          </p>
+
+          <div class="lecturer-note">
+            <span class="analogy-tag">Analogi Kelas</span>
+            <p style="margin: 0;">
+              Bayangkan minyak dan air yang selalu berpisah saat dituang ke panci. Peleburan biasa (<em>casting</em>) seperti mencoba menyatukan dua bahan keras kepala dalam fase cair—ujungnya tetap memisah. Dengan metalurgi serbuk, keduanya kita bekukan dulu menjadi butiran-butiran kecil, lalu diaduk rata dan dipadatkan paksa agar saling mengunci!
+            </p>
+          </div>
+        </div>
+
+        <!-- LAB INTERAKTIF 1 -->
+        <div class="block">
+          <h3 class="sub-title">Simulasi: Peleburan Biasa vs Metalurgi Serbuk</h3>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn" id="btn-fusion-cast" onclick="setFusionMode('casting')">Peleburan Biasa</button>
+            <button type="button" class="btn btn-primary is-active" id="btn-fusion-pm" onclick="setFusionMode('pm')">Metalurgi Serbuk</button>
+          </div>
+          <div class="viz-frame" style="min-height: 280px;">
+            <svg id="svg-fusion" class="viz-svg" viewBox="0 0 480 230" role="img" aria-label="Diagram perbandingan peleburan biasa dan metalurgi serbuk"></svg>
+            <p class="viz-caption" id="fusion-caption">
+              <strong>Mode Metalurgi Serbuk:</strong> Material A dan B diubah menjadi serbuk, diaduk rata, lalu dipaksa menyatu lewat tekanan dan panas di bawah titik leleh.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-title">Di Mana "Keajaiban" Metalurgi Serbuk Dipakai di Dunia Nyata?</h3>
+        <div class="card-grid">
+          <article class="block card-wrapper">
+            <span class="kicker kicker-yellow" style="margin-bottom: var(--space-sm);">Aplikasi 01</span>
+            <h4 class="sub-title" style="margin-bottom: var(--space-xs);">Self-Lubricating Bearing</h4>
+            <p style="margin: 0;">
+              Bantalan pelumas mandiri yang <strong>tidak perlu ditetesi oli secara manual</strong> saat operasi. Pori-pori mikro hasil metalurgi serbuk menyimpan pelumas, dan saat poros berputar, pelumas keluar otomatis melumasi kontak!
+            </p>
+          </article>
+          <article class="block card-wrapper">
+            <span class="kicker" style="margin-bottom: var(--space-sm);">Aplikasi 02</span>
+            <h4 class="sub-title" style="margin-bottom: var(--space-xs);">Filamen Lampu &amp; Pahat Potong</h4>
+            <p style="margin: 0;">
+              Digunakan untuk membuat <strong>filamen lampu bohlam</strong> serta <strong>pahat potong (<em>cutting tools</em>)</strong> dari material keras seperti keramik dan karbida yang sangat sulit dibentuk lewat pengecoran.
+            </p>
+          </article>
+          <article class="block card-wrapper">
+            <span class="kicker kicker-blue" style="margin-bottom: var(--space-sm);">Aplikasi 03</span>
+            <h4 class="sub-title" style="margin-bottom: var(--space-xs);">Filter Suhu Tinggi &amp; Roda Gigi</h4>
+            <p style="margin: 0;">
+              Karena porositasnya bisa dikontrol, teknik ini ideal untuk <strong>filter suhu tinggi</strong>, pembuatan <strong>roda gigi (<em>gears</em>)</strong>, serta komponen gabungan dua material tak saling larut.
+            </p>
+          </article>
+          <article class="block block-yellow card-wrapper">
+            <span class="kicker" style="margin-bottom: var(--space-sm);">Aplikasi 04</span>
+            <h4 class="sub-title" style="margin-bottom: var(--space-xs);">Helm Antipeluru &amp; Komposit</h4>
+            <p style="margin: 0;">
+              Teknologi pertahanan modern—seperti <strong>helm antipeluru</strong> prajurit dan komposit partikel—mengandalkan metalurgi serbuk agar peluru tertahan dan tidak menembus pelindung.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 2: PEMBUATAN SERBUK -->
+    <section id="modul-2" class="section-open section-accent-blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-blue">Modul 02 • Langkah 1</span>
+          <h2 class="section-title">Mengubah Logam Padat Menjadi Serbuk</h2>
+        </div>
+        <button type="button" class="btn" id="btn-done-m2" onclick="toggleModuleDone('m2')">
+          <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="split-1-13">
+        <div class="prose-col">
+          <p>
+            Aturan pertama metalurgi serbuk: material apa pun yang ingin kamu padukan, <strong>ubah dulu semuanya ke wujud serbuk</strong>. Namun, tidak semua logam punya sifat yang sama—logam yang ulet tidak bisa dihancurkan begitu saja seperti batu!
+          </p>
+          <p>
+            Pilih tiga metode pembuatan serbuk di bengkel interaktif di sebelah kanan untuk melihat cara kerja alat, sifat material targetnya, dan analogi sehari-harinya.
+          </p>
+
+          <div class="block-flat" style="margin-top: var(--space-md);">
+            <span class="kicker" style="margin-bottom: var(--space-xs);">Kontrol Kualitas Serbuk</span>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">Bagaimana Mengukur Serbuk yang Sudah Jadi?</h3>
+            <p style="margin: 0;">
+              Setelah serbuk dihasilkan, teknisi perlu memastikan <strong>ukuran (<em>size</em>), bentuk (<em>shape</em>), dan kekasaran (<em>roughness</em>)</strong> partikelnya sesuai spesifikasi. Teknik paling umum yang digunakan di industri adalah pemeriksaan berbasis <strong>Laser</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- LAB INTERAKTIF 2: BENGKEL PEMBUAT SERBUK -->
+        <div class="block">
+          <h3 class="sub-title">Bengkel Pembuat Serbuk: Pilih Metode Produksi</h3>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-primary is-active" id="btn-pm-atom" onclick="setPowderMethod('atomization')">1. Atomisasi</button>
+            <button type="button" class="btn" id="btn-pm-crush" onclick="setPowderMethod('crushing')">2. Mechanical Crushing</button>
+            <button type="button" class="btn" id="btn-pm-corr" onclick="setPowderMethod('corrosion')">3. Korosi (Galvanik)</button>
+          </div>
+
+          <div class="viz-frame" style="min-height: 290px;">
+            <svg id="svg-powder" class="viz-svg" viewBox="0 0 540 230" role="img" aria-label="Skema metode pembuatan serbuk logam"></svg>
+            <div id="powder-details"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metode Pembuatan</th>
+              <th>Material Target</th>
+              <th>Analogi / Mekanisme Kunci</th>
+              <th>Catatan Penting Dosen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Atomisasi (<em>Atomization</em>)</strong></td>
+              <td>Material <strong>ulet (<em>ductile</em>)</strong> dengan <strong>titik leleh rendah</strong></td>
+              <td>Logam cair disemprot menjadi kabut tetesan halus</td>
+              <td>Wajib dilakukan dalam <strong>atmosfer inert</strong> agar serbuk tidak langsung teroksidasi</td>
+            </tr>
+            <tr>
+              <td><strong>Mechanical Crushing</strong></td>
+              <td>Material <strong>getas (<em>brittle</em>)</strong></td>
+              <td>Seperti pemecah batu koral (<em>gitti</em>) atau penghancur batu bara di PLTU dalam drum berputar</td>
+              <td>Juga dipakai untuk memproduksi <strong>nanomaterial</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Korosi (<em>Corrosion</em>)</strong></td>
+              <td>Material konduktor dalam sel galvanik</td>
+              <td>Memanfaatkan seri galvanik: <strong>Anoda selalu terkorosi</strong>, Katoda terlindungi</td>
+              <td>Jadikan logam yang ingin dibuat serbuk sebagai <strong>Anoda</strong> agar rontok jadi partikel</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODUL 3: BLENDING, PELUMAS & GREEN COMPACT -->
+    <section id="modul-3" class="section-open section-accent-yellow">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-yellow">Modul 03 • Langkah 2</span>
+          <h2 class="section-title">Blending, Impregnasi Pelumas &amp; Green Compact</h2>
+        </div>
+        <button type="button" class="btn" id="btn-done-m3" onclick="toggleModuleDone('m3')">
+          <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="split-2-1">
+        <div class="prose-col">
+          <p>
+            Setelah punya berbagai serbuk, kita lakukan <strong>Mixing</strong>—mencampur serbuk berbeda sesuai proporsi yang diinginkan. Setelah tercampur, tahap berikutnya adalah <strong>Blending</strong> dengan menambahkan <strong>Pelumas (<em>Lubricant</em>)</strong> seperti asam stearat.
+          </p>
+          <p>
+            Mengapa serbuk kering butuh pelumas? Pelumas memberikan <strong>karakteristik pembasahan (<em>wetting characteristic</em>)</strong>. Pelumas cair merayap masuk melewati celah/rongga antar-partikel (<em>voids</em>) dan melapisi seluruh permukaan partikel—proses meresap ini disebut <strong>Impregnasi (<em>Impregnation</em>)</strong>.
+          </p>
+          <p>
+            Permukaan yang basah meningkatkan interaksi antar-partikel sehingga serbuk bisa dicetak menjadi bentuk awal yang disebut <strong>Green Compact</strong>, dan kekuatan awal sebelum pemanasan itu disebut <strong>Green Strength</strong>.
+          </p>
+
+          <div class="lecturer-note">
+            <span class="analogy-tag">Arti Kata "Green" &amp; Syarat Mutlak Pelumas</span>
+            <p style="margin: 0 0 var(--space-xs) 0;">
+              <strong>1. "Green" bukan berarti berwarna hijau!</strong> Dalam manufaktur, <em>green</em> berarti <em>freshly prepared</em> (baru disiapkan / masih mentah sebelum disinter), persis seperti adonan kue yang baru dicetak dan belum masuk oven.
+            </p>
+            <p style="margin: 0;">
+              <strong>2. Syarat wajib pelumas:</strong> Pelumas <strong>harus bisa terbakar habis saat dipanaskan tanpa meninggalkan residu sedikit pun</strong>. Jika ada abu/residu tersisa, produk akhir akan cacat dan kekuatannya rusak!
+            </p>
+          </div>
+        </div>
+
+        <!-- LAB INTERAKTIF 3: SIMULATOR IMPREGNASI & UJI BAKAR -->
+        <div class="block">
+          <h3 class="sub-title">Simulasi Mikro: Impregnasi &amp; Uji Residu</h3>
+          <div style="margin-bottom: var(--space-sm);">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Tahap Persiapan Adonan:</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-blend-dry" onclick="setBlendStep('dry')">1. Serbuk Kering</button>
+              <button type="button" class="btn btn-primary is-active" id="btn-blend-imp" onclick="setBlendStep('impregnation')">2. Impregnasi</button>
+              <button type="button" class="btn" id="btn-blend-green" onclick="setBlendStep('green')">3. Green Compact</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--space-md);">
+            <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Uji Saat Dipanaskan:</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-blue is-active" id="btn-lube-clean" onclick="setLubricantType('clean')">Pelumas Ideal (0 Residu)</button>
+              <button type="button" class="btn" id="btn-lube-dirty" onclick="setLubricantType('dirty')">Pelumas Buruk (Ber-residu)</button>
+            </div>
+          </div>
+
+          <div class="viz-frame" style="min-height: 290px;">
+            <svg id="svg-blend" class="viz-svg" viewBox="0 0 480 225" role="img" aria-label="Visualisasi impregnasi pelumas dan efek residu"></svg>
+            <p class="viz-caption" id="blend-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 4: KOMPAKSI & TANTANGAN KELAS -->
+    <section id="modul-4" class="section-open section-accent-black">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Modul 04 • Langkah 3</span>
+          <h2 class="section-title">Kompaksi: Menekan Serbuk Menjadi Padat</h2>
+        </div>
+        <button type="button" class="btn" id="btn-done-m4" onclick="toggleModuleDone('m4')">
+          <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <p class="prose-col">
+        <strong>Kompaksi (<em>Compaction</em>)</strong> adalah proses menekan campuran serbuk di dalam cetakan (<em>die</em>) menggunakan penumbuk (<em>ram</em>). Tujuannya memaksa partikel saling merapat dan memulai ikatan difusi. Sebelum masuk ke mekanisme mesin presnya, jawab dulu <strong>dua pertanyaan jebakan yang dilemparkan dosen di kelas!</strong>
+      </p>
+
+      <!-- 2 TANTANGAN INTERAKTIF DARI TRANSKRIP -->
+      <div class="card-grid">
+        <div class="block" id="challenge-size-card">
+          <span class="kicker kicker-yellow" style="margin-bottom: var(--space-xs);">Tanya Dosen 01</span>
+          <h3 class="sub-title">Kekuatan produk akhir akan LEBIH TINGGI jika serbuknya berukuran...</h3>
+          <div class="challenge-options">
+            <button type="button" class="btn" id="btn-ch-size-small" onclick="answerChallenge('size', 'small')">Kecil (Halus)</button>
+            <button type="button" class="btn" id="btn-ch-size-large" onclick="answerChallenge('size', 'large')">Besar (Kasar)</button>
+          </div>
+          <div id="feedback-size" class="feedback-box" hidden></div>
+        </div>
+
+        <div class="block" id="challenge-rough-card">
+          <span class="kicker kicker-blue" style="margin-bottom: var(--space-xs);">Tanya Dosen 02</span>
+          <h3 class="sub-title">Kekuatan produk akhir akan LEBIH TINGGI jika permukaan partikel serbuknya...</h3>
+          <div class="challenge-options">
+            <button type="button" class="btn" id="btn-ch-rough-rough" onclick="answerChallenge('roughness', 'rough')">Kasar (Rough)</button>
+            <button type="button" class="btn" id="btn-ch-rough-smooth" onclick="answerChallenge('roughness', 'smooth')">Halus (Smooth)</button>
+          </div>
+          <div id="feedback-roughness" class="feedback-box" hidden></div>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF 4: SINGLE ACTION VS DOUBLE ACTION VS HOT PRESSING -->
+      <div class="split-1-13" style="margin-top: var(--space-md);">
+        <div class="prose-col">
+          <h3 class="sub-title">Mengapa Double Action Lebih Seragam daripada Single Action?</h3>
+          <p>
+            Ingat prinsip penting dari kuliah ini: <strong>Serbuk bukanlah fluida (bukan air)</strong>! Pada zat cair, tekanan menyebar merata ke segala arah. Pada serbuk, gesekan antar-butiran dan dinding cetakan menahan penyaluran gaya.
+          </p>
+          <p>
+            Pada <strong>Single Action Press</strong>, hanya ada satu <em>ram</em> dari atas yang menekan. Akibatnya lapisan atas sangat padat, sementara lapisan bawah jauh lebih longgar—variasi densitasnya sangat timpang.
+          </p>
+          <p>
+            Pada <strong>Double Action Press</strong>, <em>ram</em> atas dan bawah bergerak menekan bersamaan. Lapisan atas dan bawah sama-sama mencapai kepadatan tinggi, sehingga distribusi densitas dan sifat mekanik produk jauh lebih seragam. Ada pula <strong>Isostatic Pressing</strong> (menekan dan menahan tekanan beberapa saat) serta <strong>Hot Pressing</strong> (cetakan dipanaskan saat kompaksi agar pelumas terbakar habis dan difusi melonjak).
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="sub-title">Simulator Mesin Pres &amp; Profil Densitas</h3>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn" id="btn-comp-single" onclick="setCompactionMode('single')">Single Action (1 Ram)</button>
+            <button type="button" class="btn btn-primary is-active" id="btn-comp-double" onclick="setCompactionMode('double')">Double Action (2 Ram)</button>
+            <button type="button" class="btn" id="btn-comp-hot" onclick="setCompactionMode('hot')">Hot Pressing (+Pemanas)</button>
+          </div>
+          <div class="viz-frame" style="min-height: 300px;">
+            <svg id="svg-compaction" class="viz-svg" viewBox="0 0 540 245" role="img" aria-label="Diagram cetakan kompaksi dan profil distribusi densitas"></svg>
+            <p class="viz-caption" id="compaction-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 5: SINTERING & OPERASI AKHIR -->
+    <section id="modul-5" class="section-open section-accent-red">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Modul 05 • Langkah 4</span>
+          <h2 class="section-title">Sintering di 60–70% Titik Leleh Logam Basis</h2>
+        </div>
+        <button type="button" class="btn" id="btn-done-m5" onclick="toggleModuleDone('m5')">
+          <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="split-2-1">
+        <div class="prose-col">
+          <p>
+            Setelah kompaksi, produk masuk ke tahap penentu kekuatan: <strong>Sintering</strong>. Benda kerja tetap dijaga posisinya dan dipanaskan di dalam tungku khusus (<em>furnace</em>) pada suhu <strong>60% hingga 70% dari titik leleh Logam Basis (<em>Base Metal</em>)</strong>.
+          </p>
+          <p>
+            <strong>Apa itu Logam Basis (<em>Base Metal</em>)?</strong> Jika kamu mencampur 10–12 jenis serbuk logam berbeda, maka material dengan <strong>persentase komposisi paling besar</strong> itulah yang disebut <em>Base Metal</em>.
+          </p>
+          <p>
+            Pada suhu 60–70% ini, logam basis tidak meleleh cair sepenuhnya; melainkan terjadi <strong>difusi ikatan padat</strong> (serta impregnasi sebagian bila ada pengikat bertitik leleh lebih rendah) yang menyatukan seluruh partikel menjadi satu benda padat yang sangat kokoh.
+          </p>
+
+          <div class="lecturer-note">
+            <span class="analogy-tag">Catatan Realita Industri</span>
+            <p style="margin: 0 0 var(--space-xs) 0;">
+              <strong>Biaya Tungku Tinggi &amp; Bentuk Sederhana:</strong> Tungku sintering berharga <strong>sangat mahal</strong>, dan metalurgi serbuk ditujukan terutama untuk <strong>bentuk-bentuk sederhana (<em>simple shapes</em>)</strong>.
+            </p>
+            <p style="margin: 0;">
+              <strong>Setelah Sintering:</strong> Biasanya ini sudah menjadi <strong>produk akhir</strong>. Namun pada kasus jarang bila diperlukan geometri tambahan atau akurasi dimensi khusus, dilakukan proses akhir berupa <strong>Sizing</strong> atau <strong>Ultrasonic Machining</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- LAB INTERAKTIF 5: SLIDER SUHU SINTERING -->
+        <div class="block">
+          <h3 class="sub-title">Simulator Tungku Sintering (% Titik Leleh Base Metal)</h3>
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="slider-sinter">Atur Suhu Tungku (% Tm Base Metal)</label>
+              <input type="range" id="slider-sinter" min="20" max="100" step="1" value="65" oninput="syncSinterFromSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-sinter">% Tm</label>
+              <input type="number" id="input-sinter" min="20" max="100" value="65" oninput="syncSinterFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn" onclick="applySinterPreset(40)">40% Terlalu Dingin</button>
+            <button type="button" class="btn btn-primary" onclick="applySinterPreset(65)">65% Zona Optimal</button>
+            <button type="button" class="btn" onclick="applySinterPreset(95)">95% Meleleh Rusak</button>
+          </div>
+
+          <div class="viz-frame" style="min-height: 270px;">
+            <svg id="svg-sinter" class="viz-svg" viewBox="0 0 480 210" role="img" aria-label="Visualisasi ikatan difusi partikel berdasarkan suhu sintering"></svg>
+            <p class="viz-caption" id="sinter-caption"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 6: RINGKASAN ALUR & KUIS EVALUASI -->
+    <section id="modul-6" class="section-open section-accent-blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-blue">Modul 06 • Evaluasi Mahasiswa</span>
+          <h2 class="section-title">Ringkasan Alur &amp; Kuis Kelas (8 Soal)</h2>
+        </div>
+        <button type="button" class="btn" id="btn-reset-quiz" onclick="resetQuizInline(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Ulangi Kuis</span>
+        </button>
+      </div>
+
+      <!-- DIAGRAM ALUR RINGKAS -->
+      <div class="card-grid" aria-label="Ringkasan 4 Langkah Metalurgi Serbuk">
+        <div class="block-flat">
+          <span class="kicker" style="margin-bottom: var(--space-xs);">Langkah 01</span>
+          <h3 class="sub-title">Pembuatan Serbuk</h3>
+          <p style="margin: 0; font-size: 0.95rem;">Atomisasi (ulet, titik leleh rendah, gas inert), Crushing (getas, drum berputar), Korosi (Anoda terkorosi). Cek dengan Laser.</p>
+        </div>
+        <div class="block-flat">
+          <span class="kicker kicker-yellow" style="margin-bottom: var(--space-xs);">Langkah 02</span>
+          <h3 class="sub-title">Mixing &amp; Blending</h3>
+          <p style="margin: 0; font-size: 0.95rem;">Campur proporsi + pelumas (impregnasi lewat rongga). Hasilkan <em>Green Compact</em> dengan syarat pelumas 0 residu.</p>
+        </div>
+        <div class="block-flat">
+          <span class="kicker kicker-blue" style="margin-bottom: var(--space-xs);">Langkah 03</span>
+          <h3 class="sub-title">Kompaksi</h3>
+          <p style="margin: 0; font-size: 0.95rem;">Partikel kecil + kasar paling kuat. <em>Double Action</em> lebih seragam densitasnya dibanding <em>Single Action</em>.</p>
+        </div>
+        <div class="block-flat">
+          <span class="kicker" style="margin-bottom: var(--space-xs);">Langkah 04</span>
+          <h3 class="sub-title">Sintering &amp; Sizing</h3>
+          <p style="margin: 0; font-size: 0.95rem;">Panggang di 60–70% titik leleh <em>Base Metal</em> hingga difusi menyatukan. Opsional: <em>Sizing / Ultrasonic Machining</em>.</p>
+        </div>
+      </div>
+
+      <!-- KUIS EVALUASI -->
+      <div class="block block-yellow" id="quiz-summary-banner">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="field-label">Status Evaluasi Kelas</span>
+            <h3 class="sub-title" id="quiz-summary-heading" style="margin: var(--space-xs) 0 0 0;">Belum ada jawaban yang dipilih — uji pemahamanmu di bawah!</h3>
+          </div>
+          <div style="text-align: left;">
+            <span class="stat-label">Skor Sementara</span>
+            <span class="stat-value" id="quiz-big-score" style="margin: 0;">0 / 8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid" id="quiz-container" style="grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));"></div>
+    </section>
+
+    <!-- SUMBER MATERI -->
+    <footer class="footer-source">
+      <div>
+        <span class="kicker" style="margin-bottom: var(--space-sm);">Kredit &amp; Sumber Kuliah</span>
+        <p style="margin: 0;">
+          Seluruh konsep teknis, analogi kelas, dan contoh aplikasi pada halaman pembelajaran interaktif ini disusun secara ketat berdasarkan transkrip video kuliah: <strong>"Production Technology 13 | Powder Metallurgy | Mechanical Engineering | GATE 2024 Series"</strong> dari kanal <em>GATE Wallah - ME, CE, XE, CH, PI &amp; ES</em>.
+        </p>
+      </div>
+      <div class="block-flat">
+        <span class="field-label">Catatan Penggunaan</span>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+          Progres penandaan modul, pilihan tantangan kelas, dan skor kuis disimpan otomatis selama sesi menggunakan sistem penyimpanan aplikasi. Gunakan tombol "Ulangi Kuis" untuk mencoba kembali evaluasi dari awal.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const MODULE_IDS = ['m1', 'm2', 'm3', 'm4', 'm5'];
+
+    const POWDER_DATA = {
+      atomization: {
+        title: `Atomisasi (Atomization)`,
+        material: `Material ulet (ductile) bertitik leleh rendah`,
+        analogy: `Seperti botol semprot parfum atau cat bertekanan tinggi yang memecah cairan menjadi kabut tetesan halus.`,
+        key: `Wajib memakai atmosfer inert (bebas oksigen) agar serbuk logam panas tidak teroksidasi.`
+      },
+      crushing: {
+        title: `Mechanical Crushing`,
+        material: `Material getas (brittle) & produksi nanomaterial`,
+        analogy: `Persis seperti membuat batu pecah/koral (gitti) atau menggiling batu bara di PLTU—masukkan material ke drum, lalu putar hingga hancur jadi serbuk.`,
+        key: `Memanfaatkan sifat rapuh material agar pecah secara mekanik akibat tumbukan berulang di dalam drum berputar.`
+      },
+      corrosion: {
+        title: `Korosi / Sel Galvanik`,
+        material: `Logam yang dapat berperan sebagai elektroda`,
+        analogy: `Memanfaatkan hukum seri galvanik: Anoda selalu terkorosi, sedangkan Katoda selalu terlindungi.`,
+        key: `Jadikan logam target sebagai Anoda di dalam sel agar permukaannya rontok terkorosi menjadi partikel serbuk.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Mengapa Metalurgi Serbuk sering disebut sebagai "perjodohan paksa" oleh dosen?`,
+        options: [
+          `Karena dua material harus dilebur hingga mendidih di suhu ekstrem`,
+          `Karena memungkinkan dua material yang tidak dapat membentuk paduan alami tetap bersatu dalam satu komponen`,
+          `Karena hanya bisa menggabungkan dua logam yang identik jenisnya`,
+          `Karena prosesnya tidak membutuhkan tekanan sama sekali`
+        ],
+        answer: 1,
+        explain: `Metalurgi serbuk memaksa dua material yang tidak mau bercampur secara alami (tidak membentuk alloy saat dilebur) agar menyatu lewat wujud serbuk, penekanan, dan sintering.`
+      },
+      {
+        q: `2. Metode apa yang paling tepat untuk membuat serbuk dari material GETAS (brittle), yang dianalogikan dosen seperti mesin penghancur batu koral (gitti) atau batu bara?`,
+        options: [
+          `Atomisasi dengan gas inert`,
+          `Mechanical Crushing dengan drum berputar`,
+          `Pelapisan pelumas asam stearat`,
+          `Ultrasonic Machining`
+        ],
+        answer: 1,
+        explain: `Material getas (brittle) serta nanomaterial dibuat serbuknya lewat Mechanical Crushing menggunakan drum berputar, mirip penghancur batu koral atau batu bara di PLTU.`
+      },
+      {
+        q: `3. Saat menggunakan metode Atomisasi untuk material ulet bertitik leleh rendah, mengapa ruang proses harus memakai atmosfer inert?`,
+        options: [
+          `Agar serbuk berubah menjadi material getas`,
+          `Agar pelumas tidak menguap sebelum pencampuran`,
+          `Agar serbuk logam tidak teroksidasi saat proses penyemprotan`,
+          `Agar ukuran partikel membesar secara alami`
+        ],
+        answer: 2,
+        explain: `Atomisasi menyemprotkan logam cair bertitik leleh rendah; tanpa atmosfer inert, serbuk halus tersebut akan mudah bereaksi dan teroksidasi.`
+      },
+      {
+        q: `4. Apa fungsi proses Impregnasi Pelumas pada tahap Blending, dan apa syarat mutlak pelumas tersebut?`,
+        options: [
+          `Membentuk Green Compact dengan membasahi partikel, dan pelumas harus terbakar habis tanpa meninggalkan residu`,
+          `Menurunkan titik leleh logam basis, dan pelumas wajib menyisakan kerak karbon sebagai penguat`,
+          `Mendinginkan cetakan agar tidak terjadi difusi selama pemanasan`,
+          `Melindungi katoda agar tidak ikut terkorosi menjadi serbuk`
+        ],
+        answer: 0,
+        explain: `Pelumas masuk lewat rongga (voids) melapisi partikel (impregnasi) sehingga terbentuk Green Compact yang punya Green Strength. Syarat mutlaknya: saat dipanaskan harus terbakar habis tanpa residu agar tidak merusak produk akhir.`
+      },
+      {
+        q: `5. Untuk menghasilkan kekuatan produk akhir yang lebih tinggi saat kompaksi, kombinasi partikel serbuk mana yang lebih baik?`,
+        options: [
+          `Partikel besar dan permukaannya halus`,
+          `Partikel kecil dan permukaannya halus`,
+          `Partikel besar dan permukaannya kasar`,
+          `Partikel kecil dan permukaannya kasar`
+        ],
+        answer: 3,
+        explain: `Partikel kecil (halus) memperbesar persentase luas permukaan yang berdifusi, sedangkan permukaan kasar memberikan interlocking mekanik yang jauh lebih kuat antar-partikel.`
+      },
+      {
+        q: `6. Mengapa Double Action Compaction menghasilkan sifat produk lebih seragam dibanding Single Action Compaction?`,
+        options: [
+          `Karena serbuk bersifat seperti air yang mengalir rata hanya jika ditekan dari satu arah`,
+          `Karena penekanan dari ram atas dan bawah sekaligus mengurangi ketimpangan distribusi densitas akibat serbuk bukan fluida`,
+          `Karena Double Action tidak membutuhkan cetakan (die)`,
+          `Karena Double Action langsung melelehkan logam 100%`
+        ],
+        answer: 1,
+        explain: `Serbuk bukan fluida sehingga gesekan menahan tekanan pada Single Action (atas padat, bawah longgar). Double Action menekan dari atas dan bawah sehingga densitas jauh lebih seragam.`
+      },
+      {
+        q: `7. Pada suhu berapakah proses Sintering dilakukan?`,
+        options: [
+          `10–20% dari titik leleh pelumas`,
+          `60–70% dari titik leleh Logam Basis (Base Metal)`,
+          `100–110% dari titik leleh Logam Basis agar seluruhnya mencair`,
+          `Suhu kamar tanpa pemanasan`
+        ],
+        answer: 1,
+        explain: `Sintering dilakukan pada 60–70% titik leleh Base Metal (material dengan porsi terbesar dalam campuran) agar terjadi difusi ikatan padat yang menyatukan produk.`
+      },
+      {
+        q: `8. Manakah contoh aplikasi khas Metalurgi Serbuk yang menonjolkan pori-pori penyimpan pelumas sehingga tidak perlu oli luar saat beroperasi?`,
+        options: [
+          `Self-lubricating bearing (bantalan pelumas mandiri)`,
+          `Drum penghancur batu bara PLTU`,
+          `Tangki penyimpanan gas inert`,
+          `Elektroda anoda pada bak korosi`
+        ],
+        answer: 0,
+        explain: `Self-lubricating bearing adalah aplikasi khas metalurgi serbuk: pelumas tersimpan di dalam struktur berpori dan keluar otomatis saat bantalan bekerja.`
+      }
+    ];
+
+    let appState = {
+      completedModules: [],
+      quizAnswers: {},
+      classChallenges: {
+        size: null,
+        roughness: null
+      },
+      lastLabSettings: {
+        fusionMode: `pm`,
+        powderMethod: `atomization`,
+        blendStep: `impregnation`,
+        lubricantType: `clean`,
+        compactionMode: `double`,
+        sinterTemp: 65
+      }
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function toggleModuleDone(moduleId) {
+      const idx = appState.completedModules.indexOf(moduleId);
+      if (idx === -1) {
+        appState.completedModules.push(moduleId);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      renderProgress();
+      persistState();
+    }
+
+    function renderProgress() {
+      const count = appState.completedModules.length;
+      const pct = Math.round((count / MODULE_IDS.length) * 100);
+      const textEl = document.getElementById('progress-text');
+      const fillEl = document.getElementById('progress-fill');
+      const trackEl = document.getElementById('progress-track');
+
+      if (textEl) textEl.textContent = `Progres Kuliah: ${count} dari ${MODULE_IDS.length} Modul Ditandai Selesai`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
+
+      MODULE_IDS.forEach(function (id) {
+        const btn = document.getElementById(`btn-done-${id}`);
+        const nav = document.getElementById(`nav-${id}`);
+        const isDone = appState.completedModules.indexOf(id) !== -1;
+
+        if (btn) {
+          btn.classList.toggle('btn-done', isDone);
+          btn.innerHTML = isDone
+            ? `<i data-lucide="check" width="16" height="16" aria-hidden="true"></i><span>Sudah Dipahami</span>`
+            : `<i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i><span>Tandai Paham</span>`;
+        }
+        if (nav) {
+          nav.classList.toggle('is-done', isDone);
+        }
+      });
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* LAB 1: FUSION VS PM */
+    function setFusionMode(mode) {
+      appState.lastLabSettings.fusionMode = mode;
+      const btnCast = document.getElementById('btn-fusion-cast');
+      const btnPm = document.getElementById('btn-fusion-pm');
+      if (btnCast) {
+        btnCast.classList.toggle('is-active', mode === 'casting');
+        btnCast.classList.toggle('btn-primary', mode === 'casting');
+      }
+      if (btnPm) {
+        btnPm.classList.toggle('is-active', mode === 'pm');
+        btnPm.classList.toggle('btn-primary', mode === 'pm');
+      }
+      renderFusionSvg(mode);
+      persistState();
+    }
+
+    function renderFusionSvg(mode) {
+      const svg = document.getElementById('svg-fusion');
+      const cap = document.getElementById('fusion-caption');
+      if (!svg) return;
+
+      if (mode === 'casting') {
+        svg.innerHTML = `
+          <rect x="20" y="20" width="440" height="190" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="40" y="45" width="400" height="72" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="40" y="117" width="400" height="73" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="30" y1="117" x2="450" y2="117" stroke="var(--outline)" stroke-width="4" stroke-dasharray="8 6"/>
+          <rect x="135" y="64" width="210" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="85" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">MATERIAL A (MEMISAH DI ATAS)</text>
+          <rect x="135" y="138" width="210" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="159" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">MATERIAL B (MENGENDAP DI BAWAH)</text>
+        `;
+        if (cap) {
+          cap.innerHTML = `<strong>Mode Peleburan Biasa:</strong> Dua material yang tidak saling larut gagal membentuk paduan—terpisah menjadi dua lapisan lemah saat membeku.`;
+        }
+      } else {
+        let particles = '';
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 11; c++) {
+            const cx = 64 + c * 35;
+            const cy = 54 + r * 30;
+            const isA = (r + c) % 2 === 0;
+            if (isA) {
+              particles += `<circle cx="${cx}" cy="${cy}" r="11" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>`;
+            } else {
+              particles += `<rect x="${cx - 10}" y="${cy - 10}" width="20" height="20" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>`;
+            }
+          }
+        }
+        svg.innerHTML = `
+          <rect x="20" y="20" width="440" height="190" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          ${particles}
+          <rect x="100" y="168" width="280" height="30" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="188" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary-container)">PERJODOHAN PAKSA: MERATA &amp; MENYATU</text>
+        `;
+        if (cap) {
+          cap.innerHTML = `<strong>Mode Metalurgi Serbuk:</strong> Serbuk Material A (merah) dan Material B (biru) diaduk merata, dipadatkan, lalu disinter—dipaksa bersatu membawa keunggulan keduanya!`;
+        }
+      }
+    }
+
+    /* LAB 2: POWDER PRODUCTION */
+    function setPowderMethod(method) {
+      appState.lastLabSettings.powderMethod = method;
+      const map = {
+        atomization: 'btn-pm-atom',
+        crushing: 'btn-pm-crush',
+        corrosion: 'btn-pm-corr'
+      };
+      Object.keys(map).forEach(function (k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) {
+          btn.classList.toggle('is-active', k === method);
+          btn.classList.toggle('btn-primary', k === method);
+        }
+      });
+      renderPowderSvg(method);
+      persistState();
+    }
+
+    function renderPowderSvg(method) {
+      const svg = document.getElementById('svg-powder');
+      const details = document.getElementById('powder-details');
+      const info = POWDER_DATA[method];
+      if (!svg || !info) return;
+
+      if (method === 'atomization') {
+        svg.innerHTML = `
+          <rect x="20" y="16" width="500" height="198" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="210" y="26" width="120" height="44" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="255" y="70" width="30" height="28" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="110" y="84" width="110" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="165" y="100" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">GAS INERT</text>
+          <rect x="320" y="84" width="110" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="375" y="100" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">GAS INERT</text>
+          <line x1="224" y1="96" x2="255" y2="96" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="316" y1="96" x2="285" y2="96" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="250" cy="126" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="270" cy="134" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="288" cy="124" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="235" cy="152" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="262" cy="156" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="284" cy="148" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="305" cy="158" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="130" y="178" width="280" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="270" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-primary-container)">SERBUK LOGAM ULET (BEBAS OKSIDASI)</text>
+        `;
+      } else if (method === 'crushing') {
+        svg.innerHTML = `
+          <rect x="20" y="16" width="500" height="198" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="170" cy="115" r="76" fill="var(--background)" stroke="var(--outline)" stroke-width="4"/>
+          <circle cx="170" cy="115" r="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="145,86 168,78 175,100 150,104" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="185,95 208,104 196,126 176,118" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="140,126 162,122 158,144 134,142" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="185" cy="142" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="285" y="45" width="205" height="140" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="387" y="74" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">DRUM BERPUTAR</text>
+          <text x="387" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Analogi: Pemecah Batu</text>
+          <text x="387" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Koral (Gitti) / Batu Bara</text>
+          <rect x="305" y="136" width="165" height="32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="387" y="157" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-primary-container)">LOGAM GETAS &rarr; SERBUK</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="20" y="16" width="500" height="198" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="65" y="50" width="410" height="145" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="75" y="92" width="390" height="94" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="125" y="40" width="44" height="110" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="115" y="24" width="64" height="22" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="147" y="39" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">ANODA (+)</text>
+          <rect x="370" y="40" width="44" height="110" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="360" y="24" width="64" height="22" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="392" y="39" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">KATODA (-)</text>
+          <circle cx="118" cy="166" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="136" cy="174" r="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="154" cy="168" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="172" cy="176" r="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="200" y="112" width="145" height="58" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="272" y="136" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary-container)">ANODA TERKOROSI</text>
+          <text x="272" y="154" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary-container)">KATODA TERLINDUNGI</text>
+        `;
+      }
+
+      if (details) {
+        details.innerHTML = `
+          <p class="viz-caption"><strong>${info.title}</strong> — <em>Target:</em> ${info.material}. ${info.analogy} <strong>Kunci:</strong> ${info.key}</p>
+        `;
+      }
+    }
+
+    /* LAB 3: BLENDING, IMPREGNATION & LUBRICANT RESIDUE */
+    function setBlendStep(step) {
+      appState.lastLabSettings.blendStep = step;
+      const map = {
+        dry: 'btn-blend-dry',
+        impregnation: 'btn-blend-imp',
+        green: 'btn-blend-green'
+      };
+      Object.keys(map).forEach(function (k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) {
+          btn.classList.toggle('is-active', k === step);
+          btn.classList.toggle('btn-primary', k === step);
+        }
+      });
+      renderBlendSvg();
+      persistState();
+    }
+
+    function setLubricantType(type) {
+      appState.lastLabSettings.lubricantType = type;
+      const cleanBtn = document.getElementById('btn-lube-clean');
+      const dirtyBtn = document.getElementById('btn-lube-dirty');
+      if (cleanBtn) {
+        cleanBtn.classList.toggle('is-active', type === 'clean');
+        cleanBtn.classList.toggle('btn-blue', type === 'clean');
+      }
+      if (dirtyBtn) {
+        dirtyBtn.classList.toggle('is-active', type === 'dirty');
+        dirtyBtn.classList.toggle('btn-blue', type === 'dirty');
+      }
+      renderBlendSvg();
+      persistState();
+    }
+
+    function renderBlendSvg() {
+      const svg = document.getElementById('svg-blend');
+      const cap = document.getElementById('blend-caption');
+      if (!svg || !cap) return;
+
+      const step = appState.lastLabSettings.blendStep;
+      const lube = appState.lastLabSettings.lubricantType;
+
+      let leftContent = '';
+      if (step === 'dry') {
+        leftContent = `
+          <rect x="20" y="20" width="210" height="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="125" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">SERBUK KERING (BELUM BASAH)</text>
+          <circle cx="75" cy="95" r="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="135" cy="92" r="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="182" cy="108" r="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="95" cy="150" r="21" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="155" cy="154" r="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5"/>
+          <text x="125" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Rongga kosong &bull; sulit menempel</text>
+        `;
+      } else if (step === 'impregnation') {
+        leftContent = `
+          <rect x="20" y="20" width="210" height="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="125" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">PROSES IMPREGNASI</text>
+          <circle cx="75" cy="95" r="25" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="75" cy="95" r="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="135" cy="92" r="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="135" cy="92" r="17" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="182" cy="112" r="22" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="182" cy="112" r="15" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="95" cy="150" r="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="95" cy="150" r="17" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="155" cy="154" r="25" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="155" cy="154" r="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="125" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">Pelumas melapisi permukaan partikel</text>
+        `;
+      } else {
+        leftContent = `
+          <rect x="20" y="20" width="210" height="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="125" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">GREEN COMPACT</text>
+          <rect x="52" y="64" width="146" height="106" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="64" y="76" width="122" height="82" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="125" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary-container)">BENTUK CETAKAN</text>
+          <text x="125" y="134" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary-container)">Memiliki Green Strength</text>
+          <text x="125" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">Siap dipanaskan (masih mentah)</text>
+        `;
+      }
+
+      let rightContent = '';
+      if (lube === 'clean') {
+        rightContent = `
+          <rect x="250" y="20" width="210" height="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="355" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--positive)">HASIL BAKAR: 0 RESIDU</text>
+          <rect x="282" y="64" width="146" height="106" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="355" y="112" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary)">STRUKTUR MURNI</text>
+          <text x="355" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary)">Pelumas menguap bersih</text>
+          <text x="355" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--positive)">Produk akhir kokoh &amp; bersih</text>
+        `;
+      } else {
+        rightContent = `
+          <rect x="250" y="20" width="210" height="185" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="355" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--error)">HASIL BAKAR: ADA RESIDU!</text>
+          <rect x="282" y="64" width="146" height="106" fill="var(--surface-container-high)" stroke="var(--error)" stroke-width="3"/>
+          <circle cx="315" cy="96" r="10" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="375" cy="112" r="13" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="340" cy="144" r="11" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="400" cy="148" r="9" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="355" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--error)">Abu residu merusak kekuatan!</text>
+        `;
+      }
+
+      svg.innerHTML = leftContent + rightContent;
+
+      const stepDesc = {
+        dry: `Tanpa pelumas, partikel kering sulit saling mengikat.`,
+        impregnation: `Pelumas mengalir lewat celah-celah (voids) melapisi permukaan partikel (Impregnasi).`,
+        green: `Adonan mengambil bentuk cetakan (Green Compact) dan punya kekuatan awal (Green Strength).`
+      };
+      const lubeDesc = lube === 'clean'
+        ? `Pelumas ideal terbakar habis tanpa sisa residu—logam menyatu murni!`
+        : `Peringatan: Pelumas yang meninggalkan abu/residu akan merusak produk akhir!`;
+
+      cap.textContent = `${stepDesc[step]} ${lubeDesc}`;
+    }
+
+    /* CLASS CHALLENGES (MODUL 4) */
+    function answerChallenge(topic, choice) {
+      appState.classChallenges[topic] = choice;
+      renderChallengeFeedback(topic, choice);
+      persistState();
+    }
+
+    function renderChallengeFeedback(topic, choice) {
+      if (!choice) return;
+      if (topic === 'size') {
+        const box = document.getElementById('feedback-size');
+        const btnSmall = document.getElementById('btn-ch-size-small');
+        const btnLarge = document.getElementById('btn-ch-size-large');
+        if (btnSmall) btnSmall.classList.toggle('btn-primary', choice === 'small');
+        if (btnLarge) btnLarge.classList.toggle('btn-primary', choice === 'large');
+        if (!box) return;
+        box.hidden = false;
+        const ok = choice === 'small';
+        box.className = `feedback-box ${ok ? 'is-correct' : 'is-wrong'}`;
+        box.innerHTML = `
+          <span class="status-badge ${ok ? 'status-correct' : 'status-wrong'}">${ok ? 'Tepat Sekali!' : 'Kurang Tepat'}</span>
+          <p style="margin: 0;"><strong>Jawaban Dosen: Partikel Kecil (Halus).</strong> Selama kompaksi, persentase luas permukaan yang mengalami <strong>difusi</strong> jauh lebih besar pada partikel kecil. Jika partikel terlalu besar, persentase luas kontak difusinya kecil sehingga produk lemah.</p>
+        `;
+      } else if (topic === 'roughness') {
+        const box = document.getElementById('feedback-roughness');
+        const btnRough = document.getElementById('btn-ch-rough-rough');
+        const btnSmooth = document.getElementById('btn-ch-rough-smooth');
+        if (btnRough) btnRough.classList.toggle('btn-primary', choice === 'rough');
+        if (btnSmooth) btnSmooth.classList.toggle('btn-primary', choice === 'smooth');
+        if (!box) return;
+        box.hidden = false;
+        const ok = choice === 'rough';
+        box.className = `feedback-box ${ok ? 'is-correct' : 'is-wrong'}`;
+        box.innerHTML = `
+          <span class="status-badge ${ok ? 'status-correct' : 'status-wrong'}">${ok ? 'Benar!' : 'Coba Lagi Logikanya'}</span>
+          <p style="margin: 0;"><strong>Jawaban Dosen: Permukaan Kasar (Rough).</strong> Permukaan kasar menciptakan <strong>mechanical interlocking</strong> (saling mengunci secara mekanis antar-tonjolan partikel) yang jauh lebih erat dibandingkan permukaan licin.</p>
+        `;
+      }
+    }
+
+    /* LAB 4: COMPACTION SIMULATOR */
+    function setCompactionMode(mode) {
+      appState.lastLabSettings.compactionMode = mode;
+      const map = {
+        single: 'btn-comp-single',
+        double: 'btn-comp-double',
+        hot: 'btn-comp-hot'
+      };
+      Object.keys(map).forEach(function (k) {
+        const btn = document.getElementById(map[k]);
+        if (btn) {
+          btn.classList.toggle('is-active', k === mode);
+          btn.classList.toggle('btn-primary', k === mode);
+        }
+      });
+      renderCompactionSvg(mode);
+      persistState();
+    }
+
+    function renderCompactionSvg(mode) {
+      const svg = document.getElementById('svg-compaction');
+      const cap = document.getElementById('compaction-caption');
+      if (!svg || !cap) return;
+
+      const isSingle = mode === 'single';
+      const isHot = mode === 'hot';
+
+      // Density bar widths (conceptual)
+      const topW = isHot ? 145 : 135;
+      const midW = isSingle ? 65 : (isHot ? 128 : 112);
+      const botW = isSingle ? 40 : (isHot ? 145 : 135);
+
+      const topLabel = isHot ? 'Sangat Padat+' : 'Padat Maksimum';
+      const midLabel = isSingle ? 'Menurun Drastis' : (isHot ? 'Sangat Merata' : 'Cukup Merata');
+      const botLabel = isSingle ? 'Longgar / Berpori' : (isHot ? 'Sangat Padat+' : 'Padat Maksimum');
+
+      const bottomRam = isSingle
+        ? `<rect x="75" y="185" width="130" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+           <text x="140" y="201" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">ALAS DIAM</text>`
+        : `<rect x="75" y="180" width="130" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+           <text x="140" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">RAM BAWAH (&uarr;)</text>`;
+
+      const heaterMarks = isHot
+        ? `<rect x="44" y="68" width="22" height="126" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+           <rect x="214" y="68" width="22" height="126" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+           <text x="140" y="128" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">PEMANAS DIE AKTIF</text>`
+        : `<rect x="44" y="68" width="22" height="126" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+           <rect x="214" y="68" width="22" height="126" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>`;
+
+      svg.innerHTML = `
+        <rect x="20" y="14" width="500" height="218" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+        <text x="140" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">SKEMA CETAKAN (DIE)</text>
+        <rect x="75" y="44" width="130" height="26" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+        <text x="140" y="61" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-primary)">RAM ATAS (&darr;)</text>
+        ${heaterMarks}
+        <rect x="75" y="74" width="130" height="104" fill="${isHot ? 'var(--primary-container)' : 'var(--background)'}" stroke="var(--outline)" stroke-width="2"/>
+        ${bottomRam}
+
+        <line x1="265" y1="26" x2="265" y2="218" stroke="var(--outline)" stroke-width="2"/>
+        <text x="392" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">PROFIL DENSITAS LAPISAN</text>
+
+        <text x="285" y="72" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">ATAS</text>
+        <rect x="285" y="78" width="160" height="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="285" y="78" width="${topW}" height="22" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="452" y="93" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">${topLabel}</text>
+
+        <text x="285" y="124" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">TENGAH</text>
+        <rect x="285" y="130" width="160" height="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="285" y="130" width="${midW}" height="22" fill="${isSingle ? 'var(--data-1)' : 'var(--data-2)'}" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="452" y="145" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">${midLabel}</text>
+
+        <text x="285" y="176" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">BAWAH</text>
+        <rect x="285" y="182" width="160" height="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="285" y="182" width="${botW}" height="22" fill="${isSingle ? 'var(--data-1)' : 'var(--data-2)'}" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="452" y="197" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">${botLabel}</text>
+      `;
+
+      if (mode === 'single') {
+        cap.textContent = `Single Action: Karena serbuk bukan fluida, tekanan hanya kuat di lapisan atas dekat ram yang bergerak. Densitas bawah jauh lebih rendah (tidak seragam).`;
+      } else if (mode === 'double') {
+        cap.textContent = `Double Action: Ram atas dan bawah menekan serempak sehingga lapisan atas & bawah sama-sama padat. Hasilnya densitas dan sifat produk jauh lebih seragam!`;
+      } else {
+        cap.textContent = `Hot Pressing: Cetakan dipanaskan saat kompaksi. Pelumas langsung terbakar habis tanpa residu, dan sesuai Ilmu Material, kenaikan suhu membuat difusi makin tinggi!`;
+      }
+    }
+
+    /* LAB 5: SINTERING SLIDER (DEDICATED SYNC HANDLERS) */
+    function syncSinterFromSlider(val) {
+      const n = clampSinter(val);
+      const numEl = document.getElementById('input-sinter');
+      if (numEl) numEl.value = n;
+      updateSinterView(n);
+    }
+
+    function syncSinterFromNumber(val) {
+      if (val === '') return;
+      const n = clampSinter(val);
+      const sliderEl = document.getElementById('slider-sinter');
+      if (sliderEl) sliderEl.value = n;
+      updateSinterView(n);
+    }
+
+    function applySinterPreset(val) {
+      const n = clampSinter(val);
+      const sliderEl = document.getElementById('slider-sinter');
+      const numEl = document.getElementById('input-sinter');
+      if (sliderEl) sliderEl.value = n;
+      if (numEl) numEl.value = n;
+      updateSinterView(n);
+    }
+
+    function clampSinter(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num)) return 65;
+      return Math.max(20, Math.min(100, num));
+    }
+
+    function updateSinterView(tempPct) {
+      appState.lastLabSettings.sinterTemp = tempPct;
+      renderSinterSvg(tempPct);
+      persistState();
+    }
+
+    function renderSinterSvg(tempPct) {
+      const svg = document.getElementById('svg-sinter');
+      const cap = document.getElementById('sinter-caption');
+      if (!svg || !cap) return;
+
+      const isCold = tempPct < 60;
+      const isOptimal = tempPct >= 60 && tempPct <= 70;
+      const isTooHot = tempPct > 70;
+
+      let zoneBanner = '';
+      let particles = '';
+
+      if (isCold) {
+        zoneBanner = `
+          <rect x="20" y="16" width="440" height="34" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">SUHU ${tempPct}% Tm &mdash; DIFUSI TERLALU LAMBAT (MASIH RAPUH)</text>
+        `;
+        particles = `
+          <circle cx="155" cy="122" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="240" cy="122" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="325" cy="122" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="240" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Partikel hanya bersentuhan di titik kecil</text>
+        `;
+        cap.textContent = `Pada ${tempPct}% titik leleh Base Metal, energi termal belum memadai untuk membentuk ikatan difusi padat yang kuat. Naikkan ke rentang 60–70%!`;
+      } else if (isOptimal) {
+        zoneBanner = `
+          <rect x="20" y="16" width="440" height="34" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary-container)">SUHU ${tempPct}% Tm &mdash; ZONA SINTERING OPTIMAL (60–70% Tm)</text>
+        `;
+        particles = `
+          <rect x="130" y="96" width="220" height="52" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="155" cy="122" r="35" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="240" cy="122" r="35" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="325" cy="122" r="35" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="240" y="126" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-primary)">IKATAN DIFUSI PADAT KOKOH</text>
+          <text x="240" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--positive)">Bentuk cetakan terjaga &bull; Partikel menyatu kuat</text>
+        `;
+        cap.textContent = `Tepat! Pada ${tempPct}% titik leleh Logam Basis (60–70%), terjadi difusi ikatan padat di antara partikel sehingga produk menyatu solid tanpa kehilangan bentuk cetakan.`;
+      } else {
+        zoneBanner = `
+          <rect x="20" y="16" width="440" height="34" fill="var(--error)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="240" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-error)">SUHU ${tempPct}% Tm &mdash; TERLALU PANAS! LOGAM BASIS MELELEH</text>
+        `;
+        particles = `
+          <path d="M90,152 Q160,82 240,128 T390,148 L390,165 L90,165 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="240" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--error)">Geometri rusak karena melewati batas fase padat</text>
+        `;
+        cap.textContent = `Awas! Di suhu ${tempPct}% titik leleh, Base Metal mulai meleleh cair—bentuk presisi cetakan rusak dan tidak lagi menjadi proses metalurgi serbuk yang terkontrol.`;
+      }
+
+      svg.innerHTML = `
+        <rect x="10" y="8" width="460" height="194" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+        ${zoneBanner}
+        ${particles}
+      `;
+    }
+
+    /* MODUL 6: QUIZ RENDERING & EVALUATION */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = '';
+      QUIZ_QUESTIONS.forEach(function (item, qIndex) {
+        const chosen = appState.quizAnswers[`q${qIndex}`];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === item.answer;
+
+        let optionsHtml = '';
+        item.options.forEach(function (opt, oIndex) {
+          let cls = 'btn quiz-option';
+          if (hasAnswered) {
+            if (oIndex === chosen && isCorrect) cls += ' selected-correct';
+            else if (oIndex === chosen && !isCorrect) cls += ' selected-wrong';
+            else if (oIndex === item.answer) cls += ' reveal-correct';
+          }
+          optionsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIndex}, ${oIndex})">
+              <span>${String.fromCharCode(65 + oIndex)}. ${opt}</span>
+            </button>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          feedbackHtml = `
+            <div class="feedback-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
+              <span class="status-badge ${isCorrect ? 'status-correct' : 'status-wrong'}">${isCorrect ? 'Jawaban Tepat' : 'Periksa Konsepnya'}</span>
+              <p style="margin: 0; font-size: 0.94rem;">${item.explain}</p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <h3 class="sub-title" style="font-size: 1.1rem;">${item.q}</h3>
+            <div style="display: grid; gap: var(--space-xs); margin-top: var(--space-sm);">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIndex, optIndex) {
+      appState.quizAnswers[`q${qIndex}`] = optIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizScore() {
+      let answeredCount = 0;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        const chosen = appState.quizAnswers[`q${idx}`];
+        if (typeof chosen === 'number') {
+          answeredCount++;
+          if (chosen === item.answer) score++;
+        }
+      });
+
+      const badge = document.getElementById('quiz-score-badge');
+      const bigScore = document.getElementById('quiz-big-score');
+      const heading = document.getElementById('quiz-summary-heading');
+
+      if (badge) badge.textContent = `Skor Kuis: ${score}/${QUIZ_QUESTIONS.length}`;
+      if (bigScore) bigScore.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (heading) {
+        if (answeredCount === 0) {
+          heading.textContent = `Belum ada jawaban yang dipilih — uji pemahamanmu di bawah!`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          heading.textContent = `${answeredCount} dari ${QUIZ_QUESTIONS.length} soal terjawab — lanjutkan sampai tuntas!`;
+        } else if (score >= 7) {
+          heading.textContent = `Luar biasa! Kamu sudah menguasai konsep inti Metalurgi Serbuk ala dosen kelas.`;
+        } else {
+          heading.textContent = `Selesai! Cek kembali catatan penjelasan dosen pada soal yang masih keliru.`;
+        }
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-primary');
+        btn.innerHTML = `<i data-lucide="alert-circle" width="16" height="16" aria-hidden="true"></i><span>Klik Lagi untuk Reset</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-primary');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Ulangi Kuis</span>`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* INITIALIZATION */
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (Array.isArray(saved.completedModules)) {
+        appState.completedModules = saved.completedModules;
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+      if (saved.classChallenges && typeof saved.classChallenges === 'object') {
+        appState.classChallenges = saved.classChallenges;
+      }
+      if (saved.lastLabSettings && typeof saved.lastLabSettings === 'object') {
+        appState.lastLabSettings = Object.assign({}, appState.lastLabSettings, saved.lastLabSettings);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        }
+      } catch (err) {
+        // Fallback smoothly with default state
+      }
+
+      renderProgress();
+      setFusionMode(appState.lastLabSettings.fusionMode || 'pm');
+      setPowderMethod(appState.lastLabSettings.powderMethod || 'atomization');
+      setBlendStep(appState.lastLabSettings.blendStep || 'impregnation');
+      setLubricantType(appState.lastLabSettings.lubricantType || 'clean');
+      setCompactionMode(appState.lastLabSettings.compactionMode || 'double');
+      applySinterPreset(appState.lastLabSettings.sinterTemp || 65);
+
+      if (appState.classChallenges.size) {
+        renderChallengeFeedback('size', appState.classChallenges.size);
+      }
+      if (appState.classChallenges.roughness) {
+        renderChallengeFeedback('roughness', appState.classChallenges.roughness);
+      }
+
+      renderQuiz();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>5 Fase Manajemen Proyek — Panduan Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Shared semantic & focus tokens */
+      --positive: #157347;
+      --on-positive: #ffffff;
+      --positive-container: #dcf4e6;
+      --warning: #945200;
+      --warning-container: #ffefc7;
+      --error-container: #fce4e6;
+      --focus: #006aa8;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-navy: 5px 5px 0 var(--outline);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-navy: 3px 3px 0 var(--outline);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 18ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      max-width: 24ch;
+    }
+
+    h3, .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      width: fit-content;
+    }
+
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp--navy {
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    .kicker-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .section-rule {
+      border: 0;
+      border-top: var(--ink-border);
+      margin: 0;
+    }
+
+    /* Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block--blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block--yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block--recessed {
+      background: var(--surface-container);
+      box-shadow: var(--offset-sm-navy);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm-navy);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-navy);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .btn-outline[aria-pressed="true"],
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 1px 1px 0 var(--outline);
+      transform: translate(2px, 2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Hero Masthead */
+    .hero-section {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+
+    .teacher-note {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-pink);
+    }
+
+    .teacher-note-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-tile {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .kpi-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-note {
+      font-size: 0.9375rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quick Jump Bar inside Lesson 2 */
+    .phase-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+    }
+
+    .phase-jump-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-right: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-pill:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+    }
+
+    .jump-pill.is-done {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .progress-readout {
+      margin-left: auto;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+
+    .riso-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      vertical-align: bottom;
+    }
+
+    .riso-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .riso-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .riso-table tr.is-flood {
+      background: var(--surface-container-high);
+    }
+
+    /* Phase Cards (Step-by-step) */
+    .phases-stack {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+
+    .phase-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-xl);
+    }
+
+    .phase-card:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .phase-card.is-reversed .phase-visual-col {
+      order: -1;
+    }
+
+    .phase-content {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 440px) {
+      .phase-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phase-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .phase-question {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .phase-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .detail-box {
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .detail-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .orion-case-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-left: 6px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .orion-case-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .teacher-tip-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    .teacher-tip-drawer {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .teacher-tip-drawer.is-open {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Visual Column */
+    .phase-visual-col {
+      display: grid;
+      gap: var(--space-sm);
+      position: relative;
+    }
+
+    .illustration-frame {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--offset-sm-navy);
+    }
+
+    .illustration-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .illustration-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Lesson 3: Overprint Chart */
+    .chart-panel {
+      display: grid;
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-xl);
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chart-svg-wrap {
+      min-height: 290px;
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart .mark {
+      mix-blend-mode: multiply;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .chart .mark.is-dimmed {
+      opacity: 0.16;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .legend-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--outline);
+      flex-shrink: 0;
+    }
+
+    .approach-summary {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Lesson 4: Phase Gate Simulator */
+    .gate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .gate-checklist {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .gate-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--offset-sm-navy);
+    }
+
+    .gate-item-info {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .gate-item-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .gate-item-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .gate-verdict {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-xl);
+    }
+
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      width: fit-content;
+    }
+
+    .verdict-badge.is-go {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .verdict-badge.is-revise {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .verdict-badge.is-stop {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .gate-meter-track {
+      height: 18px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .gate-meter-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Lesson 5: Benefits & Case Studies */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .benefit-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .benefit-card:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .benefit-num {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .case-switcher-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .case-rows {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .case-row-item {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      align-items: start;
+    }
+
+    /* Lesson 6: Quiz */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: 1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateX(2px);
+    }
+
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .quiz-option-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.is-right {
+      background: var(--positive-container);
+    }
+
+    .quiz-feedback.is-miss {
+      background: var(--warning-container);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-top,
+      .phase-card,
+      .gate-grid {
+        grid-template-columns: 1fr;
+      }
+      .phase-card.is-reversed .phase-visual-col {
+        order: 0;
+      }
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .phase-card,
+      .chart-panel,
+      .gate-verdict,
+      .case-switcher-panel,
+      .quiz-panel {
+        padding: var(--space-md);
+      }
+      .phase-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .case-row-item {
+        grid-template-columns: 1fr;
+      }
+      .gate-item {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO / PEMBUKA KELAS -->
+    <header class="hero-section">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <span class="stamp">Kelas Terpadu · Panduan Guru</span>
+          <h1 class="misregister display-title">5 Fase Manajemen Proyek</h1>
+          <p class="hero-lede">
+            Pelajari langkah demi langkah bagaimana sebuah proyek bergerak dari ide mentah hingga serah terima resmi—lengkap dengan ilustrasi visual, studi kasus nyata, dan simulasi keputusan.
+          </p>
+        </div>
+
+        <aside class="teacher-note" aria-label="Pengantar Guru">
+          <div class="teacher-note-header">
+            <i data-lucide="graduation-cap" width="18" height="18" aria-hidden="true"></i>
+            <span>Catatan Pembuka Guru</span>
+          </div>
+          <p>
+            Selamat datang di kelas! Bayangkan kamu diminta membangun aplikasi pemesanan untuk ribuan pelanggan dalam 12 minggu. Jika tim langsung menulis kode tanpa menyepakati tujuan, biaya, dan batas kualitasnya, proyek hampir pasti kacau di tengah jalan.
+          </p>
+          <p>
+            Di sinilah <span class="highlight-flood">fase manajemen proyek</span> berperan: membagi usaha besar menjadi lima tahap terstruktur agar kita tahu apa yang harus dikerjakan, kapan keputusan diambil, dan bagaimana memastikan hasilnya benar-benar siap digunakan.
+          </p>
+        </aside>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-tile">
+          <span class="kpi-label">Kerangka Utama</span>
+          <span class="kpi-value">5 Tahap</span>
+          <span class="kpi-note">Inisiasi hingga Penutupan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Studi Kasus Kelas</span>
+          <span class="kpi-value">Orion Retail</span>
+          <span class="kpi-note">Proyek aplikasi seluler 12 minggu</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Titik Kendali</span>
+          <span class="kpi-value">Phase Gate</span>
+          <span class="kpi-note">Keputusan berbasis bukti nyata</span>
+        </div>
+      </div>
+    </header>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 1: KONSEP DASAR -->
+    <section class="section-block reveal-on-scroll" aria-labelledby="sec-konsep">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 01 · Fondasi Akademik</span>
+        <h2 id="sec-konsep" class="misregister section-title">Jangan Tertukar: Fase Proyek vs Kelompok Proses</h2>
+        <p>
+          Sebelum melangkah ke tahap pertama, ada satu koreksi akademik penting yang perlu kita pahami bersama. Dalam praktik sehari-hari, Inisiasi hingga Penutupan sering disebut <strong>5 fase manajemen proyek</strong>. Namun secara formal dalam standar PMI (<em>Project Management Institute</em>), kelimanya diklasifikasikan sebagai <strong>Kelompok Proses Manajemen Proyek</strong>.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="riso-table">
+          <thead>
+            <tr>
+              <th scope="col">Aspek Pembanding</th>
+              <th scope="col">Fase Siklus Hidup Proyek</th>
+              <th scope="col">Kelompok Proses Manajemen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Makna</strong></td>
+              <td>Bagian-bagian siklus hidup proyek yang berisi pekerjaan dan <em>deliverable</em> yang saling berkaitan secara logis.</td>
+              <td>Kelompok aktivitas manajemen untuk menginisiasi, merencanakan, mengeksekusi, memantau/mengendalikan, dan menutup pekerjaan.</td>
+            </tr>
+            <tr>
+              <td><strong>Contoh Penamaan</strong></td>
+              <td>Berbeda tiap industri: kelayakan, desain, pembangunan, pengujian, penerapan, atau serah terima.</td>
+              <td>Tetap 5 kelompok: Inisiasi, Perencanaan, Eksekusi, Pemantauan &amp; Pengendalian, dan Penutupan.</td>
+            </tr>
+            <tr class="is-flood">
+              <td><strong>Urutan Kerja</strong></td>
+              <td>Disusun mengikuti siklus hidup proyek yang dipilih dan dapat saling tumpang tindih pada pendekatan tertentu.</td>
+              <td><strong>Saling berinteraksi dan dapat berulang</strong> di dalam satu atau beberapa fase, bukan lima kotak terisolasi.</td>
+            </tr>
+            <tr>
+              <td><strong>Tujuan Utama</strong></td>
+              <td>Menata penciptaan dan pengiriman hasil (<em>outcome</em>) proyek.</td>
+              <td>Menata cara proyek dikelola, diawasi, dan dikendalikan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 2: 5 FASE LANGKAH DEMI LANGKAH -->
+    <section class="section-block" aria-labelledby="sec-5fase">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 02 · Penjelajahan Langkah demi Langkah</span>
+        <h2 id="sec-5fase" class="misregister section-title">Lima Tahap Utama dari Ide ke Serah Terima</h2>
+        <p>
+          Sekarang mari kita ikuti perjalanan tim <strong>Orion Retail</strong> dalam meluncurkan aplikasi pemesanan seluler untuk mengatasi antrean kasir yang terlalu lama. Baca setiap fase secara berurutan, amati ilustrasinya, dan tandai fase yang sudah kamu pahami.
+        </p>
+      </div>
+
+      <nav class="phase-jump-bar" aria-label="Navigasi cepat 5 fase">
+        <span class="phase-jump-label">Lompat ke Fase:</span>
+        <button type="button" class="jump-pill" id="jump-1" onclick="scrollToPhase('fase-1')">1. Inisiasi</button>
+        <button type="button" class="jump-pill" id="jump-2" onclick="scrollToPhase('fase-2')">2. Perencanaan</button>
+        <button type="button" class="jump-pill" id="jump-3" onclick="scrollToPhase('fase-3')">3. Eksekusi</button>
+        <button type="button" class="jump-pill" id="jump-4" onclick="scrollToPhase('fase-4')">4. Pemantauan</button>
+        <button type="button" class="jump-pill" id="jump-5" onclick="scrollToPhase('fase-5')">5. Penutupan</button>
+        <span class="progress-readout" id="study-progress-text">0/5 Fase Ditandai Paham</span>
+      </nav>
+
+      <div class="phases-stack">
+        <!-- FASE 1: INISIASI -->
+        <article id="fase-1" class="phase-card reveal-on-scroll">
+          <div class="phase-content">
+            <div class="phase-header-row">
+              <span class="stamp">Fase 01 · Inisiasi</span>
+              <button type="button" class="btn btn-outline" id="check-btn-1" aria-pressed="false" onclick="togglePhaseCheck(1)">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Tandai Paham</span>
+              </button>
+            </div>
+
+            <h3 class="phase-question">“Mengapa proyek ini harus ada, dan apakah layak disetujui?”</h3>
+
+            <p>
+              Di ruang kelas manajemen proyek, inilah titik mula yang paling menentukan. Fase Inisiasi mengubah sebuah masalah atau gagasan bisnis menjadi konsep proyek yang resmi disetujui sebelum organisasi mengeluarkan biaya besar. Proyek yang tidak layak secara teknis, tidak terjangkau, atau tidak selaras dengan prioritas bisnis seharusnya dihentikan di sini.
+            </p>
+
+            <div class="phase-detail-grid">
+              <div class="detail-box">
+                <h4>Aktivitas Utama</h4>
+                <ul class="detail-list">
+                  <li>Memperjelas kebutuhan bisnis dan tujuan tingkat tinggi.</li>
+                  <li>Meninjau kelayakan (teknis, biaya, keamanan, dan manfaat).</li>
+                  <li>Mengidentifikasi pemangku kepentingan kunci dan harapannya.</li>
+                  <li>Mendapatkan otorisasi resmi melalui persetujuan manajemen.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Deliverable Kunci</h4>
+                <ul class="detail-list">
+                  <li><em>Business Case</em> (justifikasi nilai bisnis).</li>
+                  <li><em>Project Charter</em> (Piagam Proyek / dokumen otorisasi).</li>
+                  <li>Daftar awal pemangku kepentingan.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="orion-case-box">
+              <div class="orion-case-title">
+                <i data-lucide="smartphone" width="16" height="16" aria-hidden="true"></i>
+                <span>Studi Kasus Orion Retail</span>
+              </div>
+              <p>
+                Orion Retail menemukan masalah waktu antre kasir yang terlalu lama. Sponsor menetapkan hasil yang diinginkan—pemesanan lebih cepat dan nyaman—lalu tim meninjau kelayakan teknologi, biaya, dan keamanan. Manajemen senior menyetujui proyek dan menunjuk manajer proyek.
+              </p>
+            </div>
+
+            <div class="teacher-tip-toggle">
+              <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="tip-1" onclick="toggleTeacherTip('tip-1', this)">
+                <i data-lucide="message-square-quote" width="16" height="16" aria-hidden="true"></i>
+                <span>Catatan Guru: Kesalahan Umum</span>
+              </button>
+            </div>
+            <div id="tip-1" class="teacher-tip-drawer">
+              <strong>Jangan melompat ke jadwal detail terlalu cepat!</strong> Pada tahap Inisiasi, tugasmu bukan merinci ratusan tugas teknis, melainkan membuktikan bahwa proyek ini layak dikerjakan dan memiliki sponsor yang berwenang memberi lampu hijau.
+            </div>
+          </div>
+
+          <div class="phase-visual-col">
+            <div class="illustration-frame">
+              <svg viewBox="0 0 440 310" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background framing grid -->
+                <rect x="10" y="10" width="420" height="290" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <!-- Step 1: Problem Box -->
+                <rect x="26" y="42" width="110" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="26" y="42" width="110" height="24" rx="4" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2" />
+                <text x="81" y="58" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary)">MASALAH</text>
+                <text x="81" y="88" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Antrean Kasir</text>
+                <text x="81" y="104" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Terlalu Lama</text>
+
+                <!-- Arrow 1 -->
+                <line x1="136" y1="84" x2="164" y2="84" stroke="var(--outline)" stroke-width="2.5" />
+                <polygon points="162,78 174,84 162,90" fill="var(--outline)" />
+
+                <!-- Step 2: Feasibility Overprint Lens -->
+                <circle cx="212" cy="88" r="40" fill="var(--primary-container)" style="mix-blend-mode: multiply;" />
+                <circle cx="228" cy="100" r="34" fill="var(--secondary)" style="mix-blend-mode: multiply;" />
+                <circle cx="218" cy="92" r="42" fill="none" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="218" y="88" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">KELAYAKAN</text>
+                <text x="218" y="103" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9.5" font-weight="600" fill="var(--on-surface)">Biaya · Aman</text>
+
+                <!-- Arrow 2 -->
+                <line x1="262" y1="88" x2="290" y2="88" stroke="var(--outline)" stroke-width="2.5" />
+                <polygon points="288,82 300,88 288,94" fill="var(--outline)" />
+
+                <!-- Step 3: Project Charter Document -->
+                <rect x="304" y="34" width="110" height="122" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="304" y="34" width="110" height="28" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="359" y="52" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary)">PIAGAM</text>
+                <line x1="318" y1="78" x2="400" y2="78" stroke="var(--outline-variant)" stroke-width="3" />
+                <line x1="318" y1="90" x2="386" y2="90" stroke="var(--outline-variant)" stroke-width="3" />
+                <line x1="318" y1="102" x2="394" y2="102" stroke="var(--outline-variant)" stroke-width="3" />
+                <!-- Approval stamp -->
+                <rect x="316" y="116" width="86" height="24" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="359" y="132" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">DISETUJUI</text>
+
+                <!-- Bottom Row: Stakeholders & PM -->
+                <rect x="26" y="176" width="388" height="104" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="42" y="198" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">PEMANGKU KEPENTINGAN &amp; OTORISASI</text>
+
+                <circle cx="72" cy="236" r="18" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="72" y="240" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary)">SPN</text>
+                <text x="72" y="268" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Sponsor</text>
+
+                <line x1="94" y1="236" x2="180" y2="236" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+
+                <circle cx="204" cy="236" r="18" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="204" y="240" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">PM</text>
+                <text x="204" y="268" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Manajer Proyek</text>
+
+                <line x1="226" y1="236" x2="312" y2="236" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+
+                <circle cx="336" cy="236" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="336" y="240" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">TIM</text>
+                <text x="336" y="268" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Pengguna &amp; Staf</text>
+              </svg>
+            </div>
+            <p class="illustration-caption">
+              Visual 1: Masalah bisnis diuji kelayakannya sebelum menghasilkan Piagam Proyek yang memberi wewenang resmi kepada Manajer Proyek.
+            </p>
+          </div>
+        </article>
+
+        <!-- FASE 2: PERENCANAAN -->
+        <article id="fase-2" class="phase-card is-reversed reveal-on-scroll">
+          <div class="phase-content">
+            <div class="phase-header-row">
+              <span class="stamp">Fase 02 · Perencanaan</span>
+              <button type="button" class="btn btn-outline" id="check-btn-2" aria-pressed="false" onclick="togglePhaseCheck(2)">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Tandai Paham</span>
+              </button>
+            </div>
+
+            <h3 class="phase-question">“Bagaimana cara tim mencapai tujuan itu secara terukur?”</h3>
+
+            <p>
+              Begitu piagam proyek disahkan, kita masuk ke ruang perencanaan. Perencanaan bukan sekadar membuat kalender tanggal. Di sini, tim memecah ruang lingkup menjadi bagian kerja yang mudah dikelola menggunakan <em>Work Breakdown Structure</em> (WBS), lalu mengintegrasikan jadwal, biaya, kualitas, risiko, komunikasi, dan kriteria penerimaan menjadi acuan dasar (<em>baseline</em>).
+            </p>
+
+            <div class="phase-detail-grid">
+              <div class="detail-box">
+                <h4>Aktivitas Utama</h4>
+                <ul class="detail-list">
+                  <li>Menetapkan ruang lingkup &amp; memecahnya menjadi paket kerja (WBS).</li>
+                  <li>Menyusun jadwal, <em>milestone</em>, kebutuhan sumber daya, dan estimasi biaya.</li>
+                  <li>Merencanakan manajemen kualitas, risiko, komunikasi, dan pengadaan.</li>
+                  <li>Menetapkan <em>baseline</em> serta aturan persetujuan perubahan.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Deliverable Kunci</h4>
+                <ul class="detail-list">
+                  <li>Rencana Manajemen Proyek terintegrasi.</li>
+                  <li><em>Baseline</em> ruang lingkup, jadwal, dan anggaran.</li>
+                  <li>Daftar risiko (<em>risk register</em>) dan paket kerja.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="orion-case-box">
+              <div class="orion-case-title">
+                <i data-lucide="smartphone" width="16" height="16" aria-hidden="true"></i>
+                <span>Studi Kasus Orion Retail</span>
+              </div>
+              <p>
+                Tim memecah aplikasi menjadi modul pemesanan, pembayaran, akun, notifikasi, dan pelaporan. Manajer proyek menyusun jadwal 12 minggu (desain, pengembangan, pengujian, persiapan peluncuran), menghitung biaya, mencatat risiko utama, serta menyepakati frekuensi laporan dan kriteria penerimaan.
+              </p>
+            </div>
+
+            <div class="teacher-tip-toggle">
+              <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="tip-2" onclick="toggleTeacherTip('tip-2', this)">
+                <i data-lucide="message-square-quote" width="16" height="16" aria-hidden="true"></i>
+                <span>Catatan Guru: Mengapa Baseline Penting?</span>
+              </button>
+            </div>
+            <div id="tip-2" class="teacher-tip-drawer">
+              <strong>Tanpa <em>baseline</em>, kamu tidak bisa mengukur keterlambatan!</strong> <em>Baseline</em> adalah garis patokan yang disetujui bersama—nanti di Fase 4, kinerja aktual akan selalu dibandingkan dengan patokan ini.
+            </div>
+          </div>
+
+          <div class="phase-visual-col">
+            <div class="illustration-frame">
+              <svg viewBox="0 0 440 310" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="420" height="290" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <!-- WBS Tree Header -->
+                <text x="26" y="34" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">STRUKTUR RINCIAN KERJA (WBS)</text>
+                <rect x="145" y="44" width="150" height="30" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="220" y="63" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">APLIKASI ORION</text>
+
+                <!-- Tree Connectors -->
+                <line x1="220" y1="74" x2="220" y2="92" stroke="var(--outline)" stroke-width="2" />
+                <line x1="70" y1="92" x2="370" y2="92" stroke="var(--outline)" stroke-width="2" />
+                <line x1="70" y1="92" x2="70" y2="106" stroke="var(--outline)" stroke-width="2" />
+                <line x1="170" y1="92" x2="170" y2="106" stroke="var(--outline)" stroke-width="2" />
+                <line x1="270" y1="92" x2="270" y2="106" stroke="var(--outline)" stroke-width="2" />
+                <line x1="370" y1="92" x2="370" y2="106" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- WBS Child Modules -->
+                <rect x="28" y="106" width="84" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="70" y="126" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Pemesanan</text>
+
+                <rect x="128" y="106" width="84" height="32" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="170" y="126" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Pembayaran</text>
+
+                <rect x="228" y="106" width="84" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="270" y="126" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Akun User</text>
+
+                <rect x="328" y="106" width="84" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="370" y="126" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Notifikasi</text>
+
+                <!-- 12-Week Timeline / Baseline -->
+                <rect x="26" y="160" width="388" height="122" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="40" y="182" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">JADWAL BASELINE 12 MINGGU</text>
+
+                <!-- Week markers -->
+                <text x="126" y="182" font-family="Space Mono, monospace" font-size="9" fill="var(--on-surface-variant)">M1</text>
+                <text x="226" y="182" font-family="Space Mono, monospace" font-size="9" fill="var(--on-surface-variant)">M4</text>
+                <text x="306" y="182" font-family="Space Mono, monospace" font-size="9" fill="var(--on-surface-variant)">M8</text>
+                <text x="382" y="182" font-family="Space Mono, monospace" font-size="9" fill="var(--on-surface-variant)">M12</text>
+
+                <!-- Gantt Bars -->
+                <text x="40" y="206" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Desain</text>
+                <rect x="120" y="194" width="86" height="16" rx="2" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5" />
+
+                <text x="40" y="232" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Bangun</text>
+                <rect x="176" y="220" width="142" height="16" rx="2" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" style="mix-blend-mode: multiply;" />
+
+                <text x="40" y="258" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Uji &amp; Siap</text>
+                <rect x="292" y="246" width="102" height="16" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+
+                <!-- Milestone Diamond -->
+                <polygon points="394,244 402,254 394,264 386,254" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5" />
+              </svg>
+            </div>
+            <p class="illustration-caption">
+              Visual 2: WBS memecah produk besar menjadi modul terukur, lalu dipetakan ke jadwal 12 minggu dengan tonggak waktu (milestone) dan patokan baseline.
+            </p>
+          </div>
+        </article>
+
+        <!-- FASE 3: EKSEKUSI -->
+        <article id="fase-3" class="phase-card reveal-on-scroll">
+          <div class="phase-content">
+            <div class="phase-header-row">
+              <span class="stamp">Fase 03 · Eksekusi</span>
+              <button type="button" class="btn btn-outline" id="check-btn-3" aria-pressed="false" onclick="togglePhaseCheck(3)">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Tandai Paham</span>
+              </button>
+            </div>
+
+            <h3 class="phase-question">“Saatnya bekerja—bagaimana rencana diubah menjadi hasil nyata?”</h3>
+
+            <p>
+              Di sinilah sebagian besar tenaga, anggaran, dan waktu tim dicurahkan. Anggota tim menjalankan paket pekerjaan sesuai rencana, sementara manajer proyek mengoordinasikan orang, pemasok, alat, dan arus komunikasi. Ingat prinsip penting: <strong>kualitas harus dibangun ke dalam pekerjaan sejak dibuat</strong>, bukan baru diperiksa saat proyek hampir selesai.
+            </p>
+
+            <div class="phase-detail-grid">
+              <div class="detail-box">
+                <h4>Aktivitas Utama</h4>
+                <ul class="detail-list">
+                  <li>Mengerjakan tugas sesuai rencana proyek.</li>
+                  <li>Mengoordinasikan tim, alat, pemasok, dan informasi.</li>
+                  <li>Menjaga komunikasi aktif dengan pemangku kepentingan.</li>
+                  <li>Menanamkan standar kualitas pada setiap hasil kerja.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Deliverable Kunci</h4>
+                <ul class="detail-list">
+                  <li><em>Deliverable</em> yang selesai maupun bertahap.</li>
+                  <li>Hasil kerja (<em>work results</em>) dan modul teruji.</li>
+                  <li>Dokumentasi kemajuan tim.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="orion-case-box">
+              <div class="orion-case-title">
+                <i data-lucide="smartphone" width="16" height="16" aria-hidden="true"></i>
+                <span>Studi Kasus Orion Retail</span>
+              </div>
+              <p>
+                Desainer merampungkan antarmuka dan alur pengguna, pengembang membangun fitur serta mengintegrasikan sistem pembayaran, sementara penguji mulai memeriksa komponen yang selesai terhadap kriteria penerimaan. Manajer proyek menuntaskan konflik sumber daya dan menjaga semua pihak tetap terinformasi.
+              </p>
+            </div>
+
+            <div class="teacher-tip-toggle">
+              <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="tip-3" onclick="toggleTeacherTip('tip-3', this)">
+                <i data-lucide="message-square-quote" width="16" height="16" aria-hidden="true"></i>
+                <span>Catatan Guru: Eksekusi Tidak Berjalan Sendiri</span>
+              </button>
+            </div>
+            <div id="tip-3" class="teacher-tip-drawer">
+              <strong>Eksekusi hanya efektif bila diawasi secara bersamaan!</strong> Jika tim bekerja keras tanpa ada yang mengukur apakah biaya dan jadwalnya masih wajar, mereka bisa melenceng jauh dari rencana awal.
+            </div>
+          </div>
+
+          <div class="phase-visual-col">
+            <div class="illustration-frame">
+              <svg viewBox="0 0 440 310" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="420" height="290" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <text x="26" y="34" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">KOORDINASI LINTAS TIM &amp; PRODUKSI</text>
+
+                <!-- Left Team Tracks -->
+                <rect x="26" y="54" width="128" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="90" y="76" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--primary)">1. DESAINER UI</text>
+                <text x="90" y="94" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" fill="var(--on-surface)">Alur &amp; Antarmuka</text>
+
+                <rect x="26" y="124" width="128" height="52" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="90" y="146" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">2. PENGEMBANG</text>
+                <text x="90" y="164" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" fill="var(--on-surface)">Fitur &amp; Pembayaran</text>
+
+                <rect x="26" y="194" width="128" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="90" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--primary)">3. PENGUJI QA</text>
+                <text x="90" y="234" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" fill="var(--on-surface)">Cek Kriteria Terima</text>
+
+                <!-- Converging Arrows -->
+                <path d="M154 80 L196 130" stroke="var(--outline)" stroke-width="2" fill="none" />
+                <line x1="154" y1="150" x2="198" y2="150" stroke="var(--outline)" stroke-width="2.5" />
+                <path d="M154 220 L196 170" stroke="var(--outline)" stroke-width="2" fill="none" />
+                <polygon points="195,144 207,150 195,156" fill="var(--outline)" />
+
+                <!-- Center App Deliverable Build -->
+                <rect x="212" y="54" width="114" height="202" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="224" y="72" width="90" height="156" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <!-- Screen UI blocks -->
+                <rect x="232" y="82" width="74" height="32" rx="3" fill="var(--data-1)" />
+                <text x="269" y="102" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-primary)">ORION APP</text>
+                <rect x="232" y="122" width="74" height="44" rx="3" fill="var(--secondary)" style="mix-blend-mode: multiply;" />
+                <rect x="242" y="132" width="54" height="24" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="269" y="148" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">ORDER</text>
+                <line x1="232" y1="180" x2="306" y2="180" stroke="var(--outline)" stroke-width="2" />
+                <line x1="232" y1="194" x2="286" y2="194" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="269" cy="242" r="6" fill="var(--outline)" />
+
+                <!-- Right Quality & Output Badge -->
+                <line x1="326" y1="150" x2="348" y2="150" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="348" y="98" width="70" height="104" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="383" y="136" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface)">HASIL</text>
+                <text x="383" y="152" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface)">NYATA</text>
+                <text x="383" y="176" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9" font-weight="600" fill="var(--on-surface)">Kualitas</text>
+                <text x="383" y="188" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9" font-weight="600" fill="var(--on-surface)">Terbangun</text>
+
+                <!-- Bottom PM Coordination Bar -->
+                <rect x="26" y="264" width="392" height="24" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="222" y="280" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-primary)">MANAJER PROYEK: SINKRONISASI SUMBER DAYA &amp; KOMUNIKASI</text>
+              </svg>
+            </div>
+            <p class="illustration-caption">
+              Visual 3: Berbagai spesialis bekerja paralel mengubah rancangan menjadi fitur aplikasi nyata dengan standar kualitas bawaan.
+            </p>
+          </div>
+        </article>
+
+        <!-- FASE 4: PEMANTAUAN & PENGENDALIAN -->
+        <article id="fase-4" class="phase-card is-reversed reveal-on-scroll">
+          <div class="phase-content">
+            <div class="phase-header-row">
+              <span class="stamp">Fase 04 · Pemantauan &amp; Pengendalian</span>
+              <button type="button" class="btn btn-outline" id="check-btn-4" aria-pressed="false" onclick="togglePhaseCheck(4)">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Tandai Paham</span>
+              </button>
+            </div>
+
+            <h3 class="phase-question">“Apakah proyek masih di jalur rencana—dan apa koreksinya jika melenceng?”</h3>
+
+            <p>
+              Banyak pemula mengira Pemantauan dan Pengendalian hanya terjadi setelah Eksekusi selesai. Keliru! Tahap ini berjalan <strong>berdampingan</strong> sepanjang proyek berlangsung. Tugas manajer bukan sekadar mencatat keterlambatan, melainkan mengevaluasi dampaknya, menilai opsi, menyetujui perubahan resmi, lalu mengambil tindakan korektif atau preventif sebelum masalah kecil membesar.
+            </p>
+
+            <div class="phase-detail-grid">
+              <div class="detail-box">
+                <h4>Aktivitas Utama</h4>
+                <ul class="detail-list">
+                  <li>Melacak ruang lingkup, jadwal, biaya, kualitas, risiko, dan isu.</li>
+                  <li>Membandingkan kinerja aktual dengan <em>baseline</em> rencana.</li>
+                  <li>Menilai dampak setiap permintaan perubahan sebelum disetujui.</li>
+                  <li>Menjalankan tindakan korektif atau preventif.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Deliverable Kunci</h4>
+                <ul class="detail-list">
+                  <li>Laporan kinerja (<em>performance reports</em>) &amp; prakiraan.</li>
+                  <li>Permintaan perubahan yang disetujui (<em>approved changes</em>).</li>
+                  <li>Pembaruan rencana dan log proyek.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="orion-case-box">
+              <div class="orion-case-title">
+                <i data-lucide="smartphone" width="16" height="16" aria-hidden="true"></i>
+                <span>Studi Kasus Orion Retail</span>
+              </div>
+              <p>
+                Tim mendapati integrasi pembayaran terlambat 5 hari kerja. Manajer proyek mengevaluasi dampaknya pada pengujian dan kesiapan rilis, lalu merealokasi seorang spesialis dari tugas berprioritas lebih rendah setelah menimbang komprominya. Prakiraan jadwal dan laporan pemangku kepentingan segera diperbarui.
+              </p>
+            </div>
+
+            <div class="teacher-tip-toggle">
+              <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="tip-4" onclick="toggleTeacherTip('tip-4', this)">
+                <i data-lucide="message-square-quote" width="16" height="16" aria-hidden="true"></i>
+                <span>Catatan Guru: Bedakan Pemantauan vs Pengendalian</span>
+              </button>
+            </div>
+            <div id="tip-4" class="teacher-tip-drawer">
+              <strong>Memantau = mengukur &amp; mengamati. Mengendalikan = bertindak!</strong> Melihat laporan terlambat 5 hari adalah pemantauan; merealokasi spesialis untuk mengejar ketertinggalan adalah pengendalian.
+            </div>
+          </div>
+
+          <div class="phase-visual-col">
+            <div class="illustration-frame">
+              <svg viewBox="0 0 440 310" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="420" height="290" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <text x="26" y="34" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">RADAR KINERJA: RENCANA VS AKTUAL</text>
+
+                <!-- Plot Area -->
+                <rect x="44" y="48" width="366" height="166" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <line x1="44" y1="104" x2="410" y2="104" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="44" y1="158" x2="410" y2="158" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+                <!-- Planned Baseline Line -->
+                <polyline points="56,198 150,162 245,124 340,86 396,64" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-dasharray="6 4" />
+                <text x="330" y="68" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">BASELINE</text>
+
+                <!-- Actual Curve dipping -->
+                <polyline points="56,198 150,164 236,162" fill="none" stroke="var(--data-4)" stroke-width="3.5" />
+                <circle cx="236" cy="162" r="6" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Callout for Deviation -->
+                <rect x="148" y="174" width="122" height="32" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="209" y="188" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">TELAT 5 HARI</text>
+                <text x="209" y="200" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9" fill="var(--on-surface)">Integrasi Bayar</text>
+
+                <!-- Corrective Forecast Line -->
+                <polyline points="236,162 316,112 396,68" fill="none" stroke="var(--data-1)" stroke-width="3.5" />
+                <circle cx="396" cy="68" r="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="304" y="138" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--data-1)">PRAKIRAAN BARU</text>
+
+                <!-- Bottom Corrective Action Cards -->
+                <rect x="26" y="230" width="184" height="54" rx="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" style="mix-blend-mode: multiply;" />
+                <rect x="26" y="230" width="184" height="54" rx="6" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <text x="118" y="252" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface)">1. EVALUASI DAMPAK</text>
+                <text x="118" y="270" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" fill="var(--on-surface)">Cek efek ke uji rilis</text>
+
+                <line x1="210" y1="257" x2="232" y2="257" stroke="var(--outline)" stroke-width="2.5" />
+                <polygon points="230,251 242,257 230,263" fill="var(--outline)" />
+
+                <rect x="244" y="230" width="170" height="54" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="329" y="252" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-primary)">2. TINDAKAN KOREKSI</text>
+                <text x="329" y="270" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" fill="var(--on-primary)">Realokasi Spesialis</text>
+              </svg>
+            </div>
+            <p class="illustration-caption">
+              Visual 4: Ketika kurva aktual menyimpang 5 hari dari baseline, manajer mengevaluasi dampak lalu melakukan realokasi untuk mengembalikan jadwal ke target.
+            </p>
+          </div>
+        </article>
+
+        <!-- FASE 5: PENUTUPAN -->
+        <article id="fase-5" class="phase-card reveal-on-scroll">
+          <div class="phase-content">
+            <div class="phase-header-row">
+              <span class="stamp">Fase 05 · Penutupan</span>
+              <button type="button" class="btn btn-outline" id="check-btn-5" aria-pressed="false" onclick="togglePhaseCheck(5)">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Tandai Paham</span>
+              </button>
+            </div>
+
+            <h3 class="phase-question">“Apakah semua hasil telah diterima resmi dan ilmunya tersimpan?”</h3>
+
+            <p>
+              Proyek yang baik tidak berhenti begitu saja saat aplikasi selesai dibuat—ia ditutup secara tertib. Tanpa penutupan formal, organisasi berisiko meninggalkan tanggung jawab menggantung, kontrak pemasok masih terbuka, arsip hilang, dan pelajaran berharga menguap begitu tim bubar. Penutupan memastikan transisi mulus ke tim operasional.
+            </p>
+
+            <div class="phase-detail-grid">
+              <div class="detail-box">
+                <h4>Aktivitas Utama</h4>
+                <ul class="detail-list">
+                  <li>Mengonfirmasi penerimaan resmi seluruh <em>deliverable</em>.</li>
+                  <li>Menyerahkan hasil ke tim operasional atau pelanggan.</li>
+                  <li>Menutup kontrak pemasok dan mengarsipkan dokumen proyek.</li>
+                  <li>Melepas sumber daya serta mencatat <em>lessons learned</em>.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Deliverable Kunci</h4>
+                <ul class="detail-list">
+                  <li>Catatan penerimaan resmi &amp; dokumen serah terima.</li>
+                  <li>Laporan penutupan proyek (<em>closure report</em>).</li>
+                  <li>Arsip proyek dan dokumen <em>lessons learned</em>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="orion-case-box">
+              <div class="orion-case-title">
+                <i data-lucide="smartphone" width="16" height="16" aria-hidden="true"></i>
+                <span>Studi Kasus Orion Retail</span>
+              </div>
+              <p>
+                Orion Retail menerima persetujuan penerimaan resmi atas aplikasi seluler yang selesai. Solusi diserahkan kepada tim operasi dan dukungan, kewajiban pemasok ditutup, arsip disimpan, dan tim mencatat pelajaran penting mengenai uji integrasi, persetujuan pemangku kepentingan, dan kesiapan peluncuran.
+              </p>
+            </div>
+
+            <div class="teacher-tip-toggle">
+              <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="tip-5" onclick="toggleTeacherTip('tip-5', this)">
+                <i data-lucide="message-square-quote" width="16" height="16" aria-hidden="true"></i>
+                <span>Catatan Guru: Harta Karun di Akhir Proyek</span>
+              </button>
+            </div>
+            <div id="tip-5" class="teacher-tip-drawer">
+              <strong>Dokumentasi <em>Lessons Learned</em> adalah modal proyek berikutnya!</strong> Mencatat apa yang berhasil dan apa yang menghambat (misalnya uji integrasi pembayaran) membuat tim berikutnya tidak mengulangi kesalahan yang sama.
+            </div>
+          </div>
+
+          <div class="phase-visual-col">
+            <div class="illustration-frame">
+              <svg viewBox="0 0 440 310" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="420" height="290" rx="8" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+                <text x="26" y="34" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--tertiary)">SERAH TERIMA RESMI &amp; ARSIP PENGETAHUAN</text>
+
+                <!-- Left: Acceptance & Contract Closure Checklist -->
+                <rect x="26" y="52" width="144" height="146" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="26" y="52" width="144" height="26" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="98" y="69" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-primary)">VERIFIKASI AKHIR</text>
+
+                <rect x="38" y="92" width="14" height="14" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <polyline points="41,99 44,102 50,95" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <text x="60" y="103" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-surface)">Penerimaan Resmi</text>
+
+                <rect x="38" y="122" width="14" height="14" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <polyline points="41,129 44,132 50,125" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <text x="60" y="133" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-surface)">Kontrak Ditutup</text>
+
+                <rect x="38" y="152" width="14" height="14" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <polyline points="41,159 44,162 50,155" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <text x="60" y="163" font-family="Work Sans, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-surface)">Sumber Daya Lepas</text>
+
+                <!-- Handover Arrow -->
+                <line x1="172" y1="125" x2="218" y2="125" stroke="var(--outline)" stroke-width="3" />
+                <polygon points="216,118 230,125 216,132" fill="var(--outline)" />
+                <text x="200" y="110" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="var(--on-surface)">SERAH</text>
+
+                <!-- Right: Operations Team Transition -->
+                <rect x="234" y="52" width="180" height="146" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="324" cy="108" r="32" fill="var(--secondary)" style="mix-blend-mode: multiply;" />
+                <circle cx="324" cy="108" r="32" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <text x="324" y="112" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">OPERASI</text>
+                <text x="324" y="158" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Tim Operasi &amp; Support</text>
+                <text x="324" y="176" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="9.5" fill="var(--on-surface)">Aplikasi Siap Digunakan</text>
+
+                <!-- Bottom: Archive & Lessons Learned -->
+                <rect x="26" y="216" width="388" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="40" y="228" width="44" height="44" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+                <text x="62" y="254" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary)">ARSIP</text>
+                <text x="102" y="245" font-family="Space Mono, monospace" font-size="10.5" font-weight="700" fill="var(--on-surface)">LESSONS LEARNED &amp; DOKUMENTASI</text>
+                <text x="102" y="264" font-family="Work Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Menjaga pengetahuan organisasi untuk proyek masa depan.</text>
+              </svg>
+            </div>
+            <p class="illustration-caption">
+              Visual 5: Penerimaan formal dan penutupan kontrak memastikan transisi mulus ke tim operasional sekaligus mengabadikan pelajaran berharga.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 3: GRAFIK OVERPRINT INTERAKTIF (TUMPANG TINDIH & METODE) -->
+    <section class="section-block reveal-on-scroll" aria-labelledby="sec-overlap">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 03 · Dinamika Proyek Nyata</span>
+        <h2 id="sec-overlap" class="misregister section-title">Apakah Fase Manajemen Proyek Bisa Tumpang Tindih?</h2>
+        <p>
+          <strong>Ya, sangat bisa!</strong> Menganggap proyek harus menuntaskan 100% perencanaan sebelum eksekusi dimulai terlalu kaku untuk banyak situasi nyata. Pilih pendekatan pengiriman di bawah ini untuk melihat bagaimana intensitas kerja 5 proses saling bertumpang tindih dari awal hingga akhir proyek.
+        </p>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-controls">
+          <div class="btn-group" role="group" aria-label="Pilih pendekatan pengiriman proyek">
+            <button type="button" class="btn btn-secondary" id="mode-predictive" aria-pressed="true" onclick="setDeliveryMode('predictive')">Prediktif (Waterfall)</button>
+            <button type="button" class="btn btn-outline" id="mode-adaptive" aria-pressed="false" onclick="setDeliveryMode('adaptive')">Adaptif (Agile)</button>
+            <button type="button" class="btn btn-outline" id="mode-hybrid" aria-pressed="false" onclick="setDeliveryMode('hybrid')">Hibrida (Hybrid)</button>
+          </div>
+          <span class="stamp stamp--navy" id="chart-mode-tag">Kurva Riso Overprint</span>
+        </div>
+
+        <div class="chart-svg-wrap">
+          <svg id="overprint-chart" class="chart" viewBox="0 0 760 290" role="img" aria-label="Grafik tingkat aktivitas lima proses manajemen proyek sepanjang durasi proyek" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gridlines & Axes -->
+            <line x1="54" y1="40" x2="730" y2="40" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="54" y1="100" x2="730" y2="100" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="54" y1="160" x2="730" y2="160" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="54" y1="220" x2="730" y2="220" stroke="var(--outline)" stroke-width="2" />
+            <line x1="54" y1="26" x2="54" y2="220" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Y-axis labels -->
+            <text x="44" y="44" text-anchor="end" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface-variant)">TINGGI</text>
+            <text x="44" y="132" text-anchor="end" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SEDANG</text>
+            <text x="44" y="222" text-anchor="end" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface-variant)">0%</text>
+
+            <!-- X-axis labels -->
+            <text x="64" y="242" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface)">AWAL (0%)</text>
+            <text x="392" y="242" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface)">TENGAH PROYEK (50%)</text>
+            <text x="724" y="242" text-anchor="end" font-family="Space Mono, monospace" font-size="10" fill="var(--on-surface)">SELESAI (100%)</text>
+
+            <!-- Dynamic Overprint Area Curves -->
+            <g id="chart-curves-layer"></g>
+
+            <!-- Direct Chart Annotations -->
+            <g id="chart-annotations-layer"></g>
+          </svg>
+        </div>
+
+        <div class="chart-legend" role="group" aria-label="Sorot seri proses pada grafik">
+          <button type="button" class="legend-chip" data-series="all" aria-pressed="true" onclick="highlightSeries('all', this)">Semua Proses</button>
+          <button type="button" class="legend-chip" data-series="init" aria-pressed="false" onclick="highlightSeries('init', this)">
+            <span class="legend-swatch" style="background: var(--data-3);"></span>Inisiasi
+          </button>
+          <button type="button" class="legend-chip" data-series="plan" aria-pressed="false" onclick="highlightSeries('plan', this)">
+            <span class="legend-swatch" style="background: var(--data-1);"></span>Perencanaan
+          </button>
+          <button type="button" class="legend-chip" data-series="exec" aria-pressed="false" onclick="highlightSeries('exec', this)">
+            <span class="legend-swatch" style="background: var(--data-2);"></span>Eksekusi
+          </button>
+          <button type="button" class="legend-chip" data-series="mon" aria-pressed="false" onclick="highlightSeries('mon', this)">
+            <span class="legend-swatch" style="background: var(--data-4);"></span>Pemantauan &amp; Kontrol
+          </button>
+          <button type="button" class="legend-chip" data-series="close" aria-pressed="false" onclick="highlightSeries('close', this)">
+            <span class="legend-swatch" style="background: var(--primary-container);"></span>Penutupan
+          </button>
+        </div>
+
+        <div class="approach-summary" id="approach-summary">
+          <h3>Pendekatan Prediktif (Waterfall)</h3>
+          <p>
+            Ruang lingkup dan perencanaan rinci ditetapkan lebih awal, lalu proyek mengalir berurutan melalui fase seperti kelayakan, desain, pembangunan, pengujian, dan penerapan dengan persetujuan formal di antara titik-titik besar. Perhatikan bagaimana kurva Perencanaan memuncak di awal, lalu memberi jalan pada Eksekusi yang dominan di tengah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 4: SIMULATOR GERBANG FASE (PHASE GATE) -->
+    <section class="section-block reveal-on-scroll" aria-labelledby="sec-gate">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 04 · Tata Kelola &amp; Pengambilan Keputusan</span>
+        <h2 id="sec-gate" class="misregister section-title">Simulasi Gerbang Fase (Phase Gate)</h2>
+        <p>
+          Bagaimana cara mencegah proyek yang belum siap dipaksa meluncur hanya karena tekanan jadwal? Jawabannya adalah <strong>Gerbang Fase</strong>—titik peninjauan formal berbasis bukti nyata. Cobalah berperan sebagai dewan peninjau peluncuran aplikasi <strong>Orion Retail</strong> dan ubah kondisi tiap bukti kesiapan di bawah ini.
+        </p>
+      </div>
+
+      <div class="gate-grid">
+        <div class="gate-checklist" role="group" aria-label="Kriteria bukti kesiapan peluncuran">
+          <div class="gate-item">
+            <div class="gate-item-info">
+              <span class="gate-item-title">1. Pengujian Keamanan (Security Testing)</span>
+              <span class="gate-item-desc">Wajib bebas dari cacat keamanan kritis pada sistem pembayaran dan data pelanggan.</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="gate-btn-sec" aria-pressed="true" onclick="toggleGateItem('sec')">Terpenuhi</button>
+          </div>
+
+          <div class="gate-item">
+            <div class="gate-item-info">
+              <span class="gate-item-title">2. User Acceptance Testing (UAT)</span>
+              <span class="gate-item-desc">Perwakilan pengguna mengonfirmasi alur pemesanan berjalan sesuai kriteria penerimaan.</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="gate-btn-uat" aria-pressed="true" onclick="toggleGateItem('uat')">Terpenuhi</button>
+          </div>
+
+          <div class="gate-item">
+            <div class="gate-item-info">
+              <span class="gate-item-title">3. Kesiapan Dukungan Operasional</span>
+              <span class="gate-item-desc">Tim dukungan teknis siap menangani tiket pelanggan dan pemantauan sistem harian.</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="gate-btn-ops" aria-pressed="true" onclick="toggleGateItem('ops')">Terpenuhi</button>
+          </div>
+
+          <div class="gate-item">
+            <div class="gate-item-info">
+              <span class="gate-item-title">4. Pelatihan Staf &amp; Panduan Selesai</span>
+              <span class="gate-item-desc">Karyawan toko sudah dilatih memproses pesanan seluler dari aplikasi baru.</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="gate-btn-trn" aria-pressed="false" onclick="toggleGateItem('trn')">Belum Siap</button>
+          </div>
+        </div>
+
+        <div class="gate-verdict" aria-live="polite">
+          <span class="kicker-note">Keputusan Dewan Gerbang</span>
+          <div id="gate-verdict-badge" class="verdict-badge is-revise">Perlu Perbaikan Terbatas</div>
+          <h3 id="gate-verdict-title">Tunda Peluncuran Sampai Pelatihan Selesai</h3>
+          <div class="gate-meter-track" aria-hidden="true">
+            <div id="gate-meter-fill" class="gate-meter-fill" style="width: 75%;"></div>
+          </div>
+          <p id="gate-verdict-desc">
+            Tiga dari empat bukti sudah lengkap, namun pelatihan staf belum selesai. Gerbang fase tidak mengizinkan peluncuran penuh—tim diarahkan menyelesaikan pelatihan terlebih dahulu.
+          </p>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="setGatePresetAllPass()">Simulasikan Semua Bukti Lengkap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 5: 5 MANFAAT & STUDI KASUS INDUSTRI -->
+    <section class="section-block reveal-on-scroll" aria-labelledby="sec-manfaat">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 05 · Nilai Praktis &amp; Lintas Industri</span>
+        <h2 id="sec-manfaat" class="misregister section-title">5 Manfaat &amp; Penerapan Lintas Industri</h2>
+        <p>
+          Mengapa organisasi yang matang selalu membagi proyeknya ke dalam tahap-tahap terstruktur? Berikut lima manfaat utamanya, diikuti perbandingan penerapan di dua industri berbeda.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="benefit-card">
+          <span class="benefit-num">01</span>
+          <h3>Kejelasan &amp; Arah</h3>
+          <p>Membuat rute yang terlihat jelas dari kebutuhan awal hingga serah terima sehingga semua pihak paham apa yang harus dihasilkan di tiap tahap.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-num">02</span>
+          <h3>Kemajuan Terkendali</h3>
+          <p>Memudahkan evaluasi ruang lingkup, waktu, biaya, dan kualitas. Gerbang fase menantang asumsi lemah sebelum biaya lebih besar keluar.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-num">03</span>
+          <h3>Sumber Daya Efisien</h3>
+          <p>Setiap fase butuh keahlian berbeda. Manajer dapat mengerahkan spesialis, pemasok, dan alat tepat saat dibutuhkan saja.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-num">04</span>
+          <h3>Risiko Lebih Terkelola</h3>
+          <p>Profil risiko berubah sepanjang proyek—dari ketidakpastian kebutuhan di awal hingga risiko integrasi dan keselamatan di tahap akhir.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-num">05</span>
+          <h3>Pembelajaran Berkelanjutan</h3>
+          <p>Tinjauan di dalam dan di antara fase memungkinkan tim menangkap pelajaran lebih cepat untuk fase berikutnya atau proyek baru.</p>
+        </div>
+      </div>
+
+      <div class="case-switcher-panel">
+        <div class="chart-controls">
+          <div>
+            <span class="kicker-note">Bandingkan Dua Dunia Nyata</span>
+            <h3>Bagaimana 5 Proses Bekerja di Industri Berbeda?</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="Pilih studi kasus industri">
+            <button type="button" class="btn btn-secondary" id="case-btn-sw" aria-pressed="true" onclick="setCaseStudy('software')">Aplikasi Layanan Mandiri (Nova Services)</button>
+            <button type="button" class="btn btn-outline" id="case-btn-const" aria-pressed="false" onclick="setCaseStudy('construction')">Proyek Konstruksi Fasilitas Baru</button>
+          </div>
+        </div>
+
+        <p id="case-lifecycle-note">
+          <strong>Fase Siklus Hidup Industri Perangkat Lunak:</strong> Penemuan → Desain → Pengembangan → Pengujian → Rilis → Transisi. Kelima proses manajemen di bawah ini bekerja menopang fase-fase tersebut.
+        </p>
+
+        <div class="case-rows" id="case-rows-container"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- PELAJARAN 6: KUIS GURU -->
+    <section class="section-block reveal-on-scroll" aria-labelledby="sec-kuis">
+      <div class="section-head">
+        <span class="kicker-note">Pelajaran 06 · Evaluasi Kelas</span>
+        <h2 id="sec-kuis" class="misregister section-title">Cek Pemahaman Bersama Guru</h2>
+        <p>
+          Sebelum kelas ditutup, mari uji pemahamanmu lewat 5 pertanyaan singkat dari materi yang baru saja kita pelajari. Setiap jawaban langsung disertai penjelasan guru!
+        </p>
+      </div>
+
+      <div class="quiz-panel">
+        <div class="quiz-meta">
+          <span class="stamp stamp--yellow" id="quiz-progress-badge">Pertanyaan 1 dari 5</span>
+          <span class="kicker-note" id="quiz-score-readout">Skor Saat Ini: 0 / 5</span>
+        </div>
+
+        <h3 id="quiz-question-text">Memuat pertanyaan…</h3>
+
+        <div class="quiz-options" id="quiz-options-container"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback-box" aria-live="polite">
+          <strong id="quiz-feedback-title"></strong>
+          <p id="quiz-feedback-text"></p>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-outline" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Pertanyaan Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMBER MATERI -->
+    <footer class="source-footer">
+      <span class="kicker-note">Referensi &amp; Sumber Materi</span>
+      <p>
+        Materi pembelajaran, studi kasus Orion Retail dan Nova Services, perbedaan siklus hidup vs kelompok proses, serta konsep gerbang fase diadaptasi dan diterjemahkan secara pedagogis dari artikel AIMS Education (“Project Management Phases: 5 Stages of Project Management Explained with Example”) dan panduan terminologi Project Management Institute (PMI).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // State management
+    const checkedPhases = new Set();
+    let currentDeliveryMode = 'predictive';
+    let currentSeriesFilter = 'all';
+    const gateState = {
+      sec: true,
+      uat: true,
+      ops: true,
+      trn: false
+    };
+
+    // Data: Delivery approaches for Overprint Chart
+    const deliveryApproaches = {
+      predictive: {
+        title: `Pendekatan Prediktif (Waterfall)`,
+        desc: `Ruang lingkup dan perencanaan rinci ditetapkan lebih awal, lalu proyek mengalir berurutan melalui fase seperti kelayakan, desain, pembangunan, pengujian, dan penerapan dengan persetujuan formal di antara titik-titik besar. Perhatikan bagaimana kurva Perencanaan memuncak di awal, lalu memberi jalan pada Eksekusi yang dominan di tengah.`,
+        curves: {
+          init: `M 54 220 C 80 85, 130 85, 195 220 Z`,
+          plan: `M 100 220 C 145 55, 230 55, 345 220 Z`,
+          exec: `M 205 220 C 295 45, 515 45, 625 220 Z`,
+          mon: `M 110 220 C 210 135, 540 135, 685 220 Z`,
+          close: `M 570 220 C 625 100, 690 100, 730 220 Z`
+        },
+        annotations: [
+          { x: 118, y: 120, text: `Inisiasi`, color: `var(--data-3)` },
+          { x: 205, y: 88, text: `Perencanaan`, color: `var(--data-1)` },
+          { x: 430, y: 78, text: `Eksekusi Dominan`, color: `var(--data-2)` },
+          { x: 410, y: 162, text: `Pemantauan`, color: `var(--data-4)` },
+          { x: 660, y: 132, text: `Penutupan`, color: `var(--on-surface)` }
+        ]
+      },
+      adaptive: {
+        title: `Pendekatan Adaptif (Agile)`,
+        desc: `Bekerja dalam siklus pendek yang berulang (iteratif/inkremental). Perencanaan, Eksekusi, dan Pemantauan & Pengendalian berdenyut bersama di setiap iterasi seiring tim belajar dari umpan balik pengguna—bukan diselesaikan sekali di awal lalu berhenti.`,
+        curves: {
+          init: `M 54 220 C 72 110, 105 110, 140 220 Z`,
+          plan: `M 120 220 C 155 115, 200 115, 240 220 C 275 115, 325 115, 365 220 C 400 115, 450 115, 490 220 C 525 115, 575 115, 620 220 Z`,
+          exec: `M 145 220 C 185 85, 235 85, 275 220 C 310 85, 360 85, 400 220 C 435 85, 485 85, 525 220 C 560 85, 610 85, 650 220 Z`,
+          mon: `M 120 220 C 200 150, 560 150, 670 220 Z`,
+          close: `M 625 220 C 660 120, 700 120, 730 220 Z`
+        },
+        annotations: [
+          { x: 96, y: 132, text: `Inisiasi`, color: `var(--data-3)` },
+          { x: 205, y: 105, text: `Iterasi 1`, color: `var(--data-2)` },
+          { x: 335, y: 105, text: `Iterasi 2`, color: `var(--data-2)` },
+          { x: 465, y: 105, text: `Iterasi 3`, color: `var(--data-2)` },
+          { x: 590, y: 105, text: `Iterasi 4`, color: `var(--data-2)` },
+          { x: 682, y: 142, text: `Rilis`, color: `var(--on-surface)` }
+        ]
+      },
+      hybrid: {
+        title: `Pendekatan Hibrida (Hybrid)`,
+        desc: `Menggabungkan tata kelola dan tahapan pendanaan terstruktur (Prediktif) di tingkat kerangka besar, sementara pengembangan komponen digital atau inovasi produk dilakukan secara iteratif (Adaptif). Cocok saat kepastian anggaran dan kelincahan teknis sama-sama dibutuhkan.`,
+        curves: {
+          init: `M 54 220 C 80 90, 125 90, 170 220 Z`,
+          plan: `M 110 220 C 155 68, 225 68, 300 220 Z`,
+          exec: `M 250 220 C 295 85, 345 85, 390 220 C 425 85, 475 85, 520 220 C 555 85, 605 85, 645 220 Z`,
+          mon: `M 115 220 C 225 140, 565 140, 680 220 Z`,
+          close: `M 605 220 C 645 105, 695 105, 730 220 Z`
+        },
+        annotations: [
+          { x: 108, y: 124, text: `Tata Kelola Awal`, color: `var(--data-3)` },
+          { x: 205, y: 92, text: `Rencana Induk`, color: `var(--data-1)` },
+          { x: 325, y: 105, text: `Sprint 1`, color: `var(--data-2)` },
+          { x: 455, y: 105, text: `Sprint 2`, color: `var(--data-2)` },
+          { x: 585, y: 105, text: `Sprint 3`, color: `var(--data-2)` },
+          { x: 675, y: 132, text: `Serah Terima`, color: `var(--on-surface)` }
+        ]
+      }
+    };
+
+    // Data: Industry Case Studies
+    const caseStudies = {
+      software: {
+        lifecycleNote: `<strong>Fase Siklus Hidup Industri Perangkat Lunak:</strong> Penemuan → Desain → Pengembangan → Pengujian → Rilis → Transisi. Kelima proses manajemen di bawah ini bekerja menopang fase-fase tersebut.`,
+        rows: [
+          { stage: `1. Inisiasi`, detail: `Nova Services mengidentifikasi kebutuhan aplikasi layanan mandiri pelanggan, meninjau kelayakan, dan mengesahkan proyek.` },
+          { stage: `2. Perencanaan`, detail: `Tim menetapkan kebutuhan fitur, jadwal, anggaran, sumber daya, kriteria kualitas, risiko, komunikasi, dan rencana rilis.` },
+          { stage: `3. Eksekusi`, detail: `Desainer, pengembang, penguji, dan pakar materi membangun aplikasi beserta dokumentasi pendukungnya.` },
+          { stage: `4. Pemantauan & Kontrol`, detail: `Manajer proyek melacak kemajuan, cacat sistem (bugs), biaya, risiko, perubahan ruang lingkup, serta kesiapan rilis.` },
+          { stage: `5. Penutupan`, detail: `Aplikasi diterima resmi, diserahkan ke tim operasi, arsip disimpan, sumber daya dilepas, dan lessons learned dicatat.` }
+        ]
+      },
+      construction: {
+        lifecycleNote: `<strong>Fase Siklus Hidup Industri Konstruksi:</strong> Kelayakan → Desain → Pengadaan → Konstruksi → Komisioning → Serah Terima. Kelima proses manajemen tetap menopang setiap tahap bangunan.`,
+        rows: [
+          { stage: `1. Inisiasi`, detail: `Organisasi memastikan kebutuhan fasilitas baru, menyusun justifikasi bisnis awal, dan menyetujui langkah lanjutan.` },
+          { stage: `2. Perencanaan`, detail: `Tim menetapkan ruang lingkup, koordinasi desain teknis, jadwal, anggaran, pengadaan material, standar keselamatan, kualitas, dan respons risiko.` },
+          { stage: `3. Eksekusi`, detail: `Pekerjaan konstruksi lapangan berlangsung sesuai gambar teknis, rencana kerja, dan persyaratan keselamatan.` },
+          { stage: `4. Pemantauan & Kontrol`, detail: `Manajer memantau progres fisik, biaya, mutu bangunan, keselamatan kerja, pemasok, dampak cuaca, dan kinerja jadwal.` },
+          { stage: `5. Penutupan`, detail: `Fasilitas selesai diperiksa (inspeksi), diterima secara resmi, diserahkan kepada pengelola, didokumentasikan, dan dievaluasi.` }
+        ]
+      }
+    };
+
+    // Data: Teacher's Quiz
+    const quizData = [
+      {
+        q: `Dalam standar PMI, apakah sebenarnya Inisiasi, Perencanaan, Eksekusi, Pemantauan & Pengendalian, serta Penutupan itu?`,
+        options: [
+          `Lima fase wajib yang sama persis untuk semua industri di dunia`,
+          `Kelompok proses manajemen proyek (process groups) yang dapat berulang di dalam fase siklus hidup`,
+          `Daftar langkah teknis khusus untuk proyek pembuatan aplikasi seluler saja`,
+          `Tahapan yang tidak pernah boleh saling tumpang tindih`
+        ],
+        correct: 1,
+        explain: `Tepat sekali! Dalam praktik sehari-hari kelimanya disebut 5 fase, tetapi secara formal menurut PMI kelimanya adalah kelompok proses manajemen proyek. Fase siklus hidup aslinya berbeda-beda tergantung industrinya.`
+      },
+      {
+        q: `Manakah pernyataan yang paling akurat mengenai waktu bekerjanya fase Pemantauan dan Pengendalian?`,
+        options: [
+          `Hanya dilakukan sehari sebelum proyek diserahkan ke pelanggan`,
+          `Berjalan berdampingan sepanjang eksekusi untuk mengukur kinerja dan mengelola perubahan`,
+          `Hanya diperlukan jika anggaran proyek sudah habis`,
+          `Menggantikan seluruh kebutuhan akan fase Perencanaan`
+        ],
+        correct: 1,
+        explain: `Benar! Pemantauan dan pengendalian berjalan paralel dengan eksekusi agar penyimpangan jadwal, biaya, atau kualitas bisa segera dikoreksi sebelum membesar.`
+      },
+      {
+        q: `Pada studi kasus Orion Retail, integrasi pembayaran terlambat 5 hari kerja. Tindakan apa yang mencerminkan fase Pengendalian?`,
+        options: [
+          `Mengabaikan keterlambatan agar laporan terlihat bagus`,
+          `Memulai ulang fase Inisiasi dari awal lagi`,
+          `Mengevaluasi dampak pada pengujian, merealokasi spesialis, dan memperbarui prakiraan jadwal`,
+          `Langsung menutup proyek tanpa memberitahu pemangku kepentingan`
+        ],
+        correct: 2,
+        explain: `Bagus! Pengendalian berarti menimbang kompromi, mengambil tindakan korektif terukur (seperti realokasi sumber daya), dan memperbarui prakiraan secara transparan.`
+      },
+      {
+        q: `Mengapa organisasi menggunakan Gerbang Fase (Phase Gate) sebelum melanjutkan proyek ke tahap berikutnya?`,
+        options: [
+          `Untuk memperlambat pekerjaan tim tanpa alasan yang jelas`,
+          `Sebagai titik tinjau formal berbasis bukti apakah proyek siap lanjut, perlu revisi, ditunda, atau dihentikan`,
+          `Untuk menghapus kebutuhan akan dokumen Piagam Proyek`,
+          `Agar manajer proyek bisa langsung melewatkan tahap pengujian`
+        ],
+        correct: 1,
+        explain: `Tepat! Gerbang fase menjaga tata kelola dengan memastikan tekanan jadwal tidak mengalahkan kesiapan kualitas, keamanan, dan kelayakan bisnis.`
+      },
+      {
+        q: `Apa risiko terbesar jika sebuah tim langsung berhenti bekerja tanpa melakukan fase Penutupan secara formal?`,
+        options: [
+          `Tanggung jawab tertinggal, kontrak belum tuntas, dan lessons learned hilang saat tim bubar`,
+          `Jadwal di fase Inisiasi akan otomatis berubah mundur`,
+          `Pengembang tidak bisa menggunakan struktur WBS lagi`,
+          `Tidak ada efek apa pun karena produk sudah selesai dibuat`
+        ],
+        correct: 0,
+        explain: `Sempurna! Penutupan formal melindungi pengetahuan organisasi (lessons learned), memastikan transisi ke tim operasional, serta menuntaskan arsip dan kontrak.`
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Navigation & Phase Checklist
+    function scrollToPhase(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function togglePhaseCheck(num) {
+      const btn = document.getElementById(`check-btn-${num}`);
+      const pill = document.getElementById(`jump-${num}`);
+      const progressText = document.getElementById('study-progress-text');
+      if (!btn || !pill || !progressText) return;
+
+      if (checkedPhases.has(num)) {
+        checkedPhases.delete(num);
+        btn.setAttribute('aria-pressed', 'false');
+        const label = btn.querySelector('span');
+        if (label) label.textContent = `Tandai Paham`;
+        pill.classList.remove('is-done');
+      } else {
+        checkedPhases.add(num);
+        btn.setAttribute('aria-pressed', 'true');
+        const label = btn.querySelector('span');
+        if (label) label.textContent = `Sudah Dipahami`;
+        pill.classList.add('is-done');
+      }
+      progressText.textContent = `${checkedPhases.size}/5 Fase Ditandai Paham`;
+    }
+
+    function toggleTeacherTip(drawerId, btn) {
+      const drawer = document.getElementById(drawerId);
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    // Overprint Chart Rendering
+    function setDeliveryMode(mode) {
+      if (!deliveryApproaches[mode]) return;
+      currentDeliveryMode = mode;
+
+      const btnMap = {
+        predictive: 'mode-predictive',
+        adaptive: 'mode-adaptive',
+        hybrid: 'mode-hybrid'
+      };
+      Object.keys(btnMap).forEach(function(key) {
+        const b = document.getElementById(btnMap[key]);
+        if (b) b.setAttribute('aria-pressed', key === mode ? 'true' : 'false');
+      });
+
+      const summary = document.getElementById('approach-summary');
+      if (summary) {
+        const data = deliveryApproaches[mode];
+        summary.innerHTML = `<h3>${data.title}</h3><p>${data.desc}</p>`;
+      }
+
+      renderOverprintCurves();
+    }
+
+    function highlightSeries(seriesKey, btn) {
+      currentSeriesFilter = seriesKey;
+      const buttons = document.querySelectorAll('.legend-chip');
+      buttons.forEach(function(item) {
+        item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+      });
+      applySeriesHighlight();
+    }
+
+    function applySeriesHighlight() {
+      const marks = document.querySelectorAll('#chart-curves-layer .mark');
+      marks.forEach(function(mark) {
+        const s = mark.getAttribute('data-series');
+        if (currentSeriesFilter === 'all' || currentSeriesFilter === s) {
+          mark.classList.remove('is-dimmed');
+        } else {
+          mark.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function renderOverprintCurves() {
+      const layer = document.getElementById('chart-curves-layer');
+      const annLayer = document.getElementById('chart-annotations-layer');
+      if (!layer || !annLayer) return;
+
+      const data = deliveryApproaches[currentDeliveryMode];
+      const seriesMeta = [
+        { key: 'init', color: 'var(--data-3)', opacity: '0.82' },
+        { key: 'plan', color: 'var(--data-1)', opacity: '0.85' },
+        { key: 'exec', color: 'var(--data-2)', opacity: '0.82' },
+        { key: 'mon', color: 'var(--data-4)', opacity: '0.78' },
+        { key: 'close', color: 'var(--primary-container)', opacity: '0.92' }
+      ];
+
+      layer.innerHTML = seriesMeta.map(function(s) {
+        return `<path class="mark" data-series="${s.key}" d="${data.curves[s.key]}" fill="${s.color}" fill-opacity="${s.opacity}" stroke="var(--outline)" stroke-width="1.5" />`;
+      }).join('');
+
+      annLayer.innerHTML = data.annotations.map(function(a) {
+        return `
+          <g>
+            <rect x="${a.x - 54}" y="${a.y - 14}" width="108" height="20" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="${a.x}" y="${a.y}" text-anchor="middle" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="${a.color}">${a.text}</text>
+          </g>
+        `;
+      }).join('');
+
+      applySeriesHighlight();
+    }
+
+    // Phase Gate Simulator
+    function toggleGateItem(key) {
+      if (!(key in gateState)) return;
+      gateState[key] = !gateState[key];
+      updateGateUI();
+    }
+
+    function setGatePresetAllPass() {
+      gateState.sec = true;
+      gateState.uat = true;
+      gateState.ops = true;
+      gateState.trn = true;
+      updateGateUI();
+    }
+
+    function updateGateUI() {
+      const keys = ['sec', 'uat', 'ops', 'trn'];
+      let passCount = 0;
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`gate-btn-${k}`);
+        const passed = gateState[k];
+        if (passed) passCount++;
+        if (btn) {
+          btn.setAttribute('aria-pressed', passed ? 'true' : 'false');
+          btn.textContent = passed ? `Terpenuhi` : `Belum Siap`;
+        }
+      });
+
+      const badge = document.getElementById('gate-verdict-badge');
+      const title = document.getElementById('gate-verdict-title');
+      const desc = document.getElementById('gate-verdict-desc');
+      const meter = document.getElementById('gate-meter-fill');
+      if (!badge || !title || !desc || !meter) return;
+
+      const pct = (passCount / 4) * 100;
+      meter.style.width = `${pct}%`;
+
+      if (!gateState.sec) {
+        badge.className = `verdict-badge is-stop`;
+        badge.textContent = `Ditolak · Risiko Kritis`;
+        title.textContent = `Hentikan Peluncuran: Cacat Keamanan Belum Tuntas`;
+        desc.textContent = `Sesuai prinsip Gerbang Fase pada Orion Retail, jika pengujian keamanan masih menyisakan cacat kritis, gerbang peluncuran wajib ditolak dan pekerjaan kembali ke perbaikan teknis.`;
+        meter.style.backgroundColor = `var(--error)`;
+      } else if (passCount === 4) {
+        badge.className = `verdict-badge is-go`;
+        badge.textContent = `Lolos Gerbang · Siap Rilis`;
+        title.textContent = `Peluncuran Aplikasi Orion Retail Disetujui!`;
+        desc.textContent = `Seluruh bukti (Keamanan, UAT, Dukungan Operasional, dan Pelatihan) terpenuhi lengkap. Proyek resmi diizinkan melanjutkan ke fase penerapan dan serah terima.`;
+        meter.style.backgroundColor = `var(--positive)`;
+      } else {
+        badge.className = `verdict-badge is-revise`;
+        badge.textContent = `Perlu Perbaikan Terbatas`;
+        title.textContent = `Tunda Peluncuran Sampai ${4 - passCount} Syarat Tersisa Lengkap`;
+        desc.textContent = `Keamanan lolos, tetapi ${4 - passCount} bukti kesiapan operasional/penerimaan masih tertunda. Dewan gerbang meminta tim melengkapi kekurangan sebelum jadwal rilis dibuka.`;
+        meter.style.backgroundColor = `var(--primary)`;
+      }
+    }
+
+    // Industry Case Study Switcher
+    function setCaseStudy(kind) {
+      const data = caseStudies[kind];
+      if (!data) return;
+
+      const btnSw = document.getElementById('case-btn-sw');
+      const btnConst = document.getElementById('case-btn-const');
+      if (btnSw) btnSw.setAttribute('aria-pressed', kind === 'software' ? 'true' : 'false');
+      if (btnConst) btnConst.setAttribute('aria-pressed', kind === 'construction' ? 'true' : 'false');
+
+      const noteEl = document.getElementById('case-lifecycle-note');
+      if (noteEl) noteEl.innerHTML = data.lifecycleNote;
+
+      const rowsEl = document.getElementById('case-rows-container');
+      if (rowsEl) {
+        rowsEl.innerHTML = data.rows.map(function(row) {
+          return `
+            <div class="case-row-item">
+              <span class="stamp">${row.stage}</span>
+              <p>${row.detail}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // Teacher's Quiz
+    function renderQuizQuestion() {
+      const qObj = quizData[quizIndex];
+      if (!qObj) return;
+
+      const badge = document.getElementById('quiz-progress-badge');
+      const scoreEl = document.getElementById('quiz-score-readout');
+      const qText = document.getElementById('quiz-question-text');
+      const optsEl = document.getElementById('quiz-options-container');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (badge) badge.textContent = `Pertanyaan ${quizIndex + 1} dari ${quizData.length}`;
+      if (scoreEl) scoreEl.textContent = `Skor Saat Ini: ${quizScore} / ${quizData.length}`;
+      if (qText) qText.textContent = qObj.q;
+      if (fbBox) {
+        fbBox.classList.remove('is-visible', 'is-right', 'is-miss');
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = quizIndex === quizData.length - 1 ? `Lihat Hasil Akhir →` : `Pertanyaan Berikutnya →`;
+      }
+
+      quizAnswered = false;
+      const letters = [`A`, `B`, `C`, `D`];
+      if (optsEl) {
+        optsEl.innerHTML = qObj.options.map(function(opt, idx) {
+          return `
+            <button type="button" class="quiz-option" onclick="answerQuiz(${idx}, this)">
+              <span class="quiz-option-tag">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function answerQuiz(selectedIdx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qObj = quizData[quizIndex];
+      const allOpts = document.querySelectorAll('#quiz-options-container .quiz-option');
+      allOpts.forEach(function(optEl, idx) {
+        optEl.disabled = true;
+        if (idx === qObj.correct) {
+          optEl.classList.add('is-correct');
+        } else if (idx === selectedIdx) {
+          optEl.classList.add('is-wrong');
+        }
+      });
+
+      const isRight = selectedIdx === qObj.correct;
+      if (isRight) quizScore++;
+
+      const scoreEl = document.getElementById('quiz-score-readout');
+      if (scoreEl) scoreEl.textContent = `Skor Saat Ini: ${quizScore} / ${quizData.length}`;
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbText = document.getElementById('quiz-feedback-text');
+      if (fbBox && fbTitle && fbText) {
+        fbBox.classList.add('is-visible', isRight ? 'is-right' : 'is-miss');
+        fbTitle.textContent = isRight ? `Jawaban Benar — Penjelasan Guru:` : `Kurang Tepat — Penjelasan Guru:`;
+        fbText.textContent = qObj.explain;
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < quizData.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    let quizCompleted = false;
+
+    function showQuizSummary() {
+      quizCompleted = true;
+      const qText = document.getElementById('quiz-question-text');
+      const optsEl = document.getElementById('quiz-options-container');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (qText) qText.textContent = `Kelas Selesai! Skor Akhir Kamu: ${quizScore} dari ${quizData.length}`;
+      if (optsEl) optsEl.innerHTML = ``;
+      if (fbBox && fbTitle && fbText) {
+        fbBox.className = `quiz-feedback is-visible is-right`;
+        fbTitle.textContent = quizScore >= 4 ? `Luar Biasa! Penguasaan Materi Sangat Baik` : `Cukup Baik — Terus Asah Pemahamanmu`;
+        fbText.textContent = `Kamu sudah menuntaskan kelima fase manajemen proyek beserta dinamika tumpang tindih, gerbang fase, dan penerapannya lintas industri. Gunakan tombol Ulangi Kuis jika ingin mencoba lagi.`;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = `Selesai`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if ((quizIndex === 0 && !quizAnswered) || quizCompleted) {
+        quizCompleted = false;
+        quizIndex = 0;
+        quizScore = 0;
+        if (btn) {
+          btn.dataset.armed = 'false';
+          btn.textContent = `Ulangi Kuis`;
+        }
+        renderQuizQuestion();
+        return;
+      }
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Ulangi`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      quizCompleted = false;
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    // Initialization & Scroll Reveal
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      renderOverprintCurves();
+      updateGateUI();
+      setCaseStudy('software');
+      renderQuizQuestion();
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(function(el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function(el) { el.classList.add('is-revealed'); });
+      }
+    });
+  </script>
+</body>
+</html>

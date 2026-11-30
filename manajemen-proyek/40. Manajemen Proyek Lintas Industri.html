@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Manajemen Proyek di 8 Industri Utama — Panduan Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fceae8;
+      --secondary-soft: #e6eff2;
+      --focus: #1f4e5f;
+      --border-soft: #c8c4b8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.6vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag--green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Hero & Learning Progress Strip */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Navigator */
+    .progress-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .roadmap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .roadmap-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--surface-container);
+    }
+    .roadmap-link-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-status {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .step-status.is-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Section Layout Helpers */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Step 1: 5 Foundations Interactive Stepper */
+    .pillar-tabs {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pillar-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background: var(--surface-container);
+    }
+    .pillar-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+    }
+    .pillar-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .pillar-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Value Grid (7 reasons) */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .value-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .value-item h4 {
+      margin: var(--space-xs) 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .value-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Step 2: Differences & Interactive Comparison Matrix */
+    .factor-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .factor-card {
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .factor-card strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .factor-card span {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Industry Selector & Workbench (Step 3) */
+    .sector-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .sector-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .sector-btn:hover {
+      background: var(--surface-container);
+    }
+    .sector-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 4px 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+    .sector-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .sector-btn-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .sector-btn-approach {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+    .explored-dot {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .explored-dot.is-read {
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Workbench Container */
+    .workbench {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 520px;
+      container-type: inline-size;
+    }
+    .workbench-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .workbench-illustration {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .workbench-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .spec-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .spec-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .spec-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Case Study Stepper */
+    .case-study-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .case-steps-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .case-step-pill {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .case-step-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .case-step-pill[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .case-step-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .case-mentor-tip {
+      background: var(--secondary-soft);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .case-mentor-tip strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .case-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    @container (max-width: 720px) {
+      .workbench-head, .case-step-panel, .workbench-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Comparison Table (Collapsible) */
+    .table-details {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .table-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    .table-details summary::-webkit-details-marker { display: none; }
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 760px;
+    }
+    table.briefing-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.briefing-table tbody tr:hover td {
+      background: var(--background);
+    }
+
+    /* Step 4: 6 Methodology Cards & Advisor */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .method-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .method-card.is-recommended {
+      box-shadow: inset 0 4px 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+    .method-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .method-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .method-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin-top: auto;
+    }
+
+    /* Method Advisor Controls */
+    .advisor-panel {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .advisor-output {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Step 5: Skills & Career Mobility */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .skill-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .skill-list li {
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--secondary);
+      font-size: 0.95rem;
+    }
+    .mistakes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .mistake-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .mistake-card .index-num {
+      color: var(--data-4);
+    }
+
+    /* Step 6: Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 360px;
+    }
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback.is-positive {
+      background: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-error {
+      background: var(--error-bg);
+      border-left: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-editorial,
+      .advisor-panel,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .sector-selector-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .sector-selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .workbench,
+      .quiz-shell,
+      .advisor-panel {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- OPENING DOSSIER HEADER -->
+    <header aria-label="Pengantar panduan belajar">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Panduan Terstruktur</span>
+          <span class="dossier-meta">8 Industri Utama · 6 Metodologi · Studi Kasus &amp; Kuis</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-badge">Progres Belajar: 0%</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Manajemen Proyek Lintas Industri</h1>
+          <p class="standfirst">
+            Bagaimana satu disiplin ilmu yang sama—merencanakan, mengoordinasikan, dan mengendalikan pekerjaan sementara—beradaptasi secara radikal saat diterapkan di proyek konstruksi, perangkat lunak, rumah sakit, perbankan, hingga pembangkit energi.
+          </p>
+
+          <div class="kpi-strip" aria-label="Ringkasan cakupan materi">
+            <div class="kpi-tile">
+              <div class="kpi-value">8</div>
+              <div class="kpi-label">Sektor Industri</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">6</div>
+              <div class="kpi-label">Pendekatan Metode</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">8</div>
+              <div class="kpi-label">Studi Kasus Nyata</div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <div class="aside-label">Catatan Pembimbing</div>
+            <p class="prose">
+              Bayangkan Anda seorang manajer proyek. Prinsip dasar Anda selalu sama: menghubungkan tujuan akhir dengan rencana kerja yang realistis. Namun, merevisi baris kode di proyek TI sangat berbeda risikonya dibandingkan membongkar struktur beton yang sudah mengering di proyek konstruksi. Mari kita pelajari polanya tahap demi tahap.
+            </p>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-label="Peta jalur belajar">
+          <div class="progress-header">
+            <span class="dossier-meta">Jalur Belajar Anda</span>
+            <span class="index-num" id="progress-counter">0 / 10 Penanda</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <nav aria-label="Navigasi langkah belajar">
+            <ol class="roadmap-list">
+              <li>
+                <a class="roadmap-link" href="#langkah-1">
+                  <span class="roadmap-link-left"><span class="index-num">01</span> Fondasi &amp; Nilai Inti</span>
+                  <span class="step-status" id="status-step-1">Mulai</span>
+                </a>
+              </li>
+              <li>
+                <a class="roadmap-link" href="#langkah-2">
+                  <span class="roadmap-link-left"><span class="index-num">02</span> Peta Perbedaan Sektor</span>
+                  <span class="step-status" id="status-step-2">Belum</span>
+                </a>
+              </li>
+              <li>
+                <a class="roadmap-link" href="#langkah-3">
+                  <span class="roadmap-link-left"><span class="index-num">03</span> Eksplorasi 8 Industri</span>
+                  <span class="step-status" id="status-step-3">0/8</span>
+                </a>
+              </li>
+              <li>
+                <a class="roadmap-link" href="#langkah-4">
+                  <span class="roadmap-link-left"><span class="index-num">04</span> 6 Metodologi &amp; Penentu</span>
+                  <span class="step-status" id="status-step-4">Belum</span>
+                </a>
+              </li>
+              <li>
+                <a class="roadmap-link" href="#langkah-5">
+                  <span class="roadmap-link-left"><span class="index-num">05</span> Karier &amp; Jebakan Umum</span>
+                  <span class="step-status" id="status-step-5">Belum</span>
+                </a>
+              </li>
+              <li>
+                <a class="roadmap-link" href="#langkah-6">
+                  <span class="roadmap-link-left"><span class="index-num">06</span> Kuis Pemahaman</span>
+                  <span class="step-status" id="status-step-6">0/6</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+    </header>
+
+    <!-- LANGKAH 1: FONDASI DASAR -->
+    <section id="langkah-1" class="reveal" aria-labelledby="heading-step-1">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 01</span>
+          <span class="dossier-meta">Konsep Inti · Fondasi Lintas Sektor</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-mark-step-1" onclick="toggleStepDone(1)">
+          Tandai Langkah 01 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title" id="heading-step-1">
+        Manajemen proyek bukan lapisan administrasi tambahan—ia adalah jembatan antara gagasan dan hasil nyata
+      </h2>
+
+      <div class="split-editorial" style="margin-top: var(--space-lg);">
+        <div>
+          <p class="prose">
+            Di industri mana pun, manajemen proyek berfokus pada penerapan pengetahuan, keterampilan, alat, dan teknik untuk memenuhi persyaratan pekerjaan yang bersifat sementara dan berorientasi tujuan. Baik saat tim membangun jembatan, meluncurkan aplikasi perbankan, maupun memasang alat medis di rumah sakit, manajer proyek bertugas menyatukan orang, kerja teknis, sumber daya, dan keputusan menuju satu hasil yang disepakati.
+          </p>
+          <p class="prose">
+            Tanpa struktur ini, para spesialis mungkin bekerja keras menyelesaikan tugas masing-masing, tetapi inisiatif keseluruhan tetap rentan mengalami keterlambatan, pembengkakan biaya, duplikasi pekerjaan, dan risiko yang tak terkendali. Klik lima pilar fondasi di bawah ini untuk memahaminya satu per satu.
+          </p>
+
+          <div class="pillar-tabs" role="tablist" aria-label="Lima pilar fondasi manajemen proyek" style="margin-top: var(--space-lg);">
+            <button type="button" class="pillar-btn" role="tab" aria-selected="true" onclick="selectPillar(0)">
+              <span class="index-num">01</span>
+              <span>
+                <span class="pillar-title">Tujuan, Ruang Lingkup &amp; Titik Selesai Jelas</span>
+                <span class="pillar-sub">Menetapkan apa yang dikerjakan, batasannya, dan kriteria selesainya proyek.</span>
+              </span>
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(1)">
+              <span class="index-num">02</span>
+              <span>
+                <span class="pillar-title">Perencanaan Terpadu 7 Aspek Utama</span>
+                <span class="pillar-sub">Mengelola waktu, biaya, sumber daya, kualitas, pengadaan, komunikasi, dan risiko.</span>
+              </span>
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(2)">
+              <span class="index-num">03</span>
+              <span>
+                <span class="pillar-title">Keselarasan Pemangku Kepentingan</span>
+                <span class="pillar-sub">Memastikan semua pihak paham keputusan, ketergantungan, dan perubahan yang disetujui.</span>
+              </span>
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(3)">
+              <span class="index-num">04</span>
+              <span>
+                <span class="pillar-title">Pengukuran Berbasis Tujuan, Bukan Sekadar Aktivitas</span>
+                <span class="pillar-sub">Kemajuan dinilai dari seberapa dekat hasil nyata dengan target yang disepakati.</span>
+              </span>
+            </button>
+            <button type="button" class="pillar-btn" role="tab" aria-selected="false" onclick="selectPillar(4)">
+              <span class="index-num">05</span>
+              <span>
+                <span class="pillar-title">Penyesuaian dengan Konteks &amp; Ketidakpastian</span>
+                <span class="pillar-sub">Cara eksekusi selalu disesuaikan dengan kompleksitas dan lingkungan operasi sektornya.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="diagram-frame">
+          <div class="aside-label">Visual Penunjang · Anatomi Integrasi Proyek</div>
+          <svg viewBox="0 0 460 300" width="100%" height="auto" role="img" aria-label="Diagram anatomi integrasi manajemen proyek yang menghubungkan spesialis, sumber daya, risiko, dan pemangku kepentingan menuju hasil akhir">
+            <rect x="8" y="8" width="444" height="284" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Grid lines -->
+            <line x1="8" y1="75" x2="452" y2="75" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <line x1="8" y1="225" x2="452" y2="225" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <!-- Input nodes on left -->
+            <rect x="26" y="34" width="128" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="90" y="54" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">Spesialis Teknis</text>
+            <text x="90" y="69" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">INSINYUR · DEV · KLINIS</text>
+
+            <rect x="26" y="96" width="128" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="90" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">Sumber Daya</text>
+            <text x="90" y="131" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">WAKTU · BIAYA · MATERIAL</text>
+
+            <rect x="26" y="158" width="128" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="90" y="178" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">Risiko &amp; Regulasi</text>
+            <text x="90" y="193" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">KESELAMATAN · AUDIT · HUKUM</text>
+
+            <rect x="26" y="220" width="128" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="90" y="240" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">Stakeholder</text>
+            <text x="90" y="255" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">KLIEN · VENDOR · PUBLIK</text>
+
+            <!-- Connectors to center hub -->
+            <path d="M154 56 L195 135" stroke="var(--secondary)" stroke-width="1.5" fill="none"/>
+            <path d="M154 118 L195 142" stroke="var(--secondary)" stroke-width="1.5" fill="none"/>
+            <path d="M154 180 L195 156" stroke="var(--secondary)" stroke-width="1.5" fill="none"/>
+            <path d="M154 242 L195 163" stroke="var(--secondary)" stroke-width="1.5" fill="none"/>
+
+            <!-- Center Hub -->
+            <rect x="195" y="106" width="114" height="86" rx="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="205" y="114" width="94" height="18" rx="2" fill="var(--primary-container)"/>
+            <text x="252" y="126" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--on-primary-container)">INTEGRATOR</text>
+            <text x="252" y="150" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-primary)">Manajer Proyek</text>
+            <text x="252" y="167" text-anchor="middle" font-family="var(--font-body)" font-size="9.5" fill="var(--on-primary)">Rencana · Kendali</text>
+            <text x="252" y="180" text-anchor="middle" font-family="var(--font-body)" font-size="9.5" fill="var(--on-primary)">Keputusan · Adaptasi</text>
+
+            <!-- Arrow to Outcome -->
+            <line x1="309" y1="149" x2="338" y2="149" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="338,143 348,149 338,155" fill="var(--outline)"/>
+
+            <!-- Output box -->
+            <rect x="350" y="96" width="90" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="358" y="106" width="74" height="6" rx="2" fill="var(--data-3)"/>
+            <text x="395" y="134" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Hasil</text>
+            <text x="395" y="150" text-anchor="middle" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Terukur</text>
+            <text x="395" y="172" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" fill="var(--positive)">TEPAT MUTU</text>
+            <text x="395" y="185" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" fill="var(--positive)">AMAN &amp; SIAP PAKAI</text>
+          </svg>
+
+          <div class="aside-box" style="margin-top: var(--space-md);" id="pillar-detail-box">
+            <div class="aside-label">Fokus Pilar <span id="pillar-detail-num">01</span></div>
+            <p class="prose" id="pillar-detail-text">
+              Setiap proyek wajib memiliki alasan keberadaan yang jelas, batas ruang lingkup (apa yang termasuk dan tidak termasuk), serahan yang terukur, serta titik penyelesaian yang disepakati sejak awal.
+            </p>
+          </div>
+          <div class="diagram-caption">
+            Prinsip: Manajemen proyek menyatukan keahlian teknis, kendali jadwal-biaya, serta tata kelola risiko menjadi jalur eksekusi yang tertib.
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Practical Values -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead">Tujuh Nilai Praktis Manajemen Proyek di Organisasi</h3>
+        <div class="value-grid">
+          <div class="value-item">
+            <span class="index-num">01</span>
+            <h4>Memperjelas Hasil Akhir</h4>
+            <p>Tim menyepakati apa yang dikirimkan, batas ruang lingkup, dan cara penerimaan hasil diuji.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">02</span>
+            <h4>Menghubungkan Spesialis</h4>
+            <p>Menyatukan pakar teknis, pemasok, pelanggan, regulator, eksekutif, dan tim operasional.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">03</span>
+            <h4>Mengendalikan Waktu &amp; Biaya</h4>
+            <p>Jadwal, anggaran, perkiraan, dan tindakan korektif membuat penyimpangan terlihat sebelum terlambat.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">04</span>
+            <h4>Mengelola Ketidakpastian</h4>
+            <p>Perencanaan risiko mengantisipasi kegagalan teknis, kurangnya sumber daya, kepatuhan, dan resistensi.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">05</span>
+            <h4>Menjaga Mutu &amp; Keselamatan</h4>
+            <p>Standar, tinjauan, pengujian, dan persetujuan menekan cacat produk maupun kondisi kerja berbahaya.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">06</span>
+            <h4>Mengendalikan Perubahan</h4>
+            <p>Evaluasi formal mencegah tambahan pekerjaan liar yang menggerus biaya, jadwal, dan kualitas.</p>
+          </div>
+          <div class="value-item">
+            <span class="index-num">07</span>
+            <h4>Mendukung Pembelajaran</h4>
+            <p>Data kinerja dan evaluasi pascaproyek memperkaya praktik proyek organisasi di masa depan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2: MENGAPA BERBEDA ANTAR INDUSTRI -->
+    <section id="langkah-2" class="reveal" aria-labelledby="heading-step-2">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 02</span>
+          <span class="dossier-meta">Konteks Eksekusi · Mengapa Satu Pola Tidak Cukup</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-mark-step-2" onclick="toggleStepDone(2)">
+          Tandai Langkah 02 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title" id="heading-step-2">
+        Lingkungan eksekusi mengubah cara proyek direncanakan dan dikendalikan
+      </h2>
+      <p class="prose">
+        Sebuah tim perangkat lunak dapat merevisi fitur digital setelah pengujian pengguna, sedangkan tim konstruksi menghadapi pembongkaran fisik yang mahal dan berisiko bila terjadi kesalahan desain. Proyek rumah sakit memprioritaskan keselamatan pasien, sedangkan proyek perbankan menuntut auditabilitas, keamanan data, dan persetujuan regulator.
+      </p>
+
+      <div class="factor-row">
+        <div class="factor-card">
+          <strong>1. Sifat Hasil Akhir</strong>
+          <span>Aset fisik permanen, sistem digital, peningkatan layanan klinis, atau implementasi kebijakan publik.</span>
+        </div>
+        <div class="factor-card">
+          <strong>2. Biaya Mengubah Pekerjaan Selesai</strong>
+          <span>Revisi kode relatif murah; membongkar beton, jalur pipa, atau lini pabrik sangat mahal dan berisiko.</span>
+        </div>
+        <div class="factor-card">
+          <strong>3. Kewajiban Keselamatan &amp; Hukum</strong>
+          <span>Standar keselamatan kerja, perlindungan lingkungan, privasi pasien, hingga aturan finansial dan data.</span>
+        </div>
+        <div class="factor-card">
+          <strong>4. Jumlah &amp; Otoritas Stakeholder</strong>
+          <span>Melibatkan pelanggan, regulator, pemasok, komunitas lokal, serikat profesi, hingga pejabat publik.</span>
+        </div>
+        <div class="factor-card">
+          <strong>5. Ketersediaan Sumber Daya</strong>
+          <span>Keterbatasan tenaga ahli berlisensi, alat berat, material impor, teknologi, dan pendanaan bertahap.</span>
+        </div>
+        <div class="factor-card">
+          <strong>6. Kebutuhan Metode Penyampaian</strong>
+          <span>Membutuhkan pendekatan prediktif, adaptif, iteratif, gerbang tahap (stage-gated), atau hibrida.</span>
+        </div>
+      </div>
+
+      <!-- Visual Comparison Schematic: Cost of Change vs Flexibility -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="index-num">GRAFIK KONSEPTUAL</span>
+            <span class="dossier-meta">Spektrum Lingkungan Eksekusi Lintas Sektor</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 820 230" width="100%" height="auto" role="img" aria-label="Spektrum penempatan delapan industri berdasarkan biaya perubahan fisik versus fleksibilitas iterasi">
+          <!-- Axes -->
+          <line x1="60" y1="175" x2="770" y2="175" stroke="var(--outline)" stroke-width="1.5"/>
+          <polygon points="770,170 782,175 770,180" fill="var(--outline)"/>
+          <polygon points="60,170 48,175 60,180" fill="var(--outline)"/>
+
+          <text x="60" y="198" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">BIAYA PERUBAHAN FISIK / REGULASI KETAT (PREDIKTIF · STAGE-GATED)</text>
+          <text x="770" y="198" text-anchor="end" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--data-3)">KEBUTUHAN DINAMIS &amp; ITERASI CEPAT (AGILE · HIBRIDA)</text>
+
+          <!-- Zones -->
+          <rect x="65" y="34" width="230" height="125" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="180" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">URUTAN FISIK &amp; MODAL BESAR</text>
+
+          <rect x="305" y="34" width="230" height="125" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="420" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">KUALITAS · TATA KELOLA HIBRIDA</text>
+
+          <rect x="545" y="34" width="220" height="125" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="655" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">PRODUK DIGITAL &amp; LAYANAN</text>
+
+          <!-- Sector Pills inside SVG -->
+          <rect x="82" y="68" width="196" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="180" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Konstruksi &amp; Energi / Migas</text>
+
+          <rect x="82" y="100" width="196" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="180" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Rekayasa (Engineering)</text>
+
+          <rect x="82" y="132" width="196" height="20" rx="3" fill="var(--primary-container)"/>
+          <text x="180" y="145" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--on-primary-container)">KESELAMATAN &amp; KONTRAK KRUSIAL</text>
+
+          <rect x="322" y="68" width="196" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="420" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Manufaktur (Lean / Prediktif)</text>
+
+          <rect x="322" y="100" width="196" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="420" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Kesehatan &amp; Perbankan</text>
+
+          <rect x="322" y="132" width="196" height="20" rx="3" fill="var(--secondary-soft)"/>
+          <text x="420" y="145" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--secondary)">AUDIT, KLINIS &amp; OPERASIONAL</text>
+
+          <rect x="562" y="68" width="186" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="655" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Pemerintahan (Layanan Digital)</text>
+
+          <rect x="562" y="100" width="186" height="24" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="655" y="116" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Teknologi Informasi (TI)</text>
+
+          <rect x="562" y="132" width="186" height="20" rx="3" fill="var(--positive-bg)"/>
+          <text x="655" y="145" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--positive)">UMPAN BALIK &amp; RILIS BERTAHAP</text>
+        </svg>
+        <p class="diagram-caption" style="margin-bottom: 0;">
+          Catatan Guru: Posisi di atas adalah kecenderungan umum. Proyek infrastruktur IT di bank bisa menggunakan tata kelola hibrida, sementara proyek bangunan pemerintah tetap memakai kendali prediktif yang ketat.
+        </p>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: MODUL EKSPLORASI INTERAKTIF 8 INDUSTRI -->
+    <section id="langkah-3" class="reveal" aria-labelledby="heading-step-3">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 03</span>
+          <span class="dossier-meta">Modul Eksplorasi Interaktif · 8 Industri &amp; Studi Kasus Nyata</span>
+        </div>
+        <span class="dossier-meta" id="explored-count-label">Dieksplorasi: 1 / 8 Industri</span>
+      </div>
+
+      <h2 class="section-title" id="heading-step-3">
+        Jelajahi bagaimana 8 industri utama menerapkan manajemen proyek secara nyata
+      </h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Pilih salah satu dari delapan sektor di bawah ini untuk mempelajari karakteristik proyeknya, risiko terbesar, peran manajer proyek, ilustrasi arsitektur kerja, serta menelusuri studi kasus nyata langkah demi langkah.
+      </p>
+
+      <!-- 8 Industry Selector Cards -->
+      <div class="sector-selector-grid" role="tablist" aria-label="Pilih industri untuk dieksplorasi" id="sector-selector-grid">
+        <!-- Rendered cleanly by JS and pre-populated fallback -->
+      </div>
+
+      <!-- Interactive Workbench -->
+      <article class="workbench" id="industry-workbench" aria-live="polite">
+        <div class="workbench-head">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="dossier-pill" id="wb-badge">Sektor 01</span>
+              <span class="tag tag--slate" id="wb-approach-tag">Prediktif · Stage-Gated · Hibrida</span>
+            </div>
+            <h3 class="section-title" id="wb-title" style="margin-bottom: var(--space-xs);">Konstruksi</h3>
+            <p class="standfirst" id="wb-summary" style="margin-top: 0; font-size: 1.05rem;"></p>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <div class="aside-label">Fokus Pengendalian Guru</div>
+              <ul id="wb-focus-list" style="margin: 0; padding-left: 1.2rem; font-size: 0.9375rem;"></ul>
+            </div>
+          </div>
+
+          <div class="workbench-illustration">
+            <div id="wb-svg-container"></div>
+            <div class="diagram-caption" id="wb-svg-caption" style="margin-bottom: 0;"></div>
+          </div>
+        </div>
+
+        <!-- 4 Core Specs from Source Table -->
+        <div class="workbench-specs">
+          <div class="spec-box">
+            <div class="spec-label">Contoh Proyek Khas</div>
+            <p class="spec-text" id="wb-typical"></p>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Risiko Utama</div>
+            <p class="spec-text" id="wb-risks"></p>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Pengetahuan Wajib</div>
+            <p class="spec-text" id="wb-knowledge"></p>
+          </div>
+          <div class="spec-box">
+            <div class="spec-label">Tanggung Jawab Manajer Proyek</div>
+            <p class="spec-text" id="wb-responsibilities"></p>
+          </div>
+        </div>
+
+        <!-- Interactive Step-by-Step Real Case Study -->
+        <div class="case-study-box">
+          <div class="case-header">
+            <div>
+              <span class="tag">Studi Kasus Nyata</span>
+              <h4 class="subhead" id="wb-case-title" style="margin-top: var(--space-xs); margin-bottom: 2px;"></h4>
+              <p id="wb-case-context" style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="case-steps-nav" role="tablist" aria-label="Tahapan studi kasus" id="case-steps-nav">
+              <button type="button" class="case-step-pill" role="tab" aria-selected="true" onclick="selectCaseStep(0)">Tahap 1</button>
+              <button type="button" class="case-step-pill" role="tab" aria-selected="false" onclick="selectCaseStep(1)">Tahap 2</button>
+              <button type="button" class="case-step-pill" role="tab" aria-selected="false" onclick="selectCaseStep(2)">Tahap 3</button>
+              <button type="button" class="case-step-pill" role="tab" aria-selected="false" onclick="selectCaseStep(3)">Tahap 4</button>
+            </div>
+          </div>
+
+          <div class="case-step-panel">
+            <div>
+              <span class="index-num" id="case-step-label">TAHAP 01 DARI 04</span>
+              <h5 class="subhead" id="case-step-heading" style="margin-top: 4px;"></h5>
+              <p class="prose" id="case-step-action"></p>
+            </div>
+            <div class="case-mentor-tip">
+              <strong>Mengapa Langkah Ini Krusial?</strong>
+              <p id="case-step-why" style="margin: 0; font-size: 0.92rem; color: var(--on-surface);"></p>
+            </div>
+          </div>
+
+          <div class="case-controls">
+            <button type="button" class="btn btn-secondary" id="btn-case-prev" onclick="moveCaseStep(-1)">
+              &larr; Tahap Sebelumnya
+            </button>
+            <span class="dossier-meta" id="case-outcome-note"></span>
+            <button type="button" class="btn btn-primary" id="btn-case-next" onclick="moveCaseStep(1)">
+              Tahap Berikutnya &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Collapsible Full Comparison Table -->
+      <details class="table-details">
+        <summary>
+          <span>Lihat Tabel Perbandingan Lengkap Semua 8 Industri (Referensi Cepat)</span>
+          <span class="dossier-meta">Klik untuk Buka / Tutup</span>
+        </summary>
+        <div class="table-scroll">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>Industri</th>
+                <th>Proyek Khas</th>
+                <th>Pendekatan Umum</th>
+                <th>Risiko Utama</th>
+                <th>Pengetahuan Wajib</th>
+                <th>Tanggung Jawab PM</th>
+              </tr>
+            </thead>
+            <tbody id="full-comparison-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- LANGKAH 4: 6 METODOLOGI & PENENTU METODE -->
+    <section id="langkah-4" class="reveal" aria-labelledby="heading-step-4">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 04</span>
+          <span class="dossier-meta">6 Metodologi Utama · Prinsip Kesesuaian Proyek</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-mark-step-4" onclick="toggleStepDone(4)">
+          Tandai Langkah 04 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title" id="heading-step-4">
+        Sesuaikan metodologi dengan karakteristik proyeknya, bukan sekadar label industrinya
+      </h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Tidak ada satu metodologi yang eksklusif dimiliki satu industri. Pemilihan pendekatan harus mempertimbangkan stabilitas kebutuhan, ketidakpastian teknis, kepatuhan regulasi, urutan eksekusi, akses pemangku kepentingan, serta biaya perubahan.
+      </p>
+
+      <div class="method-grid" id="methodology-cards-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Interactive Method Advisor -->
+      <div class="advisor-panel" aria-label="Asisten interaktif pemilihan metodologi">
+        <div>
+          <span class="tag tag--slate">Simulasi Keputusan Guru</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Uji Pilihan Metodologi untuk Proyek Anda</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: 0;">
+            Ubah tiga kondisi proyek di bawah ini untuk melihat pendekatan mana yang paling cocok dan mengapa.
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="adv-stability">1. Stabilitas Kebutuhan Proyek</label>
+            <select id="adv-stability" class="select-input" onchange="updateMethodologyAdvisor()">
+              <option value="stable">Stabil &amp; terdefinisi jelas sejak awal</option>
+              <option value="evolving">Sering berubah mengikuti umpan balik pengguna</option>
+              <option value="process">Fokus memperbaiki alur kerja / kapasitas yang ada</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="adv-cost">2. Biaya Mengubah Hasil yang Sudah Jadi</label>
+            <select id="adv-cost" class="select-input" onchange="updateMethodologyAdvisor()">
+              <option value="high">Sangat tinggi (konstruksi fisik / fasilitas energi)</option>
+              <option value="low">Relatif rendah (perangkat lunak / fitur digital)</option>
+              <option value="medium">Menengah hingga tinggi dengan ketergantungan ketat</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="adv-reg">3. Intensitas Regulasi &amp; Gerbang Investasi</label>
+            <select id="adv-reg" class="select-input" onchange="updateMethodologyAdvisor()">
+              <option value="strict">Ketat (butuh bukti kelayakan, audit, atau izin)</option>
+              <option value="moderate">Sedang (standar internal &amp; keamanan produk)</option>
+              <option value="high-schedule">Sangat sensitif terhadap jadwal &amp; kelangkaan sumber daya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="advisor-output" aria-live="polite">
+          <div class="aside-label">Rekomendasi Pendekatan</div>
+          <h4 class="subhead" id="adv-result-title" style="color: var(--secondary);"></h4>
+          <p class="prose" id="adv-result-reason"></p>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+            <span class="dossier-meta">Contoh Sektor yang Sering Menggunakannya:</span>
+            <p id="adv-result-sectors" style="margin: var(--space-xs) 0 0 0; font-weight: 600; font-size: 0.95rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 5: KETERAMPILAN, KARIER & KESALAHAN UMUM -->
+    <section id="langkah-5" class="reveal" aria-labelledby="heading-step-5">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 05</span>
+          <span class="dossier-meta">Mobilitas Karier · Keterampilan Transferabel vs Pengetahuan Domain</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-mark-step-5" onclick="toggleStepDone(5)">
+          Tandai Langkah 05 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title" id="heading-step-5">
+        Bisakah manajer proyek pindah ke industri lain? Bisa, dengan memahami batas kompetensi teknis
+      </h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Manajer proyek dapat membawa banyak kompetensi inti ke sektor baru, asalkan mereka mau mempelajari terminologi, risiko, regulasi, serta model operasi industri tujuan. Sebagai contoh nyata: seorang manajer proyek TI yang pindah ke perbankan sudah menguasai pengiriman perangkat lunak, namun ia wajib mempelajari kontrol keuangan, persyaratan audit, sensitivitas data, dan ketahanan operasional.
+      </p>
+
+      <div class="skills-grid">
+        <div class="figure-card">
+          <span class="tag tag--green">Dapat Ditransfer Lintas Sektor</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Keterampilan Transferabel</h3>
+          <ul class="skill-list">
+            <li>Definisi ruang lingkup &amp; pengelolaan kebutuhan proyek</li>
+            <li>Koordinasi jadwal, anggaran, sumber daya, &amp; pengadaan</li>
+            <li>Manajemen risiko, isu, pengendalian perubahan, &amp; mutu</li>
+            <li>Komunikasi pemangku kepentingan, negosiasi, &amp; kepemimpinan</li>
+            <li>Tata kelola, pelaporan progres, pelacakan manfaat, &amp; evaluasi</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag">Harus Dipelajari per Sektor</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Pengetahuan Spesifik Industri</h3>
+          <ul class="skill-list">
+            <li>Terminologi sektor, alur kerja, produk, &amp; standar teknis</li>
+            <li>Kewajiban regulasi, hukum, keselamatan, lingkungan, &amp; privasi</li>
+            <li>Pola kegagalan umum, sistem kendali, &amp; praktik serah terima</li>
+            <li>Ekspektasi pemangku kepentingan &amp; otoritas pengambil keputusan</li>
+            <li>Data sektor, ukuran kinerja, jenis kontrak, &amp; teknologi khas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="aside-label">5 Langkah Praktis Saat Berpindah Industri</div>
+        <p style="margin: 0; font-size: 0.95rem;">
+          <strong>1. Petakan pencapaian lama</strong> ke jenis proyek dan risiko di sektor baru. &rarr;
+          <strong>2. Pelajari istilah, regulasi, dan kontrak</strong> industri baru. &rarr;
+          <strong>3. Hormati batas wewenang spesialis teknis</strong> untuk keputusan berlisensi. &rarr;
+          <strong>4. Tutup celah pengetahuan</strong> lewat mentoring, bacaan profesi, atau tugas kecil. &rarr;
+          <strong>5. Tunjukkan adaptasi nyata</strong>, bukan sekadar menyalin mentah proses dari industri lama.
+        </p>
+      </div>
+
+      <!-- Common Mistakes -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead">8 Kesalahan Umum yang Harus Dihindari di Lapangan</h3>
+        <div class="mistakes-grid">
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 01</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Memulai eksekusi sebelum tujuan, ruang lingkup, kriteria penerimaan, dan otoritas keputusan disepakati.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 02</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Mengasumsikan pakar teknis dan manajer proyek memikul tanggung jawab keputusan yang sama.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 03</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Mengabaikan regulasi, keselamatan kerja, privasi data, atau kontrak hingga fase akhir proyek.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 04</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Memilih metode Agile atau Prediktif karena ikut tren, bukan berdasarkan sifat proyeknya.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 05</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Meremehkan gangguan operasional, pelatihan staf, adopsi pengguna, dan transisi serah terima.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 06</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Melaporkan daftar aktivitas harian tanpa menjelaskan kemajuan menuju hasil, manfaat, dan penurunan risiko.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 07</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Menyalin templat industri sebelumnya tanpa menyesuaikan istilah, kontrol, dan ukuran keberhasilan.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="index-num">JEBAKAN 08</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">Meloloskan perubahan ruang lingkup tanpa mengevaluasi dampaknya pada waktu, biaya, mutu, risiko, dan nilai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 6: KUIS PEMAHAMAN & FAQ -->
+    <section id="langkah-6" class="reveal" aria-labelledby="heading-step-6">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 06</span>
+          <span class="dossier-meta">Evaluasi Singkat · Uji Pemahaman Lintas Industri</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Skor: 0 / 6</span>
+      </div>
+
+      <h2 class="section-title" id="heading-step-6">
+        Uji pemahaman Anda melalui 6 skenario lintas industri
+      </h2>
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Pilih jawaban yang paling tepat untuk setiap pertanyaan. Anda akan langsung mendapatkan penjelasan pembimbing setelah menjawab.
+      </p>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-top">
+          <div>
+            <span class="index-num" id="quiz-q-counter">PERTANYAAN 01 DARI 06</span>
+            <h3 class="subhead" id="quiz-question-text" style="margin-top: 4px; margin-bottom: 0;"></h3>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-quiz-reset" onclick="handleResetQuiz(this)">
+            Ulangi Kuis
+          </button>
+        </div>
+
+        <div class="quiz-options" id="quiz-options-list" role="radiogroup" aria-label="Pilihan jawaban kuis"></div>
+
+        <div id="quiz-feedback-area" aria-live="polite"></div>
+
+        <div class="case-controls" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-secondary" id="btn-quiz-prev" onclick="moveQuizQuestion(-1)">
+            &larr; Soal Sebelumnya
+          </button>
+          <span class="dossier-meta" id="quiz-summary-status"></span>
+          <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="moveQuizQuestion(1)">
+            Soal Berikutnya &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Pertanyaan yang Sering Diajukan (Ringkasan Guru)</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Industri mana yang memiliki permintaan manajer proyek tertinggi?</span>
+              <span class="index-num">+</span>
+            </summary>
+            <p>
+              Permintaan bervariasi menurut negara, siklus investasi, regulasi, adopsi teknologi, dan kondisi ekonomi. Konstruksi, TI, rekayasa, kesehatan, keuangan, energi, manufaktur, serta infrastruktur publik umumnya membutuhkan manajer proyek, namun tidak ada satu sektor pun yang dapat diklaim tertinggi secara universal tanpa data pasar tenaga kerja lokal terkini.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Industri mana yang terbaik untuk memulai karier manajemen proyek?</span>
+              <span class="index-num">+</span>
+            </summary>
+            <p>
+              Tidak ada industri terbaik secara universal. Pilihan terkuat bergantung pada keahlian Anda saat ini (latar belakang klinis, teknis, keuangan, atau konstruksi memberi kredibilitas instan), jenis hasil kerja yang Anda sukai (aset fisik vs sistem digital vs layanan), toleransi terhadap lingkungan lapangan, intensitas regulasi, dan komitmen belajar Anda.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Apakah manajer proyek harus menjadi pakar teknis paling ahli di sektornya?</span>
+              <span class="index-num">+</span>
+            </summary>
+            <p>
+              Tidak. Manajer proyek tidak harus menjadi ahli teknis tertinggi, tetapi mereka harus memiliki pengetahuan domain yang cukup untuk mengajukan pertanyaan kritis, mengenali risiko, memahami alur kerja serta kriteria penerimaan, dan berkomunikasi efektif dengan spesialis teknis yang memegang wewenang keputusan profesional berlisensi.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>Sumber Materi:</strong> Disusun dari kajian edukatif <em>Project Management in Different Industries: Top 8 Industries, 6 Methodologies and Career Opportunities</em> (Academy for International Modern Studies / AIMS, 2026).
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetAllProgress(this)">
+          Atur Ulang Semua Progres Belajar
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PILLARS = [
+      {
+        num: `01`,
+        text: `Setiap proyek wajib memiliki alasan keberadaan yang jelas, batas ruang lingkup (apa yang termasuk dan tidak termasuk), serahan yang terukur, serta titik penyelesaian yang disepakati sejak awal.`
+      },
+      {
+        num: `02`,
+        text: `Tim harus merencanakan tujuh elemen inti secara selaras: waktu, biaya, sumber daya, kualitas, pengadaan barang/jasa, komunikasi, dan mitigasi risiko.`
+      },
+      {
+        num: `03`,
+        text: `Pemangku kepentingan—mulai dari klien, pengguna akhir, regulator, hingga pemasok—harus memahami keputusan, tanggung jawab, ketergantungan antarpekerjaan, dan perubahan yang disetujui.`
+      },
+      {
+        num: `04`,
+        text: `Kemajuan tidak diukur dari seberapa sibuk tim beraktivitas, melainkan dari pencapaian nyata terhadap sasaran dan kualitas serahan yang telah disepakati.`
+      },
+      {
+        num: `05`,
+        text: `Pendekatan eksekusi wajib disesuaikan dengan tingkat ketidakpastian, kompleksitas teknis, dan lingkungan operasi sektor industrinya—bukan dipaksakan seragam.`
+      }
+    ];
+
+    const INDUSTRIES = [
+      {
+        id: `konstruksi`,
+        num: `01`,
+        name: `Konstruksi`,
+        approach: `Prediktif · Stage-Gated · Hibrida`,
+        summary: `Merencanakan dan mengendalikan pembangunan struktur fisik serta infrastruktur dari tahap desain hingga serah terima bangunan.`,
+        focus: [
+          `Menyusun jadwal terpadu yang menyatukan desain, perizinan, pengadaan material, persiapan lahan, konstruksi, inspeksi, hingga komisioning.`,
+          `Mengendalikan kontrak, variasi pekerjaan, syarat keselamatan kerja (K3), inspeksi mutu, serta termin pembayaran progres.`,
+          `Menilai setiap usulan perubahan dengan ekstra hati-hati karena pekerjaan fisik yang sudah jadi sangat mahal dan berisiko bila dibongkar.`
+        ],
+        typical: `Gedung perkantoran, jalan raya, utilitas publik, dan peningkatan infrastruktur fisik.`,
+        risks: `Kecelakaan kerja di lokasi, keterlambatan jadwal, pembengkakan biaya, cacat bangunan, dan kendala kondisi lapangan.`,
+        knowledge: `Manajemen kontrak, perizinan, pengurutan pekerjaan fisik, pengadaan material, dan keselamatan situs proyek.`,
+        responsibilities: `Mengoordinasikan konsultan desain, kontraktor, jadwal induk, anggaran, inspeksi mutu, dan serah terima bangunan.`,
+        caption: `Ilustrasi skematik koordinasi bertahap proyek bangunan 12 lantai dari fondasi hingga serah terima.`,
+        caseTitle: `Meridian Build — Gedung Perkantoran 12 Lantai`,
+        caseContext: `Target program penyelesaian 18 bulan dengan koordinasi ketat antara pekerjaan struktur, utilitas, dan keselamatan lokasi.`,
+        caseOutcome: `Kontrol terstruktur menjaga keselamatan kerja, menekan bongkar-ulang, dan menuntaskan gedung sesuai urutan.`,
+        caseSteps: [
+          {
+            heading: `Memecah Pekerjaan Menjadi Fase Terurut`,
+            action: `Manajer proyek membagi program 18 bulan ke dalam fase desain, persetujuan izin, pekerjaan tanah, struktur utama, utilitas gedung, penyelesaian akhir, pengujian, dan serah terima.`,
+            why: `Pekerjaan konstruksi memiliki ketergantungan fisik yang kaku; fase akhir tidak dapat dimulai sebelum struktur dan perizinan tuntas.`
+          },
+          {
+            heading: `Memesan Material Jangka Panjang Sejak Awal`,
+            action: `Material dengan waktu tunggu pemesanan panjang (long-lead) dipesan lebih awal, sementara tanggal antar-muka tiap kontraktor dicatat di jadwal induk.`,
+            why: `Keterlambatan satu komponen vital dapat menghentikan seluruh aktivitas kru di lokasi dan memicu klaim biaya keterlambatan.`
+          },
+          {
+            heading: `Tinjauan Lapangan Mingguan Terpadu`,
+            action: `Setiap minggu, tim membandingkan progres aktual di lapangan, perkiraan biaya, temuan keselamatan kerja, dan hasil inspeksi mutu terhadap rencana yang disetujui.`,
+            why: `Deteksi dini penyimpangan biaya atau potensi bahaya keselamatan mencegah masalah kecil membesar menjadi kegagalan struktur.`
+          },
+          {
+            heading: `Evaluasi Ketat atas Perubahan Jalur Kelistrikan`,
+            action: `Saat muncul usulan perubahan desain yang memengaruhi jalur kelistrikan, manajer mengevaluasi dampaknya pada waktu, biaya, keselamatan, dan pekerjaan lanjutan sebelum memberi persetujuan.`,
+            why: `Di proyek fisik, perubahan tanpa evaluasi formal dapat memicu bentrokan instalasi di dinding/plafon dan pembongkaran mahal.`
+          }
+        ]
+      },
+      {
+        id: `ti`,
+        num: `02`,
+        name: `Teknologi Informasi`,
+        approach: `Agile · Iteratif · Prediktif · Hibrida`,
+        summary: `Mengoordinasikan perancangan, pengembangan, pengujian, peluncuran, dan adopsi produk maupun sistem digital.`,
+        focus: [
+          `Menyempurnakan kebutuhan pengguna melalui purwarupa (prototipe), demonstrasi berkala, umpan balik pengguna, dan pengujian berulang.`,
+          `Menghubungkan pengembang, analis sistem, tim keamanan siber, vendor, pengguna akhir, dan staf dukungan operasional.`,
+          `Merencanakan rilis sistem dengan memperhitungkan ketergantungan aplikasi, migrasi data, pelatihan staf, dan rencana pemulihan gangguan.`
+        ],
+        typical: `Perangkat lunak, migrasi komputasi awan (cloud), keamanan siber, dan platform data.`,
+        risks: `Kebutuhan yang berubah-ubah, kegagalan integrasi sistem, celah keamanan siber, dan utang teknis (technical debt).`,
+        knowledge: `Arsitektur sistem, kebutuhan pengguna, metodologi pengujian, manajemen rilis, dan tata kelola data.`,
+        responsibilities: `Mengelola kebutuhan & backlog, ketergantungan sistem, pengujian kualitas, jadwal rilis, serta adopsi pengguna.`,
+        caption: `Ilustrasi siklus pengembangan iteratif yang tetap dijaga oleh gerbang keamanan, pengujian, dan tata kelola rilis.`,
+        caseTitle: `NovaRetail — Penggantian Portal Pelanggan`,
+        caseContext: `Target peluncuran portal digital baru dalam 6 bulan tanpa mengganggu kelangsungan layanan bisnis.`,
+        caseOutcome: `Pengiriman iteratif membuka ruang umpan balik pengguna sementara tata kelola formal melindungi keamanan dan biaya.`,
+        caseSteps: [
+          {
+            heading: `Menetapkan Prioritas Fitur & Tata Kelola`,
+            action: `Pemilik produk memprioritaskan fungsi-fungsi penting portal, sementara manajer proyek menetapkan struktur tata kelola, anggaran, tonggak jadwal, dan ketergantungan antarsistem.`,
+            why: `Kombinasi fokus produk dan pagar tata kelola mencegah fitur melebar tak terkendali di tengah jadwal 6 bulan yang ketat.`
+          },
+          {
+            heading: `Pengembangan Bertahap & Demo Berkala`,
+            action: `Tim teknis membangun portal dalam iterasi pendek dan mendemonstrasikan fitur yang sudah selesai kepada perwakilan pengguna untuk mendapatkan masukan langsung.`,
+            why: `Kesalahan interpretasi kebutuhan ditemukan lebih awal saat revisi kode masih cepat dan murah dilakukan.`
+          },
+          {
+            heading: `Pengujian Keamanan, Performa & Migrasi Data`,
+            action: `Sebelum peluncuran penuh, tim menjadwalkan pengujian keamanan siber, uji beban performa, migrasi data pelanggan, dan pelatihan staf layanan.`,
+            why: `Fitur yang berfungsi baik di lingkungan uji tetap bisa gagal saat dirilis jika celah keamanan atau migrasi data terabaikan.`
+          },
+          {
+            heading: `Pemantauan Pascarilis & Serah Terima Operasi`,
+            action: `Setelah portal diluncurkan, tim memantau insiden teknis dan perilaku pengguna sebelum menutup proyek secara resmi dan menyerahkan dukungan ke tim operasi.`,
+            why: `Masa stabilisasi memastikan tim operasional siap menangani keluhan nyata sebelum tim proyek dibubarkan.`
+          }
+        ]
+      },
+      {
+        id: `kesehatan`,
+        num: `03`,
+        name: `Kesehatan & Medis`,
+        approach: `Prediktif · Berbasis Mutu · Hibrida`,
+        summary: `Mengoordinasikan perubahan pada layanan klinis, fasilitas rumah sakit, peralatan medis, dan alur perawatan pasien.`,
+        focus: [
+          `Menjadikan keselamatan pasien serta dampaknya terhadap kerja dokter, perawat, teknisi, dan staf administrasi sebagai pertimbangan utama setiap keputusan.`,
+          `Memastikan rencana implementasi mencakup validasi klinis, perlindungan privasi data medis, pelatihan berbasis peran, dan transisi bertahap.`,
+          `Mengukur keberhasilan bukan sekadar proyek selesai dipasang, melainkan sistem diadopsi dengan aman dan mutu layanan meningkat.`
+        ],
+        typical: `Sistem rekam medis klinis, renovasi fasilitas medis, instalasi alat kesehatan, dan redesain layanan pasien.`,
+        risks: `Risiko keselamatan pasien, terganggunya layanan medis berjalan, kebocoran privasi, dan kegagalan kepatuhan standar kesehatan.`,
+        knowledge: `Alur kerja klinis, etika medis, privasi data pasien, standar mutu layanan, dan manajemen adopsi perubahan.`,
+        responsibilities: `Menyelaraskan tenaga klinis, manajemen rumah sakit, vendor alat/sistem, pengujian, pelatihan staf, dan transisi aman.`,
+        caption: `Ilustrasi penerapan rekam medis elektronik yang memprioritaskan keselamatan pasien dan kesinambungan layanan di 4 departemen.`,
+        caseTitle: `Greenfield Hospital — Rekam Medis Elektronik`,
+        caseContext: `Penerapan sistem rekam medis elektronik terpadu di empat departemen rumah sakit tanpa menghentikan pelayanan pasien.`,
+        caseOutcome: `Manajemen transisi bertahap melindungi keselamatan pasien dan membantu tenaga medis memakai sistem baru dengan percaya diri.`,
+        caseSteps: [
+          {
+            heading: `Pemetaan Alur Kerja Klinis & Administratif`,
+            action: `Manajer proyek memetakan alur kerja klinis dan administrasi yang berjalan bersama perwakilan dokter, perawat, dan staf administrasi.`,
+            why: `Sistem digital yang tidak selaras dengan alur kerja klinis nyata dapat memperlambat penanganan pasien di ruang perawatan.`
+          },
+          {
+            heading: `Konfigurasi & Uji Skenario Terkendali`,
+            action: `Sistem dikonfigurasi dan diuji menggunakan skenario simulasi terkendali sebelum satu pun data pasien asli dimigrasikan.`,
+            why: `Menguji dengan data simulasi memastikan tidak ada kesalahan pencatatan dosis, riwayat alergi, atau identitas pasien saat sistem aktif.`
+          },
+          {
+            heading: `Pelatihan per Peran & Peluncuran Bertahap`,
+            action: `Pelatihan dijadwalkan khusus sesuai peran masing-masing tenaga medis, dan penerapan sistem dilakukan bertahap antar-departemen agar layanan klinis tetap berjalan.`,
+            why: `Mengganti sistem seluruh rumah sakit sekaligus tanpa penyangga berisiko menimbulkan kemacetan pelayanan darurat.`
+          },
+          {
+            heading: `Pemantauan Keselamatan & Kualitas Data Pasca-Aktif`,
+            action: `Setelah sistem aktif (go-live), tim memantau isu keselamatan pasien, akurasi data, permintaan bantuan pengguna, dan tingkat adopsi di tiap unit.`,
+            why: `Pendampingan intensif pascapeluncuran mencegah staf kembali memakai catatan kertas manual akibat kendala teknis awal.`
+          }
+        ]
+      },
+      {
+        id: `perbankan`,
+        num: `04`,
+        name: `Perbankan & Keuangan`,
+        approach: `Prediktif · Agile · Hibrida dengan Tata Kelola Formal`,
+        summary: `Mengelola inisiatif yang memengaruhi produk keuangan, data nasabah, sistem pembayaran, kepatuhan regulasi, dan kontrol operasional.`,
+        focus: [
+          `Menyelaraskan tim bisnis, teknologi informasi, manajemen risiko, kepatuhan (compliance), hukum, operasi, dan vendor eksternal.`,
+          `Memastikan migrasi data dan perubahan sistem disertai rekonsiliasi angka, uji keamanan ketat, kendali akses, dan rencana pemulihan.`,
+          `Menjaga eskalasi dan dokumentasi persetujuan secara disiplin karena tenggat regulator sering tidak dapat ditawar.`
+        ],
+        typical: `Layanan perbankan digital, proyek kepatuhan regulasi baru, sistem pembayaran, dan migrasi data nasabah.`,
+        risks: `Serangan siber, kerugian finansial, pelanggaran kepatuhan regulator, terhentinya layanan transaksi, dan kesalahan data.`,
+        knowledge: `Pengendalian internal, persyaratan audit, tata kelola data, regulasi perbankan, produk finansial, dan operasi layanan nasabah.`,
+        responsibilities: `Mengendalikan tata kelola, pengujian kepatuhan, kontrol keamanan, persetujuan berjenjang, migrasi, dan kesiapan operasional.`,
+        caption: `Ilustrasi alur onboarding nasabah digital yang diapit gerbang verifikasi identitas, uji penipuan, dan kepatuhan regulasi.`,
+        caseTitle: `Crescent Bank — Onboarding Nasabah Digital`,
+        caseContext: `Peluncuran pembukaan rekening pribadi secara digital yang harus cepat bagi nasabah namun patuh penuh pada aturan verifikasi dan audit.`,
+        caseOutcome: `Tata kelola yang kuat memungkinkan inovasi digital berjalan tanpa melemahkan perlindungan nasabah atau akuntabilitas regulator.`,
+        caseSteps: [
+          {
+            heading: `Perancangan Alur Nasabah & Aturan Persetujuan`,
+            action: `Tim proyek mendefinisikan perjalanan nasabah, pemeriksaan identitas (KYC), aturan persetujuan otomatis, kolom data wajib, serta penanganan kasus pengecualian.`,
+            why: `Aturan pengecualian yang jelas sejak awal mencegah rekening bermasalah lolos otomatis atau nasabah sah tertolak sistem.`
+          },
+          {
+            heading: `Uji Keamanan, Privasi & Kontrol Penipuan`,
+            action: `Tim teknologi bersama tim kepatuhan menguji ketahanan keamanan, perlindungan privasi data, kontrol anti-penipuan (fraud), dan kesesuaian regulasi.`,
+            why: `Cacat keamanan atau ketidakpatuhan pada layanan finansial dapat berujung pada sanksi hukum, denda, dan hilangnya kepercayaan publik.`
+          },
+          {
+            heading: `Uji Coba Terbatas (Pilot) & Perbaikan Cacat`,
+            action: `Layanan diluncurkan secara terbatas kepada kelompok nasabah uji coba; seluruh temuan cacat diprioritaskan dan diperbaiki sebelum peluncuran luas.`,
+            why: `Pilot terbatas membatasi potensi dampak finansial dan operasional bila ditemukan kendala di dunia nyata.`
+          },
+          {
+            heading: `Kesiapan Prosedur & Pelatihan Tim Operasi`,
+            action: `Sebelum peluncuran resmi, tim operasional dibekali prosedur penanganan keluhan, pelatihan, jalur dukungan teknis, dan indikator kinerja layanan.`,
+            why: `Inovasi digital gagal memberi nilai jika tim operasional di belakang layar tidak siap menangani verifikasi lanjutan dan pertanyaan nasabah.`
+          }
+        ]
+      },
+      {
+        id: `rekayasa`,
+        num: `05`,
+        name: `Rekayasa (Engineering)`,
+        approach: `Prediktif · Berbasis Sistem · Stage-Gated · Hibrida`,
+        summary: `Mengintegrasikan berbagai disiplin teknik untuk merancang, memodifikasi, atau menyempurnakan produk, fasilitas, sistem, maupun proses teknis.`,
+        focus: [
+          `Mengendalikan persyaratan teknis dan titik temu (interface) antar-disiplin mekanik, elektrikal, sipil, dan perangkat lunak.`,
+          `Menjalankan tinjauan desain, verifikasi spesifikasi, manajemen konfigurasi, dan pengujian untuk mencegah kegagalan integrasi.`,
+          `Membedakan dengan tegas antara keputusan teknis milik insinyur spesialis dan keputusan integrasi milik tata kelola proyek.`
+        ],
+        typical: `Pengembangan produk baru, perancangan pabrik, sistem otomasi industri, dan peningkatan infrastruktur teknis.`,
+        risks: `Kegagalan desain, ketidakcocokan antarmuka sub-sistem, pekerjaan ulang mahal, ketidakpastian teknis, dan keterbatasan tenaga ahli.`,
+        knowledge: `Siklus hidup rekayasa, spesifikasi teknis, metode verifikasi & validasi, serta pengendalian konfigurasi desain.`,
+        responsibilities: `Mengintegrasikan lintas disiplin teknik, mengawal kebutuhan, tinjauan desain, pengujian purwarupa, biaya, dan jadwal.`,
+        caption: `Ilustrasi integrasi lintas disiplin mekanik, elektrikal, perangkat lunak, dan keselamatan menuju sistem inspeksi terpadu.`,
+        caseTitle: `AeroWorks — Sistem Inspeksi Otomatis`,
+        caseContext: `Pengembangan sistem inspeksi otomatis untuk fasilitas produksi yang menuntut presisi tinggi antar-komponen mekanik, sensor, dan perangkat lunak.`,
+        caseOutcome: `Kontrol rekayasa terintegrasi mencegah kegagalan antarmuka dan memastikan keseluruhan sistem bekerja sesuai spesifikasi.`,
+        caseSteps: [
+          {
+            heading: `Menerjemahkan Kebutuhan Menjadi Spesifikasi Terukur`,
+            action: `Tim mengubah kebutuhan operasional pabrik menjadi persyaratan teknis dan target kinerja yang dapat diukur secara objektif.`,
+            why: `Tanpa angka spesifikasi yang tegas, setiap tim disiplin teknik dapat menafsirkan standar akurasi dan kecepatan secara berbeda.`
+          },
+          {
+            heading: `Desain Terkoordinasi Lewat Tinjauan Terjadwal`,
+            action: `Alur kerja mekanik, elektrikal, perangkat lunak, dan keselamatan mengembangkan desain secara selaras melalui forum tinjauan desain berkala.`,
+            why: `Pertemuan integrasi memastikan komponen fisik, kabel daya, dan algoritma perangkat lunak saling cocok sebelum pabrikasi dimulai.`
+          },
+          {
+            heading: `Pengujian Purwarupa Sebelum Produksi Penuh`,
+            action: `Satu unit purwarupa dibangun dan diuji menyeluruh sebelum peralatan skala penuh diproduksi dan dipasang di lini fasilitas.`,
+            why: `Menemukan kelemahan sensor atau mekanik pada tahap purwarupa jauh lebih hemat daripada memperbaiki puluhan unit terpasang.`
+          },
+          {
+            heading: `Penerimaan Akhir Berbasis Uji Performa & Keselamatan`,
+            action: `Serah terima akhir hanya disetujui setelah sistem lolos uji performa penuh, memperoleh persetujuan keselamatan, melengkapi dokumentasi, dan melatih operator.`,
+            why: `Dokumentasi konfigurasi dan pelatihan operator wajib tuntas agar fasilitas dapat merawat sistem dengan aman jangka panjang.`
+          }
+        ]
+      },
+      {
+        id: `manufaktur`,
+        num: `06`,
+        name: `Manufaktur`,
+        approach: `Lean · Prediktif · Stage-Gated · Hibrida`,
+        summary: `Menghadirkan perubahan pada produk, sistem produksi, tata letak pabrik, mesin, proses mutu, dan jaringan pasokan tanpa melumpuhkan operasi berjalan.`,
+        focus: [
+          `Merencanakan pengadaan mesin, tata letak lantai pabrik, jadwal instalasi, validasi teknis, pelatihan operator, dan peningkatan bertahap (ramp-up).`,
+          `Menjadikan stabilitas mutu, kapasitas output, kemudahan perawatan, dan ketersediaan pasokan sebagai kriteria penerimaan utama.`,
+          `Memadukan metode Lean untuk kelancaran alur dengan perencanaan prediktif yang detail untuk proyek modal besar.`
+        ],
+        typical: `Pemasangan lini produksi baru, ekspansi pabrik, perbaikan proses kerja, dan peluncuran produk manufaktur.`,
+        risks: `Waktu henti pabrik (downtime) tak terencana, kegagalan mutu produk, gangguan rantai pasok, turunnya kapasitas, dan molornya uji coba.`,
+        knowledge: `Operasional pabrik, sistem manajemen mutu, rantai pasok, kapabilitas mesin, dan stabilitas proses produksi.`,
+        responsibilities: `Merencanakan instalasi mesin, koordinasi pemasok, uji coba produksi, pelatihan tenaga kerja, ramp-up, dan pengukuran manfaat.`,
+        caption: `Ilustrasi pemasangan lini produksi otomatis selama jendela henti terencana hingga mencapai output produksi stabil.`,
+        caseTitle: `BrightForm Packaging — Lini Produksi Otomatis`,
+        caseContext: `Instalasi lini pengemasan otomatis baru di pabrik yang tetap harus menjaga target pengiriman produk berjalan.`,
+        caseOutcome: `Komisioning bertahap meningkatkan kapasitas pabrik tanpa mengorbankan keselamatan pekerja, mutu kemasan, atau kelangsungan operasi.`,
+        caseSteps: [
+          {
+            heading: `Konfirmasi Target Output & Jendela Henti Pabrik`,
+            action: `Manajer proyek mengunci target kapasitas produksi, standar mutu, kebutuhan tata letak, sambungan utilitas, serta jadwal jendela penghentian pabrik (shutdown).`,
+            why: `Instalasi lini baru hanya boleh dilakukan pada jendela waktu yang disepakati agar pasokan ke pelanggan tidak terputus.`
+          },
+          {
+            heading: `Verifikasi Desain & Tonggak Pemasok Sebelum Kirim`,
+            action: `Desain mesin dan pencapaian progres pabrikasi pemasok diperiksa secara ketat sebelum peralatan dikirim ke lokasi pabrik.`,
+            why: `Memastikan mesin memenuhi syarat sebelum dikirim mencegah alat berat tiba namun gagal dipasang karena ukuran atau daya tidak sesuai.`
+          },
+          {
+            heading: `Instalasi Saat Shutdown, Uji Coba & Pelatihan`,
+            action: `Pemasangan fisik dikerjakan selama masa henti terencana, lalu segera diikuti pemeriksaan keselamatan, uji coba produksi (trial run), dan pelatihan operator.`,
+            why: `Urutan ketat ini memaksimalkan waktu shutdown yang singkat dan memastikan operator mahir sebelum mesin berjalan penuh.`
+          },
+          {
+            heading: `Produksi Terkendali Hingga Target Stabil`,
+            action: `Lini mulai memasuki fase produksi terkendali dan kinerjanya dipantau intensif sampai tingkat output serta kualitas produk mencapai kestabilan.`,
+            why: `Proyek manufaktur belum tuntas saat mesin menyala pertama kali; keberhasilan diukur setelah proses stabil pada kapasitas penuh.`
+          }
+        ]
+      },
+      {
+        id: `energi`,
+        num: `07`,
+        name: `Energi, Minyak & Gas`,
+        approach: `Prediktif · Stage-Gated · Jalur Kritis · Hibrida`,
+        summary: `Mengoordinasikan proyek berintensitas modal tinggi dan kompleksitas ekstrem yang melibatkan kelistrikan, bahan bakar, sumber daya alam, dan kontrol lingkungan.`,
+        focus: [
+          `Mengandalkan perencanaan awal (front-end planning) dan gerbang persetujuan bertahap untuk menguji kelayakan teknis, komersial, dan lingkungan sebelum komitmen dana besar.`,
+          `Mengelola kontraktor multidisiplin, logistik lokasi terpencil, perizinan ketat, sistem keselamatan tingkat tinggi, dan komisioning.`,
+          `Memitigasi risiko dampak lingkungan, gangguan rantai pasok global, cuaca ekstrem, dan dinamika geopolitik.`
+        ],
+        typical: `Pembangkit listrik, instalasi energi terbarukan (surya/angin), jaringan pipa, kilang, dan pemeliharaan besar (shutdown).`,
+        risks: `Insiden keselamatan berat, kerusakan lingkungan, gejolak geopolitik, hambatan logistik lokasi terpencil, dan eksposur modal besar.`,
+        knowledge: `Rekayasa energi, kontrol dampak lingkungan, manajemen kontrak besar, logistik berat, dan sistem keselamatan industri.`,
+        responsibilities: `Mengendalikan antar-muka teknis, kontraktor, perizinan lahan/lingkungan, manajemen risiko, jadwal kritis, anggaran, dan komisioning.`,
+        caption: `Ilustrasi pengembangan fasilitas tenaga surya skala utilitas dari studi lahan hingga sinkronisasi ke jaringan listrik.`,
+        caseTitle: `NorthGrid Energy — Fasilitas Surya Skala Utilitas`,
+        caseContext: `Pembangunan pembangkit tenaga surya berskala utilitas yang harus terhubung dan sinkron dengan jaringan listrik eksisting.`,
+        caseOutcome: `Perencanaan terintegrasi menghubungkan eksekusi teknis dengan tanggung jawab lingkungan, keselamatan kerja, dan komisioning yang andal.`,
+        caseSteps: [
+          {
+            heading: `Koordinasi Lahan, Kajian Lingkungan & Izin Koneksi`,
+            action: `Manajer proyek menyatukan proses akses lahan, kajian dampak lingkungan, perancangan teknis, perizinan resmi, pengadaan, dan syarat sambungan jaringan (grid).`,
+            why: `Keterlambatan izin lingkungan atau persetujuan koneksi jaringan dapat membuat pembangkit selesai dibangun tetapi tidak dapat mengalirkan listrik.`
+          },
+          {
+            heading: `Pengadaan Komponen Mengikuti Kematangan Desain`,
+            action: `Panel surya, transformator, dan perangkat kendali dipesan selaras dengan tingkat kematangan desain dan lamanya waktu kirim (lead time) pabrikan.`,
+            why: `Memesan peralatan bernilai tinggi sebelum desain final berisiko menghasilkan spesifikasi keliru, sementara terlambat memesan akan memukul jadwal kritis.`
+          },
+          {
+            heading: `Pengawasan Konstruksi, Cuaca & Kinerja Kontraktor`,
+            action: `Progres pembangunan di lapangan dipantau berdampingan dengan kepatuhan keselamatan kerja, inspeksi mutu, faktor cuaca, arus biaya, dan kinerja kontraktor.`,
+            why: `Lokasi proyek energi sering terbuka terhadap cuaca dan melibatkan banyak subkontraktor yang harus dijaga keselarasannya.`
+          },
+          {
+            heading: `Inspeksi, Sinkronisasi Grid & Serah Terima Resmi`,
+            action: `Fasilitas yang rampung menjalani rangkaian inspeksi menyeluruh, pengujian kelistrikan, sinkronisasi ke jaringan listrik utama, dan serah terima operasi formal.`,
+            why: `Sinkronisasi jaringan memerlukan verifikasi presisi agar aliran daya baru tidak mengganggu kestabilan sistem kelistrikan publik.`
+          }
+        ]
+      },
+      {
+        id: `pemerintahan`,
+        num: `08`,
+        name: `Pemerintahan & Publik`,
+        approach: `Prediktif · Berbasis Program · Agile · Hibrida`,
+        summary: `Menghadirkan infrastruktur publik, layanan digital warga, program kebijakan, dan perbaikan komunitas di bawah akuntabilitas publik yang formal.`,
+        focus: [
+          `Menerjemahkan tujuan kebijakan menjadi manfaat publik yang terukur bagi warga, bukan sekadar melaporkan serapan kegiatan internal.`,
+          `Memperjelas tata kelola: siapa yang berwenang menyetujui pendanaan, ruang lingkup, aturan pengadaan publik, keputusan kebijakan, dan penerimaan akhir.`,
+          `Menjaga komunikasi transparan kepada pejabat publik, pemasok, pengguna layanan, komunitas, serta lembaga pengawas.`
+        ],
+        typical: `Infrastruktur publik, layanan digital pemerintahan (e-government), implementasi kebijakan baru, dan program pemberdayaan masyarakat.`,
+        risks: `Perubahan arah politik, keterlambatan prosedur pengadaan publik, sorotan tajam masyarakat, batas anggaran tahunan, dan konflik kepentingan.`,
+        knowledge: `Aturan pengadaan publik, tata kelola pemerintahan, proses kebijakan, standar aksesibilitas inklusif, dan akuntabilitas publik.`,
+        responsibilities: `Mengoordinasikan antar-lembaga, pemasok, perwakilan warga, persetujuan resmi, pelaporan transparan, dan penciptaan nilai publik.`,
+        caption: `Ilustrasi transformasi layanan izin berbasis kertas menjadi portal digital inklusif yang mengutamakan aksesibilitas warga.`,
+        caseTitle: `CityWorks Council — Digitalisasi Layanan Izin`,
+        caseContext: `Mengganti proses pengajuan izin berbasis kertas yang lambat menjadi layanan daring yang mudah diakses seluruh warga dan pelaku usaha.`,
+        caseOutcome: `Manajemen proyek sektor publik menyeimbangkan kecepatan penyampaian layanan dengan transparansi, aksesibilitas, dan nilai publik.`,
+        caseSteps: [
+          {
+            heading: `Konsultasi Warga, Usaha & Pakar Aksesibilitas`,
+            action: `Tim proyek berkonsultasi dengan warga, pelaku usaha, petugas peninjau izin, pakar aksesibilitas, dan staf teknis sebelum merancang sistem.`,
+            why: `Layanan publik wajib dapat diakses oleh semua lapisan masyarakat, termasuk pengguna dengan keterbatasan akses atau disabilitas.`
+          },
+          {
+            heading: `Penyederhanaan Aturan Proses Sebelum Digitalisasi`,
+            action: `Alur dan aturan birokrasi disederhanakan terlebih dahulu sebelum sistem digital dikonfigurasi dan diuji.`,
+            why: `Mendigitalisasi prosedur birokrasi yang berbelit tanpa menyederhanakannya hanya akan menghasilkan layanan digital yang sama lambatnya.`
+          },
+          {
+            heading: `Uji Coba Terbuka & Perbaikan Hambatan Pengguna`,
+            action: `Dewan kota melakukan uji coba (pilot), mengukur waktu penyelesaian permohonan serta titik kesulitan pengguna, lalu memperbaiki kendala sebelum rilis penuh.`,
+            why: `Data uji coba nyata membuktikan apakah waktu layanan benar-benar membaik dan membantu memperbaiki antarmuka yang membingungkan warga.`
+          },
+          {
+            heading: `Panduan Publik, Pelatihan Staf & Pelaporan Kinerja`,
+            action: `Peluncuran resmi disertai panduan penggunaan bagi masyarakat, pelatihan staf loket/peninjau, prosedur bantuan, serta pelaporan kinerja layanan secara berkala.`,
+            why: `Transparansi kinerja dan pendampingan warga memastikan transisi dari sistem kertas berjalan adil tanpa meninggalkan kelompok rentan.`
+          }
+        ]
+      }
+    ];
+
+    const METHODOLOGIES = [
+      {
+        id: `prediktif`,
+        name: `Metode Prediktif`,
+        badge: `Terencana Sejak Awal`,
+        desc: `Cocok untuk pekerjaan dengan kebutuhan stabil, urutan pengerjaan yang tegas, persetujuan formal, serta biaya perubahan yang sangat tinggi.`,
+        fit: `Konstruksi, infrastruktur fisik, proyek modal manufaktur.`
+      },
+      {
+        id: `agile`,
+        name: `Metode Agile`,
+        badge: `Iteratif & Adaptif`,
+        desc: `Cocok ketika solusi dapat dikembangkan secara bertahap dalam siklus pendek dan umpan balik pengguna secara rutin sangat bernilai.`,
+        fit: `Perangkat lunak, portal pelanggan, layanan digital.`
+      },
+      {
+        id: `hibrida`,
+        name: `Metode Hibrida`,
+        badge: `Tata Kelola + Adaptif`,
+        desc: `Menggabungkan pagar tata kelola prediktif (gerbang persetujuan & anggaran) dengan eksekusi teknologi yang iteratif.`,
+        fit: `Perbankan, rumah sakit, instansi pemerintahan.`
+      },
+      {
+        id: `lean`,
+        name: `Metode Lean`,
+        badge: `Efisiensi & Nilai`,
+        desc: `Berfokus pada penciptaan nilai pelanggan, kelancaran alur kerja, efisiensi proses, dan penghapusan pemborosan sumber daya.`,
+        fit: `Manufaktur, perbaikan operasional, redesain layanan.`
+      },
+      {
+        id: `stage-gated`,
+        name: `Berbasis Gerbang Tahap (Stage-Gated)`,
+        badge: `Bukti Sebelum Investasi`,
+        desc: `Mewajibkan bukti kelayakan teknis, keselamatan, dan finansial serta persetujuan formal di setiap gerbang sebelum dana lanjutan dicairkan.`,
+        fit: `Rekayasa produk, energi, minyak & gas, sektor teregulasi.`
+      },
+      {
+        id: `critical-path`,
+        name: `Jalur Kritis / Fokus Kendala`,
+        badge: `Kendali Jadwal Sensitif`,
+        desc: `Membantu tim memetakan ketergantungan antartugas dan mengelola sumber daya langka pada proyek yang sangat sensitif terhadap jadwal.`,
+        fit: `Proyek fisik atau teknis berskala padat dan terikat shutdown.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Mengapa manajemen proyek konstruksi tidak dapat langsung menyalin cara kerja proyek perangkat lunak (TI)?`,
+        options: [
+          `Karena proyek TI tidak memerlukan perencanaan anggaran dan jadwal sama sekali.`,
+          `Karena biaya mengubah pekerjaan fisik yang sudah selesai di konstruksi sangat mahal dan berisiko, sedangkan fitur digital dapat direvisi secara iteratif.`,
+          `Karena proyek konstruksi tidak melibatkan pemangku kepentingan eksternal.`,
+          `Karena proyek TI selalu menggunakan metode Stage-Gated tanpa umpan balik pengguna.`
+        ],
+        correct: 1,
+        explanation: `Tepat! Di proyek TI, tim dapat mendemonstrasikan fitur dan merevisinya dengan biaya relatif rendah. Di konstruksi, membongkar struktur fisik yang sudah dibangun menimbulkan biaya besar dan risiko keselamatan.`
+      },
+      {
+        q: `Dalam studi kasus Crescent Bank (onboarding nasabah digital), mengapa tata kelola formal dan uji coba terbatas (pilot) tetap penting meskipun mengembangkan produk digital?`,
+        options: [
+          `Untuk memperlambat inovasi agar sama dengan layanan berbasis kertas.`,
+          `Karena proyek perbankan menghadapi risiko kepatuhan regulasi, keamanan data, penipuan, dan dampak finansial jika terjadi kesalahan.`,
+          `Agar manajer proyek bisa menggantikan peran tim hukum dan kepatuhan.`,
+          `Karena bank dilarang menggunakan metode iteratif dalam proyek teknologi.`
+        ],
+        correct: 1,
+        explanation: `Benar! Proyek perbankan memadukan pengembangan digital dengan tata kelola ketat (pendekatan hibrida) guna melindungi nasabah, menjaga auditabilitas, dan memenuhi syarat regulator.`
+      },
+      {
+        q: `Apa ukuran keberhasilan utama pada proyek Greenfield Hospital saat menerapkan sistem rekam medis elektronik?`,
+        options: [
+          `Sistem selesai dipasang tepat waktu meskipun dokter kembali memakai catatan kertas.`,
+          `Seluruh departemen diubah serentak dalam satu malam tanpa pelatihan bertahap.`,
+          `Adopsi yang aman oleh tenaga klinis, terjaganya keselamatan pasien, akurasi data, dan kesinambungan layanan.`,
+          `Mengurangi jumlah staf klinis segera setelah perangkat lunak dibeli.`
+        ],
+        correct: 2,
+        explanation: `Tepat sekali! Di sektor kesehatan, keberhasilan tidak berhenti pada instalasi teknis, tetapi pada adopsi yang aman, pelatihan berbasis peran, dan terlindunginya keselamatan pasien.`
+      },
+      {
+        q: `Kapan metode Berbasis Gerbang Tahap (Stage-Gated) paling tepat digunakan?`,
+        options: [
+          `Ketika tim ingin meluncurkan fitur aplikasi sosial setiap hari tanpa persetujuan.`,
+          `Saat proyek membutuhkan bukti kelayakan teknis, keselamatan, dan komersial sebelum komitmen investasi besar dilanjutkan—seperti di sektor energi dan rekayasa.`,
+          `Hanya ketika perusahaan tidak memiliki anggaran untuk membayar manajer proyek.`,
+          `Khusus untuk merapikan meja kerja di kantor pemerintahan.`
+        ],
+        correct: 1,
+        explanation: `Benar! Metode Stage-Gated memastikan risiko teknis, lingkungan, dan finansial diverifikasi melalui bukti nyata di setiap gerbang sebelum proyek melangkah ke investasi modal lebih besar.`
+      },
+      {
+        q: `Manajer proyek TI yang pindah ke sektor perbankan sudah menguasai cara mengelola pengembangan perangkat lunak. Pengetahuan baru apa yang wajib ia pelajari?`,
+        options: [
+          `Cara menyusun struktur ruang lingkup dan jadwal dari nol karena keterampilan TI tidak berlaku.`,
+          `Kontrol keuangan, persyaratan audit, sensitivitas data nasabah, dan ketahanan operasional perbankan.`,
+          `Cara mendesain gedung cabang bank dan izin konstruksi bangunan tinggi.`,
+          `Tidak perlu belajar hal baru karena semua templat TI bisa langsung dipakai persis sama.`
+        ],
+        correct: 1,
+        explanation: `Tepat! Keterampilan inti seperti jadwal, risiko, dan komunikasi memang dapat ditransfer, tetapi konteks sektor baru—seperti audit, kontrol keuangan, dan regulasi—wajib dipelajari.`
+      },
+      {
+        q: `Manakah di antara pernyataan berikut yang termasuk kesalahan umum dalam manajemen proyek lintas industri?`,
+        options: [
+          `Memilih metode kerja berdasarkan tingkat ketidakpastian dan biaya perubahan proyek.`,
+          `Melibatkan perwakilan pengguna akhir dan tim operasional sebelum peluncuran.`,
+          `Menyalin mentah templat dan metode dari industri sebelumnya tanpa menyesuaikan istilah, risiko, serta kontrol sektor baru.`,
+          `Membedakan keputusan teknis milik pakar berlisensi dengan keputusan integrasi milik tata kelola proyek.`
+        ],
+        correct: 2,
+        explanation: `Benar! Meniru proses atau templat industri sebelumnya secara mentah tanpa memahami lingkungan risiko, regulasi, dan ukuran keberhasilan sektor baru adalah jebakan paling sering terjadi.`
+      }
+    ];
+
+    /* Application State */
+    const DEFAULT_STATE = {
+      selectedPillar: 0,
+      selectedIndustryIndex: 0,
+      selectedCaseStep: 0,
+      exploredIndustries: [`konstruksi`],
+      completedSteps: [],
+      advisor: {
+        stability: `stable`,
+        cost: `high`,
+        reg: `strict`
+      },
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    /* SVG Builders for each of the 8 industries (100% tokenized colors) */
+    function getIndustrySvg(id) {
+      if (id === `konstruksi`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi bangunan bertingkat dan derek menara proyek konstruksi">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <line x1="20" y1="168" x2="360" y2="168" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Tower Crane -->
+          <line x1="88" y1="168" x2="88" y2="34" stroke="var(--secondary)" stroke-width="4"/>
+          <line x1="48" y1="42" x2="215" y2="42" stroke="var(--secondary)" stroke-width="3"/>
+          <line x1="88" y1="24" x2="178" y2="42" stroke="var(--outline)" stroke-width="1.2"/>
+          <line x1="88" y1="24" x2="54" y2="42" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="46" y="42" width="18" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="176" y1="42" x2="176" y2="78" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <rect x="164" y="78" width="24" height="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1"/>
+          <!-- 12-Storey Structure -->
+          <rect x="210" y="56" width="110" height="112" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="210" y1="84" x2="320" y2="84" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <line x1="210" y1="112" x2="320" y2="112" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <line x1="210" y1="140" x2="320" y2="140" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="224" y="64" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="256" y="64" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="288" y="64" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="224" y="92" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="256" y="92" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="288" y="92" width="22" height="14" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+          <text x="265" y="184" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">URUTAN FASE · KESELAMATAN · KONTRAK</text>
+        </svg>`;
+      }
+      if (id === `ti`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi siklus pengembangan perangkat lunak iteratif dan gerbang keamanan rilis">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <!-- Sprint Loop -->
+          <circle cx="115" cy="96" r="46" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="115" cy="96" r="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="115" y="94" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--secondary)">ITERASI</text>
+          <text x="115" y="105" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">DEMO</text>
+          <!-- Arrow to Gates -->
+          <line x1="164" y1="96" x2="196" y2="96" stroke="var(--outline)" stroke-width="1.8"/>
+          <polygon points="196,91 205,96 196,101" fill="var(--outline)"/>
+          <!-- Testing & Security Gates -->
+          <rect x="208" y="46" width="142" height="30" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="279" y="65" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Uji Keamanan &amp; Performa</text>
+          <rect x="208" y="84" width="142" height="30" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="279" y="103" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Migrasi Data &amp; Pelatihan</text>
+          <rect x="208" y="122" width="142" height="30" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="279" y="141" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-primary-container)">Rilis Portal &amp; Operasi</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">UMPAN BALIK CEPAT · INTEGRASI · KEAMANAN SIBER</text>
+        </svg>`;
+      }
+      if (id === `kesehatan`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi alur sistem rekam medis klinis di empat departemen rumah sakit">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <!-- Clinical Hub -->
+          <rect x="34" y="54" width="110" height="86" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="81" y="68" width="16" height="36" fill="var(--primary-container)"/>
+          <rect x="71" y="78" width="36" height="16" fill="var(--primary-container)"/>
+          <text x="89" y="124" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary)">Rekam Medis</text>
+          <!-- Phased Dept Rollout -->
+          <line x1="144" y1="97" x2="178" y2="97" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="180" y="34" width="166" height="26" rx="3" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.2"/>
+          <text x="263" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-surface)">Dept. 1–2: Validasi &amp; Pelatihan</text>
+          <rect x="180" y="68" width="166" height="26" rx="3" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <text x="263" y="85" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-surface)">Dept. 3: Transisi Terkendali</text>
+          <rect x="180" y="102" width="166" height="26" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="263" y="119" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-surface)">Dept. 4: Pemantauan Adopsi</text>
+          <rect x="180" y="136" width="166" height="22" rx="3" fill="var(--primary-container)"/>
+          <text x="263" y="150" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-primary-container)">PRIORITAS: KESELAMATAN PASIEN</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">ALUR KLINIS · PRIVASI DATA · TRANSISI BERTAHAP</text>
+        </svg>`;
+      }
+      if (id === `perbankan`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi alur verifikasi digital nasabah bank dengan gerbang audit dan kepatuhan">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <!-- Steps pipeline -->
+          <rect x="26" y="54" width="92" height="72" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="72" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Perjalanan</text>
+          <text x="72" y="99" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-surface)">Nasabah</text>
+          <text x="72" y="115" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">KYC &amp; DATA</text>
+
+          <line x1="118" y1="90" x2="140" y2="90" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="142" y="42" width="104" height="96" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="152" y="52" width="84" height="18" rx="2" fill="var(--primary-container)"/>
+          <text x="194" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-primary-container)">GERBANG AUDIT</text>
+          <text x="194" y="88" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-primary)">Anti-Penipuan</text>
+          <text x="194" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-primary)">Privasi &amp; Hukum</text>
+          <text x="194" y="120" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="600" fill="var(--on-primary)">Uji Keamanan</text>
+
+          <line x1="246" y1="90" x2="268" y2="90" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="270" y="54" width="84" height="72" rx="4" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+          <text x="312" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--positive)">Pilot &amp;</text>
+          <text x="312" y="99" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--positive)">Rilis Penuh</text>
+          <text x="312" y="115" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">REKONSILIASI</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">TATA KELOLA KETAT · AUDITABILITAS · KONTROL AKSES</text>
+        </svg>`;
+      }
+      if (id === `rekayasa`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi integrasi antar-disiplin mekanik, elektrikal, perangkat lunak, dan keselamatan">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <!-- 4 disciplines -->
+          <rect x="30" y="34" width="110" height="32" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="85" y="54" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Mekanik</text>
+          <rect x="30" y="76" width="110" height="32" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="85" y="96" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Elektrikal</text>
+          <rect x="30" y="118" width="110" height="32" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="85" y="138" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Perangkat Lunak</text>
+
+          <line x1="140" y1="50" x2="178" y2="92" stroke="var(--secondary)" stroke-width="1.5"/>
+          <line x1="140" y1="92" x2="178" y2="92" stroke="var(--secondary)" stroke-width="1.5"/>
+          <line x1="140" y1="134" x2="178" y2="92" stroke="var(--secondary)" stroke-width="1.5"/>
+
+          <circle cx="212" cy="92" r="34" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="212" y="89" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-primary-container)">TINJAUAN</text>
+          <text x="212" y="101" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-primary-container)">DESAIN</text>
+
+          <line x1="246" y1="92" x2="270" y2="92" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="272" y="50" width="84" height="84" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="314" y="84" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-primary)">Purwarupa</text>
+          <text x="314" y="100" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--on-primary)">&amp; Uji Sistem</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">KONTROL ANTARMUKA · VERIFIKASI · KONFIGURASI</text>
+        </svg>`;
+      }
+      if (id === `manufaktur`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi pemasangan lini produksi otomatis pabrik dan stabilisasi kapasitas">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <!-- Conveyor line -->
+          <rect x="30" y="114" width="320" height="18" rx="9" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <circle cx="54" cy="123" r="4" fill="var(--secondary)"/>
+          <circle cx="190" cy="123" r="4" fill="var(--secondary)"/>
+          <circle cx="326" cy="123" r="4" fill="var(--secondary)"/>
+          <!-- Stations -->
+          <rect x="44" y="48" width="76" height="54" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="82" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Shutdown</text>
+          <text x="82" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">INSTALASI</text>
+
+          <rect x="152" y="48" width="76" height="54" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="190" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary-container)">Uji Coba</text>
+          <text x="190" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-primary-container)">LATIH KRU</text>
+
+          <rect x="260" y="48" width="76" height="54" rx="3" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+          <text x="298" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--positive)">Ramp-Up</text>
+          <text x="298" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">OUTPUT STABIL</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">MINIM DOWNTIME · ALUR LEAN · KUALITAS PROSES</text>
+        </svg>`;
+      }
+      if (id === `energi`) {
+        return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi fasilitas pembangkit surya skala utilitas dan sinkronisasi jaringan listrik">
+          <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <line x1="20" y1="156" x2="360" y2="156" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Sun -->
+          <circle cx="62" cy="46" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+          <!-- Solar Array -->
+          <polygon points="48,140 84,96 164,96 128,140" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="106" y1="96" x2="88" y2="140" stroke="var(--on-primary)" stroke-width="1"/>
+          <line x1="66" y1="118" x2="146" y2="118" stroke="var(--on-primary)" stroke-width="1"/>
+          <!-- Transformer -->
+          <line x1="150" y1="126" x2="195" y2="126" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="195" y="102" width="54" height="54" rx="3" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="222" y="132" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--on-surface)">TRAFO</text>
+          <!-- Grid Pylon -->
+          <line x1="249" y1="118" x2="305" y2="76" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="305" y1="156" x2="305" y2="54" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="282" y1="76" x2="328" y2="76" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="288" y1="96" x2="322" y2="96" stroke="var(--outline)" stroke-width="2"/>
+          <text x="305" y="44" text-anchor="middle" font-family="var(--font-label)" font-size="8.5" font-weight="700" fill="var(--positive)">SINKRONISASI GRID</text>
+          <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">IZIN LINGKUNGAN · MODAL BESAR · LOGISTIK &amp; K3</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 380 200" width="100%" height="auto" role="img" aria-label="Ilustrasi transformasi layanan izin publik menuju portal daring yang akuntabel">
+        <rect x="8" y="8" width="364" height="184" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <!-- Civic Pillars -->
+        <rect x="34" y="48" width="96" height="88" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+        <text x="82" y="80" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Konsultasi</text>
+        <text x="82" y="96" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-surface)">Warga &amp; Staf</text>
+        <text x="82" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">AKSESIBILITAS</text>
+
+        <line x1="130" y1="92" x2="152" y2="92" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="154" y="48" width="94" height="88" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="201" y="82" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary-container)">Sederhanakan</text>
+        <text x="201" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary-container)">Aturan Proses</text>
+
+        <line x1="248" y1="92" x2="270" y2="92" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="272" y="48" width="76" height="88" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="310" y="82" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary)">Layanan</text>
+        <text x="310" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="10" font-weight="700" fill="var(--on-primary)">Publik</text>
+        <text x="310" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--primary-container)">TERUKUR</text>
+        <text x="190" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-surface-variant)">TRANSPARANSI · AKUNTABILITAS · NILAI PUBLIK</text>
+      </svg>`;
+    }
+
+    /* Render Static/Dynamic UI Components */
+    function renderSelectorGrid() {
+      const grid = document.getElementById(`sector-selector-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = INDUSTRIES.map(function (ind, idx) {
+        const isSelected = idx === appState.selectedIndustryIndex;
+        const isRead = appState.exploredIndustries.indexOf(ind.id) !== -1;
+        return `<button type="button" class="sector-btn" role="tab" aria-selected="${isSelected ? `true` : `false`}" onclick="selectIndustry(${idx})">
+          <div class="sector-btn-top">
+            <span class="index-num">${ind.num}</span>
+            <span class="explored-dot ${isRead ? `is-read` : ``}">${isRead ? `Dibaca` : `Baru`}</span>
+          </div>
+          <span class="sector-btn-name">${ind.name}</span>
+          <span class="sector-btn-approach">${ind.approach}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById(`full-comparison-tbody`);
+      if (!tbody) return;
+
+      tbody.innerHTML = INDUSTRIES.map(function (ind) {
+        return `<tr>
+          <td><strong>${ind.name}</strong></td>
+          <td>${ind.typical}</td>
+          <td>${ind.approach}</td>
+          <td>${ind.risks}</td>
+          <td>${ind.knowledge}</td>
+          <td>${ind.responsibilities}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function renderWorkbench() {
+      const ind = INDUSTRIES[appState.selectedIndustryIndex] || INDUSTRIES[0];
+      const badge = document.getElementById(`wb-badge`);
+      const approachTag = document.getElementById(`wb-approach-tag`);
+      const title = document.getElementById(`wb-title`);
+      const summary = document.getElementById(`wb-summary`);
+      const focusList = document.getElementById(`wb-focus-list`);
+      const svgCont = document.getElementById(`wb-svg-container`);
+      const svgCap = document.getElementById(`wb-svg-caption`);
+      const typical = document.getElementById(`wb-typical`);
+      const risks = document.getElementById(`wb-risks`);
+      const knowledge = document.getElementById(`wb-knowledge`);
+      const resp = document.getElementById(`wb-responsibilities`);
+      const caseTitle = document.getElementById(`wb-case-title`);
+      const caseContext = document.getElementById(`wb-case-context`);
+      const caseOutcome = document.getElementById(`case-outcome-note`);
+
+      if (badge) badge.textContent = `Sektor ${ind.num}`;
+      if (approachTag) approachTag.textContent = ind.approach;
+      if (title) title.textContent = ind.name;
+      if (summary) summary.textContent = ind.summary;
+      if (focusList) {
+        focusList.innerHTML = ind.focus.map(function (item) {
+          return `<li style="margin-bottom: 4px;">${item}</li>`;
+        }).join(``);
+      }
+      if (svgCont) svgCont.innerHTML = getIndustrySvg(ind.id);
+      if (svgCap) svgCap.textContent = ind.caption;
+      if (typical) typical.textContent = ind.typical;
+      if (risks) risks.textContent = ind.risks;
+      if (knowledge) knowledge.textContent = ind.knowledge;
+      if (resp) resp.textContent = ind.responsibilities;
+      if (caseTitle) caseTitle.textContent = ind.caseTitle;
+      if (caseContext) caseContext.textContent = ind.caseContext;
+      if (caseOutcome) caseOutcome.textContent = ind.caseOutcome;
+
+      renderCaseStep();
+    }
+
+    function renderCaseStep() {
+      const ind = INDUSTRIES[appState.selectedIndustryIndex] || INDUSTRIES[0];
+      const stepIdx = Math.max(0, Math.min(3, appState.selectedCaseStep));
+      const stepData = ind.caseSteps[stepIdx];
+
+      const navBtns = document.querySelectorAll(`#case-steps-nav .case-step-pill`);
+      navBtns.forEach(function (btn, idx) {
+        btn.setAttribute(`aria-selected`, idx === stepIdx ? `true` : `false`);
+      });
+
+      const labelEl = document.getElementById(`case-step-label`);
+      const headEl = document.getElementById(`case-step-heading`);
+      const actEl = document.getElementById(`case-step-action`);
+      const whyEl = document.getElementById(`case-step-why`);
+      const prevBtn = document.getElementById(`btn-case-prev`);
+      const nextBtn = document.getElementById(`btn-case-next`);
+
+      if (labelEl) labelEl.textContent = `TAHAP 0${stepIdx + 1} DARI 04`;
+      if (headEl) headEl.textContent = stepData.heading;
+      if (actEl) actEl.textContent = stepData.action;
+      if (whyEl) whyEl.textContent = stepData.why;
+      if (prevBtn) prevBtn.disabled = stepIdx === 0;
+      if (nextBtn) nextBtn.disabled = stepIdx === 3;
+    }
+
+    function renderMethodologies(recommendedIds) {
+      const grid = document.getElementById(`methodology-cards-grid`);
+      if (!grid) return;
+      const rec = recommendedIds || [];
+
+      grid.innerHTML = METHODOLOGIES.map(function (m, idx) {
+        const isRec = rec.indexOf(m.id) !== -1;
+        return `<article class="method-card ${isRec ? `is-recommended` : ``}">
+          <div class="method-card-top">
+            <span class="index-num">0${idx + 1}</span>
+            <span class="tag ${isRec ? `` : `tag--slate`}">${isRec ? `Cocok dengan Simulasi` : m.badge}</span>
+          </div>
+          <h3>${m.name}</h3>
+          <p class="prose" style="font-size: 0.94rem;">${m.desc}</p>
+          <div class="method-meta">
+            <strong>Umum dipakai pada:</strong> ${m.fit}
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function renderAdvisorResult() {
+      const stabEl = document.getElementById(`adv-stability`);
+      const costEl = document.getElementById(`adv-cost`);
+      const regEl = document.getElementById(`adv-reg`);
+      if (stabEl) stabEl.value = appState.advisor.stability;
+      if (costEl) costEl.value = appState.advisor.cost;
+      if (regEl) regEl.value = appState.advisor.reg;
+
+      const s = appState.advisor.stability;
+      const c = appState.advisor.cost;
+      const r = appState.advisor.reg;
+
+      let title = ``;
+      let reason = ``;
+      let sectors = ``;
+      let recIds = [];
+
+      if (s === `process`) {
+        title = `Metode Lean (atau Kombinasi Lean + Prediktif)`;
+        reason = `Karena fokus proyek adalah memperbaiki alur kerja, menghapus pemborosan, dan meningkatkan kapasitas, Lean sangat efektif. Jika proyek melibatkan pemasangan mesin modal besar, padukan dengan jadwal prediktif.`;
+        sectors = `Manufaktur, perbaikan operasional pabrik, redesain layanan.`;
+        recIds = [`lean`, `prediktif`];
+      } else if (s === `evolving` && c === `low` && r === `moderate`) {
+        title = `Metode Agile / Iteratif`;
+        reason = `Kebutuhan sering berkembang dan biaya mengubah hasil digital tergolong rendah. Pengiriman bertahap dalam iterasi pendek memungkinkan tim menguji prototipe dan merespons umpan balik pengguna dengan cepat.`;
+        sectors = `Teknologi Informasi (perangkat lunak, portal digital, produk digital).`;
+        recIds = [`agile`];
+      } else if (s === `evolving` && (r === `strict` || c !== `low`)) {
+        title = `Metode Hibrida (Tata Kelola Prediktif + Eksekusi Iteratif)`;
+        reason = `Anda membutuhkan ruang adaptasi dan umpan balik pengguna, tetapi proyek tetap terikat regulasi ketat atau dampak risiko besar. Gunakan gerbang persetujuan formal sebagai pagar pengaman di luar siklus kerja iteratif.`;
+        sectors = `Perbankan & Keuangan, Kesehatan (rekam medis), Pemerintahan Digital.`;
+        recIds = [`hibrida`];
+      } else if (c === `high` && r === `strict`) {
+        title = `Prediktif & Berbasis Gerbang Tahap (Stage-Gated)`;
+        reason = `Biaya perubahan fisik sangat tinggi dan kepatuhan tidak dapat ditawar. Tim wajib memverifikasi kelayakan teknis, keselamatan, izin, serta desain matang pada setiap gerbang sebelum berkomitmen pada konstruksi fisik atau dana besar.`;
+        sectors = `Konstruksi, Energi / Minyak & Gas, Rekayasa Sistem Kompleks.`;
+        recIds = [`prediktif`, `stage-gated`];
+      } else if (r === `high-schedule`) {
+        title = `Jalur Kritis (Critical-Path) / Fokus Kendala`;
+        reason = `Saat jadwal sangat sensitif (misalnya jendela shutdown pabrik atau keterbatasan sumber daya langka), pemetaan jalur ketergantungan kritis menjadi kunci agar proyek tidak terhenti total.`;
+        sectors = `Energi, Konstruksi padat jadwal, Instalasi Manufaktur.`;
+        recIds = [`critical-path`, `prediktif`];
+      } else {
+        title = `Metode Prediktif atau Hibrida Terstruktur`;
+        reason = `Kebutuhan yang relatif stabil memudahkan penyusunan jadwal dan anggaran terpadu sejak awal. Tambahkan elemen gerbang persetujuan atau iterasi uji coba pada bagian teknis yang masih memiliki ketidakpastian.`;
+        sectors = `Konstruksi, Rekayasa, Proyek Infrastruktur & Sistem Terintegrasi.`;
+        recIds = [`prediktif`, `hibrida`];
+      }
+
+      const titleEl = document.getElementById(`adv-result-title`);
+      const reasonEl = document.getElementById(`adv-result-reason`);
+      const secEl = document.getElementById(`adv-result-sectors`);
+      if (titleEl) titleEl.textContent = title;
+      if (reasonEl) reasonEl.textContent = reason;
+      if (secEl) secEl.textContent = sectors;
+
+      renderMethodologies(recIds);
+    }
+
+    function renderQuiz() {
+      const idx = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizIndex));
+      const item = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const hasAnswered = typeof chosen === `number`;
+
+      const qCounter = document.getElementById(`quiz-q-counter`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options-list`);
+      const fbEl = document.getElementById(`quiz-feedback-area`);
+      const prevBtn = document.getElementById(`btn-quiz-prev`);
+      const nextBtn = document.getElementById(`btn-quiz-next`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const summaryEl = document.getElementById(`quiz-summary-status`);
+
+      if (qCounter) qCounter.textContent = `PERTANYAAN 0${idx + 1} DARI 0${QUIZ_QUESTIONS.length}`;
+      if (qText) qText.textContent = item.q;
+
+      if (optsEl) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optsEl.innerHTML = item.options.map(function (optText, optIdx) {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (optIdx === item.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx}, ${optIdx})">
+            <span class="index-num">${letters[optIdx]}.</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          fbEl.innerHTML = `<div class="quiz-feedback ${isRight ? `is-positive` : `is-error`}">
+            <strong>${isRight ? `Benar!` : `Kurang Tepat.`}</strong> ${item.explanation}
+          </div>`;
+        } else {
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(function (k) {
+        const qIdx = Number(k);
+        if (QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].correct) {
+          correctCount += 1;
+        }
+      });
+
+      if (scoreBadge) scoreBadge.textContent = `Skor: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      if (summaryEl) {
+        if (answeredKeys.length === QUIZ_QUESTIONS.length) {
+          summaryEl.textContent = `Selesai! Nilai akhir Anda ${correctCount} dari ${QUIZ_QUESTIONS.length}.`;
+        } else {
+          summaryEl.textContent = `Terjawab ${answeredKeys.length} dari ${QUIZ_QUESTIONS.length} soal`;
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const exploredCount = appState.exploredIndustries.length;
+      const quizCount = Object.keys(appState.quizAnswers).length;
+      const stepDone = appState.completedSteps;
+
+      /* 10 milestones: Step 1, Step 2, Step 4, Step 5 + 8 industries (scaled) + Quiz */
+      let scoreUnits = 0;
+      if (stepDone.indexOf(1) !== -1) scoreUnits += 1;
+      if (stepDone.indexOf(2) !== -1) scoreUnits += 1;
+      if (exploredCount >= 4) scoreUnits += 1;
+      if (exploredCount === 8) scoreUnits += 1;
+      if (stepDone.indexOf(4) !== -1) scoreUnits += 1;
+      if (stepDone.indexOf(5) !== -1) scoreUnits += 1;
+      scoreUnits += Math.min(4, Math.floor((quizCount / QUIZ_QUESTIONS.length) * 4));
+
+      const pct = Math.round((scoreUnits / 10) * 100);
+      const fillEl = document.getElementById(`progress-fill`);
+      const counterEl = document.getElementById(`progress-counter`);
+      const headBadge = document.getElementById(`header-progress-badge`);
+      const expLabel = document.getElementById(`explored-count-label`);
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (counterEl) counterEl.textContent = `${scoreUnits} / 10 Penanda`;
+      if (headBadge) headBadge.textContent = `Progres Belajar: ${pct}%`;
+      if (expLabel) expLabel.textContent = `Dieksplorasi: ${exploredCount} / 8 Industri`;
+
+      /* Step statuses */
+      [1, 2, 4, 5].forEach(function (n) {
+        const st = document.getElementById(`status-step-${n}`);
+        const btn = document.getElementById(`btn-mark-step-${n}`);
+        const done = stepDone.indexOf(n) !== -1;
+        if (st) {
+          st.textContent = done ? `Selesai` : `Belum`;
+          st.classList.toggle(`is-done`, done);
+        }
+        if (btn) {
+          btn.textContent = done ? `Langkah 0${n} Sudah Selesai (Batalkan)` : `Tandai Langkah 0${n} Selesai`;
+        }
+      });
+
+      const st3 = document.getElementById(`status-step-3`);
+      if (st3) {
+        st3.textContent = `${exploredCount}/8`;
+        st3.classList.toggle(`is-done`, exploredCount === 8);
+      }
+
+      const st6 = document.getElementById(`status-step-6`);
+      if (st6) {
+        st6.textContent = `${quizCount}/${QUIZ_QUESTIONS.length}`;
+        st6.classList.toggle(`is-done`, quizCount === QUIZ_QUESTIONS.length);
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail silently if host shim unavailable */
+      }
+    }
+
+    /* Hoisted Event Handlers */
+    function selectPillar(index) {
+      const safeIdx = Math.max(0, Math.min(PILLARS.length - 1, index));
+      appState.selectedPillar = safeIdx;
+      const btns = document.querySelectorAll(`.pillar-btn`);
+      btns.forEach(function (b, i) {
+        b.setAttribute(`aria-selected`, i === safeIdx ? `true` : `false`);
+      });
+      const numEl = document.getElementById(`pillar-detail-num`);
+      const textEl = document.getElementById(`pillar-detail-text`);
+      if (numEl) numEl.textContent = PILLARS[safeIdx].num;
+      if (textEl) textEl.textContent = PILLARS[safeIdx].text;
+      persistState();
+    }
+
+    function selectIndustry(index) {
+      const safeIdx = Math.max(0, Math.min(INDUSTRIES.length - 1, index));
+      appState.selectedIndustryIndex = safeIdx;
+      appState.selectedCaseStep = 0;
+      const id = INDUSTRIES[safeIdx].id;
+      if (appState.exploredIndustries.indexOf(id) === -1) {
+        appState.exploredIndustries.push(id);
+      }
+      renderSelectorGrid();
+      renderWorkbench();
+      updateProgressUI();
+      persistState();
+    }
+
+    function selectCaseStep(stepIdx) {
+      appState.selectedCaseStep = Math.max(0, Math.min(3, stepIdx));
+      renderCaseStep();
+      persistState();
+    }
+
+    function moveCaseStep(delta) {
+      selectCaseStep(appState.selectedCaseStep + delta);
+    }
+
+    function updateMethodologyAdvisor() {
+      const stabEl = document.getElementById(`adv-stability`);
+      const costEl = document.getElementById(`adv-cost`);
+      const regEl = document.getElementById(`adv-reg`);
+      if (stabEl) appState.advisor.stability = stabEl.value;
+      if (costEl) appState.advisor.cost = costEl.value;
+      if (regEl) appState.advisor.reg = regEl.value;
+      renderAdvisorResult();
+      persistState();
+    }
+
+    function toggleStepDone(stepNum) {
+      const idx = appState.completedSteps.indexOf(stepNum);
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function moveQuizQuestion(delta) {
+      appState.quizIndex = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.quizIndex + delta));
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset kuis`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Kuis`;
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleResetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Atur Ulang Semua Progres Belajar`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      selectPillar(0);
+      renderSelectorGrid();
+      renderWorkbench();
+      renderAdvisorResult();
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedPillar === `number`) appState.selectedPillar = saved.selectedPillar;
+            if (typeof saved.selectedIndustryIndex === `number`) appState.selectedIndustryIndex = saved.selectedIndustryIndex;
+            if (typeof saved.selectedCaseStep === `number`) appState.selectedCaseStep = saved.selectedCaseStep;
+            if (Array.isArray(saved.exploredIndustries) && saved.exploredIndustries.length > 0) {
+              appState.exploredIndustries = saved.exploredIndustries;
+            }
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+            if (saved.advisor && typeof saved.advisor === `object`) {
+              appState.advisor = {
+                stability: saved.advisor.stability || `stable`,
+                cost: saved.advisor.cost || `high`,
+                reg: saved.advisor.reg || `strict`
+              };
+            }
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        /* Fallback to default state */
+      }
+
+      selectPillar(appState.selectedPillar);
+      renderSelectorGrid();
+      renderComparisonTable();
+      renderWorkbench();
+      renderAdvisorResult();
+      renderQuiz();
+      updateProgressUI();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

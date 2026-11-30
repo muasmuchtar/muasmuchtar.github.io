@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Project Portfolio Management (PPM): Panduan Bertahap &amp; Simulasi Interaktif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & soft callout fills */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fcebea;
+      --secondary-bg: #e8f0f2;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Dossier bars & badges */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-chip--info {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .tag-chip--ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip--err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .teacher-note {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .teacher-note__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn--accent:hover {
+      background: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Layout Grids */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout--even {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .roadmap-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .roadmap-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .roadmap-btn__title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    /* Progress Banner */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .progress-bar-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Interactive Diagram Areas */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .svg-stage {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover { opacity: 0.9; }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Sliders & Forms */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-label-row label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    select.dossier-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Meters & Bars */
+    .meter-block {
+      margin-bottom: var(--space-md);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill--warn { background: var(--data-2); }
+    .meter-fill--over { background: var(--error); }
+    .meter-fill--ok { background: var(--positive); }
+
+    /* Selectable Proposal Cards */
+    .proposal-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .proposal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .proposal-item:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .proposal-item[aria-pressed="true"] {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .proposal-check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: var(--surface-container-low);
+      color: var(--on-primary);
+    }
+    .proposal-item[aria-pressed="true"] .proposal-check {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .proposal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Rebalancing rows */
+    .rebal-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback--ok {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback--err {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Collapsible FAQ / Glossary */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details + details.dossier-details {
+      margin-top: var(--space-sm);
+    }
+    details.dossier-details summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+    details.dossier-details summary::-webkit-details-marker { display: none; }
+    details.dossier-details[open] summary {
+      margin-bottom: var(--space-sm);
+      color: var(--secondary);
+    }
+
+    /* Container queries for component cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .stat-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .stat-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-layout,
+      .split-layout--even,
+      .rebal-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card,
+      .diagram-frame,
+      .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- OPENING HEADER & TEACHER WELCOME -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">KELAS INTERAKTIF</span>
+          <span class="dossier-meta">PROJECT PORTFOLIO MANAGEMENT (PPM) · 7 BAB BERTAHAP</span>
+        </div>
+        <span class="dossier-meta" id="saved-status-badge">PROGRES OTOMATIS TERSIMPAN</span>
+      </div>
+
+      <h1 class="title">Mengapa Proyek yang Hebat Tetap Bisa Menjadi Investasi yang Salah?</h1>
+      <p class="standfirst">
+        Panduan bertahap memahami Project Portfolio Management (PPM) layaknya belajar di ruang kelas: dari memilah ide di gerbang masuk, menghitung skor prioritas, hingga menyeimbangkan anggaran di tengah krisis.
+      </p>
+
+      <div class="teacher-note">
+        <div class="teacher-note__label">
+          <i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i>
+          <span>Pengantar Pengajar — Cara Membaca Materi Ini</span>
+        </div>
+        <p>
+          Bayangkan Anda adalah pimpinan sebuah organisasi. Setiap bulan, tim Anda datang membawa puluhan ide proyek yang semuanya terdengar menjanjikan. Masalahnya, organisasi modern jarang gagal karena kekurangan ide — mereka gagal karena <strong>menyetujui terlalu banyak inisiatif sekaligus</strong>, membebani tenaga ahli yang sama, dan hanya menilai sukses di tingkat satu proyek.
+        </p>
+        <p>
+          Dalam kelas interaktif ini, kita akan membedah konsep dan <strong>5 langkah proses PPM</strong> secara berurutan. Setiap bab dilengkapi diagram interaktif dan simulasi kasus nyata agar Anda tidak hanya menghafal teori, tetapi langsung melatih intuisi pengambilan keputusan seorang Manajer Portofolio.
+        </p>
+      </div>
+
+      <!-- Progress & Chapter Map -->
+      <div class="progress-strip" style="margin-top: var(--space-lg); margin-bottom: var(--space-md);">
+        <div>
+          <span class="dossier-meta" style="display:block;">Pencapaian Latihan Kelas</span>
+          <strong id="progress-label">0 dari 4 aktivitas praktik selesai</strong>
+        </div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <button type="button" class="btn btn--secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Ulangi Progres</span>
+        </button>
+      </div>
+
+      <nav aria-label="Peta Bab Pembelajaran" class="roadmap-grid">
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-1')">
+          <span class="index-num">01 · KONSEP INTI</span>
+          <span class="roadmap-btn__title">Lensa Proyek vs Lensa Portofolio</span>
+        </button>
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-2')">
+          <span class="index-num">02 · HIERARKI</span>
+          <span class="roadmap-btn__title">Proyek, Program, Portofolio &amp; PMO</span>
+        </button>
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-3')">
+          <span class="index-num">03 · PROSES 5 LANGKAH</span>
+          <span class="roadmap-btn__title">Alur Siklus PPM Dari Ide ke Nilai</span>
+        </button>
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-4')">
+          <span class="index-num">04 · LAB SKORING</span>
+          <span class="roadmap-btn__title">Simulasi Bobot &amp; Seleksi Proyek</span>
+        </button>
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-5')">
+          <span class="index-num">05 · LAB PENYEIMBANGAN</span>
+          <span class="roadmap-btn__title">Kasus Noor Digital &amp; Krisis -20%</span>
+        </button>
+        <button type="button" class="roadmap-btn" onclick="scrollToSection('bab-6')">
+          <span class="index-num">06 · ALAT &amp; TANTANGAN</span>
+          <span class="roadmap-btn__title">PPM Tools, AI &amp; Kuis Akhir</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- BAB 01: KONSEP INTI -->
+    <section id="bab-1" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 01</span>
+          <span class="dossier-meta">PONDASI KONSEP &amp; DISIPLIN INVESTASI</span>
+        </div>
+        <span class="index-num">BAGIAN 1 / 6</span>
+      </div>
+
+      <h2 class="section-title">PPM adalah Disiplin Memilih Pekerjaan yang Tepat, Bukan Sekadar Mengerjakan Proyek dengan Benar</h2>
+      <p class="standfirst">
+        Sebuah proyek bisa selesai tepat waktu, sesuai anggaran, dan rapi secara teknis — namun tetap merugikan organisasi jika tidak lagi selaras dengan arah strategis.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            <strong>Project Portfolio Management (PPM)</strong> adalah pengelolaan terpusat atas sekumpulan proyek, program, portofolio anak (<em>subsidiary portfolios</em>), dan operasi terkait untuk mencapai tujuan strategis organisasi. PPM menghubungkan strategi tingkat atas dengan eksekusi nyata di lapangan melalui evaluasi, seleksi, prioritas, pendanaan, pemantauan, penyeimbangan, bahkan penghentian inisiatif bila kondisi berubah.
+          </p>
+          <p>
+            Proyek-proyek di dalam satu portofolio tidak harus mirip secara teknis. Ada proyek teknologi, ada proyek pelatihan SDM, ada pembangunan gedung. Yang menyatukan mereka adalah <strong>kontribusinya terhadap sasaran strategis</strong> dan fakta bahwa mereka <strong>saling memperebutkan sumber daya yang terbatas</strong>: anggaran, tenaga ahli, waktu, dan perhatian pimpinan.
+          </p>
+          <div class="teacher-note">
+            <div class="teacher-note__label">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              <span>Pertanyaan Emas Seorang Manajer Portofolio</span>
+            </div>
+            <p>
+              Saat meninjau daftar proyek yang berjalan, jangan hanya bertanya apakah proyek berjalan lancar. Tanyakan pertanyaan level eksekutif ini: <em>"Apakah inisiatif-inisiatif ini masih merupakan penggunaan terbaik atas uang, SDM, waktu, dan perhatian organisasi saat ini?"</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Illustration #1: Lens Switcher -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <div>
+              <span class="dossier-meta">ILUSTRASI INTERAKTIF 01</span>
+              <h3 class="subhead" style="margin-bottom:0;">Ganti Kacamata Keputusan</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Pilih Lensa Pandang">
+              <button type="button" class="btn btn--secondary is-active" id="lens-btn-project" aria-pressed="true" onclick="setLensMode('project')">Lensa Proyek</button>
+              <button type="button" class="btn btn--secondary" id="lens-btn-portfolio" aria-pressed="false" onclick="setLensMode('portfolio')">Lensa Portofolio</button>
+            </div>
+          </div>
+
+          <!-- SVG Illustration -->
+          <svg id="lens-svg" class="svg-stage" viewBox="0 0 460 250" role="img" aria-label="Ilustrasi perbandingan Lensa Proyek dan Lensa Portofolio">
+            <!-- Background Grid -->
+            <rect x="0" y="0" width="460" height="250" rx="6" fill="var(--surface-container)" />
+
+            <!-- View A: Project Lens (Iron Triangle & Single Track) -->
+            <g id="svg-lens-project">
+              <text x="20" y="30" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">FOKUS: DELIVERING WORK RIGHT</text>
+              <!-- Single project card -->
+              <rect x="20" y="48" width="420" height="180" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <!-- Triangle -->
+              <polygon points="130,80 65,190 195,190" fill="var(--secondary-bg)" stroke="var(--data-1)" stroke-width="3" />
+              <circle cx="130" cy="80" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <circle cx="65" cy="190" r="6" fill="var(--data-1)" />
+              <circle cx="195" cy="190" r="6" fill="var(--data-3)" />
+              <text x="130" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">LINGKUP (SCOPE)</text>
+              <text x="65" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">WAKTU</text>
+              <text x="195" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">BIAYA</text>
+
+              <!-- Checkmarks on right -->
+              <rect x="230" y="78" width="185" height="34" rx="4" fill="var(--positive-bg)" />
+              <text x="242" y="99" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--positive)">Jadwal: Tepat Waktu</text>
+              <rect x="230" y="122" width="185" height="34" rx="4" fill="var(--positive-bg)" />
+              <text x="242" y="143" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--positive)">Biaya: Sesuai Anggaran</text>
+              <rect x="230" y="166" width="185" height="42" rx="4" fill="var(--warning-bg)" />
+              <text x="242" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">Titik Buta Lensa Proyek:</text>
+              <text x="242" y="199" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Tidak menanyakan nilai strategis!</text>
+            </g>
+
+            <!-- View B: Portfolio Lens (Bridge & Balanced Mix) -->
+            <g id="svg-lens-portfolio" style="display:none;">
+              <text x="20" y="30" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">FOKUS: DOING THE RIGHT WORK</text>
+              <!-- Strategy Pillar Left -->
+              <rect x="20" y="54" width="90" height="164" rx="6" fill="var(--data-1)" />
+              <text x="65" y="125" text-anchor="middle" font-family="Source Serif 4, serif" font-size="14" font-weight="600" fill="var(--on-primary)">STRATEGI</text>
+              <text x="65" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-primary)">Arah &amp; Tujuan</text>
+
+              <!-- Value Pillar Right -->
+              <rect x="350" y="54" width="90" height="164" rx="6" fill="var(--data-3)" />
+              <text x="395" y="125" text-anchor="middle" font-family="Source Serif 4, serif" font-size="14" font-weight="600" fill="var(--on-primary)">NILAI</text>
+              <text x="395" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-primary)">Dampak Nyata</text>
+
+              <!-- Bridge Deck -->
+              <rect x="110" y="156" width="240" height="14" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="230" y="192" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">KAPASITAS SDM &amp; ANGGARAN TERBATAS</text>
+              <polygon points="230,170 218,182 242,182" fill="var(--outline)" />
+
+              <!-- Selected vs Paused Initiatives -->
+              <rect x="122" y="72" width="66" height="76" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+              <text x="155" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Proyek A</text>
+              <text x="155" y="114" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">DANAI</text>
+              <text x="155" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Wajib &amp; Kuat</text>
+
+              <rect x="197" y="84" width="66" height="64" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" />
+              <text x="230" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Proyek B</text>
+              <text x="230" y="124" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">JEDA</text>
+              <text x="230" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">SDM Penuh</text>
+
+              <rect x="272" y="72" width="66" height="76" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="305" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Proyek C</text>
+              <text x="305" y="114" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--error)">HENTI</text>
+              <text x="305" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Tak Selaras</text>
+            </g>
+          </svg>
+
+          <p id="lens-caption" class="muted" style="margin-top: var(--space-md); margin-bottom: 0;">
+            <strong>Lensa Manajer Proyek:</strong> Fokus memastikan satu proyek selesai sesuai lingkup, waktu, dan biaya. Namun lensa ini tidak melihat apakah proyek tersebut menghambat proyek lain yang lebih penting.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Types of Portfolios -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead">Empat Jenis Portofolio Proyek yang Umum di Organisasi</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">
+          Portofolio biasanya dikelompokkan berdasarkan strategi, unit bisnis, lini produk, teknologi, atau kebutuhan modal agar pimpinan bisa membandingkan inisiatif sejenis secara adil.
+        </p>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="tag-chip" style="margin-bottom: var(--space-sm);">01 · PERUBAHAN STRATEGIS</span>
+            <h4 class="subhead">Strategic Change Portfolio</h4>
+            <p class="muted">
+              Menggabungkan proyek lintas bidang untuk mendorong organisasi menuju kondisi masa depan. <strong>Contoh nyata:</strong> Sebuah universitas menyatukan upgrade platform belajar, pelatihan dosen, desain ulang asesmen daring, dan otomasi layanan mahasiswa dalam satu portofolio pembelajaran digital.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip tag-chip--info" style="margin-bottom: var(--space-sm);">02 · TEKNOLOGI</span>
+            <h4 class="subhead">IT Portfolio</h4>
+            <p class="muted">
+              Mencakup proyek keamanan siber, migrasi cloud, analitik data, dan modernisasi aplikasi. Di sini pimpinan menimbang antara pengurangan risiko teknis, ketergantungan sistem, dan biaya operasional.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip tag-chip--ok" style="margin-bottom: var(--space-sm);">03 · PRODUK</span>
+            <h4 class="subhead">Product Portfolio</h4>
+            <p class="muted">
+              Mengelola peluncuran produk baru, penyempurnaan fitur produk berjalan, hingga penghentian (<em>retirement</em>) produk yang sudah tidak menghasilkan nilai kompetitif.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="tag-chip" style="margin-bottom: var(--space-sm);">04 · INVESTASI FISIK</span>
+            <h4 class="subhead">Capital Portfolio</h4>
+            <p class="muted">
+              Berfokus pada pembangunan gedung, pengadaan peralatan berat, infrastruktur, dan investasi aset jangka panjang yang mengikat arus kas organisasi bertahun-tahun.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02: HIERARKI PROYEK VS PROGRAM VS PORTOFOLIO VS PMO -->
+    <section id="bab-2" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 02</span>
+          <span class="dossier-meta">MEMBEDAKAN PERAN &amp; TINGKAT KEPUTUSAN</span>
+        </div>
+        <span class="index-num">BAGIAN 2 / 6</span>
+      </div>
+
+      <h2 class="section-title">Jangan Tertukar: Proyek, Program, Portofolio, dan Tata Kelola PMO</h2>
+      <p class="standfirst">
+        Kesalahpahaman paling sering terjadi adalah menganggap Manajer Portofolio bertanggung jawab mengurus detail jadwal setiap proyek. Klik lapisan pada diagram di bawah untuk membedah perbedaan level keputusannya.
+      </p>
+
+      <div class="split-layout">
+        <!-- Interactive SVG Hierarchy Diagram -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <div>
+              <span class="dossier-meta">ILUSTRASI INTERAKTIF 02</span>
+              <h3 class="subhead" style="margin-bottom:0;">Piramida Fokus Keputusan (Klik Lapisan)</h3>
+            </div>
+          </div>
+
+          <svg class="svg-stage" viewBox="0 0 460 300" role="img" aria-label="Diagram interaktif hierarki Strategi, Portofolio, Program, Proyek, dan PMO">
+            <rect x="0" y="0" width="460" height="300" rx="6" fill="var(--surface-container)" />
+
+            <!-- Strategy Roof -->
+            <rect x="20" y="18" width="320" height="40" rx="4" fill="var(--primary)" />
+            <text x="180" y="43" text-anchor="middle" font-family="Source Serif 4, serif" font-size="14" font-weight="600" fill="var(--on-primary)">ARAH &amp; TUJUAN STRATEGIS ORGANISASI</text>
+
+            <!-- Portfolio Layer -->
+            <g class="svg-node" onclick="selectHierarchy('portfolio')" tabindex="0" role="button" aria-label="Pilih lapisan Project Portfolio Management">
+              <rect id="hier-box-portfolio" x="20" y="72" width="320" height="58" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+              <text x="36" y="96" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">01 · PORTOFOLIO (PPM)</text>
+              <text x="36" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Memilih &amp; Menyeimbangkan Investasi</text>
+            </g>
+
+            <!-- Program Layer -->
+            <g class="svg-node" onclick="selectHierarchy('program')" tabindex="0" role="button" aria-label="Pilih lapisan Program Management">
+              <rect id="hier-box-program" x="45" y="144" width="270" height="58" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="61" y="168" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">02 · PROGRAM</text>
+              <text x="61" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Mengoordinasikan Proyek Terkait untuk Manfaat</text>
+            </g>
+
+            <!-- Project Layer -->
+            <g class="svg-node" onclick="selectHierarchy('project')" tabindex="0" role="button" aria-label="Pilih lapisan Project Management">
+              <rect id="hier-box-project" x="70" y="216" width="220" height="58" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text x="86" y="240" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--positive)">03 · PROYEK</text>
+              <text x="86" y="260" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Menghasilkan Output Terdefinisi</text>
+            </g>
+
+            <!-- PMO Governance Pillar on the Right -->
+            <g class="svg-node" onclick="selectHierarchy('pmo')" tabindex="0" role="button" aria-label="Pilih pilar Tata Kelola PMO">
+              <rect id="hier-box-pmo" x="358" y="18" width="84" height="256" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="400" y="110" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">TATA</text>
+              <text x="400" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">KELOLA</text>
+              <text x="400" y="152" text-anchor="middle" font-family="Source Serif 4, serif" font-size="18" font-weight="700" fill="var(--on-surface)">PMO</text>
+              <text x="400" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Standar &amp;</text>
+              <text x="400" y="190" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Pelaporan</text>
+            </g>
+          </svg>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn--secondary is-active" id="hier-btn-portfolio" aria-pressed="true" onclick="selectHierarchy('portfolio')">Portofolio (PPM)</button>
+            <button type="button" class="btn btn--secondary" id="hier-btn-program" aria-pressed="false" onclick="selectHierarchy('program')">Program</button>
+            <button type="button" class="btn btn--secondary" id="hier-btn-project" aria-pressed="false" onclick="selectHierarchy('project')">Proyek</button>
+            <button type="button" class="btn btn--secondary" id="hier-btn-pmo" aria-pressed="false" onclick="selectHierarchy('pmo')">Tata Kelola PMO</button>
+          </div>
+        </div>
+
+        <!-- Detail Card adjacent to SVG (Spatial Contiguity) -->
+        <div class="figure-card card-wrapper" id="hierarchy-detail-panel">
+          <span class="dossier-pill" id="hier-badge">PORTOFOLIO (PPM)</span>
+          <h3 class="section-title" style="font-size: var(--subhead-size); margin-top: var(--space-sm);" id="hier-title">
+            Project Portfolio Management
+          </h3>
+          <p id="hier-purpose" style="margin-top: var(--space-sm);">
+            Memilih dan menyeimbangkan campuran inisiatif terbaik (proyek, program, dan operasi) demi eksekusi strategi organisasi.
+          </p>
+
+          <div class="aside-box" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+            <span class="dossier-meta">PERTANYAAN UTAMA</span>
+            <p id="hier-question" style="font-family: var(--font-headline); font-size: 1.15rem; font-weight: 600; color: var(--secondary); margin-top: var(--space-xs); margin-bottom: 0;">
+              “Apakah kita berinvestasi pada pekerjaan yang tepat di waktu yang tepat?”
+            </p>
+          </div>
+
+          <div class="stat-pair">
+            <div>
+              <span class="dossier-meta">HORIZON WAKTU</span>
+              <p id="hier-horizon" style="font-weight: 600; margin-top: var(--space-xs); margin-bottom: 0;">
+                Berkelanjutan seiring evolusi strategi, permintaan, dan investasi.
+              </p>
+            </div>
+            <div>
+              <span class="dossier-meta">UKURAN KEBERHASILAN</span>
+              <p id="hier-success" style="font-weight: 600; margin-top: var(--space-xs); margin-bottom: 0;">
+                Nilai agregat, kontribusi strategis, keseimbangan risiko-hasil, dan kinerja investasi.
+              </p>
+            </div>
+          </div>
+
+          <div class="teacher-note" style="margin-bottom: 0;">
+            <div class="teacher-note__label">
+              <i data-lucide="user-check" width="16" height="16" aria-hidden="true"></i>
+              <span>Contoh Konkret dari Pengajar</span>
+            </div>
+            <p id="hier-example" style="margin-bottom: 0;">
+              Manajer Portofolio tidak menyusun jadwal mingguan teknisi, melainkan memutuskan apakah proyek sistem baru layak didanai dibanding proyek kepatuhan atau perlu ditunda karena SDM penuh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03: PROSES 5 LANGKAH PPM -->
+    <section id="bab-3" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 03</span>
+          <span class="dossier-meta">SIKLUS PROSES PPM SECARA BERTAHAP</span>
+        </div>
+        <span class="index-num">BAGIAN 3 / 6</span>
+      </div>
+
+      <h2 class="section-title">Bagaimana Ide Mentah Diolah Menjadi Portofolio yang Terkendali?</h2>
+      <p class="standfirst">
+        PPM bukanlah rapat persetujuan setahun sekali. Ia adalah siklus hidup berkelanjutan yang terdiri atas lima langkah berurutan. Klik setiap simpul pada alur di bawah untuk mempelajari tugas pengajar dan contoh kasus di tiap tahap.
+      </p>
+
+      <div class="diagram-frame">
+        <div class="diagram-header">
+          <div>
+            <span class="dossier-meta">ILUSTRASI INTERAKTIF 03</span>
+            <h3 class="subhead" style="margin-bottom:0;">Klik Langkah 1 hingga 5 untuk Membuka Penjelasan</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary" onclick="prevProcessStep()">Langkah Sebelumnya</button>
+            <button type="button" class="btn btn--primary" onclick="nextProcessStep()">Langkah Berikutnya</button>
+          </div>
+        </div>
+
+        <!-- 5-Step Process SVG Flow -->
+        <svg class="svg-stage" viewBox="0 0 920 150" role="img" aria-label="Diagram alur 5 langkah proses Project Portfolio Management">
+          <rect x="0" y="0" width="920" height="150" rx="6" fill="var(--surface-container)" />
+
+          <!-- Connector Lines -->
+          <line x1="168" y1="68" x2="196" y2="68" stroke="var(--outline)" stroke-width="2" />
+          <line x1="348" y1="68" x2="376" y2="68" stroke="var(--outline)" stroke-width="2" />
+          <line x1="528" y1="68" x2="556" y2="68" stroke="var(--outline)" stroke-width="2" />
+          <line x1="708" y1="68" x2="736" y2="68" stroke="var(--outline)" stroke-width="2" />
+          <!-- Feedback loop arrow from step 5 back to step 1 -->
+          <path d="M 820 108 L 820 132 L 92 132 L 92 114" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" />
+          <polygon points="92,108 86,118 98,118" fill="var(--secondary)" />
+          <text x="460" y="126" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">SIKLUS KONTROL BERKELANJUTAN (UMPAN BALIK KE GERBANG INTAKE)</text>
+
+          <!-- Step 1 -->
+          <g class="svg-node" onclick="selectProcessStep(0)" tabindex="0" role="button" aria-label="Langkah 1: Intake dan Permintaan">
+            <rect id="proc-node-0" x="16" y="24" width="152" height="84" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+            <text x="30" y="46" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">LANGKAH 01</text>
+            <text x="30" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Intake &amp;</text>
+            <text x="30" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Business Case</text>
+          </g>
+
+          <!-- Step 2 -->
+          <g class="svg-node" onclick="selectProcessStep(1)" tabindex="0" role="button" aria-label="Langkah 2: Evaluasi dan Skor">
+            <rect id="proc-node-1" x="196" y="24" width="152" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="210" y="46" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">LANGKAH 02</text>
+            <text x="210" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Evaluasi &amp;</text>
+            <text x="210" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Skor Prioritas</text>
+          </g>
+
+          <!-- Step 3 -->
+          <g class="svg-node" onclick="selectProcessStep(2)" tabindex="0" role="button" aria-label="Langkah 3: Kapasitas dan Penyeimbangan">
+            <rect id="proc-node-2" x="376" y="24" width="152" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="390" y="46" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">LANGKAH 03</text>
+            <text x="390" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Kapasitas &amp;</text>
+            <text x="390" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Penyeimbangan</text>
+          </g>
+
+          <!-- Step 4 -->
+          <g class="svg-node" onclick="selectProcessStep(3)" tabindex="0" role="button" aria-label="Langkah 4: Tata Kelola dan Pemantauan">
+            <rect id="proc-node-3" x="556" y="24" width="152" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="570" y="46" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">LANGKAH 04</text>
+            <text x="570" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Stage Gate &amp;</text>
+            <text x="570" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Pemantauan</text>
+          </g>
+
+          <!-- Step 5 -->
+          <g class="svg-node" onclick="selectProcessStep(4)" tabindex="0" role="button" aria-label="Langkah 5: Tinjauan dan Rebalancing">
+            <rect id="proc-node-4" x="736" y="24" width="168" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="750" y="46" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">LANGKAH 05</text>
+            <text x="750" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Tinjauan &amp;</text>
+            <text x="750" y="86" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Rebalancing</text>
+          </g>
+        </svg>
+
+        <!-- Step Detail Panel -->
+        <div class="split-layout" style="margin-top: var(--space-lg);">
+          <div>
+            <span class="dossier-pill" id="proc-step-badge">LANGKAH 01 DARI 05</span>
+            <h3 class="section-title" style="font-size: 1.5rem; margin-top: var(--space-sm);" id="proc-step-title">
+              Intake, Business Case &amp; Manajemen Permintaan
+            </h3>
+            <p id="proc-step-desc">
+              Semua ide, proposal bisnis, permintaan perbaikan, hingga mandat regulasi masuk melalui satu pintu terkendali. Formulir intake wajib mencatat: masalah bisnis, kaitan strategis, manfaat yang diharapkan, estimasi biaya kasar, kebutuhan SDM, risiko, ketergantungan (dependencies), dan dampak jika proyek tidak dijalankan.
+            </p>
+            <p id="proc-step-why" class="muted">
+              <strong>Mengapa penting?</strong> Agar pengaruh informal atau lobi politik tidak menggantikan bukti objektif, namun tetap ringkas agar tidak menjadi birokrasi lamban.
+            </p>
+          </div>
+          <div class="aside-box">
+            <span class="dossier-meta">CONTOH KASUS DI LANGKAH INI</span>
+            <p id="proc-step-example" style="margin-top: var(--space-xs); font-weight: 500;">
+              Sebuah unit bisnis mengusulkan proyek analitik pelanggan senilai <strong>GBP 180.000</strong> dengan kebutuhan 4 bulan tim <em>data science</em>. Secara strategis proposal ini kuat, tetapi saat tinjauan intake terungkap bahwa proyek ini bergantung pada proyek peningkatan kualitas data (<em>data-quality upgrade</em>) yang belum disetujui. Komite menunda persetujuan akhir hingga proyek prasyaratnya terjadwal — mencegah <em>false start</em> yang membuang tenaga ahli langka.
+            </p>
+            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+              <span class="tag-chip tag-chip--err" id="proc-step-danger">BAHAYA JIKA DILEWATI: Proyek berjalan tanpa fondasi dan macet di tengah jalan.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04: LAB SKORING & PRIORITAS (LANGKAH 2) -->
+    <section id="bab-4" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 04 · LAB PRAKTIK 01</span>
+          <span class="dossier-meta">MENDALAMI LANGKAH 2: PEMBOBOTAN &amp; PRIORITAS PROYEK</span>
+        </div>
+        <span class="index-num">BAGIAN 4 / 6</span>
+      </div>
+
+      <h2 class="section-title">Bagaimana Cara Membandingkan Proyek yang Sangat Berbeda Secara Adil?</h2>
+      <p class="standfirst">
+        Di sinilah model skor berbobot (Weighted Scoring Model) berperan. Namun ingat pesan guru: model skor membantu meluruskan logika, bukan menggantikan akal sehat saat membaca kapasitas SDM.
+      </p>
+
+      <div class="split-layout">
+        <!-- Left: Standard Criteria Reference Table -->
+        <div>
+          <h3 class="subhead">Contoh Bobot Kriteria Seleksi Portofolio</h3>
+          <p class="muted">
+            Bobot harus mencerminkan strategi organisasi saat ini, bukan meniru templat perusahaan lain mentah-mentah.
+          </p>
+          <div class="data-table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Faktor Penilaian</th>
+                  <th>Pertanyaan Keputusan</th>
+                  <th class="num">Bobot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kesesuaian Strategis</strong></td>
+                  <td>Apakah inisiatif langsung mendukung sasaran organisasi saat ini?</td>
+                  <td class="num">25%</td>
+                </tr>
+                <tr>
+                  <td><strong>Manfaat yang Diharapkan</strong></td>
+                  <td>Apakah menciptakan nilai finansial, operasional, atau kapabilitas terukur?</td>
+                  <td class="num">20%</td>
+                </tr>
+                <tr>
+                  <td><strong>Paparan Risiko</strong></td>
+                  <td>Bisakah organisasi menerima ketidakpastian dan kompleksitasnya?</td>
+                  <td class="num">15%</td>
+                </tr>
+                <tr>
+                  <td><strong>Kebutuhan Kapasitas</strong></td>
+                  <td>Apakah SDM, keahlian, sistem, dan waktu tersedia untuk mengeksekusinya?</td>
+                  <td class="num">15%</td>
+                </tr>
+                <tr>
+                  <td><strong>Biaya &amp; Pendanaan</strong></td>
+                  <td>Apakah investasi realistis dibanding anggaran dan arus kas?</td>
+                  <td class="num">15%</td>
+                </tr>
+                <tr>
+                  <td><strong>Urgensi &amp; Ketergantungan</strong></td>
+                  <td>Apakah waktu memengaruhi kepatuhan regulasi atau proyek lain?</td>
+                  <td class="num">10%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="teacher-note">
+            <div class="teacher-note__label">
+              <i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i>
+              <span>Pelajaran Penting Kasus Layanan Kesehatan</span>
+            </div>
+            <p>
+              Pada simulator di samping, kita membandingkan 3 proposal organisasi layanan kesehatan: <strong>Proyek A (Portal Pasien)</strong>, <strong>Proyek B (Pelaporan Kepatuhan)</strong>, dan <strong>Proyek C (Sistem Penjadwalan Internal)</strong>. Cobalah geser bobotnya — lalu perhatikan mengapa skor tertinggi tetap bisa ditunda jika berebut <em>developer langka</em>!
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Weighted Scoring Simulator -->
+        <div class="figure-card">
+          <div class="diagram-header">
+            <div>
+              <span class="dossier-meta">SIMULATOR SKORING INTERAKTIF</span>
+              <h3 class="subhead" style="margin-bottom:0;">Uji Dampak Perubahan Bobot Strategis</h3>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn--secondary" onclick="applyScoringPreset('default')">Bobot Standar (30/25/15/15/15)</button>
+            <button type="button" class="btn btn--secondary" onclick="applyScoringPreset('compliance')">Darurat Regulasi</button>
+            <button type="button" class="btn btn--secondary" onclick="applyScoringPreset('growth')">Fokus Pengalaman Pasien</button>
+          </div>
+
+          <!-- Weight Sliders -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="w-fit">Kesesuaian Strategis (Strategic Fit)</label>
+              <span class="slider-val" id="w-fit-val">30%</span>
+            </div>
+            <input type="range" id="w-fit" min="5" max="60" step="5" value="30" oninput="updateScoringModel()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="w-val">Manfaat yang Diharapkan (Expected Value)</label>
+              <span class="slider-val" id="w-val-val">25%</span>
+            </div>
+            <input type="range" id="w-val" min="5" max="60" step="5" value="25" oninput="updateScoringModel()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="w-risk">Risiko &amp; Kompleksitas (Skor tinggi = lebih aman)</label>
+              <span class="slider-val" id="w-risk-val">15%</span>
+            </div>
+            <input type="range" id="w-risk" min="5" max="50" step="5" value="15" oninput="updateScoringModel()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="w-cap">Kapasitas SDM (Skor tinggi = lebih ringan)</label>
+              <span class="slider-val" id="w-cap-val">15%</span>
+            </div>
+            <input type="range" id="w-cap" min="5" max="50" step="5" value="15" oninput="updateScoringModel()">
+          </div>
+          <div class="slider-group" style="margin-bottom: var(--space-lg);">
+            <div class="slider-label-row">
+              <label for="w-time">Tenggat &amp; Ketergantungan (Timing)</label>
+              <span class="slider-val" id="w-time-val">15%</span>
+            </div>
+            <input type="range" id="w-time" min="5" max="50" step="5" value="15" oninput="updateScoringModel()">
+          </div>
+
+          <p class="dossier-meta" id="weight-norm-note" style="margin-bottom: var(--space-md);">
+            Bobot otomatis dinormalisasi ke 100% agar perbandingan adil.
+          </p>
+
+          <!-- Results Chart (SVG Horizontal Bars) -->
+          <div id="scoring-results-box">
+            <div class="meter-block">
+              <div class="meter-head">
+                <span>Proyek A · Portal Pelanggan / Pasien</span>
+                <span class="slider-val" id="score-a-val">3.85 / 5.00</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="score-a-bar" style="width: 77%;"></div></div>
+              <span class="muted" style="font-size: 0.8125rem;">Fit 5 · Nilai 4 · Risiko 3 · Kapasitas 2 (butuh developer langka!) · Timing 4</span>
+            </div>
+            <div class="meter-block">
+              <div class="meter-head">
+                <span>Proyek B · Pelaporan Kepatuhan</span>
+                <span class="slider-val" id="score-b-val">3.90 / 5.00</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="score-b-bar" style="width: 78%; background: var(--data-3);"></div></div>
+              <span class="muted" style="font-size: 0.8125rem;">Fit 4 · Nilai 3 · Risiko 4 · Kapasitas 4 (tim kecil) · Timing 5 (tenggat tetap)</span>
+            </div>
+            <div class="meter-block" style="margin-bottom: var(--space-md);">
+              <div class="meter-head">
+                <span>Proyek C · Penjadwalan Internal</span>
+                <span class="slider-val" id="score-c-val">3.10 / 5.00</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="score-c-bar" style="width: 62%; background: var(--data-2);"></div></div>
+              <span class="muted" style="font-size: 0.8125rem;">Fit 3 · Nilai 4 · Risiko 2 (adopsi sulit) · Kapasitas 3 · Timing 3</span>
+            </div>
+          </div>
+
+          <div class="aside-box" id="scoring-insight" style="padding: var(--space-md);">
+            <span class="dossier-meta">ANALISIS PENGAJAR</span>
+            <p id="scoring-insight-text" style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.9375rem;">
+              Dengan bobot standar, <strong>Proyek B (3.90)</strong> mengungguli <strong>Proyek A (3.85)</strong> karena Proyek B memakai tim spesialis lebih kecil dan punya tenggat hukum yang kaku. Bahkan jika Anda menaikkan bobot strategi hingga Proyek A juara #1, Proyek B tetap harus didahulukan bila keduanya berebut developer yang sama!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 05: LAB PENYEIMBANGAN & REBALANCING (LANGKAH 3 & 5) -->
+    <section id="bab-5" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 05 · LAB PRAKTIK 02 &amp; 03</span>
+          <span class="dossier-meta">MEJA KERJA MANAJER PORTOFOLIO: KAPASITAS &amp; KRISIS</span>
+        </div>
+        <span class="index-num">BAGIAN 5 / 6</span>
+      </div>
+
+      <h2 class="section-title">Menyeimbangkan Kapasitas &amp; Mengambil Keputusan Berat Saat Krisis Anggaran</h2>
+      <p class="standfirst">
+        Sekarang giliran Anda duduk di kursi Manajer Portofolio. Selesaikan dua skenario kasus nyata berikut: menyusun bauran proyek di tengah SDM langka, lalu menyelamatkan nilai portofolio saat anggaran dipotong 20%.
+      </p>
+
+      <!-- LAB 2: NOOR DIGITAL SERVICES -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="tag-chip tag-chip--info">SIMULASI A · LANGKAH 3</span>
+            <span class="dossier-meta">KASUS TRANSFORMASI DIGITAL: NOOR DIGITAL SERVICES</span>
+          </div>
+          <span class="index-num" id="noor-status-tag">PILIH KOMBINASI TERBAIK</span>
+        </div>
+
+        <p>
+          Noor Digital Services memiliki anggaran transformasi sebesar <strong>GBP 900.000</strong>, tetapi hanya memiliki <strong>3 Arsitek Senior</strong> dan <strong>1 Cybersecurity Lead</strong>. Ada 5 proposal bagus yang diajukan. Pilihlah proyek mana yang akan Anda danai tahun ini tanpa melampaui kapasitas maupun melanggar urutan ketergantungan data!
+        </p>
+
+        <div class="split-layout">
+          <div class="proposal-list" id="noor-proposal-list">
+            <button type="button" class="proposal-item" id="noor-item-cyber" aria-pressed="false" onclick="toggleNoorProposal('cyber')">
+              <span class="proposal-check" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>
+              <div>
+                <strong>1. Program Keamanan Siber (Cybersecurity)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Mengurangi risiko perusahaan &amp; memenuhi ekspektasi regulasi.</div>
+                <div class="proposal-meta">
+                  <span>Biaya: GBP 280.000</span>
+                  <span>1 Arsitek</span>
+                  <span>1 Cyber Lead</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="proposal-item" id="noor-item-datagov" aria-pressed="false" onclick="toggleNoorProposal('datagov')">
+              <span class="proposal-check" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>
+              <div>
+                <strong>2. Proyek Tata Kelola Data (Data Governance)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Fondasi kualitas data; prasyarat agar CRM baru &amp; AI bisa berjalan.</div>
+                <div class="proposal-meta">
+                  <span>Biaya: GBP 170.000</span>
+                  <span>1 Arsitek</span>
+                  <span>0 Cyber Lead</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="proposal-item" id="noor-item-crm" aria-pressed="false" onclick="toggleNoorProposal('crm')">
+              <span class="proposal-check" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>
+              <div>
+                <strong>3. Penggantian Sistem CRM</strong>
+                <div class="muted" style="font-size: 0.875rem;">Memperbarui pengelolaan relasi pelanggan. <em>Butuh Data Governance.</em></div>
+                <div class="proposal-meta">
+                  <span>Biaya: GBP 320.000</span>
+                  <span>1 Arsitek</span>
+                  <span>0 Cyber Lead</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="proposal-item" id="noor-item-mobile" aria-pressed="false" onclick="toggleNoorProposal('mobile')">
+              <span class="proposal-check" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>
+              <div>
+                <strong>4. Upgrade Aplikasi Seluler (Mobile App)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Meningkatkan pengalaman pengguna kanal seluler.</div>
+                <div class="proposal-meta">
+                  <span>Biaya: GBP 240.000</span>
+                  <span>1 Arsitek</span>
+                  <span>0 Cyber Lead</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="proposal-item" id="noor-item-ai" aria-pressed="false" onclick="toggleNoorProposal('ai')">
+              <span class="proposal-check" aria-hidden="true"><i data-lucide="check" width="14" height="14"></i></span>
+              <div>
+                <strong>5. Pilot Chatbot AI</strong>
+                <div class="muted" style="font-size: 0.875rem;">Inovasi layanan otomatis. <em>Butuh Data Governance &amp; urgensi saat ini lebih rendah.</em></div>
+                <div class="proposal-meta">
+                  <span>Biaya: GBP 190.000</span>
+                  <span>1 Arsitek</span>
+                  <span>0 Cyber Lead</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Capacity Meters & Teacher Evaluation -->
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <span class="dossier-meta">RADAR KAPASITAS &amp; KETERGANTUNGAN</span>
+
+            <div class="meter-block" style="margin-top: var(--space-md);">
+              <div class="meter-head">
+                <span>Anggaran Terpakai</span>
+                <span class="slider-val" id="noor-budget-txt">GBP 0 / 900.000</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="noor-budget-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-head">
+                <span>Arsitek Senior</span>
+                <span class="slider-val" id="noor-arch-txt">0 / 3 orang</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="noor-arch-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-head">
+                <span>Cybersecurity Lead</span>
+                <span class="slider-val" id="noor-cyber-txt">0 / 1 orang</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="noor-cyber-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div id="noor-dependency-alert" style="margin-bottom: var(--space-md); font-size: 0.9375rem;">
+              Pilih proposal di sebelah kiri untuk melihat dampaknya terhadap kapasitas dan ketergantungan.
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" onclick="checkNoorSolution()">Cek Keputusan Bersama Guru</button>
+              <button type="button" class="btn btn--secondary" onclick="clearNoorSelection()">Kosongkan</button>
+            </div>
+
+            <div id="noor-teacher-verdict" class="teacher-note" style="display: none; margin-bottom: 0;"></div>
+          </div>
+        </div>
+
+        <!-- Construction Bonus Note from Source -->
+        <div class="teacher-note" style="margin-top: var(--space-lg); margin-bottom: 0;">
+          <div class="teacher-note__label">
+            <i data-lucide="building-2" width="16" height="16" aria-hidden="true"></i>
+            <span>Contoh Serupa di Industri Konstruksi (Prinsip Bottleneck SDM)</span>
+          </div>
+          <p style="margin-bottom: 0;">
+            Sebuah firma konstruksi memiliki anggaran <strong>GBP 2 juta</strong> dan hanya <strong>2 insinyur perencana senior</strong>. Proyek X menjanjikan imbal hasil GBP 700.000 tetapi menyita kedua insinyur selama 8 bulan. Proyek Y memberi GBP 420.000 dengan 1 insinyur selama 3 bulan, sementara Proyek Z adalah kepatuhan keselamatan berisiko tinggi. Keputusan portofolio yang sehat adalah <strong>menyetujui Y dan Z lebih dulu, lalu menunda X</strong> hingga kapasitas pulih — bukan mengejar return tunggal tertinggi!
+          </p>
+        </div>
+      </div>
+
+      <!-- LAB 3: REBALANCING -20% BUDGET CUT -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="tag-chip">SIMULASI B · LANGKAH 5</span>
+            <span class="dossier-meta">KRISIS PEMOTONGAN ANGGARAN -20%: PENYEIMBANGAN ULANG</span>
+          </div>
+          <span class="index-num" id="rebal-status-tag">TARGET HEMAT: MIN. 20%</span>
+        </div>
+
+        <p>
+          Bayangkan 4 inisiatif sedang berjalan dengan total anggaran tahunan <strong>GBP 1.000.000</strong>. Tiba-tiba kondisi ekonomi memaksa manajemen memangkas anggaran portofolio sebesar <strong>20% (minimal hemat GBP 200.000)</strong>. Bagaimana cara Anda menata ulang keempat proyek ini tanpa memotong rata secara membabi buta?
+        </p>
+
+        <div class="split-layout">
+          <div style="display: grid; gap: var(--space-sm);">
+            <!-- Project 1 -->
+            <div class="rebal-row">
+              <div>
+                <strong>1. Peningkatan Kepatuhan (Compliance Upgrade)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Anggaran awal: GBP 250.000 · Risiko sanksi hukum tinggi jika gagal.</div>
+              </div>
+              <div class="field-stack">
+                <label class="field-label" for="rebal-comp">Keputusan Anda</label>
+                <select id="rebal-comp" class="dossier-select" onchange="updateRebalancing()">
+                  <option value="keep">Pertahankan Penuh (Hemat GBP 0)</option>
+                  <option value="reduce">Kurangi Lingkup 40% (Hemat GBP 100.000)</option>
+                  <option value="pause">Tunda / Pause (Hemat GBP 250.000)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="rebal-row">
+              <div>
+                <strong>2. Sistem Pelatihan Internal (Internal Training)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Anggaran awal: GBP 150.000 · Bermanfaat, namun tidak mendesak secara eksternal.</div>
+              </div>
+              <div class="field-stack">
+                <label class="field-label" for="rebal-train">Keputusan Anda</label>
+                <select id="rebal-train" class="dossier-select" onchange="updateRebalancing()">
+                  <option value="keep">Pertahankan Penuh (Hemat GBP 0)</option>
+                  <option value="reduce">Kurangi Lingkup 40% (Hemat GBP 60.000)</option>
+                  <option value="pause">Tunda / Pause (Hemat GBP 150.000)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="rebal-row">
+              <div>
+                <strong>3. Portal Pelanggan (Customer Portal)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Anggaran awal: GBP 300.000 · Fitur tambahan bisa ditahapkan tanpa mematikan inti layanan.</div>
+              </div>
+              <div class="field-stack">
+                <label class="field-label" for="rebal-portal">Keputusan Anda</label>
+                <select id="rebal-portal" class="dossier-select" onchange="updateRebalancing()">
+                  <option value="keep">Pertahankan Penuh (Hemat GBP 0)</option>
+                  <option value="reduce">Kurangi Lingkup 35% (Hemat GBP 105.000)</option>
+                  <option value="pause">Tunda / Pause (Hemat GBP 300.000)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="rebal-row">
+              <div>
+                <strong>4. Platform Analitik Data (Data Analytics)</strong>
+                <div class="muted" style="font-size: 0.875rem;">Anggaran awal: GBP 300.000 · Berpotensi menghasilkan penghematan biaya jika Fase 1 berhasil.</div>
+              </div>
+              <div class="field-stack">
+                <label class="field-label" for="rebal-data">Keputusan Anda</label>
+                <select id="rebal-data" class="dossier-select" onchange="updateRebalancing()">
+                  <option value="keep">Pertahankan Penuh (Hemat GBP 0)</option>
+                  <option value="gate">Pertahankan Bersyarat Fase 1 (Hemat GBP 0, Gate Ketat)</option>
+                  <option value="pause">Tunda / Pause (Hemat GBP 300.000)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rebalancing Output -->
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <span class="dossier-meta">DAMPAK REBALANCING ANDA</span>
+            <div class="meter-block" style="margin-top: var(--space-md);">
+              <div class="meter-head">
+                <span>Total Penghematan (Target ≥ GBP 200.000)</span>
+                <span class="slider-val" id="rebal-saved-txt">GBP 0 (0%)</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="rebal-saved-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div id="rebal-feedback" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+              Ubah keputusan di sebelah kiri untuk mencapai penghematan minimal 20% sambil melindungi nilai portofolio.
+            </div>
+
+            <button type="button" class="btn btn--accent" onclick="applyRecommendedRebalance()">
+              <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+              <span>Terapkan Strategi Rebalancing Guru</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 06: ALAT PPM, AI, TANTANGAN & KUIS AKHIR -->
+    <section id="bab-6" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 06</span>
+          <span class="dossier-meta">PERANGKAT LUNAK PPM, TANTANGAN &amp; UJI PEMAHAMAN</span>
+        </div>
+        <span class="index-num">BAGIAN 6 / 6</span>
+      </div>
+
+      <h2 class="section-title">Kapan Memakai Perangkat Lunak PPM, dan Mengapa Implementasinya Sering Tersandung?</h2>
+      <p class="standfirst">
+        Perangkat lunak PPM (PPM Tools) tidak boleh dibeli sebagai pengganti tata kelola yang lemah. Pilih tingkat kematangan organisasi di bawah untuk melihat perangkat yang tepat guna.
+      </p>
+
+      <!-- Maturity Selector -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <div class="diagram-header">
+          <div>
+            <span class="dossier-meta">DIAGNOSTIK KEMATANGAN ALAT PPM</span>
+            <h3 class="subhead" style="margin-bottom:0;">Pilih Skala Kompleksitas Keputusan Organisasi Anda</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary is-active" id="mat-btn-1" aria-pressed="true" onclick="selectMaturity(1)">1. Disiplin Awal</button>
+            <button type="button" class="btn btn--secondary" id="mat-btn-2" aria-pressed="false" onclick="selectMaturity(2)">2. Multi-Proyek Tumbuh</button>
+            <button type="button" class="btn btn--secondary" id="mat-btn-3" aria-pressed="false" onclick="selectMaturity(3)">3. Portofolio Enterprise</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div id="mat-detail-left">
+            <span class="tag-chip tag-chip--ok" id="mat-chip">ALAT PALING PAS: SPREADSHEET &amp; LAPORAN SEDERHANA</span>
+            <h4 class="subhead" style="margin-top: var(--space-sm);" id="mat-title">Disiplin Portofolio Tahap Awal</h4>
+            <p id="mat-desc">
+              Cocok ketika jumlah proyek masih sedikit, ketergantungan antar-proyek terbatas, dan kebutuhan sumber daya relatif stabil. Organisasi kecil tidak perlu langsung membeli perangkat lunak mahal selama kriteria seleksi sudah jujur dan konsisten.
+            </p>
+          </div>
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <span class="dossier-meta">PERBEDAAN DENGAN SOFTWARE PROYEK BIASA &amp; PERAN AI</span>
+            <p id="mat-side" style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.9375rem;">
+              Software manajemen proyek biasa fokus pada tugas, jadwal, dan kolaborasi tim yang sudah disetujui. Sebaliknya, <strong>PPM Tools</strong> fokus pada keputusan investasi di tingkat atas: matriks prioritas, <em>resource heatmap</em>, analisis skenario anggaran, dan pelacakan manfaat. Di era modern, <strong>AI membantu</strong> mendeteksi pola ketergantungan dan bottleneck SDM, namun <strong>hak keputusan manusia tetap mutlak</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benefits vs Challenges -->
+      <div class="split-layout--even split-layout" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <span class="tag-chip tag-chip--ok" style="margin-bottom: var(--space-sm);">MANFAAT JIKA DISIPLIN</span>
+          <h3 class="subhead">Apa yang Organisasi Dapatkan?</h3>
+          <ul style="padding-left: var(--space-lg); margin: 0;">
+            <li>Keselarasan strategi dan pendanaan yang jauh lebih ketat.</li>
+            <li>Perencanaan kapasitas SDM yang mencegah tim ahli kelelahan (<em>overload</em>).</li>
+            <li>Visibilitas risiko agregat di seluruh portofolio (misalnya ketergantungan pada satu vendor).</li>
+            <li>Dasbor eksekutif yang menampilkan keputusan apa yang perlu diambil, bukan sekadar grafik berwarna.</li>
+          </ul>
+        </div>
+        <div class="figure-card">
+          <span class="tag-chip tag-chip--err" style="margin-bottom: var(--space-sm);">HAMBATAN &amp; REALITA LAPANGAN</span>
+          <h3 class="subhead">Mengapa Implementasi Sering Gagal?</h3>
+          <ul style="padding-left: var(--space-lg); margin: 0;">
+            <li><strong>Resistensi politik:</strong> Transparansi membongkar <em>business case</em> lemah dan proyek titipan sponsor.</li>
+            <li><strong>Data buruk &amp; strategi kabur:</strong> Kriteria skor menjadi bias jika strategi tidak jelas.</li>
+            <li><strong>Birokrasi berlebihan:</strong> Rapat tinjauan terlalu padat tanpa fokus pada keputusan nyata.</li>
+            <li><strong>Takut menghentikan proyek:</strong> Gagal menutup proyek yang tak lagi memberi nilai strategis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Final Quiz -->
+      <div style="margin-bottom: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">UJI PEMAHAMAN</span>
+            <span class="dossier-meta">4 SKENARIO EVALUASI BERSAMA PENGAJAR</span>
+          </div>
+          <span class="index-num" id="quiz-score-badge">SKOR: 0 / 4</span>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+
+      <!-- Collapsible FAQs -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Pertanyaan Ringkas yang Sering Muncul di Kelas</h3>
+        <details class="dossier-details">
+          <summary>Apakah setiap PMO membutuhkan sistem PPM yang kompleks?</summary>
+          <p class="muted">
+            Tidak selalu. Setiap PMO memang diuntungkan oleh kesadaran portofolio, tetapi PMO kecil cukup memakai prioritas dan pelaporan sederhana. PMO skala enterprise baru memerlukan tata kelola portofolio penuh beserta perencanaan kapasitas dan pemodelan skenario.
+          </p>
+        </details>
+        <details class="dossier-details">
+          <summary>KPI apa saja yang wajib tampil di dasbor portofolio eksekutif?</summary>
+          <p class="muted">
+            KPI yang paling berguna meliputi: keselarasan strategis, anggaran disetujui vs perkiraan realisasi, kapasitas sumber daya, kesehatan proyek, realisasi manfaat, paparan risiko agregat, status ketergantungan, antrean keputusan (<em>decision backlog</em>), dan keseimbangan portofolio.
+          </p>
+        </details>
+        <details class="dossier-details">
+          <summary>Kapan saat yang tepat bagi perusahaan beralih ke dedicated PPM Tools?</summary>
+          <p class="muted">
+            Patokannya adalah <strong>kompleksitas keputusan</strong>, bukan sekadar ukuran perusahaan. Saat jumlah inisiatif, ketergantungan lintas tim, konflik sumber daya, dan kebutuhan laporan eksekutif sudah melampaui batas kemampuan spreadsheet yang akurat, saat itulah PPM Tools diperlukan.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES NOTE -->
+    <footer class="aside-box reveal-section">
+      <span class="dossier-meta">CATATAN SUMBER &amp; PENUTUP PEMBELAJARAN</span>
+      <p style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+        Organisasi portofolio terkuat bukanlah organisasi yang menyetujui proyek paling banyak, melainkan organisasi yang menjaga benang merah paling jernih antara strategi, pendanaan, kapasitas SDM, risiko, dan realisasi manfaat.
+      </p>
+      <p class="muted" style="font-size: 0.875rem; margin-bottom: 0;">
+        Sumber materi: Disarikan dan diadaptasi untuk pembelajaran interaktif dari panduan edukasi <em>Project Portfolio Management (PPM): Process, Types, Tools &amp; Examples</em> oleh Academy for International Modern Studies (AIMS), serta selaras dengan prinsip tata kelola standar internasional (ISO).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // State object persisted via notebookAppApi
+    const appState = {
+      lensMode: `project`,
+      hierarchyKey: `portfolio`,
+      processStep: 0,
+      scoringWeights: { fit: 30, val: 25, risk: 15, cap: 15, time: 15 },
+      noorSelected: [],
+      noorChecked: false,
+      rebalChoices: { comp: `keep`, train: `keep`, portal: `keep`, data: `keep` },
+      rebalDone: false,
+      maturityTier: 1,
+      quizAnswers: {}
+    };
+
+    const HIERARCHY_DATA = {
+      portfolio: {
+        badge: `PORTOFOLIO (PPM)`,
+        title: `Project Portfolio Management`,
+        purpose: `Memilih dan menyeimbangkan campuran inisiatif terbaik (proyek, program, dan operasi) demi eksekusi strategi organisasi.`,
+        question: `“Apakah kita berinvestasi pada pekerjaan yang tepat di waktu yang tepat?”`,
+        horizon: `Berkelanjutan seiring evolusi strategi, permintaan, dan investasi.`,
+        success: `Nilai agregat, kontribusi strategis, keseimbangan risiko-hasil, dan kinerja investasi.`,
+        example: `Manajer Portofolio memutuskan apakah proyek sistem baru layak didanai dibanding proyek kepatuhan, atau perlu ditunda karena kapasitas SDM spesialis sedang penuh.`
+      },
+      program: {
+        badge: `PROGRAM`,
+        title: `Program Management`,
+        purpose: `Mengoordinasikan beberapa proyek yang saling berhubungan agar menghasilkan manfaat bersama (shared benefits) yang tidak bisa dicapai secara terpisah.`,
+        question: `“Apakah inisiatif-inisiatif terkait ini menghasilkan manfaat bisnis yang dimaksud?”`,
+        horizon: `Berlangsung selama manfaat terkoordinasi masih perlu dikelola secara aktif.`,
+        success: `Realisasi manfaat (benefit realization) dan hasil terkoordinasi lintas proyek.`,
+        example: `Manajer Program Transformasi Digital mengoordinasikan proyek penggantian perangkat lunak, pelatihan staf, desain ulang proses kerja, dan masa transisi manfaat.`
+      },
+      project: {
+        badge: `PROYEK`,
+        title: `Project Management`,
+        purpose: `Menghasilkan satu output atau hasil kerja spesifik sesuai batasan lingkup, waktu, biaya, dan mutu yang telah disepakati.`,
+        question: `“Apakah kita mengerjakan proyek ini dengan benar?”`,
+        horizon: `Siklus hidup sementara dengan tanggal mulai dan tanggal akhir yang jelas.`,
+        success: `Penyelesaian deliverable, kualitas, ketepatan jadwal, kesesuaian anggaran, dan kepuasan pemangku kepentingan.`,
+        example: `Manajer Proyek bertugas memimpin tim teknis menyelesaikan instalasi satu modul perangkat lunak tepat waktu dan sesuai anggaran.`
+      },
+      pmo: {
+        badge: `TATA KELOLA PMO`,
+        title: `Project Management Office (PMO)`,
+        purpose: `Menyediakan standar, metode, pelaporan, kontrol, dan disiplin tata kelola lintas proyek, program, maupun portofolio.`,
+        question: `“Apakah para pengambil keputusan memiliki metode, data, dan pengawasan yang andal?”`,
+        horizon: `Fungsi dukungan dan tata kelola organisasi yang berjalan terus-menerus.`,
+        success: `Kualitas keputusan, transparansi data, kepatuhan prosedur, dan visibilitas penyampaian.`,
+        example: `PMO merancang templat formulir intake, menjaga standar dasbor portofolio eksekutif, dan mengawal jadwal tinjauan berkala.`
+      }
+    };
+
+    const PROCESS_STEPS = [
+      {
+        badge: `LANGKAH 01 DARI 05`,
+        title: `Intake, Business Case & Manajemen Permintaan`,
+        desc: `Semua ide, proposal bisnis, permintaan perbaikan, hingga mandat regulasi masuk melalui satu pintu terkendali. Formulir intake wajib mencatat: masalah bisnis, kaitan strategis, manfaat yang diharapkan, estimasi biaya kasar, kebutuhan SDM, risiko, ketergantungan (dependencies), dan dampak jika proyek tidak dijalankan.`,
+        why: `Mengapa penting? Agar pengaruh informal atau lobi politik tidak menggantikan bukti objektif, namun tetap ringkas agar tidak menjadi birokrasi lamban.`,
+        example: `Unit bisnis mengusulkan proyek analitik pelanggan senilai GBP 180.000 dengan kebutuhan 4 bulan tim data science. Secara strategis proposal ini kuat, tetapi saat tinjauan intake terungkap proyek bergantung pada data-quality upgrade yang belum disetujui. Komite menunda persetujuan akhir hingga ketergantungan dijadwalkan — mencegah false start.`,
+        danger: `BAHAYA JIKA DILEWATI: Proyek berjalan tanpa fondasi dan macet di tengah jalan.`
+      },
+      {
+        badge: `LANGKAH 02 DARI 05`,
+        title: `Evaluasi, Pembobotan Skor & Prioritas`,
+        desc: `Proposal yang lolos kelengkapan intake dievaluasi menggunakan kriteria eksplisit dan model skor berbobot: kesesuaian strategis, manfaat yang diharapkan, paparan risiko, kebutuhan kapasitas, biaya/pendanaan, serta urgensi dan ketergantungan.`,
+        why: `Mengapa penting? Model skor membantu membandingkan proyek yang sangat berbeda (misalnya proyek IT vs proyek konstruksi) menggunakan logika bersama.`,
+        example: `Di organisasi layanan kesehatan, proyek Portal Pasien memiliki nilai pelanggan tertinggi, tetapi proyek Pelaporan Kepatuhan memiliki tenggat hukum tetap. Pembobotan memaksa pimpinan menjelaskan nilai mana yang paling krusial saat ini.`,
+        danger: `BAHAYA JIKA DILEWATI: Proyek paling keras suaranya atau paling disukai sponsor menang tanpa hitungan nilai.`
+      },
+      {
+        badge: `LANGKAH 03 DARI 05`,
+        title: `Perencanaan Kapasitas, Pendanaan & Penyeimbangan`,
+        desc: `Menyetujui sepuluh proyek yang masing-masing punya proposal bagus tetap gagal jika organisasi tidak cukup SDM, keahlian, anggaran, dan arus kas untuk mengeksekusinya bersama. Portofolio harus diseimbangkan antara proyek wajib, inovasi berisiko, efisiensi, dan pertumbuhan.`,
+        why: `Mengapa penting? Portofolio yang seluruhnya berisi inovasi berisiko tinggi menjadi rapuh; sebaliknya jika seluruhnya pemeliharaan rutin, organisasi akan tertinggal.`,
+        example: `Firma konstruksi dengan anggaran GBP 2 juta dan 2 insinyur senior memilih menyetujui Proyek Y dan Proyek Keselamatan Z dulu, lalu menunda Proyek X (meski return-nya GBP 700.000) karena X menyita kedua insinyur selama 8 bulan.`,
+        danger: `BAHAYA JIKA DILEWATI: Tenaga ahli kunci mengalami overload dan seluruh proyek terlambat serentak.`
+      },
+      {
+        badge: `LANGKAH 04 DARI 05`,
+        title: `Tata Kelola, Stage Gates, Pemantauan & Risiko Agregat`,
+        desc: `Tata kelola portofolio menetapkan siapa yang berhak menyetujui, menunda, atau menghentikan proyek. Pemantauan memeriksa risiko agregat (misalnya terlalu bergantung pada satu vendor atau satu asumsi regulasi), realisasi manfaat, serta gerbang tahap (stage gates).`,
+        why: `Mengapa penting? Perubahan lingkup di satu proyek bisa menggerus anggaran atau tenaga ahli bersama milik portofolio secara keseluruhan.`,
+        example: `Dasbor portofolio menguji skenario: “Apa yang terjadi pada seluruh inisiatif kita jika pemasok utama telat 3 bulan atau anggaran dipotong 15%?”`,
+        danger: `BAHAYA JIKA DILEWATI: Proyek zombie yang sudah tidak bernilai terus menyedot uang dan SDM.`
+      },
+      {
+        badge: `LANGKAH 05 DARI 05`,
+        title: `Tinjauan Berkala & Penyeimbangan Ulang (Rebalancing)`,
+        desc: `Melalui tinjauan bulanan atau kuartalan, komite portofolio menilai ulang kinerja, realisasi manfaat, tekanan SDM, permintaan baru, dan perubahan arah pasar. Inisiatif yang relevan dipercepat, sedangkan yang tertinggal dijeda, diperkecil lingkupnya, atau dihentikan.`,
+        why: `Mengapa penting? Mengubah manajemen portofolio dari upacara tahunan menjadi kontrol strategis yang hidup dan adaptif.`,
+        example: `Saat anggaran dipotong 20%, Manajer Portofolio melindungi proyek kepatuhan, menunda sistem pelatihan internal, mengecilkan lingkup portal pelanggan, dan memberi syarat ketat pada proyek analitik data.`,
+        danger: `BAHAYA JIKA DILEWATI: Anggaran dipotong rata 20% sehingga semua proyek menjadi setengah matang.`
+      }
+    ];
+
+    const NOOR_PROPOSALS = {
+      cyber: { cost: 280000, arch: 1, cyber: 1, label: `Program Keamanan Siber` },
+      datagov: { cost: 170000, arch: 1, cyber: 0, label: `Proyek Tata Kelola Data` },
+      crm: { cost: 320000, arch: 1, cyber: 0, label: `Penggantian CRM`, reqData: true },
+      mobile: { cost: 240000, arch: 1, cyber: 0, label: `Upgrade Aplikasi Seluler` },
+      ai: { cost: 190000, arch: 1, cyber: 0, label: `Pilot Chatbot AI`, reqData: true }
+    };
+
+    const MATURITY_DATA = {
+      1: {
+        chip: `ALAT PALING PAS: SPREADSHEET & LAPORAN SEDERHANA`,
+        title: `1. Disiplin Portofolio Tahap Awal`,
+        desc: `Cocok ketika jumlah proyek masih sedikit, ketergantungan antar-proyek terbatas, dan kebutuhan sumber daya relatif stabil. Organisasi kecil tidak perlu langsung membeli perangkat lunak mahal selama kriteria seleksi sudah jujur dan konsisten.`,
+        side: `Pelajaran kunci: Jangan menutupi lemahnya tata kelola dengan membeli perangkat lunak mahal. Mulailah dari daftar prioritas yang transparan dan tinjauan rutin.`
+      },
+      2: {
+        chip: `ALAT PALING PAS: SOFTWARE PROYEK STANDAR + LAPORAN PORTOFOLIO`,
+        title: `2. Lingkungan Multi-Proyek yang Berkembang`,
+        desc: `Cocok ketika tim membutuhkan visibilitas jadwal dan kemajuan lintas beberapa proyek sekaligus, namun kompleksitas pertukaran investasi (trade-off) dan simulasi keuangannya belum terlalu rumit.`,
+        side: `Pelajaran kunci: Software manajemen proyek biasa fokus pada tugas dan jadwal tim. Saat konflik SDM antar-proyek mulai sering terjadi, bersiaplah naik ke tahap ketiga.`
+      },
+      3: {
+        chip: `ALAT PALING PAS: DEDICATED PPM TOOLS + ANALISIS SKENARIO`,
+        title: `3. Manajemen Portofolio Tingkat Enterprise`,
+        desc: `Diperlukan ketika puluhan inisiatif memperebutkan anggaran dan SDM yang sama. Fitur yang paling bernilai adalah matriks prioritas, analisis skenario pemotongan biaya, peta ketergantungan, resource heatmap, dan dasbor keputusan eksekutif.`,
+        side: `Peran AI dalam PPM: AI-assisted analysis membantu mendeteksi pola ketergantungan, meramal bottleneck SDM, dan meringkas sinyal risiko. Namun akuntabilitas keputusan akhir tetap di tangan manusia.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Sebuah proyek aplikasi selesai tepat waktu, sesuai anggaran, dan tanpa cacat teknis. Namun setelah diluncurkan, pasar sudah berubah sehingga fitur tersebut tidak lagi mendukung strategi perusahaan. Bagaimana penilaian dari kacamata PPM?`,
+        options: [
+          `Sukses penuh karena semua target segitiga proyek (waktu, biaya, lingkup) terpenuhi.`,
+          `Manajemen proyeknya baik, tetapi keputusan investasi portofolionya gagal karena terus mendanai pekerjaan yang salah.`,
+          `Kesalahan ada pada tim teknis karena tidak membatalkan proyek secara sepihak.`
+        ],
+        correct: 1,
+        explain: `Prinsip utama PPM adalah “doing the right work, not only delivering work right”. Tugas manajer proyek adalah eksekusi sesuai rencana, sedangkan komite portofolio bertugas menghentikan atau mengubah arah investasi ketika relevansi strategisnya hilang.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Pada gerbang intake, sebuah proyek analitik pelanggan (GBP 180.000) terlihat sangat cocok dengan strategi pertumbuhan. Namun ia membutuhkan proyek Data Quality Upgrade yang belum disetujui. Langkah PPM yang tepat adalah…`,
+        options: [
+          `Langsung menyetujui proyek analitik sekarang agar tim data science bisa langsung bekerja sambil menunggu.`,
+          `Menolak proyek analitik secara permanen karena merepotkan.`,
+          `Menunda persetujuan akhir hingga proyek prasyarat (Data Quality) dijadwalkan agar tidak terjadi false start.`
+        ],
+        correct: 2,
+        explain: `Memulai proyek sebelum dependensi intinya siap akan membuang sumber daya spesialis yang langka dan memicu kemacetan di tengah jalan.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Proyek A punya potensi keuntungan lebih tinggi dari Proyek B, tetapi Proyek A menyita seluruh developer langka yang sedang dibutuhkan Proyek B untuk memenuhi tenggat regulasi hukum yang kaku. Apa keputusan portofolio yang sehat?`,
+        options: [
+          `Setujui Proyek B lebih dulu dan jadwalkan Proyek A secara bertahap setelah kapasitas tersedia.`,
+          `Paksakan Proyek A dan B berjalan bersamaan meski developer kewalahan.`,
+          `Pilih Proyek A karena imbal hasil finansial selalu mengalahkan kepatuhan hukum.`
+        ],
+        correct: 0,
+        explain: `Optimasi portofolio mencari keputusan total terbaik bagi organisasi, bukan mengejar satu proposal dengan nilai tertinggi secara terpisah sambil mengorbankan kepatuhan dan kapasitas nyata.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Ketika anggaran perusahaan tiba-tiba dipangkas 20%, mengapa memotong anggaran setiap proyek secara merata (masing-masing -20%) merupakan praktik PPM yang buruk?`,
+        options: [
+          `Karena pemotongan merata sulit dihitung di spreadsheet.`,
+          `Karena pemotongan merata merusak proyek kritis seperti kepatuhan hukum dan membuat seluruh proyek kekurangan dana untuk tuntas.`,
+          `Karena seharusnya seluruh proyek inovasi dan kepatuhan dihentikan sekaligus.`
+        ],
+        correct: 1,
+        explain: `Rebalancing bertujuan melindungi nilai strategis terbesar: proyek kepatuhan dilindungi, proyek yang kurang mendesak ditunda, lingkup proyek fleksibel diperkecil, dan proyek bersyarat diuji lewat stage gate.`
+      }
+    ];
+
+    // Save helper
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          const badge = document.getElementById(`saved-status-badge`);
+          if (badge) badge.textContent = `PROGRES TERSIMPAN`;
+        }
+      } catch (e) {
+        // Ignore persistence errors in non-hosted preview
+      }
+    }
+
+    // Scroll helper
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    // Progress tracker calculation (4 interactive practices)
+    function updateProgressBar() {
+      let completed = 0;
+      const w = appState.scoringWeights;
+      const defaultModified = (w.fit !== 30 || w.val !== 25 || w.risk !== 15 || w.cap !== 15 || w.time !== 15);
+      if (defaultModified) completed += 1;
+      if (appState.noorChecked) completed += 1;
+      if (appState.rebalDone) completed += 1;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (answeredCount === QUIZ_QUESTIONS.length) completed += 1;
+
+      const labelEl = document.getElementById(`progress-label`);
+      const barEl = document.getElementById(`progress-bar-fill`);
+      if (labelEl) labelEl.textContent = `${completed} dari 4 aktivitas praktik selesai`;
+      if (barEl) barEl.style.width = `${(completed / 4) * 100}%`;
+    }
+
+    // 1. Lens Mode Switcher
+    function setLensMode(mode) {
+      appState.lensMode = mode;
+      const btnP = document.getElementById(`lens-btn-project`);
+      const btnF = document.getElementById(`lens-btn-portfolio`);
+      const svgP = document.getElementById(`svg-lens-project`);
+      const svgF = document.getElementById(`svg-lens-portfolio`);
+      const cap = document.getElementById(`lens-caption`);
+
+      if (mode === `project`) {
+        if (btnP) { btnP.classList.add(`is-active`); btnP.setAttribute(`aria-pressed`, `true`); }
+        if (btnF) { btnF.classList.remove(`is-active`); btnF.setAttribute(`aria-pressed`, `false`); }
+        if (svgP) svgP.style.display = `block`;
+        if (svgF) svgF.style.display = `none`;
+        if (cap) cap.innerHTML = `<strong>Lensa Manajer Proyek:</strong> Fokus memastikan satu proyek selesai sesuai lingkup, waktu, dan biaya. Namun lensa ini tidak melihat apakah proyek tersebut menghambat proyek lain yang lebih penting.`;
+      } else {
+        if (btnF) { btnF.classList.add(`is-active`); btnF.setAttribute(`aria-pressed`, `true`); }
+        if (btnP) { btnP.classList.remove(`is-active`); btnP.setAttribute(`aria-pressed`, `false`); }
+        if (svgF) svgF.style.display = `block`;
+        if (svgP) svgP.style.display = `none`;
+        if (cap) cap.innerHTML = `<strong>Lensa Manajer Portofolio:</strong> Menjembatani strategi dengan nilai nyata. Di atas neraca kapasitas yang terbatas, sebagian inisiatif didanai, sebagian dijeda karena SDM penuh, dan proyek yang tak selaras dihentikan.`;
+      }
+      persistState();
+    }
+
+    // 2. Hierarchy Selector
+    function selectHierarchy(key) {
+      const data = HIERARCHY_DATA[key];
+      if (!data) return;
+      appState.hierarchyKey = key;
+
+      const keys = [`portfolio`, `program`, `project`, `pmo`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`hier-btn-${k}`);
+        const box = document.getElementById(`hier-box-${k}`);
+        const isActive = (k === key);
+        if (btn) {
+          btn.classList.toggle(`is-active`, isActive);
+          btn.setAttribute(`aria-pressed`, isActive ? `true` : `false`);
+        }
+        if (box) {
+          box.setAttribute(`fill`, isActive ? `var(--primary-container)` : `var(--surface-container-low)`);
+          box.setAttribute(`stroke`, isActive ? `var(--outline)` : `var(--outline-variant)`);
+          box.setAttribute(`stroke-width`, isActive ? `2` : `1.5`);
+        }
+      });
+
+      const badge = document.getElementById(`hier-badge`);
+      const title = document.getElementById(`hier-title`);
+      const purpose = document.getElementById(`hier-purpose`);
+      const question = document.getElementById(`hier-question`);
+      const horizon = document.getElementById(`hier-horizon`);
+      const success = document.getElementById(`hier-success`);
+      const example = document.getElementById(`hier-example`);
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (purpose) purpose.textContent = data.purpose;
+      if (question) question.textContent = data.question;
+      if (horizon) horizon.textContent = data.horizon;
+      if (success) success.textContent = data.success;
+      if (example) example.textContent = data.example;
+
+      persistState();
+    }
+
+    // 3. Process Steps
+    function selectProcessStep(idx) {
+      if (idx < 0 || idx >= PROCESS_STEPS.length) return;
+      appState.processStep = idx;
+      const step = PROCESS_STEPS[idx];
+
+      for (let i = 0; i < PROCESS_STEPS.length; i++) {
+        const node = document.getElementById(`proc-node-${i}`);
+        if (node) {
+          const active = (i === idx);
+          node.setAttribute(`fill`, active ? `var(--primary-container)` : `var(--surface-container-low)`);
+          node.setAttribute(`stroke`, active ? `var(--outline)` : `var(--outline-variant)`);
+          node.setAttribute(`stroke-width`, active ? `2` : `1.5`);
+        }
+      }
+
+      const badge = document.getElementById(`proc-step-badge`);
+      const title = document.getElementById(`proc-step-title`);
+      const desc = document.getElementById(`proc-step-desc`);
+      const why = document.getElementById(`proc-step-why`);
+      const ex = document.getElementById(`proc-step-example`);
+      const danger = document.getElementById(`proc-step-danger`);
+
+      if (badge) badge.textContent = step.badge;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (why) why.innerHTML = `<strong>${step.why.split(`?`)[0]}?</strong>${step.why.split(`?`)[1]}`;
+      if (ex) ex.textContent = step.example;
+      if (danger) danger.textContent = step.danger;
+
+      persistState();
+    }
+    function nextProcessStep() {
+      selectProcessStep((appState.processStep + 1) % PROCESS_STEPS.length);
+    }
+    function prevProcessStep() {
+      selectProcessStep((appState.processStep - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length);
+    }
+
+    // 4. Weighted Scoring Simulator
+    function applyScoringPreset(preset) {
+      const presets = {
+        default: { fit: 30, val: 25, risk: 15, cap: 15, time: 15 },
+        compliance: { fit: 20, val: 15, risk: 20, cap: 15, time: 30 },
+        growth: { fit: 40, val: 30, risk: 10, cap: 10, time: 10 }
+      };
+      const p = presets[preset];
+      if (!p) return;
+
+      const sFit = document.getElementById(`w-fit`);
+      const sVal = document.getElementById(`w-val`);
+      const sRisk = document.getElementById(`w-risk`);
+      const sCap = document.getElementById(`w-cap`);
+      const sTime = document.getElementById(`w-time`);
+      if (sFit) sFit.value = p.fit;
+      if (sVal) sVal.value = p.val;
+      if (sRisk) sRisk.value = p.risk;
+      if (sCap) sCap.value = p.cap;
+      if (sTime) sTime.value = p.time;
+
+      updateScoringModel();
+    }
+
+    function updateScoringModel() {
+      const sFit = document.getElementById(`w-fit`);
+      const sVal = document.getElementById(`w-val`);
+      const sRisk = document.getElementById(`w-risk`);
+      const sCap = document.getElementById(`w-cap`);
+      const sTime = document.getElementById(`w-time`);
+      if (!sFit || !sVal || !sRisk || !sCap || !sTime) return;
+
+      const rawFit = Number(sFit.value);
+      const rawVal = Number(sVal.value);
+      const rawRisk = Number(sRisk.value);
+      const rawCap = Number(sCap.value);
+      const rawTime = Number(sTime.value);
+      appState.scoringWeights = { fit: rawFit, val: rawVal, risk: rawRisk, cap: rawCap, time: rawTime };
+
+      const sum = rawFit + rawVal + rawRisk + rawCap + rawTime;
+      const wf = rawFit / sum;
+      const wv = rawVal / sum;
+      const wr = rawRisk / sum;
+      const wc = rawCap / sum;
+      const wt = rawTime / sum;
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt(`w-fit-val`, `${Math.round(wf * 100)}%`);
+      setTxt(`w-val-val`, `${Math.round(wv * 100)}%`);
+      setTxt(`w-risk-val`, `${Math.round(wr * 100)}%`);
+      setTxt(`w-cap-val`, `${Math.round(wc * 100)}%`);
+      setTxt(`w-time-val`, `${Math.round(wt * 100)}%`);
+
+      // Source table scores:
+      // A (Customer Portal): 5, 4, 3, 2, 4
+      // B (Compliance Reporting): 4, 3, 4, 4, 5
+      // C (Internal Scheduling): 3, 4, 2, 3, 3
+      const scoreA = 5 * wf + 4 * wv + 3 * wr + 2 * wc + 4 * wt;
+      const scoreB = 4 * wf + 3 * wv + 4 * wr + 4 * wc + 5 * wt;
+      const scoreC = 3 * wf + 4 * wv + 2 * wr + 3 * wc + 3 * wt;
+
+      setTxt(`score-a-val`, `${scoreA.toFixed(2)} / 5.00`);
+      setTxt(`score-b-val`, `${scoreB.toFixed(2)} / 5.00`);
+      setTxt(`score-c-val`, `${scoreC.toFixed(2)} / 5.00`);
+
+      const barA = document.getElementById(`score-a-bar`);
+      const barB = document.getElementById(`score-b-bar`);
+      const barC = document.getElementById(`score-c-bar`);
+      if (barA) barA.style.width = `${(scoreA / 5) * 100}%`;
+      if (barB) barB.style.width = `${(scoreB / 5) * 100}%`;
+      if (barC) barC.style.width = `${(scoreC / 5) * 100}%`;
+
+      const insight = document.getElementById(`scoring-insight-text`);
+      if (insight) {
+        if (scoreA > scoreB) {
+          insight.innerHTML = `Skor <strong>Proyek A (${scoreA.toFixed(2)})</strong> kini melampaui <strong>Proyek B (${scoreB.toFixed(2)})</strong> karena Anda memberi bobot besar pada strategi/nilai. Namun hati-hati: jika developer untuk Proyek A juga dibutuhkan Proyek B yang tenggat regulasinya tetap, manajer portofolio tetap harus mendahulukan Proyek B dan menjadwalkan Proyek A di fase berikutnya!`;
+        } else {
+          insight.innerHTML = `Dengan komposisi bobot ini, <strong>Proyek B (${scoreB.toFixed(2)})</strong> unggul di atas <strong>Proyek A (${scoreA.toFixed(2)})</strong>. Proyek B meminimalkan risiko hukum dan memakai tim spesialis lebih ringkas sehingga portofolio tidak macet.`;
+        }
+      }
+
+      updateProgressBar();
+      persistState();
+    }
+
+    // 5A. Noor Digital Services Interactive Case
+    function toggleNoorProposal(id) {
+      const idx = appState.noorSelected.indexOf(id);
+      if (idx === -1) {
+        appState.noorSelected.push(id);
+      } else {
+        appState.noorSelected.splice(idx, 1);
+      }
+      renderNoorState();
+      persistState();
+    }
+
+    function clearNoorSelection() {
+      appState.noorSelected = [];
+      appState.noorChecked = false;
+      const verdict = document.getElementById(`noor-teacher-verdict`);
+      if (verdict) verdict.style.display = `none`;
+      renderNoorState();
+      updateProgressBar();
+      persistState();
+    }
+
+    function renderNoorState() {
+      let totalCost = 0;
+      let totalArch = 0;
+      let totalCyber = 0;
+
+      Object.keys(NOOR_PROPOSALS).forEach(function (key) {
+        const selected = appState.noorSelected.indexOf(key) !== -1;
+        const el = document.getElementById(`noor-item-${key}`);
+        if (el) el.setAttribute(`aria-pressed`, selected ? `true` : `false`);
+        if (selected) {
+          totalCost += NOOR_PROPOSALS[key].cost;
+          totalArch += NOOR_PROPOSALS[key].arch;
+          totalCyber += NOOR_PROPOSALS[key].cyber;
+        }
+      });
+
+      const budgetTxt = document.getElementById(`noor-budget-txt`);
+      const budgetBar = document.getElementById(`noor-budget-bar`);
+      const archTxt = document.getElementById(`noor-arch-txt`);
+      const archBar = document.getElementById(`noor-arch-bar`);
+      const cyberTxt = document.getElementById(`noor-cyber-txt`);
+      const cyberBar = document.getElementById(`noor-cyber-bar`);
+      const depAlert = document.getElementById(`noor-dependency-alert`);
+
+      if (budgetTxt) budgetTxt.textContent = `GBP ${totalCost.toLocaleString(`id-ID`)} / 900.000`;
+      if (budgetBar) {
+        budgetBar.style.width = `${Math.min((totalCost / 900000) * 100, 100)}%`;
+        budgetBar.className = `meter-fill ${totalCost > 900000 ? `meter-fill--over` : `meter-fill--ok`}`;
+      }
+
+      if (archTxt) archTxt.textContent = `${totalArch} / 3 orang`;
+      if (archBar) {
+        archBar.style.width = `${Math.min((totalArch / 3) * 100, 100)}%`;
+        archBar.className = `meter-fill ${totalArch > 3 ? `meter-fill--over` : `meter-fill--ok`}`;
+      }
+
+      if (cyberTxt) cyberTxt.textContent = `${totalCyber} / 1 orang`;
+      if (cyberBar) {
+        cyberBar.style.width = `${Math.min((totalCyber / 1) * 100, 100)}%`;
+        cyberBar.className = `meter-fill ${totalCyber > 1 ? `meter-fill--over` : `meter-fill--ok`}`;
+      }
+
+      const hasDataGov = appState.noorSelected.indexOf(`datagov`) !== -1;
+      const hasCrm = appState.noorSelected.indexOf(`crm`) !== -1;
+      const hasAi = appState.noorSelected.indexOf(`ai`) !== -1;
+
+      if (depAlert) {
+        const issues = [];
+        if (totalCost > 900000) issues.push(`Anggaran melebihi batas GBP 900.000.`);
+        if (totalArch > 3) issues.push(`Jumlah Arsitek Senior kurang (butuh ${totalArch}, tersedia 3).`);
+        if ((hasCrm || hasAi) && !hasDataGov) {
+          issues.push(`Ketergantungan dilanggar: CRM atau Chatbot AI dipilih tanpa Proyek Tata Kelola Data (Data Governance).`);
+        }
+
+        if (appState.noorSelected.length === 0) {
+          depAlert.innerHTML = `Pilih proposal di sebelah kiri untuk melihat dampaknya terhadap kapasitas dan ketergantungan.`;
+        } else if (issues.length > 0) {
+          depAlert.innerHTML = `<span class="tag-chip tag-chip--err">PERINGATAN KAPASITAS / KETERGANTUNGAN</span><div style="margin-top: var(--space-xs); color: var(--error); font-weight: 600;">${issues.join(` `)}</div>`;
+        } else {
+          depAlert.innerHTML = `<span class="tag-chip tag-chip--ok">KAPASITAS &amp; KETERGANTUNGAN AMAN</span><div style="margin-top: var(--space-xs);">Kombinasi pilihan Anda layak secara anggaran, jumlah arsitek, dan urutan data.</div>`;
+        }
+      }
+    }
+
+    function checkNoorSolution() {
+      appState.noorChecked = true;
+      const verdict = document.getElementById(`noor-teacher-verdict`);
+      const statusTag = document.getElementById(`noor-status-tag`);
+      const sel = appState.noorSelected;
+
+      const hasCyber = sel.indexOf(`cyber`) !== -1;
+      const hasDataGov = sel.indexOf(`datagov`) !== -1;
+      const hasAi = sel.indexOf(`ai`) !== -1;
+      const hasCrm = sel.indexOf(`crm`) !== -1;
+      const hasMobile = sel.indexOf(`mobile`) !== -1;
+
+      let totalCost = 0;
+      let totalArch = 0;
+      sel.forEach(function (k) {
+        totalCost += NOOR_PROPOSALS[k].cost;
+        totalArch += NOOR_PROPOSALS[k].arch;
+      });
+
+      const valid = totalCost <= 900000 && totalArch <= 3 && !((hasCrm || hasAi) && !hasDataGov);
+
+      if (verdict) {
+        verdict.style.display = `block`;
+        if (valid && hasCyber && hasDataGov && !hasAi && (hasCrm || hasMobile)) {
+          verdict.innerHTML = `<div class="teacher-note__label"><span>Keputusan Portofolio Tepat!</span></div>
+            <p style="margin-bottom:0;">Persis seperti rekomendasi buku kasus Noor Digital Services: <strong>Keamanan Siber</strong> didahulukan (menekan risiko &amp; regulasi), <strong>Tata Kelola Data</strong> disetujui karena membuka jalan bagi CRM dan AI, sedangkan <strong>Chatbot AI ditunda</strong> karena data belum bersih dan urgensinya lebih rendah. Anda menjaga 3 arsitek tetap fokus tanpa overload (total anggaran ${hasCrm ? `GBP 770.000` : `GBP 690.000`}).</p>`;
+        } else {
+          verdict.innerHTML = `<div class="teacher-note__label"><span>Catatan Pengajar atas Pilihan Anda</span></div>
+            <p style="margin-bottom:0;">Pada kasus Noor Digital Services, urutan paling bijak adalah mendanai <strong>Program Keamanan Siber (GBP 280k)</strong> + <strong>Tata Kelola Data (GBP 170k)</strong> + satu inisiatif siap-eksekusi seperti <strong>CRM (GBP 320k)</strong> atau <strong>Mobile App (GBP 240k)</strong> (total 3 arsitek, 1 cyber lead, di bawah GBP 900k), sambil <strong>menunda Pilot Chatbot AI</strong> hingga kualitas data siap.</p>`;
+        }
+      }
+      if (statusTag) statusTag.textContent = `SUDAH DIEVALUASI`;
+
+      updateProgressBar();
+      persistState();
+    }
+
+    // 5B. Rebalancing -20% Budget Cut Simulator
+    function updateRebalancing() {
+      const compEl = document.getElementById(`rebal-comp`);
+      const trainEl = document.getElementById(`rebal-train`);
+      const portalEl = document.getElementById(`rebal-portal`);
+      const dataEl = document.getElementById(`rebal-data`);
+      if (!compEl || !trainEl || !portalEl || !dataEl) return;
+
+      appState.rebalChoices = {
+        comp: compEl.value,
+        train: trainEl.value,
+        portal: portalEl.value,
+        data: dataEl.value
+      };
+      appState.rebalDone = true;
+
+      let saved = 0;
+      if (compEl.value === `reduce`) saved += 100000;
+      if (compEl.value === `pause`) saved += 250000;
+
+      if (trainEl.value === `reduce`) saved += 60000;
+      if (trainEl.value === `pause`) saved += 150000;
+
+      if (portalEl.value === `reduce`) saved += 105000;
+      if (portalEl.value === `pause`) saved += 300000;
+
+      if (dataEl.value === `pause`) saved += 300000;
+
+      const pct = Math.round((saved / 1000000) * 100);
+      const savedTxt = document.getElementById(`rebal-saved-txt`);
+      const savedBar = document.getElementById(`rebal-saved-bar`);
+      const fb = document.getElementById(`rebal-feedback`);
+      const tag = document.getElementById(`rebal-status-tag`);
+
+      if (savedTxt) savedTxt.textContent = `GBP ${saved.toLocaleString(`id-ID`)} (${pct}%)`;
+      if (savedBar) {
+        savedBar.style.width = `${Math.min(pct * 2.5, 100)}%`;
+        savedBar.className = `meter-fill ${saved >= 200000 ? `meter-fill--ok` : `meter-fill--warn`}`;
+      }
+
+      if (fb) {
+        if (saved < 200000) {
+          fb.innerHTML = `<span class="tag-chip tag-chip--err">BELUM CUKUP (-20% BELUM TERCAPAI)</span><p style="margin-top: var(--space-xs); margin-bottom:0;">Penghematan baru ${pct}%. Anda masih perlu memangkas minimal GBP ${(200000 - saved).toLocaleString(`id-ID`)} lagi.</p>`;
+        } else if (compEl.value !== `keep`) {
+          fb.innerHTML = `<span class="tag-chip tag-chip--err">RISIKO KEPATUHAN TINGGI</span><p style="margin-top: var(--space-xs); margin-bottom:0;">Target hemat ${pct}% tercapai, tetapi mengorbankan atau menunda proyek kepatuhan hukum membuka risiko denda serius bagi organisasi.</p>`;
+        } else if (compEl.value === `keep` && trainEl.value === `pause` && portalEl.value === `reduce` && dataEl.value === `gate`) {
+          fb.innerHTML = `<span class="tag-chip tag-chip--ok">STRATEGI REBALANCING OPTIMAL (${pct}%)</span><p style="margin-top: var(--space-xs); margin-bottom:0;">Tepat sekali! Anda melindungi kepatuhan wajib, menunda pelatihan internal, memperkecil lingkup portal, dan mengawal analitik data lewat stage gate Fase 1 — menyelamatkan GBP 255.000 tanpa memotong rata semua proyek.</p>`;
+        } else {
+          fb.innerHTML = `<span class="tag-chip tag-chip--ok">TARGET HEMAT TERCAPAI (${pct}%)</span><p style="margin-top: var(--space-xs); margin-bottom:0;">Anggaran berhasil dipangkas ≥ 20% sambil tetap menjaga kepatuhan hukum. Bandingkan juga dengan strategi optimal guru melalui tombol di bawah.</p>`;
+        }
+      }
+      if (tag && saved >= 200000) tag.textContent = `HEMAT ${pct}% TERCAPAI`;
+
+      updateProgressBar();
+      persistState();
+    }
+
+    function applyRecommendedRebalance() {
+      const compEl = document.getElementById(`rebal-comp`);
+      const trainEl = document.getElementById(`rebal-train`);
+      const portalEl = document.getElementById(`rebal-portal`);
+      const dataEl = document.getElementById(`rebal-data`);
+      if (compEl) compEl.value = `keep`;
+      if (trainEl) trainEl.value = `pause`;
+      if (portalEl) portalEl.value = `reduce`;
+      if (dataEl) dataEl.value = `gate`;
+      updateRebalancing();
+    }
+
+    // 6. Maturity Selector
+    function selectMaturity(tier) {
+      const d = MATURITY_DATA[tier];
+      if (!d) return;
+      appState.maturityTier = tier;
+
+      [1, 2, 3].forEach(function (t) {
+        const b = document.getElementById(`mat-btn-${t}`);
+        if (b) {
+          b.classList.toggle(`is-active`, t === tier);
+          b.setAttribute(`aria-pressed`, t === tier ? `true` : `false`);
+        }
+      });
+
+      const chip = document.getElementById(`mat-chip`);
+      const title = document.getElementById(`mat-title`);
+      const desc = document.getElementById(`mat-desc`);
+      const side = document.getElementById(`mat-side`);
+      if (chip) chip.textContent = d.chip;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+      if (side) side.textContent = d.side;
+
+      persistState();
+    }
+
+    // 7. Quiz Renderer & Handler
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+
+      QUIZ_QUESTIONS.forEach(function (q, qIndex) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = (typeof chosen === `number`);
+        const isRight = hasAnswered && chosen === q.correct;
+        if (isRight) correctCount += 1;
+
+        html += `<div class="quiz-card">`;
+        html += `<div style="font-weight: 600; font-size: 1.0625rem;">${q.prompt}</div>`;
+        html += `<div class="quiz-options">`;
+
+        q.options.forEach(function (opt, oIndex) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIndex === q.correct) cls += ` is-correct`;
+            else if (oIndex === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIndex})">`;
+          html += `<span class="index-num" style="margin-top:2px;">${String.fromCharCode(65 + oIndex)}.</span>`;
+          html += `<span>${opt}</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+        if (hasAnswered) {
+          const fbClass = isRight ? `quiz-feedback is-visible quiz-feedback--ok` : `quiz-feedback is-visible quiz-feedback--err`;
+          const fbPrefix = isRight ? `Benar — ` : `Kurang tepat — `;
+          html += `<div class="${fbClass}"><strong>${fbPrefix}</strong>${q.explain}</div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `SKOR: ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      updateProgressBar();
+      persistState();
+    }
+
+    // Two-step inline reset (no confirm())
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span>Klik sekali lagi untuk konfirmasi</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Ulangi Progres</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Ulangi Progres</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState.lensMode = `project`;
+      appState.hierarchyKey = `portfolio`;
+      appState.processStep = 0;
+      appState.scoringWeights = { fit: 30, val: 25, risk: 15, cap: 15, time: 15 };
+      appState.noorSelected = [];
+      appState.noorChecked = false;
+      appState.rebalChoices = { comp: `keep`, train: `keep`, portal: `keep`, data: `keep` };
+      appState.rebalDone = false;
+      appState.maturityTier = 1;
+      appState.quizAnswers = {};
+
+      restoreAllViews();
+      persistState();
+    }
+
+    function restoreAllViews() {
+      setLensMode(appState.lensMode);
+      selectHierarchy(appState.hierarchyKey);
+      selectProcessStep(appState.processStep);
+
+      const sFit = document.getElementById(`w-fit`);
+      const sVal = document.getElementById(`w-val`);
+      const sRisk = document.getElementById(`w-risk`);
+      const sCap = document.getElementById(`w-cap`);
+      const sTime = document.getElementById(`w-time`);
+      if (sFit) sFit.value = appState.scoringWeights.fit;
+      if (sVal) sVal.value = appState.scoringWeights.val;
+      if (sRisk) sRisk.value = appState.scoringWeights.risk;
+      if (sCap) sCap.value = appState.scoringWeights.cap;
+      if (sTime) sTime.value = appState.scoringWeights.time;
+      updateScoringModel();
+
+      renderNoorState();
+      if (appState.noorChecked) checkNoorSolution();
+      else {
+        const verdict = document.getElementById(`noor-teacher-verdict`);
+        if (verdict) verdict.style.display = `none`;
+        const nTag = document.getElementById(`noor-status-tag`);
+        if (nTag) nTag.textContent = `PILIH KOMBINASI TERBAIK`;
+      }
+
+      const compEl = document.getElementById(`rebal-comp`);
+      const trainEl = document.getElementById(`rebal-train`);
+      const portalEl = document.getElementById(`rebal-portal`);
+      const dataEl = document.getElementById(`rebal-data`);
+      if (compEl) compEl.value = appState.rebalChoices.comp;
+      if (trainEl) trainEl.value = appState.rebalChoices.train;
+      if (portalEl) portalEl.value = appState.rebalChoices.portal;
+      if (dataEl) dataEl.value = appState.rebalChoices.data;
+      if (appState.rebalDone) updateRebalancing();
+
+      selectMaturity(appState.maturityTier);
+      renderQuiz();
+      updateProgressBar();
+    }
+
+    // Initialization with IntersectionObserver + notebookAppApi
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      // Restore saved state if available
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.lensMode) appState.lensMode = saved.lensMode;
+            if (saved.hierarchyKey) appState.hierarchyKey = saved.hierarchyKey;
+            if (typeof saved.processStep === `number`) appState.processStep = saved.processStep;
+            if (saved.scoringWeights) appState.scoringWeights = saved.scoringWeights;
+            if (Array.isArray(saved.noorSelected)) appState.noorSelected = saved.noorSelected;
+            if (typeof saved.noorChecked === `boolean`) appState.noorChecked = saved.noorChecked;
+            if (saved.rebalChoices) appState.rebalChoices = saved.rebalChoices;
+            if (typeof saved.rebalDone === `boolean`) appState.rebalDone = saved.rebalDone;
+            if (typeof saved.maturityTier === `number`) appState.maturityTier = saved.maturityTier;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      restoreAllViews();
+
+      // Scroll reveal
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (`IntersectionObserver` in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove(`is-pending`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        sections.forEach(function (sec, idx) {
+          if (idx > 0) sec.classList.add(`is-pending`);
+          obs.observe(sec);
+        });
+      }
+
+      // Keyboard support for SVG nodes
+      document.querySelectorAll(`.svg-node`).forEach(function (node) {
+        node.addEventListener(`keydown`, function (ev) {
+          if (ev.key === `Enter` || ev.key === ` `) {
+            ev.preventDefault();
+            node.click();
+          }
+        });
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

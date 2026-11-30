@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="bauhaus">
+<title>Agile vs Waterfall vs Hybrid — Panduan Interaktif Manajemen Proyek</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Bauhaus style tokens */
+  --background: #f5f0e8;
+  --surface-container-low: #f2ede5;
+  --surface-container: #eee9e0;
+  --surface-container-high: #e8e3da;
+
+  --on-surface: #1a1a1a;
+  --on-surface-variant: #4a4a4a;
+
+  --outline: #1a1a1a;
+  --outline-variant: #d0cbc3;
+
+  --primary: #1a1a1a;
+  --on-primary: #ffffff;
+  --primary-container: #ffcc00;
+  --on-primary-container: #1a1a1a;
+  --secondary: #e63b2e;
+  --tertiary: #0055ff;
+  --error: #cc0000;
+  --on-error: #ffffff;
+
+  --data-1: #e63b2e;
+  --data-2: #0055ff;
+  --data-3: #1a1a1a;
+  --data-4: #9a7300;
+  --data-context: #b5afa5;
+
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Space Grotesk', sans-serif;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --border-thick: 3px solid var(--outline);
+  --border-medium: 2px solid var(--outline);
+  --offset-shadow: 5px 5px 0 var(--outline);
+  --offset-shadow-sm: 3px 3px 0 var(--outline);
+  --rule-heavy: 6px solid var(--outline);
+
+  /* 2. Shared foundation tokens */
+  --positive: #166534;
+  --on-positive: #ffffff;
+  --positive-surface: #e4efe8;
+  --warning: #9a7300;
+  --focus: #0055ff;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+  --headline-size: clamp(1.85rem, 1.25rem + 2.2vw, 2.75rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+  max-width: 18ch;
+}
+
+.title mark {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding-inline: var(--space-xs);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.section-heading {
+  font-size: var(--headline-size);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+  max-width: 26ch;
+}
+
+.subhead {
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.prose + .prose {
+  margin-top: var(--space-md);
+}
+
+.caption {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.label-text {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Top Primer Bar */
+.primer-header {
+  border-top: var(--rule-heavy);
+  border-bottom: var(--border-thick);
+  padding-block: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.primer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.nav-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.nav-jump:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  transform: translate(-1px, -1px);
+}
+
+/* Hero Section */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  padding-top: var(--space-lg);
+}
+
+.teacher-note {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container);
+  padding: var(--space-lg);
+}
+
+.teacher-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-md);
+}
+
+.trio-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.block {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+
+.block--yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.block--blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.block--blue h3,
+.block--blue p,
+.block--blue .caption,
+.block--blue .label-text {
+  color: var(--on-primary);
+}
+
+.block--ink {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.block--ink h3,
+.block--ink p,
+.block--ink .caption,
+.block--ink .label-text {
+  color: var(--on-primary);
+}
+
+.accent-stripe {
+  height: 10px;
+  width: 100%;
+  margin-bottom: var(--space-md);
+  border: var(--border-medium);
+}
+.accent-stripe--blue { background: var(--tertiary); }
+.accent-stripe--yellow { background: var(--primary-container); }
+.accent-stripe--red { background: var(--secondary); }
+.accent-stripe--ink { background: var(--primary); }
+
+/* Section Openings (One-Accent Rule) */
+.section-open {
+  --accent: var(--tertiary);
+  border-top: var(--space-sm) solid var(--accent);
+  padding-top: var(--space-lg);
+}
+
+.section-open--blue { --accent: var(--tertiary); }
+.section-open--red { --accent: var(--secondary); }
+.section-open--yellow { --accent: var(--primary-container); }
+.section-open--ink { --accent: var(--primary); }
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.kicker--yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: var(--border-medium);
+}
+
+.kicker--blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--offset-shadow);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn--primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.btn--active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.btn--blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Interactive Workflow Simulator (Section 1) */
+.sim-container {
+  container-type: inline-size;
+  margin-top: var(--space-lg);
+}
+
+.sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+  margin-top: var(--space-lg);
+}
+
+@container (max-width: 780px) {
+  .sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.svg-stage {
+  background: var(--background);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  min-height: 290px;
+  display: block;
+}
+
+.step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-medium);
+}
+
+.step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.step-dot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.step-dot-btn[aria-current="step"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: var(--offset-shadow-sm);
+}
+
+.step-dot-btn:hover:not([aria-current="step"]) {
+  background: var(--surface-container-high);
+}
+
+.sim-narration {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Case Studies (Section 2) */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.case-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.case-steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-sm);
+  border: var(--border-medium);
+  background: var(--background);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.case-steps li.is-highlighted {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.case-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-align: center;
+  padding: 0.15rem 0;
+}
+
+/* Comparison Table & Chart (Section 3) */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  margin-top: var(--space-lg);
+}
+
+table.bauhaus-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 680px;
+}
+
+.bauhaus-table thead th {
+  background: var(--surface-container-high);
+  border-bottom: var(--border-thick);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface);
+}
+
+.bauhaus-table tbody td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.bauhaus-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bauhaus-table tbody tr.row-hidden {
+  display: none;
+}
+
+.dim-cell {
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+/* Trade-off Chart */
+.chart-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  align-items: start;
+}
+
+.chart-frame {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+
+.chart-header {
+  border-bottom: var(--border-thick);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+#spectrum-chart-wrap {
+  min-height: 290px;
+}
+
+#spectrum-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pros-cons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.tag-badge {
+  display: inline-block;
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  padding: 0.125rem var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tag-badge--yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.tag-badge--blue {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.tag-badge--ink {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* 5-Step Hybrid Guide (Section 4) */
+.hybrid-progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border: var(--border-thick);
+  background: var(--surface-container);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.progress-track {
+  flex: 1 1 220px;
+  height: 18px;
+  border: var(--border-medium);
+  background: var(--background);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary-container);
+  border-right: var(--border-medium);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.hybrid-steps-list {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.hybrid-step-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.step-big-num {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  border: var(--border-thick);
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-group {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: var(--border-medium);
+  background: var(--background);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.check-item:hover {
+  background: var(--surface-container-high);
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--tertiary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-item.is-checked {
+  background: var(--positive-surface);
+}
+
+/* Decision Lab (Section 5) */
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  align-items: start;
+}
+
+.slider-field {
+  display: grid;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.slider-field:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.slider-label-row label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.slider-val-badge {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0.1rem 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-anchors {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--tertiary);
+  cursor: pointer;
+}
+
+.score-bars {
+  display: grid;
+  gap: var(--space-md);
+  margin-block: var(--space-lg);
+}
+
+.score-row {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.score-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-track {
+  height: 22px;
+  border: var(--border-medium);
+  background: var(--background);
+}
+
+.score-fill {
+  height: 100%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.score-fill--wf { background: var(--data-2); }
+.score-fill--ag { background: var(--data-4); }
+.score-fill--hy { background: var(--data-3); }
+
+/* Quiz & FAQ (Section 6) */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.quiz-opt {
+  text-align: left;
+  justify-content: flex-start;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.quiz-opt.is-correct {
+  background: var(--positive);
+  color: var(--on-positive);
+}
+
+.quiz-opt.is-wrong {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: var(--border-medium);
+  background: var(--surface-container);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.quiz-feedback--ok {
+  background: var(--positive-surface);
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+details.faq-item {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+
+details.faq-item summary {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 44px;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item[open] summary {
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-medium);
+  margin-bottom: var(--space-md);
+}
+
+/* Heavy Divider & Footer */
+.divider {
+  border: 0;
+  border-top: var(--rule-heavy);
+  margin-block: var(--space-md);
+}
+
+.site-footer {
+  border-top: var(--rule-heavy);
+  padding-block: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .chart-split,
+  .lab-grid,
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .hybrid-step-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-big-num {
+    width: fit-content;
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- TOP INDEX BAR -->
+  <header class="primer-header">
+    <div>
+      <span class="kicker kicker--yellow">MODUL MANAJEMEN PROYEK</span>
+      <span class="label-text" style="margin-left: var(--space-sm);">PANDUAN LANGKAH DEMI LANGKAH</span>
+    </div>
+    <nav class="primer-nav" aria-label="Navigasi bagian pembelajaran">
+      <a class="nav-jump" href="#bab-1">01 Alur Kerja</a>
+      <a class="nav-jump" href="#bab-2">02 Studi Kasus</a>
+      <a class="nav-jump" href="#bab-3">03 Perbandingan</a>
+      <a class="nav-jump" href="#bab-4">04 Rancang Hybrid</a>
+      <a class="nav-jump" href="#bab-5">05 Lab Keputusan</a>
+      <a class="nav-jump" href="#bab-6">06 Uji Pemahaman</a>
+    </nav>
+  </header>
+
+  <!-- HERO OPENING -->
+  <section aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="hero-title" class="title">
+          Memilih Jalur Proyek: <mark>Agile, Waterfall, atau Hybrid?</mark>
+        </h1>
+        <p class="prose subhead" style="margin-top: var(--space-lg); font-family: var(--font-body); font-weight: 500;">
+          Mengapa memaksakan satu cara kerja untuk semua proyek sering berujung pada pembengkakan biaya atau hasil yang meleset dari kebutuhan pengguna?
+        </p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          Dalam manajemen proyek profesional, tidak ada satu pendekatan yang unggul secara mutlak untuk segala situasi. Pilihan antara <strong>Waterfall</strong>, <strong>Agile</strong>, dan <strong>Hybrid</strong> ditentukan oleh seberapa stabil kebutuhannya, seberapa ketat tata kelolanya, seberapa sering pemangku kepentingan memberi masukan, dan seberapa besar perubahan yang harus diserap tim.
+        </p>
+      </div>
+
+      <aside class="teacher-note" aria-label="Catatan Pengantar Pengajar">
+        <span class="teacher-badge">
+          <i data-lucide="graduation-cap" aria-hidden="true" width="16" height="16"></i>
+          CATATAN PENGAJAR
+        </span>
+        <p class="prose">
+          <strong>Bayangkan Anda seorang arsitek sekaligus manajer tim.</strong> Anda tidak membangun jembatan layang dengan cara yang sama seperti membuat aplikasi mobile rintisan.
+        </p>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Di halaman ini, kita akan belajar secara bertahap: memahami mekanisme di balik layar lewat diagram interaktif, membedah 3 studi kasus nyata, membandingkan 8 dimensi penting, merancang model Hybrid dalam 5 langkah, lalu menguji proyek Anda sendiri.
+        </p>
+      </aside>
+    </div>
+
+    <!-- 3 Key Concept Cards -->
+    <div class="trio-overview">
+      <article class="block reveal">
+        <div class="accent-stripe accent-stripe--blue" aria-hidden="true"></div>
+        <span class="tag-badge tag-badge--blue">01 WATERFALL</span>
+        <h2 class="subhead" style="margin-top: var(--space-sm);">Prediktif &amp; Berurutan</h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Pekerjaan bergerak melewati fase-fase terencana. Kebutuhan dan hasil utama dirumuskan sejelas mungkin di awal sebelum eksekusi dimulai.
+        </p>
+      </article>
+
+      <article class="block reveal">
+        <div class="accent-stripe accent-stripe--yellow" aria-hidden="true"></div>
+        <span class="tag-badge tag-badge--yellow">02 AGILE</span>
+        <h2 class="subhead" style="margin-top: var(--space-sm);">Adaptif &amp; Iteratif</h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Solusi dibangun bertahap dalam putaran singkat, dengan umpan balik rutin dari pemangku kepentingan dan keleluasaan menyusun ulang prioritas.
+        </p>
+      </article>
+
+      <article class="block reveal">
+        <div class="accent-stripe accent-stripe--ink" aria-hidden="true"></div>
+        <span class="tag-badge tag-badge--ink">03 HYBRID</span>
+        <h2 class="subhead" style="margin-top: var(--space-sm);">Kombinasi Terarah</h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Bagian proyek yang berbeda dikelola dengan tingkat struktur prediktif dan kelincahan adaptif yang berbeda sesuai tingkat ketidakpastiannya.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAB 1: WORKFLOW SIMULATOR -->
+  <section id="bab-1" class="section-open section-open--blue" aria-labelledby="bab1-title">
+    <span class="kicker kicker--blue">BAB 01 • MEKANISME ALUR KERJA</span>
+    <h2 id="bab1-title" class="section-heading">Bagaimana Pekerjaan Mengalir dari Rencana Menuju Hasil?</h2>
+    <p class="prose">
+      Sebelum membandingkan tabel atau istilah teknis, mari kita lihat <strong>anatomi gerak</strong> ketiga pendekatan ini. Pendekatan <em>prediktif</em> (Waterfall) mengunci rencana di muka, pendekatan <em>adaptif</em> (Agile) menyempurnakan rencana sambil berjalan, sedangkan <em>Hybrid</em> membagi jalur sesuai sifat pekerjaannya.
+    </p>
+
+    <div class="sim-container block" style="margin-top: var(--space-lg);">
+      <div class="btn-row" role="group" aria-label="Pilih metodologi untuk disimulasikan">
+        <button type="button" id="mode-btn-waterfall" class="btn btn--active" onclick="setSimMode('waterfall')">
+          <i data-lucide="arrow-down-right" aria-hidden="true" width="16" height="16"></i>
+          01. Waterfall (Berurutan)
+        </button>
+        <button type="button" id="mode-btn-agile" class="btn" onclick="setSimMode('agile')">
+          <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+          02. Agile (Iteratif)
+        </button>
+        <button type="button" id="mode-btn-hybrid" class="btn" onclick="setSimMode('hybrid')">
+          <i data-lucide="git-merge" aria-hidden="true" width="16" height="16"></i>
+          03. Hybrid (Jalur Ganda)
+        </button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- SVG Stage -->
+        <div class="svg-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span id="sim-diagram-label" class="label-text">DIAGRAM ALUR: WATERFALL</span>
+            <span id="sim-step-counter" class="metric-chip">LANGKAH 1 / 5</span>
+          </div>
+
+          <div id="sim-svg-host" aria-live="polite"></div>
+
+          <div class="step-controls">
+            <div class="step-pills" id="sim-step-pills" role="group" aria-label="Pilih langkah diagram"></div>
+            <div class="btn-row">
+              <button type="button" id="btn-prev-step" class="btn" onclick="stepSim(-1)">
+                <i data-lucide="chevron-left" aria-hidden="true" width="16" height="16"></i>
+                Mundur
+              </button>
+              <button type="button" id="btn-next-step" class="btn btn--primary" onclick="stepSim(1)">
+                Lanjut
+                <i data-lucide="chevron-right" aria-hidden="true" width="16" height="16"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Teacher Narration -->
+        <div class="sim-narration" aria-live="polite">
+          <div>
+            <span id="sim-phase-kicker" class="tag-badge tag-badge--yellow">FASE AKTIF</span>
+            <h3 id="sim-step-title" class="subhead" style="margin-top: var(--space-sm);">1. Penetapan Kebutuhan</h3>
+            <p id="sim-step-desc" class="prose" style="margin-top: var(--space-sm);"></p>
+          </div>
+          <div style="border-top: var(--border-medium); padding-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <div>
+              <span class="label-text" style="display: block; color: var(--on-surface-variant);">SIAPA YANG PALING BERPERAN</span>
+              <strong id="sim-step-role" style="font-size: 0.96rem;"></strong>
+            </div>
+            <div>
+              <span class="label-text" style="display: block; color: var(--on-surface-variant);">PELAJARAN PENTING</span>
+              <span id="sim-step-lesson" style="font-size: 0.96rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 2: REAL CASE STUDIES -->
+  <section id="bab-2" class="section-open section-open--red" aria-labelledby="bab2-title">
+    <span class="kicker">BAB 02 • STUDI KASUS NYATA</span>
+    <h2 id="bab2-title" class="section-heading">Mengapa Tiga Proyek Membutuhkan Tiga Cara Kerja Berbeda</h2>
+    <p class="prose">
+      Agar tidak terasa abstrak, mari kita masuk ke tiga proyek nyata dari sumber pembelajaran. Klik tombol <strong>"Telusuri Urutan"</strong> pada tiap kartu untuk menyorot alur keputusannya langkah demi langkah.
+    </p>
+
+    <div class="case-grid">
+      <!-- Case 1: Waterfall -->
+      <article class="block case-card reveal">
+        <div>
+          <div class="accent-stripe accent-stripe--blue" aria-hidden="true"></div>
+          <span class="tag-badge tag-badge--blue">KASUS WATERFALL</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">NorthBridge Construction</h3>
+          <p class="caption" style="margin-top: var(--space-xs);">
+            Proyek pembangunan gudang logistik berdasarkan gambar arsitektur resmi dan regulasi bangunan.
+          </p>
+          <ol class="case-steps" id="case-list-wf" style="margin-top: var(--space-md);">
+            <li class="is-highlighted"><span class="case-num">01</span><span>Menetapkan lingkup, spesifikasi desain, jadwal, dan anggaran secara rinci di awal.</span></li>
+            <li><span class="case-num">02</span><span>Memperoleh persetujuan resmi dan izin regulasi sebelum konstruksi dimulai.</span></li>
+            <li><span class="case-num">03</span><span>Menyelesaikan pekerjaan fondasi terlebih dahulu sebelum struktur bangunan berdiri.</span></li>
+            <li><span class="case-num">04</span><span>Menjalankan konstruksi mengikuti urutan dan spesifikasi teknis yang disetujui.</span></li>
+            <li><span class="case-num">05</span><span>Melakukan inspeksi dan serah terima akhir mengacu pada standar kebutuhan awal.</span></li>
+          </ol>
+        </div>
+        <div style="border-top: var(--border-medium); padding-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="caption" style="font-weight: 600;">Ketergantungan fisik menuntut urutan ketat.</span>
+          <button type="button" class="btn" onclick="advanceCaseHighlight('wf')">Telusuri Urutan</button>
+        </div>
+      </article>
+
+      <!-- Case 2: Agile -->
+      <article class="block case-card reveal">
+        <div>
+          <div class="accent-stripe accent-stripe--yellow" aria-hidden="true"></div>
+          <span class="tag-badge tag-badge--yellow">KASUS AGILE</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Aplikasi Mobile NovaTech</h3>
+          <p class="caption" style="margin-top: var(--space-xs);">
+            Proyek aplikasi pelanggan saat preferensi fitur pengguna masih belum pasti di awal (memakai praktik seperti Scrum atau Kanban).
+          </p>
+          <ol class="case-steps" id="case-list-ag" style="margin-top: var(--space-md);">
+            <li class="is-highlighted"><span class="case-num">01</span><span>Mengidentifikasi fitur prioritas tertinggi untuk rilis awal yang paling bernilai.</span></li>
+            <li><span class="case-num">02</span><span>Pengembang menyelesaikan fitur terpilih dalam iterasi singkat yang terfokus.</span></li>
+            <li><span class="case-num">03</span><span>Pengguna menguji versi awal secara langsung dan memberi umpan balik nyata.</span></li>
+            <li><span class="case-num">04</span><span><em>Product owner</em> menyusun ulang prioritas kerja berdasarkan nilai bisnis dan masukan.</span></li>
+            <li><span class="case-num">05</span><span>Tim menyempurnakan aplikasi lewat inkremen lanjutan tanpa terikat fitur kurang berguna.</span></li>
+          </ol>
+        </div>
+        <div style="border-top: var(--border-medium); padding-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="caption" style="font-weight: 600;">Belajar dari pengguna sebelum habis biaya.</span>
+          <button type="button" class="btn btn--primary" onclick="advanceCaseHighlight('ag')">Telusuri Urutan</button>
+        </div>
+      </article>
+
+      <!-- Case 3: Hybrid -->
+      <article class="block case-card reveal">
+        <div>
+          <div class="accent-stripe accent-stripe--ink" aria-hidden="true"></div>
+          <span class="tag-badge tag-badge--ink">KASUS HYBRID</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Proyek IT Hardware + Software</h3>
+          <p class="caption" style="margin-top: var(--space-xs);">
+            Proyek sistem terpadu di mana komponen fisik dan digital memiliki tingkat ketidakpastian berbeda.
+          </p>
+          <ol class="case-steps" id="case-list-hy" style="margin-top: var(--space-md);">
+            <li class="is-highlighted"><span class="case-num">01</span><span>Tim <em>hardware</em> mengikuti Waterfall karena spesifikasi pabrik &amp; waktu pengadaan menuntut keputusan awal.</span></li>
+            <li><span class="case-num">02</span><span>Tim <em>software</em> memakai iterasi Agile agar fitur antarmuka bisa sering diuji dan disesuaikan.</span></li>
+            <li><span class="case-num">03</span><span>Kedua tim menetapkan <strong>titik integrasi bersama</strong> agar perangkat keras dan lunak tetap selaras.</span></li>
+            <li><span class="case-num">04</span><span>Tata kelola tingkat proyek memantau anggaran total, tonggak jadwal, kualitas, dan risiko.</span></li>
+            <li><span class="case-num">05</span><span>Umpan balik <em>software</em> diadopsi tanpa mengganggu komitmen pengadaan <em>hardware</em> yang sudah stabil.</span></li>
+          </ol>
+        </div>
+        <div style="border-top: var(--border-medium); padding-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="caption" style="font-weight: 600;">Pembagian kerja terencana, bukan kompromi asal.</span>
+          <button type="button" class="btn" onclick="advanceCaseHighlight('hy')">Telusuri Urutan</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAB 3: 8-DIMENSION MATRIX & SPECTRUM VISUAL -->
+  <section id="bab-3" class="section-open section-open--yellow" aria-labelledby="bab3-title">
+    <span class="kicker kicker--yellow">BAB 03 • PERBANDINGAN TERSTRUKTUR</span>
+    <h2 id="bab3-title" class="section-heading">Membedah Perbedaan di 8 Aspek Kunci Manajemen Proyek</h2>
+    <p class="prose">
+      Sekarang kita bandingkan ketiganya secara sejajar. Gunakan tombol saringan di bawah untuk memfokuskan perhatian Anda pada kelompok aspek yang paling relevan dengan tantangan tim Anda.
+    </p>
+
+    <div class="btn-row" style="margin-top: var(--space-lg);" role="group" aria-label="Filter dimensi tabel perbandingan">
+      <button type="button" id="tbl-filter-all" class="btn btn--active" onclick="filterMatrix('all')">Semua Aspek (8)</button>
+      <button type="button" id="tbl-filter-plan" class="btn" onclick="filterMatrix('plan')">Rencana &amp; Kebutuhan</button>
+      <button type="button" id="tbl-filter-exec" class="btn" onclick="filterMatrix('exec')">Pengiriman &amp; Perubahan</button>
+      <button type="button" id="tbl-filter-gov" class="btn" onclick="filterMatrix('gov')">Pemangku Kepentingan &amp; Kecocokan</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bauhaus-table">
+        <thead>
+          <tr>
+            <th scope="col">Aspek Perbandingan</th>
+            <th scope="col">Agile (Adaptif)</th>
+            <th scope="col">Waterfall (Prediktif)</th>
+            <th scope="col">Hybrid (Terpadu)</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-tbody">
+          <tr data-group="plan">
+            <td class="dim-cell">01. Perencanaan</td>
+            <td>Rencana terus berkembang seiring tim memahami produk dan kebutuhan pengguna lebih dalam.</td>
+            <td>Perencanaan rinci dipusatkan pada awal proyek sebelum eksekusi besar berjalan.</td>
+            <td>Perencanaan tingkat tinggi bersifat prediktif, sementara pekerjaan tertentu direncanakan iteratif.</td>
+          </tr>
+          <tr data-group="plan">
+            <td class="dim-cell">02. Kebutuhan</td>
+            <td>Kebutuhan dapat berevolusi sepanjang proses pengiriman produk.</td>
+            <td>Kebutuhan harus relatif stabil dan dipahami dengan baik sejak awal.</td>
+            <td>Sebagian kebutuhan dikunci tetap, sementara area lain diizinkan berkembang.</td>
+          </tr>
+          <tr data-group="exec">
+            <td class="dim-cell">03. Pengiriman Nilai</td>
+            <td>Nilai proyek dikirim secara rutin melalui iterasi atau inkremen berjangka pendek.</td>
+            <td>Deliverable utama mengikuti fase terencana atau urutan pengerjaan yang telah ditetapkan.</td>
+            <td>Menggabungkan tonggak (<em>milestones</em>) formal dengan rilis atau paket kerja iteratif.</td>
+          </tr>
+          <tr data-group="exec">
+            <td class="dim-cell">04. Perubahan</td>
+            <td>Perubahan sudah diantisipasi dan dimasukkan lewat reprioritas serta umpan balik.</td>
+            <td>Perubahan dikendalikan ketat karena perubahan terlambat dapat mengganggu rencana baku.</td>
+            <td>Fleksibel di area terpilih, namun dikendalikan lebih formal di area berisiko/kontrak.</td>
+          </tr>
+          <tr data-group="gov">
+            <td class="dim-cell">05. Pemangku Kepentingan</td>
+            <td>Interaksi dan kolaborasi rutin dengan pemangku kepentingan sangat krusial.</td>
+            <td>Terlibat intensif pada titik perencanaan awal, persetujuan, tinjauan fase, dan penerimaan.</td>
+            <td>Keterlibatan disesuaikan menurut aliran kerja dan tingkat ketidakpastian masing-masing.</td>
+          </tr>
+          <tr data-group="gov">
+            <td class="dim-cell">06. Dokumentasi</td>
+            <td>Secukupnya untuk mendukung pengiriman, kolaborasi, kontrol, dan pemakaian ke depan.</td>
+            <td>Cenderung ekstensif karena spesifikasi dan persetujuan ditetapkan secara formal.</td>
+            <td>Disesuaikan menurut kebutuhan tata kelola proyek dan kelancaran tim teknis.</td>
+          </tr>
+          <tr data-group="exec">
+            <td class="dim-cell">07. Fleksibilitas</td>
+            <td>Tinggi ketika tim dapat terus menyesuaikan prioritas dan lingkup kebutuhan.</td>
+            <td>Lebih rendah setelah lingkup dan urutan kerja disahkan di awal proyek.</td>
+            <td>Fleksibilitas selektif ditempatkan hanya di titik yang memberi nilai tambah terbesar.</td>
+          </tr>
+          <tr data-group="gov">
+            <td class="dim-cell">08. Paling Cocok Untuk</td>
+            <td>Produk yang terus berevolusi, kebutuhan belum pasti, inovasi, dan kerja padat umpan balik.</td>
+            <td>Kebutuhan stabil, ketergantungan terprediksi, hasil baku, dan proyek bertata kelola ketat.</td>
+            <td>Proyek yang memiliki unsur stabil sekaligus unsur tidak pasti, atau butuh tata kelola + iterasi.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Chart #2: Predictive vs Adaptive Spectrum -->
+    <div class="chart-split">
+      <div class="chart-frame">
+        <div class="chart-header" style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+          <div>
+            <span class="label-text" style="color: var(--on-surface-variant);">PROFIL KARAKTERISTIK PENDEKATAN</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">Spektrum Prediktif vs Adaptif (Skala Konseptual 1–10)</h3>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Sorot dimensi pada grafik">
+          <button type="button" id="chart-dim-0" class="btn btn--active" onclick="selectChartDim(0)">Kepastian Awal</button>
+          <button type="button" id="chart-dim-1" class="btn" onclick="selectChartDim(1)">Kelincahan Ubah</button>
+          <button type="button" id="chart-dim-2" class="btn" onclick="selectChartDim(2)">Frekuensi Rilis</button>
+          <button type="button" id="chart-dim-3" class="btn" onclick="selectChartDim(3)">Kontrol Formal</button>
+        </div>
+        <div id="spectrum-chart-wrap" aria-live="polite"></div>
+      </div>
+
+      <div class="block" style="background: var(--surface-container);">
+        <span class="tag-badge tag-badge--ink">ANALISIS PENGAJAR</span>
+        <h3 id="chart-insight-title" class="subhead" style="margin-top: var(--space-sm);">Kepastian Lingkup &amp; Rencana di Awal</h3>
+        <p id="chart-insight-body" class="prose" style="margin-top: var(--space-sm);"></p>
+        <div style="border-top: var(--border-medium); margin-top: var(--space-md); padding-top: var(--space-md);">
+          <span class="label-text" style="color: var(--error); display: block;">JEBAKAN UMUM YANG HARUS DIHINDARI</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.96rem;">
+            Kesalahan paling sering dalam Hybrid adalah menambahkan rapat harian Agile ke proses Waterfall yang tidak berubah lalu mengira proyek sudah adaptif. Hybrid yang efektif menuntut pembagian peran, aturan keputusan, dan titik integrasi yang jelas.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advantages and Challenges Cards -->
+    <div class="pros-cons-grid">
+      <article class="block">
+        <span class="tag-badge tag-badge--blue">WATERFALL</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Kelebihan &amp; Tantangan</h3>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Kelebihan:</strong> Fase jelas, perencanaan awal kuat, dokumentasi terukur, dan tata kelola yang mudah diprediksi saat kebutuhan stabil.</p>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Tantangan:</strong> Perubahan di tahap akhir berbiaya mahal, dan kesalahan asumsi awal bisa baru ketahuan di fase akhir.</p>
+      </article>
+      <article class="block">
+        <span class="tag-badge tag-badge--yellow">AGILE</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Kelebihan &amp; Tantangan</h3>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Kelebihan:</strong> Mendukung kebutuhan yang berubah, umpan balik rutin, pengiriman nilai bertahap, serta pembelajaran berkelanjutan.</p>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Tantangan:</strong> Menuntut partisipasi aktif pemangku kepentingan, disiplin prioritas, tim kolaboratif, dan kesiapan atas rencana yang berevolusi.</p>
+      </article>
+      <article class="block">
+        <span class="tag-badge tag-badge--ink">HYBRID</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Kelebihan &amp; Tantangan</h3>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Kelebihan:</strong> Memadukan tata kelola dan kepastian jadwal dengan kelincahan adaptasi tepat di area yang menghasilkan nilai tambah.</p>
+        <p class="prose" style="margin-top: var(--space-sm);"><strong>Tantangan:</strong> Dapat menjadi rumit bila tim mencampur praktik tanpa aturan keputusan, kepemilikan, atau titik integrasi yang tegas.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAB 4: 5 STEPS TO BUILD HYBRID -->
+  <section id="bab-4" class="section-open section-open--ink" aria-labelledby="bab4-title">
+    <span class="kicker">BAB 04 • PANDUAN IMPLEMENTASI HYBRID</span>
+    <h2 id="bab4-title" class="section-heading">Lima Langkah Merancang Model Hybrid yang Saling Terhubung</h2>
+    <p class="prose">
+      Bagaimana cara menerapkan Agile dan Waterfall dalam satu proyek tanpa membuat tim bingung? Ikuti 5 langkah perancangan terstruktur ini. Anda dapat mencentang daftar periksa di setiap langkah untuk mengukur kesiapan desain kerja tim Anda—progres Anda akan tersimpan otomatis.
+    </p>
+
+    <div class="hybrid-progress-bar" aria-live="polite">
+      <div>
+        <span class="label-text">KESIAPAN RANCANGAN HYBRID ANDA</span>
+        <div id="hybrid-progress-text" class="subhead" style="font-variant-numeric: tabular-nums;">0 dari 10 praktik siap diterapkan</div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="hybrid-progress-bar">
+        <div class="progress-fill" id="hybrid-progress-fill"></div>
+      </div>
+      <button type="button" id="btn-reset-checklist" class="btn" onclick="resetChecklist(this)">Reset Checklist</button>
+    </div>
+
+    <div class="hybrid-steps-list">
+      <!-- Step 1 -->
+      <article class="block hybrid-step-card reveal">
+        <div class="step-big-num">01</div>
+        <div>
+          <h3 class="subhead">Definisikan Proses Kerja Secara Terpadu</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Jangan menggabungkan seluruh ritual Waterfall dan Agile sekaligus—justru pangkas proses yang berlebihan agar menjadi satu sistem pengiriman yang koheren.
+          </p>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-check-id="c1" onchange="toggleCheck(this)"><span>Memisahkan aktivitas yang butuh rencana stabil &amp; izin formal dari area yang butuh iterasi.</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="c2" onchange="toggleCheck(this)"><span>Menetapkan titik integrasi resmi antara aliran kerja prediktif dan adaptif.</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="block hybrid-step-card reveal">
+        <div class="step-big-num">02</div>
+        <div>
+          <h3 class="subhead">Tetapkan Peran dan Hak Pengambilan Keputusan</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Proyek Hybrid rawan tumpang tindih kewenangan jika pola perencanaan berbeda bertemu. Jelaskan batas wewenang tanpa melakukan <em>micromanagement</em>.
+          </p>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-check-id="c3" onchange="toggleCheck(this)"><span>Menentukan pemilik tata kelola tingkat proyek (anggaran, tonggak jadwal, risiko, persetujuan utama).</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="c4" onchange="toggleCheck(this)"><span>Menjelaskan siapa yang berhak mengubah prioritas backlog tim adaptif serta jalur eskalasi lintas tim.</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="block hybrid-step-card reveal">
+        <div class="step-big-num">03</div>
+        <div>
+          <h3 class="subhead">Bangun Struktur Pertemuan yang Tepat Guna</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Komunikasi harus melayani cara kerja masing-masing tim, bukan memaksakan seremoni yang sama ke seluruh bagian proyek.
+          </p>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-check-id="c5" onchange="toggleCheck(this)"><span>Tim Agile memakai sinkronisasi harian singkat bila bermanfaat; tim prediktif memakai tinjauan tonggak fase.</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="c6" onchange="toggleCheck(this)"><span>Rapat lintas tim difokuskan pada ketergantungan, risiko bersama, dan kesiapan titik integrasi.</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 4 -->
+      <article class="block hybrid-step-card reveal">
+        <div class="step-big-num">04</div>
+        <div>
+          <h3 class="subhead">Bangun Siklus Umpan Balik dan Pengujian Singkat</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Deteksi masalah fungsional lebih awal sebelum berdampak ke komitmen kontrak atau jadwal baku.
+          </p>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-check-id="c7" onchange="toggleCheck(this)"><span>Memakai prototipe dan sesi demo pada area dengan ketidakpastian tinggi sebelum investasi penuh.</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="c8" onchange="toggleCheck(this)"><span>Menggunakan kendali perubahan formal bila umpan balik berpotensi menggeser baseline atau kontrak.</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 5 -->
+      <article class="block hybrid-step-card reveal">
+        <div class="step-big-num">05</div>
+        <div>
+          <h3 class="subhead">Tetapkan Visi Bersama dan Prinsip Kerja</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            Visi bersama mencegah tim bekerja secara terpisah atau mengoptimalkan timnya sendiri dengan mengorbankan keberhasilan proyek secara keseluruhan.
+          </p>
+          <div class="checklist-group">
+            <label class="check-item"><input type="checkbox" data-check-id="c9" onchange="toggleCheck(this)"><span>Menyepakati secara eksplisit bagian proyek mana yang dikunci tetap dan mana yang boleh berevolusi.</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="c10" onchange="toggleCheck(this)"><span>Menetapkan standar kualitas, transparansi, dan meninjau ulang desain Hybrid bila kondisi proyek berubah.</span></label>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAB 5: INTERACTIVE DECISION LAB -->
+  <section id="bab-5" class="section-open section-open--blue" aria-labelledby="bab5-title">
+    <span class="kicker kicker--blue">BAB 05 • LABORATORIUM KEPUTUSAN</span>
+    <h2 id="bab5-title" class="section-heading">Uji Proyek Anda: Pendekatan Mana yang Paling Tepat?</h2>
+    <p class="prose">
+      Sekarang mari praktikkan ilmu yang baru kita pelajari. Geser lima parameter kondisi proyek di sebelah kiri—atau muat skenario kasus nyata—dan perhatikan bagaimana rekomendasi serta alasan manajerialnya berubah secara langsung.
+    </p>
+
+    <div class="btn-row" style="margin-top: var(--space-lg);" role="group" aria-label="Muat skenario proyek contoh">
+      <button type="button" class="btn" onclick="applyLabPreset('warehouse')">Skenario: Konstruksi Gudang</button>
+      <button type="button" class="btn" onclick="applyLabPreset('mobileapp')">Skenario: Aplikasi Startup</button>
+      <button type="button" class="btn btn--primary" onclick="applyLabPreset('iot')">Skenario: Hardware + Software</button>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Inputs -->
+      <div class="block" style="display: grid; gap: var(--space-md);">
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="sl-stability">1. Stabilitas Kebutuhan Awal</label>
+            <span id="val-stability" class="slider-val-badge">3 / 5</span>
+          </div>
+          <input type="range" id="sl-stability" min="1" max="5" step="1" value="3" oninput="updateDecisionLab()">
+          <div class="slider-anchors"><span>1: Sering berubah</span><span>5: Stabil &amp; jelas</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="sl-seq">2. Ketergantungan Sekuensial &amp; Fisik</label>
+            <span id="val-seq" class="slider-val-badge">3 / 5</span>
+          </div>
+          <input type="range" id="sl-seq" min="1" max="5" step="1" value="3" oninput="updateDecisionLab()">
+          <div class="slider-anchors"><span>1: Modular &amp; bebas</span><span>5: Harus berurutan ketat</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="sl-reg">3. Tuntutan Regulasi &amp; Dokumentasi</label>
+            <span id="val-reg" class="slider-val-badge">3 / 5</span>
+          </div>
+          <input type="range" id="sl-reg" min="1" max="5" step="1" value="3" oninput="updateDecisionLab()">
+          <div class="slider-anchors"><span>1: Ringan &amp; fungsional</span><span>5: Formal &amp; ketat</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="sl-stake">4. Frekuensi Umpan Balik Pengguna</label>
+            <span id="val-stake" class="slider-val-badge">3 / 5</span>
+          </div>
+          <input type="range" id="sl-stake" min="1" max="5" step="1" value="3" oninput="updateDecisionLab()">
+          <div class="slider-anchors"><span>1: Di awal &amp; akhir saja</span><span>5: Rutin tiap iterasi</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="sl-cost">5. Biaya Perubahan di Tahap Akhir</label>
+            <span id="val-cost" class="slider-val-badge">3 / 5</span>
+          </div>
+          <input type="range" id="sl-cost" min="1" max="5" step="1" value="3" oninput="updateDecisionLab()">
+          <div class="slider-anchors"><span>1: Relatif terkendali</span><span>5: Sangat mahal / berisiko</span></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="block" id="lab-result-panel" aria-live="polite">
+        <span class="label-text" style="color: var(--on-surface-variant);">REKOMENDASI PENDEKATAN</span>
+        <div style="display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); flex-wrap: wrap;">
+          <h3 id="lab-rec-title" class="section-heading" style="margin: 0; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);">HYBRID</h3>
+          <span id="lab-rec-badge" class="tag-badge tag-badge--ink">KOMBINASI TERARAH</span>
+        </div>
+
+        <div class="score-bars">
+          <div class="score-row">
+            <div class="score-row-top"><span>Kecocokan Waterfall (Prediktif)</span><span id="pct-wf">50%</span></div>
+            <div class="score-track"><div id="bar-wf" class="score-fill score-fill--wf" style="width: 50%;"></div></div>
+          </div>
+          <div class="score-row">
+            <div class="score-row-top"><span>Kecocokan Agile (Adaptif)</span><span id="pct-ag">50%</span></div>
+            <div class="score-track"><div id="bar-ag" class="score-fill score-fill--ag" style="width: 50%;"></div></div>
+          </div>
+          <div class="score-row">
+            <div class="score-row-top"><span>Kecocokan Hybrid (Terpadu)</span><span id="pct-hy">82%</span></div>
+            <div class="score-track"><div id="bar-hy" class="score-fill score-fill--hy" style="width: 82%;"></div></div>
+          </div>
+        </div>
+
+        <div style="border-top: var(--border-thick); padding-top: var(--space-md);">
+          <span class="label-text" style="display: block;">DIAGNOSIS PENGAJAR</span>
+          <p id="lab-rec-reason" class="prose" style="margin-top: var(--space-xs); font-size: 0.96rem;"></p>
+          <span class="label-text" style="display: block; margin-top: var(--space-md);">SARAN LANGKAH PERTAMA</span>
+          <ul id="lab-rec-tips" style="margin: var(--space-xs) 0 0 1.2rem; padding: 0; font-size: 0.95rem; display: grid; gap: var(--space-xs);"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAB 6: QUIZ & FAQ -->
+  <section id="bab-6" class="section-open section-open--red" aria-labelledby="bab6-title">
+    <span class="kicker">BAB 06 • EVALUASI PEMAHAMAN &amp; FAQ</span>
+    <h2 id="bab6-title" class="section-heading">Uji Intuisi Anda dengan 4 Kasus Mini</h2>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+      <p class="prose">
+        Pilih jawaban yang paling tepat untuk setiap skenario di bawah. Penjelasan guru akan langsung muncul untuk memperkuat pemahaman Anda.
+      </p>
+      <div style="display: flex; align-items: center; gap: var(--space-md);">
+        <span id="quiz-score-badge" class="metric-chip" aria-live="polite">SKOR: 0 / 4</span>
+        <button type="button" id="btn-reset-quiz" class="btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+      </div>
+    </div>
+
+    <div class="quiz-grid" id="quiz-container"></div>
+
+    <!-- FAQ -->
+    <div style="margin-top: var(--space-2xl);">
+      <span class="kicker kicker--yellow">PERTANYAAN YANG SERING DIAJUKAN</span>
+      <h3 class="subhead" style="margin-top: var(--space-sm);">Ringkasan Cepat untuk Referensi Anda</h3>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span>Apakah Hybrid sekadar mencampur 50% Agile dan 50% Waterfall?</span><span class="label-text">+ BUKA</span></summary>
+          <p class="prose">Tidak. Hybrid bukanlah resep baku 50:50. Pendekatan Hybrid yang efektif dirancang khusus sesuai tingkat ketidakpastian, tata kelola, ketergantungan teknis, dan kebutuhan pemangku kepentingan di tiap komponen proyek.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Mana yang paling baik: Agile, Waterfall, atau Hybrid?</span><span class="label-text">+ BUKA</span></summary>
+          <p class="prose">Tidak ada yang unggul secara universal. Pemilihan terbaik bergantung pada stabilitas kebutuhan, ketergantungan teknis, keterlibatan pemangku kepentingan, aturan regulasi, ritme rilis, risiko, kapabilitas tim, serta biaya perubahan di akhir proyek.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Apa perbedaan utama pendekatan prediktif, adaptif, dan Hybrid?</span><span class="label-text">+ BUKA</span></summary>
+          <p class="prose">Pendekatan prediktif (Waterfall) merumuskan lingkup dan rencana rinci di awal. Pendekatan adaptif (Agile) menyempurnakan rencana secara bertahap seiring pembelajaran tim. Hybrid menggabungkan keduanya ketika bagian proyek yang berbeda membutuhkan tingkat kepastian dan fleksibilitas yang berbeda.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Bisakah Agile dan Waterfall dipakai bersamaan dalam satu proyek?</span><span class="label-text">+ BUKA</span></summary>
+          <p class="prose">Ya. Contoh nyatanya adalah proyek yang memadukan perangkat keras dan perangkat lunak: tim perangkat keras memakai urutan prediktif karena spesifikasi pabrik dan pengadaan harus diputuskan awal, sementara tim perangkat lunak memakai iterasi Agile dan bertemu pada titik integrasi bersama.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <span class="label-text">CATATAN SUMBER &amp; LANDASAN KONSEP</span>
+      <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+        Materi edukatif, studi kasus (NorthBridge Construction, NovaTech, dan proyek integrasi hardware-software), tabel perbandingan 8 dimensi, serta panduan 5 langkah implementasi Hybrid disarikan dari materi manajemen proyek Academy for International Modern Studies (AIMS) — <em>Agile vs Waterfall vs Hybrid Project Management</em> — serta prinsip pendekatan prediktif, adaptif, dan hybrid dari Project Management Institute (PMI).
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-sm);">
+      <span class="label-text">RINGKASAN SATU KALIMAT</span>
+      <p class="caption" style="margin: 0; font-weight: 600; color: var(--on-surface);">
+        “Pilihlah kombinasi perencanaan, tata kelola, umpan balik, dan fleksibilitas yang paling sesuai dengan kondisi nyata proyek Anda—bukan sekadar kebiasaan organisasi.”
+      </p>
+    </div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// === DATA DEFINITIONS (backticks for all strings) ===
+const SIM_DATA = {
+  waterfall: {
+    label: `DIAGRAM ALUR: WATERFALL (BERURUTAN)`,
+    steps: [
+      {
+        phase: `LANGKAH 1 • KEBUTUHAN`,
+        title: `1. Pengumpulan & Penguncian Kebutuhan`,
+        desc: `Seluruh kebutuhan proyek dan hasil utama (deliverables) dirumuskan sejelas mungkin sebelum eksekusi berjalan. Dokumen spesifikasi menjadi acuan resmi.`,
+        role: `Analis Bisnis, Manajer Proyek & Pemangku Kepentingan`,
+        lesson: `Sangat efektif jika kebutuhan sudah jelas dan stabil, namun kesalahan asumsi di sini baru terasa mahal di fase akhir.`
+      },
+      {
+        phase: `LANGKAH 2 • DESAIN`,
+        title: `2. Desain Arsitektur & Rencana Rinci`,
+        desc: `Berdasarkan kebutuhan yang sudah disetujui, tim merancang cetak biru teknis, anggaran, jadwal berurutan, dan mendapatkan persetujuan formal.`,
+        role: `Arsitek Sistem / Teknis & Komite Persetujuan`,
+        lesson: `Memastikan seluruh ketergantungan teknis dan regulasi dipetakan sebelum biaya eksekusi besar dikeluarkan.`
+      },
+      {
+        phase: `LANGKAH 3 • EKSEKUSI`,
+        title: `3. Implementasi Berurutan`,
+        desc: `Tim mengeksekusi pekerjaan fase demi fase sesuai urutan logis (misalnya fondasi selesai sebelum struktur bangunan naik). Perubahan mendadak dikendalikan ketat.`,
+        role: `Tim Eksekusi & Manajer Proyek`,
+        lesson: `Koordinasi antar bagian sangat terstruktur, tetapi ruang untuk eksperimen di tengah jalan sangat terbatas.`
+      },
+      {
+        phase: `LANGKAH 4 • PENGUJIAN`,
+        title: `4. Pengujian & Inspeksi Menyeluruh`,
+        desc: `Setelah hasil pembangunan selesai, dilakukan pengujian dan inspeksi formal untuk memastikan kesesuaian penuh dengan spesifikasi awal.`,
+        role: `Tim Kualitas (QA), Auditor & Inspektor`,
+        lesson: `Karena pengujian penuh terjadi menjelang akhir, perbaikan temuan besar pada fase ini memerlukan biaya dan waktu ekstra.`
+      },
+      {
+        phase: `LANGKAH 5 • RILIS`,
+        title: `5. Peluncuran & Serah Terima Akhir`,
+        desc: `Produk atau fasilitas diserahkan secara utuh kepada pengguna atau klien setelah seluruh kriteria penerimaan terpenuhi.`,
+        role: `Pemangku Kepentingan Utama & Tim Operasional`,
+        lesson: `Cocok untuk proyek dengan hasil baku, kontrak ketat, dan ketergantungan fisik yang tidak bisa dikirim setengah jadi.`
+      }
+    ]
+  },
+  agile: {
+    label: `DIAGRAM ALUR: AGILE (ITERATIF & ADAPTIF)`,
+    steps: [
+      {
+        phase: `ITERASI • PRIORITAS`,
+        title: `1. Memilih Backlog Prioritas Tertinggi`,
+        desc: `Tim memecah proyek kompleks menjadi daftar fitur kecil, lalu memilih beberapa bagian paling bernilai untuk dikerjakan dalam iterasi singkat.`,
+        role: `Product Owner & Tim Lintas Fungsi`,
+        lesson: `Tim tidak mencoba mengunci seluruh detail di hari pertama; rencana difokuskan pada nilai bisnis tertinggi saat ini.`
+      },
+      {
+        phase: `ITERASI • BANGUN`,
+        title: `2. Membangun Inkremen Fungsional`,
+        desc: `Dalam durasi pendek yang fokus, tim lintas fungsi merancang, membangun, dan menguji potongan produk hingga siap ditunjukkan.`,
+        role: `Tim Pengembang Lintas Fungsi`,
+        lesson: `Bekerja dalam potongan kecil menjaga kecepatan pemecahan masalah dan meminimalkan risiko pemborosan.`
+      },
+      {
+        phase: `ITERASI • DEMO`,
+        title: `3. Demo & Umpan Balik Pengguna Nyata`,
+        desc: `Hasil inkremen awal segera diuji oleh pengguna atau pemangku kepentingan untuk melihat apakah solusinya benar-benar menjawab kebutuhan.`,
+        role: `Pengguna Akhir, Pemangku Kepentingan & Tim`,
+        lesson: `Umpan balik datang jauh lebih cepat sebelum tim menghabiskan anggaran untuk fitur yang ternyata kurang dibutuhkan.`
+      },
+      {
+        phase: `ITERASI • ADAPTASI`,
+        title: `4. Reprioritasi & Siklus Berikutnya`,
+        desc: `Berdasarkan hasil pengujian dan perubahan kondisi pasar, tim menyusun ulang prioritas untuk iterasi selanjutnya lalu mengulang siklus.`,
+        role: `Product Owner & Seluruh Tim`,
+        lesson: `Perubahan bukan dianggap gangguan, melainkan bahan bakar untuk menghasilkan produk yang lebih tepat sasaran.`
+      }
+    ]
+  },
+  hybrid: {
+    label: `DIAGRAM ALUR: HYBRID (JALUR GANDA TERKOORDINASI)`,
+    steps: [
+      {
+        phase: `HYBRID • PEMETAAN`,
+        title: `1. Memisahkan Area Stabil vs Area Tidak Pasti`,
+        desc: `Manajer proyek memetakan komponen mana yang butuh kepastian awal (anggaran, kontrak, pengadaan fisik) dan mana yang butuh eksplorasi iteratif.`,
+        role: `Manajer Proyek & Pimpinan Aliran Kerja`,
+        lesson: `Hybrid bukan kompromi 50:50 yang asal-asalan, melainkan penyesuaian metode berdasarkan letak ketidakpastian.`
+      },
+      {
+        phase: `HYBRID • JALUR PREDIKTIF`,
+        title: `2. Jalur Atas Berjalan Prediktif (Waterfall)`,
+        desc: `Pengadaan, kepatuhan regulasi, anggaran induk, dan perangkat keras dijalankan dengan fase berurutan dan dokumen persetujuan yang jelas.`,
+        role: `Tim Tata Kelola, Pengadaan & Hardware`,
+        lesson: `Menjaga komitmen tanggal rilis utama, batas anggaran, dan standar keselamatan atau kontrak tetap aman.`
+      },
+      {
+        phase: `HYBRID • JALUR ADAPTIF`,
+        title: `3. Jalur Bawah Berjalan Adaptif (Agile)`,
+        desc: `Pada waktu bersamaan, fitur perangkat lunak atau desain antarmuka dikembangkan dalam iterasi singkat agar cepat menerima masukan pengguna.`,
+        role: `Tim Produk / Software & Pengguna Uji`,
+        lesson: `Memberikan ruang inovasi dan perbaikan berkelanjutan tanpa merusak stabilitas jalur pengadaan utama.`
+      },
+      {
+        phase: `HYBRID • INTEGRASI`,
+        title: `4. Bertemu di Titik Integrasi & Tata Kelola`,
+        desc: `Kedua jalur bertemu pada tonggak integrasi yang disepakati untuk menyelaraskan kompatibilitas, risiko lintas tim, dan pelaporan manajemen.`,
+        role: `Seluruh Pimpinan Tim & Komite Tata Kelola`,
+        lesson: `Kunci sukses Hybrid ada pada titik integrasi dan kejelasan wewenang eskalasi saat perubahan menyentuh baseline.`
+      }
+    ]
+  }
+};
+
+const CHART_DIMS = [
+  {
+    name: `Kepastian Awal`,
+    title: `Kepastian Lingkup & Rencana di Awal`,
+    wf: 9, hy: 7, ag: 3,
+    body: `Waterfall menuntut lingkup dan rencana paling pasti sejak awal (skor tinggi). Agile justru sengaja memulai dari arah umum lalu merinci seiring pembelajaran (skor rendah di awal). Hybrid mengunci kepastian di level tonggak dan kontrak, sambil menyisakan ruang adaptasi di level fitur.`
+  },
+  {
+    name: `Kelincahan Ubah`,
+    title: `Kelincahan Menyerap Perubahan Lingkup`,
+    wf: 2, hy: 6, ag: 9,
+    body: `Pada Agile, perubahan di tengah proyek sudah diantisipasi melalui penyusunan ulang backlog. Sebaliknya, pada Waterfall perubahan terlambat sangat mengganggu alur yang sudah terkunci. Hybrid memberi kelincahan selektif hanya pada komponen yang paling membutuhkannya.`
+  },
+  {
+    name: `Frekuensi Rilis`,
+    title: `Frekuensi Pengiriman Nilai ke Pengguna`,
+    wf: 2, hy: 6, ag: 9,
+    body: `Agile mengirimkan potongan nilai secara berkala setiap akhir iterasi singkat. Waterfall umumnya menyerahkan hasil utama setelah seluruh fase selesai. Hybrid memadukan rilis iteratif pada komponen adaptif dengan tonggak serah terima pada komponen prediktif.`
+  },
+  {
+    name: `Kontrol Formal`,
+    title: `Formalitas Tata Kelola & Dokumentasi`,
+    wf: 9, hy: 7, ag: 4,
+    body: `Waterfall membutuhkan dokumentasi formal dan gerbang persetujuan yang kuat. Agile menjaga dokumentasi tetap ramping dan fungsional agar tim tidak terhambat birokrasi. Hybrid mempertahankan tata kelola formal di tingkat proyek tanpa membebani ritme tim pengiriman.`
+  }
+];
+
+const QUIZ_DATA = [
+  {
+    id: `q1`,
+    question: `1. Tim Anda diminta membangun aplikasi pemesanan makanan baru. Pemilik bisnis belum yakin fitur promo apa yang paling diminati pelanggan. Pendekatan mana yang paling tepat?`,
+    options: [
+      `Waterfall, agar seluruh tampilan promo dikunci di awal sebelum kode ditulis`,
+      `Agile, agar fitur prioritas bisa dirilis cepat, diuji pengguna, lalu disesuaikan`,
+      `Menghindari pengujian pengguna sampai seluruh aplikasi selesai 100%`
+    ],
+    correctIndex: 1,
+    feedbackOk: `Tepat! Seperti kasus NovaTech, saat preferensi pengguna masih belum pasti, Agile memungkinkan tim belajar dari versi awal sebelum menghabiskan sumber daya pada fitur yang kurang bernilai.`,
+    feedbackWrong: `Kurang tepat. Mengunci semua fitur di awal ketika kebutuhan pasar belum pasti berisiko tinggi membuat tim membangun fitur yang tidak dipakai pengguna. Agile jauh lebih cocok di sini.`
+  },
+  {
+    id: `q2`,
+    question: `2. Perusahaan konstruksi akan membangun pabrik pengolahan air dengan izin lingkungan yang ketat dan ketergantungan struktur beton bertingkat. Mengapa Waterfall lebih dianjurkan?`,
+    options: [
+      `Karena fondasi harus selesai sebelum struktur atas dibangun dan perubahan akhir sangat mahal`,
+      `Karena tim konstruksi tidak membutuhkan rapat koordinasi sama sekali`,
+      `Karena regulasi pemerintah mengizinkan perubahan desain pondasi setiap dua minggu`
+    ],
+    correctIndex: 0,
+    feedbackOk: `Benar! Seperti studi kasus NorthBridge Construction, ketergantungan fisik yang berurutan, izin resmi, serta tingginya biaya bongkar ulang menuntut perencanaan prediktif di awal.`,
+    feedbackWrong: `Belum tepat. Dalam konstruksi fisik, pekerjaan memiliki ketergantungan berurutan yang keras serta persyaratan regulasi formal, sehingga perubahan terlambat sangat mahal.`
+  },
+  {
+    id: `q3`,
+    question: `3. Sebuah perusahaan mengaku memakai "Hybrid" hanya dengan mewajibkan rapat harian 15 menit (daily stand-up) di tengah proyek Waterfall yang seluruh jadwal dan keputusannya tetap kaku. Apa masalahnya?`,
+    options: [
+      `Tidak ada masalah, rapat harian otomatis membuat proyek menjadi Agile`,
+      `Menempelkan seremoni Agile ke proses Waterfall tanpa mengubah aturan keputusan tidak menciptakan kelincahan nyata`,
+      `Rapat harian seharusnya diganti menjadi rapat tahunan`
+    ],
+    correctIndex: 1,
+    feedbackOk: `Tepat sekali! Itu adalah jebakan Hybrid paling umum. Hybrid yang sehat menuntut pemisahan area prediktif vs adaptif yang jelas, hak prioritas yang nyata, dan titik integrasi yang disepakati.`,
+    feedbackWrong: `Hati-hati—ini jebakan klasik! Sekadar memakai istilah atau rapat harian Agile di atas proses Waterfall yang tidak berubah hanya menambah beban rapat tanpa menghasilkan kemampuan adaptasi.`
+  },
+  {
+    id: `q4`,
+    question: `4. Anda memimpin proyek perangkat pintar (smart device): chip sensor harus dipesan dari pabrik 4 bulan sebelumnya, sementara aplikasi pendampingnya masih terus diuji coba ke pengguna. Model apa yang paling pas?`,
+    options: [
+      `Hybrid: jalur prediktif untuk pengadaan chip & jadwal rilis, jalur Agile untuk pengembangan aplikasi`,
+      `Agile murni untuk pabrik chip agar spesifikasi mesin pabrik diubah setiap minggu`,
+      `Waterfall murni untuk aplikasi agar masukan pengguna baru diterima setelah produk terjual`
+    ],
+    correctIndex: 0,
+    feedbackOk: `Sempurna! Ketika ketidakpastian tidak merata di dalam satu proyek, Hybrid memungkinkan tim hardware berjalan prediktif dan tim software berjalan iteratif lewat titik integrasi bersama.`,
+    feedbackWrong: `Coba tinjau kembali: waktu tunggu pabrik chip menuntut kepastian awal (Waterfall), sedangkan aplikasi pendamping butuh eksperimen cepat (Agile). Gabungan terarah melalui Hybrid adalah jawabannya.`
+  }
+];
+
+// === APP STATE ===
+let appState = {
+  simMode: `waterfall`,
+  simStep: 0,
+  caseIndex: { wf: 0, ag: 0, hy: 0 },
+  matrixFilter: `all`,
+  chartDim: 0,
+  checklist: {},
+  lab: { stability: 3, seq: 3, reg: 3, stake: 3, cost: 3 },
+  quizAnswers: {}
+};
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Safe fallback in standalone preview
+    }
+  }
+}
+
+// === SIMULATOR RENDERING ===
+function setSimMode(mode) {
+  appState.simMode = mode;
+  appState.simStep = 0;
+  renderSimulator();
+  persistState();
+}
+
+function setSimStep(idx) {
+  const steps = SIM_DATA[appState.simMode].steps;
+  if (idx < 0 || idx >= steps.length) return;
+  appState.simStep = idx;
+  renderSimulator();
+  persistState();
+}
+
+function stepSim(delta) {
+  const steps = SIM_DATA[appState.simMode].steps;
+  const next = Math.max(0, Math.min(steps.length - 1, appState.simStep + delta));
+  setSimStep(next);
+}
+
+function renderSimulator() {
+  const mode = appState.simMode;
+  const data = SIM_DATA[mode];
+  const stepIdx = Math.min(appState.simStep, data.steps.length - 1);
+  const step = data.steps[stepIdx];
+
+  // Update mode buttons
+  ['waterfall', 'agile', 'hybrid'].forEach((m) => {
+    const btn = document.getElementById('mode-btn-' + m);
+    if (btn) {
+      btn.classList.toggle('btn--active', m === mode);
+      btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+    }
+  });
+
+  const lbl = document.getElementById('sim-diagram-label');
+  if (lbl) lbl.textContent = data.label;
+
+  const ctr = document.getElementById('sim-step-counter');
+  if (ctr) ctr.textContent = `LANGKAH ${stepIdx + 1} / ${data.steps.length}`;
+
+  const kck = document.getElementById('sim-phase-kicker');
+  if (kck) kck.textContent = step.phase;
+
+  const ttl = document.getElementById('sim-step-title');
+  if (ttl) ttl.textContent = step.title;
+
+  const dsc = document.getElementById('sim-step-desc');
+  if (dsc) dsc.textContent = step.desc;
+
+  const rl = document.getElementById('sim-step-role');
+  if (rl) rl.textContent = step.role;
+
+  const lsn = document.getElementById('sim-step-lesson');
+  if (lsn) lsn.textContent = step.lesson;
+
+  const prevBtn = document.getElementById('btn-prev-step');
+  const nextBtn = document.getElementById('btn-next-step');
+  if (prevBtn) prevBtn.disabled = stepIdx === 0;
+  if (nextBtn) nextBtn.disabled = stepIdx === data.steps.length - 1;
+
+  // Step pills
+  const pillsHost = document.getElementById('sim-step-pills');
+  if (pillsHost) {
+    pillsHost.innerHTML = data.steps.map((_, i) => `
+      <button type="button" class="step-dot-btn" aria-current="${i === stepIdx ? 'step' : 'false'}" onclick="setSimStep(${i})">
+        0${i + 1}
+      </button>
+    `).join('');
+  }
+
+  // Render SVG diagram
+  const svgHost = document.getElementById('sim-svg-host');
+  if (!svgHost) return;
+
+  if (mode === 'waterfall') {
+    const labels = [`1. Kebutuhan`, `2. Desain`, `3. Eksekusi`, `4. Pengujian`, `5. Rilis`];
+    const blocks = labels.map((text, i) => {
+      const x = 24 + i * 112;
+      const y = 32 + i * 44;
+      const isActive = i === stepIdx;
+      const isDone = i < stepIdx;
+      const fill = isActive ? `var(--primary-container)` : (isDone ? `var(--tertiary)` : `var(--surface-container-low)`);
+      const txtFill = isActive ? `var(--on-primary-container)` : (isDone ? `var(--on-primary)` : `var(--on-surface)`);
+      const arrow = i < 4 ? `<path d="M ${x + 126} ${y + 22} L ${x + 150} ${y + 22} L ${x + 150} ${y + 44}" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="${x + 144},${y + 38} ${x + 156},${y + 38} ${x + 150},${y + 47}" fill="var(--outline)"/>` : ``;
+      return `
+        <g style="cursor:pointer;" onclick="setSimStep(${i})">
+          <rect x="${x + 4}" y="${y + 4}" width="126" height="44" fill="var(--outline)"/>
+          <rect x="${x}" y="${y}" width="126" height="44" fill="${fill}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="${x + 63}" y="${y + 27}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${txtFill}">${text}</text>
+        </g>
+        ${arrow}
+      `;
+    }).join('');
+
+    const costWidth = 70 + stepIdx * 110;
+    svgHost.innerHTML = `
+      <svg viewBox="0 0 620 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram alur berurutan Waterfall">
+        <rect x="0" y="0" width="620" height="295" fill="var(--background)"/>
+        ${blocks}
+        <g transform="translate(24, 255)">
+          <text x="0" y="0" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">BIAYA PERUBAHAN JIKA MUNDUR:</text>
+          <rect x="215" y="-11" width="365" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="215" y="-11" width="${costWidth}" height="14" fill="var(--data-1)"/>
+        </g>
+      </svg>
+    `;
+  } else if (mode === 'agile') {
+    const nodes = [
+      { x: 50, y: 112, w: 120, h: 52, title: `1. Backlog`, sub: `Prioritas nilai` },
+      { x: 240, y: 38, w: 136, h: 52, title: `2. Bangun`, sub: `Iterasi singkat` },
+      { x: 438, y: 112, w: 132, h: 52, title: `3. Demo & Uji`, sub: `Umpan balik user` },
+      { x: 240, y: 186, w: 136, h: 52, title: `4. Reprioritasi`, sub: `Adaptasi rencana` }
+    ];
+    const boxes = nodes.map((n, i) => {
+      const isActive = i === stepIdx;
+      const fill = isActive ? `var(--primary-container)` : `var(--surface-container-low)`;
+      const txt = isActive ? `var(--on-primary-container)` : `var(--on-surface)`;
+      return `
+        <g style="cursor:pointer;" onclick="setSimStep(${i})">
+          <rect x="${n.x + 4}" y="${n.y + 4}" width="${n.w}" height="${n.h}" fill="var(--outline)"/>
+          <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="${fill}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="${n.x + n.w / 2}" y="${n.y + 24}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${txt}">${n.title}</text>
+          <text x="${n.x + n.w / 2}" y="${n.y + 41}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="${txt}">${n.sub}</text>
+        </g>
+      `;
+    }).join('');
+
+    svgHost.innerHTML = `
+      <svg viewBox="0 0 620 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram siklus iteratif Agile">
+        <rect x="0" y="0" width="620" height="295" fill="var(--background)"/>
+        <!-- Cycle connectors -->
+        <path d="M 110 112 L 110 64 L 234 64" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="230,58 240,64 230,70" fill="var(--outline)"/>
+        <path d="M 376 64 L 504 64 L 504 106" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="498,102 504,112 510,102" fill="var(--outline)"/>
+        <path d="M 504 164 L 504 212 L 382 212" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="386,206 376,212 386,218" fill="var(--outline)"/>
+        <path d="M 240 212 L 110 212 L 110 170" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="104,174 110,164 116,174" fill="var(--outline)"/>
+        <!-- Center badge -->
+        <rect x="248" y="114" width="120" height="48" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+        <text x="308" y="135" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-primary)">SIKLUS SPRINT</text>
+        <text x="308" y="151" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary)">Rilis Inkremen</text>
+        ${boxes}
+        <text x="310" y="276" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">SETIAP PUTARAN MENGHASILKAN POTONGAN NILAI YANG BISA LANGSUNG DIUJI</text>
+      </svg>
+    `;
+  } else {
+    // Hybrid SVG
+    const s0 = stepIdx === 0;
+    const s1 = stepIdx === 1;
+    const s2 = stepIdx === 2;
+    const s3 = stepIdx === 3;
+    svgHost.innerHTML = `
+      <svg viewBox="0 0 620 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram jalur ganda Hybrid">
+        <rect x="0" y="0" width="620" height="295" fill="var(--background)"/>
+        <!-- Step 1: Split Box -->
+        <g style="cursor:pointer;" onclick="setSimStep(0)">
+          <rect x="24" y="99" width="110" height="84" fill="var(--outline)"/>
+          <rect x="20" y="95" width="110" height="84" fill="${s0 ? 'var(--primary-container)' : 'var(--surface-container-low)'}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="75" y="128" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">1. PEMETAAN</text>
+          <text x="75" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">Stabil vs</text>
+          <text x="75" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">Tidak Pasti</text>
+        </g>
+
+        <!-- Split paths -->
+        <path d="M 130 120 L 175 68 L 195 68" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <path d="M 130 156 L 175 208 L 195 208" fill="none" stroke="var(--outline)" stroke-width="3"/>
+
+        <!-- Step 2: Top Track Predictive -->
+        <g style="cursor:pointer;" onclick="setSimStep(1)">
+          <rect x="199" y="34" width="236" height="68" fill="var(--outline)"/>
+          <rect x="195" y="30" width="236" height="68" fill="${s1 ? 'var(--primary-container)' : 'var(--tertiary)'}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="313" y="57" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${s1 ? 'var(--on-primary-container)' : 'var(--on-primary)'}">2. JALUR PREDIKTIF (WATERFALL)</text>
+          <text x="313" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="${s1 ? 'var(--on-primary-container)' : 'var(--on-primary)'}">Anggaran • Pengadaan • Hardware • Izin</text>
+        </g>
+
+        <!-- Step 3: Bottom Track Adaptive -->
+        <g style="cursor:pointer;" onclick="setSimStep(2)">
+          <rect x="199" y="176" width="236" height="68" fill="var(--outline)"/>
+          <rect x="195" y="172" width="236" height="68" fill="${s2 ? 'var(--primary-container)' : 'var(--surface-container-low)'}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="313" y="199" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">3. JALUR ADAPTIF (AGILE)</text>
+          <text x="313" y="219" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface)">Sprint Software • Prototipe • Umpan Balik</text>
+        </g>
+
+        <!-- Vertical sync connector -->
+        <line x1="313" y1="98" x2="313" y2="172" stroke="var(--data-1)" stroke-width="4" stroke-dasharray="6,4"/>
+
+        <!-- Merge paths -->
+        <path d="M 431 64 L 460 64 L 480 120" fill="none" stroke="var(--outline)" stroke-width="3"/>
+        <path d="M 431 206 L 460 206 L 480 154" fill="none" stroke="var(--outline)" stroke-width="3"/>
+
+        <!-- Step 4: Integration Node -->
+        <g style="cursor:pointer;" onclick="setSimStep(3)">
+          <rect x="484" y="89" width="120" height="94" fill="var(--outline)"/>
+          <rect x="480" y="85" width="120" height="94" fill="${s3 ? 'var(--primary-container)' : 'var(--primary)'}" stroke="var(--outline)" stroke-width="3"/>
+          <text x="540" y="118" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="${s3 ? 'var(--on-primary-container)' : 'var(--on-primary)'}">4. TITIK</text>
+          <text x="540" y="135" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="${s3 ? 'var(--on-primary-container)' : 'var(--on-primary)'}">INTEGRASI</text>
+          <text x="540" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="${s3 ? 'var(--on-primary-container)' : 'var(--on-primary)'}">Tata Kelola</text>
+        </g>
+
+        <text x="310" y="276" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">GARIS MERAH PUTUS-PUTUS: TITIK KOORDINASI ANTARA JALUR PREDIKTIF &amp; ADAPTIF</text>
+      </svg>
+    `;
+  }
+}
+
+// === CASE STUDY STEP HIGHLIGHTER ===
+function advanceCaseHighlight(key) {
+  const list = document.getElementById('case-list-' + key);
+  if (!list) return;
+  const items = list.querySelectorAll('li');
+  if (!items.length) return;
+  appState.caseIndex[key] = (appState.caseIndex[key] + 1) % items.length;
+  renderCaseHighlights();
+  persistState();
+}
+
+function renderCaseHighlights() {
+  ['wf', 'ag', 'hy'].forEach((key) => {
+    const list = document.getElementById('case-list-' + key);
+    if (!list) return;
+    const items = list.querySelectorAll('li');
+    const active = appState.caseIndex[key] || 0;
+    items.forEach((li, i) => {
+      li.classList.toggle('is-highlighted', i === active);
+    });
+  });
+}
+
+// === COMPARISON TABLE FILTER ===
+function filterMatrix(group) {
+  appState.matrixFilter = group;
+  ['all', 'plan', 'exec', 'gov'].forEach((g) => {
+    const btn = document.getElementById('tbl-filter-' + g);
+    if (btn) btn.classList.toggle('btn--active', g === group);
+  });
+  const tbody = document.getElementById('matrix-tbody');
+  if (!tbody) return;
+  const rows = tbody.querySelectorAll('tr');
+  rows.forEach((tr) => {
+    const rowGroup = tr.getAttribute('data-group');
+    const show = group === 'all' || rowGroup === group;
+    tr.classList.toggle('row-hidden', !show);
+  });
+  persistState();
+}
+
+// === SPECTRUM BAR CHART (SVG) ===
+function selectChartDim(idx) {
+  appState.chartDim = idx;
+  renderSpectrumChart();
+  persistState();
+}
+
+function renderSpectrumChart() {
+  const idx = appState.chartDim || 0;
+  const dim = CHART_DIMS[idx] || CHART_DIMS[0];
+
+  CHART_DIMS.forEach((_, i) => {
+    const btn = document.getElementById('chart-dim-' + i);
+    if (btn) btn.classList.toggle('btn--active', i === idx);
+  });
+
+  const tEl = document.getElementById('chart-insight-title');
+  const bEl = document.getElementById('chart-insight-body');
+  if (tEl) tEl.textContent = dim.title;
+  if (bEl) bEl.textContent = dim.body;
+
+  const wrap = document.getElementById('spectrum-chart-wrap');
+  if (!wrap) return;
+
+  const bars = [
+    { label: `WATERFALL`, val: dim.wf, color: `var(--data-2)` },
+    { label: `HYBRID`, val: dim.hy, color: `var(--data-3)` },
+    { label: `AGILE`, val: dim.ag, color: `var(--data-4)` }
+  ];
+
+  const maxW = 360;
+  const rowsSvg = bars.map((b, i) => {
+    const y = 34 + i * 74;
+    const w = (b.val / 10) * maxW;
+    return `
+      <text x="16" y="${y + 24}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">${b.label}</text>
+      <rect x="130" y="${y}" width="${w}" height="38" fill="${b.color}" stroke="var(--outline)" stroke-width="2"/>
+      <text x="${140 + w}" y="${y + 25}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">${b.val} / 10</text>
+    `;
+  }).join('');
+
+  const gridLines = [0, 2, 4, 6, 8, 10].map((tick) => {
+    const gx = 130 + (tick / 10) * maxW;
+    return `
+      <line x1="${gx}" y1="20" x2="${gx}" y2="245" stroke="var(--outline-variant)" stroke-width="1"/>
+      <text x="${gx}" y="266" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">${tick}</text>
+    `;
+  }).join('');
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik perbandingan ${dim.title}">
+      ${gridLines}
+      <line x1="130" y1="20" x2="130" y2="245" stroke="var(--outline)" stroke-width="2"/>
+      <line x1="130" y1="245" x2="510" y2="245" stroke="var(--outline)" stroke-width="2"/>
+      ${rowsSvg}
+    </svg>
+  `;
+}
+
+// === HYBRID 5-STEP CHECKLIST ===
+function toggleCheck(input) {
+  const id = input.getAttribute('data-check-id');
+  if (!id) return;
+  appState.checklist[id] = Boolean(input.checked);
+  renderChecklist();
+  persistState();
+}
+
+function renderChecklist() {
+  const inputs = document.querySelectorAll('input[data-check-id]');
+  let count = 0;
+  inputs.forEach((inp) => {
+    const id = inp.getAttribute('data-check-id');
+    const checked = Boolean(appState.checklist[id]);
+    inp.checked = checked;
+    if (checked) count++;
+    const labelEl = inp.closest('.check-item');
+    if (labelEl) labelEl.classList.toggle('is-checked', checked);
+  });
+
+  const txt = document.getElementById('hybrid-progress-text');
+  if (txt) txt.textContent = `${count} dari ${inputs.length} praktik siap diterapkan`;
+
+  const fill = document.getElementById('hybrid-progress-fill');
+  if (fill) fill.style.width = `${(count / Math.max(1, inputs.length)) * 100}%`;
+
+  const bar = document.getElementById('hybrid-progress-bar');
+  if (bar) bar.setAttribute('aria-valuenow', String(count));
+}
+
+function resetChecklist(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Klik lagi untuk reset`;
+    setTimeout(() => {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Checklist`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Reset Checklist`;
+  appState.checklist = {};
+  renderChecklist();
+  persistState();
+}
+
+// === INTERACTIVE DECISION LAB ===
+function applyLabPreset(preset) {
+  if (preset === 'warehouse') {
+    appState.lab = { stability: 5, seq: 5, reg: 5, stake: 2, cost: 5 };
+  } else if (preset === 'mobileapp') {
+    appState.lab = { stability: 1, seq: 2, reg: 2, stake: 5, cost: 2 };
+  } else {
+    appState.lab = { stability: 3, seq: 4, reg: 4, stake: 4, cost: 3 };
+  }
+  syncLabSlidersFromState();
+  renderDecisionLab();
+  persistState();
+}
+
+function syncLabSlidersFromState() {
+  const s = appState.lab;
+  const map = {
+    'sl-stability': s.stability,
+    'sl-seq': s.seq,
+    'sl-reg': s.reg,
+    'sl-stake': s.stake,
+    'sl-cost': s.cost
+  };
+  Object.keys(map).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = String(map[id]);
+  });
+}
+
+function updateDecisionLab() {
+  const st = Number((document.getElementById('sl-stability') || {}).value || 3);
+  const sq = Number((document.getElementById('sl-seq') || {}).value || 3);
+  const rg = Number((document.getElementById('sl-reg') || {}).value || 3);
+  const sk = Number((document.getElementById('sl-stake') || {}).value || 3);
+  const cs = Number((document.getElementById('sl-cost') || {}).value || 3);
+
+  appState.lab = { stability: st, seq: sq, reg: rg, stake: sk, cost: cs };
+  renderDecisionLab();
+  persistState();
+}
+
+function renderDecisionLab() {
+  const { stability, seq, reg, stake, cost } = appState.lab;
+
+  const valMap = {
+    'val-stability': `${stability} / 5`,
+    'val-seq': `${seq} / 5`,
+    'val-reg': `${reg} / 5`,
+    'val-stake': `${stake} / 5`,
+    'val-cost': `${cost} / 5`
+  };
+  Object.keys(valMap).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = valMap[id];
+  });
+
+  // Grounded heuristic model reflecting AIMS criteria
+  const wfRaw = (stability * 22 + seq * 22 + reg * 20 + (6 - stake) * 14 + cost * 22) / 5;
+  const agRaw = ((6 - stability) * 24 + (6 - seq) * 18 + (6 - reg) * 18 + stake * 22 + (6 - cost) * 18) / 5;
+
+  // Hybrid shines when conditions are mixed (both predictive pressures and adaptive needs coexist)
+  const predictiveLoad = (stability + seq + reg + cost) / 4;
+  const adaptivePull = ((6 - stability) + stake + (6 - cost)) / 3;
+  const mixIntensity = 5 - Math.abs(predictiveLoad - adaptivePull);
+  const hyRaw = Math.min(96, Math.max(38, Math.round((mixIntensity * 14) + ((predictiveLoad + adaptivePull) * 3.5))));
+
+  const wfPct = Math.round(wfRaw);
+  const agPct = Math.round(agRaw);
+  const hyPct = Math.round(hyRaw);
+
+  const setBar = (idPct, idBar, val) => {
+    const pEl = document.getElementById(idPct);
+    const bEl = document.getElementById(idBar);
+    if (pEl) pEl.textContent = `${val}%`;
+    if (bEl) bEl.style.width = `${val}%`;
+  };
+  setBar('pct-wf', 'bar-wf', wfPct);
+  setBar('pct-ag', 'bar-ag', agPct);
+  setBar('pct-hy', 'bar-hy', hyPct);
+
+  let winner = `HYBRID`;
+  let badge = `KOMBINASI TERARAH`;
+  let badgeClass = `tag-badge tag-badge--ink`;
+  let reason = ``;
+  let tips = [];
+
+  if (wfPct >= agPct + 12 && wfPct >= hyPct) {
+    winner = `WATERFALL`;
+    badge = `PREDIKTIF & BERURUTAN`;
+    badgeClass = `tag-badge tag-badge--blue`;
+    reason = `Kondisi proyek Anda sangat menekankan stabilitas awal, ketergantungan berurutan yang ketat, regulasi formal, atau biaya perubahan akhir yang tinggi. Urutan fase yang terkontrol memberi perlindungan terbaik.`;
+    tips = [
+      `Kunci spesifikasi kebutuhan dan gambar kerja sejelas mungkin sebelum eksekusi dimulai.`,
+      `Amankan persetujuan formal dan izin regulasi sebelum masuk ke fase berbiaya tinggi.`,
+      `Gunakan proses kendali perubahan yang ketat jika ada permintaan revisi di tengah jalan.`
+    ];
+  } else if (agPct >= wfPct + 12 && agPct >= hyPct) {
+    winner = `AGILE`;
+    badge = `ADAPTIF & ITERATIF`;
+    badgeClass = `tag-badge tag-badge--yellow`;
+    reason = `Kebutuhan proyek Anda cenderung masih berevolusi, pemangku kepentingan siap memberi umpan balik rutin, dan biaya perubahan masih terkendali. Pengiriman bertahap memaksimalkan nilai.`;
+    tips = [
+      `Pecah pekerjaan menjadi backlog prioritas dan rilis potongan paling bernilai lebih dulu.`,
+      `Jadwalkan demo rutin dengan pengguna nyata setiap akhir iterasi singkat.`,
+      `Tunjuk pemilik produk (Product Owner) yang berwenang menyusun ulang prioritas.`
+    ];
+  } else {
+    winner = `HYBRID`;
+    badge = `KOMBINASI TERARAH`;
+    badgeClass = `tag-badge tag-badge--ink`;
+    reason = `Proyek Anda menunjukkan tarik-menarik nyata antara tuntutan kepastian (regulasi, ketergantungan, atau biaya risiko) dengan kebutuhan kelincahan serta umpan balik pengguna. Model Hybrid memungkinkan Anda memisahkan kedua arus tersebut secara cerdas.`;
+    tips = [
+      `Kelompokkan komponen mana yang harus dikunci prediktif (anggaran, pengadaan, kepatuhan) dan mana yang dikerjakan secara iteratif.`,
+      `Tetapkan titik integrasi rutin agar tim prediktif dan tim adaptif tetap sinkron.`,
+      `Buat jalur eskalasi jelas jika temuan iteratif berpotensi menyentuh kontrak atau tonggak tetap.`
+    ];
+  }
+
+  const rTitle = document.getElementById('lab-rec-title');
+  const rBadge = document.getElementById('lab-rec-badge');
+  const rReason = document.getElementById('lab-rec-reason');
+  const rTips = document.getElementById('lab-rec-tips');
+
+  if (rTitle) rTitle.textContent = winner;
+  if (rBadge) {
+    rBadge.textContent = badge;
+    rBadge.className = badgeClass;
+  }
+  if (rReason) rReason.textContent = reason;
+  if (rTips) {
+    rTips.innerHTML = tips.map((t) => `<li>${t}</li>`).join('');
+  }
+}
+
+// === QUIZ ===
+function selectQuizOption(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  persistState();
+}
+
+function resetQuiz(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Klik lagi untuk ulang`;
+    setTimeout(() => {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Ulangi Kuis`;
+  appState.quizAnswers = {};
+  renderQuiz();
+  persistState();
+}
+
+function renderQuiz() {
+  const host = document.getElementById('quiz-container');
+  if (!host) return;
+
+  let score = 0;
+  host.innerHTML = QUIZ_DATA.map((q) => {
+    const picked = appState.quizAnswers[q.id];
+    const hasPicked = typeof picked === 'number';
+    const isRight = hasPicked && picked === q.correctIndex;
+    if (isRight) score++;
+
+    const optionsHtml = q.options.map((optText, idx) => {
+      let cls = `btn quiz-opt`;
+      if (hasPicked) {
+        if (idx === q.correctIndex) cls += ` is-correct`;
+        else if (idx === picked) cls += ` is-wrong`;
+      }
+      return `<button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${idx})">${optText}</button>`;
+    }).join('');
+
+    const feedbackHtml = hasPicked ? `
+      <div class="quiz-feedback ${isRight ? 'quiz-feedback--ok' : ''}">
+        <strong>${isRight ? 'Jawaban Tepat:' : 'Pembahasan Pengajar:'}</strong> ${isRight ? q.feedbackOk : q.feedbackWrong}
+      </div>
+    ` : ``;
+
+    return `
+      <article class="block">
+        <p class="prose" style="font-weight: 700;">${q.question}</p>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      </article>
+    `;
+  }).join('');
+
+  const scoreEl = document.getElementById('quiz-score-badge');
+  if (scoreEl) scoreEl.textContent = `SKOR: ${score} / ${QUIZ_DATA.length}`;
+}
+
+// === SCROLL REVEAL ===
+function initRevealObserver() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  els.forEach((el) => obs.observe(el));
+}
+
+// === BOOTSTRAP ===
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, appState, saved);
+      }
+    } catch (e) {
+      // Proceed with defaults
+    }
+  }
+
+  renderSimulator();
+  renderCaseHighlights();
+  filterMatrix(appState.matrixFilter || 'all');
+  renderSpectrumChart();
+  renderChecklist();
+  syncLabSlidersFromState();
+  renderDecisionLab();
+  renderQuiz();
+  initRevealObserver();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

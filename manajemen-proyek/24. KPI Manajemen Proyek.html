@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Memahami KPI Manajemen Proyek: Panduan Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & tint surfaces */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --surface-tag: #f5e6c4;
+      --surface-positive: #e6f2ec;
+      --surface-error: #fceceb;
+      --surface-secondary-tint: #e8f1f4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.6vw, 4.15rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--outline-button);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers (use overflow-x: clip, never overflow: hidden, so sticky scrollytelling works) */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    .section-block {
+      padding: var(--space-2xl) 0;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero {
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0;
+      max-width: 58ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .prose strong { font-weight: 600; }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Quick Roadmap Bar */
+    .roadmap-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .roadmap-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .roadmap-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    /* Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Warm stone sidebar / teacher callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .teacher-note {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .teacher-note-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Project Compass SVG Card */
+    .compass-svg-wrap {
+      min-height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: var(--space-md) 0;
+    }
+    .compass-svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+    }
+    .compass-quadrant {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .compass-quadrant:hover { opacity: 0.88; }
+    .compass-info-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: var(--section-rule);
+    }
+
+    /* Buttons & Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn[aria-pressed="true"], .btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-tag);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-good { background: var(--surface-positive); color: var(--positive); }
+    .status-warn { background: var(--surface-tag); color: var(--warning); }
+    .status-bad  { background: var(--surface-error); color: var(--error); }
+
+    /* Step 1: 4 Pillars + 5 Reasons */
+    .split-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .pillar-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background: var(--surface-container);
+    }
+    .pillar-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+
+    .reason-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reason-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .reason-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Leading vs Lagging comparison cards */
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling for Step 2 (EVM) ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+    }
+    .step {
+      min-height: 62vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .evm-figure-box {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .evm-svg-container {
+      min-height: 300px;
+      margin: var(--space-md) 0;
+    }
+    .evm-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .evm-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .evm-mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .evm-mini-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .formula-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Step 3: Interactive Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .field-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    .kpi-readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .readout-tile {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .readout-tile .value {
+      font-size: 1.75rem;
+      margin: var(--space-xs) 0;
+      display: block;
+    }
+    .gauge-svg-wrap {
+      min-height: 170px;
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+
+    /* Step 4: 32 KPI Explorer */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .search-box-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kpi-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .kpi-desc {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .kpi-formula-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: var(--space-xs);
+    }
+    .kpi-example-panel {
+      background: var(--surface-secondary-tint);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+
+    /* Step 5: Case Studies */
+    .case-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+    }
+    .case-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .case-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .case-table td.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Step 6: Pitfalls, Six Sigma & Quiz */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-2xl);
+    }
+    .quiz-container {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .quiz-q-card {
+      padding: var(--space-lg) 0;
+      border-bottom: var(--card-border);
+    }
+    .quiz-q-card:last-of-type { border-bottom: none; }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--surface-positive);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--surface-error);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback.good { background: var(--surface-positive); color: var(--on-surface); border-left: 3px solid var(--positive); }
+    .quiz-feedback.bad  { background: var(--surface-error); color: var(--on-surface); border-left: 3px solid var(--error); }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal for in-flow cards */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split-two,
+      .scrolly,
+      .sim-layout,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        height: auto;
+        padding-top: var(--space-sm);
+        z-index: 2;
+      }
+      .steps {
+        padding: var(--space-lg) 0;
+      }
+      .step {
+        min-height: 46vh;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .evm-metrics-row { grid-template-columns: 1fr; }
+      .field-inputs { grid-template-columns: 1fr; }
+      .quiz-container { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <!-- HEADER & PEMBUKA -->
+    <header class="hero">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Modul Pembelajaran</span>
+          <span class="dossier-meta">Manajemen Proyek · 6 Langkah Terstruktur</span>
+        </div>
+        <span class="dossier-meta" id="progress-status">Progres Kuis: 0 / 5 Soal</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Memahami KPI Manajemen Proyek: Panduan Langkah demi Langkah</h1>
+          <p class="standfirst">Bagaimana seorang manajer proyek mengetahui apakah timnya benar-benar bergerak menuju keberhasilan—bukan sekadar terlihat sibuk?</p>
+          <p class="prose">Bayangkan Anda sedang menerbangkan pesawat tanpa panel instrumen. Anda tahu mesin menyala, tetapi Anda tidak tahu ketinggian, sisa bahan bakar, atau apakah pesawat masih berada di jalur yang benar. Dalam manajemen proyek, <strong>Key Performance Indicators (KPI)</strong> adalah panel instrumen tersebut.</p>
+          <p class="prose">Secara definisi, KPI manajemen proyek adalah <strong>sekumpulan metrik kuantitatif</strong> yang digunakan organisasi untuk mengevaluasi dan membandingkan kinerja tim dalam mencapai tujuan operasional maupun strategis. Mari kita pelajari cara membaca instrumen ini secara runtut dari dasar hingga studi kasus nyata.</p>
+        </div>
+
+        <!-- Visual Anchor 1: Interactive Project Compass -->
+        <aside class="figure-card" aria-label="Diagram Interaktif Kompas 4 Pilar KPI">
+          <div class="dossier-left">
+            <span class="index-num">VISUAL 00</span>
+            <span class="dossier-meta">Klik Kuadran Kompas</span>
+          </div>
+          <h3 class="card-title">Kompas Kesehatan Proyek</h3>
+          <div class="compass-svg-wrap">
+            <svg class="compass-svg" viewBox="0 0 320 320" role="img" aria-label="Diagram 4 kategori KPI: Ketepatan Waktu, Anggaran, Kualitas, dan Efektivitas">
+              <circle cx="160" cy="160" r="142" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <!-- Kuadran 1: Ketepatan Waktu (Top Left) -->
+              <g class="compass-quadrant" tabindex="0" role="button" aria-label="Kategori Ketepatan Waktu" onclick="selectCompass('timeliness')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCompass('timeliness')">
+                <path d="M160,160 L160,24 A136,136 0 0,0 24,160 Z" fill="var(--data-1)" opacity="0.92" id="q-timeliness"/>
+                <text x="96" y="102" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">KETEPATAN</text>
+                <text x="96" y="119" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">WAKTU</text>
+                <text x="96" y="138" fill="var(--primary-container)" font-family="var(--font-label)" font-size="11" text-anchor="middle">SPI · SV · ES</text>
+              </g>
+              <!-- Kuadran 2: Anggaran (Top Right) -->
+              <g class="compass-quadrant" tabindex="0" role="button" aria-label="Kategori Anggaran" onclick="selectCompass('budget')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCompass('budget')">
+                <path d="M160,160 L296,160 A136,136 0 0,0 160,24 Z" fill="var(--data-2)" opacity="0.92" id="q-budget"/>
+                <text x="224" y="108" fill="var(--on-primary-container)" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">ANGGARAN</text>
+                <text x="224" y="127" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="11" text-anchor="middle">CPI · BV · ROI</text>
+              </g>
+              <!-- Kuadran 3: Kualitas (Bottom Left) -->
+              <g class="compass-quadrant" tabindex="0" role="button" aria-label="Kategori Kualitas" onclick="selectCompass('quality')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCompass('quality')">
+                <path d="M160,160 L24,160 A136,136 0 0,0 160,296 Z" fill="var(--data-3)" opacity="0.92" id="q-quality"/>
+                <text x="96" y="210" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">KUALITAS</text>
+                <text x="96" y="229" fill="var(--primary-container)" font-family="var(--font-label)" font-size="11" text-anchor="middle">QA · CSAT · Rework</text>
+              </g>
+              <!-- Kuadran 4: Efektivitas (Bottom Right) -->
+              <g class="compass-quadrant" tabindex="0" role="button" aria-label="Kategori Efektivitas" onclick="selectCompass('effectiveness')" onkeydown="if(event.key==='Enter'||event.key===' ')selectCompass('effectiveness')">
+                <path d="M160,160 L160,296 A136,136 0 0,0 296,160 Z" fill="var(--data-4)" opacity="0.92" id="q-effectiveness"/>
+                <text x="224" y="210" fill="var(--on-primary)" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">EFEKTIVITAS</text>
+                <text x="224" y="229" fill="var(--primary-container)" font-family="var(--font-label)" font-size="11" text-anchor="middle">BU · RC · ECR</text>
+              </g>
+              <!-- Garis pembagi silang & pusat -->
+              <line x1="160" y1="18" x2="160" y2="302" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <line x1="18" y1="160" x2="302" y2="160" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <circle cx="160" cy="160" r="36" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="160" y="156" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600" text-anchor="middle">MANAJER</text>
+              <text x="160" y="170" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="600" text-anchor="middle">PROYEK</text>
+            </svg>
+          </div>
+          <div class="compass-info-box" id="compass-detail" aria-live="polite">
+            <span class="index-num">PILAR 01 · KETEPATAN WAKTU</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">Memastikan proyek selesai sesuai jadwal. Jika terjadi keterlambatan, KPI ini melacak sumber masalah agar tanggal penyelesaian dapat diperbarui secara akurat.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Peta Perjalanan Belajar -->
+      <nav class="roadmap-strip" aria-label="Peta Langkah Pembelajaran">
+        <a class="roadmap-link" href="#langkah-1">
+          <span class="index-num">LANGKAH 01</span>
+          <span class="roadmap-label">Fondasi, 4 Pilar &amp; Leading vs Lagging</span>
+        </a>
+        <a class="roadmap-link" href="#langkah-2">
+          <span class="index-num">LANGKAH 02</span>
+          <span class="roadmap-label">Memahami Rumus EVM Langkah demi Langkah</span>
+        </a>
+        <a class="roadmap-link" href="#langkah-3">
+          <span class="index-num">LANGKAH 03</span>
+          <span class="roadmap-label">Laboratorium Simulasi Manajer Proyek</span>
+        </a>
+        <a class="roadmap-link" href="#langkah-4">
+          <span class="index-num">LANGKAH 04</span>
+          <span class="roadmap-label">Ensiklopedia 32 KPI Esensial</span>
+        </a>
+        <a class="roadmap-link" href="#langkah-5">
+          <span class="index-num">LANGKAH 05</span>
+          <span class="roadmap-label">Bedah 3 Studi Kasus Dunia Nyata</span>
+        </a>
+        <a class="roadmap-link" href="#langkah-6">
+          <span class="index-num">LANGKAH 06</span>
+          <span class="roadmap-label">Jebakan KPI &amp; Kuis Uji Pemahaman</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- LANGKAH 1: FONDASI & KONSEP INTI -->
+    <section id="langkah-1" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 01</span>
+          <span class="dossier-meta">Fondasi &amp; Prinsip Dasar</span>
+        </div>
+        <span class="dossier-meta">Mengapa &amp; Kapan KPI Ditetapkan</span>
+      </div>
+
+      <h2 class="section-title">Kapan KPI Dibuat dan Mengapa Manajer Proyek Membutuhkannya?</h2>
+      <p class="prose">Kesalahan pemula yang paling sering terjadi adalah baru memikirkan cara mengukur keberhasilan saat proyek sudah berjalan separuh jalan. Dalam praktik terbaiknya, <strong>KPI ditetapkan pada fase perencanaan awal proyek</strong>. Pada tahap itu, KPI menerjemahkan tujuan besar organisasi menjadi target konkret yang menyatukan komitmen lintas departemen.</p>
+
+      <div class="teacher-note">
+        <div class="teacher-note-head">Catatan Pengajar · Dua Cara Memandang Waktu KPI</div>
+        <p style="margin: 0;">Sebelum menghafal rumus, bedakan dua jenis indikator ini: <strong>Leading KPI</strong> ibarat lampu sorot ke depan yang memprediksi risiko sebelum terlambat (contoh: <em>Kapasitas Sumber Daya</em> dan <em>Jam Pelatihan</em>). Sebaliknya, <strong>Lagging KPI</strong> ibarat kaca spion yang mengonfirmasi hasil akhir setelah pekerjaan selesai (contoh: <em>ROI Proyek</em> dan <em>Persentase Selesai Tepat Waktu</em>). Proyek yang sehat memantau keduanya secara seimbang.</p>
+      </div>
+
+      <!-- 4 Pilar Interaktif -->
+      <h3 class="card-title" style="margin-top: var(--space-xl);">Empat Kategori Besar KPI Manajemen Proyek</h3>
+      <p class="prose">Dari puluhan metrik yang ada di dunia industri, hampir semuanya bermuara pada empat pilar utama berikut. Klik setiap pilar untuk melihat fokus pengawasannya:</p>
+
+      <div class="pillar-grid" role="group" aria-label="Pilih kategori KPI">
+        <button type="button" class="pillar-btn" id="pbtn-timeliness" aria-pressed="true" onclick="selectPillar('timeliness')">
+          <span class="index-num">01 · TIMELINESS</span>
+          <span class="pillar-title">Ketepatan Waktu</span>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Menjaga agar durasi dan pencapaian tonggak proyek tidak meleset.</span>
+        </button>
+        <button type="button" class="pillar-btn" id="pbtn-budget" aria-pressed="false" onclick="selectPillar('budget')">
+          <span class="index-num">02 · BUDGET</span>
+          <span class="pillar-title">Anggaran &amp; Biaya</span>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Memastikan pengeluaran tetap terkendali sesuai pagu dana.</span>
+        </button>
+        <button type="button" class="pillar-btn" id="pbtn-quality" aria-pressed="false" onclick="selectPillar('quality')">
+          <span class="index-num">03 · QUALITY</span>
+          <span class="pillar-title">Kualitas Hasil</span>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Menilai kepatuhan standar mutu dan kepuasan pemangku kepentingan.</span>
+        </button>
+        <button type="button" class="pillar-btn" id="pbtn-effectiveness" aria-pressed="false" onclick="selectPillar('effectiveness')">
+          <span class="index-num">04 · EFFECTIVENESS</span>
+          <span class="pillar-title">Efektivitas Sumber Daya</span>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Mengukur efisiensi pemanfaatan waktu kerja, biaya, dan tenaga tim.</span>
+        </button>
+      </div>
+
+      <div class="figure-card" id="pillar-panel" aria-live="polite">
+        <div class="dossier-left" style="margin-bottom: var(--space-xs);">
+          <span class="tag-chip" id="pillar-badge">Pilar 01 · Ketepatan Waktu</span>
+        </div>
+        <h3 class="card-title" id="pillar-heading">Mengawal Garis Waktu dari Awal hingga Serah Terima</h3>
+        <p class="prose" id="pillar-body" style="margin-bottom: var(--space-sm);">KPI ketepatan waktu memastikan proyek rampung sesuai jadwal yang disepakati. Ketika keterlambatan mulai muncul, metrik ini membantu manajer melacak sumber hambatan secara spesifik dan segera menetapkan estimasi penyelesaian terbaru yang realistis.</p>
+        <div class="kpi-formula-box" id="pillar-examples">Metrik andalan: Schedule Performance Index (SPI), Schedule Variance (SV), On-Time Completion Percentage (CP), Earned Schedule (ES), Milestone Achievement Rate.</div>
+      </div>
+
+      <!-- 5 Alasan & 5 Ciri KPI Efektif -->
+      <div class="split-two" style="margin-top: var(--space-xl);">
+        <div class="figure-card reveal-item">
+          <span class="index-num">FUNGSI STRATEGIS</span>
+          <h3 class="card-title" style="margin-bottom: var(--space-md);">5 Alasan KPI Esensial bagi Manajer Proyek</h3>
+          <ul class="reason-list">
+            <li class="reason-item">
+              <span class="index-num">01</span>
+              <div><strong>Memantau Kesehatan Perusahaan:</strong> Bertindak sebagai kartu skor menyeluruh di 4 area vital: Karyawan, Pelanggan, Proses, dan Pendapatan.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">02</span>
+              <div><strong>Mengukur Progres Lintas Waktu:</strong> Memberi bukti kuantitatif apakah tim benar-benar mendekati target pendapatan, margin laba, atau mutu produk.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">03</span>
+              <div><strong>Penyesuaian Cepat Sebelum Terlambat:</strong> Menggabungkan indikator prediktif dan hasil akhir agar koreksi arah bisa segera dilakukan.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">04</span>
+              <div><strong>Memecahkan Akar Masalah:</strong> Menelusuri penyebab penurunan performa (misal menelusuri lesunya penjualan dari jumlah panggilan atau janji temu).</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">05</span>
+              <div><strong>Membaca Pola &amp; Tren Kuartalan:</strong> Mengenali penurunan musiman atau kendala berulang untuk merencanakan pelatihan atau pembaruan sistem.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="aside-box reveal-item">
+          <span class="index-num">STANDAR MUTU</span>
+          <h3 class="card-title" style="margin-bottom: var(--space-md);">5 Ciri KPI yang Dirancang dengan Baik</h3>
+          <ul class="reason-list">
+            <li class="reason-item">
+              <span class="index-num">A</span>
+              <div><strong>Selaras dengan Tujuan Bisnis:</strong> Setiap KPI proyek mendukung sasaran strategis perusahaan, bukan sekadar angka kosmetik.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">B</span>
+              <div><strong>Menjaga Konsistensi Kualitas:</strong> Memberi ukuran objektif agar standar mutu tidak bergantung pada opini semata.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">C</span>
+              <div><strong>Peka terhadap Siklus Waktu:</strong> Berfungsi sebagai alarm dini manajemen waktu di sepanjang fase proyek.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">D</span>
+              <div><strong>Stabil dan Konsisten:</strong> Tidak diubah-ubah di tengah jalan kecuali terjadi pergeseran besar pada tujuan bisnis.</div>
+            </li>
+            <li class="reason-item">
+              <span class="index-num">E</span>
+              <div><strong>Menghasilkan Wawasan Nyata:</strong> Angka yang terukur langsung memandu keputusan manajerial dan pembagian tanggung jawab.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2: STICKY SCROLLYTELLING EVM -->
+    <section id="langkah-2" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 02</span>
+          <span class="dossier-meta">Pelajaran Inti · Earned Value Management (EVM)</span>
+        </div>
+        <span class="dossier-meta">Gulir ke Bawah untuk Melihat Grafik Berevolusi</span>
+      </div>
+
+      <h2 class="section-title">Membongkar Rahasia Tiga Angka Utama: PV, EV, dan AC</h2>
+      <p class="prose">Banyak pelajar merasa gentar melihat rumus seperti <code>CPI = EV / AC</code> atau <code>SPI = EV / PV</code>. Padahal, seluruh sistem pemantauan anggaran dan jadwal proyek sebenarnya hanya bertumpu pada <strong>tiga nilai dasar</strong>. Mari ikuti kisah proyek aplikasi CRM berdurasi 6 bulan dengan total anggaran (<em>Budget at Completion</em>) sebesar <strong>$200.000</strong> pada titik evaluasi bulan ke-4.</p>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-label="Grafik Interaktif Evolusi Earned Value Management">
+          <div class="evm-figure-box">
+            <div class="dossier-left" style="margin-bottom: var(--space-xs);">
+              <span class="index-num" id="evm-step-tag">TAHAP 1 / 6</span>
+              <span class="dossier-meta" id="evm-step-sub">Baseline Perencanaan</span>
+            </div>
+            <h3 class="card-title" id="evm-chart-title">Planned Value (PV): Target yang Seharusnya Selesai</h3>
+
+            <div class="evm-svg-container">
+              <svg class="evm-svg" viewBox="0 0 520 290" role="img" aria-label="Grafik garis perkembangan PV, EV, dan AC dari Bulan 1 hingga Bulan 6">
+                <!-- Gridlines horizontal -->
+                <line x1="56" y1="36" x2="496" y2="36" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+                <line x1="56" y1="86" x2="496" y2="86" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+                <line x1="56" y1="136" x2="496" y2="136" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+                <line x1="56" y1="186" x2="496" y2="186" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+                <!-- Baseline sumbu X & Y -->
+                <line x1="56" y1="236" x2="496" y2="236" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <line x1="56" y1="24" x2="56" y2="236" stroke="var(--on-surface)" stroke-width="1"/>
+
+                <!-- Label Y ($k) -->
+                <text x="48" y="40" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">$200k</text>
+                <text x="48" y="90" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">$150k</text>
+                <text x="48" y="140" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">$100k</text>
+                <text x="48" y="190" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">$50k</text>
+                <text x="48" y="240" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">$0</text>
+
+                <!-- Label X (Bulan 0 - 6) -->
+                <text x="56" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B0</text>
+                <text x="129" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B1</text>
+                <text x="202" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B2</text>
+                <text x="276" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B3</text>
+                <text x="349" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">B4 (Saat Ini)</text>
+                <text x="422" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B5</text>
+                <text x="496" y="256" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B6</text>
+
+                <!-- Garis vertikal evaluasi Bulan 4 -->
+                <line x1="349" y1="24" x2="349" y2="236" stroke="var(--on-surface-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Kurva PV penuh (rencana B0->B6, putus-putus untuk masa depan B4->B6) -->
+                <polyline points="349,106 422,68 496,36" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"/>
+                <!-- Kurva PV aktif B0->B4: (56,236) (129,211) (202,176) (276,141) (349,106) -->
+                <polyline id="line-pv" points="56,236 129,211 202,176 276,141 349,106" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linejoin="round"/>
+                <circle id="dot-pv" cx="349" cy="106" r="5" fill="var(--data-1)"/>
+                <text id="lbl-pv" x="357" y="102" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">PV: $130k</text>
+
+                <!-- Kurva EV B0->B4: (56,236) (129,214) (202,186) (276,152) (349,116) -->
+                <g id="group-ev" style="opacity: 0; transition: opacity var(--dur-long) var(--ease-out);">
+                  <polyline points="56,236 129,214 202,186 276,152 349,116" fill="none" stroke="var(--data-3)" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="349" cy="116" r="5" fill="var(--data-3)"/>
+                  <text x="357" y="122" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-3)">EV: $120k</text>
+                </g>
+
+                <!-- Kurva AC B0->B4: (56,236) (129,208) (202,171) (276,133) (349,101) -->
+                <g id="group-ac" style="opacity: 0; transition: opacity var(--dur-long) var(--ease-out);">
+                  <polyline points="56,236 129,208 202,171 276,133 349,101" fill="none" stroke="var(--data-4)" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="349" cy="101" r="5" fill="var(--data-4)"/>
+                  <text x="357" y="90" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">AC: $135k</text>
+                </g>
+
+                <!-- Anotasi SV (EV vs PV) -->
+                <g id="group-sv" style="opacity: 0; transition: opacity var(--dur-long) var(--ease-out);">
+                  <line x1="341" y1="106" x2="341" y2="116" stroke="var(--data-2)" stroke-width="4"/>
+                  <rect x="192" y="106" width="140" height="24" rx="3" fill="var(--surface-tag)" stroke="var(--data-2)"/>
+                  <text x="262" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--tertiary)">SV = -$10k · SPI 0.92</text>
+                </g>
+
+                <!-- Anotasi BV (EV vs AC) -->
+                <g id="group-bv" style="opacity: 0; transition: opacity var(--dur-long) var(--ease-out);">
+                  <line x1="333" y1="101" x2="333" y2="116" stroke="var(--error)" stroke-width="4"/>
+                  <rect x="184" y="76" width="142" height="24" rx="3" fill="var(--surface-error)" stroke="var(--error)"/>
+                  <text x="255" y="92" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--error)">BV = -$15k · CPI 0.89</text>
+                </g>
+
+                <!-- Anotasi Earned Schedule (ES): proyeksi horizontal dari EV ($120k, y=116) ke kurva PV (x=327) -->
+                <g id="group-es" style="opacity: 0; transition: opacity var(--dur-long) var(--ease-out);">
+                  <line x1="327" y1="116" x2="349" y2="116" stroke="var(--secondary)" stroke-width="2.5"/>
+                  <line x1="327" y1="116" x2="327" y2="236" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle cx="327" cy="116" r="4.5" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2"/>
+                  <rect x="200" y="198" width="144" height="26" rx="3" fill="var(--surface-secondary-tint)" stroke="var(--secondary)"/>
+                  <text x="272" y="215" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">ES = 3,7 Bln (Tertinggal 0,3)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="evm-metrics-row" aria-live="polite">
+              <div class="evm-mini-stat">
+                <span class="dossier-meta">Nilai Rencana (PV)</span>
+                <span class="evm-mini-val" id="evm-val-pv">$130.000</span>
+              </div>
+              <div class="evm-mini-stat">
+                <span class="dossier-meta">Nilai Hasil (EV)</span>
+                <span class="evm-mini-val" id="evm-val-ev">—</span>
+              </div>
+              <div class="evm-mini-stat">
+                <span class="dossier-meta">Biaya Aktual (AC)</span>
+                <span class="evm-mini-val" id="evm-val-ac">—</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="evm-steps"></div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: LABORATORIUM SIMULASI -->
+    <section id="langkah-3" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 03</span>
+          <span class="dossier-meta">Praktik Langsung</span>
+        </div>
+        <span class="dossier-meta">Simulasi Diagnostik Manajer Proyek</span>
+      </div>
+
+      <h2 class="section-title">Laboratorium KPI: Uji Coba Angka Proyek Anda Sendiri</h2>
+      <p class="prose">Sekarang giliran Anda memegang kendali. Ubah angka <strong>Planned Value</strong>, <strong>Earned Value</strong>, <strong>Actual Cost</strong>, dan jam kerja di bawah ini—atau muat salah satu skenario nyata dari industri TI, Konstruksi, dan Kesehatan—untuk melihat bagaimana CPI, SPI, Varians, dan Utilisasi langsung berubah beserta diagnosis pengajarnya.</p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-lg);" role="group" aria-label="Muat skenario contoh">
+        <span class="dossier-meta">Muat Skenario:</span>
+        <button type="button" class="btn" onclick="applySimPreset('it')">Kasus TI: CRM SaaS</button>
+        <button type="button" class="btn" onclick="applySimPreset('const')">Kasus Konstruksi: Gedung</button>
+        <button type="button" class="btn" onclick="applySimPreset('health')">Kasus RS: Sistem EHR</button>
+        <button type="button" class="btn btn-primary" onclick="applySimPreset('ideal')">Proyek Sehat Ideal</button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Kolom Input -->
+        <div class="figure-card">
+          <span class="index-num">INPUT PARAMETER PROYEK</span>
+          <h3 class="card-title">Atur Nilai Kinerja (dalam Ribu USD &amp; Jam)</h3>
+
+          <div class="control-group">
+            <div class="field-row">
+              <label class="field-label" for="num-pv">
+                <span>Planned Value (PV) — Target Rencana ($k)</span>
+                <span class="dossier-meta">Skala 20–2.500</span>
+              </label>
+              <div class="field-inputs">
+                <input type="range" id="range-pv" min="20" max="2500" step="10" value="130" aria-label="Slider Planned Value" oninput="syncSimFromSlider('pv', this.value)">
+                <input type="number" id="num-pv" min="20" max="2500" step="10" value="130" oninput="syncSimFromNumber('pv', this.value)">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="num-ev">
+                <span>Earned Value (EV) — Nilai Pekerjaan Selesai ($k)</span>
+                <span class="dossier-meta">Skala 10–2.500</span>
+              </label>
+              <div class="field-inputs">
+                <input type="range" id="range-ev" min="10" max="2500" step="10" value="120" aria-label="Slider Earned Value" oninput="syncSimFromSlider('ev', this.value)">
+                <input type="number" id="num-ev" min="10" max="2500" step="10" value="120" oninput="syncSimFromNumber('ev', this.value)">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="num-ac">
+                <span>Actual Cost (AC) — Biaya Aktual Keluar ($k)</span>
+                <span class="dossier-meta">Skala 10–2.500</span>
+              </label>
+              <div class="field-inputs">
+                <input type="range" id="range-ac" min="10" max="2500" step="10" value="135" aria-label="Slider Actual Cost" oninput="syncSimFromSlider('ac', this.value)">
+                <input type="number" id="num-ac" min="10" max="2500" step="10" value="135" oninput="syncSimFromNumber('ac', this.value)">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="num-bh">
+                <span>Billable Hours — Jam Kerja Produktif/Tertagih</span>
+                <span class="dossier-meta">Jam</span>
+              </label>
+              <div class="field-inputs">
+                <input type="range" id="range-bh" min="100" max="25000" step="40" value="2160" aria-label="Slider Billable Hours" oninput="syncSimFromSlider('bh', this.value)">
+                <input type="number" id="num-bh" min="100" max="25000" step="40" value="2160" oninput="syncSimFromNumber('bh', this.value)">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="num-ah">
+                <span>Available Hours — Total Jam Tersedia</span>
+                <span class="dossier-meta">Jam</span>
+              </label>
+              <div class="field-inputs">
+                <input type="range" id="range-ah" min="200" max="25000" step="40" value="2400" aria-label="Slider Available Hours" oninput="syncSimFromSlider('ah', this.value)">
+                <input type="number" id="num-ah" min="200" max="25000" step="40" value="2400" oninput="syncSimFromNumber('ah', this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Output & Diagnosis -->
+        <div class="figure-card">
+          <div class="dossier-left" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">HASIL KALKULASI OTOMATIS</span>
+            <span class="status-badge status-bad" id="sim-overall-badge">Perlu Koreksi Biaya &amp; Jadwal</span>
+          </div>
+
+          <div class="kpi-readout-grid">
+            <div class="readout-tile">
+              <span class="dossier-meta">CPI (EV / AC)</span>
+              <span class="value" id="out-cpi">0.89</span>
+              <span class="status-badge status-bad" id="badge-cpi">Overbudget (&lt; 1.0)</span>
+            </div>
+            <div class="readout-tile">
+              <span class="dossier-meta">SPI (EV / PV)</span>
+              <span class="value" id="out-spi">0.92</span>
+              <span class="status-badge status-bad" id="badge-spi">Terlambat (&lt; 1.0)</span>
+            </div>
+            <div class="readout-tile">
+              <span class="dossier-meta">Budget Variance</span>
+              <span class="value" id="out-bv">-$15k</span>
+              <span class="dossier-meta" id="sub-bv">EV - AC</span>
+            </div>
+            <div class="readout-tile">
+              <span class="dossier-meta">Billable Utilization</span>
+              <span class="value" id="out-bu">90%</span>
+              <span class="dossier-meta" id="sub-bu">2.160 / 2.400 jam</span>
+            </div>
+          </div>
+
+          <!-- Visual Benchmark Bar SVG -->
+          <div class="gauge-svg-wrap">
+            <svg viewBox="0 0 460 165" style="width: 100%; height: auto; display: block;" role="img" aria-label="Grafik batang perbandingan CPI dan SPI terhadap garis target 1.00">
+              <text x="0" y="16" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">PERBANDINGAN INDEKS TERHADAP TARGET 1.00 (SKALA 0.00 – 1.50)</text>
+              <!-- Garis target 1.00 pada x = 300 (skala 0..1.5 => 1.0 berada di 2/3 dari 360px + offset 70 = 310) -->
+              <line x1="70" y1="30" x2="70" y2="140" stroke="var(--on-surface)" stroke-width="1"/>
+              <line x1="310" y1="28" x2="310" y2="145" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="310" y="158" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">Target = 1.00</text>
+              <text x="70" y="158" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.00</text>
+              <text x="430" y="158" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">1.50</text>
+
+              <!-- Bar CPI -->
+              <text x="62" y="64" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">CPI</text>
+              <rect x="70" y="45" width="360" height="28" rx="3" fill="var(--surface-container)"/>
+              <rect id="bar-cpi" x="70" y="45" width="213" height="28" rx="3" fill="var(--data-4)"/>
+              <text id="bar-cpi-lbl" x="290" y="64" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">0.89</text>
+
+              <!-- Bar SPI -->
+              <text x="62" y="114" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">SPI</text>
+              <rect x="70" y="95" width="360" height="28" rx="3" fill="var(--surface-container)"/>
+              <rect id="bar-spi" x="70" y="95" width="221" height="28" rx="3" fill="var(--data-1)"/>
+              <text id="bar-spi-lbl" x="298" y="114" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">0.92</text>
+            </svg>
+          </div>
+
+          <div class="aside-box" id="sim-diagnosis" aria-live="polite">
+            <span class="index-num">DIAGNOSIS PENGAJAR</span>
+            <p id="sim-diagnosis-text" style="margin: var(--space-xs) 0 0; font-size: 0.95rem;">Nilai CPI 0.89 menandakan setiap $1 yang dikeluarkan baru menghasilkan nilai pekerjaan $0.89 (boros $15k). Sementara SPI 0.92 berarti progres tertinggal 8% dari rencana. Untungnya, Billable Utilization 90% sangat tinggi—tim bekerja produktif pada tugas tertagih sehingga efisiensi biaya masih bisa dikejar pada sprint berikutnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 4: ENSIKLOPEDIA 32 KPI -->
+    <section id="langkah-4" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 04</span>
+          <span class="dossier-meta">Referensi Lengkap · 32 Metrik</span>
+        </div>
+        <span class="dossier-meta" id="kpi-count-label">Menampilkan 32 dari 32 KPI</span>
+      </div>
+
+      <h2 class="section-title">Ensiklopedia 32 KPI Esensial Manajemen Proyek</h2>
+      <p class="prose">Setelah menguasai tiga metrik inti EVM, saatnya mengenal keseluruhan <strong>32 KPI esensial</strong> yang digunakan manajer proyek profesional. Gunakan penyaring kategori atau kotak pencarian di bawah ini untuk mempelajari rumus, fungsi, dan contoh penerapannya satu per satu.</p>
+
+      <div class="filter-toolbar">
+        <div class="search-box-wrap">
+          <label for="kpi-search" style="font-weight: 600; font-size: 0.9375rem;">Cari Nama KPI, Singkatan, atau Kata Kunci</label>
+          <input type="text" id="kpi-search" placeholder="Contoh: CPI, WBS, CSAT, risiko, rework…" oninput="filterKpis()">
+        </div>
+        <div class="btn-row" role="group" aria-label="Filter kategori KPI">
+          <button type="button" class="btn is-selected" id="fbtn-all" onclick="setKpiCategory('all')">Semua (32)</button>
+          <button type="button" class="btn" id="fbtn-budget" onclick="setKpiCategory('budget')">Anggaran (8)</button>
+          <button type="button" class="btn" id="fbtn-time" onclick="setKpiCategory('time')">Waktu (7)</button>
+          <button type="button" class="btn" id="fbtn-quality" onclick="setKpiCategory('quality')">Kualitas &amp; Risiko (9)</button>
+          <button type="button" class="btn" id="fbtn-team" onclick="setKpiCategory('team')">Tim &amp; Stakeholder (8)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- LANGKAH 5: STUDI KASUS DUNIA NYATA -->
+    <section id="langkah-5" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 05</span>
+          <span class="dossier-meta">Studi Kasus Lintas Industri</span>
+        </div>
+        <span class="dossier-meta">TI · Konstruksi · Kesehatan</span>
+      </div>
+
+      <h2 class="section-title">Bagaimana KPI Bekerja di Lapangan? Bedah 3 Kasus Nyata</h2>
+      <p class="prose">Rumus baru terasa hidup ketika dipakai memecahkan masalah proyek sungguhan. Pilih salah satu dari tiga industri di bawah ini untuk memeriksa angka KPI aktualnya, membandingkannya pada grafik, dan membaca keputusan manajerial yang diambil.</p>
+
+      <div class="btn-row" role="group" aria-label="Pilih studi kasus industri">
+        <button type="button" class="btn is-selected" id="cbtn-it" onclick="selectCase('it')">01 · Industri TI (CRM SaaS)</button>
+        <button type="button" class="btn" id="cbtn-const" onclick="selectCase('const')">02 · Konstruksi (Gedung $2 Juta)</button>
+        <button type="button" class="btn" id="cbtn-health" onclick="selectCase('health')">03 · Kesehatan (Integrasi EHR)</button>
+      </div>
+
+      <div class="case-grid">
+        <div class="figure-card" id="case-detail-card" aria-live="polite">
+          <span class="tag-chip" id="case-industry-tag">Studi Kasus 1 · Industri TI</span>
+          <h3 class="card-title" id="case-title" style="margin-top: var(--space-sm);">Proyek Pengembangan Aplikasi CRM SaaS (6 Bulan)</h3>
+          <p class="prose" id="case-bg">Sebuah perusahaan SaaS menjalankan proyek 6 bulan untuk membangun aplikasi CRM dengan metodologi Agile. Tim memakai KPI untuk mengawasi produktivitas dan kendali biaya.</p>
+
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>KPI Diterapkan</th>
+                <th>Perhitungan &amp; Angka</th>
+                <th>Interpretasi</th>
+              </tr>
+            </thead>
+            <tbody id="case-tbody"></tbody>
+          </table>
+
+          <div class="teacher-note" style="margin-bottom: 0;">
+            <div class="teacher-note-head">Hasil &amp; Pelajaran Manajerial</div>
+            <p id="case-result" style="margin: 0; font-size: 0.95rem;">Proyek rampung dengan sedikit pembengkakan biaya, namun utilisasi jam tertagih sebesar 90% membantu menutup biaya pada tahap akhir. Manajemen merevisi perencanaan sprint berikutnya berdasarkan umpan balik SPI dan CPI.</p>
+          </div>
+        </div>
+
+        <!-- Visual Perbandingan 3 Kasus -->
+        <div class="figure-card">
+          <span class="index-num">PERBANDINGAN LINTAS KASUS</span>
+          <h3 class="card-title">Ringkasan Kesehatan 3 Proyek Nyata</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md);">Perbandingan indikator efisiensi jadwal (SPI), efisiensi biaya (CPI/BV), dan utilisasi/ketepatan waktu pada tiga proyek studi kasus.</p>
+
+          <div style="min-height: 230px;">
+            <svg viewBox="0 0 420 230" style="width: 100%; height: auto; display: block;" role="img" aria-label="Grafik perbandingan persentase kinerja antara proyek TI, Konstruksi, dan Kesehatan">
+              <line x1="120" y1="20" x2="120" y2="195" stroke="var(--on-surface)" stroke-width="1"/>
+              <line x1="120" y1="195" x2="400" y2="195" stroke="var(--on-surface)" stroke-width="1"/>
+              <!-- Garis target 100% di x = 350 (skala 0..110% -> 100% = 120 + 230 = 350) -->
+              <line x1="350" y1="20" x2="350" y2="195" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="350" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--tertiary)">Target 100%</text>
+              <text x="120" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">0%</text>
+
+              <!-- Kasus 1 TI -->
+              <text x="112" y="45" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">TI · CPI (0.89)</text>
+              <rect x="120" y="32" width="205" height="18" fill="var(--data-4)" rx="2"/>
+              <text x="331" y="45" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">89%</text>
+
+              <text x="112" y="70" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">TI · BU (90%)</text>
+              <rect x="120" y="57" width="207" height="18" fill="var(--data-3)" rx="2"/>
+              <text x="333" y="70" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">90%</text>
+
+              <!-- Kasus 2 Konstruksi -->
+              <text x="112" y="105" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">Konst. · EV/AC</text>
+              <rect x="120" y="92" width="212" height="18" fill="var(--data-2)" rx="2"/>
+              <text x="338" y="105" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">92%</text>
+
+              <text x="112" y="130" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">Konst. · CP (80%)</text>
+              <rect x="120" y="117" width="184" height="18" fill="var(--data-1)" rx="2"/>
+              <text x="310" y="130" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">80%</text>
+
+              <!-- Kasus 3 Kesehatan -->
+              <text x="112" y="165" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">RS · SPI (0.90)</text>
+              <rect x="120" y="152" width="207" height="18" fill="var(--data-1)" rx="2"/>
+              <text x="333" y="165" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">90%</text>
+
+              <text x="112" y="190" text-anchor="end" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">RS · Retensi (95%)</text>
+              <rect x="120" y="177" width="218" height="18" fill="var(--data-3)" rx="2"/>
+              <text x="344" y="190" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">95%</text>
+            </svg>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm);">Catatan: EV/AC Konstruksi = $1.800k / $1.950k ≈ 92%; Retensi RS = 100% − 5% Churn Rate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 6: JEBAKAN, SIX SIGMA & KUIS UJI PEMAHAMAN -->
+    <section id="langkah-6" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Langkah 06</span>
+          <span class="dossier-meta">Evaluasi &amp; Praktik Terbaik</span>
+        </div>
+        <span class="dossier-meta">Jebakan Umum &amp; Kuis Akhir</span>
+      </div>
+
+      <h2 class="section-title">Empat Kesalahan yang Harus Dihindari &amp; Uji Pemahaman Anda</h2>
+      <p class="prose">Sebelum menutup kelas ini, perhatikan empat kesalahan klasik tim proyek saat menerapkan KPI—dan bagaimana KPI menjadi tulang punggung metode perbaikan kualitas seperti <strong>Lean Six Sigma (DMAIC)</strong> karena menguantifikasi cacat, waktu siklus, dan pekerjaan ulang (<em>rework</em>).</p>
+
+      <div class="pitfall-grid">
+        <div class="figure-card reveal-item">
+          <span class="index-num">JEBAKAN 01</span>
+          <h3 class="card-title">Terlalu Banyak Metrik</h3>
+          <p class="kpi-desc">Melacak seluruh 32 KPI sekaligus justru memicu kelelahan data. Pilih himpunan KPI terfokus yang paling selaras dengan sasaran proyek.</p>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="index-num">JEBAKAN 02</span>
+          <h3 class="card-title">Rumus yang Kabur</h3>
+          <p class="kpi-desc">Jika definisi "selesai" atau sumber angka tidak disepakati sejak awal, setiap divisi akan menafsirkan KPI secara berbeda.</p>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="index-num">JEBAKAN 03</span>
+          <h3 class="card-title">Mengubah KPI di Tengah Jalan</h3>
+          <p class="kpi-desc">Mengganti indikator saat proyek berjalan tanpa perubahan bisnis mendasar membuat perbandingan tren historis menjadi tidak valid.</p>
+        </div>
+        <div class="figure-card reveal-item">
+          <span class="index-num">JEBAKAN 04</span>
+          <h3 class="card-title">Mengabaikan Tren</h3>
+          <p class="kpi-desc">KPI bukan sekadar angka pajangan laporan bulanan—ia harus memicu tindakan korektif nyata dengan penanggung jawab yang jelas.</p>
+        </div>
+      </div>
+
+      <!-- Kuis Interaktif -->
+      <div class="quiz-container" id="quiz-section">
+        <div class="dossier-left" style="margin-bottom: var(--space-xs);">
+          <span class="dossier-pill">Uji Pemahaman</span>
+          <span class="dossier-meta">5 Soal Kasus Nyata</span>
+        </div>
+        <h3 class="card-title">Kuis Diagnostik Manajer Proyek</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">Pilih jawaban terbaik untuk setiap skenario di bawah ini. Pengajar akan langsung memberikan penjelasan di bawah pilihan Anda.</p>
+
+        <div id="quiz-list"></div>
+
+        <div class="quiz-summary-bar">
+          <div>
+            <span class="dossier-meta">Skor Anda Saat Ini</span>
+            <div style="font-family: var(--font-headline); font-weight: 600; font-size: 1.4rem;" id="quiz-score-display">0 / 5 Benar</div>
+          </div>
+          <div class="btn-row">
+            <span class="dossier-meta" id="quiz-reset-msg" aria-live="polite"></span>
+            <button type="button" class="btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="dossier-bar">
+        <span class="dossier-meta">Sumber Materi &amp; Catatan Penyusunan</span>
+        <span class="dossier-meta">Panduan Edukasi Interaktif</span>
+      </div>
+      <p style="margin: 0;">Disusun secara pedagogis dalam Bahasa Indonesia berdasarkan materi referensi <em>"What is KPI in Project Management? 32 Essential KPIs"</em> oleh Academy for International Modern Studies (AIMS), mencakup definisi konseptual, 4 kategori utama, seluruh 32 KPI esensial, 3 studi kasus industri (TI, Konstruksi, dan Kesehatan), serta prinsip penerapan efektif dan Lean Six Sigma.</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ── DATA 1: KOMPAS & 4 PILAR ──
+    const PILLAR_DATA = {
+      timeliness: {
+        compassLabel: `PILAR 01 · KETEPATAN WAKTU`,
+        compassText: `Memastikan proyek selesai sesuai jadwal. Jika terjadi keterlambatan, KPI ini melacak sumber masalah agar tanggal penyelesaian dapat diperbarui secara akurat.`,
+        badge: `Pilar 01 · Ketepatan Waktu (Timeliness)`,
+        heading: `Mengawal Garis Waktu dari Awal hingga Serah Terima`,
+        body: `KPI ketepatan waktu memastikan proyek rampung sesuai jadwal yang disepakati. Ketika keterlambatan mulai muncul, metrik ini membantu manajer melacak sumber hambatan secara spesifik dan segera menetapkan estimasi penyelesaian terbaru yang realistis.`,
+        examples: `Metrik andalan: Schedule Performance Index (SPI), Schedule Variance (SV), On-Time Completion Percentage (CP), Earned Schedule (ES), Milestone Achievement Rate (MAR).`
+      },
+      budget: {
+        compassLabel: `PILAR 02 · ANGGARAN`,
+        compassText: `Menentukan apakah pengeluaran proyek masih aman di dalam pagu anggaran yang dialokasikan atau sudah mulai melampaui proyeksi biaya.`,
+        badge: `Pilar 02 · Anggaran (Budget)`,
+        heading: `Menjaga Disiplin Finansial dan Profitabilitas Proyek`,
+        body: `KPI anggaran memantau apakah proyek tetap berada di dalam pagu dana yang dialokasikan atau melebihi proyeksi biaya. Manajer dapat mengevaluasi aktivitas yang tidak menguntungkan dan mengalokasikan sisa dana secara lebih efisien.`,
+        examples: `Metrik andalan: Cost Performance Index (CPI), Budget Variance (BV), Planned Value (PV), Actual Cost (AC), Earned Value (EV), Profitability, Project ROI, BAC Accuracy.`
+      },
+      quality: {
+        compassLabel: `PILAR 03 · KUALITAS`,
+        compassText: `Menilai apakah hasil kerja memenuhi standar mutu yang dipersyaratkan dan apakah para pemangku kepentingan puas dengan hasilnya.`,
+        badge: `Pilar 03 · Kualitas (Quality)`,
+        heading: `Memastikan Standar Mutu dan Kepuasan Pemangku Kepentingan`,
+        body: `Proyek yang tepat waktu dan hemat biaya tetap gagal jika kualitasnya buruk. KPI kualitas menilai kepatuhan terhadap standar mutu, meminimalkan pekerjaan ulang (rework), serta mengukur kepuasan klien saat proyek ditutup.`,
+        examples: `Metrik andalan: Quality Assurance (QA) Compliance Rate, Customer Satisfaction Score (CSAT), Rework Rate, Risk Mitigation Index, Scope Change Rate, WBS Accuracy.`
+      },
+      effectiveness: {
+        compassLabel: `PILAR 04 · EFEKTIVITAS`,
+        compassText: `Mengevaluasi apakah waktu, kapasitas tim, dan sumber daya digunakan secara efisien di sepanjang siklus hidup proyek.`,
+        badge: `Pilar 04 · Efektivitas (Effectiveness)`,
+        heading: `Mengoptimalkan Tenaga Tim, Waktu, dan Alur Kerja`,
+        body: `KPI efektivitas menilai seberapa efisien waktu dan sumber daya dimanfaatkan sepanjang siklus hidup proyek—mulai dari rasio jam kerja produktif, stabilitas karyawan, hingga kecepatan penyelesaian masalah.`,
+        examples: `Metrik andalan: Billable Utilization (BU), Resource Capacity (RC), Employee Churn Rate (ECR), Planned Hours vs Time Spent, Issue Resolution Time, Team Satisfaction Index.`
+      }
+    };
+
+    function selectCompass(key) {
+      const data = PILLAR_DATA[key];
+      if (!data) return;
+      const box = document.getElementById('compass-detail');
+      if (box) {
+        box.innerHTML = `<span class="index-num">${data.compassLabel}</span><p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">${data.compassText}</p>`;
+      }
+      const keys = ['timeliness', 'budget', 'quality', 'effectiveness'];
+      keys.forEach(function(k) {
+        const el = document.getElementById('q-' + k);
+        if (el) el.setAttribute('opacity', k === key ? '1' : '0.62');
+      });
+    }
+
+    function selectPillar(key) {
+      const data = PILLAR_DATA[key];
+      if (!data) return;
+      const keys = ['timeliness', 'budget', 'quality', 'effectiveness'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById('pbtn-' + k);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+      const badge = document.getElementById('pillar-badge');
+      const head = document.getElementById('pillar-heading');
+      const body = document.getElementById('pillar-body');
+      const ex = document.getElementById('pillar-examples');
+      if (badge) badge.textContent = data.badge;
+      if (head) head.textContent = data.heading;
+      if (body) body.textContent = data.body;
+      if (ex) ex.textContent = data.examples;
+    }
+
+    // ── DATA 2: STICKY SCROLLYTELLING EVM ──
+    const STEPS = [
+      {
+        tag: `TAHAP 1 / 6`,
+        sub: `Baseline Perencanaan`,
+        title: `Planned Value (PV): Target yang Seharusnya Selesai`,
+        body: `Sebelum proyek berjalan, kita membuat kurva rencana. Pada Bulan ke-4 (65% durasi rencana dari total anggaran $200.000), nilai pekerjaan yang seharusnya sudah selesai adalah <strong>$130.000</strong>. Inilah patokan <strong>Planned Value (PV)</strong>.`,
+        formula: `PV = Budget at Completion × % Rencana Selesai`,
+        evVal: `—`,
+        acVal: `—`,
+        showEv: false, showAc: false, showSv: false, showBv: false, showEs: false
+      },
+      {
+        tag: `TAHAP 2 / 6`,
+        sub: `Realisasi Nilai Pekerjaan`,
+        title: `Earned Value (EV): Pekerjaan yang Benar-Benar Selesai`,
+        body: `Kini kita periksa progres fisik di lapangan pada Bulan ke-4. Ternyata tim baru merampungkan 60% dari total lingkup pekerjaan. Maka nilai pekerjaan yang berhasil dihasilkan (<strong>Earned Value</strong>) adalah 60% × $200.000 = <strong>$120.000</strong>.`,
+        formula: `EV = % Pekerjaan Selesai × Budget at Completion`,
+        evVal: `$120.000`,
+        acVal: `—`,
+        showEv: true, showAc: false, showSv: false, showBv: false, showEs: false
+      },
+      {
+        tag: `TAHAP 3 / 6`,
+        sub: `Arus Kas Keluar`,
+        title: `Actual Cost (AC): Total Biaya yang Sudah Terpakai`,
+        body: `Selanjutnya, bagian keuangan melaporkan total biaya langsung dan tidak langsung yang sudah dibayarkan hingga Bulan ke-4 mencapai <strong>$135.000</strong>. Di sinilah kita mulai curiga: hasil kerja $120.000, tetapi uang keluar $135.000!`,
+        formula: `AC = Biaya Langsung + Biaya Tidak Langsung`,
+        evVal: `$120.000`,
+        acVal: `$135.000`,
+        showEv: true, showAc: true, showSv: false, showBv: false, showEs: false
+      },
+      {
+        tag: `TAHAP 4 / 6`,
+        sub: `Evaluasi Ketepatan Waktu`,
+        title: `Schedule Variance (SV) &amp; SPI: Apakah Kita Terlambat?`,
+        body: `Bandingkan garis hijau (EV $120k) dengan garis biru (PV $130k). Selisihnya adalah <strong>SV = -$10.000</strong> dan rasionya <strong>SPI = 120/130 = 0,92</strong>. Karena SPI &lt; 1, proyek berjalan lebih lambat sekitar 8% dari jadwal rencana.`,
+        formula: `SV = EV - PV  |  SPI = EV / PV`,
+        evVal: `$120.000`,
+        acVal: `$135.000`,
+        showEv: true, showAc: true, showSv: true, showBv: false, showEs: false
+      },
+      {
+        tag: `TAHAP 5 / 6`,
+        sub: `Evaluasi Efisiensi Anggaran`,
+        title: `Budget Variance (BV) &amp; CPI: Apakah Kita Boros?`,
+        body: `Sekarang bandingkan garis hijau (EV $120k) dengan garis merah (AC $135k). Selisihnya <strong>BV = -$15.000</strong> (overbudget) dan <strong>CPI = 120/135 = 0,89</strong>. Artinya, setiap $1 yang dikeluarkan hanya menghasilkan nilai kerja $0,89.`,
+        formula: `BV = EV - AC  |  CPI = EV / AC`,
+        evVal: `$120.000`,
+        acVal: `$135.000`,
+        showEv: true, showAc: true, showSv: true, showBv: true, showEs: false
+      },
+      {
+        tag: `TAHAP 6 / 6`,
+        sub: `Proyeksi Waktu Modern`,
+        title: `Earned Schedule (ES): Kapan Nilai Ini Seharusnya Tercapai?`,
+        body: `Untuk proyek yang sangat sensitif terhadap waktu, <strong>Earned Schedule (ES)</strong> menarik garis datar dari EV ($120k) ke kurva rencana PV. Hasilnya jatuh di sekitar <strong>Bulan 3,7</strong>—menegaskan secara visual bahwa proyek tertinggal 0,3 bulan dari posisi Bulan ke-4.`,
+        formula: `ES = Waktu pada kurva baseline PV yang setara nilai EV`,
+        evVal: `$120.000`,
+        acVal: `$135.000`,
+        showEv: true, showAc: true, showSv: true, showBv: true, showEs: true
+      }
+    ];
+
+    function buildGraphic() {
+      // SVG sudah dibangun statis di markup agar cepat dan bebas kedipan
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+      const tagEl = document.getElementById('evm-step-tag');
+      const subEl = document.getElementById('evm-step-sub');
+      const titleEl = document.getElementById('evm-chart-title');
+      const evEl = document.getElementById('evm-val-ev');
+      const acEl = document.getElementById('evm-val-ac');
+      if (tagEl) tagEl.textContent = s.tag;
+      if (subEl) subEl.textContent = s.sub;
+      if (titleEl) titleEl.innerHTML = s.title;
+      if (evEl) evEl.textContent = s.evVal;
+      if (acEl) acEl.textContent = s.acVal;
+
+      const toggleGroup = function(id, visible) {
+        const g = document.getElementById(id);
+        if (g) g.style.opacity = visible ? '1' : '0';
+      };
+      toggleGroup('group-ev', s.showEv);
+      toggleGroup('group-ac', s.showAc);
+      toggleGroup('group-sv', s.showSv);
+      toggleGroup('group-bv', s.showBv);
+      toggleGroup('group-es', s.showEs);
+    }
+
+    // ── DATA 3: SIMULATOR MANAJER PROYEK ──
+    const SIM_PRESETS = {
+      it:     { pv: 130, ev: 120, ac: 135, bh: 2160, ah: 2400 },
+      const:  { pv: 1900, ev: 1800, ac: 1950, bh: 20000, ah: 22000 },
+      health: { pv: 200, ev: 180, ac: 175, bh: 3040, ah: 3200 },
+      ideal:  { pv: 150, ev: 165, ac: 145, bh: 2200, ah: 2400 }
+    };
+
+    let simState = { pv: 130, ev: 120, ac: 135, bh: 2160, ah: 2400 };
+
+    function syncSimFromSlider(field, val) {
+      const numVal = Number(val);
+      const numEl = document.getElementById('num-' + field);
+      if (numEl) numEl.value = numVal;
+      simState[field] = numVal;
+      updateSim();
+    }
+
+    function syncSimFromNumber(field, val) {
+      let numVal = Number(val);
+      if (isNaN(numVal) || numVal < 1) numVal = 1;
+      const rangeEl = document.getElementById('range-' + field);
+      if (rangeEl) rangeEl.value = numVal;
+      simState[field] = numVal;
+      updateSim();
+    }
+
+    function applySimPreset(presetKey) {
+      const p = SIM_PRESETS[presetKey];
+      if (!p) return;
+      simState = { pv: p.pv, ev: p.ev, ac: p.ac, bh: p.bh, ah: p.ah };
+      ['pv', 'ev', 'ac', 'bh', 'ah'].forEach(function(f) {
+        const r = document.getElementById('range-' + f);
+        const n = document.getElementById('num-' + f);
+        if (r) r.value = simState[f];
+        if (n) n.value = simState[f];
+      });
+      updateSim();
+      saveAllState();
+    }
+
+    function updateSim() {
+      const pv = Math.max(1, Number(simState.pv));
+      const ev = Math.max(1, Number(simState.ev));
+      const ac = Math.max(1, Number(simState.ac));
+      const bh = Math.max(0, Number(simState.bh));
+      const ah = Math.max(1, Number(simState.ah));
+
+      const cpi = ev / ac;
+      const spi = ev / pv;
+      const bv = ev - ac;
+      const sv = ev - pv;
+      const bu = Math.min(100, (bh / ah) * 100);
+
+      const outCpi = document.getElementById('out-cpi');
+      const outSpi = document.getElementById('out-spi');
+      const outBv  = document.getElementById('out-bv');
+      const outBu  = document.getElementById('out-bu');
+      const subBu  = document.getElementById('sub-bu');
+
+      if (outCpi) outCpi.textContent = cpi.toFixed(2);
+      if (outSpi) outSpi.textContent = spi.toFixed(2);
+      if (outBv)  outBv.textContent  = (bv >= 0 ? `+$${bv}k` : `-$${Math.abs(bv)}k`);
+      if (outBu)  outBu.textContent  = bu.toFixed(0) + '%';
+      if (subBu)  subBu.textContent  = `${bh.toLocaleString('id-ID')} / ${ah.toLocaleString('id-ID')} jam`;
+
+      const badgeCpi = document.getElementById('badge-cpi');
+      const badgeSpi = document.getElementById('badge-spi');
+      const overall  = document.getElementById('sim-overall-badge');
+
+      if (badgeCpi) {
+        if (cpi > 1.02) {
+          badgeCpi.className = 'status-badge status-good';
+          badgeCpi.textContent = 'Hemat (> 1.0)';
+        } else if (cpi >= 0.98) {
+          badgeCpi.className = 'status-badge status-warn';
+          badgeCpi.textContent = 'Sesuai Target (≈ 1.0)';
+        } else {
+          badgeCpi.className = 'status-badge status-bad';
+          badgeCpi.textContent = 'Overbudget (< 1.0)';
+        }
+      }
+
+      if (badgeSpi) {
+        if (spi > 1.02) {
+          badgeSpi.className = 'status-badge status-good';
+          badgeSpi.textContent = 'Lebih Cepat (> 1.0)';
+        } else if (spi >= 0.98) {
+          badgeSpi.className = 'status-badge status-warn';
+          badgeSpi.textContent = 'Sesuai Jadwal (≈ 1.0)';
+        } else {
+          badgeSpi.className = 'status-badge status-bad';
+          badgeSpi.textContent = 'Terlambat (< 1.0)';
+        }
+      }
+
+      if (overall) {
+        if (cpi >= 1 && spi >= 1) {
+          overall.className = 'status-badge status-good';
+          overall.textContent = 'Proyek Sehat & Terkendali';
+        } else if (cpi < 1 && spi < 1) {
+          overall.className = 'status-badge status-bad';
+          overall.textContent = 'Perlu Koreksi Biaya & Jadwal';
+        } else {
+          overall.className = 'status-badge status-warn';
+          overall.textContent = 'Waspada di Salah Satu Pilar';
+        }
+      }
+
+      // Update SVG gauge bars (scale 0.00 - 1.50 maps to 0 - 360px from x=70)
+      const cpiWidth = Math.max(8, Math.min(360, (cpi / 1.5) * 360));
+      const spiWidth = Math.max(8, Math.min(360, (spi / 1.5) * 360));
+      const barCpi = document.getElementById('bar-cpi');
+      const barSpi = document.getElementById('bar-spi');
+      const lblCpi = document.getElementById('bar-cpi-lbl');
+      const lblSpi = document.getElementById('bar-spi-lbl');
+
+      if (barCpi) {
+        barCpi.setAttribute('width', cpiWidth.toFixed(1));
+        barCpi.setAttribute('fill', cpi >= 1 ? 'var(--data-3)' : 'var(--data-4)');
+      }
+      if (barSpi) {
+        barSpi.setAttribute('width', spiWidth.toFixed(1));
+        barSpi.setAttribute('fill', spi >= 1 ? 'var(--data-1)' : 'var(--data-2)');
+      }
+      if (lblCpi) {
+        lblCpi.setAttribute('x', (76 + cpiWidth).toFixed(1));
+        lblCpi.textContent = cpi.toFixed(2);
+      }
+      if (lblSpi) {
+        lblSpi.setAttribute('x', (76 + spiWidth).toFixed(1));
+        lblSpi.textContent = spi.toFixed(2);
+      }
+
+      // Update Teacher's Live Diagnosis
+      const diagEl = document.getElementById('sim-diagnosis-text');
+      if (diagEl) {
+        const cpiMsg = cpi < 1
+          ? `Nilai CPI ${cpi.toFixed(2)} menunjukkan proyek sedang boros dengan selisih biaya ${bv >= 0 ? '+' : '-'}$${Math.abs(bv)}k.`
+          : `Nilai CPI ${cpi.toFixed(2)} menandakan efisiensi biaya sangat baik (surplus $${bv}k terhadap biaya aktual).`;
+        const spiMsg = spi < 1
+          ? `Sementara SPI ${spi.toFixed(2)} berarti progres tertinggal (SV = -$${Math.abs(sv)}k) sehingga perlu peninjauan ulang jadwal sprint atau ketergantungan tugas.`
+          : `Sementara SPI ${spi.toFixed(2)} menunjukkan kemajuan kerja melampaui atau tepat pada target jadwal rencana.`;
+        const buMsg = bu >= 85
+          ? `Utilisasi jam tertagih (${bu.toFixed(0)}%) tergolong sangat produktif.`
+          : `Perhatikan utilisasi jam tertagih (${bu.toFixed(0)}%) yang masih memiliki ruang optimalisasi kapasitas tim.`;
+        diagEl.textContent = `${cpiMsg} ${spiMsg} ${buMsg}`;
+      }
+    }
+
+    // ── DATA 4: 32 ESSENTIAL KPIs ──
+    const KPI_LIST = [
+      { id: 1, cat: 'budget', catLabel: 'Anggaran', name: `Cost Performance Index (CPI)`, desc: `Mengukur efisiensi finansial proyek dalam mengubah biaya menjadi nilai pekerjaan. CPI < 1 berarti boros, = 1 sesuai target, > 1 hemat.`, formula: `CPI = Earned Value (EV) / Actual Cost (AC)`, example: `EV $120.000 ÷ AC $135.000 = 0,89 (di bawah target efisiensi).` },
+      { id: 2, cat: 'budget', catLabel: 'Anggaran', name: `Budget Variance (BV) / Cost Variance (CV)`, desc: `Mengidentifikasi selisih antara nilai pekerjaan yang dihasilkan dan biaya aktual. Positif (+) berarti di bawah anggaran; negatif (-) melebihi anggaran.`, formula: `BV = Earned Value (EV) − Actual Cost (AC)`, example: `EV $1.800.000 − AC $1.950.000 = -$150.000 (overbudget).` },
+      { id: 3, cat: 'budget', catLabel: 'Anggaran', name: `Profitability (Profitabilitas)`, desc: `Menilai kelayakan finansial proyek agar manajer dapat menghentikan aktivitas tidak menguntungkan dan berfokus pada proyek bernilai tinggi.`, formula: `Profitabilitas = Billable Amount − Total Costs`, example: `Billable Amount = (Jam Tagih × Tarif) + Biaya; Total Costs = (Jam × Tarif Tenaga Kerja) + Semua Biaya.` },
+      { id: 4, cat: 'budget', catLabel: 'Anggaran', name: `Planned Value (PV)`, desc: `Menetapkan patokan nilai kinerja finansial yang seharusnya sudah dicapai pada tonggak waktu tertentu.`, formula: `PV = Budget at Completion × % Rencana Selesai`, example: `Jika BAC $200.000 dan target bulan ke-4 adalah 65%, maka PV = $130.000.` },
+      { id: 5, cat: 'team', catLabel: 'Tim & SDM', name: `Billable Utilization (BU)`, desc: `Mengukur persentase waktu kerja tim yang benar-benar dihabiskan untuk menghasilkan pendapatan atau nilai tertagih.`, formula: `BU = (Billable Hours / Available Hours) × 100%`, example: `2.160 jam tertagih ÷ 2.400 jam tersedia × 100% = 90%.` },
+      { id: 6, cat: 'time', catLabel: 'Waktu', name: `Schedule Performance Index (SPI)`, desc: `Menilai efisiensi lini masa proyek terhadap rencana agar manajer dapat segera menyesuaikan urutan tugas dan sumber daya.`, formula: `SPI = Earned Value (EV) / Planned Value (PV)`, example: `EV $120.000 ÷ PV $130.000 = 0,92 (sedikit tertinggal dari jadwal).` },
+      { id: 7, cat: 'team', catLabel: 'Tim & SDM', name: `Employee Churn Rate (ECR)`, desc: `Mencerminkan stabilitas tenaga kerja selama proyek berlangsung. Tingginya tingkat keluarnya anggota tim menurunkan efektivitas proyek.`, formula: `ECR = (Karyawan Keluar / Rata-rata Jumlah Karyawan) × 100`, example: `2 orang keluar dari rata-rata 40 karyawan = 5% (stabil).` },
+      { id: 8, cat: 'team', catLabel: 'Tim & SDM', name: `Resource Capacity (RC)`, desc: `Memperkirakan total jam kerja efektif yang tersedia dari seluruh tim di sepanjang hari kerja proyek.`, formula: `RC = Total Jam Kerja × Hari Kerja Proyek (× Ukuran Tim)`, example: `160 jam × 20 hari × 10 orang = 32.000 jam kapasitas.` },
+      { id: 9, cat: 'time', catLabel: 'Waktu', name: `On-Time Completion Percentage (CP)`, desc: `Melacak ketepatan waktu penyelesaian portofolio proyek guna mengevaluasi dan meningkatkan efisiensi operasional.`, formula: `CP = (Proyek Selesai Tepat Waktu / Total Proyek) × 100%`, example: `8 dari 10 proyek selesai tepat waktu = 80%.` },
+      { id: 10, cat: 'time', catLabel: 'Waktu', name: `Planned Hours vs. Time Spent (PH vs TS)`, desc: `Membandingkan estimasi jam kerja dengan waktu aktual terpakai. Selisih > 0 berarti sesuai jalur; < 0 berarti melebihi estimasi waktu.`, formula: `PH vs TS = Estimasi Waktu − Waktu Aktual Terpakai`, example: `20.000 jam rencana − 22.000 jam aktual = -2.000 jam (overrun).` },
+      { id: 11, cat: 'budget', catLabel: 'Anggaran', name: `Actual Cost (AC)`, desc: `Mengukur total biaya nyata yang telah dikeluarkan untuk menyelesaikan pekerjaan hingga titik waktu evaluasi.`, formula: `AC = Jumlah Biaya Langsung + Biaya Tidak Langsung`, example: `Upah tim ($110k) + sewa server & lisensi ($25k) = $135.000.` },
+      { id: 12, cat: 'budget', catLabel: 'Anggaran', name: `Earned Value (EV)`, desc: `Menguantifikasi nilai moneter dari pekerjaan yang benar-benar telah rampung dikerjakan terhadap total anggaran proyek.`, formula: `EV = % Pekerjaan Selesai × Budget at Completion`, example: `60% pekerjaan selesai × $200.000 anggaran = $120.000.` },
+      { id: 13, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Work Breakdown Structure (WBS) Accuracy`, desc: `Mengevaluasi seberapa akurat struktur rincian pekerjaan (WBS) selaras dengan eksekusi proyek nyata di lapangan.`, formula: `Catatan Pengukuran: WBS akurat menekan scope creep dan mempertajam peramalan.`, example: `Audit kesesuaian paket kerja aktual terhadap dokumen WBS awal setiap akhir fase.` },
+      { id: 14, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Change Request Frequency`, desc: `Memantau seberapa sering permintaan perubahan diajukan selama proyek berjalan sebagai sinyal stabilitas lingkup.`, formula: `Frekuensi Perubahan = Jumlah Permintaan / Durasi Proyek`, example: `12 permintaan perubahan dalam 6 bulan = 2 permintaan/bulan.` },
+      { id: 15, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Quality Assurance (QA) Compliance Rate`, desc: `Melacak kepatuhan hasil kerja (deliverable) terhadap standar kualitas yang telah ditetapkan sejak awal.`, formula: `QA Rate = (Deliverable Memenuhi Standar / Total Deliverable) × 100%`, example: `19 dari 20 modul lulus uji QA = 95%.` },
+      { id: 16, cat: 'time', catLabel: 'Waktu', name: `Issue Resolution Time`, desc: `Menghitung kecepatan rata-rata tim dalam menyelesaikan kendala atau bug teknis yang muncul di proyek.`, formula: `Rata-rata Waktu = Total Waktu Penyelesaian Masalah / Jumlah Masalah`, example: `Total 48 jam penyelesaian untuk 12 isu = rata-rata 4 jam/isu.` },
+      { id: 17, cat: 'team', catLabel: 'Tim & SDM', name: `Customer Satisfaction Score (CSAT)`, desc: `Menilai tingkat kepuasan klien atau pemangku kepentingan pada saat penutupan proyek atau peluncuran fase.`, formula: `CSAT = (Respons Positif / Total Respons) × 100%`, example: `36 respons puas dari 40 responden = 90%.` },
+      { id: 18, cat: 'budget', catLabel: 'Anggaran', name: `Project ROI (Return on Investment)`, desc: `Mengukur imbal hasil finansial bersih yang diperoleh organisasi dibandingkan dengan total biaya investasi proyek.`, formula: `ROI = ((Manfaat Bersih − Biaya) / Biaya) × 100%`, example: `Manfaat bersih $300k dengan biaya $200k menghasilkan ROI 50%.` },
+      { id: 19, cat: 'team', catLabel: 'Tim & SDM', name: `Stakeholder Engagement Index (SEI)`, desc: `Mengevaluasi tingkat partisipasi dan dukungan pemangku kepentingan melalui survei serta umpan balik berkala.`, formula: `Catatan Pengukuran: Keterlibatan tinggi berkorelasi kuat dengan keberhasilan serah terima.`, example: `Skor kehadiran rapat tinjauan dan survei keterlibatan sponsor proyek.` },
+      { id: 20, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Risk Mitigation Index (RMI)`, desc: `Menunjukkan seberapa baik tim mengidentifikasi dan memitigasi risiko proyek sebelum berubah menjadi masalah nyata.`, formula: `RMI = (Risiko Termitigasi / Total Risiko Teridentifikasi) × 100%`, example: `17 dari 20 risiko teridentifikasi memiliki rencana mitigasi aktif = 85%.` },
+      { id: 21, cat: 'time', catLabel: 'Waktu', name: `Task Completion Rate (TCR)`, desc: `Menunjukkan proporsi tugas yang telah berhasil diselesaikan dibandingkan total tugas yang ditugaskan.`, formula: `TCR = (Tugas Selesai / Total Tugas) × 100%`, example: `45 tugas selesai dari 50 tugas sprint = 90%.` },
+      { id: 22, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Rework Rate`, desc: `Menyoroti pemborosan waktu dan biaya akibat kesalahan pengerjaan atau revisi berulang pada tugas proyek.`, formula: `Rework Rate = (Tugas Dikerjakan Ulang / Total Tugas) × 100%`, example: `6 tugas harus dikerjakan ulang dari 100 tugas = 6%.` },
+      { id: 23, cat: 'team', catLabel: 'Tim & SDM', name: `Communication Efficiency`, desc: `Memantau frekuensi dan tingkat keberhasilan komunikasi antara tim proyek dan pemangku kepentingan.`, formula: `Catatan Pengukuran: Dinilai melalui survei kejelasan informasi dan log komunikasi.`, example: `Evaluasi rasio keputusan yang jelas pascarapat mingguan tanpa miskomunikasi.` },
+      { id: 24, cat: 'team', catLabel: 'Tim & SDM', name: `Training Hours per Employee`, desc: `Melacak investasi peningkatan keterampilan dan pengetahuan anggota tim proyek (indikator leading).`, formula: `Rata-rata Jam Pelatihan = Total Jam Pelatihan / Jumlah Karyawan`, example: `120 jam pelatihan teknis untuk 10 anggota tim = 12 jam/orang.` },
+      { id: 25, cat: 'time', catLabel: 'Waktu', name: `Schedule Variance (SV)`, desc: `Mengidentifikasi penyimpangan nilai progres proyek dari garis waktu yang direncanakan. Negatif berarti terlambat.`, formula: `SV = Earned Value (EV) − Planned Value (PV)`, example: `EV $180.000 − PV $200.000 = -$20.000 (tertinggal dari jadwal).` },
+      { id: 26, cat: 'time', catLabel: 'Waktu', name: `Milestone Achievement Rate (MAR)`, desc: `Mengevaluasi ketepatan tim dalam mencapai tonggak pencapaian utama (milestone) proyek.`, formula: `MAR = (Milestone Tercapai / Total Milestone) × 100%`, example: `4 dari 5 milestone fase tercapai tepat tanggal = 80%.` },
+      { id: 27, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Scope Change Rate`, desc: `Mengukur seberapa sering lingkup pekerjaan (scope) proyek berubah dibandingkan daftar lingkup awal.`, formula: `Scope Change Rate = (Jumlah Perubahan / Total Item Lingkup) × 100%`, example: `5 perubahan pada 50 item lingkup awal = 10%.` },
+      { id: 28, cat: 'budget', catLabel: 'Anggaran', name: `Budget at Completion (BAC) Accuracy`, desc: `Membandingkan keakuratan estimasi total anggaran proyek awal terhadap realisasi biaya aktual saat selesai.`, formula: `Catatan Pengukuran: BAC yang akurat meningkatkan kontrol dan keandalan peramalan.`, example: `Selisih tipis antara anggaran awal $2,0M dan realisasi akhir menunjukkan akurasi tinggi.` },
+      { id: 29, cat: 'team', catLabel: 'Tim & SDM', name: `Team Satisfaction Index`, desc: `Mengevaluasi tingkat kepuasan kerja internal dan moral anggota tim selama proyek berlangsung.`, formula: `Catatan Pengukuran: Diukur melalui survei singkat berkala (pulse survey) dan umpan balik.`, example: `Skor survei dua mingguan untuk mendeteksi kejenuhan (burnout) lebih dini.` },
+      { id: 30, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Integration Readiness`, desc: `Menilai seberapa siap hasil proyek untuk diserap dan dioperasikan ke dalam sistem klien atau organisasi.`, formula: `Catatan Pengukuran: Kesiapan tinggi menurunkan risiko kegagalan masa transisi.`, example: `Daftar periksa kesiapan infrastruktur, migrasi data, dan pelatihan pengguna akhir.` },
+      { id: 31, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Lessons Learned Implementation Rate (LLIR)`, desc: `Melacak seberapa efektif tim menggunakan kembali pelajaran berharga dari proyek-proyek sebelumnya.`, formula: `LLIR = (Pelajaran Diterapkan / Total Pelajaran Relevan) × 100%`, example: `8 dari 10 catatan perbaikan proyek lalu diterapkan pada proyek baru = 80%.` },
+      { id: 32, cat: 'quality', catLabel: 'Kualitas & Risiko', name: `Earned Schedule (ES)`, desc: `Menyempurnakan SPI dengan menerjemahkan nilai uang Earned Value (EV) menjadi satuan waktu pada garis dasar kinerja.`, formula: `ES = Waktu yang bersesuaian dengan nilai EV pada kurva baseline PV`, example: `EV $120k yang seharusnya tercapai pada Bulan 3,7 menunjukkan posisi waktu riil saat ini.` }
+    ];
+
+    let activeKpiCat = 'all';
+
+    function setKpiCategory(cat) {
+      activeKpiCat = cat;
+      ['all', 'budget', 'time', 'quality', 'team'].forEach(function(c) {
+        const btn = document.getElementById('fbtn-' + c);
+        if (btn) btn.classList.toggle('is-selected', c === cat);
+      });
+      filterKpis();
+    }
+
+    function toggleKpiExample(id) {
+      const panel = document.getElementById('ex-panel-' + id);
+      const btn = document.getElementById('ex-btn-' + id);
+      if (!panel || !btn) return;
+      const isHidden = panel.hasAttribute('hidden');
+      if (isHidden) {
+        panel.removeAttribute('hidden');
+        btn.textContent = 'Tutup Contoh';
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.textContent = 'Lihat Contoh Hitung';
+      }
+    }
+
+    function filterKpis() {
+      const searchEl = document.getElementById('kpi-search');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const filtered = KPI_LIST.filter(function(item) {
+        const matchCat = activeKpiCat === 'all' || item.cat === activeKpiCat;
+        const matchText = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.formula.toLowerCase().includes(query) ||
+          item.catLabel.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      const countEl = document.getElementById('kpi-count-label');
+      if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari 32 KPI`;
+
+      const grid = document.getElementById('kpi-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <p style="margin: 0 0 var(--space-md);">Tidak ada KPI yang cocok dengan kata kunci <strong>"${query}"</strong> pada kategori ini.</p>
+          <button type="button" class="btn btn-primary" onclick="resetKpiSearch()">Tampilkan Semua 32 KPI</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const idx = String(item.id).padStart(2, '0');
+        return `<article class="kpi-card">
+          <div>
+            <div class="kpi-card-top">
+              <span class="index-num">KPI ${idx}</span>
+              <span class="tag-chip">${item.catLabel}</span>
+            </div>
+            <h4 class="kpi-name">${item.name}</h4>
+            <p class="kpi-desc">${item.desc}</p>
+            <div class="kpi-formula-box">${item.formula}</div>
+          </div>
+          <div style="margin-top: var(--space-xs);">
+            <button type="button" class="btn" id="ex-btn-${item.id}" style="min-height: 36px; font-size: 0.85rem; padding: var(--space-xs) var(--space-sm);" onclick="toggleKpiExample(${item.id})">Lihat Contoh Hitung</button>
+            <div class="kpi-example-panel" id="ex-panel-${item.id}" hidden>${item.example}</div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function resetKpiSearch() {
+      const searchEl = document.getElementById('kpi-search');
+      if (searchEl) searchEl.value = '';
+      setKpiCategory('all');
+    }
+
+    // ── DATA 5: 3 STUDI KASUS INDUSTRI ──
+    const CASE_DATA = {
+      it: {
+        tag: `Studi Kasus 1 · Industri TI`,
+        title: `Proyek Pengembangan Aplikasi CRM SaaS (6 Bulan)`,
+        bg: `Sebuah perusahaan SaaS menjalankan proyek 6 bulan untuk membangun aplikasi manajemen hubungan pelanggan (CRM) dengan metodologi Agile. Tim memakai KPI untuk mengawasi produktivitas dan kendali anggaran.`,
+        rows: [
+          { kpi: `Cost Performance Index (CPI)`, calc: `EV $120.000 ÷ AC $135.000 = 0,89`, interp: `Proyek mengalami pemborosan biaya (underperforming secara finansial).` },
+          { kpi: `Schedule Performance Index (SPI)`, calc: `EV $120.000 ÷ PV $130.000 = 0,92`, interp: `Tim sedikit tertinggal di belakang jadwal rencana.` },
+          { kpi: `Billable Utilization (BU)`, calc: `(2.160 ÷ 2.400 jam) × 100% = 90%`, interp: `Tim mempertahankan efisiensi jam tertagih yang sangat tinggi.` }
+        ],
+        result: `Proyek rampung dengan sedikit pembengkakan biaya, namun utilisasi jam tertagih sebesar 90% membantu menutup biaya pada tahap akhir. Manajemen merevisi perencanaan sprint berikutnya berdasarkan umpan balik SPI dan CPI.`
+      },
+      const: {
+        tag: `Studi Kasus 2 · Industri Konstruksi`,
+        title: `Pembangunan Kompleks Perkantoran ($2 Juta · 10 Bulan)`,
+        bg: `Sebuah perusahaan konstruksi mengelola proyek gedung perkantoran beranggaran $2 juta selama 10 bulan. KPI dipakai untuk mengawasi pengendalian biaya, ketepatan jadwal, dan standar mutu.`,
+        rows: [
+          { kpi: `Budget Variance (BV)`, calc: `EV $1.800.000 − AC $1.950.000 = -$150.000`, interp: `Proyek melebihi anggaran sebesar $150.000.` },
+          { kpi: `On-Time Completion (CP)`, calc: `(8 ÷ 10 proyek) × 100% = 80%`, interp: `Konsistensi pengiriman tergolong kuat, meski belum sempurna.` },
+          { kpi: `Planned Hours vs Time Spent`, calc: `20.000 − 22.000 jam = -2.000 jam`, interp: `Kelebihan jam kerja mengindikasikan ketidakefisienan perencanaan sumber daya.` }
+        ],
+        result: `Meskipun terdapat selisih biaya $150.000, perusahaan tetap mampu menuntaskan proyek sesuai ekspektasi klien. Pelajaran utamanya adalah memperketat kontrol pengadaan dan menjadwalkan ketergantungan subkontraktor secara lebih rapat.`
+      },
+      health: {
+        tag: `Studi Kasus 3 · Industri Kesehatan`,
+        title: `Integrasi Sistem Rekam Medis Elektronik / EHR (4 Bulan)`,
+        bg: `Sebuah rumah sakit swasta meluncurkan proyek 4 bulan untuk mengintegrasikan rekam medis elektronik (EHR) lintas departemen. KPI khusus dipakai untuk menjaga kepatuhan regulasi dan kesiapan sumber daya.`,
+        rows: [
+          { kpi: `Employee Churn Rate (ECR)`, calc: `(2 keluar ÷ 40 rata-rata staf) × 100 = 5%`, interp: `Retensi tenaga kerja tetap stabil di tengah perubahan sistem.` },
+          { kpi: `Resource Capacity (RC)`, calc: `160 jam × 20 hari × 10 anggota = 32.000 jam`, interp: `Kapasitas kerja yang dialokasikan mencukupi untuk kelancaran peluncuran.` },
+          { kpi: `Schedule Performance Index (SPI)`, calc: `EV $180.000 ÷ PV $200.000 = 0,90`, interp: `Terjadi sedikit keterlambatan jadwal akibat kendala migrasi data tak terduga.` }
+        ],
+        result: `Meskipun sempat mengalami keterlambatan minor, sistem EHR berhasil diluncurkan dengan tingkat pergantian staf rendah dan keterlibatan tim yang solid. Tren SPI dipakai untuk menyesuaikan rencana implementasi pada fase akhir.`
+      }
+    };
+
+    function selectCase(key) {
+      const c = CASE_DATA[key];
+      if (!c) return;
+      ['it', 'const', 'health'].forEach(function(k) {
+        const btn = document.getElementById('cbtn-' + k);
+        if (btn) btn.classList.toggle('is-selected', k === key);
+      });
+      const tag = document.getElementById('case-industry-tag');
+      const title = document.getElementById('case-title');
+      const bg = document.getElementById('case-bg');
+      const tbody = document.getElementById('case-tbody');
+      const res = document.getElementById('case-result');
+
+      if (tag) tag.textContent = c.tag;
+      if (title) title.textContent = c.title;
+      if (bg) bg.textContent = c.bg;
+      if (res) res.textContent = c.result;
+      if (tbody) {
+        tbody.innerHTML = c.rows.map(function(r) {
+          return `<tr>
+            <td><strong>${r.kpi}</strong></td>
+            <td class="num">${r.calc}</td>
+            <td>${r.interp}</td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    // ── DATA 6: KUIS DIAGNOSTIK ──
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Sebuah proyek memiliki Earned Value (EV) = $90.000 dan Actual Cost (AC) = $100.000. Bagaimana kondisi keuangannya?`,
+        options: [
+          `CPI = 1,11 — proyek berjalan hemat dan di bawah anggaran`,
+          `CPI = 0,90 — proyek boros (overbudget) karena setiap $1 hanya menghasilkan nilai $0,90`,
+          `SPI = 0,90 — proyek terlambat 10% dari jadwal rencana`,
+          `Budget Variance = +$10.000 — proyek mendapat surplus anggaran`
+        ],
+        correct: 1,
+        explain: `Tepat! CPI = EV ÷ AC = $90.000 ÷ $100.000 = 0,90. Karena di bawah 1,0 (dan BV = EV - AC = -$10.000), proyek mengalami pembengkakan biaya.`
+      },
+      {
+        q: `2. Manakah pasangan KPI yang berfungsi sebagai Leading Indicator (indikator prediktif dini) sebelum proyek selesai?`,
+        options: [
+          `Project ROI dan Customer Satisfaction Score (CSAT)`,
+          `On-Time Completion Percentage dan Budget at Completion Accuracy`,
+          `Resource Capacity (RC) dan Training Hours per Employee`,
+          `Profitability dan Budget Variance akhir`
+        ],
+        correct: 2,
+        explain: `Benar! Kapasitas sumber daya dan jam pelatihan memberi sinyal dini sebelum masalah terjadi, sedangkan ROI, CSAT, dan ketepatan selesai adalah Lagging Indicator yang baru terkonfirmasi di akhir.`
+      },
+      {
+        q: `3. Mengapa Earned Schedule (ES) sering dipakai melengkapi SPI pada proyek yang sangat sensitif terhadap waktu?`,
+        options: [
+          `Karena ES mengukur tingkat kepuasan tim proyek lewat pulse survey`,
+          `Karena ES menerjemahkan Earned Value ke dalam satuan waktu pada kurva baseline rencana`,
+          `Karena ES menghitung rasio jam kerja tertagih terhadap jam tersedia`,
+          `Karena ES menggantikan kebutuhan terhadap Work Breakdown Structure (WBS)`
+        ],
+        correct: 1,
+        explain: `Tepat sekali! ES memproyeksikan EV ke garis dasar kinerja (PV) dalam satuan waktu (misalnya bulan/minggu), sehingga peramalan waktu keterlambatan lebih presisi daripada SPI berbasis uang.`
+      },
+      {
+        q: `4. Pada Studi Kasus Konstruksi Gedung $2 Juta, meskipun BV tercatat -$150.000 dan PH vs TS = -2.000 jam, proyek tetap selesai sesuai ekspektasi klien. Pelajaran apa yang dipetik?`,
+        options: [
+          `Mengganti rumus KPI di tengah proyek agar angka tidak terlihat merah`,
+          `Menghapus pencatatan jam kerja agar tim tidak terbebani`,
+          `Memperketat kontrol pengadaan dan menjadwalkan ketergantungan subkontraktor lebih rapat`,
+          `Mengabaikan Schedule Variance selama tim bekerja lembur`
+        ],
+        correct: 2,
+        explain: `Benar! Angka KPI negatif bukan untuk disembunyikan, melainkan menjadi dasar perbaikan proses nyata: pengetatan pengadaan (procurement) dan koordinasi jadwal subkontraktor.`
+      },
+      {
+        q: `5. Bagaimana KPI manajemen proyek mendukung metodologi Lean Six Sigma (DMAIC)?`,
+        options: [
+          `Dengan menguantifikasi cacat (defects), waktu siklus, dan pekerjaan ulang (rework)`,
+          `Dengan menghilangkan fase perencanaan awal proyek`,
+          `Dengan menggantikan seluruh survei pemangku kepentingan menjadi metrik tunggal`,
+          `Dengan hanya berfokus pada biaya tidak langsung`
+        ],
+        correct: 0,
+        explain: `Tepat! Dalam siklus DMAIC (Define, Measure, Analyze, Improve, Control), KPI seperti Rework Rate, QA Compliance, dan Issue Resolution Time memberi data terukur untuk menekan pemborosan.`
+      }
+    ];
+
+    let quizAnswers = {}; // index -> selected option index
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      if (!list) return;
+      list.innerHTML = QUIZ_QUESTIONS.map(function(item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const answered = chosen !== undefined;
+        const optsHtml = item.options.map(function(opt, oIdx) {
+          let cls = 'quiz-opt-btn';
+          if (answered) {
+            if (oIdx === item.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          const letter = ['A', 'B', 'C', 'D'][oIdx];
+          return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <span class="index-num">${letter}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (answered) {
+          const isRight = chosen === item.correct;
+          feedbackHtml = `<div class="quiz-feedback ${isRight ? 'good' : 'bad'}">
+            <strong>${isRight ? 'Jawaban Tepat.' : 'Kurang Tepat.'}</strong> ${item.explain}
+          </div>`;
+        }
+
+        return `<div class="quiz-q-card">
+          <div style="font-weight: 600; font-size: 1.05rem;">${item.q}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>`;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      saveAllState();
+    }
+
+    function updateQuizScore() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function(item, idx) {
+        if (quizAnswers[idx] !== undefined) {
+          answeredCount++;
+          if (quizAnswers[idx] === item.correct) correctCount++;
+        }
+      });
+      const scoreEl = document.getElementById('quiz-score-display');
+      const headerProgress = document.getElementById('progress-status');
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Benar (${answeredCount} dijawab)`;
+      if (headerProgress) headerProgress.textContent = `Progres Kuis: ${answeredCount} / ${QUIZ_QUESTIONS.length} Soal`;
+    }
+
+    function handleResetQuiz(btn) {
+      const msg = document.getElementById('quiz-reset-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk mengulang';
+        if (msg) msg.textContent = 'Konfirmasi: semua jawaban kuis akan dihapus.';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Ulangi Kuis';
+      if (msg) msg.textContent = '';
+      quizAnswers = {};
+      renderQuiz();
+      saveAllState();
+    }
+
+    // ── STATE PERSISTENCE (notebookAppApi) ──
+    async function saveAllState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            quizAnswers: quizAnswers,
+            simState: simState
+          });
+        } catch (err) {
+          // Abaikan error penyimpanan agar interaksi tetap lancar
+        }
+      }
+    }
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              quizAnswers = saved.quizAnswers;
+            }
+            if (saved.simState && typeof saved.simState === 'object') {
+              simState = saved.simState;
+              ['pv', 'ev', 'ac', 'bh', 'ah'].forEach(function(f) {
+                if (typeof simState[f] === 'number') {
+                  const r = document.getElementById('range-' + f);
+                  const n = document.getElementById('num-' + f);
+                  if (r) r.value = simState[f];
+                  if (n) n.value = simState[f];
+                }
+              });
+            }
+          }
+        } catch (err) {
+          // Fallback ke nilai bawaan jika gagal memuat
+        }
+      }
+    }
+
+    // ── INITIALIZATION & SCROLLYTELLING ENGINE ──
+    async function initPage() {
+      await loadSavedState();
+
+      // Render awal semua komponen interaktif
+      selectCompass('timeliness');
+      selectPillar('timeliness');
+      updateSim();
+      filterKpis();
+      selectCase('it');
+      renderQuiz();
+
+      // ENGINE Scrollytelling (PIN CORE)
+      const stepsEl = document.getElementById('evm-steps');
+      if (stepsEl) {
+        STEPS.forEach(function(s, i) {
+          stepsEl.insertAdjacentHTML('beforeend',
+            `<div class="step" data-step="${i}"><div class="step-card">` +
+            `<div class="index-num">${s.tag} · ${s.sub}</div>` +
+            `<h3 class="card-title" style="margin-top: var(--space-xs);">${s.title}</h3>` +
+            `<p style="margin: var(--space-xs) 0;">${s.body}</p>` +
+            `<div class="formula-pill">${s.formula}</div>` +
+            `</div></div>`
+          );
+        });
+
+        buildGraphic();
+        renderGraphic(0);
+
+        const nodes = document.querySelectorAll('.scrolly .step');
+        function activate(i) {
+          nodes.forEach(function(n) { n.classList.remove('is-active'); });
+          if (nodes[i]) nodes[i].classList.add('is-active');
+          renderGraphic(i);
+        }
+        activate(0);
+
+        const io = new IntersectionObserver(function(es) {
+          es.forEach(function(e) {
+            if (e.isIntersecting) activate(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        nodes.forEach(function(n) { io.observe(n); });
+      }
+
+      // Reveal sekali jalan untuk kartu in-flow
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const revealIo = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(function(el) { revealIo.observe(el); });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Panduan Interaktif: Blockchain Project Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Moderne style tokens */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      --ink-border: 2px solid var(--outline);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* 2. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #1a6646;
+      --positive-surface: #d4ebe0;
+      --warning: #8f5600;
+      --warning-surface: #f7e4bc;
+      --error-surface: #f7dbe2;
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --focus: var(--primary);
+
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      max-width: 18ch;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      max-width: 64ch;
+    }
+
+    .accent-word {
+      color: var(--secondary);
+    }
+
+    .kicker-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .label-caps {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .standfirst {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1.5;
+      max-width: 58ch;
+    }
+
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-serif {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Moderne signature treatments */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      border-bottom: var(--ink-border);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .leaf--sage {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .leaf--cream {
+      background: var(--surface-container-low);
+    }
+    .leaf--sand {
+      border-radius: var(--leaf-mirror);
+      background: var(--surface-container);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border: var(--ink-border);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+    .btn-sand {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-sand:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+    .chip--teal {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .chip--orange {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .chip--positive {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Section architecture */
+    .section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .section--first {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Learning progress bar & jump pills */
+    .lesson-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-link:hover {
+      background: var(--primary-container);
+    }
+    .progress-readout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 120px;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Asymmetric grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Teacher note callout */
+    .teacher-note {
+      background: var(--surface-container-low);
+      border-left: 5px solid var(--secondary);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      border-radius: 0.5rem 1.5rem 1.5rem 0.5rem;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .teacher-note__head {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* Interactive 5-Step Roadmap */
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container);
+    }
+    .step-pill.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .step-pill__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .step-pill.is-active .step-pill__num {
+      background: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .step-stage {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .step-diagram-wrap {
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: 1rem;
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Checklist inside step or feasibility */
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bullet-list li::marker {
+      color: var(--secondary);
+    }
+
+    /* Milestone Smart Contract Simulator */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-leaf:nth-child(2) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .kpi-leaf:nth-child(3) {
+      background: var(--mustard-wash);
+    }
+    .kpi-leaf:nth-child(4) {
+      border-radius: var(--leaf-mirror);
+      background: var(--surface-container);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .milestone-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .milestone-row {
+      border: var(--ink-border);
+      border-radius: 1.25rem 0.5rem 1.25rem 0.5rem;
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .milestone-row.is-approved {
+      background: var(--positive-surface);
+    }
+    .milestone-row.is-rejected {
+      background: var(--error-surface);
+    }
+    .milestone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .ledger-feed {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ledger-entries {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .ledger-block {
+      border: 1.5px solid var(--outline);
+      border-radius: 0.75rem;
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .ledger-block--ok {
+      border-left: 5px solid var(--positive);
+    }
+    .ledger-block--hold {
+      border-left: 5px solid var(--error);
+    }
+    .hash-code {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comparison explorer & table */
+    .compare-stage {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .compare-col {
+      border: 1.5px solid var(--outline);
+      border-radius: 1rem;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .compare-col--trad {
+      background: var(--surface-container);
+    }
+    .compare-col--bc {
+      background: var(--primary-container);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--ink-border);
+      border-radius: 1.25rem;
+      background: var(--surface-container-low);
+    }
+    table.moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .moderne-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .moderne-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .moderne-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .moderne-table tbody tr.is-highlighted {
+      background: var(--mustard-wash);
+    }
+
+    /* Blockchain types & quadrant */
+    .type-detail-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quadrant-box {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node:hover {
+      transform: scale(1.04);
+    }
+
+    /* Lifecycle timeline */
+    .lifecycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .phase-card {
+      border: var(--ink-border);
+      border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .phase-card:nth-child(even) {
+      border-radius: 0.5rem 1.5rem 0.5rem 1.5rem;
+      background: var(--mustard-soft);
+    }
+
+    /* Risk cards & Feasibility checker */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .risk-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 1rem;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .risk-btn:hover {
+      background: var(--surface-container);
+    }
+    .risk-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--outline);
+      border-radius: 1rem;
+      background: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Quiz section */
+    .quiz-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 1rem;
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 400;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      font-weight: 500;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: 1rem;
+      padding: var(--space-md) var(--space-lg);
+      border: 1.5px solid var(--outline);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback--ok {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+    }
+    .quiz-feedback--warn {
+      background: var(--warning-surface);
+      border-color: var(--warning);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .milestone-row {
+        grid-template-columns: 1fr;
+      }
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      :root {
+        --orb-clearance: 0rem;
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        background-image: none;
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+      .split-asymmetric,
+      .split-reverse,
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .milestone-row {
+        grid-template-columns: 1fr;
+      }
+      .step-stage,
+      .quiz-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 0. HERO / PEMBUKA KELAS -->
+    <header class="title-block">
+      <span class="kicker-stamp">
+        <i data-lucide="compass" style="width:15px;height:15px;" aria-hidden="true"></i>
+        Modul Pembelajaran Terbimbing
+      </span>
+      <h1>Memahami Blockchain dalam <span class="accent-word">Manajemen</span> Proyek</h1>
+      <p class="standfirst">
+        Mari kita pelajari langkah demi langkah bagaimana buku besar terdistribusi dan <em>smart contract</em> memperkuat kepercayaan, persetujuan, dan audit proyek—tanpa menggantikan peran Anda sebagai manajer proyek.
+      </p>
+    </header>
+
+    <!-- Nav & Progress Strip -->
+    <nav class="lesson-bar" aria-label="Navigasi Modul Pembelajaran">
+      <div class="lesson-nav">
+        <a class="pill-link" href="#langkah-5">1. Lima Langkah</a>
+        <a class="pill-link" href="#studi-kasus">2. Simulasi Kasus</a>
+        <a class="pill-link" href="#perbandingan">3. Tradisional vs Blockchain</a>
+        <a class="pill-link" href="#jenis-blockchain">4. Jenis Jaringan</a>
+        <a class="pill-link" href="#risiko">5. Risiko &amp; Kelayakan</a>
+        <a class="pill-link" href="#kuis">6. Kuis Pemahaman</a>
+      </div>
+      <div class="progress-readout">
+        <span class="label-caps tabular-num" id="progress-label">Progres Belajar: 0%</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PENDAHULUAN & ANALOGI GURU -->
+    <section class="section section--first reveal">
+      <div class="section-head">
+        <span class="label-caps">Pelajaran Pembuka</span>
+        <h2>Apa Itu Blockchain Project Management, dan Mengapa Bukan Soal Kripto?</h2>
+      </div>
+
+      <div class="split-asymmetric">
+        <div style="display:grid; gap:var(--space-md);">
+          <p>
+            Banyak orang mengira membahas <strong>blockchain</strong> berarti membahas mata uang kripto. Dalam manajemen proyek, nilai utamanya justru terletak pada penciptaan <strong>catatan tepercaya dan terlacak (<em>tamper-evident history</em>)</strong> yang dibagi bersama lintas organisasi—sehingga tidak ada satu pihak pun yang memonopoli sumber kebenaran.
+          </p>
+          <p>
+            Penting untuk meluruskan satu miskonsepsi sejak awal: blockchain <strong>tidak menggantikan</strong> manajer proyek, jadwal, anggaran, definisi ruang lingkup, maupun komunikasi pemangku kepentingan. Ia bertindak sebagai <em>lapisan teknis</em> untuk mencatat, memverifikasi, dan mengotomatiskan peristiwa proyek terpilih.
+          </p>
+          <div class="teacher-note">
+            <span class="teacher-note__head">
+              <i data-lucide="lightbulb" style="width:18px;height:18px;" aria-hidden="true"></i>
+              Analogi Guru: “Buku Notulen Meja Kaca”
+            </span>
+            <p>
+              Bayangkan sebuah proyek pembangunan gedung yang melibatkan pemilik proyek, kontraktor utama, pemasok baja, dan auditor. Biasanya, tiap pihak mencatat versi masing-masing di komputer sendiri—lalu menghabiskan waktu berhari-hari mencocokkan faktur dan berita acara. Blockchain ibarat <strong>satu buku notulen di atas meja kaca</strong>: semua pihak yang berwenang memegang salinan identik secara real-time, dan halaman yang sudah disahkan tidak bisa diam-diam disobek atau diubah sepihak.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:var(--space-md);">
+          <article class="leaf">
+            <span class="chip chip--teal">Makna Pertama</span>
+            <h3>Menggunakan Blockchain untuk Mengelola Proyek</h3>
+            <p>
+              Tim proyek memanfaatkan buku besar bersama dan <em>smart contract</em> untuk memperkuat koordinasi, pengadaan, persetujuan, pengendalian proyek, serta jejak audit. Ini mengubah <strong>cara</strong> informasi proyek dikelola.
+            </p>
+          </article>
+          <article class="leaf leaf--sage">
+            <span class="chip chip--orange">Makna Kedua</span>
+            <h3>Mengelola Proyek Pengembangan Blockchain</h3>
+            <p>
+              Manajer proyek memimpin inisiatif di mana produk akhir yang diserahkan tim adalah sistem blockchain, aplikasi terdistribusi, atau infrastruktur <em>smart contract</em> itu sendiri. Ini mengubah <strong>apa</strong> yang dibangun tim.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 1: 5 LANGKAH PENGEMBANGAN -->
+    <section id="langkah-5" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 01 — Peta Jalan Implementasi</span>
+        <h2>Lima Langkah Menerapkan Blockchain dalam Manajemen Proyek</h2>
+        <p>
+          Penerapan yang baik tidak dimulai dari kode pemrograman, melainkan dari tata kelola proyek. Klik tiap langkah di bawah ini—atau gunakan tombol navigasi—untuk memahami urutan kerja yang disarankan.
+        </p>
+      </div>
+
+      <!-- Visual SVG Pipeline Diagram -->
+      <div class="step-diagram-wrap">
+        <svg id="steps-svg" viewBox="0 0 920 148" width="100%" style="min-width:640px; height:auto; display:block;" role="img" aria-label="Diagram alur lima langkah pengembangan blockchain project management">
+          <!-- Connecting line -->
+          <line x1="90" y1="54" x2="830" y2="54" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round" />
+          <line id="svg-progress-line" x1="90" y1="54" x2="90" y2="54" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Step 1 -->
+          <g class="svg-node" onclick="selectDevStep(0)" onkeydown="handleNodeKey(event, selectDevStep, 0)" tabindex="0" role="button" aria-label="Langkah 1: Identifikasi Masalah">
+            <circle id="svg-c-0" cx="90" cy="54" r="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5" />
+            <text id="svg-t-0" x="90" y="60" text-anchor="middle" fill="var(--on-primary)" font-family="Lexend, sans-serif" font-size="16" font-weight="600">01</text>
+            <text x="90" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Identifikasi</text>
+            <text x="90" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="12">Masalah Proyek</text>
+          </g>
+
+          <!-- Step 2 -->
+          <g class="svg-node" onclick="selectDevStep(1)" onkeydown="handleNodeKey(event, selectDevStep, 1)" tabindex="0" role="button" aria-label="Langkah 2: Tata Kelola dan Akses">
+            <circle id="svg-c-1" cx="275" cy="54" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <text id="svg-t-1" x="275" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="16" font-weight="600">02</text>
+            <text x="275" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Tata Kelola</text>
+            <text x="275" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="12">&amp; Hak Akses</text>
+          </g>
+
+          <!-- Step 3 -->
+          <g class="svg-node" onclick="selectDevStep(2)" onkeydown="handleNodeKey(event, selectDevStep, 2)" tabindex="0" role="button" aria-label="Langkah 3: Catat Peristiwa Terverifikasi">
+            <circle id="svg-c-2" cx="460" cy="54" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <text id="svg-t-2" x="460" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="16" font-weight="600">03</text>
+            <text x="460" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Catat Event</text>
+            <text x="460" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="12">Terverifikasi</text>
+          </g>
+
+          <!-- Step 4 -->
+          <g class="svg-node" onclick="selectDevStep(3)" onkeydown="handleNodeKey(event, selectDevStep, 3)" tabindex="0" role="button" aria-label="Langkah 4: Otomatiskan dengan Smart Contract">
+            <circle id="svg-c-3" cx="645" cy="54" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <text id="svg-t-3" x="645" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="16" font-weight="600">04</text>
+            <text x="645" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Otomatisasi</text>
+            <text x="645" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="12">Smart Contract</text>
+          </g>
+
+          <!-- Step 5 -->
+          <g class="svg-node" onclick="selectDevStep(4)" onkeydown="handleNodeKey(event, selectDevStep, 4)" tabindex="0" role="button" aria-label="Langkah 5: Pantau dan Audit">
+            <circle id="svg-c-4" cx="830" cy="54" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <text id="svg-t-4" x="830" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="16" font-weight="600">05</text>
+            <text x="830" y="102" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Pantau &amp; Audit</text>
+            <text x="830" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="12">Jejak Proyek</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Step pills -->
+      <div class="step-pills" role="tablist" aria-label="Pilih Langkah Pengembangan">
+        <button type="button" class="step-pill is-active" id="step-btn-0" onclick="selectDevStep(0)" role="tab" aria-selected="true">
+          <span class="step-pill__num">1</span> Identify Problem
+        </button>
+        <button type="button" class="step-pill" id="step-btn-1" onclick="selectDevStep(1)" role="tab" aria-selected="false">
+          <span class="step-pill__num">2</span> Governance &amp; Access
+        </button>
+        <button type="button" class="step-pill" id="step-btn-2" onclick="selectDevStep(2)" role="tab" aria-selected="false">
+          <span class="step-pill__num">3</span> Record Events
+        </button>
+        <button type="button" class="step-pill" id="step-btn-3" onclick="selectDevStep(3)" role="tab" aria-selected="false">
+          <span class="step-pill__num">4</span> Smart Contracts
+        </button>
+        <button type="button" class="step-pill" id="step-btn-4" onclick="selectDevStep(4)" role="tab" aria-selected="false">
+          <span class="step-pill__num">5</span> Monitor &amp; Audit
+        </button>
+      </div>
+
+      <!-- Active step interactive card -->
+      <article class="step-stage" id="step-stage-panel" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <span class="chip chip--teal" id="step-badge">Langkah 1 dari 5</span>
+          <span class="label-caps" id="step-english-title">Identify the Project Problem</span>
+        </div>
+
+        <h3 id="step-title" style="font-size:clamp(1.5rem, 1.2rem + 1vw, 2rem);">1. Identifikasi Masalah Proyek Terlebih Dahulu</h3>
+
+        <div class="split-asymmetric">
+          <div style="display:grid; gap:var(--space-md);">
+            <p id="step-desc"></p>
+            <div class="teacher-note">
+              <span class="teacher-note__head">
+                <i data-lucide="graduation-cap" style="width:18px;height:18px;" aria-hidden="true"></i>
+                Penjelasan Guru &amp; Analogi
+              </span>
+              <p id="step-analogy"></p>
+            </div>
+          </div>
+
+          <div class="leaf leaf--sage">
+            <span class="label-caps" style="color:var(--on-primary-container);">Yang Harus Dihasilkan Tim</span>
+            <ul class="bullet-list" id="step-outputs"></ul>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-ghost" id="step-prev-btn" onclick="prevDevStep()">
+            <i data-lucide="arrow-left" style="width:18px;height:18px;" aria-hidden="true"></i>
+            Langkah Sebelumnya
+          </button>
+          <span class="label-caps tabular-num" id="step-counter-text">Langkah 1 / 5</span>
+          <button type="button" class="btn btn-primary" id="step-next-btn" onclick="nextDevStep()">
+            Langkah Berikutnya
+            <i data-lucide="arrow-right" style="width:18px;height:18px;" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- BAGIAN 2: STUDI KASUS & SIMULATOR SMART CONTRACT -->
+    <section id="studi-kasus" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 02 — Studi Kasus Praktis &amp; Simulasi</span>
+        <h2>Cara Kerja Smart Contract: Kasus Horizon Builders &amp; Nova Engineering</h2>
+        <p>
+          Mari kita ubah teori menjadi praktik nyata. Dalam studi kasus dari sumber materi, <strong>Horizon Builders</strong> mengontrak <strong>Nova Engineering</strong> untuk paket instalasi spesialis senilai <strong>GBP 250.000</strong> yang dibagi menjadi <strong>5 milestone</strong> (masing-masing <strong>GBP 50.000</strong>).
+        </p>
+      </div>
+
+      <div class="teacher-note">
+        <span class="teacher-note__head">
+          <i data-lucide="cog" style="width:18px;height:18px;" aria-hidden="true"></i>
+          Analogi Guru: “Mesin Penjual Otomatis (Vending Machine)”
+        </span>
+        <p>
+          <em>Smart contract</em> adalah program di atas blockchain yang otomatis menjalankan aturan jika syaratnya terpenuhi—persis seperti mesin penjual otomatis. Masukkan bukti valid (koin), mesin mengeluarkan minuman (instruksi pembayaran). Namun ingat: mesin tidak tahu apakah pekerjaan di lapangan benar-benar rapi. Karena itu, proyek tetap membutuhkan <strong>inspektur berwenang</strong> untuk memverifikasi peristiwa fisik (<em>off-chain event</em>) sebelum smart contract bekerja.
+        </p>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-leaf">
+          <span class="label-caps">Total Nilai Kontrak</span>
+          <span class="kpi-value">GBP 250.000</span>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">5 paket milestone @ GBP 50.000</span>
+        </div>
+        <div class="kpi-leaf">
+          <span class="label-caps">Dana Terbayar Otomatis</span>
+          <span class="kpi-value" id="sim-paid">GBP 0</span>
+          <span style="font-size:0.875rem; color:var(--on-primary-container);" id="sim-approved-count">0 dari 5 milestone disetujui</span>
+        </div>
+        <div class="kpi-leaf">
+          <span class="label-caps">Sisa Kontrak Tertahan</span>
+          <span class="kpi-value" id="sim-remaining">GBP 250.000</span>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Menunggu bukti penyelesaian</span>
+        </div>
+        <div class="kpi-leaf">
+          <span class="label-caps">Blok Ledger Tercatat</span>
+          <span class="kpi-value" id="sim-blocks">1</span>
+          <span style="font-size:0.875rem; color:var(--on-surface-variant);">Termasuk blok Genesis kontrak</span>
+        </div>
+      </div>
+
+      <!-- Smart Contract Logic State Diagram SVG -->
+      <div class="step-diagram-wrap">
+        <svg viewBox="0 0 900 175" width="100%" style="min-width:620px; height:auto; display:block;" role="img" aria-label="Diagram alur logika smart contract untuk persetujuan atau penolakan milestone">
+          <!-- Node 1: Evidence -->
+          <rect x="16" y="48" width="185" height="76" rx="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+          <text x="108" y="80" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">1. Bukti Inspektur</text>
+          <text x="108" y="100" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Hasil uji lapangan (off-chain)</text>
+
+          <line x1="201" y1="86" x2="255" y2="86" stroke="var(--outline)" stroke-width="2.5" />
+          <polygon points="255,80 267,86 255,92" fill="var(--outline)" />
+
+          <!-- Node 2: Smart Contract Check -->
+          <rect id="sc-node-check" x="268" y="42" width="215" height="88" rx="14" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="375" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13.5" font-weight="600">2. Evaluasi Smart Contract</text>
+          <text x="375" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Apakah syarat kontrak terpenuhi?</text>
+          <text id="sc-state-label" x="375" y="116" text-anchor="middle" fill="var(--secondary)" font-family="Lexend, sans-serif" font-size="11" font-weight="600">Status: Siap Memeriksa</text>
+
+          <!-- Branch Up: Approved -->
+          <path d="M 483 68 L 545 68 L 545 44 L 592 44" fill="none" stroke="var(--positive)" stroke-width="2.5" />
+          <polygon points="592,38 604,44 592,50" fill="var(--positive)" />
+          <rect id="sc-node-ok" x="605" y="12" width="278" height="64" rx="14" fill="var(--positive-surface)" stroke="var(--positive)" stroke-width="2" />
+          <text x="744" y="39" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Ya: Catat &amp; Rilis GBP 50.000</text>
+          <text x="744" y="59" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Klien, kontraktor &amp; auditor lihat log sama</text>
+
+          <!-- Branch Down: Rejected -->
+          <path d="M 483 104 L 545 104 L 545 128 L 592 128" fill="none" stroke="var(--error)" stroke-width="2.5" />
+          <polygon points="592,122 604,128 592,134" fill="var(--error)" />
+          <rect id="sc-node-hold" x="605" y="96" width="278" height="64" rx="14" fill="var(--error-surface)" stroke="var(--error)" stroke-width="2" />
+          <text x="744" y="123" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="13" font-weight="600">Tidak: Tahan Pembayaran</text>
+          <text x="744" y="143" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Syarat gagal; isu kembali ke tim proyek</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Simulator Split -->
+      <div class="split-asymmetric">
+        <div class="card-wrapper" style="display:grid; gap:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h3>Panel Eksekusi Milestone</h3>
+            <button type="button" class="btn btn-sand" id="sim-reset-btn" onclick="resetSimulator(this)">
+              <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+              Ulangi Simulasi
+            </button>
+          </div>
+          <div class="milestone-list" id="milestone-list"></div>
+        </div>
+
+        <aside class="ledger-feed" aria-live="polite">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h3>Jejak Ledger Bersama</h3>
+            <span class="chip">Tampak oleh 3 Pihak</span>
+          </div>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            Setiap keputusan Anda langsung tercatat berurutan dengan stempel waktu dan sidik jari kriptografis (<em>hash</em>).
+          </p>
+          <div class="ledger-entries" id="ledger-entries"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: PERBANDINGAN TRADISIONAL VS BLOCKCHAIN & APLIKASI -->
+    <section id="perbandingan" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 03 — Membandingkan Arsitektur</span>
+        <h2>Manajemen Proyek Tradisional vs. Berbasis Blockchain</h2>
+        <p>
+          Perbedaan paling mendasar terletak pada siapa yang mengendalikan basis data dan bagaimana kebenaran diverifikasi. Pilih satu dimensi di bawah ini untuk melihat perbandingannya secara berdampingan.
+        </p>
+      </div>
+
+      <!-- Topology SVG Comparison -->
+      <div class="step-diagram-wrap">
+        <svg viewBox="0 0 900 225" width="100%" style="min-width:620px; height:auto; display:block;" role="img" aria-label="Perbandingan diagram topologi database terpusat tradisional dengan buku besar terdistribusi blockchain">
+          <!-- Divider -->
+          <line x1="450" y1="16" x2="450" y2="210" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 6" />
+
+          <!-- Left: Traditional -->
+          <text x="225" y="28" text-anchor="middle" fill="var(--on-surface)" font-family="DM Serif Display, serif" font-size="19">Tradisional: 1 Pemilik Basis Data</text>
+          <line x1="225" y1="115" x2="95" y2="75" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="225" y1="115" x2="355" y2="75" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="225" y1="115" x2="95" y2="165" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="225" y1="115" x2="355" y2="165" stroke="var(--outline-variant)" stroke-width="2" />
+
+          <rect x="165" y="92" width="120" height="46" rx="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="225" y="119" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12.5" font-weight="600">Server Pusat</text>
+
+          <rect x="35" y="55" width="105" height="34" rx="17" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="87" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12">Klien</text>
+
+          <rect x="310" y="55" width="105" height="34" rx="17" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="362" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12">Kontraktor</text>
+
+          <rect x="35" y="148" width="105" height="34" rx="17" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="87" y="169" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12">Pemasok</text>
+
+          <rect x="310" y="148" width="105" height="34" rx="17" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="362" y="169" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12">Auditor</text>
+
+          <text x="225" y="208" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Sederhana jika 1 pihak dipercaya penuh; butuh rekonsiliasi antar-sistem</text>
+
+          <!-- Right: Blockchain -->
+          <text x="675" y="28" text-anchor="middle" fill="var(--primary)" font-family="DM Serif Display, serif" font-size="19">Blockchain: Salinan Tervalidasi Bersama</text>
+          <!-- Mesh connections -->
+          <line x1="560" y1="78" x2="790" y2="78" stroke="var(--primary)" stroke-width="2" />
+          <line x1="560" y1="162" x2="790" y2="162" stroke="var(--primary)" stroke-width="2" />
+          <line x1="560" y1="78" x2="560" y2="162" stroke="var(--primary)" stroke-width="2" />
+          <line x1="790" y1="78" x2="790" y2="162" stroke="var(--primary)" stroke-width="2" />
+          <line x1="560" y1="78" x2="790" y2="162" stroke="var(--primary-container)" stroke-width="2" />
+          <line x1="790" y1="78" x2="560" y2="162" stroke="var(--primary-container)" stroke-width="2" />
+
+          <rect x="498" y="58" width="124" height="40" rx="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="560" y="82" text-anchor="middle" fill="var(--on-primary-container)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Node Klien</text>
+
+          <rect x="728" y="58" width="124" height="40" rx="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="790" y="82" text-anchor="middle" fill="var(--on-primary-container)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Node Kontraktor</text>
+
+          <rect x="498" y="142" width="124" height="40" rx="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="560" y="166" text-anchor="middle" fill="var(--on-primary-container)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Node Pemasok</text>
+
+          <rect x="728" y="142" width="124" height="40" rx="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="790" y="166" text-anchor="middle" fill="var(--on-primary-container)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Node Auditor</text>
+
+          <text x="675" y="208" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5">Semua pihak melihat urutan peristiwa tervalidasi yang sama</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Comparison Selector -->
+      <div class="compare-stage card-wrapper">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="label-caps">Pilih Dimensi Perbandingan</span>
+          <div class="step-pills" id="compare-pills" role="tablist" aria-label="Dimensi perbandingan manajemen proyek"></div>
+        </div>
+
+        <div class="compare-grid" aria-live="polite">
+          <div class="compare-col compare-col--trad">
+            <span class="chip">Sistem Tradisional</span>
+            <h3 id="cmp-trad-title">Penyimpanan Terpusat</h3>
+            <p id="cmp-trad-text"></p>
+          </div>
+          <div class="compare-col compare-col--bc">
+            <span class="chip chip--teal">Berbasis Blockchain</span>
+            <h3 id="cmp-bc-title">Ledger Terdistribusi</h3>
+            <p id="cmp-bc-text"></p>
+          </div>
+        </div>
+
+        <div class="teacher-note">
+          <span class="teacher-note__head">
+            <i data-lucide="scale" style="width:18px;height:18px;" aria-hidden="true"></i>
+            Catatan Keseimbangan Guru
+          </span>
+          <p id="cmp-takeaway"></p>
+        </div>
+      </div>
+
+      <!-- 6 Key Applications Table -->
+      <div style="display:grid; gap:var(--space-md);">
+        <h3>Enam Area Aplikasi Utama dalam Praktik Proyek</h3>
+        <div class="data-table-wrap">
+          <table class="moderne-table">
+            <thead>
+              <tr>
+                <th>Aplikasi</th>
+                <th>Dukungan Blockchain pada Proyek</th>
+                <th>Contoh Praktis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Catatan Proyek</strong></td>
+                <td>Menciptakan catatan berurutan waktu atas persetujuan, perubahan, atau sidik jari dokumen.</td>
+                <td>Kantor proyek mencatat referensi perubahan ruang lingkup yang disetujui agar semua pihak bisa memverifikasi urutannya.</td>
+              </tr>
+              <tr class="is-highlighted">
+                <td><strong>Smart Contract</strong></td>
+                <td>Mengotomatiskan tindakan yang sudah disepakati ketika syarat terpenuhi.</td>
+                <td>Instruksi pembayaran pemasok dirilis otomatis setelah bukti penerimaan dan persetujuan tercatat.</td>
+              </tr>
+              <tr>
+                <td><strong>Pengadaan (Procurement)</strong></td>
+                <td>Meningkatkan ketertelusuran tender, <em>purchase order</em>, bukti kirim, dan sertifikasi vendor.</td>
+                <td>Proyek multi-vendor memverifikasi bukti pengiriman dan penerimaan barang terhadap syarat kontrak.</td>
+              </tr>
+              <tr>
+                <td><strong>Pelacakan Proyek</strong></td>
+                <td>Memberikan catatan konsisten atas milestone yang telah divalidasi.</td>
+                <td>Konsorsium mencatat penyelesaian paket kerja yang saling bergantung antar beberapa kontraktor.</td>
+              </tr>
+              <tr>
+                <td><strong>Risiko &amp; Kepatuhan</strong></td>
+                <td>Menjaga bukti persetujuan, pengecualian kontrol, dan tindakan korektif untuk audit.</td>
+                <td>Tim audit memeriksa kapan pengecualian kontrol diajukan, disetujui, dan ditutup.</td>
+              </tr>
+              <tr>
+                <td><strong>Koordinasi Pemangku Kepentingan</strong></td>
+                <td>Mengurangi sengketa mengenai versi dokumen atau transaksi mana yang sah.</td>
+                <td>Klien, kontraktor, dan regulator meninjau riwayat peristiwa proyek tervalidasi yang sama.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: JENIS-JENIS BLOCKCHAIN -->
+    <section id="jenis-blockchain" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 04 — Memilih Arsitektur Jaringan</span>
+        <h2>Empat Jenis Blockchain untuk Manajemen Proyek</h2>
+        <p>
+          Pelajar sering keliru mengira <em>smart contract</em> adalah satu jenis blockchain. Padahal, otomatisasi adalah <strong>cara aturan dijalankan</strong>, sedangkan jenis blockchain ditentukan oleh <strong>siapa yang boleh mengakses dan memvalidasi jaringan</strong>.
+        </p>
+      </div>
+
+      <div class="split-reverse">
+        <!-- Quadrant SVG -->
+        <div class="quadrant-box">
+          <span class="label-caps">Peta Posisi Arsitektur (Klik Node untuk Memilih)</span>
+          <svg viewBox="0 0 420 340" width="100%" style="height:auto; display:block;" role="img" aria-label="Diagram kuadran empat jenis blockchain berdasarkan keterbukaan akses dan desentralisasi tata kelola">
+            <!-- Axes -->
+            <line x1="56" y1="286" x2="388" y2="286" stroke="var(--outline)" stroke-width="2" />
+            <line x1="56" y1="26" x2="56" y2="286" stroke="var(--outline)" stroke-width="2" />
+            <line x1="222" y1="26" x2="222" y2="286" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+            <line x1="56" y1="156" x2="388" y2="156" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+            <!-- Axis labels -->
+            <text x="222" y="318" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5" font-weight="500">Keterbukaan Akses: Terbatas → Terbuka Luas</text>
+            <text x="20" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Lexend, sans-serif" font-size="11.5" font-weight="500" transform="rotate(-90 20 156)">Tata Kelola: Tunggal → Kolektif</text>
+
+            <!-- Node: Private -->
+            <g class="svg-node" onclick="selectBcType(1)" onkeydown="handleNodeKey(event, selectBcType, 1)" tabindex="0" role="button" aria-label="Pilih Private atau Permissioned Blockchain">
+              <circle id="bc-dot-1" cx="122" cy="222" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="122" y="220" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Private /</text>
+              <text x="122" y="235" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="11">Permissioned</text>
+            </g>
+
+            <!-- Node: Consortium -->
+            <g class="svg-node" onclick="selectBcType(2)" onkeydown="handleNodeKey(event, selectBcType, 2)" tabindex="0" role="button" aria-label="Pilih Consortium atau Federated Blockchain">
+              <circle id="bc-dot-2" cx="145" cy="96" r="38" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="145" y="94" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12" font-weight="600">Consortium</text>
+              <text x="145" y="109" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="11">(Federated)</text>
+            </g>
+
+            <!-- Node: Hybrid -->
+            <g class="svg-node" onclick="selectBcType(3)" onkeydown="handleNodeKey(event, selectBcType, 3)" tabindex="0" role="button" aria-label="Pilih Hybrid Blockchain">
+              <circle id="bc-dot-3" cx="295" cy="182" r="34" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="295" y="186" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12.5" font-weight="600">Hybrid</text>
+            </g>
+
+            <!-- Node: Public -->
+            <g class="svg-node" onclick="selectBcType(0)" onkeydown="handleNodeKey(event, selectBcType, 0)" tabindex="0" role="button" aria-label="Pilih Public Blockchain">
+              <circle id="bc-dot-0" cx="326" cy="76" r="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="326" y="80" text-anchor="middle" fill="var(--on-surface)" font-family="Lexend, sans-serif" font-size="12.5" font-weight="600">Public</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Panel + Scenario Matcher -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="step-pills" role="tablist" aria-label="Pilih Jenis Blockchain">
+            <button type="button" class="step-pill" id="bc-tab-0" onclick="selectBcType(0)" role="tab">Public</button>
+            <button type="button" class="step-pill" id="bc-tab-1" onclick="selectBcType(1)" role="tab">Private / Permissioned</button>
+            <button type="button" class="step-pill is-active" id="bc-tab-2" onclick="selectBcType(2)" role="tab">Consortium</button>
+            <button type="button" class="step-pill" id="bc-tab-3" onclick="selectBcType(3)" role="tab">Hybrid</button>
+          </div>
+
+          <article class="type-detail-card" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <h3 id="bc-title" style="font-size:1.5rem;">Consortium / Federated Blockchain</h3>
+              <span class="chip chip--teal" id="bc-badge">Favorit Proyek Multi-Pihak</span>
+            </div>
+            <p id="bc-desc"></p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap:var(--space-md);">
+              <div style="background:var(--background); padding:var(--space-md); border-radius:0.75rem; border:1px solid var(--outline-variant);">
+                <span class="label-caps">Siapa yang Mengelola?</span>
+                <p id="bc-gov" style="margin-top:var(--space-xs); font-size:0.9375rem;"></p>
+              </div>
+              <div style="background:var(--background); padding:var(--space-md); border-radius:0.75rem; border:1px solid var(--outline-variant);">
+                <span class="label-caps">Kapan Paling Tepat?</span>
+                <p id="bc-fit" style="margin-top:var(--space-xs); font-size:0.9375rem;"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Quick Scenario Advisor -->
+          <div class="leaf leaf--sand">
+            <span class="label-caps">Latihan Cepat: Uji Skenario Proyek</span>
+            <p style="font-size:0.9375rem;">Pilih skenario di bawah ini untuk melihat jenis blockchain mana yang direkomendasikan:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-ghost" onclick="selectBcType(2)">Joint Venture Infrastruktur</button>
+              <button type="button" class="btn btn-ghost" onclick="selectBcType(1)">Kontrak Rahasia Perusahaan</button>
+              <button type="button" class="btn btn-ghost" onclick="selectBcType(3)">Data Internal + Bukti Publik</button>
+              <button type="button" class="btn btn-ghost" onclick="selectBcType(0)">Proyek Terbuka untuk Publik</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: SIKLUS HIDUP & PERAN MANAJER PROYEK -->
+    <section class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 05 — Siklus Hidup &amp; Kepemimpinan</span>
+        <h2>Bagaimana Blockchain Mendukung 5 Fase Siklus Hidup Proyek</h2>
+        <p>
+          Teknologi ini tidak menghapus fase manajemen proyek standar—mulai dari inisiasi hingga penutupan—melainkan menyisipkan bukti terverifikasi di titik yang benar-benar membutuhkan kepercayaan bersama.
+        </p>
+      </div>
+
+      <div class="lifecycle-grid">
+        <article class="phase-card">
+          <span class="chip">01. Initiation</span>
+          <h3>Inisiasi</h3>
+          <p style="font-size:0.9375rem;">Mencatat persetujuan awal, komitmen pemangku kepentingan, dan bukti otorisasi proyek yang disepakati bersama.</p>
+        </article>
+        <article class="phase-card">
+          <span class="chip chip--teal">02. Planning</span>
+          <h3>Perencanaan</h3>
+          <p style="font-size:0.9375rem;">Menentukan ruang lingkup blockchain, tata kelola, peran peserta, arsitektur data (on-chain vs off-chain), aturan smart contract, dan keamanan.</p>
+        </article>
+        <article class="phase-card">
+          <span class="chip">03. Execution</span>
+          <h3>Eksekusi</h3>
+          <p style="font-size:0.9375rem;">Mencatat transaksi tervalidasi, pengadaan barang, serah terima deliverable, persetujuan, dan pergerakan aset secara bertahap.</p>
+        </article>
+        <article class="phase-card">
+          <span class="chip chip--teal">04. Monitoring</span>
+          <h3>Pemantauan &amp; Kontrol</h3>
+          <p style="font-size:0.9375rem;">Menggunakan jejak peristiwa terlacak untuk kontrol perubahan, pemeriksaan kepatuhan, pemantauan risiko, dan audit.</p>
+        </article>
+        <article class="phase-card">
+          <span class="chip chip--orange">05. Closure</span>
+          <h3>Penutupan</h3>
+          <p style="font-size:0.9375rem;">Menyimpan bukti penerimaan akhir, serah terima aset, penyelesaian pembayaran, dan arsip proyek sesuai aturan retensi.</p>
+        </article>
+      </div>
+
+      <article class="leaf leaf--cream" style="margin-top:var(--space-sm);">
+        <span class="label-caps">Peran Blockchain Project Manager</span>
+        <h3>Kompetensi Klasik Tetap Fondasi Utama</h3>
+        <p>
+          Seorang <em>Blockchain Project Manager</em> menggabungkan kepemimpinan proyek konvensional (kasus bisnis, ruang lingkup, anggaran, jadwal, pengelolaan vendor, dan adopsi pengguna) dengan pemahaman teknis yang memadai untuk berkoordinasi bersama arsitek blockchain, pengembang smart contract, tim hukum, dan spesialis keamanan siber.
+        </p>
+      </article>
+    </section>
+
+    <!-- BAGIAN 6: TANTANGAN, RISIKO & KALKULATOR KELAYAKAN -->
+    <section id="risiko" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 06 — Berpikir Kritis &amp; Manajemen Risiko</span>
+        <h2>Jebakan Implementasi: Mengapa Blockchain Tidak Membuat Data Otomatis Benar</h2>
+        <p>
+          Sebuah proyek hanya boleh memilih blockchain jika menyelesaikan masalah koordinasi spesifik—bukan sekadar mengikuti tren. Mari bedah risiko utamanya dan uji apakah proyek Anda membutuhkannya.
+        </p>
+      </div>
+
+      <!-- Atlas Infrastructure highlight -->
+      <div class="teacher-note">
+        <span class="teacher-note__head">
+          <i data-lucide="shield-alert" style="width:18px;height:18px;" aria-hidden="true"></i>
+          Pelajaran Penting dari Kasus Atlas Infrastructure (Risiko Kualitas Data)
+        </span>
+        <p>
+          Misalkan tim <strong>Atlas Infrastructure</strong> mencatat konfirmasi pengiriman peralatan ke dalam blockchain permissioned. Jika pengawas lapangan salah mengetik nomor seri alat, blockchain akan <strong>mengabadikan kesalahan tersebut secara permanen dengan sangat rapi</strong>! Solusinya bukan menambah kekekalan data (<em>immutability</em>), melainkan memperketat validasi di titik input dan prosedur koreksi resmi.
+        </p>
+      </div>
+
+      <!-- 9 Challenges Explorer -->
+      <div class="split-asymmetric">
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="label-caps">Pilih Salah Satu dari 9 Tantangan untuk Melihat Mitigasinya</span>
+          <div class="risk-grid" id="risk-grid"></div>
+        </div>
+
+        <article class="leaf leaf--sage" id="risk-detail-panel" aria-live="polite">
+          <span class="chip chip--orange" id="risk-cat-badge">Risiko Teknis &amp; Tata Kelola</span>
+          <h3 id="risk-title" style="font-size:1.45rem;">Pilih tantangan di sebelah kiri</h3>
+          <p id="risk-desc"></p>
+          <div style="background:var(--surface-container-low); border:1.5px solid var(--outline); border-radius:1rem; padding:var(--space-md); display:grid; gap:var(--space-xs);">
+            <span class="label-caps" style="color:var(--primary);">Langkah Mitigasi Manajer Proyek</span>
+            <p id="risk-mitigation" style="font-size:0.9375rem;"></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Feasibility Checklist Calculator -->
+      <article class="step-stage">
+        <div style="display:grid; gap:var(--space-xs);">
+          <span class="label-caps">Alat Bantu Keputusan — Kapan Harus Menggunakan Blockchain?</span>
+          <h3>Daftar Periksa Kelayakan Proyek Anda</h3>
+          <p style="font-size:0.95rem; color:var(--on-surface-variant);">
+            Centang kondisi yang sesuai dengan proyek yang sedang Anda analisis untuk melihat rekomendasi pendekatan terbaik.
+          </p>
+        </div>
+
+        <div class="split-asymmetric">
+          <div style="display:grid; gap:var(--space-sm);" id="feasibility-checks">
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="0">
+              <span><strong>1.</strong> Beberapa organisasi berbeda harus memperbarui dan memverifikasi catatan proyek yang sama.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="1">
+              <span><strong>2.</strong> Peserta proyek membutuhkan riwayat persetujuan, transaksi, atau aset yang sulit diubah diam-diam.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="2">
+              <span><strong>3.</strong> Tindakan kontraktual (seperti pembayaran milestone) dapat dirumuskan sebagai aturan mesin yang jelas.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="3">
+              <span><strong>4.</strong> Rekonsiliasi antar-sistem perusahaan selama ini menimbulkan biaya berulang, penundaan, atau sengketa.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="4">
+              <span><strong>5.</strong> Tidak ada satu organisasi tunggal yang dapat diterima semua pihak sebagai pemilik mutlak seluruh catatan.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" onchange="updateFeasibility()" data-idx="5">
+              <span><strong>6.</strong> Tanggung jawab tata kelola lintas organisasi dapat didefinisikan secara eksplisit sejak awal.</span>
+            </label>
+          </div>
+
+          <div class="leaf" id="feasibility-result" aria-live="polite">
+            <span class="label-caps">Skor Kelayakan</span>
+            <div class="figure-serif" style="font-size:3rem;" id="feasibility-score">0 / 6</div>
+            <h3 id="feasibility-verdict">Database Konvensional Lebih Disarankan</h3>
+            <p id="feasibility-advice" style="font-size:0.95rem;">
+              Centang kondisi di samping kiri. Jika hanya satu pihak tepercaya yang mengelola data, database biasa jauh lebih cepat, murah, dan sederhana.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- BAGIAN 7: KUIS PEMAHAMAN SINGKAT -->
+    <section id="kuis" class="section reveal">
+      <div class="section-head">
+        <span class="label-caps">Bab 07 — Evaluasi Belajar</span>
+        <h2>Kuis Pemahaman Singkat Bersama Guru</h2>
+        <p>
+          Mari uji seberapa kuat pemahaman Anda setelah menelusuri seluruh materi. Pilih jawaban yang menurut Anda paling tepat—setiap pilihan akan langsung mendapat umpan balik.
+        </p>
+      </div>
+
+      <div class="quiz-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <span class="chip chip--teal" id="quiz-progress-badge">Pertanyaan 1 dari 5</span>
+          <span class="label-caps tabular-num" id="quiz-score-badge">Skor Sementara: 0 / 5</span>
+        </div>
+
+        <h3 id="quiz-question" style="font-size:clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem); line-height:1.3;"></h3>
+
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div id="quiz-feedback" style="display:none;" aria-live="polite"></div>
+
+        <div class="step-footer">
+          <button type="button" class="btn btn-sand" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="refresh-cw" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Mulai Ulang Kuis
+          </button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>
+            Pertanyaan Berikutnya
+            <i data-lucide="arrow-right" style="width:18px;height:18px;" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP & SUMBER -->
+    <footer class="section" style="padding-bottom:var(--space-2xl);">
+      <div class="leaf leaf--sand">
+        <span class="label-caps">Pesan Penutup dari Guru</span>
+        <h3>Pertanyaan Kunci Sebelum Anda Memulai Proyek</h3>
+        <p>
+          Pertanyaan praktis bagi seorang manajer proyek bukanlah <em>“Bisakah proyek ini memakai blockchain?”</em>, melainkan <em>“Masalah proyek mana yang benar-benar membutuhkan verifikasi terdistribusi, dan apakah blockchain adalah cara yang paling proporsional untuk menyelesaikannya?”</em>
+        </p>
+        <p style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-sm);">
+          Disusun berdasarkan sumber materi pembelajaran “Blockchain Project Management: Uses, 5 Development Steps, Applications and Examples” (Academy for International Modern Studies / AIMS).
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (Backticks for defensive string safety)
+       ============================================================ */
+    const DEV_STEPS = [
+      {
+        badge: `Langkah 1 dari 5`,
+        english: `Identify the Project Problem`,
+        title: `1. Identifikasi Masalah Proyek Terlebih Dahulu`,
+        desc: `Tim menentukan apakah proyek benar-benar membutuhkan ketertelusuran yang lebih kuat, verifikasi multi-pihak, transaksi otomatis, atau catatan bersama lintas organisasi. Jika satu organisasi saja sudah cukup dipercaya mengontrol basis data, teknologi tradisional lebih efisien.`,
+        analogy: `Jangan membeli brankas baja dengan tiga kunci terpisah jika dokumennya hanya dibaca oleh Anda sendiri di ruang kerja pribadi. Mulai dari rasa sakit koordinasinya dulu, bukan dari teknologinya.`,
+        outputs: [
+          `Daftar masalah koordinasi atau sengketa versi data yang ingin diselesaikan.`,
+          `Keputusan awal apakah blockchain benar-benar lebih unggul dari database konvensional.`,
+          `Pemetaan pihak-pihak yang butuh bukti bersama tanpa kontrol tunggal.`
+        ]
+      },
+      {
+        badge: `Langkah 2 dari 5`,
+        english: `Define Governance and Access`,
+        title: `2. Tentukan Tata Kelola dan Hak Akses`,
+        desc: `Proyek memutuskan siapa yang berhak mengirim, memvalidasi, melihat, atau menyetujui informasi. Pada tahap ini tim juga memisahkan data mana yang dicatat di jaringan (on-chain) dan mana yang harus tetap di luar jaringan (off-chain) demi privasi, performa, dan kepatuhan hukum.`,
+        analogy: `Sebelum rapat dimulai di meja kaca, kita sepakati dulu aturan mainnya: siapa yang boleh menulis di buku notulen, siapa yang berwenang membubuhkan stempel sah, dan dokumen rahasia apa yang cukup disimpan di map tertutup (hanya sidik jari/hash-nya saja yang dicatat).`,
+        outputs: [
+          `Matriks hak akses: pengirim data, validator, pembuat persetujuan, dan pembaca/auditor.`,
+          `Pemisahan data on-chain (bukti/hash/status) vs. data off-chain (file sensitif).`,
+          `Aturan penyelesaian sengketa dan mekanisme pembaruan aturan jaringan.`
+        ]
+      },
+      {
+        badge: `Langkah 3 dari 5`,
+        english: `Record Verified Project Events`,
+        title: `3. Catat Peristiwa Proyek yang Sudah Terverifikasi`,
+        desc: `Milestone yang telah disetujui, kejadian pengadaan (procurement), hash dokumen kontrak, instruksi pembayaran, perubahan ruang lingkup, atau perpindahan aset mulai dicatat ke dalam ledger secara berurutan waktu.`,
+        analogy: `Setiap kali inspektur menandatangani berita acara atau barang tiba di lokasi dengan verifikasi sah, peristiwa itu dicetak permanen dengan stempel waktu—sehingga tidak ada lagi perdebatan “kapan dokumen ini disetujui?”.`,
+        outputs: [
+          `Standar jenis peristiwa proyek yang wajib dicatat ke ledger.`,
+          `Prosedur verifikasi kualitas data sumber sebelum transaksi dikirim (mencegah data keliru masuk).`,
+          `Integrasi pencatatan dengan sistem ERP, pengadaan, atau manajemen dokumen yang sudah ada.`
+        ]
+      },
+      {
+        badge: `Langkah 4 dari 5`,
+        english: `Automate Defined Rules with Smart Contracts`,
+        title: `4. Otomatiskan Aturan yang Disepakati via Smart Contract`,
+        desc: `Smart contract menjalankan tindakan tertentu secara otomatis saat kondisi terverifikasi terpenuhi—misalnya melepas instruksi pembayaran pemasok, mengubah hak akses, atau memajukan alur kerja serah terima.`,
+        analogy: `Seperti mesin penjual otomatis: aturan “jika inspektur A dan B menyetujui milestone, maka rilis instruksi bayar” sudah dikunci di muka. Begitu syarat masuk, tindakan langsung berjalan tanpa menumpuk berkas di meja administrasi.`,
+        outputs: [
+          `Definisi aturan “jika–maka” yang dapat diverifikasi mesin secara objektif.`,
+          `Skenario pengecualian (exception handling) saat pekerjaan ditolak atau butuh revisi.`,
+          `Pengujian kode smart contract sebelum dipakai pada transaksi nyata.`
+        ]
+      },
+      {
+        badge: `Langkah 5 dari 5`,
+        english: `Monitor and Audit the Project Trail`,
+        title: `5. Pantau dan Audit Jejak Proyek Secara Konsisten`,
+        desc: `Pemangku kepentingan yang berwenang—klien, kontraktor, manajemen risiko, maupun auditor—meninjau rangkaian peristiwa tervalidasi yang identik untuk mendukung pelaporan, pengendalian proyek, kepatuhan, dan pengambilan keputusan.`,
+        analogy: `Di akhir proyek atau saat audit mendadak, auditor tidak perlu lagi mengumpulkan puluhan email terpisah dan file Excel berbeda versi. Semua bukti kontrol sudah tersusun rapi dan konsisten dalam satu jejak audit bersama.`,
+        outputs: [
+          `Dasbor pemantauan kontrol proyek dan status pengecualian yang transparan.`,
+          `Jejak audit siap periksa bagi regulator maupun auditor internal/eksternal.`,
+          `Rencana transisi operasional dan pemeliharaan sistem setelah proyek ditutup.`
+        ]
+      }
+    ];
+
+    const MILESTONE_DEFS = [
+      { id: 1, name: `Milestone 1: Persiapan & Mobilisasi`, amount: 50000, evidence: `Izin lokasi & alat spesialis terpasang` },
+      { id: 2, name: `Milestone 2: Instalasi Sistem Inti`, amount: 50000, evidence: `Uji tekanan & kesesuaian spesifikasi` },
+      { id: 3, name: `Milestone 3: Integrasi Panel Kontrol`, amount: 50000, evidence: `Kalibrasi sensor & uji beban awal` },
+      { id: 4, name: `Milestone 4: Pengujian Keamanan Penuh`, amount: 50000, evidence: `Laporan inspeksi keselamatan tanpa cacat` },
+      { id: 5, name: `Milestone 5: Serah Terima Akhir`, amount: 50000, evidence: `Berita acara serah terima & dokumentasi` }
+    ];
+
+    const COMPARE_DATA = [
+      {
+        label: `Penyimpanan Catatan`,
+        tradTitle: `Database Terpusat Milik Satu Organisasi`,
+        tradText: `Catatan proyek biasanya disimpan dalam database atau platform yang dikendalikan penuh oleh satu organisasi atau pemilik sistem.`,
+        bcTitle: `Didistribusikan Lintas Node Peserta`,
+        bcText: `Catatan proyek terpilih didistribusikan ke node para peserta di bawah aturan validasi yang telah disepakati bersama.`,
+        takeaway: `Jika satu organisasi tepercaya sudah memadai untuk memegang sistem catatan, pendekatan tradisional jauh lebih ringkas dan hemat biaya.`
+      },
+      {
+        label: `Transparansi`,
+        tradTitle: `Bergantung pada Izin & Pelaporan Manual`,
+        tradText: `Visibilitas peserta bergantung pada hak akses sistem pemilik dan laporan berkala yang dikirimkan ke mitra proyek.`,
+        bcTitle: `Riwayat Tervalidasi yang Tersinkronisasi`,
+        bcText: `Peserta yang berwenang dapat melihat riwayat peristiwa terpilih yang tersinkronisasi dan dapat diverifikasi kebenarannya secara langsung.`,
+        takeaway: `Transparansi tetap harus diatur: informasi komersial, data pribadi, atau dokumen rahasia tidak boleh dibuka ke semua peserta.`
+      },
+      {
+        label: `Persetujuan (Approvals)`,
+        tradTitle: `Workflow Internal, Email, atau Manual`,
+        tradText: `Persetujuan terjadi melalui sistem workflow internal perusahaan, rangkaian email, atau dokumen tanda tangan terpisah.`,
+        bcTitle: `Tercatat On-Chain & Terhubung Aturan`,
+        bcText: `Persetujuan dicatat langsung di blockchain dan dapat terhubung otomatis ke aturan lanjutan seperti pembayaran atau pelepasan akses.`,
+        takeaway: `Pencatatan on-chain mencegah perdebatan mengenai kapan tepatnya suatu perubahan lingkup atau deliverable disetujui.`
+      },
+      {
+        label: `Eksekusi Kontrak`,
+        tradTitle: `Manusia & Software Konvensional`,
+        tradText: `Pelaksanaan pasal kontrak bergantung pada tindak lanjut staf administrasi dan perangkat lunak bisnis konvensional.`,
+        bcTitle: `Didukung Logika Smart Contract`,
+        bcText: `Tindakan kontraktual yang syaratnya dapat diverifikasi mesin dapat dijalankan otomatis oleh logika smart contract.`,
+        takeaway: `Tidak semua pasal kontrak cocok dijadikan kode; klausul yang butuh pertimbangan subjektif tetap memerlukan penilaian manusia.`
+      },
+      {
+        label: `Kemampuan Audit`,
+        tradTitle: `Merangkai Bukti dari Banyak Sistem`,
+        tradText: `Saat audit, tim sering harus mengumpulkan dan mencocokkan bukti dari berbagai email dan sistem milik beberapa perusahaan.`,
+        bcTitle: `Urutan Peristiwa Konsisten dalam Satu Ledger`,
+        bcText: `Buku besar bersama menjaga urutan peristiwa proyek yang tervalidasi sehingga tim audit memeriksa satu garis waktu yang konsisten.`,
+        takeaway: `Auditabilitas meningkat drastis pada proyek pengadaan atau konstruksi multi-vendor dengan tingkat kepatuhan tinggi.`
+      },
+      {
+        label: `Otomatisasi`,
+        tradTitle: `Terbatas pada Sistem Internal Perusahaan`,
+        tradText: `Otomatisasi berjalan mulus di dalam satu perusahaan, tetapi sering terputus ketika melintasi batas antar-organisasi.`,
+        bcTitle: `Otomatisasi Lintas Organisasi`,
+        bcText: `Smart contract mampu mengotomatiskan tindakan yang disepakati lintas perusahaan tanpa bergantung pada server satu pihak saja.`,
+        takeaway: `Dalam praktik nyata, blockchain tetap terhubung dengan alat penjadwalan, anggaran, dan manajemen dokumen yang sudah ada.`
+      },
+      {
+        label: `Kesesuaian Terbaik`,
+        tradTitle: `Satu Otoritas Pengendali yang Andal`,
+        tradText: `Lebih sederhana, cepat, dan tepat ketika satu organisasi dapat diandalkan mengelola seluruh sistem catatan proyek.`,
+        bcTitle: `Banyak Pihak Butuh Verifikasi Bersama`,
+        bcText: `Lebih kuat ketika beberapa pihak independen membutuhkan verifikasi bersama tanpa menyerahkan kendali penuh pada satu database pihak lain.`,
+        takeaway: `Keduanya bukan lawan yang saling meniadakan; integrasi hibrida sering kali menjadi rancangan paling realistis.`
+      }
+    ];
+
+    const BC_TYPES = [
+      {
+        title: `Public Blockchain`,
+        badge: `Akses Terbuka Luas`,
+        desc: `Mengizinkan partisipasi luas dan verifikasi publik sesuai aturan protokolnya. Transparansi sangat tinggi, tetapi tingkat kerahasiaan komersialnya rendah.`,
+        gov: `Terdesentralisasi penuh di seluruh peserta jaringan publik sesuai aturan protokol.`,
+        fit: `Proyek keterbukaan publik atau inisiatif sosial di mana verifikasi terbuka oleh masyarakat lebih penting daripada kerahasiaan internal.`
+      },
+      {
+        title: `Private / Permissioned Blockchain`,
+        badge: `Akses Terbatas & Terkendali`,
+        desc: `Membatasi partisipasi hanya untuk pengguna atau organisasi yang telah disetujui. Model ini jauh lebih praktis untuk lingkungan korporat yang menjaga kerahasiaan data.`,
+        gov: `Dikelola oleh otoritas utama atau administrator yang menentukan izin masuk dan hak validasi.`,
+        fit: `Proyek dengan dokumen kontrak sensitif, persetujuan internal, data komersial rahasia, atau informasi yang diatur ketat oleh regulasi.`
+      },
+      {
+        title: `Consortium / Federated Blockchain`,
+        badge: `Favorit Proyek Multi-Pihak`,
+        desc: `Dikelola bersama oleh sekelompok organisasi yang telah ditentukan—bukan oleh satu perusahaan saja dan bukan terbuka untuk seluruh publik.`,
+        gov: `Tata kelola bersama oleh anggota konsorsium (misal: klien, kontraktor utama, regulator, pemasok inti).`,
+        fit: `Joint venture, program infrastruktur besar, proyek rantai pasok, dan konsorsium konstruksi di mana beberapa institusi berbagi kendali validasi.`
+      },
+      {
+        title: `Hybrid Blockchain`,
+        badge: `Kombinasi Privat & Bukti Publik`,
+        desc: `Menggabungkan proses internal yang tertutup dan terkendali dengan publikasi bukti atau informasi terpilih yang dapat diverifikasi lebih luas.`,
+        gov: `Pemisahan lapis akses: inti operasional privat tetap terlindungi, sementara bukti hasil tertentu dibuka secara terkontrol.`,
+        fit: `Proyek yang wajib merahasiakan data operasional atau harga kontrak, tetapi perlu membuktikan keabsahan sertifikasi atau pencapaian tertentu kepada publik.`
+      }
+    ];
+
+    const RISK_ITEMS = [
+      {
+        title: `1. Salah Pilih Kasus Penggunaan`,
+        cat: `Risiko Strategis`,
+        desc: `Memaksakan blockchain pada proyek yang sebenarnya cukup ditangani oleh satu organisasi tepercaya menggunakan database konvensional.`,
+        mitigation: `Lakukan uji kelayakan masalah sejak Langkah 1. Pilih database biasa jika tidak ada masalah kepercayaan lintas pihak.`
+      },
+      {
+        title: `2. Ketidakjelasan Tata Kelola`,
+        cat: `Risiko Tata Kelola`,
+        desc: `Proyek multi-pihak gagal menyepakati aturan keanggotaan, siapa yang memvalidasi, mekanisme pembaruan aturan, serta prosedur penyelesaian sengketa.`,
+        mitigation: `Susun piagam tata kelola jaringan secara tertulis di fase Planning sebelum penulisan kode dimulai.`
+      },
+      {
+        title: `3. Kompleksitas Integrasi`,
+        cat: `Risiko Teknis`,
+        desc: `Komponen blockchain harus bertukar data dengan sistem keuangan, pengadaan, ERP, identitas pengguna, dan manajemen dokumen yang sudah berjalan.`,
+        mitigation: `Petakan antarmuka API dan integrasi secara bertahap; posisikan blockchain sebagai lapisan pelengkap, bukan pengganti seluruh sistem.`
+      },
+      {
+        title: `4. Skalabilitas & Performa`,
+        cat: `Risiko Operasional`,
+        desc: `Volume transaksi tinggi, latensi jaringan, kebutuhan penyimpanan, dan mekanisme konsensus dapat memperlambat proses operasional proyek.`,
+        mitigation: `Uji beban sejak dini dan simpan file berukuran besar secara off-chain (cukup catat hash atau referensinya di ledger).`
+      },
+      {
+        title: `5. Privasi & Kerahasiaan`,
+        cat: `Risiko Kepatuhan`,
+        desc: `Data komersial sensitif, harga kontrak, atau data pribadi berisiko terekspos jika tidak sengaja ditempatkan secara terbuka pada ledger bersama.`,
+        mitigation: `Terapkan arsitektur permissioned dan pisahkan data sensitif secara ketat ke penyimpanan off-chain dengan kontrol akses berlapis.`
+      },
+      {
+        title: `6. Cacat pada Smart Contract`,
+        cat: `Risiko Otomatisasi`,
+        desc: `Aturan otomatis dapat mengeksekusi pembayaran atau perubahan status yang keliru jika persyaratan bisnis, kode program, atau skenario pengecualiannya lemah.`,
+        mitigation: `Lakukan tinjauan persyaratan lintas tim bisnis–hukum–teknis serta audit kode smart contract menyeluruh sebelum peluncuran.`
+      },
+      {
+        title: `7. Manajemen Identitas & Kunci`,
+        cat: `Risiko Keamanan`,
+        desc: `Kredensial yang bocor atau kunci privat yang hilang dapat merusak keabsahan persetujuan, sekalipun buku besarnya kuat secara kriptografis.`,
+        mitigation: `Terapkan kontrol identitas yang ketat, autentikasi multi-faktor, serta prosedur pemulihan dan pencabutan akses yang jelas.`
+      },
+      {
+        title: `8. Risiko Kualitas Data (Atlas Case)`,
+        cat: `Risiko Integritas Input`,
+        desc: `Blockchain menjaga keutuhan catatan yang sudah masuk, tetapi tidak bisa mendeteksi apakah data awal yang diketik operator di lapangan memang keliru.`,
+        mitigation: `Perkuat verifikasi di sumber input, pemindaian otomatis, dan sediakan transaksi koreksi resmi yang juga tercatat secara transparan.`
+      },
+      {
+        title: `9. Resistensi Perubahan Organisasi`,
+        cat: `Risiko Manusia & Budaya`,
+        desc: `Alur kerja bersama yang lebih transparan mengubah kebiasaan persetujuan, tanggung jawab, dan hubungan antar-peserta proyek.`,
+        mitigation: `Libatkan pemangku kepentingan sejak awal, siapkan pelatihan praktis, dan kelola transisi ke operasional secara terencana.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `Dalam studi kasus Horizon Builders dan Nova Engineering, apa yang terjadi pada smart contract jika sebuah deliverable ditolak saat inspeksi?`,
+        opts: [
+          `Smart contract tetap membayar 50% dana agar proyek tidak macet.`,
+          `Syarat pembayaran otomatis tidak terpenuhi, dana ditahan, dan masalah dikembalikan ke tim proyek.`,
+          `Blockchain menghapus milestone tersebut dari riwayat kontrak.`,
+          `Kontraktor dapat mengubah kode smart contract sendiri tanpa persetujuan klien.`
+        ],
+        correct: 1,
+        okMsg: `Tepat sekali! Smart contract bekerja berbasis syarat objektif. Jika deliverable ditolak, kondisi pembayaran tidak terpenuhi sehingga dana tertahan dan isu kembali ditangani tim proyek.`,
+        hintMsg: `Belum tepat. Ingat kembali analogi mesin penjual otomatis pada Bab 02: jika syarat inspeksi gagal dipenuhi, smart contract menahan instruksi bayar dan mengembalikan penanganannya ke tim proyek.`
+      },
+      {
+        q: `Pada kasus Atlas Infrastructure, seorang pengawas salah mengetik nomor seri peralatan ke dalam blockchain. Apa solusi pengendalian yang tepat?`,
+        opts: [
+          `Menambah jumlah node agar catatan semakin kebal terhadap perubahan.`,
+          `Mengganti blockchain menjadi jenis Public agar semua orang bisa melihat.`,
+          `Memperbaiki verifikasi sumber input, otorisasi, dan prosedur koreksi sebelum serta sesudah pencatatan.`,
+          `Menyerahkan seluruh input data kepada smart contract tanpa inspeksi manusia.`
+        ],
+        correct: 2,
+        okMsg: `Benar! Blockchain menjaga catatan agar tidak diubah diam-diam, tetapi tidak menjamin data awal bebas salah ketik. Kuncinya adalah validasi di sumber dan tata kelola koreksi.`,
+        hintMsg: `Hampir, mari luruskan: “lebih banyak immutability” justru membuat data salah makin terkunci rapi. Solusinya adalah verifikasi kualitas data di titik sumber dan prosedur koreksi resmi (Bab 06).`
+      },
+      {
+        q: `Manakah jenis blockchain yang paling tepat untuk proyek infrastruktur Joint Venture di mana beberapa perusahaan perlu berbagi kendali validasi?`,
+        opts: [
+          `Consortium / Federated Blockchain`,
+          `Public Blockchain sepenuhnya terbuka`,
+          `Smart Contract Blockchain`,
+          `Database lokal tanpa jaringan`
+        ],
+        correct: 0,
+        okMsg: `Sempurna! Consortium blockchain dikelola bersama oleh sekelompok organisasi terpilih—sangat cocok untuk joint venture atau rantai pasok multi-pihak. (Dan ingat, “Smart Contract” bukan jenis jaringan!)`,
+        hintMsg: `Coba perhatikan lagi Bab 04: untuk joint venture lintas organisasi yang butuh kendali bersama (bukan publik bebas dan bukan satu perusahaan), model yang tepat adalah Consortium / Federated Blockchain.`
+      },
+      {
+        q: `Manakah urutan yang benar dalam 5 langkah proses manajemen proyek berbasis blockchain?`,
+        opts: [
+          `Pilih platform → Tulis smart contract → Cari masalah proyek → Audit → Tata kelola`,
+          `Identifikasi masalah → Tata kelola & akses → Catat peristiwa terverifikasi → Otomatisasi smart contract → Pantau & audit`,
+          `Otomatisasi semua kontrak → Catat data mentah → Hapus peran manajer proyek → Audit`,
+          `Publikasi data rahasia → Identifikasi masalah → Pengadaan → Penutupan`
+        ],
+        correct: 1,
+        okMsg: `Luar biasa! Langkah yang sehat selalu dimulai dari mengidentifikasi masalah proyek, menetapkan tata kelola & akses, mencatat peristiwa terverifikasi, mengotomatiskan aturan, lalu memantau & mengaudit.`,
+        hintMsg: `Urutan itu belum tepat. Ingat prinsip utama guru di Bab 01: selalu mulai dari Identifikasi Masalah Proyek, lalu Tata Kelola & Akses, baru masuk ke Pencatatan, Otomatisasi, dan Audit.`
+      },
+      {
+        q: `Kapan sebuah proyek SEBAIKNYA tetap menggunakan database konvensional daripada blockchain?`,
+        opts: [
+          `Ketika satu organisasi tepercaya dapat mengelola sistem catatan dengan efisien dan tidak ada sengketa kepemilikan data.`,
+          `Ketika lima kontraktor independen terus-menerus bersengketa soal versi faktur dan tanggal persetujuan.`,
+          `Ketika rantai pasok lintas negara membutuhkan jejak audit yang disepakati bersama.`,
+          `Ketika pembayaran milestone memiliki syarat objektif yang ingin diotomatiskan lintas vendor.`
+        ],
+        correct: 0,
+        okMsg: `Tepat! Blockchain bukan pengganti wajib database tradisional. Jika satu otoritas tepercaya sudah cukup, database konvensional jauh lebih cepat, murah, dan sederhana.`,
+        hintMsg: `Periksa kembali Bab 06: jika beberapa vendor bersengketa soal versi data, itu justru kandidat blockchain. Database konvensional unggul ketika satu otoritas tepercaya sudah cukup mengelola data.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    let appState = {
+      currentDevStep: 0,
+      visitedSteps: [0],
+      milestones: [
+        { id: 1, status: `pending`, hash: ``, time: `` },
+        { id: 2, status: `pending`, hash: ``, time: `` },
+        { id: 3, status: `pending`, hash: ``, time: `` },
+        { id: 4, status: `pending`, hash: ``, time: `` },
+        { id: 5, status: `pending`, hash: ``, time: `` }
+      ],
+      ledgerLogs: [
+        {
+          block: 1,
+          title: `Genesis: Kontrak Horizon Builders & Nova Engineering`,
+          detail: `Nilai paket GBP 250.000 (5 milestone @ GBP 50.000) diaktifkan di smart contract.`,
+          hash: `0x9f4a...c21e`,
+          time: `Blok Awal`,
+          ok: true
+        }
+      ],
+      activeCompare: 0,
+      activeBcType: 2,
+      activeRisk: 7,
+      feasibilityChecks: [false, false, false, false, false, false],
+      quizIdx: 0,
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    /* ============================================================
+       STATE PERSISTENCE HELPERS
+       ============================================================ */
+    async function saveState() {
+      updateLearningProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail gracefully if API unavailable outside host */
+      }
+    }
+
+    function updateLearningProgress() {
+      const stepsDone = (appState.visitedSteps.length / DEV_STEPS.length) * 35;
+      const simDone = appState.milestones.some(m => m.status !== `pending`) ? 25 : 0;
+      const checksDone = appState.feasibilityChecks.some(Boolean) ? 15 : 0;
+      const answeredCount = appState.quizAnswers.filter(a => a !== null).length;
+      const quizDone = (answeredCount / QUIZ_DATA.length) * 25;
+      const totalPct = Math.min(100, Math.round(stepsDone + simDone + checksDone + quizDone));
+
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (labelEl) labelEl.textContent = `Progres Belajar: ${totalPct}%`;
+      if (fillEl) fillEl.style.width = `${totalPct}%`;
+    }
+
+    /* ============================================================
+       SECTION 1: 5 DEVELOPMENT STEPS WALKTHROUGH
+       ============================================================ */
+    function renderDevStep() {
+      const idx = appState.currentDevStep;
+      const data = DEV_STEPS[idx];
+      if (!data) return;
+
+      const badge = document.getElementById(`step-badge`);
+      const eng = document.getElementById(`step-english-title`);
+      const title = document.getElementById(`step-title`);
+      const desc = document.getElementById(`step-desc`);
+      const analogy = document.getElementById(`step-analogy`);
+      const outputs = document.getElementById(`step-outputs`);
+      const counter = document.getElementById(`step-counter-text`);
+      const prevBtn = document.getElementById(`step-prev-btn`);
+      const nextBtn = document.getElementById(`step-next-btn`);
+
+      if (badge) badge.textContent = data.badge;
+      if (eng) eng.textContent = data.english;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (analogy) analogy.textContent = data.analogy;
+      if (counter) counter.textContent = `Langkah ${idx + 1} / ${DEV_STEPS.length}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === DEV_STEPS.length - 1;
+        nextBtn.innerHTML = idx === DEV_STEPS.length - 1
+          ? `Semua 5 Langkah Selesai`
+          : `Langkah Berikutnya <i data-lucide="arrow-right" style="width:18px;height:18px;" aria-hidden="true"></i>`;
+      }
+
+      if (outputs) {
+        outputs.innerHTML = ``;
+        data.outputs.forEach(item => {
+          const li = document.createElement(`li`);
+          li.textContent = item;
+          outputs.appendChild(li);
+        });
+      }
+
+      for (let i = 0; i < DEV_STEPS.length; i++) {
+        const pill = document.getElementById(`step-btn-${i}`);
+        if (pill) {
+          pill.classList.toggle(`is-active`, i === idx);
+          pill.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        }
+
+        const circle = document.getElementById(`svg-c-${i}`);
+        const text = document.getElementById(`svg-t-${i}`);
+        if (circle && text) {
+          if (i === idx) {
+            circle.setAttribute(`fill`, `var(--secondary)`);
+            text.setAttribute(`fill`, `var(--on-primary)`);
+          } else if (i < idx || appState.visitedSteps.includes(i)) {
+            circle.setAttribute(`fill`, `var(--primary)`);
+            text.setAttribute(`fill`, `var(--on-primary)`);
+          } else {
+            circle.setAttribute(`fill`, `var(--surface-container-low)`);
+            text.setAttribute(`fill`, `var(--on-surface)`);
+          }
+        }
+      }
+
+      const progLine = document.getElementById(`svg-progress-line`);
+      if (progLine) {
+        const coords = [90, 275, 460, 645, 830];
+        progLine.setAttribute(`x2`, String(coords[idx] || 90));
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleNodeKey(event, fn, arg) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        fn(arg);
+      }
+    }
+
+    function selectDevStep(idx) {
+      if (idx < 0 || idx >= DEV_STEPS.length) return;
+      appState.currentDevStep = idx;
+      if (!appState.visitedSteps.includes(idx)) {
+        appState.visitedSteps.push(idx);
+      }
+      renderDevStep();
+      saveState();
+    }
+
+    function prevDevStep() {
+      if (appState.currentDevStep > 0) {
+        selectDevStep(appState.currentDevStep - 1);
+      }
+    }
+
+    function nextDevStep() {
+      if (appState.currentDevStep < DEV_STEPS.length - 1) {
+        selectDevStep(appState.currentDevStep + 1);
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: HORIZON BUILDERS MILESTONE SIMULATOR
+       ============================================================ */
+    function makeSimHash(id, status, stepCount) {
+      const base = (id * 7919 + stepCount * 3571 + (status === `approved` ? 111 : 404)).toString(16);
+      return `0x${base}e8...${id}b${stepCount}`;
+    }
+
+    function formatGbp(num) {
+      return `GBP ${num.toLocaleString(`id-ID`)}`;
+    }
+
+    function renderSimulator() {
+      const listEl = document.getElementById(`milestone-list`);
+      const feedEl = document.getElementById(`ledger-entries`);
+      const paidEl = document.getElementById(`sim-paid`);
+      const remEl = document.getElementById(`sim-remaining`);
+      const appCountEl = document.getElementById(`sim-approved-count`);
+      const blocksEl = document.getElementById(`sim-blocks`);
+
+      let approvedCount = 0;
+      appState.milestones.forEach(m => {
+        if (m.status === `approved`) approvedCount++;
+      });
+      const paidAmount = approvedCount * 50000;
+      const remAmount = 250000 - paidAmount;
+
+      if (paidEl) paidEl.textContent = formatGbp(paidAmount);
+      if (remEl) remEl.textContent = formatGbp(remAmount);
+      if (appCountEl) appCountEl.textContent = `${approvedCount} dari 5 milestone disetujui`;
+      if (blocksEl) blocksEl.textContent = String(appState.ledgerLogs.length);
+
+      if (listEl) {
+        listEl.innerHTML = ``;
+        MILESTONE_DEFS.forEach((def, i) => {
+          const state = appState.milestones[i] || { id: def.id, status: `pending` };
+          const row = document.createElement(`div`);
+          row.className = `milestone-row`;
+          if (state.status === `approved`) row.classList.add(`is-approved`);
+          if (state.status === `rejected`) row.classList.add(`is-rejected`);
+
+          let statusBadge = `<span class="chip">Menunggu Inspeksi</span>`;
+          if (state.status === `approved`) {
+            statusBadge = `<span class="chip chip--positive">Disetujui &amp; Dibayar</span>`;
+          } else if (state.status === `rejected`) {
+            statusBadge = `<span class="chip chip--orange">Ditolak / Dana Ditahan</span>`;
+          }
+
+          row.innerHTML = `
+            <div style="display:grid; gap:var(--space-xs);">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+                ${statusBadge}
+                <span class="label-caps tabular-num">GBP 50.000</span>
+              </div>
+              <strong style="font-size:1.05rem;">${def.name}</strong>
+              <span style="font-size:0.9rem; color:var(--on-surface-variant);">Syarat bukti: ${def.evidence}</span>
+            </div>
+            <div class="milestone-actions">
+              <button type="button" class="btn btn-primary" onclick="actMilestone(${def.id}, 'approved')" ${state.status === `approved` ? `disabled` : ``}>
+                <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Validasi &amp; Bayar
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="actMilestone(${def.id}, 'rejected')" ${state.status === `approved` ? `disabled` : ``}>
+                <i data-lucide="x-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Tolak
+              </button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      if (feedEl) {
+        feedEl.innerHTML = ``;
+        const reversed = [...appState.ledgerLogs].reverse();
+        reversed.forEach(entry => {
+          const card = document.createElement(`div`);
+          card.className = `ledger-block ${entry.ok ? `ledger-block--ok` : `ledger-block--hold`}`;
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+              <strong>Blok #${entry.block} — ${entry.title}</strong>
+              <span class="label-caps">${entry.time}</span>
+            </div>
+            <span>${entry.detail}</span>
+            <span class="hash-code">Hash: ${entry.hash}</span>
+          `;
+          feedEl.appendChild(card);
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function actMilestone(id, action) {
+      const idx = id - 1;
+      const def = MILESTONE_DEFS[idx];
+      if (!def) return;
+
+      const blockNum = appState.ledgerLogs.length + 1;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}:${String(now.getSeconds()).padStart(2, `0`)}`;
+      const hash = makeSimHash(id, action, blockNum);
+
+      appState.milestones[idx] = { id, status: action, hash, time: timeStr };
+
+      const scLabel = document.getElementById(`sc-state-label`);
+      if (action === `approved`) {
+        appState.ledgerLogs.push({
+          block: blockNum,
+          title: `M${id} Disetujui & GBP 50.000 Dirilis`,
+          detail: `Inspektur mengesahkan "${def.evidence}". Smart contract mencatat persetujuan dan memicu instruksi pembayaran ke Nova Engineering.`,
+          hash,
+          time: timeStr,
+          ok: true
+        });
+        if (scLabel) scLabel.textContent = `Status: M${id} Terpenuhi → Rilis Dana`;
+      } else {
+        appState.ledgerLogs.push({
+          block: blockNum,
+          title: `M${id} Ditolak — Pembayaran Ditahan`,
+          detail: `Bukti untuk "${def.evidence}" belum lolos inspeksi. Syarat smart contract tidak terpenuhi; isu dikembalikan ke tim proyek.`,
+          hash,
+          time: timeStr,
+          ok: false
+        });
+        if (scLabel) scLabel.textContent = `Status: M${id} Gagal → Dana Ditahan`;
+      }
+
+      renderSimulator();
+      saveState();
+    }
+
+    function resetSimulator(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> Ulangi Simulasi`;
+      }
+
+      appState.milestones = MILESTONE_DEFS.map(d => ({ id: d.id, status: `pending`, hash: ``, time: `` }));
+      appState.ledgerLogs = [
+        {
+          block: 1,
+          title: `Genesis: Kontrak Horizon Builders & Nova Engineering`,
+          detail: `Nilai paket GBP 250.000 (5 milestone @ GBP 50.000) diaktifkan di smart contract.`,
+          hash: `0x9f4a...c21e`,
+          time: `Blok Awal`,
+          ok: true
+        }
+      ];
+      const scLabel = document.getElementById(`sc-state-label`);
+      if (scLabel) scLabel.textContent = `Status: Siap Memeriksa`;
+
+      renderSimulator();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 3: TRADITIONAL VS BLOCKCHAIN EXPLORER
+       ============================================================ */
+    function initComparePills() {
+      const container = document.getElementById(`compare-pills`);
+      if (!container) return;
+      container.innerHTML = ``;
+      COMPARE_DATA.forEach((item, i) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `step-pill${i === appState.activeCompare ? ` is-active` : ``}`;
+        btn.id = `cmp-btn-${i}`;
+        btn.setAttribute(`role`, `tab`);
+        btn.setAttribute(`aria-selected`, i === appState.activeCompare ? `true` : `false`);
+        btn.textContent = item.label;
+        btn.onclick = function () { selectCompare(i); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCompare() {
+      const item = COMPARE_DATA[appState.activeCompare];
+      if (!item) return;
+
+      const tradTitle = document.getElementById(`cmp-trad-title`);
+      const tradText = document.getElementById(`cmp-trad-text`);
+      const bcTitle = document.getElementById(`cmp-bc-title`);
+      const bcText = document.getElementById(`cmp-bc-text`);
+      const takeaway = document.getElementById(`cmp-takeaway`);
+
+      if (tradTitle) tradTitle.textContent = item.tradTitle;
+      if (tradText) tradText.textContent = item.tradText;
+      if (bcTitle) bcTitle.textContent = item.bcTitle;
+      if (bcText) bcText.textContent = item.bcText;
+      if (takeaway) takeaway.textContent = item.takeaway;
+
+      COMPARE_DATA.forEach((_, i) => {
+        const btn = document.getElementById(`cmp-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === appState.activeCompare);
+          btn.setAttribute(`aria-selected`, i === appState.activeCompare ? `true` : `false`);
+        }
+      });
+    }
+
+    function selectCompare(idx) {
+      appState.activeCompare = idx;
+      renderCompare();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 4: 4 BLOCKCHAIN TYPES
+       ============================================================ */
+    function renderBcType() {
+      const idx = appState.activeBcType;
+      const data = BC_TYPES[idx];
+      if (!data) return;
+
+      const title = document.getElementById(`bc-title`);
+      const badge = document.getElementById(`bc-badge`);
+      const desc = document.getElementById(`bc-desc`);
+      const gov = document.getElementById(`bc-gov`);
+      const fit = document.getElementById(`bc-fit`);
+
+      if (title) title.textContent = data.title;
+      if (badge) badge.textContent = data.badge;
+      if (desc) desc.textContent = data.desc;
+      if (gov) gov.textContent = data.gov;
+      if (fit) fit.textContent = data.fit;
+
+      for (let i = 0; i < BC_TYPES.length; i++) {
+        const tab = document.getElementById(`bc-tab-${i}`);
+        if (tab) tab.classList.toggle(`is-active`, i === idx);
+
+        const dot = document.getElementById(`bc-dot-${i}`);
+        if (dot) {
+          dot.setAttribute(`stroke-width`, i === idx ? `4.5` : `2`);
+          dot.setAttribute(`stroke`, i === idx ? `var(--secondary)` : `var(--outline)`);
+        }
+      }
+    }
+
+    function selectBcType(idx) {
+      appState.activeBcType = idx;
+      renderBcType();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 6: RISKS & FEASIBILITY CHECKLIST
+       ============================================================ */
+    function initRiskGrid() {
+      const grid = document.getElementById(`risk-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      RISK_ITEMS.forEach((item, i) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `risk-btn${i === appState.activeRisk ? ` is-active` : ``}`;
+        btn.id = `risk-btn-${i}`;
+        btn.innerHTML = `<span>${item.title}</span><i data-lucide="chevron-right" style="width:16px;height:16px;flex-shrink:0;" aria-hidden="true"></i>`;
+        btn.onclick = function () { selectRisk(i); };
+        grid.appendChild(btn);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderRisk() {
+      const item = RISK_ITEMS[appState.activeRisk];
+      if (!item) return;
+
+      const cat = document.getElementById(`risk-cat-badge`);
+      const title = document.getElementById(`risk-title`);
+      const desc = document.getElementById(`risk-desc`);
+      const mit = document.getElementById(`risk-mitigation`);
+
+      if (cat) cat.textContent = item.cat;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (mit) mit.textContent = item.mitigation;
+
+      RISK_ITEMS.forEach((_, i) => {
+        const btn = document.getElementById(`risk-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.activeRisk);
+      });
+    }
+
+    function selectRisk(idx) {
+      appState.activeRisk = idx;
+      renderRisk();
+      saveState();
+    }
+
+    function renderFeasibility() {
+      const checks = document.querySelectorAll(`#feasibility-checks input[type="checkbox"]`);
+      let count = 0;
+      checks.forEach((cb, i) => {
+        cb.checked = Boolean(appState.feasibilityChecks[i]);
+        if (cb.checked) count++;
+      });
+
+      const scoreEl = document.getElementById(`feasibility-score`);
+      const verdictEl = document.getElementById(`feasibility-verdict`);
+      const adviceEl = document.getElementById(`feasibility-advice`);
+      const boxEl = document.getElementById(`feasibility-result`);
+
+      if (scoreEl) scoreEl.textContent = `${count} / 6`;
+
+      if (count <= 1) {
+        if (verdictEl) verdictEl.textContent = `Database Konvensional Lebih Disarankan`;
+        if (adviceEl) adviceEl.textContent = `Jika satu otoritas tepercaya sudah mampu mengelola data dengan efisien, sistem database dan workflow tradisional jauh lebih cepat, murah, dan minim kompleksitas.`;
+        if (boxEl) boxEl.style.background = `var(--surface-container-low)`;
+      } else if (count <= 3) {
+        if (verdictEl) verdictEl.textContent = `Pertimbangkan Integrasi Terbatas / Pilot`;
+        if (adviceEl) adviceEl.textContent = `Ada kebutuhan verifikasi atau otomatisasi tertentu. Evaluasi apakah masalahnya dapat diselesaikan cukup dengan integrasi API antar-sistem, atau perlu pilot permissioned terbatas.`;
+        if (boxEl) boxEl.style.background = `var(--mustard-wash)`;
+      } else {
+        if (verdictEl) verdictEl.textContent = `Kandidat Kuat Blockchain Permissioned / Consortium`;
+        if (adviceEl) adviceEl.textContent = `Proyek Anda melibatkan banyak pihak tanpa pemilik tunggal dengan biaya rekonsiliasi tinggi. Arsitektur Consortium atau Permissioned layak dirancang mengikuti 5 langkah pengembangan.`;
+        if (boxEl) boxEl.style.background = `var(--primary-container)`;
+      }
+    }
+
+    function updateFeasibility() {
+      const checks = document.querySelectorAll(`#feasibility-checks input[type="checkbox"]`);
+      appState.feasibilityChecks = Array.from(checks).map(cb => cb.checked);
+      renderFeasibility();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 7: COMPREHENSION QUIZ
+       ============================================================ */
+    function renderQuiz() {
+      const qIdx = appState.quizIdx;
+      const qData = QUIZ_DATA[qIdx];
+      if (!qData) return;
+
+      const progBadge = document.getElementById(`quiz-progress-badge`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const qText = document.getElementById(`quiz-question`);
+      const optsWrap = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      const currentScore = appState.quizAnswers.reduce((acc, ans, i) => {
+        return acc + (ans === QUIZ_DATA[i].correct ? 1 : 0);
+      }, 0);
+
+      if (progBadge) progBadge.textContent = `Pertanyaan ${qIdx + 1} dari ${QUIZ_DATA.length}`;
+      if (scoreBadge) scoreBadge.textContent = `Skor Anda: ${currentScore} / ${QUIZ_DATA.length}`;
+      if (qText) qText.textContent = qData.q;
+
+      const chosen = appState.quizAnswers[qIdx];
+      const hasAnswered = chosen !== null;
+
+      if (optsWrap) {
+        optsWrap.innerHTML = ``;
+        qData.opts.forEach((optText, i) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          if (hasAnswered) {
+            btn.disabled = true;
+            if (i === qData.correct) btn.classList.add(`is-correct`);
+            else if (i === chosen) btn.classList.add(`is-wrong`);
+          }
+          const letter = [`A`, `B`, `C`, `D`][i] || ``;
+          btn.innerHTML = `<span><strong>${letter}.</strong> ${optText}</span>`;
+          btn.onclick = function () { answerQuiz(i); };
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      if (feedbackEl) {
+        if (!hasAnswered) {
+          feedbackEl.style.display = `none`;
+        } else {
+          const isRight = chosen === qData.correct;
+          feedbackEl.style.display = `grid`;
+          feedbackEl.className = `quiz-feedback ${isRight ? `quiz-feedback--ok` : `quiz-feedback--warn`}`;
+          feedbackEl.innerHTML = `
+            <strong>${isRight ? `Benar sekali!` : `Hampir tepat — mari kita luruskan:`}</strong>
+            <span>${isRight ? qData.okMsg : qData.hintMsg}</span>
+          `;
+        }
+      }
+
+      if (nextBtn) {
+        if (qIdx === QUIZ_DATA.length - 1) {
+          nextBtn.disabled = true;
+          nextBtn.textContent = hasAnswered ? `Kuis Selesai (${currentScore}/${QUIZ_DATA.length})` : `Pilih Jawaban Terakhir`;
+        } else {
+          nextBtn.disabled = !hasAnswered;
+          nextBtn.innerHTML = `Pertanyaan Berikutnya <i data-lucide="arrow-right" style="width:18px;height:18px;" aria-hidden="true"></i>`;
+        }
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function answerQuiz(optIdx) {
+      if (appState.quizAnswers[appState.quizIdx] !== null) return;
+      appState.quizAnswers[appState.quizIdx] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIdx < QUIZ_DATA.length - 1) {
+        appState.quizIdx++;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk ulang`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="refresh-cw" style="width:16px;height:16px;" aria-hidden="true"></i> Mulai Ulang Kuis`;
+      }
+      appState.quizIdx = 0;
+      appState.quizAnswers = [null, null, null, null, null];
+      renderQuiz();
+      saveState();
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Start with clean default state */
+      }
+
+      initComparePills();
+      initRiskGrid();
+
+      renderDevStep();
+      renderSimulator();
+      renderCompare();
+      renderBcType();
+      renderRisk();
+      renderFeasibility();
+      renderQuiz();
+      updateLearningProgress();
+      setupRevealObserver();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore outside host */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Sistem Roda Gigi — Kuliah Interaktif Teknik Mesin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & focus tokens */
+      --positive: #157347;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative, tuned for Space Grotesk + Inter) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top Course Index Strip */
+    .course-topbar {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .course-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Quick Jump Navigation */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-chip:active {
+      transform: translate(2px, 2px);
+    }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: var(--space-md) 0 var(--space-lg);
+      color: var(--on-surface);
+    }
+    .hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Three Core Questions Triad */
+    .triad-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .triad-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .triad-card--featured {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .triad-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 2.5rem;
+      text-align: center;
+    }
+    .triad-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      line-height: 1.2;
+    }
+    .triad-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Section Architecture */
+    .module-section {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .module-section--blue { --accent: var(--tertiary); }
+    .module-section--red { --accent: var(--secondary); }
+    .module-section--yellow { --accent: var(--primary-container); }
+    .module-section--black { --accent: var(--primary); }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0 0;
+    }
+    .section-question {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0;
+      text-align: left;
+    }
+
+    /* Two-column Pedagogical Layout (Text + Interactive Lab) */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-layout--reverse {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0;
+    }
+    .prose-col h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Professor Note / Formula Callout */
+    .prof-note {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .prof-note--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .prof-note--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .prof-note-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin: 0 0 var(--space-xs);
+      display: block;
+    }
+    .prof-note p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Block */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+    .block-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+
+    /* SVG Stage */
+    .svg-stage {
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      display: block;
+    }
+
+    /* Controls & Inputs */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      margin: var(--space-xs) 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Key Figures / Telemetry Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .metric-cell {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-cell--highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-cell--highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+    .metric-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .metric-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Fact & Formula Strip */
+    .formula-box {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Bullet Facts */
+    .fact-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .fact-list li strong {
+      font-weight: 600;
+    }
+
+    /* Status Pill / Tag (Square Bauhaus style) */
+    .status-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      display: inline-block;
+    }
+    .status-tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .status-tag--ink {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+      box-shadow: var(--offset-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Quiz Options */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-transform: none;
+      letter-spacing: 0;
+      line-height: 1.35;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .quiz-opt.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--surface-container-high);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      border-left: 6px solid var(--tertiary);
+      background: var(--background);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-error {
+      border-left-color: var(--error);
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container Queries for Blocks */
+    @container (max-width: 440px) {
+      .metrics-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .block-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Responsive Page Breakpoint */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-header,
+      .lab-layout,
+      .lab-layout--reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Syllabus Bar -->
+    <header class="course-topbar">
+      <div class="course-brand">
+        <span class="kicker">Kuliah Teknik Mesin 101</span>
+        <span class="kicker kicker--yellow">8 Modul Interaktif</span>
+      </div>
+      <nav class="module-nav" aria-label="Navigasi Modul Roda Gigi">
+        <a class="nav-chip" href="#dasar">00 Dasar</a>
+        <a class="nav-chip" href="#planetary">01 Planetary</a>
+        <a class="nav-chip" href="#worm">02 Worm</a>
+        <a class="nav-chip" href="#bevel">03 Bevel</a>
+        <a class="nav-chip" href="#differential">04 Diferensial</a>
+        <a class="nav-chip" href="#rack">05 Rack &amp; Pinion</a>
+        <a class="nav-chip" href="#transmission">06 Transmisi</a>
+        <a class="nav-chip" href="#harmonic">07 Harmonic</a>
+        <a class="nav-chip" href="#kompas">08 Kompas</a>
+      </nav>
+    </header>
+
+    <!-- Hero: The 3 Fundamental Questions -->
+    <section class="hero-grid" aria-labelledby="hero-heading">
+      <div>
+        <span class="kicker kicker--blue">Pendahuluan Pedagogis</span>
+        <h1 class="hero-title" id="hero-heading">Memahami <mark>Sistem Roda Gigi</mark> dari Prinsip Dasar hingga Robotika</h1>
+        <p class="hero-lede">
+          Setiap mahasiswa teknik mesin tahu cara menghitung rasio gigi di atas kertas. Namun, mengapa bor baterai memakai <em>planetary gear</em> alih-alih <em>spur gear</em> sederhana, mengapa pembuka pintu garasi tidak jatuh saat listrik mati, dan mengapa satu roda di atas es membuat mobil mogok?
+        </p>
+        <p>
+          Memahami roda gigi tunggal berbeda dengan memahami <strong>sistem roda gigi</strong>. Sebagai insinyur mesin, langkah pertama sebelum membuka katalog komponen adalah menyadari bahwa setiap sistem roda gigi di dunia menjawab satu dari tiga pertanyaan desain di samping.
+        </p>
+      </div>
+
+      <aside class="triad-stack" aria-label="Tiga Pertanyaan Utama Sistem Roda Gigi">
+        <div class="triad-card triad-card--featured">
+          <div class="triad-num">01</div>
+          <div>
+            <h3>Menukar Kecepatan dengan Torsi?</h3>
+            <p>Memperlambat putaran untuk melipatgandakan gaya puntir (atau sebaliknya), misalnya pada <em>planetary gear</em>, <em>worm drive</em>, transmisi, dan <em>harmonic drive</em>.</p>
+          </div>
+        </div>
+        <div class="triad-card">
+          <div class="triad-num">02</div>
+          <div>
+            <h3>Mengubah Arah Torsi?</h3>
+            <p>Membelokkan jalur daya ke poros yang bersudut (umumnya 90°) atau membagi kecepatan ke dua roda, menggunakan <em>bevel gear</em> dan <em>differential</em>.</p>
+          </div>
+        </div>
+        <div class="triad-card">
+          <div class="triad-num">03</div>
+          <div>
+            <h3>Mengubah Rotasi Jadi Gerak Lurus?</h3>
+            <p>Mengonversi putaran motor atau setir menjadi translasi linier yang presisi menggunakan mekanisme <em>rack and pinion</em>.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MODUL 00: FISIKA DASAR -->
+    <section id="dasar" class="module-section module-section--blue" aria-labelledby="dasar-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 00 · Fisika Pemersatu</span>
+          <h2 class="section-title" id="dasar-title">Rasio Gigi dan Kekekalan Daya</h2>
+        </div>
+        <p class="section-question">Hukum dasar yang mengendalikan seluruh sistem roda gigi di hilirnya</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="prose-col">
+          <p>
+            Sebelum membahas delapan arsitektur roda gigi, mari pegang satu rumus pemersatu. <strong>Rasio gigi (gear ratio)</strong> hanyalah jumlah gigi pada roda yang digerakkan (<em>driven</em>) dibagi jumlah gigi pada roda penggerak (<em>driver</em>).
+          </p>
+          <div class="formula-box">
+            <span>Rasio Gigi = Z<sub>driven</sub> / Z<sub>driver</sub></span>
+            <span>Daya: P ≈ τ × ω (Konstan)</span>
+          </div>
+          <p>
+            Angka rasio ini mengendalikan segalanya di hilir. Jika Anda menaikkan torsi melalui reduksi gigi, kecepatan putar turun secara proporsional—dan sebaliknya. Karena tidak ada energi yang tercipta dari ketiadaan, daya mekanis tetap hampir konstan sepanjang kotak roda gigi (hanya dikurangi rugi gesekan).
+          </p>
+          <div class="prof-note prof-note--yellow">
+            <span class="prof-note-label">Catatan Kuliah · Coba di Simulator</span>
+            <p>
+              Atur penggerak lebih kecil dari yang digerakkan (misalnya 12 vs 36 gigi) untuk melihat <strong>reduksi torsi 3:1</strong>: roda merah berputar 3 kali lebih lambat, tetapi torsinya 3 kali lebih kuat. Lalu balikkan untuk melihat mode <em>overdrive</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="block" id="lab-basic">
+          <div class="block-head">
+            <h3 class="block-title">Lab 00 · Simulator Spur Gear &amp; Rasio</h3>
+            <span class="status-tag status-tag--yellow" id="basic-mode-tag">Reduksi Torsi</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-basic" viewBox="0 0 560 280" role="img" aria-label="Animasi pasangan spur gear penggerak dan tergerak">
+              <defs>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--on-surface)" />
+                </marker>
+              </defs>
+              <line x1="60" y1="245" x2="500" y2="245" stroke="var(--outline)" stroke-width="2" />
+              <g id="basic-gear1-group"><g id="basic-rot-1"></g></g>
+              <g id="basic-gear2-group"><g id="basic-rot-2"></g></g>
+              <text x="170" y="268" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">PENGGERAK (DRIVER)</text>
+              <text x="390" y="268" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">TERGERAK (DRIVEN)</text>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <label class="control-label" for="basic-z1">Gigi Penggerak (Z1) <span class="control-val" id="basic-z1-val">14 gigi</span></label>
+              <input type="range" id="basic-z1" min="10" max="32" step="2" value="14" oninput="updateBasicLab()">
+            </div>
+            <div class="control-field">
+              <label class="control-label" for="basic-z2">Gigi Tergerak (Z2) <span class="control-val" id="basic-z2-val">28 gigi</span></label>
+              <input type="range" id="basic-z2" min="10" max="36" step="2" value="28" oninput="updateBasicLab()">
+            </div>
+            <div class="control-field">
+              <label class="control-label" for="basic-rpm">RPM Input <span class="control-val" id="basic-rpm-val">120 RPM</span></label>
+              <input type="range" id="basic-rpm" min="30" max="240" step="10" value="120" oninput="updateBasicLab()">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" onclick="setBasicPreset(12, 36)">Preset Reduksi 3:1</button>
+            <button type="button" class="btn" onclick="setBasicPreset(30, 12)">Preset Overdrive 0.4:1</button>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Rasio Gigi</span>
+              <span class="metric-num" id="basic-ratio-out">2.00 : 1</span>
+              <span class="metric-sub">Z2 / Z1</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Kecepatan Output</span>
+              <span class="metric-num" id="basic-rpm-out">60 RPM</span>
+              <span class="metric-sub">Arah berlawanan</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Pengali Torsi</span>
+              <span class="metric-num" id="basic-torque-out">2.00×</span>
+              <span class="metric-sub">Asumsi ideal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 01: PLANETARY GEAR -->
+    <section id="planetary" class="module-section module-section--red" aria-labelledby="planetary-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 01 · Kepadatan Torsi Tinggi</span>
+          <h2 class="section-title" id="planetary-title">Sistem Gigi Planet (Planetary Gear Set)</h2>
+        </div>
+        <p class="section-question">Menjawab Pertanyaan 01: Menukar kecepatan dengan torsi dalam ruang sempit</p>
+      </div>
+
+      <div class="lab-layout lab-layout--reverse">
+        <div class="block" id="lab-planetary">
+          <div class="block-head">
+            <h3 class="block-title">Lab 01 · Kinematika Planetary (Sun 16 · Planet 12 · Ring 40)</h3>
+            <span class="status-tag status-tag--blue" id="planet-mode-tag">Reduksi · Bor Nirkabel</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-planetary" viewBox="0 0 420 300" role="img" aria-label="Simulasi mekanisme planetary gear dengan sun, planet, carrier, dan ring gear">
+              <g id="planet-ring-group"><g id="planet-ring-rot"></g></g>
+              <g id="planet-carrier-group"><g id="planet-carr-rot"></g></g>
+              <g id="planet-sun-group"><g id="planet-sun-rot"></g></g>
+              <!-- Legend badges inside SVG -->
+              <rect x="8" y="10" width="12" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="21" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">SUN (16T)</text>
+              <rect x="8" y="30" width="12" height="12" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="41" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">3 PLANET (12T)</text>
+              <rect x="8" y="50" width="12" height="12" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="61" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">RING (40T)</text>
+            </svg>
+          </div>
+
+          <div class="control-field">
+            <span class="control-label">Pilih Anggota yang Ditahan Diam (Stationary)</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn--active" id="btn-plan-ring" onclick="setPlanetaryMode('ring')">Ring Ditahan (Input Sun → Output Carrier)</button>
+              <button type="button" class="btn" id="btn-plan-carrier" onclick="setPlanetaryMode('carrier')">Carrier Ditahan (Input Sun → Output Ring)</button>
+              <button type="button" class="btn" id="btn-plan-sun" onclick="setPlanetaryMode('sun')">Sun Ditahan (Input Carrier → Output Ring)</button>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Rasio Transmisi</span>
+              <span class="metric-num" id="planet-ratio-out">3.50 : 1</span>
+              <span class="metric-sub" id="planet-formula-out">1 + (Z_ring / Z_sun)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Arah Putaran Output</span>
+              <span class="metric-num" id="planet-dir-out">Searah</span>
+              <span class="metric-sub" id="planet-app-out">Bor &amp; Impact Driver</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Distribusi Beban</span>
+              <span class="metric-num">3 Jalur</span>
+              <span class="metric-sub">Beban dibagi 3 planet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Mengapa bor baterai atau <em>impact driver</em> seperti DeWalt tidak memakai <em>spur gear</em> sederhana? Pada rangkaian gigi biasa, seluruh torsi disalurkan melalui <strong>satu titik kontak gigi</strong> pada satu waktu. Untuk menahan torsi tinggi, gigi harus besar dan rumah gearbox menjadi terlalu lebar untuk digenggam tangan.
+          </p>
+          <p>
+            Sistem <strong>planetary gear</strong> memecahkan batas fisik itu dengan menyusun tiga komponen konsentris: roda gigi <strong>Sun</strong> di pusat, dikelilingi 3 atau 4 roda gigi <strong>Planet</strong> yang berputar di dalam roda gigi <strong>Ring</strong> bergigi dalam.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Pembagian beban simultan:</strong> Torsi terbagi ke 3 atau 4 planet sekaligus sehingga tiap gigi hanya memikul sebagian kecil beban. Hasilnya adalah <em>torque density</em> sangat tinggi dalam housing seukuran genggaman tangan.</li>
+            <li><strong>Satu set, banyak rasio:</strong> Dengan menahan komponen yang berbeda agar diam dan menukar jalur input-output, satu rangkaian planetary menghasilkan rasio maju, mundur, hingga <em>overdrive</em>—prinsip inti di balik transmisi otomatis modern.</li>
+            <li><strong>Aplikasi nyata:</strong> Bor nirkabel, <em>servo drive</em> industri, dan gearbox aksesori pesawat terbang.</li>
+          </ul>
+          <div class="prof-note">
+            <span class="prof-note-label">Proyek Bengkel Mahasiswa</span>
+            <p>
+              Bongkar bor baterai bekas atau rakit gearbox planetary dari komponen cetak 3D. Tahan komponen yang berbeda secara bergantian lalu ukur kecepatan outputnya untuk membuktikan persamaan Willis secara empiris.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 02: WORM DRIVE -->
+    <section id="worm" class="module-section module-section--yellow" aria-labelledby="worm-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 02 · Reduksi Ekstrem Satu Tahap</span>
+          <h2 class="section-title" id="worm-title">Penggerak Cacing (Worm Drive) dan Efek Mengunci Sendiri</h2>
+        </div>
+        <p class="section-question">Menjawab Pertanyaan 01: Rasio 20:1+ dan proteksi anti-balik (self-locking)</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="prose-col">
+          <p>
+            Bagaimana jika desain Anda membutuhkan rasio reduksi sangat besar—misalnya <strong>20:1 hingga 60:1</strong>—hanya dalam satu tahap ringkas? Jawabannya adalah <strong>worm drive</strong>: poros berulir sekrup (<em>worm</em>) bertaut dengan roda bergigi (<em>worm wheel</em>).
+          </p>
+          <p>
+            Perbedaan fisik terpentingnya ada pada cara gigi bersentuhan. Roda gigi <em>spur</em> dan <em>helical</em> saling <strong>menggelinding (rolling)</strong>, sedangkan <em>worm</em> dan <em>wheel</em> saling <strong>menggesek atau meluncur (sliding)</strong>. Gesekan luncur inilah sumber kekuatan terbesar sekaligus kelemahan terbesarnya.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Kekuatan — Mengunci Sendiri (Self-Locking):</strong> Di bawah sudut ulir (<em>lead angle</em>) tertentu, gesekan pada ulir mencegah roda memutar balik poros cacing. Itu sebabnya pintu garasi tidak jatuh memutar motor mundur meski listrik padam.</li>
+            <li><strong>Kelemahan — Efisiensi &amp; Panas:</strong> Gesekan luncur menghasilkan panas dan keausan permukaan. Pada rasio reduksi tinggi, efisiensi dapat turun hingga sekitar <strong>50%</strong>—sehingga pemilihan material (misalnya baja vs perunggu) dan pelumasan wajib diperhatikan.</li>
+          </ul>
+          <div class="prof-note prof-note--blue">
+            <span class="prof-note-label">Eksperimen Uji Beban</span>
+            <p>
+              Gunakan tombol <strong>Uji Back-Drive</strong> di samping dengan sudut ulir kecil (4°–6°) lalu naikkan ke 18° untuk melihat kapan beban gantung terkunci aman dan kapan beban mulai memutar poros cacing secara terbalik.
+            </p>
+          </div>
+        </div>
+
+        <div class="block" id="lab-worm">
+          <div class="block-head">
+            <h3 class="block-title">Lab 02 · Uji Self-Locking &amp; Efisiensi Gesek</h3>
+            <span class="status-tag status-tag--yellow" id="worm-lock-tag">Self-Locking Aktif</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-worm" viewBox="0 0 520 280" role="img" aria-label="Diagram worm drive dengan beban gantung untuk uji self-locking">
+              <!-- Worm screw shaft (horizontal top) -->
+              <rect x="70" y="38" width="260" height="36" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <g id="worm-threads"></g>
+              <text x="200" y="25" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">POROS CACING (WORM INPUT)</text>
+
+              <!-- Worm wheel (bottom) -->
+              <g id="worm-wheel-group">
+                <g id="worm-wheel-rot"></g>
+                <g id="worm-wheel-hub"></g>
+              </g>
+
+              <!-- Hanging load weight on output pulley -->
+              <line id="worm-rope" x1="350" y1="165" x2="350" y2="230" stroke="var(--outline)" stroke-width="3"/>
+              <g id="worm-weight-group">
+                <rect x="322" y="220" width="56" height="40" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="350" y="245" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-primary)">BEBAN</text>
+              </g>
+
+              <!-- Status banner inside SVG -->
+              <rect x="360" y="25" width="145" height="58" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <text x="432" y="48" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-primary-container)" id="worm-svg-status">TERKUNCI</text>
+              <text x="432" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="var(--on-primary-container)" id="worm-svg-sub">Motor Mati Aman</text>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <label class="control-label" for="worm-lead">Sudut Ulir (Lead Angle) <span class="control-val" id="worm-lead-val">5°</span></label>
+              <input type="range" id="worm-lead" min="3" max="22" step="1" value="5" oninput="updateWormLab()">
+            </div>
+            <div class="control-field">
+              <span class="control-label">Arah Pengujian</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--active" id="btn-worm-motor" onclick="setWormDriveMode('motor')">Putar dari Motor</button>
+                <button type="button" class="btn" id="btn-worm-back" onclick="setWormDriveMode('backdrive')">Uji Back-Drive (Motor Mati)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Status Penguncian</span>
+              <span class="metric-num" id="worm-lock-out">Terkunci</span>
+              <span class="metric-sub" id="worm-lock-sub">Sudut &lt; batas gesek 8°</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Efisiensi Estimasi</span>
+              <span class="metric-num" id="worm-eff-out">38%</span>
+              <span class="metric-sub">Energi jadi panas gesekan</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Rasio Tipikal</span>
+              <span class="metric-num" id="worm-ratio-out">45 : 1</span>
+              <span class="metric-sub">Satu tahap reduksi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 03: BEVEL GEAR -->
+    <section id="bevel" class="module-section module-section--black" aria-labelledby="bevel-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 03 · Membelokkan Poros 90°</span>
+          <h2 class="section-title" id="bevel-title">Roda Gigi Payung (Bevel Gear): Straight vs Spiral</h2>
+        </div>
+        <p class="section-question">Menjawab Pertanyaan 02: Mengubah arah perjalanan torsi pada poros berpotongan</p>
+      </div>
+
+      <div class="lab-layout lab-layout--reverse">
+        <div class="block" id="lab-bevel">
+          <div class="block-head">
+            <h3 class="block-title">Lab 03 · Profil Kontak Gigi &amp; Gaya Dorong Aksial</h3>
+            <span class="status-tag status-tag--ink" id="bevel-type-tag">Straight Bevel</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-bevel" viewBox="0 0 500 280" role="img" aria-label="Skema bevel gear 90 derajat memperlihatkan beban radial dan gaya aksial">
+              <!-- Vertical shaft + bearing -->
+              <rect x="242" y="150" width="36" height="110" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Taper roller bearing visual -->
+              <polygon points="234,210 242,210 242,240 230,240" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="286,210 278,210 278,240 290,240" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="305" y="232" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">TAPER ROLLER BEARING</text>
+
+              <!-- Horizontal shaft + bearing -->
+              <rect x="35" y="88" width="120" height="32" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <polygon points="60,80 90,80 90,88 60,88" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="60,120 90,120 90,128 60,128" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Pinion Cone (Horizontal) -->
+              <polygon points="155,62 215,82 215,126 155,146" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Ring Bevel Cone (Vertical) -->
+              <polygon points="195,155 325,155 295,195 225,195" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+
+              <!-- Dynamic Teeth / Contact Zone -->
+              <g id="bevel-contact-group"></g>
+
+              <!-- Force Vectors -->
+              <!-- Axial thrust left -->
+              <line x1="150" y1="104" x2="96" y2="104" stroke="var(--secondary)" stroke-width="4"/>
+              <polygon points="96,97 82,104 96,111" fill="var(--secondary)"/>
+              <text x="115" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">GAYA AKSIAL (Fa)</text>
+
+              <!-- Axial thrust down -->
+              <line x1="260" y1="202" x2="260" y2="256" stroke="var(--secondary)" stroke-width="4"/>
+              <polygon points="253,254 260,268 267,254" fill="var(--secondary)"/>
+
+              <!-- 90 deg angle badge -->
+              <rect x="20" y="18" width="132" height="36" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="86" y="41" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">SUDUT POROS: 90°</text>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn--active" id="btn-bevel-straight" onclick="setBevelType('straight')">Straight Bevel (Gigi Lurus)</button>
+            <button type="button" class="btn" id="btn-bevel-spiral" onclick="setBevelType('spiral')">Spiral Bevel (Gigi Lengkung)</button>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Karakteristik Kontak</span>
+              <span class="metric-num" id="bevel-contact-out">Serentak</span>
+              <span class="metric-sub" id="bevel-contact-sub">Beban kejut &amp; berisik</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Beban Bantalan</span>
+              <span class="metric-num">Radial + Aksial</span>
+              <span class="metric-sub">Wajib taper roller bearing</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Kapasitas Torsi</span>
+              <span class="metric-num" id="bevel-cap-out">Menengah</span>
+              <span class="metric-sub" id="bevel-app-out">Gerinda sudut, mixer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Ketika masalah desain bukan lagi seberapa besar torsi, melainkan <strong>ke mana torsi harus pergi</strong>—misalnya membelokkan putaran ke poros yang berpotongan pada sudut <strong>90°</strong>—sepasang <em>spur</em> atau <em>helical gear</em> sejajar tidak mampu melakukannya. Di sinilah <strong>bevel gear</strong> (roda gigi kerucut/payung) bekerja.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Straight Bevel:</strong> Dua kerucut bertaut dengan gigi lurus yang bertemu penuh sekaligus dari ujung ke ujung. Sederhana dan murah, tetapi menghasilkan kebisingan dan beban kejut (<em>shock loading</em>).</li>
+            <li><strong>Spiral Bevel:</strong> Gigi melengkung sehingga kontak dimulai dari satu sisi lalu bergulir progresif melintasi permukaan gigi. Beban tersebar halus—dipakai pada gerinda sudut, gearbox helikopter, dan diferensial.</li>
+          </ul>
+          <div class="prof-note prof-note--yellow">
+            <span class="prof-note-label">Aturan Desain Wajib Insinyur</span>
+            <p>
+              Berbeda dengan spur gear yang hanya menimbulkan beban radial, bevel gear menghasilkan <strong>gaya dorong aksial (axial thrust)</strong> yang berusaha mendorong poros menjauh sepanjang sumbunya. Oleh karena itu, poros wajib ditopang <strong>taper roller bearings</strong> dan jarak antar-kerucut (<em>spacing</em>) harus disetel sangat presisi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 04: DIFERENSIAL & HYPOID -->
+    <section id="differential" class="module-section module-section--blue" aria-labelledby="diff-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 04 · Membagi Kecepatan &amp; Jebakan Torsi</span>
+          <h2 class="section-title" id="diff-title">Diferensial Otomotif dan Geometri Hypoid</h2>
+        </div>
+        <p class="section-question">Menjawab Pertanyaan 02+: Membelokkan daya sekaligus membiarkan dua roda berputar beda kecepatan</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="prose-col">
+          <p>
+            Saat mobil berbelok, roda sisi luar menempuh busur lintasan yang lebih panjang daripada roda sisi dalam pada waktu yang sama. Artinya kedua roda belakang harus berputar pada <strong>kecepatan berbeda</strong> sambil tetap digerakkan oleh <strong>satu mesin yang sama</strong>.
+          </p>
+          <p>
+            Kebanyakan diferensial mobil menggunakan <strong>hypoid gears</strong>—varian <em>spiral bevel</em> di mana sumbu <em>pinion</em> ditempatkan lebih rendah (<em>offset</em>) di bawah garis tengah <em>ring gear</em>. Trik geometri ini memungkinkan poros penggerak (<em>drive shaft</em>) duduk lebih rendah di lantai sasis.
+          </p>
+          <h3>Paradoks Open Differential: Jebakan Es &amp; Aspal</h3>
+          <p>
+            Di dalam rumah diferensial, <em>spider gears</em> membagi putaran ke dua <em>side gears</em>. Prinsip fisika yang sering disalahpahami: <strong>open differential menyalurkan TORSI YANG SAMA ke kedua roda, bukan kecepatan yang sama.</strong>
+          </p>
+          <p>
+            Letakkan roda kiri di atas es licin dan roda kanan di aspal kering. Roda di es hanya sanggup menahan sedikit torsi sebelum kehilangan traksi dan selip. Karena kedua roda mendapat torsi identik, torsi maksimum yang diterima roda di aspal ikut terbatasi oleh roda yang selip di es! Diferensial <strong>limited-slip (LSD)</strong> dan <strong>locking</strong> mengatasi ini lewat paket kopling atau pengunci mekanis (sedangkan mobil modern sering memakai rem ABS untuk meniru efek LSD).
+          </p>
+        </div>
+
+        <div class="block" id="lab-diff">
+          <div class="block-head">
+            <h3 class="block-title">Lab 04 · Simulator Diferensial &amp; Uji Traksi Es–Aspal</h3>
+            <span class="status-tag status-tag--blue" id="diff-status-tag">Laju Stabil</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-diff" viewBox="0 0 520 300" role="img" aria-label="Skema top-down diferensial otomotif dengan roda kiri dan kanan">
+              <!-- Road surfaces -->
+              <rect x="20" y="15" width="90" height="270" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" id="diff-surface-left"/>
+              <rect x="410" y="15" width="90" height="270" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" id="diff-surface-right"/>
+              <text x="65" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)" id="diff-surface-l-txt">ASPAL</text>
+              <text x="455" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)" id="diff-surface-r-txt">ASPAL</text>
+
+              <!-- Drive shaft (bottom center) -->
+              <rect x="246" y="195" width="28" height="90" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="260" y="295" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">DRIVE SHAFT (HYPOID OFFSET)</text>
+
+              <!-- Axle shafts -->
+              <rect x="95" y="140" width="110" height="20" fill="var(--on-surface-variant)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="315" y="140" width="110" height="20" fill="var(--on-surface-variant)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Carrier Housing -->
+              <rect x="195" y="95" width="130" height="110" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Ring gear left side -->
+              <rect x="180" y="100" width="18" height="100" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Side gears -->
+              <rect x="205" y="128" width="14" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="301" y="128" width="14" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Spider gear center -->
+              <g id="diff-spider-group"><g id="diff-sp-rot"></g></g>
+
+              <!-- Left & Right Wheels -->
+              <g id="diff-wheel-left"><g id="diff-wl-rot"></g></g>
+              <g id="diff-wheel-right"><g id="diff-wr-rot"></g></g>
+
+              <!-- Torque / RPM overlays -->
+              <text x="65" y="268" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)" id="diff-svg-l-rpm">100 RPM</text>
+              <text x="455" y="268" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)" id="diff-svg-r-rpm">100 RPM</text>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <span class="control-label">Skenario Lintasan</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--active" id="btn-diff-straight" onclick="setDiffScenario('straight')">Lurus (Aspal)</button>
+                <button type="button" class="btn" id="btn-diff-turn" onclick="setDiffScenario('turn')">Belok Kanan</button>
+                <button type="button" class="btn" id="btn-diff-ice" onclick="setDiffScenario('ice')">Roda Kiri di Es!</button>
+              </div>
+            </div>
+            <div class="control-field">
+              <span class="control-label">Tipe Diferensial</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--active" id="btn-diff-open" onclick="setDiffType('open')">Open Differential</button>
+                <button type="button" class="btn" id="btn-diff-lsd" onclick="setDiffType('lsd')">Limited-Slip / Locking</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <span class="metric-label">Roda Kiri (L)</span>
+              <span class="metric-num" id="diff-left-out">100 RPM · 150 Nm</span>
+              <span class="metric-sub" id="diff-left-sub">Traksi Aspal</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Roda Kanan (R)</span>
+              <span class="metric-num" id="diff-right-out">100 RPM · 150 Nm</span>
+              <span class="metric-sub" id="diff-right-sub">Traksi Aspal</span>
+            </div>
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Status Kendaraan</span>
+              <span class="metric-num" id="diff-result-out">Melaju Penuh</span>
+              <span class="metric-sub" id="diff-result-sub">Total dorong: 300 Nm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 05: RACK AND PINION -->
+    <section id="rack" class="module-section module-section--red" aria-labelledby="rack-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 05 · Rotasi Menjadi Gerak Lurus</span>
+          <h2 class="section-title" id="rack-title">Rack and Pinion dan Masalah Backlash</h2>
+        </div>
+        <p class="section-question">Menjawab Pertanyaan 03: Mengubah putaran menjadi translasi linier presisi</p>
+      </div>
+
+      <div class="lab-layout lab-layout--reverse">
+        <div class="block" id="lab-rack">
+          <div class="block-head">
+            <h3 class="block-title">Lab 05 · Simulator Kemudi &amp; Indikator Backlash</h3>
+            <span class="status-tag status-tag--yellow" id="rack-status-tag">Preloaded · Presisi</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-rack" viewBox="0 0 520 280" role="img" aria-label="Animasi rack and pinion kemudi mobil lengkap dengan dial indicator backlash">
+              <!-- Linear guide rail -->
+              <rect x="40" y="168" width="440" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Moving Rack -->
+              <g id="rack-bar-group"></g>
+
+              <!-- Rotating Pinion -->
+              <g id="rack-pinion-group"><g id="rack-pin-rot"></g></g>
+
+              <!-- Tie rods & Front wheels schematic -->
+              <line id="rack-tie-left" x1="120" y1="158" x2="75" y2="235" stroke="var(--outline)" stroke-width="4"/>
+              <line id="rack-tie-right" x1="400" y1="158" x2="445" y2="235" stroke="var(--outline)" stroke-width="4"/>
+              <g id="rack-wheel-l" transform="translate(75,235)"><rect x="-12" y="-24" width="24" height="48" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/></g>
+              <g id="rack-wheel-r" transform="translate(445,235)"><rect x="-12" y="-24" width="24" height="48" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/></g>
+
+              <!-- Dial Indicator showing lost motion -->
+              <g transform="translate(420, 58)">
+                <circle cx="0" cy="0" r="38" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+                <text x="0" y="-44" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">DIAL POSISI</text>
+                <line x1="0" y1="0" x2="0" y2="-28" stroke="var(--secondary)" stroke-width="3" id="rack-dial-needle"/>
+                <circle cx="0" cy="0" r="5" fill="var(--primary)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <label class="control-label" for="rack-angle">Sudut Putar Pinion / Setir <span class="control-val" id="rack-angle-val">0°</span></label>
+              <input type="range" id="rack-angle" min="-180" max="180" step="2" value="0" oninput="updateRackLab()">
+            </div>
+            <div class="control-field">
+              <span class="control-label">Celah Gigi (Backlash)</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--active" id="btn-rack-tight" onclick="setRackBacklash(0)">Preloaded (0°)</button>
+                <button type="button" class="btn" id="btn-rack-loose" onclick="setRackBacklash(24)">Longgar (24° Lost Motion)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Pergeseran Rack</span>
+              <span class="metric-num" id="rack-pos-out">0.0 mm</span>
+              <span class="metric-sub" id="rack-pos-sub">Posisi lurus tengah</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Sudut Roda Depan</span>
+              <span class="metric-num" id="rack-steer-out">0.0°</span>
+              <span class="metric-sub">Via tie rods</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Gerak Kosong (Lost Motion)</span>
+              <span class="metric-num" id="rack-lost-out">0°</span>
+              <span class="metric-sub" id="rack-lost-sub">Pinion berpegas aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Sejauh ini semua sistem menghasilkan keluaran rotasi. Namun banyak mesin membutuhkan <strong>gerakan lurus yang presisi</strong>. Sistem <strong>rack and pinion</strong> terdiri dari pinion (roda gigi lurus kecil) yang bertaut dengan <em>rack</em>—batang lurus yang dipotong dengan profil gigi sepadan. Saat pinion berputar, ia menggeser rack ke kiri atau kanan.
+          </p>
+          <p>
+            Contoh paling dikenal ada di sistem kemudi mobil: memutar setir memutar pinion, menggeser <em>steering rack</em>, lalu meneruskannya melalui <em>tie rods</em> untuk membelokkan roda depan.
+          </p>
+          <div class="prof-note">
+            <span class="prof-note-label">Pertimbangan Desain Kritis · Backlash</span>
+            <p>
+              Celah bebas (<em>backlash</em>) berlebih menciptakan <strong>lost motion</strong>—setir harus diputar beberapa derajat terlebih dahulu sebelum rack mulai bergerak ketika arah putaran dibalik. Untuk menghilangkannya, insinyur memakai mekanisme <strong>preload</strong> dan <strong>spring-loaded pinion</strong>. Coba aktifkan mode <em>Longgar</em> di lab dan geser setir bolak-balik melewati titik nol!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 06: TRANSMISI MANUAL & OTOMATIS -->
+    <section id="transmission" class="module-section module-section--yellow" aria-labelledby="trans-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 06 · Arsitektur Multi-Rasio</span>
+          <h2 class="section-title" id="trans-title">Transmisi Manual vs Otomatis Planetary</h2>
+        </div>
+        <p class="section-question">Menjaga mesin di pita torsi optimal dari kecepatan 0 hingga jalan tol</p>
+      </div>
+
+      <div class="lab-layout">
+        <div class="prose-col">
+          <p>
+            Mengapa kendaraan butuh banyak rasio gigi sekaligus? Karena mesin pembakaran hanya menghasilkan torsi berguna pada rentang kecepatan putar (RPM) yang sempit. <strong>Gigi 1</strong> memberikan pelipatgandaan torsi raksasa untuk meluncur dari posisi diam, sementara gigi lebih tinggi menurunkan rasio secara bertahap agar mobil melaju hemat bahan bakar di kecepatan tol.
+          </p>
+          <div class="compare-grid">
+            <div class="prof-note">
+              <span class="prof-note-label">Transmisi Manual</span>
+              <p>
+                Pengemudi memilih rasio secara mekanis melalui <strong>sliding collars</strong> dan <strong>synchronizers</strong>. Daya disalurkan terutama melalui <strong>helical gears</strong> karena kapasitas bebannya lebih tinggi dan lebih senyap dibanding spur gear.
+              </p>
+            </div>
+            <div class="prof-note prof-note--blue">
+              <span class="prof-note-label">Transmisi Otomatis (mis. ZF 8HP)</span>
+              <p>
+                Menggabungkan <strong>beberapa set planetary gear</strong> yang saling terhubung dengan bank <em>clutch packs</em> dan <em>brake bands</em>. Konsekuensinya: kompleksitas tinggi dan sangat bergantung pada sensor serta algoritma kontrol elektronik.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block" id="lab-trans">
+          <div class="block-head">
+            <h3 class="block-title">Lab 06 · Peta Torsi Roda &amp; Pindah Gigi (5-Speed)</h3>
+            <span class="status-tag status-tag--ink" id="trans-gear-tag">Gigi 1 · Akselerasi Awal</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-trans" viewBox="0 0 520 260" role="img" aria-label="Grafik kurva torsi roda terhadap kecepatan kendaraan untuk gigi 1 hingga 5">
+              <!-- Axes -->
+              <line x1="55" y1="220" x2="495" y2="220" stroke="var(--outline)" stroke-width="2"/>
+              <line x1="55" y1="25" x2="55" y2="220" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Horizontal gridlines -->
+              <line x1="55" y1="170" x2="495" y2="170" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="55" y1="120" x2="495" y2="120" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="55" y1="70" x2="495" y2="70" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <text x="275" y="248" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">KECEPATAN KENDARAAN (KM/JAM)</text>
+              <text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface-variant)">TORSI RODA (NM)</text>
+
+              <g id="trans-curves"></g>
+              <g id="trans-cursor"></g>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <span class="control-label">Pilih Gigi Transmisi</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--active" id="btn-gear-1" onclick="setTransGear(1)">G1</button>
+                <button type="button" class="btn" id="btn-gear-2" onclick="setTransGear(2)">G2</button>
+                <button type="button" class="btn" id="btn-gear-3" onclick="setTransGear(3)">G3</button>
+                <button type="button" class="btn" id="btn-gear-4" onclick="setTransGear(4)">G4</button>
+                <button type="button" class="btn" id="btn-gear-5" onclick="setTransGear(5)">G5</button>
+              </div>
+            </div>
+            <div class="control-field">
+              <label class="control-label" for="trans-speed">Kecepatan Mobil <span class="control-val" id="trans-speed-val">25 km/jam</span></label>
+              <input type="range" id="trans-speed" min="10" max="140" step="5" value="25" oninput="updateTransLab()">
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Putaran Mesin</span>
+              <span class="metric-num" id="trans-rpm-out">3.650 RPM</span>
+              <span class="metric-sub" id="trans-band-out">Pita torsi optimal</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Rasio Total</span>
+              <span class="metric-num" id="trans-ratio-out">3.60 : 1</span>
+              <span class="metric-sub">Gigi 1 pelipat torsi</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Torsi ke Roda</span>
+              <span class="metric-num" id="trans-torque-out">720 Nm</span>
+              <span class="metric-sub">Basis mesin 200 Nm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 07: HARMONIC DRIVE -->
+    <section id="harmonic" class="module-section module-section--black" aria-labelledby="harmonic-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 07 · Presisi Robotika Bedah</span>
+          <h2 class="section-title" id="harmonic-title">Harmonic Drive: Roda Gigi yang Melentur Elastis</h2>
+        </div>
+        <p class="section-question">Rasio raksasa, ukuran super kompak, dan hampir nol backlash</p>
+      </div>
+
+      <div class="lab-layout lab-layout--reverse">
+        <div class="block" id="lab-harmonic">
+          <div class="block-head">
+            <h3 class="block-title">Lab 07 · Deformasi Elastis Wave Generator &amp; Flexspline</h3>
+            <span class="status-tag status-tag--yellow">Zero Backlash · -30 : 1</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svg-harmonic" viewBox="0 0 400 300" role="img" aria-label="Animasi harmonic drive memperlihatkan circular spline, flexspline elips, dan wave generator">
+              <g id="harm-circular-group"></g>
+              <g id="harm-flex-group"></g>
+              <g id="harm-wave-group"></g>
+
+              <!-- Engagement highlight boxes -->
+              <rect x="8" y="10" width="12" height="12" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="21" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">CIRCULAR SPLINE (62T, DIAM)</text>
+              <rect x="8" y="30" width="12" height="12" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="41" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">FLEXSPLINE (60T, LENTUR)</text>
+              <rect x="8" y="50" width="12" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="26" y="61" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)">WAVE GENERATOR (ELIPS)</text>
+            </svg>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-field">
+              <label class="control-label" for="harm-angle">Sudut Wave Generator <span class="control-val" id="harm-angle-val">0°</span></label>
+              <input type="range" id="harm-angle" min="0" max="720" step="6" value="0" oninput="onHarmSliderInput(this.value)">
+            </div>
+            <div class="control-field">
+              <span class="control-label">Kontrol Animasi</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--primary" id="btn-harm-play" onclick="toggleHarmPlay()">Jeda Putaran</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-cell metric-cell--highlight">
+              <span class="metric-label">Rasio Reduksi</span>
+              <span class="metric-num">-30 : 1</span>
+              <span class="metric-sub">Selisih 2 gigi (60 / 2)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Rotasi Output Flexspline</span>
+              <span class="metric-num" id="harm-out-deg">0.0°</span>
+              <span class="metric-sub">Mundur 12° per 360° input</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Batas Keawetan</span>
+              <span class="metric-num">Fatigue Life</span>
+              <span class="metric-sub">Siklus lentur flexspline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <p>
+            Sebagai penutup, inilah salah satu mekanisme paling cerdik di teknik mesin modern: <strong>harmonic drive</strong> (atau <em>strain wave gear</em>). Alih-alih roda gigi kaku yang saling bertaut secara konvensional, sistem ini memakai elastisitas logam!
+          </p>
+          <ul class="fact-list">
+            <li><strong>1. Circular Spline:</strong> Cincin luar yang kaku dengan gigi di bagian dalam (misalnya 62 gigi).</li>
+            <li><strong>2. Flexspline:</strong> Cangkir baja berdinding tipis dan fleksibel dengan gigi luar (2 gigi lebih sedikit, mis. 60 gigi).</li>
+            <li><strong>3. Wave Generator:</strong> Cam berbentuk elips yang berputar di dalam <em>flexspline</em>.</li>
+          </ul>
+          <p>
+            Saat <em>wave generator</em> berputar, ia menekan <em>flexspline</em> menjadi bentuk elips sehingga hanya gigi pada kedua ujung sumbu panjang elips yang bertaut dengan <em>circular spline</em> pada satu waktu. Setiap satu putaran penuh input (360°), <em>flexspline</em> bergeser hanya sebesar selisih 2 gigi—menghasilkan rasio reduksi masif dengan akurasi posisi tinggi dan <strong>hampir nol backlash</strong>.
+          </p>
+          <div class="prof-note prof-note--yellow">
+            <span class="prof-note-label">Aplikasi &amp; Faktor Umur Pakai</span>
+            <p>
+              Inilah alasan lengan robot industri dan <strong>robotika bedah</strong> mengandalkan harmonic drive di setiap sendinya. Namun karena <em>flexspline</em> terus melentur ribuan kali per menit, umur pakai jangka panjangnya sangat bergantung pada <strong>umur lelah (fatigue life)</strong> material flexspline tersebut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 08: KOMPAS DESAINER & KUIS -->
+    <section id="kompas" class="module-section module-section--blue" aria-labelledby="kompas-title">
+      <div class="section-header">
+        <div>
+          <span class="kicker">Modul 08 · Sintesis &amp; Evaluasi</span>
+          <h2 class="section-title" id="kompas-title">Kompas Desainer dan Ujian Studi Kasus</h2>
+        </div>
+        <p class="section-question">Gunakan tiga pertanyaan kunci untuk memilih sistem roda gigi yang tepat</p>
+      </div>
+
+      <!-- Filterable Design Matrix -->
+      <div class="block">
+        <div class="block-head">
+          <h3 class="block-title">Peta Perbandingan 7 Sistem Roda Gigi</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn--active" id="filter-all" onclick="filterGearTable('all')">Semua (7)</button>
+            <button type="button" class="btn" id="filter-q1" onclick="filterGearTable('q1')">01 Torsi vs Kecepatan</button>
+            <button type="button" class="btn" id="filter-q2" onclick="filterGearTable('q2')">02 Arah Torsi</button>
+            <button type="button" class="btn" id="filter-q3" onclick="filterGearTable('q3')">03 Rotasi ke Lurus</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sistem Roda Gigi</th>
+                <th>Pertanyaan Terjawab</th>
+                <th>Keunggulan Utama</th>
+                <th>Titik Kritis Desain</th>
+                <th>Contoh Produk Nyata</th>
+              </tr>
+            </thead>
+            <tbody id="gear-matrix-body">
+              <tr data-cat="q1">
+                <td><strong>Planetary Gear</strong></td>
+                <td>01 · Torsi vs Kecepatan</td>
+                <td>Kepadatan torsi tinggi (beban dibagi 3–4 planet)</td>
+                <td>Konfigurasi anggota tetap menentukan rasio</td>
+                <td>Bor baterai DeWalt, servo industri, transmisi otomatis</td>
+              </tr>
+              <tr data-cat="q1">
+                <td><strong>Worm Drive</strong></td>
+                <td>01 · Torsi vs Kecepatan (+90°)</td>
+                <td>Rasio tunggal &gt;20:1, fitur <em>self-locking</em></td>
+                <td>Gesekan luncur, efisiensi bisa turun hingga 50%</td>
+                <td>Pembuka pintu garasi, mekanisme angkat</td>
+              </tr>
+              <tr data-cat="q2">
+                <td><strong>Bevel Gear (Spiral)</strong></td>
+                <td>02 · Ubah Arah (90°)</td>
+                <td>Kontak progresif halus pada poros berpotongan</td>
+                <td>Gaya dorong aksial butuh <em>taper roller bearing</em></td>
+                <td>Gerinda sudut, gearbox helikopter</td>
+              </tr>
+              <tr data-cat="q2">
+                <td><strong>Differential (Hypoid)</strong></td>
+                <td>02 · Ubah Arah + Bagi RPM</td>
+                <td>Roda kiri-kanan bisa beda RPM saat berbelok</td>
+                <td>Open diff batasi torsi saat 1 roda di atas es</td>
+                <td>Poros penggerak mobil (LSD / ABS)</td>
+              </tr>
+              <tr data-cat="q3">
+                <td><strong>Rack &amp; Pinion</strong></td>
+                <td>03 · Rotasi ke Gerak Lurus</td>
+                <td>Gerak translasi linier langsung dan presisi</td>
+                <td><em>Backlash</em> butuh <em>preload</em> / pegas pinion</td>
+                <td>Sistem kemudi mobil, aktuator linier</td>
+              </tr>
+              <tr data-cat="q1">
+                <td><strong>Transmisi Multi-Rasio</strong></td>
+                <td>01 · Pita Torsi Mesin</td>
+                <td>Manual (helical) vs Otomatis (planetary + ECU)</td>
+                <td>Kompleksitas sensor, kopling, &amp; kontrol</td>
+                <td>Transmisi manual 5/6-speed, ZF 8HP (BMW/Audi)</td>
+              </tr>
+              <tr data-cat="q1">
+                <td><strong>Harmonic Drive</strong></td>
+                <td>01 · Reduksi Presisi Tinggi</td>
+                <td>Rasio besar, kompak, hampir nol <em>backlash</em></td>
+                <td>Umur lelah (<em>fatigue life</em>) flexspline</td>
+                <td>Sendi robot industri, robotika bedah</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pedagogical Quiz -->
+      <div class="quiz-card">
+        <div class="block-head">
+          <h3 class="block-title">Ujian Akhir Kuliah · Uji Intuisi Insinyur Anda</h3>
+          <span class="status-tag status-tag--blue" id="quiz-score-tag">Skor: 0 / 4</span>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-lg);">
+          <!-- Questions rendered cleanly or statically in HTML for direct scanability -->
+          <article class="prose-col" style="max-width: none;">
+            <h3>Kasus 1: Desain Bor Tangan Berdaya Besar</h3>
+            <p>Anda merancang bor nirkabel dengan diameter rumah maksimum 55 mm agar nyaman digenggam, namun butuh torsi keluaran sangat tinggi. Mengapa <em>planetary gear</em> dipilih ketimbang <em>spur gear</em> dua poros biasa?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false)">A. Karena spur gear tidak dapat melakukan reduksi kecepatan.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, true)">B. Karena beban torsi dibagi serentak ke 3–4 gigi planet sehingga ukuran housing jauh lebih ringkas.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(1, this, false)">C. Karena planetary gear mengunci sendiri saat listrik mati.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1"></div>
+          </article>
+
+          <article class="prose-col" style="max-width: none;">
+            <h3>Kasus 2: Pintu Garasi &amp; Keamanan Saat Mati Lampu</h3>
+            <p>Mekanisme pembuka pintu garasi harus mencegah pintu meluncur turun memutar motor secara terbalik ketika daya listrik padam. Sistem mana yang memenuhi syarat ini dan apa konsekuensi efisiensinya?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, true)">A. Worm drive ber-lead angle rendah; mengunci sendiri lewat gesekan luncur namun efisiensinya dapat turun hingga ~50%.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false)">B. Straight bevel gear; menghasilkan gaya aksial sehingga tidak bisa berputar mundur.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(2, this, false)">C. Harmonic drive; memakai circular spline untuk menghentikan gravitasi.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2"></div>
+          </article>
+
+          <article class="prose-col" style="max-width: none;">
+            <h3>Kasus 3: Mobil Terjebak Satu Roda di Atas Es</h3>
+            <p>Sebuah mobil berpenggerak <em>open differential</em> berhenti dengan roda kiri di atas es licin (batas traksi 20 Nm) dan roda kanan di aspal kering (mampu menahan 400 Nm). Berapa torsi maksimal yang diterima roda kanan di aspal?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false)">A. 400 Nm, karena roda di aspal menyerap semua sisa tenaga mesin.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, false)">B. 210 Nm (rata-rata dari kedua permukaan jalan).</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(3, this, true)">C. Maksimal 20 Nm, karena open differential membagi torsi sama besar ke kedua roda.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-3"></div>
+          </article>
+
+          <article class="prose-col" style="max-width: none;">
+            <h3>Kasus 4: Lengan Robot Bedah Tanpa Backlash</h3>
+            <p>Untuk sendi robot bedah yang butuh akurasi sub-milimeter, hampir nol <em>backlash</em>, dan rasio reduksi tinggi dalam ruang kecil, komponen manakah yang paling menentukan batas umur pakai mekanisme?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, this, false)">A. Gaya aksial pada taper roller bearing bevel gear.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, this, true)">B. Umur lelah (fatigue life) dari flexspline pada harmonic drive akibat lenturan elastis berulang.</button>
+              <button type="button" class="quiz-opt" onclick="answerQuiz(4, this, false)">C. Keausan sliding collar pada transmisi manual.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-4"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span><strong>Kuliah Sistem Roda Gigi</strong> · Modul Pembelajaran Interaktif Teknik Mesin</span>
+      <span>Sumber materi: disarikan dan distrukturkan dari kuliah <em>Gear Systems Every Mechanical Engineer Should Know</em> (Engineering Gone Wild).</span>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Helper: Procedural Gear SVG Path Generator
+    // =========================================================================
+    function createGearPath(cx, cy, teeth, outerR, rootR, holeR, isInternal) {
+      var pts = [];
+      var step = (Math.PI * 2) / teeth;
+      for (var i = 0; i < teeth; i++) {
+        var base = i * step;
+        var a0 = base;
+        var a1 = base + step * 0.18;
+        var a2 = base + step * 0.34;
+        var a3 = base + step * 0.62;
+        var a4 = base + step * 0.78;
+        if (!isInternal) {
+          pts.push([cx + rootR * Math.cos(a0), cy + rootR * Math.sin(a0)]);
+          pts.push([cx + rootR * Math.cos(a1), cy + rootR * Math.sin(a1)]);
+          pts.push([cx + outerR * Math.cos(a2), cy + outerR * Math.sin(a2)]);
+          pts.push([cx + outerR * Math.cos(a3), cy + outerR * Math.sin(a3)]);
+          pts.push([cx + rootR * Math.cos(a4), cy + rootR * Math.sin(a4)]);
+        } else {
+          // Internal teeth point inward
+          pts.push([cx + outerR * Math.cos(a0), cy + outerR * Math.sin(a0)]);
+          pts.push([cx + outerR * Math.cos(a1), cy + outerR * Math.sin(a1)]);
+          pts.push([cx + rootR * Math.cos(a2), cy + rootR * Math.sin(a2)]);
+          pts.push([cx + rootR * Math.cos(a3), cy + rootR * Math.sin(a3)]);
+          pts.push([cx + outerR * Math.cos(a4), cy + outerR * Math.sin(a4)]);
+        }
+      }
+      var d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+      for (var k = 1; k < pts.length; k++) {
+        d += ` L ${pts[k][0].toFixed(2)} ${pts[k][1].toFixed(2)}`;
+      }
+      d += ` Z`;
+      if (holeR > 0 && !isInternal) {
+        d += ` M ${(cx + holeR).toFixed(2)} ${cy.toFixed(2)} A ${holeR} ${holeR} 0 1 0 ${(cx - holeR).toFixed(2)} ${cy.toFixed(2)} A ${holeR} ${holeR} 0 1 0 ${(cx + holeR).toFixed(2)} ${cy.toFixed(2)} Z`;
+      }
+      return d;
+    }
+
+    function svgEl(tag, attrs) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (var key in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, key)) {
+          el.setAttribute(key, attrs[key]);
+        }
+      }
+      return el;
+    }
+
+    // =========================================================================
+    // Global Animation State & Reduced Motion Check
+    // =========================================================================
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var simState = {
+      basic: { z1: 14, z2: 28, rpm: 120, angle1: 0 },
+      planetary: { mode: 'ring', zs: 16, zp: 12, zr: 40, inputAngle: 0 },
+      worm: { leadAngle: 5, driveMode: 'motor', phase: 0, dropOffset: 0 },
+      bevel: { type: 'straight', phase: 0 },
+      diff: { scenario: 'straight', type: 'open', phaseL: 0, phaseR: 0, spiderPhase: 0 },
+      rack: { angle: 0, backlash: 24, effectivePos: 0, lastDir: 1, deadbandCenter: 0, currentBacklash: 0 },
+      trans: { gear: 1, speed: 25 },
+      harmonic: { angle: 0, playing: true }
+    };
+
+    // =========================================================================
+    // LAB 00: BASIC SPUR GEARS
+    // =========================================================================
+    function buildBasicGears() {
+      var g1 = document.getElementById('basic-gear1-group');
+      var g2 = document.getElementById('basic-gear2-group');
+      var inner1 = document.getElementById('basic-rot-1');
+      var inner2 = document.getElementById('basic-rot-2');
+      if (!g1 || !g2 || !inner1 || !inner2) return;
+
+      var z1 = simState.basic.z1;
+      var z2 = simState.basic.z2;
+      // Scale pitch radius so pair always fits nicely inside 560x280
+      var modulePx = Math.min(3.5, 220 / (z1 + z2));
+      var r1 = (z1 * modulePx);
+      var r2 = (z2 * modulePx);
+      var cy = 128;
+      var cx1 = 280 - (r1 + r2) * 0.5;
+      var cx2 = 280 + (r1 + r2) * 0.5;
+
+      inner1.innerHTML = '';
+      inner2.innerHTML = '';
+
+      var toothH = Math.max(6, modulePx * 1.6);
+      var p1 = svgEl('path', {
+        d: createGearPath(0, 0, z1, r1 + toothH * 0.55, r1 - toothH * 0.55, Math.max(7, r1 * 0.25), false),
+        fill: 'var(--primary-container)',
+        stroke: 'var(--outline)',
+        'stroke-width': '2.5',
+        'fill-rule': 'evenodd'
+      });
+      var mark1 = svgEl('line', {
+        x1: 0, y1: 0, x2: r1 - 4, y2: 0,
+        stroke: 'var(--outline)', 'stroke-width': '3'
+      });
+      inner1.setAttribute('transform', `translate(${cx1.toFixed(1)}, ${cy})`);
+      inner1.appendChild(p1);
+      inner1.appendChild(mark1);
+
+      var p2 = svgEl('path', {
+        d: createGearPath(0, 0, z2, r2 + toothH * 0.55, r2 - toothH * 0.55, Math.max(7, r2 * 0.22), false),
+        fill: 'var(--tertiary)',
+        stroke: 'var(--outline)',
+        'stroke-width': '2.5',
+        'fill-rule': 'evenodd'
+      });
+      var mark2 = svgEl('line', {
+        x1: 0, y1: 0, x2: -(r2 - 4), y2: 0,
+        stroke: 'var(--on-primary)', 'stroke-width': '3'
+      });
+      inner2.setAttribute('transform', `translate(${cx2.toFixed(1)}, ${cy})`);
+      inner2.appendChild(p2);
+      inner2.appendChild(mark2);
+
+      g1.dataset.cx = cx1;
+      g1.dataset.cy = cy;
+      g2.dataset.cx = cx2;
+      g2.dataset.cy = cy;
+    }
+
+    function updateBasicLab() {
+      var s1 = document.getElementById('basic-z1');
+      var s2 = document.getElementById('basic-z2');
+      var sr = document.getElementById('basic-rpm');
+      if (!s1 || !s2 || !sr) return;
+
+      simState.basic.z1 = parseInt(s1.value, 10);
+      simState.basic.z2 = parseInt(s2.value, 10);
+      simState.basic.rpm = parseInt(sr.value, 10);
+
+      var z1Val = document.getElementById('basic-z1-val');
+      var z2Val = document.getElementById('basic-z2-val');
+      var rpmVal = document.getElementById('basic-rpm-val');
+      if (z1Val) z1Val.textContent = `${simState.basic.z1} gigi`;
+      if (z2Val) z2Val.textContent = `${simState.basic.z2} gigi`;
+      if (rpmVal) rpmVal.textContent = `${simState.basic.rpm} RPM`;
+
+      var ratio = simState.basic.z2 / simState.basic.z1;
+      var outRpm = simState.basic.rpm / ratio;
+
+      var ratioOut = document.getElementById('basic-ratio-out');
+      var rpmOut = document.getElementById('basic-rpm-out');
+      var torqueOut = document.getElementById('basic-torque-out');
+      var modeTag = document.getElementById('basic-mode-tag');
+
+      if (ratioOut) ratioOut.textContent = `${ratio.toFixed(2)} : 1`;
+      if (rpmOut) rpmOut.textContent = `${Math.round(outRpm)} RPM`;
+      if (torqueOut) torqueOut.textContent = `${ratio.toFixed(2)}×`;
+      if (modeTag) {
+        if (ratio > 1.05) modeTag.textContent = `Reduksi Torsi`;
+        else if (ratio < 0.95) modeTag.textContent = `Overdrive Kecepatan`;
+        else modeTag.textContent = `Transmisi Langsung 1:1`;
+      }
+
+      buildBasicGears();
+    }
+
+    function setBasicPreset(z1, z2) {
+      var s1 = document.getElementById('basic-z1');
+      var s2 = document.getElementById('basic-z2');
+      if (s1) s1.value = z1;
+      if (s2) s2.value = z2;
+      updateBasicLab();
+    }
+
+    // =========================================================================
+    // LAB 01: PLANETARY GEAR
+    // =========================================================================
+    function buildPlanetaryGears() {
+      var ringRot = document.getElementById('planet-ring-rot');
+      var carrRot = document.getElementById('planet-carr-rot');
+      var sunRot = document.getElementById('planet-sun-rot');
+      if (!ringRot || !carrRot || !sunRot) return;
+
+      var cx = 225, cy = 152;
+      var mod = 2.6;
+      var rSun = simState.planetary.zs * mod;
+      var rPlanet = simState.planetary.zp * mod;
+      var rRing = simState.planetary.zr * mod;
+      var rCarrier = rSun + rPlanet;
+
+      ringRot.innerHTML = '';
+      carrRot.innerHTML = '';
+      sunRot.innerHTML = '';
+
+      // Ring gear (outer band + internal teeth)
+      ringRot.setAttribute('transform', `translate(${cx}, ${cy})`);
+      var outerCircle = svgEl('circle', {
+        cx: 0, cy: 0, r: rRing + 18,
+        fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': '3'
+      });
+      var innerTeeth = svgEl('path', {
+        d: createGearPath(0, 0, simState.planetary.zr, rRing + 5, rRing - 5, 0, true),
+        fill: 'var(--background)', stroke: 'var(--outline)', 'stroke-width': '2'
+      });
+      var ringMark = svgEl('rect', {
+        x: rRing + 4, y: -4, width: 12, height: 8,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '1.5'
+      });
+      ringRot.appendChild(outerCircle);
+      ringRot.appendChild(innerTeeth);
+      ringRot.appendChild(ringMark);
+
+      // Carrier triangle + 3 planet gears
+      carrRot.setAttribute('transform', `translate(${cx}, ${cy})`);
+      var pts = [];
+      for (var i = 0; i < 3; i++) {
+        var ang = (i * 120 - 90) * Math.PI / 180;
+        pts.push([rCarrier * Math.cos(ang), rCarrier * Math.sin(ang)]);
+      }
+      var tri = svgEl('polygon', {
+        points: `${pts[0][0]},${pts[0][1]} ${pts[1][0]},${pts[1][1]} ${pts[2][0]},${pts[2][1]}`,
+        fill: 'none', stroke: 'var(--outline)', 'stroke-width': '5', 'stroke-linejoin': 'round'
+      });
+      carrRot.appendChild(tri);
+
+      for (var j = 0; j < 3; j++) {
+        var pg = svgEl('g', {
+          id: `planet-p-${j}`,
+          transform: `translate(${pts[j][0].toFixed(1)}, ${pts[j][1].toFixed(1)})`
+        });
+        var pPath = svgEl('path', {
+          d: createGearPath(0, 0, simState.planetary.zp, rPlanet + 4.5, rPlanet - 4.5, 6, false),
+          fill: 'var(--secondary)', stroke: 'var(--outline)', 'stroke-width': '2', 'fill-rule': 'evenodd'
+        });
+        var pMark = svgEl('line', {
+          x1: 0, y1: 0, x2: rPlanet - 3, y2: 0,
+          stroke: 'var(--on-primary)', 'stroke-width': '2.5'
+        });
+        pg.appendChild(pPath);
+        pg.appendChild(pMark);
+        carrRot.appendChild(pg);
+      }
+
+      // Sun gear
+      sunRot.setAttribute('transform', `translate(${cx}, ${cy})`);
+      var sunPath = svgEl('path', {
+        d: createGearPath(0, 0, simState.planetary.zs, rSun + 4.5, rSun - 4.5, 8, false),
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '2.5', 'fill-rule': 'evenodd'
+      });
+      var sunMark = svgEl('line', {
+        x1: 0, y1: 0, x2: rSun - 3, y2: 0,
+        stroke: 'var(--outline)', 'stroke-width': '3'
+      });
+      sunRot.appendChild(sunPath);
+      sunRot.appendChild(sunMark);
+    }
+
+    function setPlanetaryMode(mode) {
+      simState.planetary.mode = mode;
+      var btns = ['ring', 'carrier', 'sun'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(`btn-plan-${btns[i]}`);
+        if (b) {
+          if (btns[i] === mode) b.classList.add('btn--active');
+          else b.classList.remove('btn--active');
+        }
+      }
+
+      var ratioEl = document.getElementById('planet-ratio-out');
+      var formEl = document.getElementById('planet-formula-out');
+      var dirEl = document.getElementById('planet-dir-out');
+      var appEl = document.getElementById('planet-app-out');
+      var tagEl = document.getElementById('planet-mode-tag');
+
+      if (mode === 'ring') {
+        if (ratioEl) ratioEl.textContent = `3.50 : 1`;
+        if (formEl) formEl.textContent = `1 + (40 / 16)`;
+        if (dirEl) dirEl.textContent = `Searah`;
+        if (appEl) appEl.textContent = `Bor & Impact Driver`;
+        if (tagEl) tagEl.textContent = `Reduksi · Bor Nirkabel`;
+      } else if (mode === 'carrier') {
+        if (ratioEl) ratioEl.textContent = `-2.50 : 1`;
+        if (formEl) formEl.textContent = `-(40 / 16)`;
+        if (dirEl) dirEl.textContent = `Berlawanan`;
+        if (appEl) appEl.textContent = `Gigi Mundur (Reverse)`;
+        if (tagEl) tagEl.textContent = `Pembalik Arah · Reverse`;
+      } else {
+        if (ratioEl) ratioEl.textContent = `0.71 : 1`;
+        if (formEl) formEl.textContent = `40 / (16 + 40)`;
+        if (dirEl) dirEl.textContent = `Searah`;
+        if (appEl) appEl.textContent = `Overdrive Kecepatan`;
+        if (tagEl) tagEl.textContent = `Overdrive · Cepat`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 02: WORM DRIVE
+    // =========================================================================
+    function buildWormThreads() {
+      var wg = document.getElementById('worm-threads');
+      var rot = document.getElementById('worm-wheel-rot');
+      var hub = document.getElementById('worm-wheel-hub');
+      if (!wg || !rot || !hub) return;
+
+      wg.innerHTML = '';
+      var pitch = 16 + (simState.worm.leadAngle - 3) * 0.9;
+      for (var x = 80; x < 318; x += pitch) {
+        var slant = simState.worm.leadAngle * 0.65;
+        wg.appendChild(svgEl('line', {
+          x1: x, y1: 38, x2: x + slant, y2: 74,
+          stroke: 'var(--outline)', 'stroke-width': '3'
+        }));
+      }
+
+      rot.innerHTML = '';
+      hub.innerHTML = '';
+      var cx = 200, cy = 160;
+      rot.setAttribute('transform', `translate(${cx}, ${cy})`);
+      rot.appendChild(svgEl('path', {
+        d: createGearPath(0, 0, 24, 84, 72, 16, false),
+        fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': '2.5', 'fill-rule': 'evenodd'
+      }));
+      rot.appendChild(svgEl('line', {
+        x1: 0, y1: 0, x2: 65, y2: 0,
+        stroke: 'var(--on-primary)', 'stroke-width': '3'
+      }));
+      // Pulley hub
+      hub.appendChild(svgEl('circle', {
+        cx: cx, cy: cy, r: 22,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '3'
+      }));
+      // Pulley cord line from hub to right guide
+      hub.appendChild(svgEl('line', {
+        x1: cx + 22, y1: cy, x2: 350, y2: cy,
+        stroke: 'var(--outline)', 'stroke-width': '3'
+      }));
+      hub.appendChild(svgEl('circle', {
+        cx: 350, cy: cy, r: 7,
+        fill: 'var(--primary)', stroke: 'var(--outline)', 'stroke-width': '2'
+      }));
+    }
+
+    function updateWormLab() {
+      var slider = document.getElementById('worm-lead');
+      if (!slider) return;
+      var lead = parseInt(slider.value, 10);
+      simState.worm.leadAngle = lead;
+
+      var leadVal = document.getElementById('worm-lead-val');
+      if (leadVal) leadVal.textContent = `${lead}°`;
+
+      var frictionAngle = 8; // ~mu=0.14 lubricated steel-bronze
+      var isSelfLocking = lead <= frictionAngle;
+      var radL = lead * Math.PI / 180;
+      var radPhi = frictionAngle * Math.PI / 180;
+      var eff = (Math.tan(radL) / Math.tan(radL + radPhi)) * 100;
+      var ratioEst = Math.round(90 / Math.max(1.5, lead * 0.4));
+
+      var lockTag = document.getElementById('worm-lock-tag');
+      var lockOut = document.getElementById('worm-lock-out');
+      var lockSub = document.getElementById('worm-lock-sub');
+      var effOut = document.getElementById('worm-eff-out');
+      var ratioOut = document.getElementById('worm-ratio-out');
+      var svgStatus = document.getElementById('worm-svg-status');
+      var svgSub = document.getElementById('worm-svg-sub');
+
+      if (effOut) effOut.textContent = `${Math.round(eff)}%`;
+      if (ratioOut) ratioOut.textContent = `${ratioEst} : 1`;
+
+      if (isSelfLocking) {
+        if (lockTag) lockTag.textContent = `Self-Locking Aktif`;
+        if (lockOut) lockOut.textContent = `Terkunci`;
+        if (lockSub) lockSub.textContent = `Sudut ≤ batas gesek 8°`;
+        if (svgStatus) svgStatus.textContent = `TERKUNCI`;
+        if (svgSub) svgSub.textContent = `Beban Tertahan Aman`;
+      } else {
+        if (lockTag) lockTag.textContent = `Tidak Mengunci`;
+        if (lockOut) lockOut.textContent = `Bisa Back-Drive`;
+        if (lockSub) lockSub.textContent = `Sudut > 8° (beban jatuh)`;
+        if (svgStatus) svgStatus.textContent = `TIDAK MENGUNCI`;
+        if (svgSub) svgSub.textContent = simState.worm.driveMode === 'backdrive' ? `Beban Memutar Balik!` : `Efisiensi Lebih Tinggi`;
+      }
+
+      buildWormThreads();
+    }
+
+    function setWormDriveMode(mode) {
+      simState.worm.driveMode = mode;
+      var bMotor = document.getElementById('btn-worm-motor');
+      var bBack = document.getElementById('btn-worm-back');
+      if (bMotor && bBack) {
+        if (mode === 'motor') {
+          bMotor.classList.add('btn--active');
+          bBack.classList.remove('btn--active');
+        } else {
+          bBack.classList.add('btn--active');
+          bMotor.classList.remove('btn--active');
+        }
+      }
+      updateWormLab();
+    }
+
+    // =========================================================================
+    // LAB 03: BEVEL GEAR
+    // =========================================================================
+    function setBevelType(type) {
+      simState.bevel.type = type;
+      var bStr = document.getElementById('btn-bevel-straight');
+      var bSpi = document.getElementById('btn-bevel-spiral');
+      if (bStr && bSpi) {
+        if (type === 'straight') {
+          bStr.classList.add('btn--active');
+          bSpi.classList.remove('btn--active');
+        } else {
+          bSpi.classList.add('btn--active');
+          bStr.classList.remove('btn--active');
+        }
+      }
+
+      var tag = document.getElementById('bevel-type-tag');
+      var contOut = document.getElementById('bevel-contact-out');
+      var contSub = document.getElementById('bevel-contact-sub');
+      var capOut = document.getElementById('bevel-cap-out');
+      var appOut = document.getElementById('bevel-app-out');
+
+      if (type === 'straight') {
+        if (tag) tag.textContent = `Straight Bevel`;
+        if (contOut) contOut.textContent = `Serentak`;
+        if (contSub) contSub.textContent = `Beban kejut & berisik`;
+        if (capOut) capOut.textContent = `Menengah`;
+        if (appOut) appOut.textContent = `Gerinda sudut, mixer`;
+      } else {
+        if (tag) tag.textContent = `Spiral Bevel`;
+        if (contOut) contOut.textContent = `Progresif`;
+        if (contSub) contSub.textContent = `Menggulir halus & senyap`;
+        if (capOut) capOut.textContent = `Tinggi`;
+        if (appOut) appOut.textContent = `Diferensial, helikopter`;
+      }
+    }
+
+    function drawBevelContact(phase) {
+      var cg = document.getElementById('bevel-contact-group');
+      if (!cg) return;
+      cg.innerHTML = '';
+
+      if (simState.bevel.type === 'straight') {
+        // Straight parallel teeth lines + shock flash
+        for (var i = 0; i < 4; i++) {
+          var yOff = 68 + i * 20;
+          cg.appendChild(svgEl('line', {
+            x1: 158, y1: yOff, x2: 212, y2: yOff + 6,
+            stroke: 'var(--on-primary)', 'stroke-width': '2.5'
+          }));
+        }
+        var flash = Math.sin(phase * 0.25) > 0.3;
+        cg.appendChild(svgEl('rect', {
+          x: 196, y: 122, width: 22, height: 34,
+          fill: flash ? 'var(--secondary)' : 'var(--primary-container)',
+          stroke: 'var(--outline)', 'stroke-width': '2'
+        }));
+        cg.appendChild(svgEl('text', {
+          x: 340, y: 112,
+          'font-family': 'Space Grotesk, sans-serif', 'font-weight': '700', 'font-size': '12',
+          fill: 'var(--on-surface)'
+        })).textContent = 'KONTAK GIGI SERENTAK (SHOCK)';
+      } else {
+        // Curved spiral teeth + rolling smooth contact dot
+        for (var j = 0; j < 4; j++) {
+          var yS = 68 + j * 20;
+          cg.appendChild(svgEl('path', {
+            d: `M 158 ${yS} Q 186 ${yS - 8} 212 ${yS + 10}`,
+            fill: 'none', stroke: 'var(--on-primary)', 'stroke-width': '2.5'
+          }));
+        }
+        var t = (phase * 0.05) % 1;
+        var cx = 195 + t * 24;
+        var cy = 128 + t * 24;
+        cg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: 9,
+          fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '2.5'
+        }));
+        cg.appendChild(svgEl('text', {
+          x: 340, y: 112,
+          'font-family': 'Space Grotesk, sans-serif', 'font-weight': '700', 'font-size': '12',
+          fill: 'var(--on-surface)'
+        })).textContent = 'KONTAK MENGGULIR PROGRESIF';
+      }
+    }
+
+    // =========================================================================
+    // LAB 04: DIFFERENTIAL
+    // =========================================================================
+    function buildDiffParts() {
+      var wlg = document.getElementById('diff-wl-rot');
+      var wrg = document.getElementById('diff-wr-rot');
+      var spg = document.getElementById('diff-sp-rot');
+      if (!wlg || !wrg || !spg) return;
+
+      wlg.innerHTML = '';
+      wlg.setAttribute('transform', 'translate(65, 150)');
+      wlg.appendChild(svgEl('rect', { x: -24, y: -48, width: 48, height: 96, fill: 'var(--primary)', stroke: 'var(--outline)', 'stroke-width': '3' }));
+      wlg.appendChild(svgEl('rect', { x: -24, y: -6, width: 48, height: 12, fill: 'var(--primary-container)' }));
+
+      wrg.innerHTML = '';
+      wrg.setAttribute('transform', 'translate(455, 150)');
+      wrg.appendChild(svgEl('rect', { x: -24, y: -48, width: 48, height: 96, fill: 'var(--primary)', stroke: 'var(--outline)', 'stroke-width': '3' }));
+      wrg.appendChild(svgEl('rect', { x: -24, y: -6, width: 48, height: 12, fill: 'var(--primary-container)' }));
+
+      spg.innerHTML = '';
+      spg.setAttribute('transform', 'translate(260, 150)');
+      spg.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 22, fill: 'var(--secondary)', stroke: 'var(--outline)', 'stroke-width': '2.5' }));
+      spg.appendChild(svgEl('line', { x1: -18, y1: 0, x2: 18, y2: 0, stroke: 'var(--on-primary)', 'stroke-width': '3' }));
+    }
+
+    function setDiffScenario(sc) {
+      simState.diff.scenario = sc;
+      var list = ['straight', 'turn', 'ice'];
+      for (var i = 0; i < list.length; i++) {
+        var b = document.getElementById(`btn-diff-${list[i]}`);
+        if (b) {
+          if (list[i] === sc) b.classList.add('btn--active');
+          else b.classList.remove('btn--active');
+        }
+      }
+      updateDiffReadout();
+    }
+
+    function setDiffType(tp) {
+      simState.diff.type = tp;
+      var bOpen = document.getElementById('btn-diff-open');
+      var bLsd = document.getElementById('btn-diff-lsd');
+      if (bOpen && bLsd) {
+        if (tp === 'open') {
+          bOpen.classList.add('btn--active');
+          bLsd.classList.remove('btn--active');
+        } else {
+          bLsd.classList.add('btn--active');
+          bOpen.classList.remove('btn--active');
+        }
+      }
+      updateDiffReadout();
+    }
+
+    function getDiffKinematics() {
+      var sc = simState.diff.scenario;
+      var tp = simState.diff.type;
+      if (sc === 'straight') {
+        return { rpmL: 100, rpmR: 100, tL: 150, tR: 150, status: 'Melaju Penuh', sub: 'Total dorong: 300 Nm', tag: 'Lurus · Seimbang', iceL: false };
+      }
+      if (sc === 'turn') {
+        return { rpmL: 125, rpmR: 75, tL: 150, tR: 150, status: 'Belok Halus', sub: 'Roda luar lebih cepat', tag: 'Belok · Spider Berputar', iceL: false };
+      }
+      // Ice scenario: left wheel on ice (max 15 Nm traction), right on dry asphalt (can take 300 Nm)
+      if (tp === 'open') {
+        return { rpmL: 200, rpmR: 0, tL: 15, tR: 15, status: 'Mogok / Selip!', sub: 'Aspal terbatasi torsi es (15 Nm)', tag: 'Jebakan Open Diff!', iceL: true };
+      }
+      return { rpmL: 100, rpmR: 100, tL: 15, tR: 285, status: 'Lolos Melaju!', sub: 'Kopling alihkan 285 Nm ke aspal', tag: 'LSD Terkunci · Lolos', iceL: true };
+    }
+
+    function updateDiffReadout() {
+      var k = getDiffKinematics();
+      var surfL = document.getElementById('diff-surface-left');
+      var surfLTxt = document.getElementById('diff-surface-l-txt');
+      var leftOut = document.getElementById('diff-left-out');
+      var rightOut = document.getElementById('diff-right-out');
+      var leftSub = document.getElementById('diff-left-sub');
+      var resOut = document.getElementById('diff-result-out');
+      var resSub = document.getElementById('diff-result-sub');
+      var tagEl = document.getElementById('diff-status-tag');
+      var svgL = document.getElementById('diff-svg-l-rpm');
+      var svgR = document.getElementById('diff-svg-r-rpm');
+
+      if (surfL) surfL.setAttribute('fill', k.iceL ? 'var(--tertiary)' : 'var(--surface-container-high)');
+      if (surfLTxt) {
+        surfLTxt.textContent = k.iceL ? 'ES LICIN' : 'ASPAL';
+        surfLTxt.setAttribute('fill', k.iceL ? 'var(--on-primary)' : 'var(--on-surface)');
+      }
+      if (leftOut) leftOut.textContent = `${k.rpmL} RPM · ${k.tL} Nm`;
+      if (rightOut) rightOut.textContent = `${k.rpmR} RPM · ${k.tR} Nm`;
+      if (leftSub) leftSub.textContent = k.iceL ? 'Traksi Es (Maks 15 Nm)' : 'Traksi Aspal';
+      if (resOut) resOut.textContent = k.status;
+      if (resSub) resSub.textContent = k.sub;
+      if (tagEl) tagEl.textContent = k.tag;
+      if (svgL) svgL.textContent = `${k.rpmL} RPM`;
+      if (svgR) svgR.textContent = `${k.rpmR} RPM`;
+    }
+
+    // =========================================================================
+    // LAB 05: RACK AND PINION
+    // =========================================================================
+    function buildRackPinion() {
+      var rg = document.getElementById('rack-bar-group');
+      var pinRot = document.getElementById('rack-pin-rot');
+      if (!rg || !pinRot) return;
+
+      rg.innerHTML = '';
+      var bar = svgEl('rect', {
+        x: 60, y: 140, width: 400, height: 26,
+        fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': '3'
+      });
+      rg.appendChild(bar);
+      // Rack teeth along top edge
+      for (var x = 80; x <= 430; x += 20) {
+        rg.appendChild(svgEl('rect', {
+          x: x, y: 128, width: 10, height: 12,
+          fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': '2'
+        }));
+      }
+
+      pinRot.innerHTML = '';
+      pinRot.setAttribute('transform', 'translate(260, 88)');
+      pinRot.appendChild(svgEl('path', {
+        d: createGearPath(0, 0, 14, 42, 30, 10, false),
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '2.5', 'fill-rule': 'evenodd'
+      }));
+      pinRot.appendChild(svgEl('line', {
+        x1: 0, y1: 0, x2: 0, y2: -32,
+        stroke: 'var(--outline)', 'stroke-width': '3'
+      }));
+    }
+
+    function setRackBacklash(deg) {
+      simState.rack.backlash = deg;
+      simState.rack.deadbandCenter = simState.rack.angle;
+      var bTight = document.getElementById('btn-rack-tight');
+      var bLoose = document.getElementById('btn-rack-loose');
+      if (bTight && bLoose) {
+        if (deg === 0) {
+          bTight.classList.add('btn--active');
+          bLoose.classList.remove('btn--active');
+        } else {
+          bLoose.classList.add('btn--active');
+          bTight.classList.remove('btn--active');
+        }
+      }
+      var tag = document.getElementById('rack-status-tag');
+      var lostOut = document.getElementById('rack-lost-out');
+      var lostSub = document.getElementById('rack-lost-sub');
+      if (tag) tag.textContent = deg === 0 ? `Preloaded · Presisi` : `Longgar · Ada Lost Motion`;
+      if (lostOut) lostOut.textContent = `${deg}°`;
+      if (lostSub) lostSub.textContent = deg === 0 ? `Pinion berpegas aktif` : `Celah saat balik arah`;
+      updateRackLab();
+    }
+
+    function updateRackLab() {
+      var slider = document.getElementById('rack-angle');
+      if (!slider) return;
+      var newAngle = parseInt(slider.value, 10);
+      var prevAngle = simState.rack.angle;
+      var halfBand = simState.rack.backlash / 2;
+
+      // Simulate true mechanical deadband when reversing direction
+      if (newAngle > simState.rack.effectivePos + halfBand) {
+        simState.rack.effectivePos = newAngle - halfBand;
+      } else if (newAngle < simState.rack.effectivePos - halfBand) {
+        simState.rack.effectivePos = newAngle + halfBand;
+      }
+      simState.rack.angle = newAngle;
+
+      var angleVal = document.getElementById('rack-angle-val');
+      if (angleVal) angleVal.textContent = `${newAngle}°`;
+
+      var shiftPx = (simState.rack.effectivePos / 180) * 58;
+      var shiftMm = (simState.rack.effectivePos / 180) * 45;
+      var steerDeg = (simState.rack.effectivePos / 180) * 28;
+
+      var pinRot = document.getElementById('rack-pin-rot');
+      var rackBar = document.getElementById('rack-bar-group');
+      var tieL = document.getElementById('rack-tie-left');
+      var tieR = document.getElementById('rack-tie-right');
+      var whL = document.getElementById('rack-wheel-l');
+      var whR = document.getElementById('rack-wheel-r');
+      var dial = document.getElementById('rack-dial-needle');
+
+      if (pinRot) pinRot.setAttribute('transform', `translate(260, 88) rotate(${newAngle})`);
+      if (rackBar) rackBar.setAttribute('transform', `translate(${shiftPx.toFixed(1)}, 0)`);
+      if (tieL) tieL.setAttribute('x1', (120 + shiftPx).toFixed(1));
+      if (tieR) tieR.setAttribute('x1', (400 + shiftPx).toFixed(1));
+      if (whL) whL.setAttribute('transform', `translate(75,235) rotate(${steerDeg.toFixed(1)})`);
+      if (whR) whR.setAttribute('transform', `translate(445,235) rotate(${steerDeg.toFixed(1)})`);
+      if (dial) dial.setAttribute('transform', `rotate(${(shiftMm * 3).toFixed(1)})`);
+
+      var posOut = document.getElementById('rack-pos-out');
+      var posSub = document.getElementById('rack-pos-sub');
+      var steerOut = document.getElementById('rack-steer-out');
+      if (posOut) posOut.textContent = `${shiftMm.toFixed(1)} mm`;
+      if (steerOut) steerOut.textContent = `${steerDeg.toFixed(1)}°`;
+      if (posSub) {
+        if (Math.abs(newAngle - prevAngle) > 0 && Math.abs(newAngle - simState.rack.effectivePos) < halfBand && halfBand > 0) {
+          posSub.textContent = `Diam di celah backlash!`;
+        } else if (shiftMm > 1) posSub.textContent = `Belok kanan`;
+        else if (shiftMm < -1) posSub.textContent = `Belok kiri`;
+        else posSub.textContent = `Posisi lurus tengah`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 06: TRANSMISSION CURVES
+    // =========================================================================
+    var gearRatios5 = [3.60, 2.15, 1.45, 1.05, 0.80];
+
+    function buildTransCurves() {
+      var cg = document.getElementById('trans-curves');
+      if (!cg) return;
+      cg.innerHTML = '';
+
+      var colors = ['var(--data-1)', 'var(--data-2)', 'var(--data-3)', 'var(--data-4)', 'var(--data-context)'];
+      for (var g = 0; g < gearRatios5.length; g++) {
+        var r = gearRatios5[g];
+        var pathD = '';
+        for (var spd = 5; spd <= 145; spd += 5) {
+          // Simulate wheel torque proportional to ratio & engine torque curve
+          var rpm = spd * 40.5 * r;
+          if (rpm > 6500) continue;
+          var engTorque = rpm < 1200 ? 130 : (rpm < 4500 ? 200 : 200 - (rpm - 4500) * 0.025);
+          var wheelTorque = engTorque * r;
+          var x = 55 + (spd / 145) * 435;
+          var y = 220 - Math.min(190, (wheelTorque / 800) * 190);
+          pathD += (pathD === '' ? `M ${x.toFixed(1)} ${y.toFixed(1)}` : ` L ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        var isSelected = (g + 1) === simState.trans.gear;
+        cg.appendChild(svgEl('path', {
+          d: pathD,
+          fill: 'none',
+          stroke: isSelected ? 'var(--secondary)' : colors[g],
+          'stroke-width': isSelected ? '4.5' : '2',
+          opacity: isSelected ? '1' : '0.45'
+        }));
+      }
+    }
+
+    function setTransGear(g) {
+      simState.trans.gear = g;
+      for (var i = 1; i <= 5; i++) {
+        var btn = document.getElementById(`btn-gear-${i}`);
+        if (btn) {
+          if (i === g) btn.classList.add('btn--active');
+          else btn.classList.remove('btn--active');
+        }
+      }
+      updateTransLab();
+    }
+
+    function updateTransLab() {
+      var spSlider = document.getElementById('trans-speed');
+      if (!spSlider) return;
+      var spd = parseInt(spSlider.value, 10);
+      simState.trans.speed = spd;
+      var spVal = document.getElementById('trans-speed-val');
+      if (spVal) spVal.textContent = `${spd} km/jam`;
+
+      var g = simState.trans.gear;
+      var r = gearRatios5[g - 1];
+      var rpm = Math.round(spd * 40.5 * r);
+      var engTorque = rpm < 1200 ? 130 : (rpm < 4500 ? 200 : Math.max(80, 200 - (rpm - 4500) * 0.025));
+      var wheelTorque = Math.round(engTorque * r);
+
+      buildTransCurves();
+
+      // Update cursor point
+      var curG = document.getElementById('trans-cursor');
+      if (curG) {
+        curG.innerHTML = '';
+        var x = 55 + (spd / 145) * 435;
+        var y = 220 - Math.min(190, (wheelTorque / 800) * 190);
+        curG.appendChild(svgEl('line', { x1: x, y1: 25, x2: x, y2: 220, stroke: 'var(--outline)', 'stroke-width': '1.5', 'stroke-dasharray': '4 4' }));
+        curG.appendChild(svgEl('rect', { x: x - 6, y: y - 6, width: 12, height: 12, fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '2.5' }));
+      }
+
+      var rpmOut = document.getElementById('trans-rpm-out');
+      var bandOut = document.getElementById('trans-band-out');
+      var ratioOut = document.getElementById('trans-ratio-out');
+      var torqOut = document.getElementById('trans-torque-out');
+      var tagEl = document.getElementById('trans-gear-tag');
+
+      if (rpmOut) rpmOut.textContent = `${rpm.toLocaleString('id-ID')} RPM`;
+      if (ratioOut) ratioOut.textContent = `${r.toFixed(2)} : 1`;
+      if (torqOut) torqOut.textContent = `${wheelTorque} Nm`;
+      if (tagEl) tagEl.textContent = g <= 2 ? `Gigi ${g} · Torsi Besar` : (g === 5 ? `Gigi 5 · Jelajah Tol` : `Gigi ${g} · Seimbang`);
+      if (bandOut) {
+        if (rpm > 6200) bandOut.textContent = `Redline! Naikkan gigi`;
+        else if (rpm < 1300) bandOut.textContent = `Terlalu rendah! Turunkan gigi`;
+        else bandOut.textContent = `Pita torsi optimal`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 07: HARMONIC DRIVE
+    // =========================================================================
+    function renderHarmonic(angleDeg) {
+      var cg = document.getElementById('harm-circular-group');
+      var fg = document.getElementById('harm-flex-group');
+      var wg = document.getElementById('harm-wave-group');
+      if (!cg || !fg || !wg) return;
+
+      var cx = 215, cy = 155;
+      var rad = angleDeg * Math.PI / 180;
+      var outDeg = -angleDeg / 30;
+      var outRad = outDeg * Math.PI / 180;
+
+      // Static Circular Spline (drawn once if empty)
+      if (cg.childNodes.length === 0) {
+        cg.appendChild(svgEl('circle', {
+          cx: cx, cy: cy, r: 108,
+          fill: 'var(--tertiary)', stroke: 'var(--outline)', 'stroke-width': '3'
+        }));
+        cg.appendChild(svgEl('path', {
+          d: createGearPath(cx, cy, 42, 95, 86, 0, true),
+          fill: 'var(--background)', stroke: 'var(--outline)', 'stroke-width': '1.8'
+        }));
+      }
+
+      // Deformed Elliptical Flexspline
+      fg.innerHTML = '';
+      var flexPts = [];
+      var numTeeth = 40;
+      var steps = numTeeth * 4;
+      for (var i = 0; i < steps; i++) {
+        var theta = (i / steps) * Math.PI * 2;
+        // Elliptical modulation rotating at wave generator angle `rad`
+        var bulge = 6.5 * Math.cos(2 * (theta - rad));
+        var toothWave = 3.2 * Math.cos(numTeeth * (theta - outRad));
+        var r = 80 + bulge + toothWave;
+        flexPts.push([cx + r * Math.cos(theta), cy + r * Math.sin(theta)]);
+      }
+      var fd = `M ${flexPts[0][0].toFixed(1)} ${flexPts[0][1].toFixed(1)}`;
+      for (var k = 1; k < flexPts.length; k++) {
+        fd += ` L ${flexPts[k][0].toFixed(1)} ${flexPts[k][1].toFixed(1)}`;
+      }
+      fd += ` Z`;
+      fg.appendChild(svgEl('path', {
+        d: fd,
+        fill: 'var(--secondary)', stroke: 'var(--outline)', 'stroke-width': '2'
+      }));
+      // Reference marker dot on Flexspline to show slow reverse rotation (-1:30)
+      fg.appendChild(svgEl('circle', {
+        cx: cx + 68 * Math.cos(outRad),
+        cy: cy + 68 * Math.sin(outRad),
+        r: 6,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '2'
+      }));
+
+      // Inner Wave Generator (Elliptical cam)
+      wg.innerHTML = '';
+      var camG = svgEl('g', { transform: `translate(${cx}, ${cy}) rotate(${angleDeg})` });
+      camG.appendChild(svgEl('ellipse', {
+        cx: 0, cy: 0, rx: 72, ry: 59,
+        fill: 'var(--primary-container)', stroke: 'var(--outline)', 'stroke-width': '3'
+      }));
+      camG.appendChild(svgEl('circle', {
+        cx: 0, cy: 0, r: 16,
+        fill: 'var(--primary)', stroke: 'var(--outline)', 'stroke-width': '2'
+      }));
+      camG.appendChild(svgEl('line', {
+        x1: 0, y1: 0, x2: 64, y2: 0,
+        stroke: 'var(--outline)', 'stroke-width': '3'
+      }));
+      wg.appendChild(camG);
+
+      var valEl = document.getElementById('harm-angle-val');
+      var outEl = document.getElementById('harm-out-deg');
+      if (valEl) valEl.textContent = `${Math.round(angleDeg)}°`;
+      if (outEl) outEl.textContent = `${outDeg.toFixed(1)}°`;
+    }
+
+    function onHarmSliderInput(val) {
+      simState.harmonic.playing = false;
+      var btn = document.getElementById('btn-harm-play');
+      if (btn) btn.textContent = `Putar Otomatis`;
+      simState.harmonic.angle = parseFloat(val);
+      renderHarmonic(simState.harmonic.angle);
+    }
+
+    function toggleHarmPlay() {
+      simState.harmonic.playing = !simState.harmonic.playing;
+      var btn = document.getElementById('btn-harm-play');
+      if (btn) btn.textContent = simState.harmonic.playing ? `Jeda Putaran` : `Putar Otomatis`;
+    }
+
+    // =========================================================================
+    // MODUL 08: TABLE FILTER & QUIZ
+    // =========================================================================
+    function filterGearTable(cat) {
+      var btns = ['all', 'q1', 'q2', 'q3'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(`filter-${btns[i]}`);
+        if (b) {
+          if (btns[i] === cat) b.classList.add('btn--active');
+          else b.classList.remove('btn--active');
+        }
+      }
+      var rows = document.querySelectorAll('#gear-matrix-body tr');
+      for (var r = 0; r < rows.length; r++) {
+        var rCat = rows[r].getAttribute('data-cat');
+        if (cat === 'all' || rCat === cat) {
+          rows[r].style.display = '';
+          if (cat !== 'all') rows[r].classList.add('is-highlighted');
+          else rows[r].classList.remove('is-highlighted');
+        } else {
+          rows[r].style.display = 'none';
+        }
+      }
+    }
+
+    var quizSolved = {};
+    var quizExplanations = {
+      1: {
+        ok: `Tepat! Pada planetary gear, beban torsi terbagi serentak ke 3 atau 4 gigi planet, bukan menumpu pada satu kontak gigi seperti spur gear. Inilah kunci kepadatan torsi tinggi dalam bodi bor yang muat di genggaman tangan.`,
+        bad: `Belum tepat. Pertimbangkan bagaimana torsi terdistribusi: spur gear menumpu seluruh torsi di satu titik kontak gigi, sedangkan planetary gear membagi beban tersebut ke beberapa roda gigi planet sekaligus.`
+      },
+      2: {
+        ok: `Benar! Worm drive dengan lead angle rendah mengunci dirinya sendiri lewat gesekan luncur ulir sehingga pintu tidak dapat memutar motor secara terbalik, meski konsekuensinya efisiensi turun hingga ~50%.`,
+        bad: `Kurang tepat. Fitur anti-back-drive saat listrik padam adalah keunggulan khas worm drive bersudut ulir kecil yang bekerja dengan gesekan luncur (sliding friction).`
+      },
+      3: {
+        ok: `Sempurna! Ini jebakan klasik open differential: ia menyalurkan torsi identik ke kedua roda. Roda di es hanya menahan 20 Nm sebelum selip, sehingga roda di aspal ikut terbatasi menerima maksimal 20 Nm saja.`,
+        bad: `Hati-hati—ingat hukum open differential! Ia membagi torsi sama besar (bukan kecepatan sama) ke kedua sisi. Karena roda di es maksimal hanya bisa menahan 20 Nm, roda di aspal ikut terbatasi pada 20 Nm.`
+      },
+      4: {
+        ok: `Tepat sekali! Harmonic drive mencapai presisi dan nol backlash dengan mendeformasi flexspline secara elastis terus-menerus, sehingga umur lelah (fatigue life) flexspline adalah batas ketahanan utamanya.`,
+        bad: `Belum tepat. Harmonic drive tidak memakai spur gear maupun roller bearing konvensional sebagai elemen utama pengurang celah, melainkan lenturan elastis dari cangkir baja tipis flexspline.`
+      }
+    };
+
+    function answerQuiz(qNum, btnEl, isCorrect) {
+      if (!btnEl) return;
+      var parent = btnEl.parentElement;
+      if (parent) {
+        var siblings = parent.querySelectorAll('.quiz-opt');
+        for (var i = 0; i < siblings.length; i++) {
+          siblings[i].classList.remove('is-correct', 'is-wrong');
+        }
+      }
+
+      var fb = document.getElementById(`quiz-fb-${qNum}`);
+      if (isCorrect) {
+        btnEl.classList.add('is-correct');
+        quizSolved[qNum] = true;
+        if (fb) {
+          fb.textContent = quizExplanations[qNum].ok;
+          fb.classList.remove('is-error');
+          fb.classList.add('is-visible');
+        }
+      } else {
+        btnEl.classList.add('is-wrong');
+        if (!quizSolved[qNum]) quizSolved[qNum] = false;
+        if (fb) {
+          fb.textContent = quizExplanations[qNum].bad;
+          fb.classList.add('is-error', 'is-visible');
+        }
+      }
+
+      var score = 0;
+      for (var k = 1; k <= 4; k++) {
+        if (quizSolved[k] === true) score++;
+      }
+      var scoreTag = document.getElementById('quiz-score-tag');
+      if (scoreTag) scoreTag.textContent = `Skor: ${score} / 4`;
+    }
+
+    // =========================================================================
+    // Single Master Animation Loop
+    // =========================================================================
+    var animFrameId = null;
+    var lastTime = 0;
+
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      var dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      var speedScale = prefersReduced ? 0 : 1;
+
+      // 1. Basic Spur Gears
+      var b1 = document.getElementById('basic-rot-1');
+      var b2 = document.getElementById('basic-rot-2');
+      var g1 = document.getElementById('basic-gear1-group');
+      var g2 = document.getElementById('basic-gear2-group');
+      if (b1 && b2 && g1 && g2) {
+        var degPerSec = (simState.basic.rpm / 60) * 360 * 0.25 * speedScale;
+        simState.basic.angle1 = (simState.basic.angle1 + degPerSec * dt) % 3600;
+        var ratioB = simState.basic.z1 / simState.basic.z2;
+        var a2 = -simState.basic.angle1 * ratioB + (180 / simState.basic.z2);
+        b1.setAttribute('transform', `translate(${g1.dataset.cx}, ${g1.dataset.cy}) rotate(${simState.basic.angle1.toFixed(2)})`);
+        b2.setAttribute('transform', `translate(${g2.dataset.cx}, ${g2.dataset.cy}) rotate(${a2.toFixed(2)})`);
+      }
+
+      // 2. Planetary Gears (Exact Willis kinematics)
+      var pSun = document.getElementById('planet-sun-rot');
+      var pCarr = document.getElementById('planet-carr-rot');
+      var pRing = document.getElementById('planet-ring-rot');
+      if (pSun && pCarr && pRing) {
+        simState.planetary.inputAngle = (simState.planetary.inputAngle + 55 * dt * speedScale) % 36000;
+        var inA = simState.planetary.inputAngle;
+        var zs = simState.planetary.zs;
+        var zp = simState.planetary.zp;
+        var zr = simState.planetary.zr;
+        var aSun = 0, aCarr = 0, aRing = 0, aPlanRel = 0;
+
+        if (simState.planetary.mode === 'ring') {
+          aSun = inA;
+          aRing = 0;
+          aCarr = (zs / (zs + zr)) * aSun;
+          aPlanRel = -(aSun - aCarr) * (zs / zp);
+        } else if (simState.planetary.mode === 'carrier') {
+          aSun = inA;
+          aCarr = 0;
+          aRing = -(zs / zr) * aSun;
+          aPlanRel = -aSun * (zs / zp);
+        } else {
+          aSun = 0;
+          aCarr = inA;
+          aRing = ((zs + zr) / zr) * aCarr;
+          aPlanRel = (aCarr) * (zs / zp);
+        }
+
+        pSun.setAttribute('transform', `translate(225, 152) rotate(${aSun.toFixed(2)})`);
+        pCarr.setAttribute('transform', `translate(225, 152) rotate(${aCarr.toFixed(2)})`);
+        pRing.setAttribute('transform', `translate(225, 152) rotate(${aRing.toFixed(2)})`);
+        var rCarr = (zs + zp) * 2.6;
+        for (var j = 0; j < 3; j++) {
+          var pg = document.getElementById(`planet-p-${j}`);
+          if (pg) {
+            var ang = (j * 120 - 90) * Math.PI / 180;
+            pg.setAttribute('transform', `translate(${(rCarr * Math.cos(ang)).toFixed(1)}, ${(rCarr * Math.sin(ang)).toFixed(1)}) rotate(${aPlanRel.toFixed(2)})`);
+          }
+        }
+      }
+
+      // 3. Worm Drive
+      var wWheel = document.getElementById('worm-wheel-rot');
+      var wRope = document.getElementById('worm-rope');
+      var wWeight = document.getElementById('worm-weight-group');
+      if (wWheel && wRope && wWeight) {
+        var locked = simState.worm.leadAngle <= 8;
+        if (simState.worm.driveMode === 'motor') {
+          simState.worm.phase = (simState.worm.phase + 25 * dt * speedScale) % 360;
+          simState.worm.dropOffset = 0;
+        } else if (!locked) {
+          // Back-drive: load drops and spins wheel backward
+          simState.worm.phase = (simState.worm.phase - 70 * dt * speedScale) % 360;
+          simState.worm.dropOffset = Math.min(28, simState.worm.dropOffset + 12 * dt * speedScale);
+        } else {
+          simState.worm.dropOffset = 0;
+        }
+        wWheel.setAttribute('transform', `translate(200, 160) rotate(${simState.worm.phase.toFixed(2)})`);
+        wRope.setAttribute('y2', (230 + simState.worm.dropOffset).toFixed(1));
+        wWeight.setAttribute('transform', `translate(0, ${simState.worm.dropOffset.toFixed(1)})`);
+      }
+
+      // 4. Bevel Gear Contact Animation
+      simState.bevel.phase += 60 * dt * speedScale;
+      drawBevelContact(simState.bevel.phase);
+
+      // 5. Differential Animation
+      var k = getDiffKinematics();
+      simState.diff.phaseL = (simState.diff.phaseL + k.rpmL * 0.9 * dt * speedScale) % 360;
+      simState.diff.phaseR = (simState.diff.phaseR + k.rpmR * 0.9 * dt * speedScale) % 360;
+      var diffSpeed = Math.abs(k.rpmL - k.rpmR);
+      simState.diff.spiderPhase = (simState.diff.spiderPhase + diffSpeed * 1.4 * dt * speedScale) % 360;
+      var dwl = document.getElementById('diff-wl-rot');
+      var dwr = document.getElementById('diff-wr-rot');
+      var dsp = document.getElementById('diff-sp-rot');
+      if (dwl) dwl.setAttribute('transform', `translate(65, 150) rotate(${simState.diff.phaseL.toFixed(1)})`);
+      if (dwr) dwr.setAttribute('transform', `translate(455, 150) rotate(${simState.diff.phaseR.toFixed(1)})`);
+      if (dsp) dsp.setAttribute('transform', `translate(260, 150) rotate(${simState.diff.spiderPhase.toFixed(1)})`);
+
+      // 6. Harmonic Drive Animation
+      if (simState.harmonic.playing && !prefersReduced) {
+        simState.harmonic.angle = (simState.harmonic.angle + 75 * dt) % 720;
+        var hSlider = document.getElementById('harm-angle');
+        if (hSlider) hSlider.value = Math.round(simState.harmonic.angle);
+        renderHarmonic(simState.harmonic.angle);
+      }
+
+      if (!prefersReduced) {
+        animFrameId = requestAnimationFrame(tick);
+      }
+    }
+
+    // Initialize everything on DOM ready
+    (function initAll() {
+      updateBasicLab();
+      buildPlanetaryGears();
+      setPlanetaryMode('ring');
+      updateWormLab();
+      setBevelType('straight');
+      drawBevelContact(0);
+      buildDiffParts();
+      updateDiffReadout();
+      buildRackPinion();
+      updateRackLab();
+      updateTransLab();
+      renderHarmonic(0);
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (!prefersReduced) {
+        animFrameId = requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

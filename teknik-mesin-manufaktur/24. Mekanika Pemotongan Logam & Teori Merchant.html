@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Mekanika Pemotongan Logam &amp; Teori Merchant — Kuliah Interaktif Teknik Mesin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared tokens */
+      --positive: #00703c;
+      --warning: #b54708;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Top Index Rule Header */
+    .course-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-lg);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.45;
+    }
+
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Quick Jump Bar inside main flow (especially helpful on mobile where aside hides) */
+    .step-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+    }
+    .jump-link:hover {
+      text-decoration-thickness: 3px;
+    }
+    .jump-link:focus-visible,
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Section Headings & Step Badges */
+    .lecture-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+    .section-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      margin-top: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--rounded);
+    }
+    .step-badge--done {
+      background: var(--positive);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Inset Blue Rule (Defining Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+    }
+    .inset-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+    }
+
+    /* Formula Display Panel */
+    .formula-block {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons (Defining Treatment 3) */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--active-toggle {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Yellow Focus (Defining Treatment 4) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      border: 2px solid var(--on-surface);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .viz-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .viz-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Controls & Inputs */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group--error {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .field-error-msg {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--error);
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"],
+    select {
+      font-family: inherit;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .key-figure--orange {
+      border-left: 5px solid var(--data-2);
+    }
+    .key-figure--teal {
+      border-left: 5px solid var(--data-3);
+    }
+    .key-figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .key-figure-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .key-figure-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables (Handbook style: no vertical lines, grey hairline under row) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9375rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table .num-col {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Summary Lists */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-key {
+      font-weight: 700;
+    }
+    .summary-val {
+      text-align: right;
+    }
+
+    /* Step Checkbox Bar inside each lecture section */
+    .complete-step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Quiz Component */
+    .quiz-card {
+      border: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--background);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      text-align: left;
+      justify-content: flex-start;
+      font-weight: 400;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 0;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.4;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn--selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 700;
+    }
+    .quiz-option-btn--correct {
+      background: var(--primary-container);
+      outline: 3px solid var(--positive);
+      outline-offset: -3px;
+      font-weight: 700;
+    }
+    .quiz-option-btn--wrong {
+      background: var(--surface-container-low);
+      outline: 3px solid var(--error);
+      outline-offset: -3px;
+    }
+    .quiz-letter {
+      font-weight: 800;
+      min-width: 1.5rem;
+    }
+
+    /* Sidebar (One-Third Column) */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: var(--space-lg);
+    }
+    .sidebar-panel {
+      border-top: var(--top-index-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .progress-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .progress-item a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    /* Collapsible Details (Progressive Disclosure for Derivations) */
+    details.derivation-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      max-width: 68ch;
+    }
+    details.derivation-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: var(--space-xs) 0;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.derivation-box summary:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+    .derivation-body {
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .course-footer {
+      max-width: 1200px;
+      margin: var(--space-2xl) auto 0;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      border-top: 2px solid var(--on-surface);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Container Query for Lab Grid */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    @container (max-width: 720px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+      aside {
+        display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .course-header {
+        padding: var(--space-md);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .slider-number-row {
+        grid-template-columns: minmax(0, 1fr) 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="course-header">
+    <div class="index-header">
+      <span>Panduan Kuliah Langkah Demi Langkah &mdash; Teknik Pemesinan</span>
+      <span class="status-tag" id="header-progress-tag">0 / 5 Modul Selesai</span>
+    </div>
+
+    <h1>Mekanika Pemotongan Logam &amp; Teori Merchant</h1>
+    <p class="lede">
+      Selamat datang di kelas interaktif Teknik Produksi. Hari ini kita tidak sekadar menghafal rumus—kita akan menurunkan bersama bagaimana gaya, kecepatan potong, energi spesifik, dan sudut geser bekerja saat pahat memotong logam, lengkap dengan analogi nyata dan simulasi langsung.
+    </p>
+
+    <div class="course-meta-row">
+      <span><strong>Sumber Materi:</strong> Production Technology 05 | Tool Life | Mechanical Engineering | GATE 2024 Series</span>
+    </div>
+
+    <nav class="step-jump-nav" aria-label="Navigasi Modul Kuliah">
+      <a class="jump-link" href="#modul-1">1. Merchant Circle</a>
+      <a class="jump-link" href="#modul-2">2. Deformasi Geser &amp; Analogi Penjahit</a>
+      <a class="jump-link" href="#modul-3">3. Segitiga Kecepatan</a>
+      <a class="jump-link" href="#modul-4">4. MRR &amp; Specific Power</a>
+      <a class="jump-link" href="#modul-5">5. Teori Merchant vs Lee-Shaffer</a>
+      <a class="jump-link" href="#modul-6">6. Kuis Pemahaman GATE</a>
+    </nav>
+  </header>
+
+  <div class="page-grid">
+    <main class="main-column">
+
+      <!-- MODUL 1: MERCHANT CIRCLE -->
+      <section class="lecture-section" id="modul-1" aria-labelledby="h-modul-1">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-1">1</span>
+          <h2 id="h-modul-1">Merchant Circle: Peta 6 Gaya &amp; Trik Kilat Soal GATE</h2>
+        </div>
+
+        <p>
+          Sebelum melangkah ke kecepatan dan teori optimasi, mari kita kuasai senjata utama dalam mekanika pemotongan ortogonal: <strong>Merchant Circle</strong>. Di dalam lingkaran berdiameter gaya resultan $R$ ini, tersimpan tepat <strong>6 buah gaya</strong> yang saling berpasangan membentuk tiga segitiga siku-siku.
+        </p>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-key">Pasangan 1 (Arah Gerak Pahat)</span>
+            <span class="summary-val">Gaya Potong $F_c$ &amp; Gaya Dorong/Thrust $F_t$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Pasangan 2 (Bidang Muka Garuk / Rake Face)</span>
+            <span class="summary-val">Gaya Gesek $F$ &amp; Gaya Normal $N$ ($\tan\beta = \mu = F/N$)</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Pasangan 3 (Bidang Geser / Shear Plane)</span>
+            <span class="summary-val">Gaya Geser $F_s$ &amp; Gaya Normal Geser $F_n$</span>
+          </div>
+        </div>
+
+        <div class="inset">
+          <span class="inset-label">Pesan Dosen &mdash; Strategi Menghadapi Soal GATE</span>
+          <p>
+            Jika Anda bertemu soal ujian yang terasa buntu dan Anda lupa rumusnya, <strong>langsung gambar Merchant Circle</strong>! Karena semua segitiga berada di dalam setengah lingkaran dengan diameter $R$, setiap pasangan gaya pasti membentuk sudut siku-siku ($90^\circ$). Dari geometri sederhana itu, jawaban akan muncul dengan sendirinya.
+          </p>
+        </div>
+
+        <p>
+          Mari kita buktikan langsung pada soal GATE (2017&ndash;2019) yang sering membuat mahasiswa bingung menghafal jawabannya: <em>&ldquo;Jika sudut gesek ($\beta$) atau koefisien gesek ($\mu$) berkurang, apa yang terjadi pada ketebalan geram ($t_2$)?&rdquo;</em> Mainkan simulasi di bawah ini dan klik tombol skenario GATE untuk melihatnya secara langsung.
+        </p>
+
+        <div class="lab-wrapper">
+          <div class="lab-panel" aria-label="Simulasi Interaktif Merchant Circle">
+            <div class="lab-header">
+              <h3 class="lab-title">Laboratorium 1: Simulasi Merchant Circle (6 Gaya)</h3>
+              <span class="status-tag" id="mc-mode-tag">Mode: Interaktif</span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="viz-frame" id="mc-viz-frame" style="min-height: 360px;">
+                <svg id="mc-svg" viewBox="0 0 480 380" role="img" aria-label="Diagram interaktif Merchant Circle dengan enam gaya potong">
+                  <!-- Rendered dynamically by JS -->
+                </svg>
+              </div>
+
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label class="field-label" for="mc-alpha-num">Sudut Garuk / Rake Angle ($\alpha$)</label>
+                  <span class="field-hint">Rentang -10&deg; hingga 30&deg; (kemiringan muka pahat)</span>
+                  <div class="slider-number-row">
+                    <input type="range" id="mc-alpha-slider" min="-10" max="30" step="1" value="10" oninput="onMcAlphaSlider(this.value)">
+                    <input type="number" id="mc-alpha-num" min="-10" max="30" step="1" value="10" oninput="onMcAlphaNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="mc-beta-num">Sudut Gesek / Friction Angle ($\beta$)</label>
+                  <span class="field-hint">Rentang 10&deg; hingga 45&deg; ($\mu = \tan\beta$)</span>
+                  <div class="slider-number-row">
+                    <input type="range" id="mc-beta-slider" min="10" max="45" step="1" value="32" oninput="onMcBetaSlider(this.value)">
+                    <input type="number" id="mc-beta-num" min="10" max="45" step="1" value="32" oninput="onMcBetaNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="mc-phi-num">Sudut Geser / Shear Angle ($\phi$)</label>
+                  <span class="field-hint">Otomatis via Merchant atau geser manual</span>
+                  <div class="slider-number-row">
+                    <input type="range" id="mc-phi-slider" min="12" max="50" step="0.5" value="34" oninput="onMcPhiSlider(this.value)">
+                    <input type="number" id="mc-phi-num" min="12" max="50" step="0.5" value="34" oninput="onMcPhiNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="mc-r-num">Gaya Resultan $R$ (Diameter Lingkaran, N)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="mc-r-slider" min="400" max="1500" step="50" value="1000" oninput="onMcRSlider(this.value)">
+                    <input type="number" id="mc-r-num" min="400" max="1500" step="50" value="1000" oninput="onMcRNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="button-row">
+                  <button type="button" class="button" onclick="applyGateFrictionScenario()">Uji Soal GATE: Turunkan $\beta$</button>
+                  <button type="button" class="button button--secondary" onclick="syncMcPhiMerchant()">Setel $\phi$ Merchant</button>
+                </div>
+
+                <div class="button-row" aria-label="Sorot pasangan gaya pada diagram">
+                  <button type="button" class="button button--secondary" id="hl-btn-all" onclick="setMcHighlight('all')">Semua Gaya</button>
+                  <button type="button" class="button button--secondary" id="hl-btn-friction" onclick="setMcHighlight('friction')">Fokus $F$ &amp; $N$</button>
+                  <button type="button" class="button button--secondary" id="hl-btn-shear" onclick="setMcHighlight('shear')">Fokus $F_s$ &amp; $F_n$</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="figures-grid" id="mc-readout-grid">
+              <div class="key-figure">
+                <span class="key-figure-label">Gaya Potong ($F_c$)</span>
+                <span class="key-figure-value" id="mc-val-fc">927 N</span>
+                <span class="key-figure-desc">$R \cos(\beta - \alpha)$</span>
+              </div>
+              <div class="key-figure">
+                <span class="key-figure-label">Gaya Thrust ($F_t$)</span>
+                <span class="key-figure-value" id="mc-val-ft">375 N</span>
+                <span class="key-figure-desc">$R \sin(\beta - \alpha)$</span>
+              </div>
+              <div class="key-figure key-figure--orange">
+                <span class="key-figure-label">Gaya Gesek ($F$) &amp; Normal ($N$)</span>
+                <span class="key-figure-value" id="mc-val-fn-pair">530 / 848 N</span>
+                <span class="key-figure-desc" id="mc-mu-desc">$\mu = \tan\beta = 0.625$</span>
+              </div>
+              <div class="key-figure key-figure--teal">
+                <span class="key-figure-label">Gaya Geser ($F_s$) &amp; Normal ($F_n$)</span>
+                <span class="key-figure-value" id="mc-val-fs-pair">559 / 829 N</span>
+                <span class="key-figure-desc" id="mc-t2-desc">Rasio $t_2 / t_1 = 1.63$</span>
+              </div>
+            </div>
+
+            <div class="inset" id="mc-gate-explanation">
+              <span class="inset-label">Analisis Geometri Saat Ini</span>
+              <p id="mc-gate-text">
+                Saat $\beta$ diperkecil (pelumasan membaik sehingga $\mu$ turun), lihatlah segitiga siku-siku $F$-$N$ di dalam setengah lingkaran berdiameter $R$: sisi gaya gesek $F$ memendek, sedangkan gaya normal $N$ membesar. Karena $N$ lebih besar dan sudut geser $\phi$ meningkat, geram lebih mudah mengalir sehingga ketebalan geram $t_2$ menjadi lebih tipis ($t_2 \downarrow$).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="complete-step-bar">
+          <span>Sudah memahami bagaimana 6 gaya bekerja di Merchant Circle?</span>
+          <button type="button" class="button button--secondary" id="btn-complete-1" onclick="toggleStepComplete(1)">Tandai Modul 1 Selesai</button>
+        </div>
+      </section>
+
+      <!-- MODUL 2: DEFORMASI GESER & ANALOGI PENJAHIT -->
+      <section class="lecture-section" id="modul-2" aria-labelledby="h-modul-2">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-2">2</span>
+          <h2 id="h-modul-2">Deformasi Geser, Shear Strain &amp; Analogi Penjahit Kain</h2>
+        </div>
+
+        <p>
+          Sekarang bayangkan sebuah blok material yang ditekan oleh pahat. Di mana pun ada gaya geser (<em>shear force</em>), di situ pasti terjadi regangan geser (<em>shear strain</em>, $\gamma$). Dalam mekanika bahan dasar, jika blok setebal $y$ bergeser sebesar $\Delta x$, regangan gesernya adalah $\gamma = \Delta x / y$. Pada proses pemesinan, gaya geser sangat kuat hingga material mengalami perpatahan (<em>rupture</em>) di sepanjang bidang miring bersudut $\phi$ yang kita sebut <strong>bidang geser (shear plane)</strong>.
+        </p>
+
+        <h3>Analogi Dunia Nyata: Penjahit yang Memotong Kain</h3>
+        <div class="inset">
+          <span class="inset-label">Analogi Kunci &mdash; Membedakan $V$ dan $V_s$</span>
+          <p>
+            Pernahkah Anda memperhatikan penjahit saat memotong kain panjang? Penjahit membuat satu guntingan awal (<em>initial cut</em>), lalu menarik kedua sisi kain sehingga robekan kain tersebut merambat lurus dengan cepat. Proses pemesinan logam persis seperti itu!
+          </p>
+          <ul>
+            <li><strong>Cutting Velocity ($V$):</strong> Kecepatan gerak pahat memotong benda kerja (seperti gerak tangan penjahit maju memotong).</li>
+            <li><strong>Shear Velocity ($V_s$):</strong> Kecepatan merambatnya retak/geseran (<em>crack propagation</em>) di dalam material di sepanjang bidang geser—dengan kata lain, seberapa cepat &ldquo;kain logam&rdquo; itu tersobek!</li>
+            <li><strong>Chip Velocity ($V_c$):</strong> Kecepatan geram (<em>chip</em>) yang sudah terpotong mengalir naik menyusuri muka garuk pahat.</li>
+          </ul>
+        </div>
+
+        <p>
+          Dengan membandingkan segitiga deformasi di zona geser terhadap sudut geser $\phi$ dan sudut garuk $\alpha$, kita memperoleh rumus <strong>Shear Strain ($\gamma$)</strong> tanpa perlu menghafalnya secara buta:
+        </p>
+
+        <div class="formula-block">
+          $$\gamma = \frac{\Delta s}{\Delta y} = \cot\phi + \tan(\phi - \alpha)$$
+          <div class="formula-caption">
+            Di mana $\phi$ adalah sudut geser dan $\alpha$ adalah sudut garuk pahat. Semakin kecil sudut $\phi$, nilai $\cot\phi$ melonjak tajam sehingga regangan geser (deformasi plastis) pada geram menjadi sangat besar.
+          </div>
+        </div>
+
+        <h3>Laju Regangan Geser (Shear Strain Rate, $\dot{\gamma}$) &amp; Trik Jika $\Delta$ Tidak Diketahui</h3>
+        <p>
+          Apa itu <em>strain rate</em>? Prinsipnya sederhana: <strong>ambil kecepatan pada arah regangan tersebut, lalu bagi dengan panjang sesaat (instantaneous length) pada arah yang sama</strong>. Karena geseran terjadi di sepanjang zona geser dengan kecepatan geser $V_s$ dan ketebalan zona geser $\Delta$ (atau panjang bidang geser $l_s$ dalam banyak soal ujian), maka:
+        </p>
+
+        <div class="formula-block">
+          $$\dot{\gamma} = \frac{V_s}{\Delta} \qquad \text{atau jika } \Delta \text{ diganti panjang bidang geser } l_s: \quad l_s = \frac{t_1}{\sin\phi} = \frac{t_2}{\cos(\phi - \alpha)}$$
+          <div class="formula-caption">
+            Pada sekitar 90% soal ujian GATE, nilai ketebalan zona geser ($\Delta$) atau panjang bidang geser ($l_s$) diberikan langsung. Namun jika tidak diberikan, gunakan segitiga siku-siku ketebalan geram sebelum potong ($t_1$) untuk mencari $l_s = t_1 / \sin\phi$.
+          </div>
+        </div>
+
+        <div class="complete-step-bar">
+          <span>Sudah kebayang perbedaan $V$ (gerak pahat) dan $V_s$ (rambat sobekan)?</span>
+          <button type="button" class="button button--secondary" id="btn-complete-2" onclick="toggleStepComplete(2)">Tandai Modul 2 Selesai</button>
+        </div>
+      </section>
+
+      <!-- MODUL 3: SEGITIGA KECEPATAN -->
+      <section class="lecture-section" id="modul-3" aria-labelledby="h-modul-3">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-3">3</span>
+          <h2 id="h-modul-3">Segitiga Kecepatan Pemotongan (Velocity Triangle &amp; Sine Rule)</h2>
+        </div>
+
+        <p>
+          Jika ketiga vektor kecepatan tadi—$V$, $V_s$, dan $V_c$—kita satukan ujung ke ujung, mereka membentuk sebuah segitiga tertutup yang disebut <strong>Velocity Triangle</strong>. Dengan membuktikan sudut-sudut di dalam segitiga ini satu per satu, Anda tidak perlu lagi khawatir tertukar antara $\sin$ dan $\cos$ saat ujian!
+        </p>
+
+        <ol>
+          <li>Sudut antara vektor kecepatan potong $V$ dan kecepatan geser $V_s$ adalah sudut bidang geser $\phi$.</li>
+          <li>Sudut antara vektor kecepatan potong $V$ dan kecepatan geram $V_c$ (yang sejajar muka pahat bersudut $\alpha$ dari vertikal) adalah $90^\circ - \alpha$.</li>
+          <li>Karena jumlah sudut segitiga selalu $180^\circ$, maka sudut ketiga (di hadapan vektor $V$, antara $V_s$ dan $V_c$) adalah $180^\circ - \phi - (90^\circ - \alpha) = 90^\circ - (\phi - \alpha)$.</li>
+        </ol>
+
+        <div class="formula-block">
+          $$\frac{V}{\sin[90^\circ - (\phi - \alpha)]} = \frac{V_s}{\sin(90^\circ - \alpha)} = \frac{V_c}{\sin\phi} \quad \Longrightarrow \quad \frac{V}{\cos(\phi - \alpha)} = \frac{V_s}{\cos\alpha} = \frac{V_c}{\sin\phi}$$
+          <div class="formula-caption">
+            Aturan Sinus (Sine Rule) pada Segitiga Kecepatan. Cukup ketahui satu kecepatan (biasanya $V$), dua kecepatan lainnya ($V_s$ dan $V_c$) langsung terhitung. Hubungan ini juga memenuhi kekekalan volume aliran geram: $V \cdot t_1 = V_c \cdot t_2$.
+          </div>
+        </div>
+
+        <div class="lab-wrapper">
+          <div class="lab-panel" aria-label="Visualisasi Segitiga Kecepatan dan Zona Potong">
+            <div class="lab-header">
+              <h3 class="lab-title">Laboratorium 2: Zona Pemotongan &amp; Segitiga Kecepatan</h3>
+              <span class="status-tag">Skala Vektor Real-Time</span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="viz-frame" style="min-height: 360px;">
+                <svg id="vt-svg" viewBox="0 0 500 380" role="img" aria-label="Diagram interaktif zona potong pahat dan segitiga kecepatan V, Vs, Vc">
+                  <!-- Rendered dynamically by JS -->
+                </svg>
+              </div>
+
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label class="field-label" for="vt-v-num">Kecepatan Potong / Cutting Velocity $V$ (m/min)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="vt-v-slider" min="20" max="250" step="5" value="100" oninput="onVtVSlider(this.value)">
+                    <input type="number" id="vt-v-num" min="20" max="250" step="5" value="100" oninput="onVtVNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="vt-alpha-num">Sudut Garuk / Rake Angle $\alpha$ (&deg;)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="vt-alpha-slider" min="-10" max="30" step="1" value="10" oninput="onVtAlphaSlider(this.value)">
+                    <input type="number" id="vt-alpha-num" min="-10" max="30" step="1" value="10" oninput="onVtAlphaNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="vt-phi-num">Sudut Geser / Shear Angle $\phi$ (&deg;)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="vt-phi-slider" min="15" max="50" step="1" value="30" oninput="onVtPhiSlider(this.value)">
+                    <input type="number" id="vt-phi-num" min="15" max="50" step="1" value="30" oninput="onVtPhiNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="inset">
+                  <span class="inset-label">Perhatikan Ketebalan Geram $t_2$</span>
+                  <p id="vt-chip-note">
+                    Dengan $t_1 = 0.25\,\text{mm}$ dan $\phi = 30^\circ$, rasio pemotongan $r = t_1/t_2 = 0.532$, sehingga geram menebal menjadi $t_2 = 0.470\,\text{mm}$ dan melambat menjadi $V_c = 53.2\,\text{m/min}$.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="figures-grid">
+              <div class="key-figure">
+                <span class="key-figure-label">Shear Velocity ($V_s$)</span>
+                <span class="key-figure-value" id="vt-val-vs">104.8 m/min</span>
+                <span class="key-figure-desc">Kecepatan rambat retak geser</span>
+              </div>
+              <div class="key-figure key-figure--orange">
+                <span class="key-figure-label">Chip Velocity ($V_c$)</span>
+                <span class="key-figure-value" id="vt-val-vc">53.2 m/min</span>
+                <span class="key-figure-desc">Aliran geram di muka pahat</span>
+              </div>
+              <div class="key-figure key-figure--teal">
+                <span class="key-figure-label">Shear Strain ($\gamma$)</span>
+                <span class="key-figure-value" id="vt-val-gamma">2.10</span>
+                <span class="key-figure-desc">$\cot\phi + \tan(\phi - \alpha)$</span>
+              </div>
+              <div class="key-figure">
+                <span class="key-figure-label">Rasio Ketebalan ($r = t_1/t_2$)</span>
+                <span class="key-figure-value" id="vt-val-r">0.532</span>
+                <span class="key-figure-desc">$V \cdot t_1 = V_c \cdot t_2$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="complete-step-bar">
+          <span>Sudah lancar menggunakan Aturan Sinus pada Segitiga Kecepatan?</span>
+          <button type="button" class="button button--secondary" id="btn-complete-3" onclick="toggleStepComplete(3)">Tandai Modul 3 Selesai</button>
+        </div>
+      </section>
+
+      <!-- MODUL 4: MRR & SPECIFIC CUTTING POWER -->
+      <section class="lecture-section" id="modul-4" aria-labelledby="h-modul-4">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-4">4</span>
+          <h2 id="h-modul-4">Material Removal Rate (MRR) &amp; Specific Cutting Energy/Power</h2>
+        </div>
+
+        <p>
+          Setelah memahami kecepatan potong, pertanyaan praktis berikutnya di lantai bengkel maupun di soal ujian adalah: <em>&ldquo;Seberapa cepat logam terbuang menjadi geram, dan berapa banyak energi yang dibutuhkan mesin untuk membuang tiap milimeter kubik logam tersebut?&rdquo;</em>
+        </p>
+
+        <h3>Intuisi Material Removal Rate (MRR)</h3>
+        <p>
+          Bayangkan Anda sedang menyerut kayu atau memotong roti dengan mesin pemotong. Volume material yang terbuang per satuan waktu (<strong>MRR</strong>) selalu mengikuti satu aturan universal: <strong>kalikan kecepatan aliran dengan luas penampang yang tegak lurus (normal) terhadap kecepatan tersebut</strong>.
+        </p>
+
+        <div class="formula-block">
+          $$\text{MRR} = V \cdot (w \cdot t_1) = V_c \cdot (w \cdot t_2)$$
+          <div class="formula-caption">
+            Di mana $w$ adalah lebar pemotongan (width of cut) dan $t_1$ adalah ketebalan potong awal (uncut chip thickness). Ketika nilai hantaran (<em>feed</em>) diberikan dalam soal, Anda bisa langsung menghitung MRR dengan $V \cdot t_1 \cdot w$, atau mencari $V_c$ lewat hubungan $V t_1 = V_c t_2$.
+          </div>
+        </div>
+
+        <h3>Daya Spesifik (Specific Power / Specific Energy)</h3>
+        <p>
+          <strong>Specific Power</strong> didefinisikan secara sederhana sebagai <strong>Daya dibagi MRR</strong> ($P / \text{MRR}$). Karena dalam pemesinan ada tiga komponen daya utama, maka ada tiga jenis daya spesifik:
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Jenis Daya Spesifik</th>
+              <th>Rumus Dasar</th>
+              <th>Makna Fisik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Specific Cutting Power ($u_c$)</strong></td>
+              <td>$(F_c \cdot V) / \text{MRR} = F_c / (w \cdot t_1)$</td>
+              <td>Energi total yang disuplai mesin per satuan volume geram terbuang</td>
+            </tr>
+            <tr>
+              <td><strong>Specific Shear Power ($u_s$)</strong></td>
+              <td>$(F_s \cdot V_s) / \text{MRR}$</td>
+              <td>Energi yang terpakai untuk menggeser/merobek material di bidang geser</td>
+            </tr>
+            <tr>
+              <td><strong>Specific Friction Power ($u_f$)</strong></td>
+              <td>$(F \cdot V_c) / \text{MRR}$</td>
+              <td>Energi yang hilang akibat gesekan geram di muka pahat</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="inset">
+          <span class="inset-label">Catatan Kritis Ujian GATE</span>
+          <p>
+            Mahasiswa sering bingung ketika soal hanya menulis: <em>&ldquo;Hitunglah Specific Power!&rdquo;</em> tanpa menyebut kata <em>cutting</em>, <em>shear</em>, maupun <em>friction</em>. Ingat aturan bakunya: <strong>jika soal tidak menyebut jenis spesifiknya, yang dimaksud pasti adalah Specific Cutting Power ($F_c \cdot V / \text{MRR}$)</strong>!
+          </p>
+        </div>
+
+        <div class="complete-step-bar">
+          <span>Sudah paham cara menghitung MRR dan Specific Power?</span>
+          <button type="button" class="button button--secondary" id="btn-complete-4" onclick="toggleStepComplete(4)">Tandai Modul 4 Selesai</button>
+        </div>
+      </section>
+
+      <!-- MODUL 5: TEORI MERCHANT VS LEE & SHAFFER + KALKULATOR TERPADU -->
+      <section class="lecture-section" id="modul-5" aria-labelledby="h-modul-5">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-5">5</span>
+          <h2 id="h-modul-5">Teori Merchant ($2\phi + \beta - \alpha = 90^\circ$) vs Teori Lee &amp; Shaffer</h2>
+        </div>
+
+        <p>
+          Kini kita sampai pada puncak kuliah kita: <strong>di sudut $\phi$ manakah bidang geser akan terbentuk secara alami?</strong> Ketika kita memotong logam dengan sudut garuk $\alpha$ dan sudut gesek $\beta$, alam tidak memilih $\phi$ secara acak. Eugene Merchant mengajukan prinsip <em>Minimum Energy</em>: material akan mencari sudut geser $\phi$ yang menghasilkan <strong>gaya potong $F_c$ dan daya pemotongan sekecil mungkin</strong>.
+        </p>
+
+        <details class="derivation-box" open>
+          <summary>Buka / Tutup Penurunan Langkah demi Langkah Persamaan Merchant</summary>
+          <div class="derivation-body">
+            <p>
+              <strong>Langkah 1 &mdash; Mulai dari sifat material:</strong> Dari kekuatan material, kita tahu kekuatan geser kritis benda kerja adalah $\tau_s$. Luas bidang geser adalah $A_s = \frac{w \cdot t_1}{\sin\phi}$. Maka gaya geser $F_s$ adalah:
+            </p>
+            <div class="formula-block">
+              $$F_s = \tau_s \cdot A_s = \frac{\tau_s \cdot w \cdot t_1}{\sin\phi}$$
+            </div>
+            <p>
+              <strong>Langkah 2 &mdash; Trik Pembagian Resultan $R$ pada Merchant Circle:</strong> Untuk menghubungkan $F_s$ (yang sudah kita ketahui) dengan $F_c$ (yang ingin kita minimalkan), nyatakan kedua gaya terhadap diameter lingkaran $R$, lalu bagi keduanya:
+            </p>
+            <div class="formula-block">
+              $$F_s = R \cos(\phi + \beta - \alpha) \quad \text{dan} \quad F_c = R \cos(\beta - \alpha)$$
+              $$F_c = F_s \frac{\cos(\beta - \alpha)}{\cos(\phi + \beta - \alpha)} = \tau_s \cdot w \cdot t_1 \cdot \frac{\cos(\beta - \alpha)}{\sin\phi \cdot \cos(\phi + \beta - \alpha)}$$
+            </div>
+            <p>
+              <strong>Langkah 3 &mdash; Diferensiasi terhadap satu-satunya variabel ($\phi$):</strong> Karena $\tau_s, w, t_1, \beta,$ dan $\alpha$ konstan, nilai $F_c$ menjadi minimum ketika penyebutnya $\sin\phi \cos(\phi + \beta - \alpha)$ mencapai maksimum ($\frac{dF_c}{d\phi} = 0$). Dari identitas trigonometri $\sin A \cos B = \frac{1}{2}[\sin(A+B) + \sin(A-B)]$, turunan terhadap $\phi$ menghasilkan:
+            </p>
+            <div class="formula-block">
+              $$2\phi + \beta - \alpha = 90^\circ \quad \Longleftrightarrow \quad \phi = 45^\circ + \frac{\alpha}{2} - \frac{\beta}{2}$$
+            </div>
+          </div>
+        </details>
+
+        <h3>Perbandingan dengan Teori Lee &amp; Shaffer (Slip-Line Field Theory)</h3>
+        <p>
+          Selain Merchant, terdapat pendekatan lain yaitu <strong>Teori Lee &amp; Shaffer</strong> yang berbasis <em>Slip-Line Field Theory</em>, di mana garis slip bertemu dengan permukaan bebas pada sudut $45^\circ$. Di ujian GATE, perhatikan baik-baik teori mana yang diminta oleh soal!
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Aspek Pembanding</th>
+              <th>Teori Merchant</th>
+              <th>Teori Lee &amp; Shaffer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dasar Fisik</strong></td>
+              <td>Minimum energi / gaya potong ($dF_c / d\phi = 0$)</td>
+              <td><em>Slip-Line Field Theory</em> (garis slip bertemu permukaan $45^\circ$)</td>
+            </tr>
+            <tr>
+              <td><strong>Persamaan Utama</strong></td>
+              <td>$2\phi + \beta - \alpha = 90^\circ$</td>
+              <td>$\phi + \beta - \alpha = 45^\circ$</td>
+            </tr>
+            <tr>
+              <td><strong>Rumus Sudut Geser ($\phi$)</strong></td>
+              <td>$\phi = 45^\circ + \frac{\alpha}{2} - \frac{\beta}{2}$</td>
+              <td>$\phi = 45^\circ + \alpha - \beta$</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- KALKULATOR TERPADU + GRAFIK OPTIMASI -->
+        <div class="lab-wrapper">
+          <div class="lab-panel" aria-label="Kalkulator Pemesinan Terpadu dan Kurva Optimasi Merchant">
+            <div class="lab-header">
+              <h3 class="lab-title">Laboratorium 3: Kalkulator Sudut Geser, MRR, Gaya &amp; Kurva Minimum $F_c$</h3>
+              <span class="status-tag" id="calc-theory-badge">Teori: Merchant</span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label class="field-label" for="calc-theory">Pilih Teori Penentuan Sudut Geser ($\phi$)</label>
+                  <select id="calc-theory" onchange="onCalcTheoryChange(this.value)">
+                    <option value="merchant">Teori Merchant (2φ + β - α = 90°)</option>
+                    <option value="leeshaffer">Teori Lee &amp; Shaffer (φ + β - α = 45°)</option>
+                    <option value="manual">Input Sudut Geser Manual (φ bebas)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="calc-alpha-num">Sudut Garuk $\alpha$ (&deg;)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="calc-alpha-slider" min="-10" max="30" step="1" value="10" oninput="onCalcAlphaSlider(this.value)">
+                    <input type="number" id="calc-alpha-num" min="-10" max="30" step="1" value="10" oninput="onCalcAlphaNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="calc-beta-num">Sudut Gesek $\beta$ (&deg;)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="calc-beta-slider" min="10" max="45" step="1" value="30" oninput="onCalcBetaSlider(this.value)">
+                    <input type="number" id="calc-beta-num" min="10" max="45" step="1" value="30" oninput="onCalcBetaNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group" id="calc-manual-phi-group" style="display: none;">
+                  <label class="field-label" for="calc-phi-num">Sudut Geser Manual $\phi$ (&deg;)</label>
+                  <div class="slider-number-row">
+                    <input type="range" id="calc-phi-slider" min="10" max="55" step="0.5" value="35" oninput="onCalcPhiSlider(this.value)">
+                    <input type="number" id="calc-phi-num" min="10" max="55" step="0.5" value="35" oninput="onCalcPhiNum(this.value)">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="calc-v-num">Kecepatan Potong $V$ (m/min)</label>
+                  <input type="number" id="calc-v-num" min="5" max="500" step="5" value="120" oninput="updateIntegratedCalc()">
+                </div>
+
+                <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-sm);">
+                  <div class="field-group">
+                    <label class="field-label" for="calc-t1-num">Tebal Potong $t_1$ (mm)</label>
+                    <input type="number" id="calc-t1-num" min="0.05" max="2.0" step="0.05" value="0.25" oninput="updateIntegratedCalc()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="calc-w-num">Lebar Potong $w$ (mm)</label>
+                    <input type="number" id="calc-w-num" min="0.5" max="15" step="0.5" value="3.0" oninput="updateIntegratedCalc()">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-sm);">
+                  <div class="field-group">
+                    <label class="field-label" for="calc-taus-num">Tegangan Geser $\tau_s$ (MPa)</label>
+                    <input type="number" id="calc-taus-num" min="50" max="1200" step="10" value="400" oninput="updateIntegratedCalc()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="calc-delta-num">Zona Geser $\Delta$ (mm, opsional)</label>
+                    <input type="number" id="calc-delta-num" min="0" max="1" step="0.005" value="0.025" oninput="updateIntegratedCalc()">
+                  </div>
+                </div>
+                <span class="field-hint">Isi $\Delta = 0$ untuk memakai panjang bidang geser $l_s = t_1/\sin\phi$ sebagai panjang acuan.</span>
+                <div class="inset inset--error" id="calc-warning-box" style="display: none;">
+                  <span class="inset-label">Peringatan Kondisi Batas Fisik</span>
+                  <p id="calc-warning-text"></p>
+                </div>
+              </div>
+
+              <div class="controls-stack">
+                <div class="viz-frame" style="min-height: 300px;">
+                  <svg id="opt-svg" viewBox="0 0 460 310" role="img" aria-label="Kurva gaya potong Fc terhadap sudut geser phi menunjukkan titik minimum Merchant">
+                    <!-- Rendered dynamically by JS -->
+                  </svg>
+                </div>
+
+                <div class="figures-grid">
+                  <div class="key-figure">
+                    <span class="key-figure-label">Sudut Geser ($\phi$)</span>
+                    <span class="key-figure-value" id="calc-out-phi">35.0&deg;</span>
+                    <span class="key-figure-desc" id="calc-out-t2">Tebal geram $t_2 = 0.395\,\text{mm}$</span>
+                  </div>
+                  <div class="key-figure key-figure--orange">
+                    <span class="key-figure-label">Gaya Potong ($F_c$)</span>
+                    <span class="key-figure-value" id="calc-out-fc">635 N</span>
+                    <span class="key-figure-desc" id="calc-out-fs">Gaya geser $F_s = 523\,\text{N}$</span>
+                  </div>
+                  <div class="key-figure key-figure--teal">
+                    <span class="key-figure-label">MRR</span>
+                    <span class="key-figure-value" id="calc-out-mrr">90.0 cm&sup3;/min</span>
+                    <span class="key-figure-desc">$V \cdot w \cdot t_1$</span>
+                  </div>
+                  <div class="key-figure">
+                    <span class="key-figure-label">Specific Cutting Power</span>
+                    <span class="key-figure-value" id="calc-out-uc">0.85 J/mm&sup3;</span>
+                    <span class="key-figure-desc" id="calc-out-pc">Daya total $P_c = 1270\,\text{W}$</span>
+                  </div>
+                  <div class="key-figure">
+                    <span class="key-figure-label">Kecepatan Geser ($V_s$)</span>
+                    <span class="key-figure-value" id="calc-out-vs">130.5 m/min</span>
+                    <span class="key-figure-desc" id="calc-out-vc">$V_c = 76.0\,\text{m/min}$</span>
+                  </div>
+                  <div class="key-figure">
+                    <span class="key-figure-label">Shear Strain Rate ($\dot{\gamma}$)</span>
+                    <span class="key-figure-value" id="calc-out-gdot">86,980 s&#8315;&sup1;</span>
+                    <span class="key-figure-desc" id="calc-out-gamma">$\gamma = 1.89$</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="complete-step-bar">
+          <span>Sudah mengerti penurunan Merchant dan perbedaannya dengan Lee &amp; Shaffer?</span>
+          <button type="button" class="button button--secondary" id="btn-complete-5" onclick="toggleStepComplete(5)">Tandai Modul 5 Selesai</button>
+        </div>
+      </section>
+
+      <!-- MODUL 6: KUIS PEMAHAMAN KONSEP GATE -->
+      <section class="lecture-section" id="modul-6" aria-labelledby="h-modul-6">
+        <div class="section-title-row">
+          <span class="step-badge" id="badge-6">6</span>
+          <h2 id="h-modul-6">Uji Pemahaman Konsep: Latihan Soal Berbasis GATE</h2>
+        </div>
+
+        <p>
+          Sebagaimana pesan dosen di kelas: <em>&ldquo;Jangan cuma hafalkan soal—pahami konsepnya agar Anda siap menaklukkan soal jenis apa pun!&rdquo;</em> Uji pemahaman Anda melalui 5 soal pilihan ganda di bawah ini. Jawaban dan skor Anda tersimpan otomatis.
+        </p>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-key">Skor Saat Ini</span>
+            <span class="summary-val" id="quiz-score-summary">0 / 5 Terjawab Benar</span>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="button button--secondary" id="btn-reset-quiz" onclick="resetQuizInline(this)">Reset Jawaban Kuis</button>
+        </div>
+      </section>
+
+      <!-- PESAN MOTIVASI DOSEN -->
+      <section class="lecture-section" aria-labelledby="h-motivasi">
+        <h2 id="h-motivasi">Penutup Kuliah: Mengapa Perjuangan &amp; Pemahaman Itu Penting</h2>
+        <div class="inset">
+          <span class="inset-label">Pesan Inspiratif Pengajar</span>
+          <p>
+            Di balik setiap angka dan rumus di papan tulis, selalu ada disiplin untuk memahami pembuktiannya langkah demi langkah. Pengajar di seri kuliah ini berbagi kisah bagaimana ia belajar mandiri setiap pukul 02.00 hingga 07.00 pagi demi meraih peringkat pertama di universitas hingga IIT Delhi dan menembus ujian Engineering Services &amp; Civil Services.
+          </p>
+          <p>
+            <strong>Catatan untuk Anda:</strong> Buatlah <em>short notes</em> (catatan ringkas) versi Anda sendiri, hindari sekadar menghafal tanpa mengerti asal rumusnya, dan teruslah berlatih soal dengan konsisten. Hidup tanpa perjuangan takkan pernah memberi rasa puas saat Anda berhasil kelak.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR (ONE-THIRD ASYMMETRIC COLUMN) -->
+    <aside class="sidebar" aria-label="Ringkasan Progres dan Lembar Rumus">
+      <div class="sidebar-panel">
+        <h2 class="sidebar-heading">Progres Kuliah Anda</h2>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Tandai modul yang sudah Anda kuasai untuk melacak kesiapan ujian Anda.
+        </p>
+        <ul class="progress-list" id="sidebar-progress-list">
+          <li class="progress-item"><span class="step-badge" id="sb-badge-1">1</span><a href="#modul-1">Merchant Circle (6 Gaya)</a></li>
+          <li class="progress-item"><span class="step-badge" id="sb-badge-2">2</span><a href="#modul-2">Deformasi Geser &amp; Penjahit</a></li>
+          <li class="progress-item"><span class="step-badge" id="sb-badge-3">3</span><a href="#modul-3">Segitiga Kecepatan</a></li>
+          <li class="progress-item"><span class="step-badge" id="sb-badge-4">4</span><a href="#modul-4">MRR &amp; Specific Power</a></li>
+          <li class="progress-item"><span class="step-badge" id="sb-badge-5">5</span><a href="#modul-5">Merchant vs Lee-Shaffer</a></li>
+        </ul>
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-key">Modul Selesai</span>
+            <span class="summary-val" id="sb-modules-count">0 / 5</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Skor Kuis GATE</span>
+            <span class="summary-val" id="sb-quiz-count">0 / 5</span>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary" id="btn-reset-all" onclick="resetAllProgressInline(this)">Reset Semua Progres</button>
+      </div>
+
+      <div class="sidebar-panel">
+        <h2 class="sidebar-heading">Short Notes &mdash; Rumus Inti</h2>
+        <div class="summary-list" style="font-size: 0.9375rem;">
+          <div class="summary-row">
+            <span class="summary-key">Shear Strain</span>
+            <span class="summary-val">$\cot\phi + \tan(\phi-\alpha)$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Strain Rate</span>
+            <span class="summary-val">$\dot{\gamma} = V_s / \Delta$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Sine Rule</span>
+            <span class="summary-val">$\frac{V}{\cos(\phi-\alpha)} = \frac{V_s}{\cos\alpha} = \frac{V_c}{\sin\phi}$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Kontinuitas</span>
+            <span class="summary-val">$V \cdot t_1 = V_c \cdot t_2$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">MRR</span>
+            <span class="summary-val">$V \cdot w \cdot t_1$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Merchant</span>
+            <span class="summary-val">$2\phi + \beta - \alpha = 90^\circ$</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Lee &amp; Shaffer</span>
+            <span class="summary-val">$\phi + \beta - \alpha = 45^\circ$</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="course-footer">
+    <span><strong>Sumber Materi:</strong> Disusun sepenuhnya berdasarkan transkrip video kuliah <em>Production Technology 05 | Tool Life | Mechanical Engineering | GATE 2024 Series</em> (kanal GATE Wallah - ME, CE, XE, CH, PI &amp; ES).</span>
+    <span>Seluruh simulasi menghitung parameter pemotongan ortogonal secara deterministik berdasarkan persamaan mekanika pemesinan klasik di atas.</span>
+  </footer>
+
+  <api-shim></api-shim>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `Soal Konsep GATE (2017–2019): Dalam pemotongan logam ortogonal, apabila sudut gesek (β) atau koefisien gesek (μ) berkurang, bagaimana perubahan pada gaya normal (N), gaya gesek (F), dan ketebalan geram (t₂)?`,
+        options: [
+          `Gaya gesek F berkurang, gaya normal N bertambah, dan ketebalan geram t₂ berkurang`,
+          `Gaya gesek F bertambah, gaya normal N berkurang, dan ketebalan geram t₂ bertambah`,
+          `Gaya gesek F berkurang, gaya normal N juga berkurang, sehingga t₂ tetap konstan`,
+          `Gaya gesek F tidak berubah, namun ketebalan geram t₂ bertambah tebal`
+        ],
+        correctIndex: 0,
+        explanation: `Dari Merchant Circle berdiameter R, segitiga F-N adalah segitiga siku-siku dengan F = R sin(β) dan N = R cos(β). Saat β mengecil, F menurun dan N meningkat. Pada saat yang sama, berkurangnya gesekan menaikkan sudut geser φ sehingga geram mengalir lebih tipis (t₂ berkurang).`
+      },
+      {
+        id: `q2`,
+        question: `Dalam analogi penjahit memotong kain untuk menjelaskan mekanika pemotongan logam, kecepatan merambatnya retak atau sobekan (crack propagation) di sepanjang bidang geser disebut sebagai:`,
+        options: [
+          `Cutting Velocity (V)`,
+          `Chip Velocity (Vc)`,
+          `Shear Velocity (Vs)`,
+          `Feed Velocity (f)`
+        ],
+        correctIndex: 2,
+        explanation: `Cutting Velocity (V) adalah kecepatan gerak pahat memotong, Chip Velocity (Vc) adalah kecepatan geram mengalir di muka pahat, sedangkan Shear Velocity (Vs) adalah kecepatan merambatnya retakan/geseran di dalam material (analog dengan seberapa cepat sobekan kain merambat).`
+      },
+      {
+        id: `q3`,
+        question: `Sebuah pahat memotong benda kerja dengan Cutting Velocity V = 100 m/min, sudut garuk α = 10°, dan sudut geser φ = 30°. Menggunakan aturan sinus pada Velocity Triangle, berapakah nilai Shear Velocity (Vs)?`,
+        options: [
+          `53.2 m/min`,
+          `94.0 m/min`,
+          `104.8 m/min`,
+          `115.5 m/min`
+        ],
+        correctIndex: 2,
+        explanation: `Dari Sine Rule: Vs / cos(α) = V / cos(φ − α). Maka Vs = 100 × cos(10°) / cos(30° − 10°) = 100 × 0.9848 / 0.9397 ≈ 104.8 m/min.`
+      },
+      {
+        id: `q4`,
+        question: `Di dalam ujian GATE, apabila sebuah soal menanyakan "Specific Power" atau "Specific Energy" tanpa menyebutkan apakah itu shear atau friction, rumus manakah yang harus Anda gunakan?`,
+        options: [
+          `(Fs · Vs) / MRR (Specific Shear Power)`,
+          `(Fc · V) / MRR (Specific Cutting Power)`,
+          `(F · Vc) / MRR (Specific Friction Power)`,
+          `(Ft · V) / MRR (Specific Thrust Power)`
+        ],
+        correctIndex: 1,
+        explanation: `Sesuai konvensi yang ditekankan di kuliah: jika soal tidak menuliskan keterangan spesifik (shear/friction), maka "Specific Power" selalu merujuk pada Specific Cutting Power = (Fc · V) / MRR.`
+      },
+      {
+        id: `q5`,
+        question: `Diketahui sudut garuk pahat α = 10° dan sudut gesek β = 30°. Berapakah sudut geser φ berturut-turut menurut Teori Merchant dan Teori Lee & Shaffer?`,
+        options: [
+          `Merchant: 35° | Lee & Shaffer: 25°`,
+          `Merchant: 25° | Lee & Shaffer: 35°`,
+          `Merchant: 45° | Lee & Shaffer: 30°`,
+          `Merchant: 40° | Lee & Shaffer: 20°`
+        ],
+        correctIndex: 0,
+        explanation: `Teori Merchant: 2φ + β − α = 90° ⇒ 2φ + 30° − 10° = 90° ⇒ φ = 35°. Teori Lee & Shaffer: φ + β − α = 45° ⇒ φ + 30° − 10° = 45° ⇒ φ = 25°.`
+      }
+    ];
+
+    let appState = {
+      completedSteps: [],
+      quizAnswers: {},
+      mc: { alpha: 10, beta: 32, phi: 34, R: 1000, highlight: `all` },
+      vt: { V: 100, alpha: 10, phi: 30 },
+      calc: { theory: `merchant`, alpha: 10, beta: 30, phi: 35, V: 120, t1: 0.25, w: 3.0, taus: 400, delta: 0.025 }
+    };
+
+    const DEG = Math.PI / 180;
+
+    function clamp(val, min, max) {
+      const n = parseFloat(val);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors silently in offline preview
+        }
+      }
+    }
+
+    // =========================================================================
+    // LAB 1: MERCHANT CIRCLE INTERACTIVE SIMULATION
+    // =========================================================================
+    function onMcAlphaSlider(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('mc-alpha-num');
+      if (el) el.value = v;
+      appState.mc.alpha = v;
+      updateMerchantCircle();
+      persistState();
+    }
+    function onMcAlphaNum(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('mc-alpha-slider');
+      if (el) el.value = v;
+      appState.mc.alpha = v;
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function onMcBetaSlider(val) {
+      const v = clamp(val, 10, 45);
+      const el = document.getElementById('mc-beta-num');
+      if (el) el.value = v;
+      appState.mc.beta = v;
+      const tag = document.getElementById('mc-mode-tag');
+      if (tag) tag.textContent = `Mode: Interaktif`;
+      updateMerchantCircle();
+      persistState();
+    }
+    function onMcBetaNum(val) {
+      const v = clamp(val, 10, 45);
+      const el = document.getElementById('mc-beta-slider');
+      if (el) el.value = v;
+      appState.mc.beta = v;
+      const tag = document.getElementById('mc-mode-tag');
+      if (tag) tag.textContent = `Mode: Interaktif`;
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function onMcPhiSlider(val) {
+      const v = clamp(val, 12, 50);
+      const el = document.getElementById('mc-phi-num');
+      if (el) el.value = v;
+      appState.mc.phi = v;
+      updateMerchantCircle();
+      persistState();
+    }
+    function onMcPhiNum(val) {
+      const v = clamp(val, 12, 50);
+      const el = document.getElementById('mc-phi-slider');
+      if (el) el.value = v;
+      appState.mc.phi = v;
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function onMcRSlider(val) {
+      const v = clamp(val, 400, 1500);
+      const el = document.getElementById('mc-r-num');
+      if (el) el.value = v;
+      appState.mc.R = v;
+      updateMerchantCircle();
+      persistState();
+    }
+    function onMcRNum(val) {
+      const v = clamp(val, 400, 1500);
+      const el = document.getElementById('mc-r-slider');
+      if (el) el.value = v;
+      appState.mc.R = v;
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function syncMcPhiMerchant() {
+      const phiOpt = clamp(45 + appState.mc.alpha / 2 - appState.mc.beta / 2, 12, 50);
+      appState.mc.phi = Number(phiOpt.toFixed(1));
+      const s = document.getElementById('mc-phi-slider');
+      const n = document.getElementById('mc-phi-num');
+      if (s) s.value = appState.mc.phi;
+      if (n) n.value = appState.mc.phi;
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function applyGateFrictionScenario() {
+      // Simulate lowering beta from high friction (~38°) to low friction (~16°)
+      const newBeta = appState.mc.beta > 22 ? 16 : 38;
+      appState.mc.beta = newBeta;
+      appState.mc.phi = Number(clamp(45 + appState.mc.alpha / 2 - newBeta / 2, 12, 50).toFixed(1));
+      appState.mc.highlight = `friction`;
+
+      const bs = document.getElementById('mc-beta-slider');
+      const bn = document.getElementById('mc-beta-num');
+      const ps = document.getElementById('mc-phi-slider');
+      const pn = document.getElementById('mc-phi-num');
+      if (bs) bs.value = newBeta;
+      if (bn) bn.value = newBeta;
+      if (ps) ps.value = appState.mc.phi;
+      if (pn) pn.value = appState.mc.phi;
+
+      const tag = document.getElementById('mc-mode-tag');
+      if (tag) tag.textContent = newBeta === 16 ? `Skenario GATE: β Turun (16°)` : `Skenario Awal: β Tinggi (38°)`;
+
+      updateMcHighlightButtons();
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function setMcHighlight(mode) {
+      appState.mc.highlight = mode;
+      updateMcHighlightButtons();
+      updateMerchantCircle();
+      persistState();
+    }
+
+    function updateMcHighlightButtons() {
+      const modes = [`all`, `friction`, `shear`];
+      modes.forEach(function (m) {
+        const btn = document.getElementById(`hl-btn-${m}`);
+        if (!btn) return;
+        if (appState.mc.highlight === m) {
+          btn.classList.add(`button--active-toggle`);
+        } else {
+          btn.classList.remove(`button--active-toggle`);
+        }
+      });
+    }
+
+    function updateMerchantCircle() {
+      const { alpha, beta, phi, R, highlight } = appState.mc;
+      const aRad = alpha * DEG;
+      const bRad = beta * DEG;
+      const pRad = phi * DEG;
+
+      const Fc = R * Math.cos(bRad - aRad);
+      const Ft = R * Math.sin(bRad - aRad);
+      const F = R * Math.sin(bRad);
+      const N = R * Math.cos(bRad);
+      const Fs = R * Math.cos(pRad + bRad - aRad);
+      const Fn = R * Math.sin(pRad + bRad - aRad);
+      const mu = Math.tan(bRad);
+      const rRatio = Math.sin(pRad) / Math.cos(pRad - aRad);
+      const t2Ratio = 1 / Math.max(0.05, rRatio);
+
+      const elFc = document.getElementById('mc-val-fc');
+      const elFt = document.getElementById('mc-val-ft');
+      const elFnPair = document.getElementById('mc-val-fn-pair');
+      const elMuDesc = document.getElementById('mc-mu-desc');
+      const elFsPair = document.getElementById('mc-val-fs-pair');
+      const elT2Desc = document.getElementById('mc-t2-desc');
+      const elGateText = document.getElementById('mc-gate-text');
+
+      if (elFc) elFc.textContent = `${Math.round(Fc)} N`;
+      if (elFt) elFt.textContent = `${Math.round(Ft)} N`;
+      if (elFnPair) elFnPair.textContent = `${Math.round(F)} / ${Math.round(N)} N`;
+      if (elMuDesc) elMuDesc.textContent = `μ = tan(β) = ${mu.toFixed(3)}`;
+      if (elFsPair) elFsPair.textContent = `${Math.round(Fs)} / ${Math.round(Fn)} N`;
+      if (elT2Desc) elT2Desc.textContent = `Rasio t₂ / t₁ = ${t2Ratio.toFixed(2)}`;
+
+      if (elGateText) {
+        if (beta <= 22) {
+          elGateText.textContent = `Dengan sudut gesek kecil (β = ${beta}°, μ = ${mu.toFixed(2)}), gaya gesek F mengecil menjadi ${Math.round(F)} N dan gaya normal N meningkat menjadi ${Math.round(N)} N. Sudut geser φ naik ke ${phi}°, sehingga geram menjadi lebih tipis (t₂/t₁ = ${t2Ratio.toFixed(2)}). Inilah alasan jawaban soal GATE adalah t₂ berkurang!`;
+        } else {
+          elGateText.textContent = `Pada sudut gesek tinggi (β = ${beta}°, μ = ${mu.toFixed(2)}), gaya gesek F cukup besar (${Math.round(F)} N) dan gaya normal N lebih kecil (${Math.round(N)} N). Klik "Uji Soal GATE: Turunkan β" untuk melihat langsung bagaimana penurunan gesekan menipiskan t₂.`;
+        }
+      }
+
+      // Draw SVG Merchant Circle
+      const svg = document.getElementById('mc-svg');
+      if (!svg) return;
+
+      // Tool tip O at (290, 155), scale diameter R to 180px
+      const ox = 290;
+      const oy = 155;
+      const rPx = 180;
+      const thetaR = bRad - aRad; // below -x axis
+
+      // Endpoint B of diameter R (angle 180 - thetaR in screen coords -> -cos, +sin)
+      const bx = ox - rPx * Math.cos(thetaR);
+      const by = oy + rPx * Math.sin(thetaR);
+      const cx = (ox + bx) / 2;
+      const cy = (oy + by) / 2;
+      const radPx = rPx / 2;
+
+      // Force tips from O:
+      // Fc: left (-x)
+      const fcLen = rPx * Math.cos(thetaR);
+      const fcx = ox - fcLen;
+      const fcy = oy;
+
+      // N: angle alpha above -x -> (-cos(alpha), -sin(alpha))
+      const nLen = rPx * Math.cos(bRad);
+      const nx = ox - nLen * Math.cos(aRad);
+      const ny = oy - nLen * Math.sin(aRad);
+
+      // Fs: angle phi above -x -> (-cos(phi), -sin(phi))
+      const fsLen = rPx * Math.cos(pRad + bRad - aRad);
+      const fsx = ox - fsLen * Math.cos(pRad);
+      const fsy = oy - fsLen * Math.sin(pRad);
+
+      // Tool body polygon (right of rake face, rake face goes UP-RIGHT at angle alpha from vertical)
+      // Vertical UP is (ox, oy - 110). Tilted clockwise by alpha -> (ox + 110*sin(a), oy - 110*cos(a))
+      const rakeTopX = ox + 105 * Math.sin(aRad);
+      const rakeTopY = oy - 105 * Math.cos(aRad);
+      const toolBackX = ox + 135;
+      const toolBackY = oy - 40;
+
+      // Shear plane goes UP-LEFT at angle phi above -x
+      const shearEndX = ox - 125 * Math.cos(pRad);
+      const shearEndY = oy - 125 * Math.sin(pRad);
+
+      const opCut = highlight === `all` ? `1` : `0.25`;
+      const opFric = highlight === `all` || highlight === `friction` ? `1` : `0.2`;
+      const opShear = highlight === `all` || highlight === `shear` ? `1` : `0.2`;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arr-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--on-surface)" />
+          </marker>
+          <marker id="arr-d1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-1)" />
+          </marker>
+          <marker id="arr-d2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-2)" />
+          </marker>
+          <marker id="arr-d3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-3)" />
+          </marker>
+        </defs>
+
+        <!-- Workpiece reference & vertical reference -->
+        <line x1="25" y1="${oy}" x2="${ox + 120}" y2="${oy}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <line x1="${ox}" y1="${oy - 120}" x2="${ox}" y2="${oy + 190}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+        <!-- Tool Wedge -->
+        <polygon points="${ox},${oy} ${rakeTopX},${rakeTopY} ${toolBackX},${rakeTopY} ${toolBackX},${toolBackY}" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="${ox + 68}" y="${oy - 45}" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">PAHAT</text>
+        <text x="${ox + 6}" y="${oy - 85}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">α=${alpha}°</text>
+
+        <!-- Shear plane line -->
+        <line x1="${ox}" y1="${oy}" x2="${shearEndX}" y2="${shearEndY}" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 3" />
+        <text x="${shearEndX - 18}" y="${shearEndY - 8}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">Bidang Geser (φ=${phi}°)</text>
+
+        <!-- Merchant Circle -->
+        <circle cx="${cx}" cy="${cy}" r="${radPx}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+        <circle cx="${cx}" cy="${cy}" r="3" fill="var(--on-surface-variant)" />
+
+        <!-- Resultant R (Diameter) -->
+        <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="var(--on-surface)" stroke-width="2.5" marker-end="url(#arr-ink)" />
+        <text x="${cx + 8}" y="${cy + 14}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--on-surface)">R = ${R} N</text>
+
+        <!-- Pair 1: Fc & Ft -->
+        <g opacity="${opCut}">
+          <line x1="${ox}" y1="${oy}" x2="${fcx}" y2="${fcy}" stroke="var(--data-1)" stroke-width="2.5" marker-end="url(#arr-d1)" />
+          <line x1="${fcx}" y1="${fcy}" x2="${bx}" y2="${by}" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr-d1)" />
+          <text x="${(ox + fcx) / 2 - 12}" y="${oy + 16}" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-1)">Fc</text>
+          <text x="${fcx - 24}" y="${(fcy + by) / 2}" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-1)">Ft</text>
+        </g>
+
+        <!-- Pair 2: N & F -->
+        <g opacity="${opFric}">
+          <line x1="${ox}" y1="${oy}" x2="${nx}" y2="${ny}" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#arr-d2)" />
+          <line x1="${nx}" y1="${ny}" x2="${bx}" y2="${by}" stroke="var(--data-2)" stroke-width="2.5" marker-end="url(#arr-d2)" />
+          <text x="${nx - 16}" y="${ny - 6}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-2)">N (${Math.round(N)}N)</text>
+          <text x="${(nx + bx) / 2 - 68}" y="${(ny + by) / 2 + 12}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-2)">F (${Math.round(F)}N)</text>
+        </g>
+
+        <!-- Pair 3: Fs & Fn -->
+        <g opacity="${opShear}">
+          <line x1="${ox}" y1="${oy}" x2="${fsx}" y2="${fsy}" stroke="var(--data-3)" stroke-width="2.5" marker-end="url(#arr-d3)" />
+          <line x1="${fsx}" y1="${fsy}" x2="${bx}" y2="${by}" stroke="var(--data-3)" stroke-width="2" marker-end="url(#arr-d3)" />
+          <text x="${fsx - 16}" y="${fsy - 10}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-3)">Fs</text>
+          <text x="${(fsx + bx) / 2 + 6}" y="${(fsy + by) / 2}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-3)">Fn</text>
+        </g>
+
+        <!-- Origin point -->
+        <circle cx="${ox}" cy="${oy}" r="4.5" fill="var(--primary)" />
+        <text x="${ox + 8}" y="${oy + 15}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">Ujung Pahat (O)</text>
+        <text x="16" y="365" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Setiap sudut keliling di atas diameter R = 90° (siku-siku). Sudut antara N dan R = β = ${beta}°.</text>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 2: VELOCITY TRIANGLE & CUTTING ZONE VISUALIZATION
+    // =========================================================================
+    function onVtVSlider(val) {
+      const v = clamp(val, 20, 250);
+      const el = document.getElementById('vt-v-num');
+      if (el) el.value = v;
+      appState.vt.V = v;
+      updateVelocityLab();
+      persistState();
+    }
+    function onVtVNum(val) {
+      const v = clamp(val, 20, 250);
+      const el = document.getElementById('vt-v-slider');
+      if (el) el.value = v;
+      appState.vt.V = v;
+      updateVelocityLab();
+      persistState();
+    }
+    function onVtAlphaSlider(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('vt-alpha-num');
+      if (el) el.value = v;
+      appState.vt.alpha = v;
+      updateVelocityLab();
+      persistState();
+    }
+    function onVtAlphaNum(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('vt-alpha-slider');
+      if (el) el.value = v;
+      appState.vt.alpha = v;
+      updateVelocityLab();
+      persistState();
+    }
+    function onVtPhiSlider(val) {
+      const v = clamp(val, 15, 50);
+      const el = document.getElementById('vt-phi-num');
+      if (el) el.value = v;
+      appState.vt.phi = v;
+      updateVelocityLab();
+      persistState();
+    }
+    function onVtPhiNum(val) {
+      const v = clamp(val, 15, 50);
+      const el = document.getElementById('vt-phi-slider');
+      if (el) el.value = v;
+      appState.vt.phi = v;
+      updateVelocityLab();
+      persistState();
+    }
+
+    function updateVelocityLab() {
+      const { V, alpha, phi } = appState.vt;
+      const aRad = alpha * DEG;
+      const pRad = phi * DEG;
+      const denom = Math.cos(pRad - aRad);
+      const Vs = (V * Math.cos(aRad)) / denom;
+      const Vc = (V * Math.sin(pRad)) / denom;
+      const r = Math.sin(pRad) / denom;
+      const t1 = 0.25;
+      const t2 = t1 / r;
+      const gamma = 1 / Math.tan(pRad) + Math.tan(pRad - aRad);
+
+      const elVs = document.getElementById('vt-val-vs');
+      const elVc = document.getElementById('vt-val-vc');
+      const elGamma = document.getElementById('vt-val-gamma');
+      const elR = document.getElementById('vt-val-r');
+      const elNote = document.getElementById('vt-chip-note');
+
+      if (elVs) elVs.textContent = `${Vs.toFixed(1)} m/min`;
+      if (elVc) elVc.textContent = `${Vc.toFixed(1)} m/min`;
+      if (elGamma) elGamma.textContent = `${gamma.toFixed(2)}`;
+      if (elR) elR.textContent = `${r.toFixed(3)}`;
+      if (elNote) {
+        elNote.textContent = `Dengan t₁ = 0.25 mm dan φ = ${phi}°, rasio pemotongan r = t₁/t₂ = ${r.toFixed(3)}, sehingga geram menjadi t₂ = ${t2.toFixed(3)} mm dan mengalir dengan kecepatan Vc = ${Vc.toFixed(1)} m/min.`;
+      }
+
+      const svg = document.getElementById('vt-svg');
+      if (!svg) return;
+
+      // Left half: Physical cutting zone (origin tip at x=165, y=220)
+      const ox = 165;
+      const oy = 220;
+      const t1Px = 38;
+      // Shear plane endpoint from (ox, oy) UP-LEFT to y = oy - t1Px -> dx = t1Px / tan(phi)
+      const lsX = t1Px / Math.tan(pRad);
+      const shearTopX = ox - lsX;
+      const shearTopY = oy - t1Px;
+
+      // Chip thickness visually scaled by t2/t1 (clamped to keep inside SVG nicely)
+      const t2Px = Math.min(85, Math.max(18, t1Px / r));
+      // Rake face vector (UP-RIGHT): (sin(a), -cos(a))
+      const rakeLen = 130;
+      const rakeX = ox + rakeLen * Math.sin(aRad);
+      const rakeY = oy - rakeLen * Math.cos(aRad);
+      // Normal to rake face pointing UP-LEFT is (-cos(a), -sin(a))
+      // Chip outer boundary starts at (shearTopX, shearTopY) and goes parallel to rake face
+      const chipTopOuterX = shearTopX + rakeLen * Math.sin(aRad);
+      const chipTopOuterY = shearTopY - rakeLen * Math.cos(aRad);
+
+      // Right half: Velocity Triangle (tail of V at tx=460, ty=250; V points LEFT)
+      const maxVel = Math.max(V, Vs, Vc, 1);
+      const scale = 140 / maxVel;
+      const vLen = V * scale;
+      const tx = 465;
+      const ty = 250;
+      const vTipX = tx - vLen;
+      const vTipY = ty;
+      // Vs goes from (tx, ty) UP-LEFT at angle phi above -x
+      const vsLen = Vs * scale;
+      const vsTipX = tx - vsLen * Math.cos(pRad);
+      const vsTipY = ty - vsLen * Math.sin(pRad);
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="vt-arr-v" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-1)" />
+          </marker>
+          <marker id="vt-arr-vs" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-3)" />
+          </marker>
+          <marker id="vt-arr-vc" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--data-2)" />
+          </marker>
+        </defs>
+
+        <!-- Titles -->
+        <text x="16" y="24" font-family="var(--font-headline)" font-size="13" font-weight="800" fill="var(--on-surface)">A. Zona Potong &amp; Rambat Retak</text>
+        <text x="290" y="24" font-family="var(--font-headline)" font-size="13" font-weight="800" fill="var(--on-surface)">B. Segitiga Kecepatan</text>
+        <line x1="275" y1="16" x2="275" y2="340" stroke="var(--outline-variant)" stroke-width="1" />
+
+        <!-- Workpiece base -->
+        <rect x="20" y="${oy}" width="235" height="65" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5" />
+        <!-- Uncut chip layer -->
+        <polygon points="20,${oy} ${ox},${oy} ${shearTopX},${shearTopY} 20,${shearTopY}" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5" />
+        <text x="28" y="${oy - 14}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">t₁ = 0.25 mm</text>
+
+        <!-- Flowing Chip -->
+        <polygon points="${ox},${oy} ${shearTopX},${shearTopY} ${chipTopOuterX},${chipTopOuterY} ${rakeX},${rakeY}" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+
+        <!-- Tool -->
+        <polygon points="${ox},${oy} ${rakeX},${rakeY} ${ox + 85},${rakeY + 25} ${ox + 85},${oy}" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+        <text x="${ox + 26}" y="${oy - 18}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Pahat (α=${alpha}°)</text>
+
+        <!-- Shear Plane Crack Propagation -->
+        <line x1="${ox}" y1="${oy}" x2="${shearTopX}" y2="${shearTopY}" stroke="var(--data-3)" stroke-width="3" />
+        <text x="${Math.max(22, shearTopX - 28)}" y="${shearTopY - 10}" font-family="var(--font-label)" font-size="11" font-weight="800" fill="var(--data-3)">Retak Vs (φ=${phi}°)</text>
+
+        <!-- Cutting Velocity arrow on tool -->
+        <line x1="${ox + 60}" y1="${oy + 22}" x2="${ox - 10}" y2="${oy + 22}" stroke="var(--data-1)" stroke-width="2.5" marker-end="url(#vt-arr-v)" />
+        <text x="${ox + 4}" y="${oy + 40}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">V = ${V} m/min</text>
+
+        <!-- VELOCITY TRIANGLE (Right Side) -->
+        <!-- V vector (horizontal left) -->
+        <line x1="${tx}" y1="${ty}" x2="${vTipX}" y2="${vTipY}" stroke="var(--data-1)" stroke-width="3" marker-end="url(#vt-arr-v)" />
+        <text x="${(tx + vTipX) / 2 - 22}" y="${ty + 20}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-1)">V = ${V}</text>
+
+        <!-- Vs vector (from tx,ty to vsTipX,vsTipY) -->
+        <line x1="${tx}" y1="${ty}" x2="${vsTipX}" y2="${vsTipY}" stroke="var(--data-3)" stroke-width="3" marker-end="url(#vt-arr-vs)" />
+        <text x="${(tx + vsTipX) / 2 + 8}" y="${(ty + vsTipY) / 2 - 4}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-3)">Vs = ${Vs.toFixed(1)}</text>
+
+        <!-- Vc vector (from vTipX,vTipY to vsTipX,vsTipY) -->
+        <line x1="${vTipX}" y1="${vTipY}" x2="${vsTipX}" y2="${vsTipY}" stroke="var(--data-2)" stroke-width="3" marker-end="url(#vt-arr-vc)" />
+        <text x="${(vTipX + vsTipX) / 2 - 64}" y="${(vTipY + vsTipY) / 2}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="var(--data-2)">Vc = ${Vc.toFixed(1)}</text>
+
+        <!-- Angle annotations inside triangle -->
+        <text x="${tx - 46}" y="${ty - 8}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">φ=${phi}°</text>
+        <text x="${vTipX + 8}" y="${vTipY - 12}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">90°-α=${90 - alpha}°</text>
+        <text x="${vsTipX - 30}" y="${vsTipY - 12}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">90°-(φ-α)=${90 - (phi - alpha)}°</text>
+
+        <text x="16" y="362" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Analogi penjahit: V adalah dorongan tangan maju, Vs adalah cepatnya kain tersobek lurus di depan gunting.</text>
+      `;
+    }
+
+    // =========================================================================
+    // LAB 3: INTEGRATED CALCULATOR & MERCHANT OPTIMIZATION CURVE
+    // =========================================================================
+    function onCalcTheoryChange(val) {
+      appState.calc.theory = val;
+      const group = document.getElementById('calc-manual-phi-group');
+      const badge = document.getElementById('calc-theory-badge');
+      if (group) group.style.display = val === `manual` ? `flex` : `none`;
+      if (badge) {
+        if (val === `merchant`) badge.textContent = `Teori: Merchant`;
+        else if (val === `leeshaffer`) badge.textContent = `Teori: Lee & Shaffer`;
+        else badge.textContent = `Teori: Manual`;
+      }
+      updateIntegratedCalc();
+      persistState();
+    }
+
+    function onCalcAlphaSlider(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('calc-alpha-num');
+      if (el) el.value = v;
+      appState.calc.alpha = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+    function onCalcAlphaNum(val) {
+      const v = clamp(val, -10, 30);
+      const el = document.getElementById('calc-alpha-slider');
+      if (el) el.value = v;
+      appState.calc.alpha = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+
+    function onCalcBetaSlider(val) {
+      const v = clamp(val, 10, 45);
+      const el = document.getElementById('calc-beta-num');
+      if (el) el.value = v;
+      appState.calc.beta = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+    function onCalcBetaNum(val) {
+      const v = clamp(val, 10, 45);
+      const el = document.getElementById('calc-beta-slider');
+      if (el) el.value = v;
+      appState.calc.beta = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+
+    function onCalcPhiSlider(val) {
+      const v = clamp(val, 10, 55);
+      const el = document.getElementById('calc-phi-num');
+      if (el) el.value = v;
+      appState.calc.phi = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+    function onCalcPhiNum(val) {
+      const v = clamp(val, 10, 55);
+      const el = document.getElementById('calc-phi-slider');
+      if (el) el.value = v;
+      appState.calc.phi = v;
+      updateIntegratedCalc();
+      persistState();
+    }
+
+    function updateIntegratedCalc() {
+      const elV = document.getElementById('calc-v-num');
+      const elT1 = document.getElementById('calc-t1-num');
+      const elW = document.getElementById('calc-w-num');
+      const elTaus = document.getElementById('calc-taus-num');
+      const elDelta = document.getElementById('calc-delta-num');
+
+      const V = elV ? clamp(elV.value, 5, 500) : appState.calc.V;
+      const t1 = elT1 ? clamp(elT1.value, 0.05, 2.0) : appState.calc.t1;
+      const w = elW ? clamp(elW.value, 0.5, 15) : appState.calc.w;
+      const taus = elTaus ? clamp(elTaus.value, 50, 1200) : appState.calc.taus;
+      const delta = elDelta ? clamp(elDelta.value, 0, 1) : appState.calc.delta;
+
+      appState.calc.V = V;
+      appState.calc.t1 = t1;
+      appState.calc.w = w;
+      appState.calc.taus = taus;
+      appState.calc.delta = delta;
+
+      const { theory, alpha, beta } = appState.calc;
+      const phiMerchant = 45 + alpha / 2 - beta / 2;
+      const phiLee = 45 + alpha - beta;
+      let phi = appState.calc.phi;
+      if (theory === `merchant`) phi = phiMerchant;
+      else if (theory === `leeshaffer`) phi = phiLee;
+
+      const warnBox = document.getElementById('calc-warning-box');
+      const warnText = document.getElementById('calc-warning-text');
+
+      if (phi <= 5 || phi + beta - alpha >= 88) {
+        if (warnBox) warnBox.style.display = `flex`;
+        if (warnText) warnText.textContent = `Kombinasi sudut ekstrem (φ = ${phi.toFixed(1)}°, φ + β − α = ${(phi + beta - alpha).toFixed(1)}°). Dalam pemotongan nyata, sudut geser harus positif dan φ + β − α < 90°.`;
+      } else {
+        if (warnBox) warnBox.style.display = `none`;
+      }
+
+      const safePhi = Math.max(6, Math.min(75, phi));
+      const aRad = alpha * DEG;
+      const bRad = beta * DEG;
+      const pRad = safePhi * DEG;
+
+      // Kinematics
+      const r = Math.sin(pRad) / Math.cos(pRad - aRad);
+      const t2 = t1 / Math.max(0.05, r);
+      const Vs = (V * Math.cos(aRad)) / Math.cos(pRad - aRad); // m/min
+      const Vc = (V * Math.sin(pRad)) / Math.cos(pRad - aRad); // m/min
+      const gamma = 1 / Math.tan(pRad) + Math.tan(pRad - aRad);
+
+      const ls = t1 / Math.sin(pRad); // mm
+      const refLen = delta > 0 ? delta : ls; // mm
+      const VsMmPerSec = (Vs * 1000) / 60;
+      const gammaDot = VsMmPerSec / refLen;
+
+      // MRR (cm3/min): V(m/min)*1000(mm/m) * w(mm) * t1(mm) / 1000(mm3/cm3) = V * w * t1
+      const mrrCm3Min = V * w * t1;
+
+      // Forces (N): taus in MPa = N/mm2, w & t1 in mm -> N
+      const Fs = (taus * w * t1) / Math.sin(pRad);
+      const cosSum = Math.max(0.03, Math.cos(pRad + bRad - aRad));
+      const Fc = (Fs * Math.cos(bRad - aRad)) / cosSum;
+
+      // Power (W) = Fc(N) * V(m/s)
+      const Pc = Fc * (V / 60);
+      // Specific Cutting Energy (J/mm3) = Fc / (w * t1)
+      const uc = Fc / (w * t1);
+
+      const setTxt = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('calc-out-phi', `${safePhi.toFixed(1)}°`);
+      setTxt('calc-out-t2', `Tebal geram t₂ = ${t2.toFixed(3)} mm`);
+      setTxt('calc-out-fc', `${Math.round(Fc)} N`);
+      setTxt('calc-out-fs', `Gaya geser Fs = ${Math.round(Fs)} N`);
+      setTxt('calc-out-mrr', `${mrrCm3Min.toFixed(1)} cm³/min`);
+      setTxt('calc-out-uc', `${uc.toFixed(2)} J/mm³`);
+      setTxt('calc-out-pc', `Daya total Pc = ${Math.round(Pc)} W`);
+      setTxt('calc-out-vs', `${Vs.toFixed(1)} m/min`);
+      setTxt('calc-out-vc', `Vc = ${Vc.toFixed(1)} m/min`);
+      setTxt('calc-out-gdot', `${Math.round(gammaDot).toLocaleString('id-ID')} s⁻¹`);
+      setTxt('calc-out-gamma', `γ = ${gamma.toFixed(2)}`);
+
+      drawOptimizationChart(alpha, beta, taus, w, t1, safePhi, phiMerchant, phiLee);
+    }
+
+    function computeFcAtPhi(phiDeg, alpha, beta, taus, w, t1) {
+      const aRad = alpha * DEG;
+      const bRad = beta * DEG;
+      const pRad = phiDeg * DEG;
+      const denom = Math.sin(pRad) * Math.cos(pRad + bRad - aRad);
+      if (denom <= 0.02) return null;
+      return (taus * w * t1 * Math.cos(bRad - aRad)) / denom;
+    }
+
+    function drawOptimizationChart(alpha, beta, taus, w, t1, activePhi, phiMerchant, phiLee) {
+      const svg = document.getElementById('opt-svg');
+      if (!svg) return;
+
+      const padL = 56;
+      const padR = 24;
+      const padT = 32;
+      const padB = 46;
+      const W = 460;
+      const H = 310;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const phiMin = 10;
+      const phiMax = 65;
+
+      const pts = [];
+      for (let p = phiMin; p <= phiMax; p += 1) {
+        const fc = computeFcAtPhi(p, alpha, beta, taus, w, t1);
+        if (fc !== null && fc < 10000) pts.push({ p, fc });
+      }
+      if (pts.length < 2) return;
+
+      const fcMinVal = Math.min.apply(null, pts.map(function (d) { return d.fc; }));
+      const yMin = Math.floor((fcMinVal * 0.85) / 50) * 50;
+      const yMax = Math.ceil((Math.min(fcMinVal * 2.4, Math.max.apply(null, pts.map(function (d) { return d.fc; })))) / 100) * 100;
+
+      const xMap = function (p) { return padL + ((p - phiMin) / (phiMax - phiMin)) * plotW; };
+      const yMap = function (fc) {
+        const clamped = Math.min(yMax, Math.max(yMin, fc));
+        return padT + plotH - ((clamped - yMin) / Math.max(1, yMax - yMin)) * plotH;
+      };
+
+      const pathD = pts
+        .filter(function (d) { return d.fc <= yMax * 1.05; })
+        .map(function (d, idx) { return `${idx === 0 ? 'M' : 'L'} ${xMap(d.p).toFixed(1)} ${yMap(d.fc).toFixed(1)}`; })
+        .join(' ');
+
+      const fcMerchant = computeFcAtPhi(phiMerchant, alpha, beta, taus, w, t1);
+      const fcActive = computeFcAtPhi(activePhi, alpha, beta, taus, w, t1);
+      const fcLee = phiLee >= phiMin && phiLee <= phiMax ? computeFcAtPhi(phiLee, alpha, beta, taus, w, t1) : null;
+
+      // Gridlines (4 horizontal ticks)
+      let gridHtml = ``;
+      for (let i = 0; i <= 4; i++) {
+        const val = yMin + ((yMax - yMin) * i) / 4;
+        const gy = yMap(val);
+        gridHtml += `
+          <line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--outline-variant)" stroke-width="1" />
+          <text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${Math.round(val)}</text>
+        `;
+      }
+
+      // X ticks
+      let xTicksHtml = ``;
+      [15, 25, 35, 45, 55].forEach(function (xp) {
+        const gx = xMap(xp);
+        xTicksHtml += `<text x="${gx}" y="${H - 22}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${xp}°</text>`;
+      });
+
+      const merchMarker = fcMerchant ? `
+        <line x1="${xMap(phiMerchant)}" y1="${padT}" x2="${xMap(phiMerchant)}" y2="${padT + plotH}" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <circle cx="${xMap(phiMerchant)}" cy="${yMap(fcMerchant)}" r="5" fill="var(--data-1)" />
+        <text x="${xMap(phiMerchant) + 6}" y="${padT + 14}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">Merchant φ=${phiMerchant.toFixed(1)}° (Min)</text>
+      ` : ``;
+
+      const leeMarker = fcLee ? `
+        <circle cx="${xMap(phiLee)}" cy="${yMap(fcLee)}" r="5" fill="var(--data-2)" />
+        <text x="${Math.max(padL + 4, xMap(phiLee) - 68)}" y="${Math.max(padT + 30, yMap(fcLee) - 10)}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">L&amp;S φ=${phiLee.toFixed(1)}°</text>
+      ` : ``;
+
+      const activeRing = fcActive ? `
+        <circle cx="${xMap(activePhi)}" cy="${yMap(fcActive)}" r="8" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+      ` : ``;
+
+      svg.innerHTML = `
+        <text x="${padL}" y="18" font-family="var(--font-headline)" font-size="13" font-weight="800" fill="var(--on-surface)">Kurva Optimasi Gaya Potong Fc (N) terhadap Sudut Geser φ</text>
+        ${gridHtml}
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1.5" />
+        ${xTicksHtml}
+        <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">Sudut Geser φ (derajat)</text>
+
+        <path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+        ${merchMarker}
+        ${leeMarker}
+        ${activeRing}
+      `;
+    }
+
+    // =========================================================================
+    // MODUL 6: INTERACTIVE GATE QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      QUIZ_DATA.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === q.correctIndex;
+
+        let optionsHtml = ``;
+        q.options.forEach(function (opt, oIdx) {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (oIdx === q.correctIndex) cls += ` quiz-option-btn--correct`;
+            else if (oIdx === chosen) cls += ` quiz-option-btn--wrong`;
+          }
+          optionsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">
+              <span class="quiz-letter">${letters[oIdx]}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const insetCls = isCorrect ? `inset inset--positive` : `inset inset--error`;
+          const statusTitle = isCorrect ? `Tepat Sekali!` : `Belum Tepat — Mari Kita Luruskan`;
+          feedbackHtml = `
+            <div class="${insetCls}">
+              <span class="inset-label">${statusTitle}</span>
+              <p>${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card" aria-label="Pertanyaan ${qIdx + 1}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="status-tag">Soal ${qIdx + 1} dari ${QUIZ_DATA.length}</span>
+              ${isAnswered ? `<span style="font-weight: 700; font-size: var(--label-size); color: ${isCorrect ? 'var(--positive)' : 'var(--error)'};">${isCorrect ? 'BENAR' : 'PERLU REVIEW'}</span>` : ``}
+            </div>
+            <p style="font-weight: 700;">${q.question}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateProgressUI();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuizInline(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengosongkan kuis`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Jawaban Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING & SHORT NOTES SIDEBAR
+    // =========================================================================
+    function toggleStepComplete(stepNum) {
+      const idx = appState.completedSteps.indexOf(stepNum);
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function resetAllProgressInline(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk reset semua`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Semua Progres`;
+      appState.completedSteps = [];
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const totalModules = 5;
+      const doneCount = appState.completedSteps.length;
+
+      for (let i = 1; i <= totalModules; i++) {
+        const done = appState.completedSteps.includes(i);
+        const badge = document.getElementById(`badge-${i}`);
+        const sbBadge = document.getElementById(`sb-badge-${i}`);
+        const btn = document.getElementById(`btn-complete-${i}`);
+
+        if (badge) {
+          badge.classList.toggle(`step-badge--done`, done);
+          badge.textContent = done ? `✓` : `${i}`;
+        }
+        if (sbBadge) {
+          sbBadge.classList.toggle(`step-badge--done`, done);
+          sbBadge.textContent = done ? `✓` : `${i}`;
+        }
+        if (btn) {
+          btn.textContent = done ? `Selesai ✓ (Klik untuk batal)` : `Tandai Modul ${i} Selesai`;
+          btn.classList.toggle(`button--active-toggle`, done);
+        }
+      }
+
+      let correctCount = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correctIndex) correctCount++;
+      });
+
+      const hTag = document.getElementById('header-progress-tag');
+      const sbMod = document.getElementById('sb-modules-count');
+      const sbQuiz = document.getElementById('sb-quiz-count');
+      const qSummary = document.getElementById('quiz-score-summary');
+
+      if (hTag) hTag.textContent = `${doneCount} / ${totalModules} Modul Selesai`;
+      if (sbMod) sbMod.textContent = `${doneCount} / ${totalModules}`;
+      if (sbQuiz) sbQuiz.textContent = `${correctCount} / ${QUIZ_DATA.length}`;
+      if (qSummary) qSummary.textContent = `${correctCount} / ${QUIZ_DATA.length} Terjawab Benar`;
+    }
+
+    function syncInputsFromState() {
+      const setVal = function (id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('mc-alpha-slider', appState.mc.alpha);
+      setVal('mc-alpha-num', appState.mc.alpha);
+      setVal('mc-beta-slider', appState.mc.beta);
+      setVal('mc-beta-num', appState.mc.beta);
+      setVal('mc-phi-slider', appState.mc.phi);
+      setVal('mc-phi-num', appState.mc.phi);
+      setVal('mc-r-slider', appState.mc.R);
+      setVal('mc-r-num', appState.mc.R);
+
+      setVal('vt-v-slider', appState.vt.V);
+      setVal('vt-v-num', appState.vt.V);
+      setVal('vt-alpha-slider', appState.vt.alpha);
+      setVal('vt-alpha-num', appState.vt.alpha);
+      setVal('vt-phi-slider', appState.vt.phi);
+      setVal('vt-phi-num', appState.vt.phi);
+
+      setVal('calc-theory', appState.calc.theory);
+      setVal('calc-alpha-slider', appState.calc.alpha);
+      setVal('calc-alpha-num', appState.calc.alpha);
+      setVal('calc-beta-slider', appState.calc.beta);
+      setVal('calc-beta-num', appState.calc.beta);
+      setVal('calc-phi-slider', appState.calc.phi);
+      setVal('calc-phi-num', appState.calc.phi);
+      setVal('calc-v-num', appState.calc.V);
+      setVal('calc-t1-num', appState.calc.t1);
+      setVal('calc-w-num', appState.calc.w);
+      setVal('calc-taus-num', appState.calc.taus);
+      setVal('calc-delta-num', appState.calc.delta);
+
+      const group = document.getElementById('calc-manual-phi-group');
+      const badge = document.getElementById('calc-theory-badge');
+      if (group) group.style.display = appState.calc.theory === `manual` ? `flex` : `none`;
+      if (badge) {
+        badge.textContent = appState.calc.theory === `merchant` ? `Teori: Merchant` : (appState.calc.theory === `leeshaffer` ? `Teori: Lee & Shaffer` : `Teori: Manual`);
+      }
+    }
+
+    function renderMathSafely() {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: `$$`, right: `$$`, display: true },
+              { left: `$`, right: `$`, display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          // Graceful fallback if KaTeX fails
+        }
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (saved.mc && typeof saved.mc === 'object') appState.mc = Object.assign(appState.mc, saved.mc);
+            if (saved.vt && typeof saved.vt === 'object') appState.vt = Object.assign(appState.vt, saved.vt);
+            if (saved.calc && typeof saved.calc === 'object') appState.calc = Object.assign(appState.calc, saved.calc);
+          }
+        } catch (e) {
+          // Use default state
+        }
+      }
+
+      syncInputsFromState();
+      updateMcHighlightButtons();
+      updateMerchantCircle();
+      updateVelocityLab();
+      updateIntegratedCalc();
+      renderQuiz();
+      updateProgressUI();
+      renderMathSafely();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

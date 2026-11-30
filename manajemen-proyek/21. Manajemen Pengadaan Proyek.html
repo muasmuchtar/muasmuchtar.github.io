@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Panduan Interaktif Manajemen Pengadaan Proyek (Project Procurement Management)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3.1vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & editorial typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Cards & Mentor Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+
+    .mentor-note {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .mentor-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: var(--secondary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    .mentor-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-pill-check {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      min-height: 36px;
+      padding: 0.25rem 0.625rem;
+    }
+    .btn-pill-check.is-done {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Tags / Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Layout Helpers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Progress & Chapter Index */
+    .learning-roadmap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chapter-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .chapter-link {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .chapter-link.is-completed {
+      border-left: 3px solid var(--positive);
+    }
+    .chapter-link-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-cell {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* Interactive Stage Explorer */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-tab-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-tab-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .stage-tab-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .stage-tab-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 9-Step Plan Stepper */
+    .plan-stepper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .plan-step-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .plan-step-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .plan-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .plan-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .plan-step-btn.is-active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .input-box, .select-box {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-box {
+      padding-right: 2rem;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Metric Tiles */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-tile-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .metric-tile-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* SVG Diagram Containers */
+    .svg-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive-node:hover {
+      opacity: 0.88;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      min-height: 310px;
+      width: 100%;
+    }
+
+    /* Checklist & Myths */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item.is-checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .check-box-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--surface-container-low);
+      color: var(--on-primary);
+    }
+    .checklist-item.is-checked .check-box-mark {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .clean-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Responsive adjustments */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .dual-control {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 820px) {
+      .split-asymmetric,
+      .split-balanced,
+      .plan-stepper-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .mentor-note {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- OPENING DOSSIER HEADER -->
+    <header class="section-block">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">MODUL PEMBELAJARAN INTERAKTIF</span>
+            <span class="dossier-meta">MANAJEMEN PENGADAAN PROYEK &middot; 7 BAB TERSTRUKTUR</span>
+          </div>
+          <span class="dossier-meta" id="saved-status-label">PROGRES BELAJAR SIAP</span>
+        </div>
+        <h1 class="hero-title">Menguasai Manajemen Pengadaan Proyek: Langkah demi Langkah</h1>
+        <p class="standfirst">
+          Panduan terbimbing untuk memahami bagaimana tim proyek merencanakan, memilih mitra, merancang kontrak, mengendalikan kinerja pemasok, dan menutup pengadaan secara profesional.
+        </p>
+      </div>
+
+      <div class="mentor-note">
+        <div class="mentor-badge" aria-hidden="true">
+          <i data-lucide="graduation-cap" width="20" height="20"></i>
+        </div>
+        <div>
+          <div class="mentor-label">Pengantar Pengajar</div>
+          <p>
+            Selamat datang di sesi pembelajaran terstruktur mengenai <strong>Project Procurement Management</strong>. Banyak orang mengira pengadaan hanyalah urusan administratif membeli barang dan membayar faktur. Di kelas ini, kita akan belajar bersama mengapa pengadaan justru merupakan keputusan strategis yang menentukan biaya, jadwal, mutu, dan risiko sebuah proyek. Ikuti setiap bab secara berurutan, coba simulator keputusannya, dan tandai bab yang sudah Anda kuasai.
+          </p>
+        </div>
+      </div>
+
+      <!-- LEARNING PROGRESS & CHAPTER INDEX -->
+      <section class="learning-roadmap" aria-label="Peta Progres Pembelajaran">
+        <div class="progress-header">
+          <div>
+            <h2 class="subhead-title">Peta Perjalanan Belajar Anda</h2>
+            <p class="control-hint" id="progress-summary-text">0 dari 7 bab telah ditandai selesai. Klik bab di bawah untuk melompat langsung.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>Reset Progres</span>
+          </button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+        <nav class="chapter-nav-grid" aria-label="Daftar Bab">
+          <a href="#bab-1" class="chapter-link" id="nav-bab-1">
+            <span class="index-num">01</span>
+            <span class="chapter-link-title">Konsep Dasar &amp; Perbedaan Purchasing</span>
+          </a>
+          <a href="#bab-2" class="chapter-link" id="nav-bab-2">
+            <span class="index-num">02</span>
+            <span class="chapter-link-title">4 Tahapan Siklus Pengadaan Proyek</span>
+          </a>
+          <a href="#bab-3" class="chapter-link" id="nav-bab-3">
+            <span class="index-num">03</span>
+            <span class="chapter-link-title">Laboratorium Analisis Make-or-Buy</span>
+          </a>
+          <a href="#bab-4" class="chapter-link" id="nav-bab-4">
+            <span class="index-num">04</span>
+            <span class="chapter-link-title">Jenis Kontrak &amp; Alokasi Risiko</span>
+          </a>
+          <a href="#bab-5" class="chapter-link" id="nav-bab-5">
+            <span class="index-num">05</span>
+            <span class="chapter-link-title">Dokumen &amp; Pembobotan Vendor</span>
+          </a>
+          <a href="#bab-6" class="chapter-link" id="nav-bab-6">
+            <span class="index-num">06</span>
+            <span class="chapter-link-title">Kontrol Risiko, Peran PM &amp; Mitos</span>
+          </a>
+          <a href="#bab-7" class="chapter-link" id="nav-bab-7">
+            <span class="index-num">07</span>
+            <span class="chapter-link-title">Studi Kasus Nyata &amp; Kuis Akhir</span>
+          </a>
+        </nav>
+      </section>
+    </header>
+
+    <!-- BAB 1 -->
+    <section id="bab-1" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 01</span>
+            <span class="dossier-meta">PONDASI KONSEP &amp; URGENSI BISNIS</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-1" onclick="toggleChapterDone(1)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Pengadaan Proyek Bukan Sekadar Membeli Barang, Melainkan Mengelola Kapabilitas Eksternal</h2>
+        <p class="standfirst">
+          Memahami definisi pengadaan proyek, posisi pembeli vs. penjual, serta garis pembeda antara Procurement, Purchasing, dan pengadaan operasional harian.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="figure-card">
+          <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Apa Itu Project Procurement Management?</h3>
+          <p>
+            <strong>Manajemen pengadaan proyek</strong> adalah proses terstruktur untuk memperoleh dan mengelola barang, jasa, keahlian, atau hasil kerja dari pemasok eksternal agar proyek dapat memenuhi persyaratannya. Ruang lingkupnya dimulai jauh sebelum pesanan dibuat—mulai dari memutuskan pekerjaan apa yang dialihdayakan, menyusun dokumen pengadaan, memilih vendor, menetapkan kontrak, memantau kinerja, mengendalikan perubahan, menerima hasil kerja, hingga menutup setiap perjanjian secara resmi.
+          </p>
+          <p>
+            Dalam praktiknya, organisasi Anda bisa berdiri sebagai <strong>pembeli (buyer)</strong> yang memperoleh input proyek, atau sebagai <strong>penjual (seller)</strong> yang mengerjakan proyek berdasarkan kontrak. Keduanya sama-sama menciptakan kewajiban hukum dan komersial yang harus direncanakan dan ditutup dengan disiplin.
+          </p>
+          <div class="metric-row" style="margin-top: var(--space-md);">
+            <div class="metric-tile">
+              <span class="metric-tile-label">Bentuk Input</span>
+              <span class="metric-tile-val">Barang, Jasa &amp; IP</span>
+              <span class="control-hint">Material fisik, perangkat lunak, konsultan, konstruksi, asuransi, hingga deliverable utuh.</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile-label">Esensi Utama</span>
+              <span class="metric-tile-val">Relasi Terkelola</span>
+              <span class="control-hint">Menghubungkan kebutuhan proyek dengan kapabilitas pasar menjadi kontrak terkendali.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG 1: Purchasing vs Procurement Visual -->
+        <div class="svg-panel">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">ILUSTRASI KONSEP: TRANSAKSI VS. SIKLUS PENUH</div>
+          <svg viewBox="0 0 420 290" role="img" aria-label="Diagram perbandingan cakupan Purchasing yang berada di dalam cakupan Project Procurement">
+            <rect x="8" y="12" width="404" height="266" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="24" y="38" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-size="15" font-weight="600">Project Procurement (Siklus Penuh Proyek)</text>
+            <text x="24" y="56" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Menjaga nilai, biaya, jadwal, mutu, dan alokasi risiko proyek</text>
+
+            <!-- Outer lifecycle boxes -->
+            <rect x="24" y="72" width="114" height="50" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="34" y="93" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">01. RENCANA</text>
+            <text x="34" y="110" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Make-or-Buy &amp; SOW</text>
+
+            <rect x="153" y="72" width="114" height="50" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="163" y="93" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">02. SELEKSI</text>
+            <text x="163" y="110" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">RFP, Evaluasi, Kontrak</text>
+
+            <rect x="282" y="72" width="114" height="50" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="292" y="93" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">03. KENDALI</text>
+            <text x="292" y="110" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">KPI, Perubahan, Klaim</text>
+
+            <!-- Inner Purchasing Highlight Box -->
+            <rect x="24" y="142" width="243" height="68" rx="4" fill="var(--tertiary-soft)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <rect x="34" y="151" width="94" height="18" rx="2" fill="var(--primary-container)"/>
+            <text x="41" y="164" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">PURCHASING</text>
+            <text x="34" y="185" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Transaksi Order &amp; Pembayaran</text>
+            <text x="34" y="201" fill="var(--tertiary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Purchase Requisition, PO, Penerimaan, Faktur</text>
+
+            <rect x="282" y="142" width="114" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.5"/>
+            <text x="292" y="164" fill="var(--positive)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">04. TUTUP</text>
+            <text x="292" y="182" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Serah Terima</text>
+            <text x="292" y="198" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">&amp; Lessons Learned</text>
+
+            <!-- Connector arrows -->
+            <line x1="138" y1="97" x2="153" y2="97" stroke="var(--secondary)" stroke-width="1.5"/>
+            <line x1="267" y1="97" x2="282" y2="97" stroke="var(--secondary)" stroke-width="1.5"/>
+            <line x1="339" y1="122" x2="339" y2="142" stroke="var(--secondary)" stroke-width="1.5"/>
+
+            <text x="24" y="242" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">
+              Pelajaran Kunci: Purchasing hanyalah satu sub-aktivitas di dalam siklus
+            </text>
+            <text x="24" y="258" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">
+              pengadaan proyek yang dimulai sejak perencanaan awal hingga penutupan.
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Switcher -->
+      <div class="figure-card">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="subhead-title">Bandingkan Perbedaan Mendasar</h3>
+            <p class="control-hint">Pilih sudut pandang perbandingan untuk melihat perbedaan tanggung jawab secara jelas.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary is-active" id="cmp-btn-purchasing" onclick="switchComparison('purchasing')">
+              Procurement vs. Purchasing
+            </button>
+            <button type="button" class="btn btn-secondary" id="cmp-btn-general" onclick="switchComparison('general')">
+              Project vs. General Procurement
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="cmp-table-head"></tr>
+            </thead>
+            <tbody id="cmp-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7 Reasons Importance -->
+      <div>
+        <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Mengapa Pengadaan Menentukan Nasib Proyek?</h3>
+        <p style="margin-bottom: var(--space-md);">
+          Rencana teknis yang brilian tetap bisa gagal jika peralatan utama terlambat tiba, vendor salah memahami cakupan kerja, atau kontrak menaruh risiko pada pihak yang salah. Berikut tujuh fungsi perlindungan yang diberikan pengadaan terstruktur:
+        </p>
+        <div class="card-grid">
+          <article class="figure-card-tight">
+            <span class="index-num">01</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Pengendalian Biaya</h4>
+            <p class="control-hint">Menetapkan estimasi realistis, batas komersial, syarat pembayaran, dan ambang persetujuan anggaran.</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">02</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Perlindungan Jadwal</h4>
+            <p class="control-hint">Menyelaraskan masa tender, mobilisasi pemasok, waktu manufaktur, pengiriman, dan inspeksi dengan jadwal proyek.</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">03</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Jaminan Kualitas</h4>
+            <p class="control-hint">Spesifikasi, service level, prosedur pengujian, dan kriteria penerimaan mendefinisikan standar hasil yang sah.</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">04</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Alokasi Risiko</h4>
+            <p class="control-hint">Klausul kontrak membagi tanggung jawab kepada pihak yang paling mampu mengelolanya (walau risiko tidak hilang sepenuhnya).</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">05</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Kepatuhan &amp; Audit</h4>
+            <p class="control-hint">Mendukung kebijakan organisasi, aturan hukum, perizinan, kerahasiaan, pengadaan etis, dan jejak audit.</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">06</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Akses Kapabilitas</h4>
+            <p class="control-hint">Memperoleh keahlian khusus, teknologi, fasilitas, kapasitas, atau hak kekayaan intelektual yang tidak dimiliki tim internal.</p>
+          </article>
+          <article class="figure-card-tight">
+            <span class="index-num">07</span>
+            <h4 class="subhead-title" style="margin: var(--space-xs) 0;">Akuntabilitas Jelas</h4>
+            <p class="control-hint">Pembagian tugas tertulis, milestone, ekspektasi laporan, dan mekanisme sengketa mencegah ambiguitas antara pembeli dan penjual.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="mentor-note">
+        <div class="mentor-badge" aria-hidden="true">
+          <i data-lucide="lightbulb" width="20" height="20"></i>
+        </div>
+        <div>
+          <div class="mentor-label">Catatan Pengajar &mdash; Aturan Emas Bab 01</div>
+          <p>
+            Jangan pernah memilih pemasok hanya karena harga penawaran awal terlihat paling murah. Keputusan pengadaan harus mendukung <strong>business case proyek</strong>: perhatikan total biaya kepemilikan, keandalan pengiriman, kapabilitas teknis, paparan risiko, pemeliharaan, dan nilai jangka panjang.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 2 -->
+    <section id="bab-2" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 02</span>
+            <span class="dossier-meta">SIKLUS HIDUP &amp; PERENCANAAN PENGADAAN</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-2" onclick="toggleChapterDone(2)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Empat Tahapan Utama Siklus Pengadaan Proyek</h2>
+        <p class="standfirst">
+          Dari memutuskan apa yang perlu diperoleh secara eksternal hingga menutup perjanjian setelah seluruh kewajiban terpenuhi. Klik setiap tahap untuk membedah tujuan, aktivitas, dan pengawasannya.
+        </p>
+      </div>
+
+      <!-- Interactive 4-Stage SVG + Details -->
+      <div class="figure-card" style="display: grid; gap: var(--space-lg);">
+        <div class="svg-panel" style="background: var(--background);">
+          <div class="dossier-meta" style="margin-bottom: var(--space-sm);">DIAGRAM ALUR INTERAKTIF &mdash; KLIK TAHAP UNTUK MEMPELAJARI DETAILNYA</div>
+          <svg viewBox="0 0 840 150" role="img" aria-label="Diagram 4 tahapan siklus pengadaan proyek: Plan, Conduct, Control, Close">
+            <!-- Connector arrows -->
+            <line x1="192" y1="68" x2="222" y2="68" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="220,63 230,68 220,73" fill="var(--outline)"/>
+            <line x1="402" y1="68" x2="432" y2="68" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="430,63 440,68 430,73" fill="var(--outline)"/>
+            <line x1="612" y1="68" x2="642" y2="68" stroke="var(--outline)" stroke-width="2"/>
+            <polygon points="640,63 650,68 640,73" fill="var(--outline)"/>
+
+            <!-- Feedback loop from Close/Control to Plan (Lessons Learned) -->
+            <path d="M 730 112 L 730 134 L 106 134 L 106 116" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <polygon points="101,118 106,109 111,118" fill="var(--secondary)"/>
+            <rect x="330" y="124" width="180" height="18" rx="2" fill="var(--background)"/>
+            <text x="420" y="137" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">UMPAN BALIK &amp; LESSONS LEARNED</text>
+
+            <!-- Node 1 -->
+            <g class="svg-interactive-node" onclick="selectLifecycleStage(0)">
+              <rect id="svg-stage-rect-0" x="16" y="24" width="176" height="86" rx="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text id="svg-stage-num-0" x="30" y="46" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TAHAP 01</text>
+              <text id="svg-stage-title-0" x="30" y="68" fill="var(--on-primary)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">Plan Procurement</text>
+              <text id="svg-stage-sub-0" x="30" y="89" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rencana &amp; Strategi</text>
+            </g>
+
+            <!-- Node 2 -->
+            <g class="svg-interactive-node" onclick="selectLifecycleStage(1)">
+              <rect id="svg-stage-rect-1" x="230" y="24" width="172" height="86" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text id="svg-stage-num-1" x="244" y="46" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TAHAP 02</text>
+              <text id="svg-stage-title-1" x="244" y="68" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">Conduct &amp; Award</text>
+              <text id="svg-stage-sub-1" x="244" y="89" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Tender &amp; Kontrak</text>
+            </g>
+
+            <!-- Node 3 -->
+            <g class="svg-interactive-node" onclick="selectLifecycleStage(2)">
+              <rect id="svg-stage-rect-2" x="440" y="24" width="172" height="86" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text id="svg-stage-num-2" x="454" y="46" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TAHAP 03</text>
+              <text id="svg-stage-title-2" x="454" y="68" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">Control Suppliers</text>
+              <text id="svg-stage-sub-2" x="454" y="89" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Pantau &amp; Ubah Resmi</text>
+            </g>
+
+            <!-- Node 4 -->
+            <g class="svg-interactive-node" onclick="selectLifecycleStage(3)">
+              <rect id="svg-stage-rect-3" x="650" y="24" width="174" height="86" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text id="svg-stage-num-3" x="664" y="46" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TAHAP 04</text>
+              <text id="svg-stage-title-3" x="664" y="68" fill="var(--on-surface)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">Close Procurement</text>
+              <text id="svg-stage-sub-3" x="664" y="89" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Terima &amp; Arsipkan</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="Pilih Tahap Siklus Pengadaan">
+          <button type="button" class="stage-tab-btn is-active" id="stage-tab-0" onclick="selectLifecycleStage(0)">
+            <span class="index-num">01</span>
+            <span class="stage-tab-name">Plan Procurement</span>
+            <span class="stage-tab-sub">Menentukan kebutuhan &amp; tata kelola</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="stage-tab-1" onclick="selectLifecycleStage(1)">
+            <span class="index-num">02</span>
+            <span class="stage-tab-name">Conduct Procurements</span>
+            <span class="stage-tab-sub">Penawaran, evaluasi &amp; tanda tangan</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="stage-tab-2" onclick="selectLifecycleStage(2)">
+            <span class="index-num">03</span>
+            <span class="stage-tab-name">Control Procurements</span>
+            <span class="stage-tab-sub">Kinerja, faktur, perubahan &amp; klaim</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="stage-tab-3" onclick="selectLifecycleStage(3)">
+            <span class="index-num">04</span>
+            <span class="stage-tab-name">Close Procurements</span>
+            <span class="stage-tab-sub">Serah terima, audit &amp; pembelajaran</span>
+          </button>
+        </div>
+
+        <div id="lifecycle-detail-panel" class="split-asymmetric" style="padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- 9-Step Procurement Plan Builder + 8 Key Inputs -->
+      <div class="figure-card">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="tag tag-secondary" style="margin-bottom: var(--space-xs);">PENDALAMAN TAHAP 01</span>
+          <h3 class="subhead-title">9 Langkah Menyusun Project Procurement Management Plan</h3>
+          <p class="control-hint">Perencanaan yang kuat memberi tim kerangka keputusan yang terukur, bukan keputusan komersial dadakan di bawah tekanan jadwal. Klik langkah 01–09 di sebelah kiri untuk membaca panduan pengajar.</p>
+        </div>
+
+        <div class="plan-stepper-grid">
+          <div class="plan-step-list" id="plan-step-buttons"></div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="figure-card-tight" style="background: var(--background);" id="plan-step-detail"></div>
+            <div class="mentor-note" style="border-radius: var(--rounded);">
+              <div class="mentor-badge" aria-hidden="true">
+                <i data-lucide="folder-kanban" width="18" height="18"></i>
+              </div>
+              <div>
+                <div class="mentor-label">8 Input Kunci Sebelum Memulai Langkah 01</div>
+                <p style="font-size: 0.9375rem;">
+                  Pastikan Anda sudah membaca: <strong>Scope baseline</strong>, <strong>Requirements documentation</strong> (teknis, keselamatan, keamanan, regulasi), <strong>Project schedule</strong> (lead time &amp; ketergantungan), <strong>Resource requirements</strong>, <strong>Cost estimates</strong> (untuk evaluasi penawaran), <strong>Risk register</strong>, <strong>Organizational policies</strong> (batas wewenang &amp; vendor pre-qualified), serta <strong>Market conditions</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="control-hint">
+        Catatan metodologi: Keempat tahapan di atas merupakan kerangka ajar yang sangat praktis. Dalam standar modern seperti PMI PMBOK Guide edisi terbaru, organisasi bebas menggabungkan, menamai ulang, atau mengulang tahapan tersebut sesuai industri dan pendekatan pengiriman proyek (waterfall maupun agile).
+      </p>
+    </section>
+
+    <!-- BAB 3 -->
+    <section id="bab-3" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 03</span>
+            <span class="dossier-meta">ANALISIS MAKE-OR-BUY &amp; SIMULATOR KASUS</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-3" onclick="toggleChapterDone(3)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Analisis Make-or-Buy: Kapan Mengerjakan Sendiri, Kapan Menggandeng Vendor?</h2>
+        <p class="standfirst">
+          Keputusan make-or-buy membandingkan pengerjaan internal dengan pembelian, outsourcing, atau penyewaan. Kuncinya bukan sekadar melihat selisih harga penawaran, melainkan menilai total nilai, kapasitas, jadwal, dan risiko strategis.
+        </p>
+      </div>
+
+      <!-- 8 Decision Factors -->
+      <div class="card-grid">
+        <div class="figure-card-tight">
+          <span class="tag">01 &middot; BIAYA LANGSUNG</span>
+          <p class="control-hint" style="margin-top: var(--space-xs);">Tenaga kerja internal, material, peralatan, dan overhead vs. harga beli, pengiriman, setup, pajak, dan administrasi kontrak.</p>
+        </div>
+        <div class="figure-card-tight">
+          <span class="tag">02 &middot; BIAYA SIKLUS HIDUP</span>
+          <p class="control-hint" style="margin-top: var(--space-xs);">Pelatihan, pemeliharaan, pembaruan, dukungan purna jual, transisi, dan biaya pengelolaan pemasok.</p>
+        </div>
+        <div class="figure-card-tight">
+          <span class="tag">03 &middot; KAPASITAS &amp; KAPABILITAS</span>
+          <p class="control-hint" style="margin-top: var(--space-xs);">Apakah tim internal punya waktu tanpa menunda prioritas lain? Apakah keahlian dan sertifikasi teknisnya tersedia?</p>
+        </div>
+        <div class="figure-card-tight">
+          <span class="tag">04 &middot; JADWAL, RISIKO &amp; KONTROL</span>
+          <p class="control-hint" style="margin-top: var(--space-xs);">Lead time vendor vs. pengembangan internal, keamanan data/IP, ketergantungan pemasok, dan kondisi persaingan pasar.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Make-or-Buy Simulator (Grounded in Nova Retail Case) -->
+      <div class="figure-card card-wrapper">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-pill" style="margin-bottom: var(--space-xs);">SIMULATOR INTERAKTIF</span>
+            <h3 class="subhead-title">Laboratorium Keputusan Make-or-Buy (Studi Kasus: Nova Retail)</h3>
+            <p class="control-hint">
+              Nova Retail perlu membangun antarmuka antara platform cloud baru dan sistem inventaris lama (legacy). Gunakan preset skenario atau ubah angka di bawah untuk melihat bagaimana mentor mengevaluasi keputusan.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary" onclick="loadMobPreset('nova')">Kasus Asli Nova Retail</button>
+            <button type="button" class="btn btn-secondary" onclick="loadMobPreset('internal')">Skenario Tim Internal Luang</button>
+            <button type="button" class="btn btn-secondary" onclick="loadMobPreset('coreip')">Skenario Rahasia Inti (IP)</button>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <!-- Inputs -->
+          <div style="display: grid; gap: var(--space-md); background: var(--background); padding: var(--space-md); border: var(--card-border); border-radius: var(--rounded-lg);">
+            <div class="control-group">
+              <label class="control-label" for="mob-internal-cost">
+                <span>Estimasi Biaya Pengerjaan Internal (USD)</span>
+              </label>
+              <div class="dual-control">
+                <input type="range" id="mob-internal-cost-slider" class="range-slider" min="30000" max="200000" step="2000" value="96000" oninput="syncMobCostIntSlider(this.value)">
+                <input type="number" id="mob-internal-cost" class="input-box" min="10000" max="500000" step="1000" value="96000" oninput="syncMobCostIntNum(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="mob-vendor-cost">
+                <span>Harga Proposal Vendor Spesialis (USD)</span>
+              </label>
+              <div class="dual-control">
+                <input type="range" id="mob-vendor-cost-slider" class="range-slider" min="30000" max="200000" step="2000" value="112000" oninput="syncMobCostVenSlider(this.value)">
+                <input type="number" id="mob-vendor-cost" class="input-box" min="10000" max="500000" step="1000" value="112000" oninput="syncMobCostVenNum(this.value)">
+              </div>
+            </div>
+
+            <div class="split-balanced">
+              <div class="control-group">
+                <label class="control-label" for="mob-internal-weeks">Durasi Internal (Minggu)</label>
+                <input type="number" id="mob-internal-weeks" class="input-box" min="2" max="52" value="16" oninput="updateMakeOrBuy()">
+                <span class="control-hint">Kasus Nova: 4 bulan (&approx; 16 minggu)</span>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="mob-vendor-weeks">Durasi Vendor (Minggu)</label>
+                <input type="number" id="mob-vendor-weeks" class="input-box" min="2" max="52" value="10" oninput="updateMakeOrBuy()">
+                <span class="control-hint">Kasus Nova: 10 minggu + 60 hari support</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="mob-capacity">Ketersediaan Kapasitas Tim Internal</label>
+              <select id="mob-capacity" class="select-box" onchange="updateMakeOrBuy()">
+                <option value="busy" selected>Terikat rilis kritis lain (kapasitas penuh)</option>
+                <option value="partial">Sebagian tersedia (risiko keterlambatan sedang)</option>
+                <option value="free">Tersedia penuh &amp; memiliki keahlian setara</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="mob-strategic">Sensitivitas Keamanan Data &amp; Kontrol Strategis</label>
+              <select id="mob-strategic" class="select-box" onchange="updateMakeOrBuy()">
+                <option value="medium" selected>Sedang &mdash; dapat dikontrol dengan NDA, code review &amp; handover</option>
+                <option value="low">Rendah &mdash; komponen standar komoditas</option>
+                <option value="high">Sangat Tinggi &mdash; menyangkut rahasia dagang / kapabilitas inti tak tergantikan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="figure-card-tight" id="mob-verdict-card" style="border-left: 4px solid var(--secondary);">
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">REKOMENDASI ANALISIS</div>
+              <h4 class="section-title" style="font-size: 1.5rem;" id="mob-verdict-title">Pilih BUY (Kontrak Vendor Spesialis)</h4>
+              <p id="mob-verdict-reason" style="margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-tile">
+                <span class="metric-tile-label">Selisih Biaya Langsung</span>
+                <span class="metric-tile-val" id="mob-cost-diff">+$16.000</span>
+                <span class="control-hint" id="mob-cost-diff-note">Vendor lebih mahal secara nominal</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-tile-label">Keunggulan Jadwal</span>
+                <span class="metric-tile-val" id="mob-time-diff">6 Minggu</span>
+                <span class="control-hint" id="mob-time-diff-note">Lebih cepat selesai melalui vendor</span>
+              </div>
+            </div>
+
+            <div class="mentor-note" style="border-radius: var(--rounded);">
+              <div class="mentor-badge" aria-hidden="true">
+                <i data-lucide="shield-check" width="18" height="18"></i>
+              </div>
+              <div>
+                <div class="mentor-label">Syarat Pengaman Kontrak yang Disarankan</div>
+                <p id="mob-safeguards" style="font-size: 0.9375rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 4 -->
+    <section id="bab-4" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 04</span>
+            <span class="dossier-meta">JENIS KONTRAK &amp; ALOKASI RISIKO BIAYA</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-4" onclick="toggleChapterDone(4)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Memilih Jenis Kontrak yang Tepat: Siapa Menanggung Risiko Biaya?</h2>
+        <p class="standfirst">
+          Kontrak menentukan bagaimana harga, kewajiban kinerja, ketidakpastian, dan risiko finansial dibagi antara pembeli dan penjual. Salah memilih kontrak berarti mengundang sengketa atau pembengkakan anggaran.
+        </p>
+      </div>
+
+      <!-- 3 Contract Families Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Keluarga Kontrak</th>
+              <th>Sub-Varian Umum</th>
+              <th>Paling Cocok Saat</th>
+              <th>Risiko Biaya Utama</th>
+              <th>Prioritas Manajemen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fixed-Price (Harga Tetap)</strong></td>
+              <td>Firm Fixed Price (FFP), Fixed Price with Incentive (FPIF), Fixed Price with Economic Adjustment</td>
+              <td>Ruang lingkup, deliverable, kuantitas, dan kriteria penerimaan sudah terdefinisi dengan jelas.</td>
+              <td>Penjual umumnya menanggung risiko pembengkakan biaya dalam cakupan yang disepakati.</td>
+              <td>Cegah ambiguitas ruang lingkup sejak awal dan kendalikan setiap perubahan secara formal.</td>
+            </tr>
+            <tr>
+              <td><strong>Time &amp; Materials (T&amp;M)</strong></td>
+              <td>Tarif per jam/unit + penggantian material sesuai kontrak</td>
+              <td>Keahlian spesialis dibutuhkan cepat (misal fase <em>discovery</em>), namun total volume pekerjaan belum diketahui.</td>
+              <td>Pembeli menanggung risiko seiring bertambahnya jam kerja dan kuantitas material.</td>
+              <td>Pasang <em>not-to-exceed ceiling</em>, rate card, otorisasi kerja singkat, verifikasi timesheet, dan hak terminasi jelas.</td>
+            </tr>
+            <tr>
+              <td><strong>Cost-Reimbursable (Penggantian Biaya)</strong></td>
+              <td>Cost Plus Fixed Fee (CPFF), Cost Plus Incentive Fee (CPIF), Cost Plus Award Fee (CPAF)</td>
+              <td>Pekerjaan penuh ketidakpastian, inovatif, berbasis riset, atau sulit diestimasi secara akurat.</td>
+              <td>Pembeli umumnya menanggung ketidakpastian total biaya terbesar.</td>
+              <td>Definisikan biaya yang diizinkan (<em>allowable costs</em>), hak audit, batas otorisasi, dan kontrol pelaporan ketat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Risk Spectrum + Contract Advisor -->
+      <div class="figure-card" style="display: grid; gap: var(--space-lg);">
+        <div>
+          <span class="dossier-pill" style="margin-bottom: var(--space-xs);">ALAT BANTU KEPUTUSAN</span>
+          <h3 class="subhead-title">Advisor Pemilihan Kontrak &amp; Spektrum Alokasi Risiko</h3>
+          <p class="control-hint">Sesuaikan tiga kondisi proyek di bawah untuk melihat jenis kontrak yang disarankan beserta pergeseran beban risiko antara Pembeli (Buyer) dan Penjual (Seller).</p>
+        </div>
+
+        <!-- SVG 3: Dynamic Risk Spectrum -->
+        <div class="svg-panel" style="background: var(--background);">
+          <svg viewBox="0 0 820 155" role="img" aria-label="Spektrum risiko biaya kontrak antara Penjual dan Pembeli">
+            <defs>
+              <linearGradient id="risk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--data-3)"/>
+                <stop offset="50%" stop-color="var(--data-2)"/>
+                <stop offset="100%" stop-color="var(--data-4)"/>
+              </linearGradient>
+            </defs>
+            <text x="20" y="24" fill="var(--data-3)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">RISIKO BIAYA TINGGI PADA PENJUAL (SELLER)</text>
+            <text x="800" y="24" text-anchor="end" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">RISIKO BIAYA TINGGI PADA PEMBELI (BUYER)</text>
+
+            <rect x="20" y="38" width="780" height="16" rx="4" fill="url(#risk-grad)"/>
+
+            <!-- Zone ticks -->
+            <line x1="150" y1="34" x2="150" y2="62" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="150" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Firm Fixed Price</text>
+            <text x="150" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Lingkup sangat jelas</text>
+
+            <line x1="410" y1="34" x2="410" y2="62" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="410" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Time &amp; Materials</text>
+            <text x="410" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Tarif tetap, volume fleksibel</text>
+
+            <line x1="670" y1="34" x2="670" y2="62" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="670" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Cost-Reimbursable</text>
+            <text x="670" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Riset / ketidakpastian tinggi</text>
+
+            <!-- Active Marker -->
+            <g id="contract-marker" transform="translate(150, 0)">
+              <polygon points="-9,110 9,110 0,98" fill="var(--primary)"/>
+              <rect x="-85" y="112" width="170" height="28" rx="4" fill="var(--primary)"/>
+              <text id="contract-marker-text" x="0" y="130" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">POSISI: FIXED-PRICE</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="split-asymmetric">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="ctr-clarity">1. Tingkat Kejelasan Ruang Lingkup (Scope)</label>
+              <select id="ctr-clarity" class="select-box" onchange="updateContractAdvisor()">
+                <option value="high" selected>Tinggi &mdash; gambar teknis, spesifikasi &amp; kriteria terima sudah final</option>
+                <option value="medium">Menengah &mdash; tujuan jelas, namun detail teknis perlu divalidasi dulu</option>
+                <option value="low">Rendah &mdash; proyek eksplorasi, R&amp;D, atau inovasi baru</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="ctr-urgency">2. Kebutuhan Kecepatan Mulai &amp; Fleksibilitas</label>
+              <select id="ctr-urgency" class="select-box" onchange="updateContractAdvisor()">
+                <option value="normal" selected>Normal &mdash; tersedia waktu tender dan klarifikasi spesifikasi</option>
+                <option value="urgent">Mendesak &mdash; butuh tenaga ahli segera sebelum volume final terkunci</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="ctr-audit">3. Kesiapan Tim Mengaudit Biaya &amp; Timesheet Vendor</label>
+              <select id="ctr-audit" class="select-box" onchange="updateContractAdvisor()">
+                <option value="low" selected>Terbatas &mdash; tim lebih fokus mengawasi hasil akhir (output)</option>
+                <option value="high">Kuat &mdash; siap melakukan verifikasi jam kerja atau audit biaya detail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="figure-card-tight" style="background: var(--background); border-left: 4px solid var(--secondary); display: grid; gap: var(--space-sm);">
+            <div class="dossier-meta">REKOMENDASI KONTRAK PROYEK</div>
+            <h4 class="subhead-title" id="ctr-result-title">Firm Fixed Price (FFP) atau Fixed Price with Incentive</h4>
+            <p id="ctr-result-desc" style="font-size: 0.9375rem;"></p>
+            <div style="padding-top: var(--space-xs); border-top: 1px solid var(--outline-variant);">
+              <span class="tag tag-secondary" style="margin-bottom: var(--space-xs);">PERHATIAN KHUSUS PENGENDALIAN</span>
+              <p id="ctr-result-guard" class="control-hint"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mentor-note">
+        <div class="mentor-badge" aria-hidden="true">
+          <i data-lucide="alert-triangle" width="20" height="20"></i>
+        </div>
+        <div>
+          <div class="mentor-label">Peringatan Penting dari Pengajar</div>
+          <p>
+            Banyak manajer proyek pemula mengira kontrak <em>Fixed-Price</em> otomatis melindungi anggaran mereka. Faktanya, <strong>Fixed-Price tidak melindungi pembeli dari persyaratan yang kabur!</strong> Jika ruang lingkup tidak jelas, vendor akan menaikkan harga sebagai cadangan kontinjensi besar, sering mengajukan <em>change request</em> berbayar, atau menyerahkan produk yang secara huruf patuh kontrak tetapi gagal menjawab kebutuhan bisnis Anda.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 5 -->
+    <section id="bab-5" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 05</span>
+            <span class="dossier-meta">DOKUMEN PENGADAAN &amp; MODEL PEMBOBOTAN VENDOR</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-5" onclick="toggleChapterDone(5)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Dokumen Pengadaan dan Cara Objektif Memilih Vendor Terbaik</h2>
+        <p class="standfirst">
+          Dokumen yang jelas menciptakan persaingan yang adil, sementara model penilaian berbobot (weighted scoring) mencegah tim terjebak memilih penawaran termurah yang berisiko tinggi.
+        </p>
+      </div>
+
+      <!-- 10 Procurement Documents Filterable Explorer -->
+      <div class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div class="progress-header">
+          <div>
+            <h3 class="subhead-title">10 Dokumen Inti Sepanjang Siklus Pengadaan</h3>
+            <p class="control-hint">Saring dokumen berdasarkan tahapannya untuk memahami perbedaan RFI, RFQ, IFB, RFP, dan dokumen kendali lainnya.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary is-active" id="doc-filter-all" onclick="filterDocs('all')">Semua (10)</button>
+            <button type="button" class="btn btn-secondary" id="doc-filter-plan" onclick="filterDocs('plan')">Perencanaan</button>
+            <button type="button" class="btn btn-secondary" id="doc-filter-solicit" onclick="filterDocs('solicit')">Penawaran</button>
+            <button type="button" class="btn btn-secondary" id="doc-filter-award" onclick="filterDocs('award')">Kontrak &amp; Tutup</button>
+          </div>
+        </div>
+        <div class="card-grid" id="docs-grid"></div>
+      </div>
+
+      <!-- Interactive Weighted Vendor Selection Simulator + Chart.js -->
+      <div class="figure-card" style="display: grid; gap: var(--space-lg);">
+        <div class="progress-header">
+          <div>
+            <span class="dossier-pill" style="margin-bottom: var(--space-xs);">SIMULATOR PENILAIAN VENDOR</span>
+            <h3 class="subhead-title">Model Pembobotan Vendor: Vendor A vs. Vendor B</h3>
+            <p class="control-hint">
+              Kedua vendor telah lolos penyaringan syarat wajib. Ubah skor atau muat skenario prioritas untuk melihat bagaimana bobot kriteria mengubah pemenang secara objektif.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary" onclick="loadVendorPreset('source')">Data Asli Sumber</button>
+            <button type="button" class="btn btn-secondary" onclick="loadVendorPreset('cost_focus')">Skenario Fokus Biaya</button>
+            <button type="button" class="btn btn-secondary" onclick="loadVendorPreset('risk_focus')">Skenario Fokus Risiko &amp; Pengalaman</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <!-- Interactive Matrix Table -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kriteria Evaluasi</th>
+                  <th>Bobot</th>
+                  <th>Skor Vendor A (1&ndash;5)</th>
+                  <th>Skor Vendor B (1&ndash;5)</th>
+                </tr>
+              </thead>
+              <tbody id="vendor-matrix-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Chart.js & Score Summary -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="metric-row">
+              <div class="metric-tile" id="tile-vendor-a">
+                <span class="metric-tile-label">Total Tertimbang Vendor A</span>
+                <span class="metric-tile-val" id="score-vendor-a">3.85 / 5</span>
+                <span class="control-hint" id="badge-vendor-a">Peringkat 2</span>
+              </div>
+              <div class="metric-tile" id="tile-vendor-b">
+                <span class="metric-tile-label">Total Tertimbang Vendor B</span>
+                <span class="metric-tile-val" id="score-vendor-b">3.95 / 5</span>
+                <span class="control-hint" id="badge-vendor-b">Peringkat 1 (Unggul)</span>
+              </div>
+            </div>
+
+            <div class="figure-card-tight" style="background: var(--background);">
+              <div class="dossier-meta" style="margin-bottom: var(--space-sm);">GRAFIK SKOR PER KRITERIA (SKALA 1&ndash;5)</div>
+              <div class="chart-box" style="min-height: 300px;">
+                <canvas id="vendorComparisonChart" aria-label="Grafik perbandingan skor Vendor A dan Vendor B"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-note" style="border-radius: var(--rounded);">
+          <div class="mentor-badge" aria-hidden="true">
+            <i data-lucide="scale" width="18" height="18"></i>
+          </div>
+          <div>
+            <div class="mentor-label">Penjelasan Pengajar Atas Hasil Skor</div>
+            <p id="vendor-mentor-insight" style="font-size: 0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 6 -->
+    <section id="bab-6" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 06</span>
+            <span class="dossier-meta">KONTROL RISIKO, INTEGRASI PM &amp; MISKONSEPSI KLASIK</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-6" onclick="toggleChapterDone(6)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Mengendalikan Kinerja Pemasok, Integrasi Proyek, dan Jebakan Umum</h2>
+        <p class="standfirst">
+          Kontrak baru dimulai saat ditandatangani. Manajer proyek tidak bekerja sendirian, namun tetap menjadi integrator utama yang menjaga pengadaan tetap selaras dengan seluruh baseline proyek.
+        </p>
+      </div>
+
+      <!-- SVG 4: 9 Integration Areas Interactive Hub -->
+      <div class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div>
+          <h3 class="subhead-title">Bagaimana Pengadaan Terhubung dengan 9 Area Manajemen Proyek?</h3>
+          <p class="control-hint">Klik salah satu area di sekitar pusat pengadaan untuk melihat bagaimana keputusan vendor langsung memengaruhi baseline proyek.</p>
+        </div>
+        <div class="split-asymmetric">
+          <div class="svg-panel" style="background: var(--background);">
+            <svg viewBox="0 0 500 340" role="img" aria-label="Peta integrasi pengadaan dengan 9 area manajemen proyek">
+              <!-- Center Node -->
+              <circle cx="250" cy="170" r="54" fill="var(--primary)" stroke="var(--primary-container)" stroke-width="3"/>
+              <text x="250" y="165" text-anchor="middle" fill="var(--on-primary)" font-family="Source Serif 4, serif" font-size="14" font-weight="600">Procurement</text>
+              <text x="250" y="183" text-anchor="middle" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">INTEGRATOR</text>
+
+              <g id="integration-spokes"></g>
+            </svg>
+          </div>
+          <div class="figure-card-tight" style="background: var(--background); display: grid; gap: var(--space-sm);" id="integration-detail-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk & Control Methods -->
+      <div class="split-balanced">
+        <div class="figure-card">
+          <span class="tag tag-error" style="margin-bottom: var(--space-xs);">WASPADA RISIKO</span>
+          <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">10 Risiko Umum Pengadaan Proyek</h3>
+          <ul class="clean-list" style="font-size: 0.9375rem;">
+            <li>Persyaratan tidak lengkap atau kriteria penerimaan yang ambigu.</li>
+            <li>Pemasok bangkrut, kekurangan kapasitas, atau ketergantungan pada satu figur kunci.</li>
+            <li>Keterlambatan pengiriman, mutu buruk, atau pengerjaan ulang berulang kali.</li>
+            <li>Perubahan tak terkendali, <em>constructive changes</em>, atau instruksi lisan yang kabur.</li>
+            <li>Lonjakan harga, risiko nilai tukar, atau estimasi awal yang meleset.</li>
+            <li>Kegagalan keamanan siber, kerahasiaan data, atau pelanggaran hak kekayaan intelektual.</li>
+            <li>Ketergantungan pada pemasok tunggal (<em>sole supplier</em>) yang sulit diganti.</li>
+            <li>Kegagalan subkontraktor dan lemahnya visibilitas di bawah kontraktor utama.</li>
+            <li>Ketidakpatuhan regulasi, perizinan, keselamatan kerja, lingkungan, atau etika.</li>
+            <li>Sengketa cakupan kerja, pembayaran, tanggung jawab keterlambatan, garansi, atau terminasi.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <span class="tag tag-positive" style="margin-bottom: var(--space-xs);">8 KENDALI AKTIF</span>
+          <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Metode Pengendalian Kinerja Pemasok</h3>
+          <ul class="clean-list" style="font-size: 0.9375rem;">
+            <li><strong>Performance baselines:</strong> Ukur progres vendor terhadap cakupan, milestone, biaya, mutu, dan komitmen layanan.</li>
+            <li><strong>Key performance indicators (KPI):</strong> Pantau ketepatan waktu, tingkat cacat, waktu respons, dan hasil penerimaan.</li>
+            <li><strong>Progress reviews:</strong> Rapat terjadwal berbasis bukti kerja, risiko, ketergantungan, dan rencana pemulihan.</li>
+            <li><strong>Inspections &amp; audits:</strong> Verifikasi produk, proses, dokumen, fasilitas, dan kepatuhan sesuai hak kontrak.</li>
+            <li><strong>Payment gates:</strong> Kaitkan pembayaran pada hasil yang terverifikasi &amp; diterima, bukan sekadar berlalunya waktu.</li>
+            <li><strong>Change control:</strong> Wajibkan analisis dampak tertulis dan persetujuan berwenang sebelum pekerjaan berubah.</li>
+            <li><strong>Corrective action:</strong> Catat temuan cacat, penanggung jawab, tenggat, verifikasi, dan eskalasi.</li>
+            <li><strong>Claims administration:</strong> Jaga korespondensi, notifikasi, jadwal, dan bukti biaya untuk penyelesaian sengketa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 Classic Misconceptions Interactive Quiz Cards -->
+      <div class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div>
+          <span class="dossier-pill" style="margin-bottom: var(--space-xs);">UJI INTUISI MURID</span>
+          <h3 class="subhead-title">4 Kesalahpahaman Klasik: Mitos atau Fakta?</h3>
+          <p class="control-hint">Klik jawaban Anda pada setiap pernyataan di bawah untuk membuka koreksi pengajar.</p>
+        </div>
+        <div class="card-grid-wide" id="myths-grid"></div>
+      </div>
+
+      <!-- 9 Practical Mistakes Checklist -->
+      <div class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div class="progress-header">
+          <div>
+            <h3 class="subhead-title">Daftar Periksa Audit: 9 Kesalahan Praktis yang Harus Dihindari</h3>
+            <p class="control-hint">Centang poin yang sudah Anda pahami cara pencegahannya saat mengaudit proses pengadaan proyek Anda.</p>
+          </div>
+          <span class="dossier-meta" id="mistakes-count-label">0 / 9 DIPERIKSA</span>
+        </div>
+        <div class="card-grid" id="mistakes-checklist"></div>
+      </div>
+    </section>
+
+    <!-- BAB 7 -->
+    <section id="bab-7" class="section-block reveal-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">BAB 07</span>
+            <span class="dossier-meta">STUDI KASUS NYATA &amp; EVALUASI AKHIR</span>
+          </div>
+          <button type="button" class="btn btn-pill-check" id="done-btn-7" onclick="toggleChapterDone(7)">
+            <i data-lucide="check" width="14" height="14"></i>
+            <span>Tandai Paham</span>
+          </button>
+        </div>
+        <h2 class="section-title">Penerapan Lengkap di Dunia Nyata &amp; Uji Pemahaman Akhir</h2>
+        <p class="standfirst">
+          Bandingkan bagaimana pengadaan proyek diterapkan pada proyek konstruksi fisik bernilai jutaan dolar dan proyek implementasi perangkat lunak IT, lalu uji penguasaan Anda lewat lima skenario.
+        </p>
+      </div>
+
+      <!-- Dual Case Study Switcher -->
+      <div class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div class="progress-header">
+          <div>
+            <h3 class="subhead-title">Bedah Studi Kasus Terpadu</h3>
+            <p class="control-hint">Pilih kasus industri untuk menelusuri keputusan langkah demi langkah dari definisi kebutuhan hingga penutupan kontrak.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary is-active" id="case-btn-construction" onclick="switchCaseStudy('construction')">
+              Konstruksi: Orion Developments ($2,4 Juta)
+            </button>
+            <button type="button" class="btn btn-secondary" id="case-btn-it" onclick="switchCaseStudy('it')">
+              Implementasi IT: Meridian Health ($180 Ribu)
+            </button>
+          </div>
+        </div>
+        <div id="case-study-container"></div>
+      </div>
+
+      <!-- Final 5-Question Mentor Quiz -->
+      <div class="figure-card" style="display: grid; gap: var(--space-lg);">
+        <div class="progress-header">
+          <div>
+            <span class="dossier-pill" style="margin-bottom: var(--space-xs);">EVALUASI PEMAHAMAN</span>
+            <h3 class="subhead-title">5 Skenario Uji Pemahaman Bersama Pengajar</h3>
+            <p class="control-hint">Pilih jawaban terbaik untuk setiap situasi proyek. Penjelasan pengajar akan muncul seketika setelah Anda memilih.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="tag tag-secondary" id="quiz-score-badge">SKOR: 0 / 5</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="final-quiz-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Closing Summary & Source Attribution -->
+      <div class="mentor-note">
+        <div class="mentor-badge" aria-hidden="true">
+          <i data-lucide="award" width="20" height="20"></i>
+        </div>
+        <div>
+          <div class="mentor-label">Kesimpulan Kelas &amp; Atribusi Sumber</div>
+          <p>
+            Pengadaan proyek berhasil ketika tim memperlakukan akuisisi eksternal sebagai <strong>keputusan nilai dan risiko yang terintegrasi</strong>—dimulai dari kebutuhan yang jelas, analisis make-or-buy, pemilihan kontrak yang selaras dengan ketidakpastian, evaluasi vendor yang objektif, pengendalian kinerja aktif, hingga penutupan formal yang mendokumentasikan pelajaran proyek.
+          </p>
+          <p class="control-hint" style="margin-top: var(--space-sm);">
+            Sumber rujukan materi: Disusun dan diadaptasi dari materi ajar <em>Project Procurement Management: Process, Plan, Contracts, Examples</em> oleh Academy for International Modern Studies (AIMS Education, aims.education) serta kerangka prinsip PMBOK Guide dari Project Management Institute (PMI).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODULES (All string literals use backticks for apostrophe safety)
+    // =========================================================================
+    const COMPARISON_DATA = {
+      purchasing: {
+        headers: [`Atribut`, `Project Procurement (Pengadaan Proyek)`, `Purchasing (Pembelian Transaksional)`],
+        rows: [
+          [`Tujuan Utama`, `Mengamankan dan mengelola kapabilitas eksternal yang memenuhi seluruh persyaratan proyek.`, `Menempatkan pesanan dan menyelesaikan transaksi komersial.`],
+          [`Cakupan Tipikal`, `Perencanaan, analisis pasar, penawaran, seleksi vendor, kontrak, kontrol kinerja, klaim, dan penutupan.`, `Purchase requisition, purchase order (PO), penerimaan barang, faktur, dan pembayaran.`],
+          [`Fokus Keputusan`, `Nilai keseluruhan terbaik (best value), alokasi risiko, kapabilitas pemasok, kepatuhan, dan hasil proyek.`, `Ketepatan barang, jumlah, harga, pengiriman, dan penyelesaian pembayaran.`],
+          [`Horizon Waktu`, `Sejak perencanaan awal proyek hingga penutupan kontrak dan dokumentasi lessons learned.`, `Umumnya terkonsentrasi pada periode transaksi dan pemenuhan pesanan saja.`]
+        ]
+      },
+      general: {
+        headers: [`Atribut`, `Project Procurement (Pengadaan Proyek)`, `General Procurement (Pengadaan Operasional)`],
+        rows: [
+          [`Sumber Permintaan`, `Lingkup proyek yang unik, deliverable spesifik, milestone, atau respons terhadap risiko proyek.`, `Permintaan operasional yang berulang secara rutin di seluruh organisasi.`],
+          [`Hubungan Jadwal`, `Lead time pemasok dapat langsung mengubah jalur kritis (critical path) dan tanggal selesai proyek.`, `Pengiriman biasanya dikelola berdasarkan tingkat layanan operasional (SLA) atau siklus pengisian stok.`],
+          [`Tata Kelola`, `Menggunakan kontrol perubahan proyek, kriteria penerimaan, baseline, dan persetujuan pemangku kepentingan proyek.`, `Menggunakan kebijakan pengadaan tetap, strategi kategori, dan anggaran operasional rutin.`],
+          [`Penutupan`, `Kontrak ditutup secara formal ketika kewajiban dan deliverable proyek telah selesai diterima.`, `Hubungan pemasok dapat berlanjut tanpa batas melalui perpanjangan atau perjanjian kerangka kerja.`]
+        ]
+      }
+    };
+
+    const LIFECYCLE_STAGES = [
+      {
+        num: `TAHAP 01`,
+        title: `Plan Procurement Management`,
+        subtitle: `Menentukan apa yang diperoleh, mengapa, kapan, dan bagaimana kontrak dikelola.`,
+        mentorTip: `Perencanaan pengadaan dimulai sebelum RFP atau permintaan harga dikirim! Hubungkan kebutuhan dengan Scope Management dan Work Breakdown Structure (WBS) agar pemasok tidak memberi harga atas pekerjaan yang masih kabur.`,
+        bullets: [
+          `Menghubungkan paket kerja di WBS dengan kebutuhan keahlian atau material eksternal.`,
+          `Melakukan analisis Make-or-Buy untuk menimbang pengerjaan internal vs. alihdaya atau sewa.`,
+          `Memilih metode pengadaan (tender kompetitif, penawaran, negosiasi) dan jenis kontrak.`,
+          `Menyusun Procurement Statement of Work (SOW) dan kriteria evaluasi vendor sebelum tawaran masuk.`
+        ]
+      },
+      {
+        num: `TAHAP 02`,
+        title: `Conduct Procurements & Award Agreements`,
+        subtitle: `Mengundang respons penjual, mengevaluasi tawaran, bernegosiasi, dan menetapkan kontrak.`,
+        mentorTip: `Tujuannya bukan sekadar mengumpulkan banyak penawaran murah, melainkan menemukan penjual yang paling mampu memberi nilai terbaik dengan risiko yang dapat dikelola secara adil.`,
+        bullets: [
+          `Menerbitkan RFI, RFQ, Invitation for Bid (IFB), atau RFP sesuai tingkat kejelasan solusi.`,
+          `Menyelenggarakan bidder conference agar seluruh calon vendor menerima informasi yang sama dan adil.`,
+          `Menilai proposal menggunakan kriteria berbobot yang sudah dikunci sebelumnya, demo teknis, dan uji tuntas.`,
+          `Menegosiasikan tanggung jawab, harga, jadwal, syarat bayar, garansi, hak kekayaan intelektual, dan menyelesaikan persetujuan tanda tangan.`
+        ]
+      },
+      {
+        num: `TAHAP 03`,
+        title: `Control Procurements & Supplier Performance`,
+        subtitle: `Mengelola relasi pembeli-penjual, mengukur kinerja, mengendalikan perubahan, dan memverifikasi pembayaran.`,
+        mentorTip: `Kesalahan terbesar tim proyek adalah berhenti peduli setelah kontrak ditandatangani. Pastikan komunikasi selalu tertulis dan terlacak agar instruksi informal tidak memicu klaim perubahan terselubung (constructive changes).`,
+        bullets: [
+          `Memantau progres pemasok terhadap komitmen cakupan, jadwal, biaya, mutu, keselamatan, dan layanan.`,
+          `Melakukan inspeksi deliverable dan audit proses sesuai hak yang tercantum dalam kontrak.`,
+          `Mencocokkan tagihan/faktur dengan hasil kerja yang sudah resmi diverifikasi dan diterima.`,
+          `Menjalankan pengendalian perubahan terintegrasi, mendokumentasikan klaim/sengketa, dan menyinkronkan antarmuka antar-pemasok.`
+        ]
+      },
+      {
+        num: `TAHAP 04`,
+        title: `Close Procurements`,
+        subtitle: `Memastikan kewajiban kontrak tuntas, diselesaikan pembayarannya, diterima, dan diarsipkan.`,
+        mentorTip: `Penutupan pengadaan bisa terjadi lebih awal sebelum proyek keseluruhan berakhir, misalnya saat satu kontrak spesialis selesai lebih dulu.`,
+        bullets: [
+          `Memverifikasi seluruh barang, jasa, dokumentasi, garansi, dan dukungan telah diserahkan.`,
+          `Menyelesaikan perubahan tertunda, klaim, potongan, retensi, dan pembayaran akhir.`,
+          `Menerbitkan berita acara penerimaan atau penolakan resmi serta mengevaluasi kinerja pemasok untuk proyek mendatang.`,
+          `Mengarsipkan kontrak, faktur, bukti inspeksi, serta melakukan audit pengadaan dan mencatat lessons learned.`
+        ]
+      }
+    ];
+
+    const PLAN_STEPS = [
+      {
+        num: `01`,
+        title: `Definisikan Kebutuhan Eksternal`,
+        desc: `Jelaskan secara rinci produk, jasa, hasil yang diharapkan, jumlah, tingkat kualitas, lokasi pengerjaan, serta tanggal kebutuhan.`,
+        teacherNote: `Tanyakan kepada tim teknis: "Jika vendor menyerahkan hasil ini besok, bukti terukur apa yang membuat kita yakin pekerjaan ini 100% selesai?"`
+      },
+      {
+        num: `02`,
+        title: `Selesaikan Analisis Make-or-Buy`,
+        desc: `Bandingkan opsi pengerjaan internal, alihdaya (outsourcing), sewa (leasing), atau kombinasi keduanya berdasarkan biaya, kapabilitas, kapasitas, risiko, dan kendali strategis.`,
+        teacherNote: `Jangan lupa memasukkan biaya tidak langsung seperti pelatihan, pemeliharaan, dan biaya pengawasan vendor ke dalam hitungan.`
+      },
+      {
+        num: `03`,
+        title: `Pilih Pendekatan Pengadaan`,
+        desc: `Tentukan apakah akan menggunakan tender kompetitif terbuka, permintaan kuotasi harga, proposal teknis, negosiasi langsung, atau vendor kerangka kerja (framework supplier).`,
+        teacherNote: `Sesuaikan metode dengan kebijakan organisasi dan nilai anggaran kontrak agar tetap patuh audit.`
+      },
+      {
+        num: `04`,
+        title: `Tetapkan Strategi Kontrak`,
+        desc: `Cocokkan keluarga kontrak (Fixed-Price, Cost-Reimbursable, atau Time & Materials) dengan tingkat kejelasan lingkup, ketidakpastian teknis, dan kondisi pasar.`,
+        teacherNote: `Aturan praktis guru: lingkup jelas gunakan Fixed-Price; lingkup masih abu-abu dan butuh kecepatan awal gunakan T&M berbatas pagu (ceiling).`
+      },
+      {
+        num: `05`,
+        title: `Susun Procurement Statement of Work (SOW)`,
+        desc: `Tuliskan output, spesifikasi, milestone, pelaporan, dukungan purna jual, kriteria penerimaan, serta pengecualian (exclusions) secara tegas.`,
+        teacherNote: `Menulis apa yang TIDAK termasuk (exclusions) sama pentingnya dengan menulis apa yang termasuk untuk mencegah perdebatan lingkup.`
+      },
+      {
+        num: `06`,
+        title: `Tetapkan Peran & Wewenang`,
+        desc: `Tentukan siapa yang menyusun dokumen, mengevaluasi tawaran, bernegosiasi, menyetujui, menandatangani kontrak, menginspeksi hasil, dan mengotorisasi pembayaran.`,
+        teacherNote: `Ingat: Manajer proyek mengintegrasikan pekerjaan, namun wewenang tanda tangan kontrak legal biasanya berada pada fungsi pengadaan atau pimpinan berwenang.`
+      },
+      {
+        num: `07`,
+        title: `Susun Jadwal Pengadaan`,
+        desc: `Petakan durasi penyusunan dokumen, pengumuman, tanya-jawab vendor, pemasukan proposal, evaluasi, negosiasi, penetapan pemenang, mobilisasi, pengiriman, hingga penutupan.`,
+        teacherNote: `Banyak jadwal proyek meleset karena tim lupa menghitung waktu evaluasi legal dan mobilisasi vendor ke dalam jadwal proyek.`
+      },
+      {
+        num: `08`,
+        title: `Kunci Kriteria Evaluasi`,
+        desc: `Tetapkan faktor teknis, komersial, risiko, kapasitas, pengalaman, mutu, dan keberlanjutan SEBELUM penawaran dari vendor diterima.`,
+        teacherNote: `Mengunci bobot kriteria sebelum membuka amplop penawaran menjaga objektivitas dan melindungi tim dari bias.`
+      },
+      {
+        num: `09`,
+        title: `Rencanakan Kontrol Pemasok`,
+        desc: `Tentukan format laporan, jadwal rapat, inspeksi, KPI, gerbang pembayaran (payment gates), alur perubahan, eskalasi, klaim, arsip, dan prosedur penutupan.`,
+        teacherNote: `Kontrol yang disepakati sejak awal terasa kolaboratif; kontrol yang mendadak diterapkan di tengah jalan terasa seperti hukuman.`
+      }
+    ];
+
+    const PROCUREMENT_DOCS = [
+      { phase: `plan`, tag: `PERENCANAAN`, title: `Procurement Management Plan`, desc: `Mendefinisikan pendekatan pengadaan, wewenang, jadwal, strategi kontrak, metrik kontrol, dan metode penutupan.` },
+      { phase: `plan`, tag: `PERENCANAAN`, title: `Procurement Statement of Work (SOW)`, desc: `Menjelaskan output yang dibutuhkan, spesifikasi, jumlah, milestone, lokasi kerja, dukungan, dan kriteria penerimaan.` },
+      { phase: `plan`, tag: `PERENCANAAN`, title: `Source Selection Criteria`, desc: `Menetapkan aturan penyaringan awal, pembobotan skor, perbandingan, dan persetujuan atas respons penjual.` },
+      { phase: `solicit`, tag: `PENAWARAN`, title: `Request for Information (RFI)`, desc: `Mengumpulkan informasi pasar saat pembeli masih perlu memahami solusi dan kapabilitas pemasok yang tersedia.` },
+      { phase: `solicit`, tag: `PENAWARAN`, title: `Request for Quotation (RFQ)`, desc: `Meminta informasi harga dan jadwal pengiriman untuk kebutuhan yang sudah dapat dijelaskan secara standar dan konsisten.` },
+      { phase: `solicit`, tag: `PENAWARAN`, title: `Invitation for Bid (IFB)`, desc: `Mengundang penawaran kompetitif ketika penunjukan pemenang dapat didasarkan terutama pada kepatuhan syarat dan harga.` },
+      { phase: `solicit`, tag: `PENAWARAN`, title: `Request for Proposal (RFP)`, desc: `Meminta solusi teknis dan komersial saat metode, kapabilitas, dan nilai keseluruhan sama pentingnya dengan harga.` },
+      { phase: `solicit`, tag: `PENAWARAN`, title: `Seller Proposal or Bid`, desc: `Dokumen balasan penjual berisi rancangan solusi, tim, asumsi, jadwal, harga, risiko, dan catatan kualifikasi kontrak.` },
+      { phase: `award`, tag: `KONTRAK & TUTUP`, title: `Contract or Purchase Order`, desc: `Menciptakan kewajiban hukum yang mengikat, syarat komersial, tanggung jawab, aturan penerimaan, dan pemulihan sengketa.` },
+      { phase: `award`, tag: `KONTRAK & TUTUP`, title: `Performance & Closure Records`, desc: `Mencatat laporan progres, hasil inspeksi, perubahan, faktur, berita acara penerimaan, klaim, evaluasi vendor, dan lessons learned.` }
+    ];
+
+    const VENDOR_CRITERIA = [
+      { id: `tech`, name: `Kapabilitas Teknis`, weight: 30, a: 4, b: 5 },
+      { id: `deliv`, name: `Keyakinan Pengiriman`, weight: 20, a: 4, b: 3 },
+      { id: `cost`, name: `Total Biaya Terevaluasi`, weight: 20, a: 3, b: 4 },
+      { id: `risk`, name: `Risiko & Kepatuhan`, weight: 15, a: 4, b: 3 },
+      { id: `exp`, name: `Pengalaman Relevan`, weight: 10, a: 5, b: 4 },
+      { id: `supp`, name: `Model Dukungan`, weight: 5, a: 3, b: 4 }
+    ];
+
+    const INTEGRATION_AREAS = [
+      { id: `scope`, label: `Scope`, angle: -90, title: `Scope (Ruang Lingkup)`, detail: `Procurement Statement of Work (SOW) harus selaras penuh dengan deliverable proyek, batasan pengecualian, dan kriteria penerimaan.` },
+      { id: `schedule`, label: `Schedule`, angle: -50, title: `Schedule (Jadwal)`, detail: `Durasi tender, persetujuan, manufaktur, mobilisasi, pengiriman, pengujian, dan ketergantungan pemasok wajib masuk ke jadwal induk proyek.` },
+      { id: `cost`, label: `Cost`, angle: -10, title: `Cost (Biaya)`, detail: `Estimasi, nilai penawaran, kontinjensi, termin pembayaran, kurs, pajak, perubahan, dan klaim langsung memengaruhi cost baseline dan arus kas.` },
+      { id: `quality`, label: `Quality`, angle: 30, title: `Quality (Kualitas)`, detail: `Spesifikasi teknis, inspeksi, pengujian, service level agreement (SLA), garansi, dan perbaikan cacat menerjemahkan standar mutu menjadi kewajiban vendor.` },
+      { id: `risk`, label: `Risk`, angle: 70, title: `Risk (Risiko)`, detail: `Klausul kontrak mengalokasikan tanggung jawab, tetapi risiko residual dan risiko sekunder (seperti ketergantungan vendor) tetap memerlukan respons aktif.` },
+      { id: `resources`, label: `Resources`, angle: 110, title: `Resources (Sumber Daya)`, detail: `Personel eksternal harus diintegrasikan dengan peran tim internal, kontrol akses, fasilitas, perangkat kerja, dan struktur pelaporan.` },
+      { id: `stakeholders`, label: `Stakeholders`, angle: 150, title: `Stakeholders (Pemangku Kepentingan)`, detail: `Pengguna akhir, sponsor, pengadaan, legal, keuangan, operasional, regulator, dan vendor memegang peran persetujuan dan tata kelola yang berbeda.` },
+      { id: `comm`, label: `Communication`, angle: 190, title: `Communication (Komunikasi)`, detail: `Notifikasi resmi, laporan progres, instruksi tertulis, persetujuan, dan jalur eskalasi menjaga pemahaman bersama dan bukti hukum yang sah.` },
+      { id: `change`, label: `Change`, angle: 230, title: `Change (Pengendalian Perubahan)`, detail: `Sistem perubahan proyek dan sistem perubahan kontrak harus bekerja bersama agar perubahan teknis selalu memperoleh otorisasi komersial dan jadwal.` }
+    ];
+
+    const MYTHS_DATA = [
+      {
+        statement: `Mitos 1: Procurement itu sama saja dengan Purchasing.`,
+        correctAnswer: `mitos`,
+        explanation: `Faktanya, Purchasing hanya menangani transaksi pemesanan, penerimaan, dan pembayaran. Procurement jauh lebih luas: mencakup strategi sumber daya, analisis make-or-buy, seleksi vendor, kontrak, kontrol kinerja, hingga penutupan.`
+      },
+      {
+        statement: `Mitos 2: Penawaran harga terendah selalu menjadi pemenang terbaik.`,
+        correctAnswer: `mitos`,
+        explanation: `Faktanya, tawaran termurah sering kali mengecualikan pekerjaan penting, memakai asumsi tidak realistis, atau memicu biaya perubahan mahal di belakang. Evaluasi harus menilai total evaluated value, bukan harga saja.`
+      },
+      {
+        statement: `Mitos 3: Tugas pengadaan selesai begitu kontrak ditandatangani.`,
+        correctAnswer: `mitos`,
+        explanation: `Faktanya, penandatanganan kontrak justru mengawali fase paling krusial: memantau kinerja, mengelola antarmuka antar-vendor, memverifikasi faktur, mengontrol perubahan, dan menutup kewajiban secara resmi.`
+      },
+      {
+        statement: `Mitos 4: Manajer proyek mengurus pengadaan sendirian.`,
+        correctAnswer: `mitos`,
+        explanation: `Faktanya, pengadaan yang kompleks membutuhkan kolaborasi lintas keahlian: spesialis pengadaan mengelola tender dan kontrol komersial, tim legal meninjau liabilitas, keuangan mengawal pembayaran, dan tim teknis memvalidasi mutu.`
+      }
+    ];
+
+    const MISTAKES_LIST = [
+      `Menerbitkan RFP sebelum persyaratan dan kriteria penerimaan cukup stabil untuk dibandingkan secara adil.`,
+      `Memilih jenis kontrak yang bertentangan dengan tingkat ketidakpastian pekerjaan.`,
+      `Membiarkan peserta tender memakai asumsi berbeda tanpa menormalkan perbandingan penawarannya.`,
+      `Memulai pekerjaan sebelum otorisasi resmi, asuransi, akses keamanan, atau penandatanganan kontrak rampung.`,
+      `Memberikan instruksi informal yang mengubah usaha pemasok tanpa modifikasi kontrak resmi.`,
+      `Membayar faktur tanpa memverifikasi hasil deliverable, bukti inspeksi, dan syarat penerimaan.`,
+      `Gagal mengoordinasikan ketergantungan jadwal di antara beberapa pemasok sekaligus.`,
+      `Menunggu hingga akhir penutupan proyek untuk melaporkan cacat kualitas atau kegagalan kinerja.`,
+      `Menutup proyek tanpa menyelesaikan klaim, mengarsipkan bukti, atau menilai kinerja pemasok.`
+    ];
+
+    const CASE_STUDIES = {
+      construction: {
+        badge: `PROYEK KONSTRUKSI &middot; $2,4 JUTA`,
+        title: `Orion Developments: Ekspansi Kantor Regional (Paket Baja Struktural)`,
+        summary: `Tim internal Orion mampu mengelola koordinasi desain dan tata kelola lapangan, tetapi harus mengadakan fabrikasi dan pemasangan baja struktural dari spesialis eksternal.`,
+        highlightContract: `Fixed-Price (Harga Tetap) dengan mekanisme penyesuaian terbatas untuk perubahan desain yang disetujui resmi.`,
+        steps: [
+          `Definisikan kebutuhan: Spesifikasi gambar, mutu baja, toleransi fabrikasi, pelapisan, urutan kirim, tanggung jawab pengangkatan, titik inspeksi, dan tanggal selesai.`,
+          `Analisis make-or-buy: Orion tidak memiliki fasilitas fabrikasi, juru las bersertifikat, maupun armada angkut baja, sehingga alihdaya mutlak diperlukan.`,
+          `Siapkan dokumen pengadaan: Menerbitkan RFP berisi SOW, gambar teknis, milestone jadwal, syarat keselamatan kerja (K3), catatan mutu, dan petunjuk proposal.`,
+          `Evaluasi vendor: Menyaring izin dan kapasitas terlebih dulu, lalu menilai pendekatan teknis, rencana kirim, rekam jejak K3, pengalaman, harga, dan stabilitas finansial.`,
+          `Pilih kontrak: Kontrak Fixed-Price dipilih karena desain sudah cukup terdefinisi matang, ditambah klausul penyesuaian ketat untuk perubahan desain resmi.`,
+          `Penetapan & mobilisasi: Vendor terpilih menyerahkan jadwal rinci fabrikasi, method statement, bukti asuransi, rencana mutu, dan personel kunci untuk disetujui.`,
+          `Kendalikan kinerja: Rapat mingguan memantau pertanyaan desain, sertifikat material, progres fabrikasi, kesiapan kirim, inspeksi, K3, dan antarmuka dengan kontraktor beton.`,
+          `Kelola perubahan: Revisi beban bangunan memperbesar ukuran dua balok baja. Vendor mengajukan dampak biaya dan jadwal tertulis untuk disetujui SEBELUM fabrikasi diubah.`,
+          `Terima & tutup: Tim memverifikasi pemasangan, catatan inspeksi, gambar as-built, garansi, perhitungan akhir, dan penyelesaian cacat sebelum menerbitkan serah terima resmi.`
+        ]
+      },
+      it: {
+        badge: `IMPLEMENTASI IT &middot; $180 RIBU`,
+        title: `Meridian Health Services: Implementasi Sistem CRM di 6 Lokasi`,
+        summary: `Tim internal Meridian memegang kebutuhan bisnis dan adopsi pengguna, tetapi membutuhkan mitra eksternal untuk konfigurasi, integrasi, migrasi data, dan dukungan peluncuran.`,
+        highlightContract: `Strategi Kontrak Campuran (Blended): Fase Discovery memakai Time & Materials, diikuti paket implementasi Fixed-Price per milestone.`,
+        steps: [
+          `Definisikan hasil: SOW merinci alur kerja, integrasi sistem, volume data, kontrol keamanan, pengujian, pelatihan, cutover, dukungan, dan kriteria penerimaan terukur.`,
+          `Riset pasar: Menerbitkan RFI guna memastikan vendor mana yang memiliki kapabilitas platform, pengalaman sektor teregulasi kesehatan, dan dukungan lokal.`,
+          `Terbitkan RFP: Vendor terpilih diminta mengirim rancangan solusi, rencana proyek, tim pelaksana, asumsi, daftar risiko, model dukungan, dan penawaran komersial.`,
+          `Evaluasi solusi: Pembeli memakai pembobotan skor, cek referensi, demo teknis langsung, dan uji tuntas keamanan data, bukan sekadar memilih harga termurah.`,
+          `Strukturkan perjanjian: Fase discovery singkat memakai T&M untuk memvalidasi kebutuhan, lalu dilanjutkan paket kerja implementasi Fixed-Price berbasis penerimaan milestone.`,
+          `Kendalikan pengiriman: Manajer proyek meninjau demo tiap sprint, daftar bug/cacat, kualitas migrasi data, penggunaan sumber daya, log keputusan, faktur, dan bukti milestone.`,
+          `Lindungi kelangsungan: Kontrak mewajibkan dokumentasi sistem, pelatihan administrator, catatan konfigurasi sumber, dan knowledge transfer untuk mencegah ketergantungan vendor.`,
+          `Tutup pengadaan: Penerimaan final baru diterbitkan setelah User Acceptance Testing (UAT), cutover, stabilisasi, serah terima dokumen, dan penyelesaian cacat prioritas.`
+        ]
+      }
+    };
+
+    const FINAL_QUIZ = [
+      {
+        question: `1. Tim developer internal Anda sedang penuh mengerjakan rilis produk utama. Sebuah modul integrasi dapat dibuat internal seharga $96.000 dalam 16 minggu, atau diserahkan ke vendor spesialis seharga $112.000 dalam 10 minggu plus dukungan 60 hari. Keputusan mana yang paling tepat menurut prinsip Make-or-Buy?`,
+        options: [
+          `Memaksa tim internal mengerjakannya agar hemat $16.000 meskipun rilis utama tertunda.`,
+          `Memilih vendor spesialis karena manfaat kecepatan jadwal 6 minggu dan kapabilitas khusus melampaui selisih harga $16.000, selama kontrak mewajibkan kontrol keamanan dan knowledge transfer.`,
+          `Menunda proyek selama 6 bulan sampai tim internal kosong tanpa mengevaluasi opsi lain.`
+        ],
+        correct: 1,
+        feedback: `Tepat! Seperti kasus Nova Retail, analisis Make-or-Buy mempertimbangkan kapasitas, jadwal, risiko, dan dukungan purna jual—bukan semata selisih biaya langsung.`
+      },
+      {
+        question: `2. Anda perlu segera memulai proyek riset perangkat lunak baru. Spesifikasi teknis akhir belum bisa dipastikan sebelum fase eksplorasi selesai, namun tim ahli vendor harus mulai minggu depan. Kontrak apa yang paling masuk akal untuk fase awal ini?`,
+        options: [
+          `Firm Fixed Price (FFP) tanpa batas perubahan agar harga terkunci mati sejak hari pertama.`,
+          `Time & Materials (T&M) singkat dengan pagu batas maksimal (not-to-exceed ceiling), tarif per peran yang disepakati, dan verifikasi timesheet.`,
+          `Tidak perlu kontrak tertulis; cukup instruksi lisan agar cepat berjalan.`
+        ],
+        correct: 1,
+        feedback: `Benar! Kontrak T&M dengan ceiling dan kontrol ketat sangat tepat untuk fase discovery/eksplorasi mendesak sebelum berlanjut ke Fixed-Price setelah lingkup stabil.`
+      },
+      {
+        question: `3. Saat inspeksi lapangan proyek konstruksi, pengawas teknis meminta vendor memperbesar ukuran dua balok baja secara lisan agar pengerjaan cepat selesai tanpa melapor ke sistem perubahan kontrak. Apa risiko terbesar tindakan ini?`,
+        options: [
+          `Tidak ada risiko selama vendor bersedia mengerjakannya langsung.`,
+          `Memicu perubahan konstruktif (constructive change), klaim biaya tak terduga, sengketa jadwal, dan ketidaksinkronan antara kontrak komersial dengan baseline proyek.`,
+          `Kontrak otomatis berubah menjadi Cost-Reimbursable secara hukum.`
+        ],
+        correct: 1,
+        feedback: `Tepat sekali! Instruksi informal tanpa prosedur change control tertulis adalah salah satu kesalahan praktis paling sering yang memicu sengketa dan pembengkakan biaya.`
+      },
+      {
+        question: `4. Anda sudah tahu persis spesifikasi dan jumlah server standar yang ingin dibeli, dan ingin membandingkan harga serta waktu pengiriman dari beberapa pemasok. Dokumen apa yang paling sesuai?`,
+        options: [
+          `Request for Information (RFI)`,
+          `Request for Quotation (RFQ)`,
+          `Cost-Reimbursable Audit Log`
+        ],
+        correct: 1,
+        feedback: `Benar! RFQ digunakan untuk meminta harga dan jadwal pengiriman bagi kebutuhan yang sudah dapat dijelaskan secara standar dan konsisten. RFI dipakai untuk riset pasar awal, sedangkan RFP dipakai saat pendekatan solusi teknis ikut dinilai.`
+      },
+      {
+        question: `5. Vendor telah mengirimkan barang ke gudang Anda, namun masih ada satu klaim biaya lembur yang belum disepakati dan dokumentasi garansi belum lengkap. Bolehkah tahap Close Procurements dinyatakan selesai?`,
+        options: [
+          `Boleh, karena barang fisik sudah tiba di gudang.`,
+          `Belum boleh. Penutupan pengadaan baru sah setelah seluruh dokumen/garansi terpenuhi, klaim dan retensi diselesaikan, berita acara penerimaan diterbitkan, dan catatan diarsipkan.`,
+          `Boleh, asalkan faktur awal sudah dibayar lunas.`
+        ],
+        correct: 1,
+        feedback: `Sempurna! Penutupan formal memastikan seluruh kewajiban, klaim, pembayaran akhir, evaluasi vendor, dan pengarsipan lessons learned tuntas sebelum perjanjian ditutup.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      completedChapters: [],
+      activeStage: 0,
+      activePlanStep: 0,
+      comparisonMode: `purchasing`,
+      docFilter: `all`,
+      activeCase: `construction`,
+      activeIntegration: `scope`,
+      vendorWeights: VENDOR_CRITERIA.map(c => c.weight),
+      vendorScoresA: VENDOR_CRITERIA.map(c => c.a),
+      vendorScoresB: VENDOR_CRITERIA.map(c => c.b),
+      mythAnswers: {},
+      checkedMistakes: [],
+      quizAnswers: {}
+    };
+
+    let vendorChartInstance = null;
+
+    // =========================================================================
+    // STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      const statusEl = document.getElementById(`saved-status-label`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `PROGRES TERSIMPAN`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `PROGRES LOKAL AKTIF`;
+        }
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              completedChapters: Array.isArray(saved.completedChapters) ? saved.completedChapters : [],
+              activeStage: typeof saved.activeStage === `number` ? saved.activeStage : 0,
+              activePlanStep: typeof saved.activePlanStep === `number` ? saved.activePlanStep : 0,
+              comparisonMode: saved.comparisonMode || `purchasing`,
+              docFilter: saved.docFilter || `all`,
+              activeCase: saved.activeCase || `construction`,
+              activeIntegration: saved.activeIntegration || `scope`,
+              vendorWeights: Array.isArray(saved.vendorWeights) && saved.vendorWeights.length === 6 ? saved.vendorWeights : VENDOR_CRITERIA.map(c => c.weight),
+              vendorScoresA: Array.isArray(saved.vendorScoresA) && saved.vendorScoresA.length === 6 ? saved.vendorScoresA : VENDOR_CRITERIA.map(c => c.a),
+              vendorScoresB: Array.isArray(saved.vendorScoresB) && saved.vendorScoresB.length === 6 ? saved.vendorScoresB : VENDOR_CRITERIA.map(c => c.b),
+              mythAnswers: saved.mythAnswers && typeof saved.mythAnswers === `object` ? saved.mythAnswers : {},
+              checkedMistakes: Array.isArray(saved.checkedMistakes) ? saved.checkedMistakes : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        } catch (err) {
+          // Keep default state safely
+        }
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER PROGRESS TRACKER
+    // =========================================================================
+    function renderProgress() {
+      const doneSet = new Set(appState.completedChapters);
+      const count = doneSet.size;
+      const pct = Math.round((count / 7) * 100);
+
+      const summaryEl = document.getElementById(`progress-summary-text`);
+      if (summaryEl) {
+        summaryEl.textContent = `${count} dari 7 bab telah ditandai selesai (${pct}%). Klik bab di bawah untuk melompat langsung.`;
+      }
+
+      const barFill = document.getElementById(`progress-bar-fill`);
+      if (barFill) barFill.style.width = `${pct}%`;
+
+      const barWrap = document.getElementById(`progress-bar-wrap`);
+      if (barWrap) barWrap.setAttribute(`aria-valuenow`, String(count));
+
+      for (let i = 1; i <= 7; i++) {
+        const btn = document.getElementById(`done-btn-${i}`);
+        const nav = document.getElementById(`nav-bab-${i}`);
+        const isDone = doneSet.has(i);
+        if (btn) {
+          btn.classList.toggle(`is-done`, isDone);
+          btn.innerHTML = isDone
+            ? `<i data-lucide="check-circle-2" width="14" height="14"></i><span>Sudah Dikuasai</span>`
+            : `<i data-lucide="check" width="14" height="14"></i><span>Tandai Paham</span>`;
+        }
+        if (nav) {
+          nav.classList.toggle(`is-completed`, isDone);
+        }
+      }
+      refreshIcons();
+    }
+
+    function toggleChapterDone(chapNum) {
+      const idx = appState.completedChapters.indexOf(chapNum);
+      if (idx === -1) {
+        appState.completedChapters.push(chapNum);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderProgress();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" width="16" height="16"></i><span>Klik Sekali Lagi untuk Reset</span>`;
+        refreshIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>Reset Progres</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>Reset Progres</span>`;
+      appState.completedChapters = [];
+      appState.mythAnswers = {};
+      appState.checkedMistakes = [];
+      appState.quizAnswers = {};
+      renderProgress();
+      renderMyths();
+      renderMistakesChecklist();
+      renderFinalQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // BAB 1: COMPARISON TABLE
+    // =========================================================================
+    function switchComparison(mode) {
+      appState.comparisonMode = mode;
+      const btnP = document.getElementById(`cmp-btn-purchasing`);
+      const btnG = document.getElementById(`cmp-btn-general`);
+      if (btnP) btnP.classList.toggle(`is-active`, mode === `purchasing`);
+      if (btnG) btnG.classList.toggle(`is-active`, mode === `general`);
+
+      const data = COMPARISON_DATA[mode] || COMPARISON_DATA.purchasing;
+      const headEl = document.getElementById(`cmp-table-head`);
+      const bodyEl = document.getElementById(`cmp-table-body`);
+      if (headEl) {
+        headEl.innerHTML = data.headers.map(h => `<th>${h}</th>`).join(``);
+      }
+      if (bodyEl) {
+        bodyEl.innerHTML = data.rows.map(row => `
+          <tr>
+            <td><strong>${row[0]}</strong></td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+          </tr>
+        `).join(``);
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // BAB 2: LIFECYCLE & 9-STEP PLAN
+    // =========================================================================
+    function selectLifecycleStage(idx) {
+      appState.activeStage = idx;
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`stage-tab-${i}`);
+        if (tab) tab.classList.toggle(`is-active`, i === idx);
+
+        const rect = document.getElementById(`svg-stage-rect-${i}`);
+        const num = document.getElementById(`svg-stage-num-${i}`);
+        const title = document.getElementById(`svg-stage-title-${i}`);
+        const sub = document.getElementById(`svg-stage-sub-${i}`);
+        const active = i === idx;
+        if (rect) {
+          rect.setAttribute(`fill`, active ? `var(--secondary)` : `var(--surface-container-low)`);
+          rect.setAttribute(`stroke`, active ? `var(--outline)` : `var(--outline-variant)`);
+        }
+        if (num) num.setAttribute(`fill`, active ? `var(--primary-container)` : `var(--secondary)`);
+        if (title) title.setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface)`);
+        if (sub) sub.setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface-variant)`);
+      }
+
+      const stage = LIFECYCLE_STAGES[idx] || LIFECYCLE_STAGES[0];
+      const panel = document.getElementById(`lifecycle-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="tag tag-secondary">${stage.num}</span>
+            <h4 class="subhead-title">${stage.title}</h4>
+            <p>${stage.subtitle}</p>
+            <ul class="clean-list" style="font-size: 0.9375rem;">
+              ${stage.bullets.map(b => `<li>${b}</li>`).join(``)}
+            </ul>
+          </div>
+          <div class="mentor-note" style="border-radius: var(--rounded);">
+            <div class="mentor-badge" aria-hidden="true">
+              <i data-lucide="compass" width="18" height="18"></i>
+            </div>
+            <div>
+              <div class="mentor-label">Fokus Bimbingan Pengajar</div>
+              <p style="font-size: 0.9375rem;">${stage.mentorTip}</p>
+            </div>
+          </div>
+        `;
+      }
+      refreshIcons();
+      saveAppState();
+    }
+
+    function renderPlanStepper() {
+      const btnContainer = document.getElementById(`plan-step-buttons`);
+      if (btnContainer) {
+        btnContainer.innerHTML = PLAN_STEPS.map((s, i) => `
+          <button type="button" class="plan-step-btn ${i === appState.activePlanStep ? `is-active` : ``}" onclick="selectPlanStep(${i})">
+            <span class="index-num">${s.num}</span>
+            <span>${s.title}</span>
+          </button>
+        `).join(``);
+      }
+      const current = PLAN_STEPS[appState.activePlanStep] || PLAN_STEPS[0];
+      const detailEl = document.getElementById(`plan-step-detail`);
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <span class="index-num" style="margin-bottom: var(--space-xs);">LANGKAH ${current.num} DARI 09</span>
+          <h4 class="subhead-title" style="margin-bottom: var(--space-xs);">${current.title}</h4>
+          <p style="margin-bottom: var(--space-md);">${current.desc}</p>
+          <div style="padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+            <span class="tag" style="margin-bottom: var(--space-xs);">TIPS PENGARAHAN GURU</span>
+            <p class="control-hint">${current.teacherNote}</p>
+          </div>
+        `;
+      }
+    }
+
+    function selectPlanStep(idx) {
+      appState.activePlanStep = idx;
+      renderPlanStepper();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // BAB 3: MAKE-OR-BUY SIMULATOR (Dedicated dual handlers + logic)
+    // =========================================================================
+    function syncMobCostIntSlider(val) {
+      const numEl = document.getElementById(`mob-internal-cost`);
+      if (numEl) numEl.value = val;
+      updateMakeOrBuy();
+    }
+    function syncMobCostIntNum(val) {
+      const sldEl = document.getElementById(`mob-internal-cost-slider`);
+      if (sldEl) sldEl.value = val;
+      updateMakeOrBuy();
+    }
+    function syncMobCostVenSlider(val) {
+      const numEl = document.getElementById(`mob-vendor-cost`);
+      if (numEl) numEl.value = val;
+      updateMakeOrBuy();
+    }
+    function syncMobCostVenNum(val) {
+      const sldEl = document.getElementById(`mob-vendor-cost-slider`);
+      if (sldEl) sldEl.value = val;
+      updateMakeOrBuy();
+    }
+
+    function loadMobPreset(preset) {
+      const intCost = document.getElementById(`mob-internal-cost`);
+      const intSlider = document.getElementById(`mob-internal-cost-slider`);
+      const venCost = document.getElementById(`mob-vendor-cost`);
+      const venSlider = document.getElementById(`mob-vendor-cost-slider`);
+      const intWks = document.getElementById(`mob-internal-weeks`);
+      const venWks = document.getElementById(`mob-vendor-weeks`);
+      const cap = document.getElementById(`mob-capacity`);
+      const strat = document.getElementById(`mob-strategic`);
+
+      if (preset === `nova`) {
+        if (intCost) intCost.value = 96000;
+        if (intSlider) intSlider.value = 96000;
+        if (venCost) venCost.value = 112000;
+        if (venSlider) venSlider.value = 112000;
+        if (intWks) intWks.value = 16;
+        if (venWks) venWks.value = 10;
+        if (cap) cap.value = `busy`;
+        if (strat) strat.value = `medium`;
+      } else if (preset === `internal`) {
+        if (intCost) intCost.value = 72000;
+        if (intSlider) intSlider.value = 72000;
+        if (venCost) venCost.value = 110000;
+        if (venSlider) venSlider.value = 110000;
+        if (intWks) intWks.value = 10;
+        if (venWks) venWks.value = 12;
+        if (cap) cap.value = `free`;
+        if (strat) strat.value = `medium`;
+      } else if (preset === `coreip`) {
+        if (intCost) intCost.value = 104000;
+        if (intSlider) intSlider.value = 104000;
+        if (venCost) venCost.value = 92000;
+        if (venSlider) venSlider.value = 92000;
+        if (intWks) intWks.value = 14;
+        if (venWks) venWks.value = 12;
+        if (cap) cap.value = `partial`;
+        if (strat) strat.value = `high`;
+      }
+      updateMakeOrBuy();
+    }
+
+    function formatUSD(num) {
+      const sign = num > 0 ? `+` : num < 0 ? `-` : ``;
+      return `${sign}$${Math.abs(Math.round(num)).toLocaleString(`id-ID`)}`;
+    }
+
+    function updateMakeOrBuy() {
+      const intCost = Number(document.getElementById(`mob-internal-cost`)?.value || 96000);
+      const venCost = Number(document.getElementById(`mob-vendor-cost`)?.value || 112000);
+      const intWks = Number(document.getElementById(`mob-internal-weeks`)?.value || 16);
+      const venWks = Number(document.getElementById(`mob-vendor-weeks`)?.value || 10);
+      const capacity = document.getElementById(`mob-capacity`)?.value || `busy`;
+      const strategic = document.getElementById(`mob-strategic`)?.value || `medium`;
+
+      const costDiff = venCost - intCost;
+      const timeSaved = intWks - venWks;
+
+      const costDiffEl = document.getElementById(`mob-cost-diff`);
+      const costNoteEl = document.getElementById(`mob-cost-diff-note`);
+      const timeDiffEl = document.getElementById(`mob-time-diff`);
+      const timeNoteEl = document.getElementById(`mob-time-diff-note`);
+      const titleEl = document.getElementById(`mob-verdict-title`);
+      const reasonEl = document.getElementById(`mob-verdict-reason`);
+      const guardEl = document.getElementById(`mob-safeguards`);
+      const cardEl = document.getElementById(`mob-verdict-card`);
+
+      if (costDiffEl) costDiffEl.textContent = formatUSD(costDiff);
+      if (costNoteEl) {
+        costNoteEl.textContent = costDiff > 0
+          ? `Vendor lebih mahal ${formatUSD(costDiff)} secara nominal`
+          : costDiff < 0
+            ? `Vendor lebih hemat ${formatUSD(Math.abs(costDiff))} secara nominal`
+            : `Biaya langsung internal dan vendor setara`;
+      }
+
+      if (timeDiffEl) {
+        timeDiffEl.textContent = timeSaved >= 0 ? `${timeSaved} Minggu` : `${Math.abs(timeSaved)} Minggu`;
+      }
+      if (timeNoteEl) {
+        timeNoteEl.textContent = timeSaved > 0
+          ? `Vendor lebih cepat ${timeSaved} minggu`
+          : timeSaved < 0
+            ? `Tim internal lebih cepat ${Math.abs(timeSaved)} minggu`
+            : `Durasi pengerjaan setara`;
+      }
+
+      let decision = `BUY`;
+      let reason = ``;
+      let safeguards = ``;
+
+      if (strategic === `high`) {
+        decision = `MAKE (Pertahankan Internal)`;
+        reason = `Meskipun opsi vendor mungkin tampak menarik di atas kertas, pekerjaan ini menyentuh kapabilitas inti atau rahasia strategis sensitif. Mengalihdayakan pekerjaan ini berisiko memindahkan pengetahuan kritis dan kendali tata kelola ke pihak luar.`;
+        safeguards = `Jika kekurangan kapasitas memaksa keterlibatan pihak luar, batasi hanya untuk komponen pendukung non-inti dengan NDA ketat dan larangan subkontrak.`;
+        if (cardEl) cardEl.style.borderLeftColor = `var(--positive)`;
+      } else if (capacity === `free` && costDiff > 0 && timeSaved <= 2) {
+        decision = `MAKE (Kerjakan Internal)`;
+        reason = `Tim internal Anda memiliki kapasitas luang, keahlian setara, biaya lebih rendah (${formatUSD(Math.abs(costDiff))} lebih hemat), dan tidak kalah signifikan dalam jadwal. Tidak ada alasan strategis untuk membayar premi ke vendor.`;
+        safeguards = `Tetap tetapkan milestone internal, tinjauan kualitas berkala, dan lindungi alokasi jam tim agar tidak terdorong oleh pekerjaan mendadak lain.`;
+        if (cardEl) cardEl.style.borderLeftColor = `var(--positive)`;
+      } else if (capacity === `busy` || timeSaved >= 3 || costDiff <= 0) {
+        decision = `BUY (Kontrak Vendor Spesialis)`;
+        reason = `Menggandeng vendor jauh lebih bernilai karena ${capacity === `busy` ? `tim internal sedang terikat prioritas rilis kritis lain` : `vendor menawarkan kombinasi jadwal/biaya yang lebih menguntungkan`}${timeSaved > 0 ? ` dan menghemat ${timeSaved} minggu waktu proyek` : ``}. Manfaat strategis jadwal mengalahkan selisih biaya langsung.`;
+        safeguards = `Wajibkan kontrol akses data, code review berkala, dokumentasi lengkap, serta kaitkan pembayaran (payment gates) pada desain disetujui, integrasi teruji, User Acceptance Testing, dan selesainya knowledge transfer.`;
+        if (cardEl) cardEl.style.borderLeftColor = `var(--secondary)`;
+      } else {
+        decision = `HIBRIDA / EVALUASI LANJUT`;
+        reason = `Selisih biaya dan waktu berada di zona berimbang. Pertimbangkan opsi campuran: tim internal memegang arsitektur dan pengendalian inti sementara vendor memasok kapasitas spesialis tertentu.`;
+        safeguards = `Perjelas batas tanggung jawab antarmuka antara tim internal dan vendor serta hitung biaya manajemen kontrak ke dalam total biaya siklus hidup.`;
+        if (cardEl) cardEl.style.borderLeftColor = `var(--data-2)`;
+      }
+
+      if (titleEl) titleEl.textContent = `Rekomendasi: ${decision}`;
+      if (reasonEl) reasonEl.textContent = reason;
+      if (guardEl) guardEl.textContent = safeguards;
+    }
+
+    // =========================================================================
+    // BAB 4: CONTRACT ADVISOR & SVG SPECTRUM
+    // =========================================================================
+    function updateContractAdvisor() {
+      const clarity = document.getElementById(`ctr-clarity`)?.value || `high`;
+      const urgency = document.getElementById(`ctr-urgency`)?.value || `normal`;
+      const audit = document.getElementById(`ctr-audit`)?.value || `low`;
+
+      const marker = document.getElementById(`contract-marker`);
+      const markerText = document.getElementById(`contract-marker-text`);
+      const titleEl = document.getElementById(`ctr-result-title`);
+      const descEl = document.getElementById(`ctr-result-desc`);
+      const guardEl = document.getElementById(`ctr-result-guard`);
+
+      let xPos = 150;
+      let badgeLabel = `POSISI: FIXED-PRICE`;
+      let title = `Firm Fixed Price (FFP)`;
+      let desc = `Ruang lingkup dan spesifikasi sudah sangat jelas sehingga penjual dapat mengestimasi usaha dengan akurat dan menanggung risiko efisiensi biaya internal.`;
+      let guard = `Kunci Procurement SOW beserta kriteria penerimaan yang terukur. Setiap revisi lingkup harus melalui Change Control tertulis sebelum pekerjaan berubah.`;
+
+      if (clarity === `low` && audit === `high`) {
+        xPos = 670;
+        badgeLabel = `POSISI: COST-REIMBURSABLE`;
+        title = `Cost-Reimbursable (CPFF / CPIF / CPAF)`;
+        desc = `Pekerjaan sarat riset atau ketidakpastian tinggi sehingga tidak ada vendor yang bisa memberi harga tetap tanpa memasang margin risiko sangat besar. Pembeli mengganti biaya sah ditambah imbalan/insentif kinerja.`;
+        guard = `Tetapkan definisi biaya yang diizinkan (allowable costs), hak audit finansial penuh, batas otorisasi pengeluaran, serta mekanisme insentif berbasis target objektif.`;
+      } else if (clarity === `low` || (clarity === `medium` && urgency === `urgent`)) {
+        xPos = 410;
+        badgeLabel = `POSISI: TIME & MATERIALS`;
+        title = `Time & Materials (T&M) Berbatas Pagu`;
+        desc = `Kebutuhan tenaga ahli sangat mendesak atau lingkup baru berada pada tahap discovery sehingga total jam kerja belum diketahui pasti, sementara tarif per jam/unit sudah disepakati.`;
+        guard = `Pasang batas atas biaya maksimal (not-to-exceed ceiling), daftar tarif per peran (rate card), persetujuan timesheet mingguan, serta opsi beralih ke Fixed-Price setelah fase discovery selesai.`;
+      } else if (clarity === `medium` && urgency === `normal`) {
+        xPos = 265;
+        badgeLabel = `POSISI: BLENDED / FPIF`;
+        title = `Fixed Price with Incentive (FPIF) atau Kontrak Bertahap`;
+        desc = `Tujuan utama sudah jelas, namun beberapa detail teknis perlu divalidasi. Gunakan fase awal singkat untuk mengunci spesifikasi, lalu paket kerja utama memakai harga tetap dengan insentif target jadwal/mutu.`;
+        guard = `Pastikan asumsi dasar tertulis jelas dan gunakan skema insentif yang terukur secara objektif tanpa celah interpretasi ganda.`;
+      }
+
+      if (marker) marker.setAttribute(`transform`, `translate(${xPos}, 0)`);
+      if (markerText) markerText.textContent = badgeLabel;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (guardEl) guardEl.textContent = guard;
+    }
+
+    // =========================================================================
+    // BAB 5: DOCUMENTS EXPLORER & WEIGHTED VENDOR SCORER + CHART.JS
+    // =========================================================================
+    function filterDocs(phase) {
+      appState.docFilter = phase;
+      const filters = [`all`, `plan`, `solicit`, `award`];
+      filters.forEach(f => {
+        const btn = document.getElementById(`doc-filter-${f}`);
+        if (btn) btn.classList.toggle(`is-active`, f === phase);
+      });
+
+      const grid = document.getElementById(`docs-grid`);
+      if (!grid) return;
+      const list = phase === `all` ? PROCUREMENT_DOCS : PROCUREMENT_DOCS.filter(d => d.phase === phase);
+      grid.innerHTML = list.map((d, i) => `
+        <article class="figure-card-tight" style="background: var(--background);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+            <span class="tag tag-secondary">${d.tag}</span>
+            <span class="index-num">${String(i + 1).padStart(2, `0`)}</span>
+          </div>
+          <h4 class="subhead-title" style="font-size: 1.0625rem; margin-bottom: var(--space-xs);">${d.title}</h4>
+          <p class="control-hint">${d.desc}</p>
+        </article>
+      `).join(``);
+      saveAppState();
+    }
+
+    function renderVendorMatrix() {
+      const body = document.getElementById(`vendor-matrix-body`);
+      if (!body) return;
+
+      body.innerHTML = VENDOR_CRITERIA.map((c, idx) => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td class="num-cell">${appState.vendorWeights[idx]}%</td>
+          <td>
+            <label class="sr-only" for="score-a-${idx}" style="position:absolute;width:1px;height:1px;overflow:hidden;">Skor Vendor A ${c.name}</label>
+            <select id="score-a-${idx}" class="select-box" style="min-height:38px; padding: 0.25rem 1.75rem 0.25rem 0.5rem;" onchange="updateVendorScore('A', ${idx}, this.value)">
+              ${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${appState.vendorScoresA[idx] === v ? `selected` : ``}>${v} / 5</option>`).join(``)}
+            </select>
+          </td>
+          <td>
+            <label class="sr-only" for="score-b-${idx}" style="position:absolute;width:1px;height:1px;overflow:hidden;">Skor Vendor B ${c.name}</label>
+            <select id="score-b-${idx}" class="select-box" style="min-height:38px; padding: 0.25rem 1.75rem 0.25rem 0.5rem;" onchange="updateVendorScore('B', ${idx}, this.value)">
+              ${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${appState.vendorScoresB[idx] === v ? `selected` : ``}>${v} / 5</option>`).join(``)}
+            </select>
+          </td>
+        </tr>
+      `).join(``);
+
+      updateVendorCalculations();
+    }
+
+    function updateVendorScore(vendor, idx, val) {
+      const numVal = Number(val);
+      if (vendor === `A`) appState.vendorScoresA[idx] = numVal;
+      else appState.vendorScoresB[idx] = numVal;
+      updateVendorCalculations();
+      saveAppState();
+    }
+
+    function loadVendorPreset(preset) {
+      if (preset === `source`) {
+        appState.vendorWeights = [30, 20, 20, 15, 10, 5];
+        appState.vendorScoresA = [4, 4, 3, 4, 5, 3];
+        appState.vendorScoresB = [5, 3, 4, 3, 4, 4];
+      } else if (preset === `cost_focus`) {
+        appState.vendorWeights = [20, 15, 40, 10, 10, 5];
+        appState.vendorScoresA = [4, 4, 3, 4, 5, 3];
+        appState.vendorScoresB = [5, 3, 4, 3, 4, 4];
+      } else if (preset === `risk_focus`) {
+        appState.vendorWeights = [20, 25, 10, 25, 15, 5];
+        appState.vendorScoresA = [4, 4, 3, 4, 5, 3];
+        appState.vendorScoresB = [5, 3, 4, 3, 4, 4];
+      }
+      renderVendorMatrix();
+      saveAppState();
+    }
+
+    function updateVendorCalculations() {
+      let totalA = 0;
+      let totalB = 0;
+      let sumWeight = 0;
+      for (let i = 0; i < VENDOR_CRITERIA.length; i++) {
+        const w = appState.vendorWeights[i];
+        sumWeight += w;
+        totalA += (w / 100) * appState.vendorScoresA[i];
+        totalB += (w / 100) * appState.vendorScoresB[i];
+      }
+
+      const elA = document.getElementById(`score-vendor-a`);
+      const elB = document.getElementById(`score-vendor-b`);
+      const badgeA = document.getElementById(`badge-vendor-a`);
+      const badgeB = document.getElementById(`badge-vendor-b`);
+      const insightEl = document.getElementById(`vendor-mentor-insight`);
+      const tileA = document.getElementById(`tile-vendor-a`);
+      const tileB = document.getElementById(`tile-vendor-b`);
+
+      if (elA) elA.textContent = `${totalA.toFixed(2)} / 5`;
+      if (elB) elB.textContent = `${totalB.toFixed(2)} / 5`;
+
+      const winner = totalB > totalA ? `B` : totalA > totalB ? `A` : `TIE`;
+      if (badgeA && badgeB && tileA && tileB) {
+        if (winner === `B`) {
+          badgeB.textContent = `Peringkat 1 (Unggul)`;
+          badgeA.textContent = `Peringkat 2`;
+          tileB.style.borderLeft = `4px solid var(--positive)`;
+          tileA.style.borderLeft = `1px solid var(--outline-variant)`;
+        } else if (winner === `A`) {
+          badgeA.textContent = `Peringkat 1 (Unggul)`;
+          badgeB.textContent = `Peringkat 2`;
+          tileA.style.borderLeft = `4px solid var(--positive)`;
+          tileB.style.borderLeft = `1px solid var(--outline-variant)`;
+        } else {
+          badgeA.textContent = `Skor Seimbang`;
+          badgeB.textContent = `Skor Seimbang`;
+          tileA.style.borderLeft = `4px solid var(--data-2)`;
+          tileB.style.borderLeft = `4px solid var(--data-2)`;
+        }
+      }
+
+      if (insightEl) {
+        const diff = Math.abs(totalB - totalA).toFixed(2);
+        if (winner === `B`) {
+          insightEl.textContent = `Vendor B memperoleh skor tertimbang lebih tinggi (${totalB.toFixed(2)} vs ${totalA.toFixed(2)}, selisih +${diff}) terutama karena keunggulan pada kriteria berbobot tinggi (seperti Kapabilitas Teknis 5/5 atau Biaya). Namun ingat: skor tinggi bukanlah persetujuan otomatis—tim tetap wajib memvalidasi asumsi, referensi klien, kapasitas produksi, dan pasal kontrak sebelum menetapkan pemenang.`;
+        } else if (winner === `A`) {
+          insightEl.textContent = `Dengan bobot dan skor saat ini, Vendor A unggul (${totalA.toFixed(2)} vs ${totalB.toFixed(2)}, selisih +${diff}). Ketika proyek memberi bobot lebih besar pada keyakinan pengiriman, kepatuhan risiko, dan pengalaman relevan, vendor dengan harga sedikit lebih tinggi tetap bisa menjadi pilihan bernilai terbaik.`;
+        } else {
+          insightEl.textContent = `Skor kedua vendor tepat sama (${totalA.toFixed(2)}). Pada kondisi seri seperti ini, lakukan negosiasi klarifikasi, tinjau pengecualian kontrak, dan cek referensi pelanggan terakhir untuk membedakan kesiapan eksekusi nyata mereka.`;
+        }
+      }
+
+      updateVendorChart();
+    }
+
+    function updateVendorChart() {
+      const canvas = document.getElementById(`vendorComparisonChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorA = styles.getPropertyValue(`--data-1`).trim();
+      const colorB = styles.getPropertyValue(`--data-2`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+      const tickColor = styles.getPropertyValue(`--on-surface-variant`).trim();
+
+      const labels = VENDOR_CRITERIA.map((c, i) => `${c.name} (${appState.vendorWeights[i]}%)`);
+
+      if (vendorChartInstance) {
+        vendorChartInstance.data.labels = labels;
+        vendorChartInstance.data.datasets[0].data = appState.vendorScoresA;
+        vendorChartInstance.data.datasets[1].data = appState.vendorScoresB;
+        vendorChartInstance.update();
+        return;
+      }
+
+      vendorChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels,
+          datasets: [
+            {
+              label: `Vendor A`,
+              data: appState.vendorScoresA,
+              backgroundColor: colorA,
+              borderRadius: 3
+            },
+            {
+              label: `Vendor B`,
+              data: appState.vendorScoresB,
+              backgroundColor: colorB,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              min: 0,
+              max: 5,
+              ticks: { stepSize: 1, color: tickColor },
+              grid: { color: gridColor }
+            },
+            x: {
+              ticks: { color: tickColor, font: { size: 11 } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { color: tickColor, boxWidth: 14 }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // BAB 6: INTEGRATION HUB SVG, MYTHS, MISTAKES CHECKLIST
+    // =========================================================================
+    function renderIntegrationHub() {
+      const spokesEl = document.getElementById(`integration-spokes`);
+      if (!spokesEl) return;
+
+      const cx = 250;
+      const cy = 170;
+      const r = 128;
+
+      spokesEl.innerHTML = INTEGRATION_AREAS.map(area => {
+        const rad = (area.angle * Math.PI) / 180;
+        const x = cx + Math.cos(rad) * (r * 1.38);
+        const y = cy + Math.sin(rad) * r;
+        const isActive = appState.activeIntegration === area.id;
+        return `
+          <g class="svg-interactive-node" onclick="selectIntegrationArea('${area.id}')">
+            <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${isActive ? `var(--secondary)` : `var(--outline-variant)`}" stroke-width="${isActive ? 2.5 : 1.5}"/>
+            <rect x="${x - 52}" y="${y - 16}" width="104" height="32" rx="4" fill="${isActive ? `var(--secondary)` : `var(--surface-container-low)`}" stroke="${isActive ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="1.5"/>
+            <text x="${x}" y="${y + 4}" text-anchor="middle" fill="${isActive ? `var(--on-primary)` : `var(--on-surface)`}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">${area.label}</text>
+          </g>
+        `;
+      }).join(``);
+
+      const selected = INTEGRATION_AREAS.find(a => a.id === appState.activeIntegration) || INTEGRATION_AREAS[0];
+      const box = document.getElementById(`integration-detail-box`);
+      if (box) {
+        box.innerHTML = `
+          <span class="tag tag-secondary">TITIK INTEGRASI AKTIF</span>
+          <h4 class="subhead-title">${selected.title}</h4>
+          <p>${selected.detail}</p>
+          <p class="control-hint" style="padding-top: var(--space-xs); border-top: 1px solid var(--outline-variant);">
+            Peran Manajer Proyek: Menjaga agar kontrak tidak berjalan sebagai aktivitas administratif terpisah, melainkan selalu terhubung dengan seluruh baseline proyek.
+          </p>
+        `;
+      }
+    }
+
+    function selectIntegrationArea(id) {
+      appState.activeIntegration = id;
+      renderIntegrationHub();
+      saveAppState();
+    }
+
+    function renderMyths() {
+      const grid = document.getElementById(`myths-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = MYTHS_DATA.map((m, idx) => {
+        const userAns = appState.mythAnswers[idx];
+        const answered = Boolean(userAns);
+        const isCorrect = userAns === m.correctAnswer;
+
+        return `
+          <article class="figure-card-tight" style="background: var(--background); display: grid; gap: var(--space-sm);">
+            <span class="index-num">PERNYATAAN 0${idx + 1}</span>
+            <h4 class="subhead-title" style="font-size: 1.0625rem;">${m.statement}</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <button type="button" class="btn btn-secondary ${userAns === `mitos` ? `is-active` : ``}" onclick="answerMyth(${idx}, 'mitos')">Ini Mitos</button>
+              <button type="button" class="btn btn-secondary ${userAns === `fakta` ? `is-active` : ``}" onclick="answerMyth(${idx}, 'fakta')">Ini Fakta</button>
+            </div>
+            ${answered ? `
+              <div style="padding: var(--space-sm); border-radius: var(--rounded); background: ${isCorrect ? `var(--positive-soft)` : `var(--error-soft)`};">
+                <strong style="color: ${isCorrect ? `var(--positive)` : `var(--error)`}; display: block; margin-bottom: var(--space-xs);">
+                  ${isCorrect ? `Tepat! Pernyataan ini memang mitos.` : `Kurang tepat — pernyataan ini adalah mitos.`}
+                </strong>
+                <p style="font-size: 0.9rem;">${m.explanation}</p>
+              </div>
+            ` : `<p class="control-hint">Pilih salah satu tombol di atas untuk melihat penjelasan pengajar.</p>`}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerMyth(idx, choice) {
+      appState.mythAnswers[idx] = choice;
+      renderMyths();
+      saveAppState();
+    }
+
+    function renderMistakesChecklist() {
+      const grid = document.getElementById(`mistakes-checklist`);
+      const countEl = document.getElementById(`mistakes-count-label`);
+      if (countEl) countEl.textContent = `${appState.checkedMistakes.length} / ${MISTAKES_LIST.length} DIPERIKSA`;
+      if (!grid) return;
+
+      grid.innerHTML = MISTAKES_LIST.map((text, idx) => {
+        const checked = appState.checkedMistakes.includes(idx);
+        return `
+          <button type="button" class="checklist-item ${checked ? `is-checked` : ``}" onclick="toggleMistake(${idx})" aria-pressed="${checked}">
+            <span class="check-box-mark" aria-hidden="true">
+              ${checked ? `<i data-lucide="check" width="14" height="14"></i>` : ``}
+            </span>
+            <span style="font-size: 0.9rem;">${text}</span>
+          </button>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function toggleMistake(idx) {
+      const pos = appState.checkedMistakes.indexOf(idx);
+      if (pos === -1) appState.checkedMistakes.push(idx);
+      else appState.checkedMistakes.splice(pos, 1);
+      renderMistakesChecklist();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // BAB 7: CASE STUDIES & FINAL QUIZ
+    // =========================================================================
+    function switchCaseStudy(key) {
+      appState.activeCase = key;
+      const btnC = document.getElementById(`case-btn-construction`);
+      const btnI = document.getElementById(`case-btn-it`);
+      if (btnC) btnC.classList.toggle(`is-active`, key === `construction`);
+      if (btnI) btnI.classList.toggle(`is-active`, key === `it`);
+
+      const data = CASE_STUDIES[key] || CASE_STUDIES.construction;
+      const container = document.getElementById(`case-study-container`);
+      if (!container) return;
+
+      container.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <div style="background: var(--background); padding: var(--space-md); border: var(--card-border); border-radius: var(--rounded-lg); display: grid; gap: var(--space-xs);">
+            <span class="tag tag-secondary">${data.badge}</span>
+            <h4 class="subhead-title">${data.title}</h4>
+            <p>${data.summary}</p>
+            <p class="control-hint"><strong>Strategi Kontrak:</strong> ${data.highlightContract}</p>
+          </div>
+          <div class="card-grid">
+            ${data.steps.map((st, idx) => `
+              <div class="figure-card-tight" style="background: var(--background);">
+                <span class="index-num" style="margin-bottom: var(--space-xs);">LANGKAH ${String(idx + 1).padStart(2, `0`)}</span>
+                <p style="font-size: 0.9375rem;">${st}</p>
+              </div>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+      saveAppState();
+    }
+
+    function renderFinalQuiz() {
+      const container = document.getElementById(`final-quiz-container`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      if (!container) return;
+
+      let score = 0;
+      FINAL_QUIZ.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.correct) score++;
+      });
+      if (scoreBadge) scoreBadge.textContent = `SKOR: ${score} / ${FINAL_QUIZ.length}`;
+
+      container.innerHTML = FINAL_QUIZ.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === `number`;
+        return `
+          <article class="figure-card-tight" style="background: var(--background); display: grid; gap: var(--space-sm);">
+            <h4 class="subhead-title" style="font-size: 1.0625rem;">${q.question}</h4>
+            <div style="display: grid; gap: var(--space-xs);">
+              ${q.options.map((opt, oIdx) => {
+                let cls = `quiz-option`;
+                if (hasAnswered) {
+                  if (oIdx === q.correct) cls += ` is-correct`;
+                  else if (oIdx === chosen) cls += ` is-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+                    <span class="index-num">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${hasAnswered ? `
+              <div style="padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); background: ${chosen === q.correct ? `var(--positive-soft)` : `var(--warning-soft)`};">
+                <strong style="color: ${chosen === q.correct ? `var(--positive)` : `var(--tertiary)`}; display: block; margin-bottom: var(--space-xs);">
+                  ${chosen === q.correct ? `Jawaban Benar` : `Belum Tepat &mdash; Lihat Penjelasan Pengajar`}
+                </strong>
+                <p style="font-size: 0.9375rem;">${q.feedback}</p>
+              </div>
+            ` : ``}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderFinalQuiz();
+      saveAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Ulangi`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Ulangi Kuis`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Kuis`;
+      appState.quizAnswers = {};
+      renderFinalQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // UTILITIES & INITIALIZATION
+    // =========================================================================
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setupScrollReveal() {
+      if (!(`IntersectionObserver` in window)) return;
+      const sections = document.querySelectorAll(`.reveal-section`);
+      sections.forEach(sec => sec.classList.add(`is-pending`));
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    async function initApp() {
+      await loadInitialState();
+
+      renderProgress();
+      switchComparison(appState.comparisonMode);
+      selectLifecycleStage(appState.activeStage);
+      renderPlanStepper();
+      updateMakeOrBuy();
+      updateContractAdvisor();
+      filterDocs(appState.docFilter);
+      renderVendorMatrix();
+      renderIntegrationHub();
+      renderMyths();
+      renderMistakesChecklist();
+      switchCaseStudy(appState.activeCase);
+      renderFinalQuiz();
+      setupScrollReveal();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

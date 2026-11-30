@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Belajar Manajemen Proyek Sprint — Panduan Bertahap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 2. Shared design foundation tokens */
+      --positive: #146c2e;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.65rem, 1.5rem + 4.4vw, 5.25rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2.1vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    em { font-style: normal; font-weight: 600; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Bauhaus Containers */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--blue p,
+    .block--blue h3,
+    .block--blue .label-caps {
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Hero Masthead */
+    .hero {
+      border-top: var(--rule-heavy);
+      border-bottom: var(--rule-heavy);
+      padding: var(--space-xl) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      align-items: flex-start;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      box-decoration-break: clone;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 52ch;
+      color: var(--on-surface);
+    }
+    .hero-figures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .fig-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .fig-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .fig-cap {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Mentor Welcome Card */
+    .mentor-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mentor-card h2 {
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+    .curriculum-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .curr-step {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .curr-step:hover {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .curr-step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+    .curr-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    /* Section Openings */
+    .chapter {
+      margin-top: var(--space-3xl);
+    }
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+    .mentor-note {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .mentor-note-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Bab 1: Empiricism & Roles */
+    .grid-2-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .pillar-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .pillar-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+    .pillar-btn.is-active {
+      background: var(--primary-container);
+    }
+    .pillar-detail {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+    .values-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .tag {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .role-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mentor-check {
+      margin-top: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      border-left: 6px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      border-left: 6px solid var(--error);
+    }
+
+    /* ══ PIN CORE — Scrollytelling Sticky Architecture ═══════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 28vh 0;
+    }
+    .step {
+      min-height: 70vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 820px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic { height: 56vh; padding: var(--space-sm) 0; }
+      .steps { padding: 8vh 0; }
+      .step { min-height: 60vh; }
+    }
+    /* ══ end PIN CORE ═══════════════════════════════════════════════════════ */
+
+    .cycle-frame {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .cycle-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+    .cycle-mini-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .cycle-mini-btn {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .cycle-mini-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .cycle-svg-wrap {
+      width: 100%;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cycle-svg {
+      width: 100%;
+      max-width: 520px;
+      max-height: 46vh;
+      height: auto;
+      display: block;
+    }
+    .cycle-readout {
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+    }
+    .cycle-readout-cell {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .cycle-readout-cell strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateX(-6px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateX(0);
+      background: var(--background);
+      box-shadow: var(--offset-shadow);
+    }
+    .step-card h3 {
+      font-size: 1.45rem;
+      line-height: 1.12;
+    }
+    .step-guru-tip {
+      border-left: 5px solid var(--tertiary);
+      padding-left: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG cycle node transitions */
+    .svg-node {
+      transition: opacity var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Bab 3: Northstar Services Interactive Simulator */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .kanban-col {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kanban-col-head {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--border-medium);
+    }
+    .kanban-card {
+      border: var(--border-medium);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      font-size: 0.85rem;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kanban-card--done {
+      background: var(--primary-container);
+    }
+    .kanban-card--wip {
+      border-left: 5px solid var(--tertiary);
+    }
+    .burndown-box {
+      min-height: 240px;
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .burndown-svg {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
+    .scenario-prompt {
+      margin-top: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Bab 4: Timebox Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .duration-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .timebox-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tb-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tb-card--highlight {
+      background: var(--primary-container);
+    }
+    .tb-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .non-software-box {
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Bab 5: Pitfalls & Final Quiz */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pitfall-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pitfall-toggle {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+    .quiz-shell {
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      width: 100%;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: var(--space-md);
+      line-height: 1.45;
+    }
+    .quiz-opt.is-chosen-right {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 8px solid var(--positive);
+    }
+    .quiz-opt.is-chosen-wrong {
+      background: var(--surface-container-high);
+      border-left: 8px solid var(--error);
+    }
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-medium);
+    }
+
+    /* Footer */
+    .divider-heavy {
+      border-top: var(--rule-heavy);
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero,
+      .section-open,
+      .grid-2-asym,
+      .sim-grid,
+      .calc-grid,
+      .non-software-box,
+      .quiz-shell,
+      .divider-heavy {
+        grid-template-columns: 1fr;
+      }
+      .curriculum-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: var(--space-md); }
+      .hero-figures { grid-template-columns: 1fr; }
+      .curriculum-nav { grid-template-columns: 1fr; }
+      .pillar-strip { grid-template-columns: 1fr; }
+      .kanban-board { grid-template-columns: 1fr; }
+      .timebox-results { grid-template-columns: 1fr; }
+      .cycle-readout { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ═══ MASTHEAD / HERO ═══ -->
+    <header class="hero">
+      <div class="hero-main">
+        <span class="kicker kicker--yellow">Kelas Interaktif · Panduan Bertahap</span>
+        <h1 class="title">Belajar <mark>Manajemen Proyek Sprint</mark> Langkah demi Langkah</h1>
+        <p class="hero-lede">
+          Anggap halaman ini seperti meja kerja bersama seorang guru. Kita tidak hanya menghafal istilah Scrum,
+          tetapi membedah cara kerja satu siklus Sprint dari nol—mulai dari menyiapkan tim, menjalani empat acara inti,
+          hingga menguji keputusan Anda pada proyek nyata.
+        </p>
+        <a href="#bab-1" class="btn btn--primary">
+          <span>Mulai Belajar dari Bab 1</span>
+          <i data-lucide="arrow-down" width="18" height="18" aria-hidden="true"></i>
+        </a>
+
+        <div class="hero-figures">
+          <div class="fig-item">
+            <span class="label-caps">Batas Waktu Resmi</span>
+            <span class="fig-val">≤ 1 Bulan</span>
+            <span class="fig-cap">Durasi tetap satu Sprint di dalam kerangka Scrum.</span>
+          </div>
+          <div class="fig-item">
+            <span class="label-caps">Arah Utama</span>
+            <span class="fig-val">1 Tujuan</span>
+            <span class="fig-cap">Setiap Sprint berfokus pada satu Sprint Goal yang koheren.</span>
+          </div>
+          <div class="fig-item">
+            <span class="label-caps">Ritme Siklus</span>
+            <span class="fig-val">4 Acara</span>
+            <span class="fig-cap">Planning, Daily Scrum, Review, dan Retrospective.</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="block block--yellow mentor-card" aria-label="Catatan Pembuka Guru">
+        <span class="kicker">Catatan Pembuka Guru</span>
+        <h2>Sprint bukan sekadar "kerja cepat dengan tenggat mepet".</h2>
+        <p>
+          Banyak pemula mengira Sprint hanyalah jadwal proyek yang diperpendek. Padahal, inti Sprint adalah
+          <strong>siklus belajar empiris</strong>: tim memilih pekerjaan paling bernilai, memeriksa kemajuan
+          setiap hari, menghasilkan keluaran yang benar-benar bisa dipakai (<em>Increment</em>), lalu belajar
+          dari umpan balik sebelum memulai siklus berikutnya.
+        </p>
+        <p>
+          Ikuti lima bab di bawah ini secara berurutan. Di setiap bab, ada penjelasan bertahap, diagram yang bisa
+          Anda klik, dan latihan kecil untuk memastikan pemahaman Anda menempel.
+        </p>
+      </aside>
+    </header>
+
+    <!-- Peta Kurikulum -->
+    <nav class="curriculum-nav" aria-label="Peta Bab Pembelajaran">
+      <a href="#bab-1" class="curr-step">
+        <span class="curr-step-num">Bab 01</span>
+        <span class="curr-step-title">Fondasi Empiris &amp; 3 Peran Tim</span>
+      </a>
+      <a href="#bab-2" class="curr-step">
+        <span class="curr-step-num">Bab 02</span>
+        <span class="curr-step-title">Peta Siklus 4 Acara Sprint</span>
+      </a>
+      <a href="#bab-3" class="curr-step">
+        <span class="curr-step-num">Bab 03</span>
+        <span class="curr-step-title">Simulasi Proyek Northstar 2 Minggu</span>
+      </a>
+      <a href="#bab-4" class="curr-step">
+        <span class="curr-step-num">Bab 04</span>
+        <span class="curr-step-title">Durasi Sprint &amp; Beda Istilah</span>
+      </a>
+      <a href="#bab-5" class="curr-step">
+        <span class="curr-step-num">Bab 05</span>
+        <span class="curr-step-title">Jebakan Umum &amp; Kuis Akhir</span>
+      </a>
+    </nav>
+
+    <!-- ═══ BAB 1: FONDASI & PERAN TIM ═══ -->
+    <section id="bab-1" class="chapter">
+      <div class="section-open section-open--blue">
+        <div class="section-head">
+          <span class="kicker kicker--blue">Bab 01 · Fondasi &amp; Tim</span>
+          <h2>Sebelum berlari, pahami cara kerja empiris dan tiga peran di dalam Tim Scrum</h2>
+        </div>
+        <div class="mentor-note">
+          <div class="mentor-note-title">
+            <i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i>
+            <span>Penjelasan Guru</span>
+          </div>
+          <p>
+            Pekerjaan kompleks sulit diprediksi 100% dari awal. Karena itu Scrum tidak menuntut rencana kaku,
+            melainkan mengandalkan <strong>tiga pilar empiris</strong> dan <strong>tiga akuntabilitas peran</strong>
+            yang saling melengkapi dalam satu tim kecil yang mengelola dirinya sendiri.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2-asym">
+        <!-- Interaktif 1A: 3 Pilar Empiris & 5 Nilai -->
+        <div class="block">
+          <span class="label-caps">Langkah 1A · Klik Tiga Pilar Empiris</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.4rem;">Mengapa Sprint butuh keterbukaan dan evaluasi rutin?</h3>
+          <p style="margin-top: var(--space-sm);">
+            Dalam Scrum, keputusan yang baik lahir dari pengamatan nyata. Klik masing-masing pilar di bawah ini untuk melihat perannya selama Sprint:
+          </p>
+
+          <div class="pillar-strip" role="group" aria-label="Pilih Pilar Empiris">
+            <button type="button" class="pillar-btn is-active" id="pillar-btn-0" onclick="selectPillar(0)">
+              <span class="label-caps">Pilar 1</span>
+              <strong>Transparansi</strong>
+            </button>
+            <button type="button" class="pillar-btn" id="pillar-btn-1" onclick="selectPillar(1)">
+              <span class="label-caps">Pilar 2</span>
+              <strong>Inspeksi</strong>
+            </button>
+            <button type="button" class="pillar-btn" id="pillar-btn-2" onclick="selectPillar(2)">
+              <span class="label-caps">Pilar 3</span>
+              <strong>Adaptasi</strong>
+            </button>
+          </div>
+
+          <div class="pillar-detail" id="pillar-detail" aria-live="polite"></div>
+
+          <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);">
+            <span class="label-caps">5 Nilai Penopang Tim Scrum</span>
+            <p style="font-size: 0.92rem; margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Ketiga pilar di atas hanya hidup jika tim mempraktikkan lima nilai berikut setiap hari:
+            </p>
+            <div class="values-row">
+              <span class="tag tag--yellow">Komitmen</span>
+              <span class="tag">Fokus</span>
+              <span class="tag tag--blue">Keterbukaan</span>
+              <span class="tag">Rasa Hormat</span>
+              <span class="tag">Keberanian</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interaktif 1B: 3 Peran Tim Scrum + Latihan Skenario -->
+        <div class="block">
+          <span class="label-caps">Langkah 1B · Kenali 3 Peran dalam Tim Scrum</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.4rem;">Siapa bertanggung jawab atas apa?</h3>
+
+          <div class="role-tabs" style="margin-top: var(--space-md);" role="group" aria-label="Pilih Peran Scrum">
+            <button type="button" class="btn is-active" id="role-btn-0" onclick="selectRole(0)">Product Owner</button>
+            <button type="button" class="btn" id="role-btn-1" onclick="selectRole(1)">Developers</button>
+            <button type="button" class="btn" id="role-btn-2" onclick="selectRole(2)">Scrum Master</button>
+          </div>
+
+          <div id="role-panel" aria-live="polite"></div>
+
+          <div class="mentor-check">
+            <span class="label-caps">Cek Pemahaman Cepat dari Guru</span>
+            <p style="font-size: 0.95rem;">
+              <strong>Pertanyaan:</strong> Di hari ke-4 Sprint, para Developers terhambat karena akses server uji coba belum disetujui divisi lain. Siapa yang paling tepat membantu menghilangkan hambatan ini agar tim tetap produktif?
+            </p>
+            <div class="check-options">
+              <button type="button" class="btn" onclick="answerRoleCheck('po')">Product Owner</button>
+              <button type="button" class="btn" onclick="answerRoleCheck('sm')">Scrum Master</button>
+              <button type="button" class="btn" onclick="answerRoleCheck('dev')">Menunggu Sprint Review</button>
+            </div>
+            <div class="feedback-box" id="role-check-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BAB 2: PETA SIKLUS SPRINT (SCROLLYTELLING STICKY) ═══ -->
+    <section id="bab-2" class="chapter">
+      <div class="section-open section-open--black">
+        <div class="section-head">
+          <span class="kicker">Bab 02 · Alur Siklus Sprint</span>
+          <h2>Empat tahap di dalam satu detak jantung yang berjalan berurutan</h2>
+        </div>
+        <div class="mentor-note">
+          <div class="mentor-note-title">
+            <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+            <span>Cara Membaca Diagram di Samping</span>
+          </div>
+          <p>
+            Gulir kartu langkah di sebelah kanan secara perlahan. Perhatikan bagaimana diagram siklus di kiri
+            menyala tahap demi tahap—dari antrean <strong>Product Backlog</strong>, masuk ke <strong>Sprint Planning</strong>,
+            berputar di <strong>Daily Scrum</strong>, melewati gerbang kualitas <strong>Definition of Done</strong>,
+            lalu ditutup <strong>Review</strong> dan <strong>Retrospective</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="cycle-frame">
+            <div class="cycle-toolbar">
+              <span class="label-caps" id="cycle-stage-kicker">Tahap 1 / 6</span>
+              <div class="cycle-mini-btns" role="group" aria-label="Pilih Tahap Siklus Sprint">
+                <button type="button" class="cycle-mini-btn is-active" onclick="jumpCycleStep(0)">01</button>
+                <button type="button" class="cycle-mini-btn" onclick="jumpCycleStep(1)">02</button>
+                <button type="button" class="cycle-mini-btn" onclick="jumpCycleStep(2)">03</button>
+                <button type="button" class="cycle-mini-btn" onclick="jumpCycleStep(3)">04</button>
+                <button type="button" class="cycle-mini-btn" onclick="jumpCycleStep(4)">05</button>
+                <button type="button" class="cycle-mini-btn" onclick="jumpCycleStep(5)">06</button>
+              </div>
+            </div>
+
+            <div class="cycle-svg-wrap">
+              <svg class="cycle-svg" viewBox="0 0 560 390" role="img" aria-label="Diagram Interaktif Siklus Manajemen Proyek Sprint">
+                <!-- Background framing grid -->
+                <rect x="6" y="6" width="548" height="378" fill="var(--background)" stroke="var(--outline)" stroke-width="3"></rect>
+
+                <!-- Flow connectors -->
+                <line x1="128" y1="195" x2="175" y2="195" stroke="var(--outline)" stroke-width="3"></line>
+                <polygon points="175,189 187,195 175,201" fill="var(--outline)"></polygon>
+
+                <line x1="395" y1="195" x2="432" y2="195" stroke="var(--outline)" stroke-width="3"></line>
+                <polygon points="432,189 444,195 432,201" fill="var(--outline)"></polygon>
+
+                <!-- Node 0: Product Backlog (Left Input) -->
+                <g id="node-0" class="svg-node" onclick="jumpCycleStep(0)">
+                  <rect id="box-0" x="20" y="120" width="108" height="150" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="74" y="144" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">PRODUCT</text>
+                  <text x="74" y="158" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">BACKLOG</text>
+                  <rect x="34" y="172" width="80" height="16" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <rect x="34" y="194" width="80" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <rect x="34" y="216" width="80" height="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="74" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Product Goal</text>
+                </g>
+
+                <!-- Main Sprint Container Ring -->
+                <rect x="188" y="34" width="208" height="322" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"></rect>
+                <text x="292" y="56" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">SIKLUS SPRINT (≤ 1 BLN)</text>
+
+                <!-- Node 1: Sprint Planning (Top of Sprint Box) -->
+                <g id="node-1" class="svg-node" onclick="jumpCycleStep(1)">
+                  <rect id="box-1" x="204" y="70" width="176" height="58" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="292" y="94" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">1. SPRINT PLANNING</text>
+                  <text x="292" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Sprint Goal + Sprint Backlog</text>
+                </g>
+
+                <!-- Node 2: Daily Scrum & Eksekusi (Center Hub) -->
+                <g id="node-2" class="svg-node" onclick="jumpCycleStep(2)">
+                  <rect id="box-2" x="204" y="142" width="176" height="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <circle cx="234" cy="178" r="16" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"></circle>
+                  <text x="234" y="182" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">24J</text>
+                  <text x="310" y="172" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">2. DAILY SCRUM</text>
+                  <text x="310" y="190" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">15 Menit / Hari Kerja</text>
+                </g>
+
+                <!-- Node 4: Sprint Review (Bottom Left of Sprint) -->
+                <g id="node-4" class="svg-node" onclick="jumpCycleStep(4)">
+                  <rect id="box-4" x="204" y="228" width="176" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="292" y="250" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">3. SPRINT REVIEW</text>
+                  <text x="292" y="268" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Inspeksi Hasil + Stakeholder</text>
+                </g>
+
+                <!-- Node 5: Sprint Retrospective (Bottom of Sprint) -->
+                <g id="node-5" class="svg-node" onclick="jumpCycleStep(5)">
+                  <rect id="box-5" x="204" y="292" width="176" height="50" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="292" y="314" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">4. RETROSPECTIVE</text>
+                  <text x="292" y="331" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Perbaikan Cara Kerja</text>
+                </g>
+
+                <!-- Node 3: Definition of Done & Increment (Right Output) -->
+                <g id="node-3" class="svg-node" onclick="jumpCycleStep(3)">
+                  <rect id="box-3" x="444" y="120" width="96" height="150" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"></rect>
+                  <text x="492" y="148" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">INCREMENT</text>
+                  <rect x="456" y="164" width="72" height="36" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+                  <text x="492" y="180" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="var(--on-primary)">MEMENUHI</text>
+                  <text x="492" y="193" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="var(--on-primary)">DoD</text>
+                  <text x="492" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Layak Pakai</text>
+                  <text x="492" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">&amp; Teruji</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cycle-readout" aria-live="polite">
+              <div class="cycle-readout-cell">
+                <strong>Fokus Tahap</strong>
+                <span id="readout-focus">-</span>
+              </div>
+              <div class="cycle-readout-cell">
+                <strong>Peserta Utama</strong>
+                <span id="readout-who">-</span>
+              </div>
+              <div class="cycle-readout-cell">
+                <strong>Keluaran Kunci</strong>
+                <span id="readout-out">-</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+
+      <!-- Tabel Ringkasan 4 Acara Scrum -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Acara Scrum</th>
+              <th>Tujuan Utama</th>
+              <th>Batas Waktu (Timebox)</th>
+              <th>Peserta Kunci</th>
+              <th>Hasil Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sprint Planning</strong></td>
+              <td>Menentukan mengapa Sprint bernilai, apa yang bisa dikerjakan, dan bagaimana cara menyelesaikannya.</td>
+              <td class="num-cell">Awal Sprint · Maks. 8 jam (untuk Sprint 1 bulan)</td>
+              <td>Seluruh Tim Scrum (ditambah penasihat bila diperlukan)</td>
+              <td>Sprint Goal dan Sprint Backlog</td>
+            </tr>
+            <tr>
+              <td><strong>Daily Scrum</strong></td>
+              <td>Memeriksa kemajuan menuju Sprint Goal dan mengadaptasi rencana kerja hari berikutnya.</td>
+              <td class="num-cell">Setiap hari kerja · 15 menit</td>
+              <td>Developers (PO/SM ikut sebagai Developer jika aktif mengerjakan item backlog)</td>
+              <td>Rencana aksi untuk satu hari kerja ke depan</td>
+            </tr>
+            <tr>
+              <td><strong>Sprint Review</strong></td>
+              <td>Memeriksa hasil Sprint bersama pemangku kepentingan dan menentukan adaptasi masa depan.</td>
+              <td class="num-cell">Menjelang akhir Sprint · Maks. 4 jam (untuk Sprint 1 bulan)</td>
+              <td>Tim Scrum dan pemangku kepentingan utama</td>
+              <td>Pemahaman bersama atas hasil, perubahan kondisi, &amp; penyesuaian Product Backlog</td>
+            </tr>
+            <tr>
+              <td><strong>Sprint Retrospective</strong></td>
+              <td>Merencanakan perbaikan kualitas dan efektivitas cara kerja tim.</td>
+              <td class="num-cell">Menutup Sprint · Maks. 3 jam (untuk Sprint 1 bulan)</td>
+              <td>Tim Scrum</td>
+              <td>Tindakan perbaikan nyata untuk Sprint berikutnya</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══ BAB 3: STUDI KASUS NORTHSTAR SERVICES ═══ -->
+    <section id="bab-3" class="chapter">
+      <div class="section-open section-open--red">
+        <div class="section-head">
+          <span class="kicker">Bab 03 · Simulasi Ruang Praktik</span>
+          <h2>Ikuti contoh nyata Sprint 2 minggu bersama tim Northstar Services</h2>
+        </div>
+        <div class="mentor-note">
+          <div class="mentor-note-title">
+            <i data-lucide="briefcase" width="16" height="16" aria-hidden="true"></i>
+            <span>Skenario Latihan Guru</span>
+          </div>
+          <p>
+            Agar konsep tadi tidak berhenti di teori, bayangkan perusahaan fiktif <strong>Northstar Services</strong>
+            yang ingin mempermudah pelanggan memesan dan menjadwalkan ulang janji temu secara online. Klik keempat fase
+            di bawah ini untuk menyaksikan papan kerja dan grafik progres mereka selama 10 hari kerja.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-controls" role="group" aria-label="Pilih Fase Simulasi Northstar Services">
+        <button type="button" class="btn is-active" id="sim-btn-0" onclick="selectSimPhase(0)">1. Hari 1 · Sprint Planning</button>
+        <button type="button" class="btn" id="sim-btn-1" onclick="selectSimPhase(1)">2. Hari 2–8 · Eksekusi &amp; Daily</button>
+        <button type="button" class="btn" id="sim-btn-2" onclick="selectSimPhase(2)">3. Hari 9 · Sprint Review</button>
+        <button type="button" class="btn" id="sim-btn-3" onclick="selectSimPhase(3)">4. Hari 10 · Retrospective</button>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Kolom Kiri: Papan Tugas & Narasi Guru -->
+        <div class="block">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+            <span class="tag tag--yellow" id="sim-phase-tag">Hari 1 · Perencanaan</span>
+            <span class="label-caps">Sprint Goal: Pelanggan bisa pilih slot &amp; dapat konfirmasi langsung</span>
+          </div>
+          <h3 id="sim-phase-title" style="margin-top: var(--space-sm); font-size: 1.4rem;"></h3>
+          <p id="sim-phase-desc" style="margin-top: var(--space-xs);"></p>
+
+          <div class="kanban-board" id="sim-kanban" aria-live="polite"></div>
+
+          <!-- Keputusan Murid di Tahap 2 -->
+          <div class="scenario-prompt" id="sim-decision-box">
+            <span class="label-caps">Uji Keputusan Anda di Tengah Sprint (Hari 5)</span>
+            <p style="font-size: 0.95rem;">
+              Di hari ke-5, manajer pemasaran datang meminta fitur <strong>pengingat SMS otomatis</strong> dimasukkan segera ke Sprint yang sedang berjalan, padahal itu tidak termasuk dalam <em>Sprint Goal</em> pemesanan slot saat ini. Apa langkah terbaik Tim Scrum?
+            </p>
+            <div class="check-options">
+              <button type="button" class="btn" onclick="answerSimDecision('add')">Langsung masukkan &amp; kurangi waktu pengujian</button>
+              <button type="button" class="btn" onclick="answerSimDecision('protect')">Tolak perubahan yang mengganggu Sprint Goal; catat di Product Backlog</button>
+            </div>
+            <div class="feedback-box" id="sim-decision-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Grafik Progres & Catatan Guru -->
+        <div class="block">
+          <span class="label-caps">Visual Progres Sisa Pekerjaan (10 Hari Kerja)</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.3rem;">Pantauan Sprint Backlog</h3>
+          <div class="burndown-box">
+            <svg class="burndown-svg" id="burndown-svg" viewBox="0 0 420 210" role="img" aria-label="Grafik Sisa Item Pekerjaan Northstar Services"></svg>
+          </div>
+          <div style="margin-top: var(--space-md); border-top: var(--border-medium); padding-top: var(--space-md);">
+            <span class="label-caps">Pesan Penting dari Guru di Tahap Ini</span>
+            <p id="sim-mentor-tip" style="margin-top: var(--space-xs); font-size: 0.96rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BAB 4: DURASI SPRINT & PERBANDINGAN KONSEP ═══ -->
+    <section id="bab-4" class="chapter">
+      <div class="section-open section-open--blue">
+        <div class="section-head">
+          <span class="kicker kicker--blue">Bab 04 · Ritme Waktu &amp; Definisi</span>
+          <h2>Berapa lama sebaiknya satu Sprint berjalan, dan apa bedanya dengan fase tradisional?</h2>
+        </div>
+        <div class="mentor-note">
+          <div class="mentor-note-title">
+            <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+            <span>Prinsip Memilih Durasi</span>
+          </div>
+          <p>
+            Sprint harus cukup singkat agar tim cepat belajar dan membatasi risiko biaya, namun cukup panjang untuk
+            menghasilkan nilai yang berarti secara konsisten. Pilih panjang Sprint di bawah ini untuk melihat batas
+            waktu (<em>timebox</em>) tiap acara Scrum secara proporsional.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="block">
+          <span class="label-caps">Kalkulator Timebox Scrum</span>
+          <h3 style="margin-top: var(--space-xs); font-size: 1.35rem;">Pilih Durasi Sprint Tim Anda</h3>
+          <div class="duration-selector" role="group" aria-label="Pilih Durasi Sprint">
+            <button type="button" class="btn" id="dur-btn-1" onclick="setSprintWeeks(1)">1 Minggu</button>
+            <button type="button" class="btn is-active" id="dur-btn-2" onclick="setSprintWeeks(2)">2 Minggu</button>
+            <button type="button" class="btn" id="dur-btn-3" onclick="setSprintWeeks(3)">3 Minggu</button>
+            <button type="button" class="btn" id="dur-btn-4" onclick="setSprintWeeks(4)">4 Minggu (1 Bln)</button>
+          </div>
+
+          <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);" id="dur-guidance" aria-live="polite"></div>
+        </div>
+
+        <div class="timebox-results" aria-live="polite">
+          <div class="tb-card tb-card--highlight">
+            <span class="label-caps">Sprint Planning (Maks.)</span>
+            <span class="tb-val" id="tb-plan">4 Jam</span>
+            <span class="fig-cap">Menetapkan Sprint Goal dan menyusun Sprint Backlog.</span>
+          </div>
+          <div class="tb-card">
+            <span class="label-caps">Daily Scrum (Tetap)</span>
+            <span class="tb-val" id="tb-daily">15 Menit</span>
+            <span class="fig-cap">Durasi tidak berubah berapa pun panjang Sprint Anda.</span>
+          </div>
+          <div class="tb-card">
+            <span class="label-caps">Sprint Review (Maks.)</span>
+            <span class="tb-val" id="tb-review">2 Jam</span>
+            <span class="fig-cap">Inspeksi Increment bersama pemangku kepentingan.</span>
+          </div>
+          <div class="tb-card">
+            <span class="label-caps">Retrospective (Maks.)</span>
+            <span class="tb-val" id="tb-retro">1,5 Jam</span>
+            <span class="fig-cap">Menentukan perbaikan proses untuk Sprint berikutnya.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Perbandingan Konsep -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Konsep</th>
+              <th>Makna Sebenarnya</th>
+              <th>Perbedaan Kunci yang Sering Tertukar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sprint</strong></td>
+              <td>Acara berdurasi tetap ≤ 1 bulan di dalam Scrum yang mewadahi acara Scrum lain dan berfokus pada satu Sprint Goal.</td>
+              <td>Merupakan <strong>satu komponen</strong> di dalam Scrum, bukan keseluruhan metodologi.</td>
+            </tr>
+            <tr>
+              <td><strong>Scrum</strong></td>
+              <td>Kerangka kerja ringan untuk menghasilkan nilai melalui solusi adaptif atas masalah kompleks.</td>
+              <td>Mencakup peran/akuntabilitas, acara, artefak, komitmen, nilai, dan prinsip empiris secara utuh.</td>
+            </tr>
+            <tr>
+              <td><strong>Iterasi</strong></td>
+              <td>Istilah umum untuk siklus kerja, pembelajaran, atau pengembangan yang diulang-ulang.</td>
+              <td>Sprint bersifat iteratif, tetapi istilah <em>iterasi</em> dapat dipakai di luar aturan formal Scrum.</td>
+            </tr>
+            <tr>
+              <td><strong>Fase Proyek Tradisional</strong></td>
+              <td>Segmen siklus hidup yang mengelompokkan jenis kerja serupa (misalnya perencanaan saja, desain saja, atau penutupan).</td>
+              <td>Sprint adalah kotak waktu berulang yang menggabungkan berbagai jenis kerja demi menghasilkan Increment layak pakai.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Di luar Software -->
+      <div class="non-software-box">
+        <div class="block block--blue">
+          <span class="kicker kicker--yellow">Pertanyaan Populer Murid</span>
+          <h3 style="margin-top: var(--space-sm); font-size: 1.4rem;">Apakah Sprint hanya bisa dipakai untuk tim pembuat perangkat lunak?</h3>
+          <p style="margin-top: var(--space-sm);">
+            <strong>Tidak.</strong> Definisi produk dalam Scrum mencakup layanan, produk fisik, maupun karya abstrak lainnya.
+            Syaratnya bukan industrinya, melainkan apakah masalahnya kompleks dan diuntungkan oleh umpan balik singkat.
+          </p>
+        </div>
+        <div class="block">
+          <span class="label-caps">Contoh Penerapan Non-Software</span>
+          <ul class="role-list" style="margin-top: var(--space-sm);">
+            <li><strong>Tim Layanan Pelanggan:</strong> Menggunakan Sprint 2 minggu untuk merancang ulang satu bagian proses <em>onboarding</em> pelanggan, mengujinya bersama pengguna, lalu menyempurnakannya.</li>
+            <li><strong>Tim Riset:</strong> Mengatur Sprint eksploratif berdasarkan tujuan pembelajaran yang jelas agar temuan diuji lebih cepat sebelum melangkah lebih jauh.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BAB 5: MANFAAT, JEBAKAN UMUM & KUIS AKHIR ═══ -->
+    <section id="bab-5" class="chapter">
+      <div class="section-open section-open--yellow">
+        <div class="section-head">
+          <span class="kicker">Bab 05 · Disiplin Kualitas &amp; Evaluasi</span>
+          <h2>Hindari enam kesalahan umum agar Sprint tidak berubah menjadi sekadar rutinitas kalender</h2>
+        </div>
+        <div class="mentor-note">
+          <div class="mentor-note-title">
+            <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+            <span>Peringatan Terakhir dari Guru</span>
+          </div>
+          <p>
+            Memiliki kalender penuh rapat Scrum tidak otomatis menghasilkan manajemen empiris. Kesalahan paling
+            sering terjadi ketika tim mempertahankan istilah Scrum tetapi melemahkan tujuannya. Klik setiap kartu di
+            bawah untuk membandingkan jebakan umum dengan solusi praktiknya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel Manfaat vs Risiko -->
+      <div class="table-wrap" style="margin-top: 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Potensi Manfaat Sprint</th>
+              <th>Risiko atau Keterbatasan Praktis (Jika Disalahgunakan)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inspeksi berkala mengungkap masalah dan perubahan kondisi lebih awal.</td>
+              <td>Acara rutin menjadi pemborosan jika diperlakukan sebagai seremoni tanpa adaptasi nyata.</td>
+            </tr>
+            <tr>
+              <td>Satu Sprint Goal meningkatkan fokus dan koherensi kerja tim.</td>
+              <td>Terlalu banyak tujuan yang saling bersaing memecah perhatian tim.</td>
+            </tr>
+            <tr>
+              <td>Horizon waktu pendek membatasi paparan biaya dan tenaga sebelum ada umpan balik.</td>
+              <td>Pemilihan panjang Sprint yang keliru menimbulkan beban administrasi berlebih atau belajar terlambat.</td>
+            </tr>
+            <tr>
+              <td>Sprint Backlog yang terbuka mendukung transparansi dan pengelolaan diri.</td>
+              <td>Mikromanajemen merusak akuntabilitas Developers dalam merencanakan cara kerja.</td>
+            </tr>
+            <tr>
+              <td>Definition of Done menjaga standar kualitas bersama.</td>
+              <td>Menurunkan kualitas demi mengejar batas waktu bertentangan dengan disiplin Scrum.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6 Jebakan Umum Interactive Flip Cards -->
+      <div class="pitfall-grid" id="pitfall-grid"></div>
+
+      <!-- Kuis Bimbingan Akhir (5 Soal) -->
+      <div class="quiz-shell">
+        <div class="block" id="quiz-container">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="kicker kicker--yellow" id="quiz-progress-badge">Uji Pemahaman · Soal 1 / 5</span>
+            <span class="label-caps" id="quiz-score-label">Skor Sementara: 0 / 5</span>
+          </div>
+          <h3 id="quiz-question" style="margin-top: var(--space-md); font-size: 1.35rem; line-height: 1.25;"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="feedback-box" id="quiz-feedback" style="margin-top: var(--space-md);" aria-live="polite"></div>
+
+          <div class="quiz-nav-row">
+            <button type="button" class="btn" id="quiz-prev-btn" onclick="moveQuiz(-1)">Sebelumnya</button>
+            <button type="button" class="btn btn--primary" id="quiz-next-btn" onclick="moveQuiz(1)">Soal Berikutnya</button>
+          </div>
+        </div>
+
+        <aside class="block block--yellow" id="quiz-summary-panel">
+          <span class="kicker">Rapor Bimbingan Guru</span>
+          <h3 style="margin-top: var(--space-sm); font-size: 1.45rem;" id="quiz-mastery-title">Selesaikan 5 Skenario Latihan</h3>
+          <p style="margin-top: var(--space-sm);" id="quiz-mastery-desc">
+            Jawab kelima soal kasus di sebelah kiri untuk menguji apakah Anda sudah memahami esensi tujuan Sprint, peran tim, batas waktu, dan standar kualitasnya.
+          </p>
+          <div style="margin-top: var(--space-md); border-top: var(--border-medium); padding-top: var(--space-md);">
+            <span class="label-caps">Checklist Praktik Terbaik</span>
+            <ul class="role-list" style="font-size: 0.92rem;">
+              <li>Tetapkan satu Sprint Goal yang jelas, bukan wadah tugas acak.</li>
+              <li>Pilih beban kerja berbasis bukti kapasitas &amp; kinerja sebelumnya.</li>
+              <li>Jangan pernah menghitung pekerjaan setengah jadi sebagai Increment.</li>
+              <li>Wujudkan hasil Retrospective menjadi perbaikan nyata di Sprint berikutnya.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn" style="margin-top: var(--space-md);" onclick="resetQuiz()">Ulangi Kuis dari Awal</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══ PENUTUP & SUMBER ═══ -->
+    <footer class="divider-heavy">
+      <div>
+        <span class="kicker">Ringkasan Penutup</span>
+        <h2 style="margin-top: var(--space-sm); font-size: 1.75rem; line-height: 1.15;">
+          Sprint adalah mekanisme berulang untuk mengubah ketidakpastian menjadi nilai yang teruji.
+        </h2>
+        <p style="margin-top: var(--space-sm);">
+          Ketika Anda menghubungkan satu tujuan yang jelas (<em>Sprint Goal</em>), rencana yang transparan (<em>Sprint Backlog</em>),
+          inspeksi harian, umpan balik pemangku kepentingan, standar mutu bersama (<em>Definition of Done</em>), dan pembelajaran tim,
+          Anda tidak sekadar bekerja lebih cepat—Anda bekerja jauh lebih terarah.
+        </p>
+      </div>
+      <div class="block">
+        <span class="label-caps">Catatan Sumber Materi</span>
+        <p style="margin-top: var(--space-xs); font-size: 0.92rem; color: var(--on-surface-variant);">
+          Seluruh konsep, definisi kerangka kerja Scrum, tabel acara, studi kasus Northstar Services, serta daftar manfaat dan kesalahan umum pada panduan interaktif ini disusun dan diadaptasi ke dalam bahasa Indonesia dari sumber referensi:
+          <strong>"Sprint Project Management: Stages, Cycle, Examples" — Academy for International Modern Studies (AIMS Education)</strong>.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ═══ DATA BAB 1: PILAR EMPIRIS & PERAN ═══ */
+    const PILLARS = [
+      {
+        title: `Transparansi — Semua pihak melihat kenyataan yang sama`,
+        desc: `Kemajuan pekerjaan, hambatan, dan definisi "selesai" harus terlihat jelas oleh seluruh Tim Scrum dan pemangku kepentingan. Tanpa transparansi melalui artefak seperti Product Backlog, Sprint Backlog, dan Increment yang terukur oleh Definition of Done, keputusan mudah menyesatkan.`
+      },
+      {
+        title: `Inspeksi — Memeriksa kemajuan dan hasil secara berkala`,
+        desc: `Tim memeriksa pekerjaan dan kemajuan menuju tujuan secara rutin melalui acara resmi seperti Sprint Planning, Daily Scrum, Sprint Review, dan Sprint Retrospective untuk mendeteksi penyimpangan atau perubahan kondisi sejak dini.`
+      },
+      {
+        title: `Adaptasi — Mengubah rencana segera setelah belajar hal baru`,
+        desc: `Inspeksi tanpa adaptasi hanyalah rapat yang sia-sia. Jika hasil pemeriksaan menunjukkan rencana perlu diperbaiki atau produk bergerak menjauh dari sasaran, tim segera menyesuaikan arah kerja maupun prosesnya.`
+      }
+    ];
+
+    const ROLES = [
+      {
+        name: `Product Owner (1 Orang)`,
+        summary: `Memaksimalkan nilai produk yang dihasilkan Tim Scrum dan mengelola Product Backlog secara efektif.`,
+        duties: [
+          `Mengomunikasikan Product Goal kepada seluruh tim dan pemangku kepentingan.`,
+          `Menyusun serta mengurutkan item Product Backlog berdasarkan prioritas nilai.`,
+          `Bekerja sama dengan Developers jika ruang lingkup Sprint perlu diklarifikasi tanpa merusak Sprint Goal.`
+        ],
+        pitfall: `Bukan bos yang mendikte cara teknis bekerja atau memaksakan tambahan tugas di tengah Sprint yang mengancam Sprint Goal.`
+      },
+      {
+        name: `Developers (Anggota Tim Pelaksana)`,
+        summary: `Kelompok lintas fungsi yang menciptakan Increment layak pakai di setiap Sprint.`,
+        duties: [
+          `Memilih item Product Backlog bersama dalam Sprint Planning dan menyusun Sprint Backlog.`,
+          `Menjaga mutu pekerjaan agar memenuhi Definition of Done.`,
+          `Mengadaptasi rencana harian menuju Sprint Goal dalam Daily Scrum dan saling bertanggung jawab secara profesional.`
+        ],
+        pitfall: `Bukan sekadar penerima daftar tugas individu dari manajer; mereka mengelola sendiri bagaimana pekerjaan teknis diselesaikan.`
+      },
+      {
+        name: `Scrum Master (1 Orang)`,
+        summary: `Pemimpin yang melayani tim agar kerangka Scrum dipahami, efektif, dan bebas hambatan.`,
+        duties: [
+          `Membantu membangun pemahaman Scrum di dalam tim dan organisasi.`,
+          `Melatih tim dalam pengelolaan diri (self-management) serta kerja lintas fungsi.`,
+          `Membantu menghilangkan hambatan (impediments) dan memastikan acara Scrum tetap produktif sesuai batas waktunya.`
+        ],
+        pitfall: `Bukan sekretaris rapat atau pengawas absensi harian yang menagih status pekerjaan kepada Developers.`
+      }
+    ];
+
+    function selectPillar(idx) {
+      for (let i = 0; i < PILLARS.length; i++) {
+        const btn = document.getElementById('pillar-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const box = document.getElementById('pillar-detail');
+      const p = PILLARS[idx];
+      if (box && p) {
+        box.innerHTML = `<strong style="display:block; margin-bottom:4px;">${p.title}</strong><span>${p.desc}</span>`;
+      }
+    }
+
+    function selectRole(idx) {
+      for (let i = 0; i < ROLES.length; i++) {
+        const btn = document.getElementById('role-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const panel = document.getElementById('role-panel');
+      const r = ROLES[idx];
+      if (panel && r) {
+        const itemsHtml = r.duties.map(function (d) { return `<li>${d}</li>`; }).join('');
+        panel.innerHTML = `
+          <div style="border: var(--border-medium); background: var(--background); padding: var(--space-md);">
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">${r.name}</strong>
+            <p style="margin-top: var(--space-xs);">${r.summary}</p>
+            <ul class="role-list">${itemsHtml}</ul>
+            <p style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--on-surface-variant);">
+              <strong>Catatan Guru:</strong> ${r.pitfall}
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function answerRoleCheck(choice) {
+      const box = document.getElementById('role-check-feedback');
+      if (!box) return;
+      box.classList.remove('is-correct', 'is-wrong');
+      box.classList.add('is-visible');
+      if (choice === 'sm') {
+        box.classList.add('is-correct');
+        box.innerHTML = `<strong>Tepat sekali!</strong> Salah satu peran utama <em>Scrum Master</em> adalah membantu menghilangkan hambatan (<em>impediments</em>) yang menghalangi kemajuan Developers agar fokus menuju Sprint Goal tetap terjaga.`;
+      } else if (choice === 'po') {
+        box.classList.add('is-wrong');
+        box.innerHTML = `<strong>Belum tepat.</strong> Product Owner berfokus pada nilai produk dan urutan Product Backlog. Untuk urusan menghilangkan hambatan operasional tim, <em>Scrum Master</em> adalah peran yang paling tepat turun tangan.`;
+      } else {
+        box.classList.add('is-wrong');
+        box.innerHTML = `<strong>Jangan ditunda!</strong> Menunggu hingga akhir Sprint akan membuang waktu berharga. Hambatan harian harus dimunculkan segera agar <em>Scrum Master</em> dapat membantu menyelesaikannya.`;
+      }
+    }
+
+    /* ═══ DATA BAB 2: SCROLLYTELLING SIKLUS SPRINT ═══ */
+    const STEPS = [
+      {
+        title: `1. Persiapan Bahan Baku: Product Backlog & Product Goal`,
+        body: `Sebelum Sprint dimulai, Product Owner memastikan daftar kebutuhan produk (Product Backlog) sudah tersusun rapi berdasarkan nilai paling penting. Daftar ini terhubung pada visi jangka panjang produk yang disebut Product Goal.`,
+        tip: `Guru mengingatkan: Backlog bukanlah daftar belanja statis—ia terus disempurnakan seiring munculnya informasi baru.`,
+        focus: `Prioritas Nilai Produk`,
+        who: `Product Owner`,
+        out: `Product Backlog Terurut`
+      },
+      {
+        title: `2. Sprint Planning: Menjawab Mengapa, Apa, dan Bagaimana`,
+        body: `Di awal Sprint (maksimal 8 jam untuk Sprint 1 bulan), seluruh Tim Scrum berkolaborasi menjawab tiga pertanyaan: Mengapa Sprint ini bernilai (Sprint Goal)? Item apa yang realistis diselesaikan? Dan bagaimana Developers memecahnya menjadi rencana kerja?`,
+        tip: `Guru mengingatkan: Developers memilih pekerjaan berdasar kapasitas dan kinerja nyata masa lalu, bukan tekanan atau tebakan optimistis.`,
+        focus: `Tujuan & Rencana Awal`,
+        who: `Seluruh Tim Scrum`,
+        out: `Sprint Goal + Sprint Backlog`
+      },
+      {
+        title: `3. Eksekusi & Daily Scrum: Sinkronisasi 15 Menit Setiap Hari`,
+        body: `Setiap hari kerja selama Sprint berlangsung, Developers bertemu maksimal 15 menit dalam Daily Scrum. Tujuannya memeriksa jarak menuju Sprint Goal dan menyesuaikan rencana kerja untuk 24 jam ke depan.`,
+        tip: `Guru mengingatkan: Daily Scrum adalah rapat perencanaan ulang milik Developers, bukan laporan status kepada manajer!`,
+        focus: `Inspeksi & Adaptasi Harian`,
+        who: `Developers`,
+        out: `Rencana Kerja 24 Jam`
+      },
+      {
+        title: `4. Gerbang Mutu: Definition of Done & Increment Layak Pakai`,
+        body: `Suatu pekerjaan baru boleh disebut bagian dari Increment apabila telah memenuhi Definition of Done (DoD)—standar kualitas bersama tim. Dalam satu Sprint, tim dapat melahirkan satu atau lebih Increment yang siap digunakan.`,
+        tip: `Guru mengingatkan: Pekerjaan yang masih "90% jadi" atau belum teruji tidak boleh dihitung selesai. Kualitas tidak boleh dikorbankan demi mengejar waktu.`,
+        focus: `Standar Kualitas Bersama`,
+        who: `Developers`,
+        out: `Increment Sesuai DoD`
+      },
+      {
+        title: `5. Sprint Review: Sesi Kerja Kolaboratif bersama Pemangku Kepentingan`,
+        body: `Menjelang akhir Sprint (maksimal 4 jam untuk Sprint 1 bulan), Tim Scrum dan para pemangku kepentingan memeriksa hasil Increment secara langsung, membahas perubahan kondisi pasar atau pengguna, serta menyepakati langkah berikutnya.`,
+        tip: `Guru mengingatkan: Jangan jadikan Sprint Review sekadar presentasi satu arah atau upacara persetujuan. Ini momen memetik masukan nyata!`,
+        focus: `Umpan Balik Hasil Nyata`,
+        who: `Tim Scrum + Stakeholder`,
+        out: `Penyesuaian Product Backlog`
+      },
+      {
+        title: `6. Sprint Retrospective: Menyempurnakan Cara Kerja Tim`,
+        body: `Sebagai penutup Sprint (maksimal 3 jam untuk Sprint 1 bulan), Tim Scrum berefleksi secara jujur: proses, alat, komunikasi, atau asumsi apa yang berjalan baik dan apa yang menghambat efektivitas. Perbaikan paling berdampak segera diterapkan—bahkan masuk ke Sprint berikutnya.`,
+        tip: `Guru mengingatkan: Segera setelah Retrospective berakhir, Sprint baru langsung dimulai. Siklus belajar ini berputar tanpa jeda panjang.`,
+        focus: `Perbaikan Proses & Kualitas`,
+        who: `Tim Scrum`,
+        out: `Aksi Perbaikan Berkelanjutan`
+      }
+    ];
+
+    const stepsEl = document.getElementById('steps');
+    if (stepsEl) {
+      STEPS.forEach(function (s, i) {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}" id="cycle-step-${i}">
+            <div class="step-card">
+              <span class="label-caps">Langkah ${i + 1} dari ${STEPS.length}</span>
+              <h3>${s.title}</h3>
+              <p>${s.body}</p>
+              <p class="step-guru-tip">${s.tip}</p>
+            </div>
+          </div>`
+        );
+      });
+    }
+
+    function renderGraphic(idx) {
+      const s = STEPS[idx];
+      if (!s) return;
+
+      const kicker = document.getElementById('cycle-stage-kicker');
+      const rFocus = document.getElementById('readout-focus');
+      const rWho = document.getElementById('readout-who');
+      const rOut = document.getElementById('readout-out');
+      if (kicker) kicker.textContent = `Tahap ${idx + 1} / ${STEPS.length}`;
+      if (rFocus) rFocus.textContent = s.focus;
+      if (rWho) rWho.textContent = s.who;
+      if (rOut) rOut.textContent = s.out;
+
+      const miniBtns = document.querySelectorAll('.cycle-mini-btn');
+      miniBtns.forEach(function (b, bIdx) {
+        b.classList.toggle('is-active', bIdx === idx);
+      });
+
+      for (let i = 0; i < STEPS.length; i++) {
+        const box = document.getElementById('box-' + i);
+        const node = document.getElementById('node-' + i);
+        if (box) {
+          if (i === idx) {
+            box.setAttribute('fill', 'var(--primary-container)');
+            box.setAttribute('stroke-width', '4');
+          } else {
+            box.setAttribute('fill', 'var(--surface-container-low)');
+            box.setAttribute('stroke-width', '3');
+          }
+        }
+        if (node) {
+          node.style.opacity = i <= idx ? '1' : '0.52';
+        }
+      }
+    }
+
+    let currentCycleIdx = 0;
+    function activateStep(i) {
+      currentCycleIdx = i;
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach(function (n) { n.classList.remove('is-active'); });
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    function jumpCycleStep(i) {
+      activateStep(i);
+      const el = document.getElementById('cycle-step-' + i);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    /* Engine initialisation */
+    activateStep(0);
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: '.scrolly .step', offset: 0.55 }).onStepEnter(function (resp) {
+        activateStep(resp.index);
+      });
+      window.addEventListener('resize', sc.resize);
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            activateStep(Number(e.target.dataset.step));
+          }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      stepNodes.forEach(function (n) { io.observe(n); });
+    }
+
+    /* ═══ DATA BAB 3: SIMULASI NORTHSTAR SERVICES ═══ */
+    const SIM_PHASES = [
+      {
+        tag: `Hari 1 · Sprint Planning`,
+        title: `Menetapkan Sprint Goal dan memecah 4 item backlog`,
+        desc: `Product Owner dan Developers menyepakati satu Sprint Goal: memungkinkan pelanggan memilih slot janji temu yang tersedia dan langsung menerima konfirmasi. Tim memecah pekerjaan menjadi tugas kecil serta mengecek ketergantungan teknis agar realistis memenuhi Definition of Done dalam 2 minggu.`,
+        tip: `Perhatikan bahwa ke-4 item masih berada di kolom "Akan Dikerjakan". Tidak ada tugas yang dibagikan secara paksa ke individu oleh atasan; tim menyusun rencana bersama.`,
+        showDecision: false,
+        todo: [`Tampilan ketersediaan slot`, `Pemilihan slot oleh pelanggan`, `Pesan konfirmasi instan`, `Validasi dasar input`],
+        wip: [],
+        done: [],
+        actualPoints: [
+          { day: 0, left: 4 },
+          { day: 1, left: 4 }
+        ]
+      },
+      {
+        tag: `Hari 2–8 · Eksekusi & Daily Scrum`,
+        title: `Memantau progres harian dan merespons kendala lebih dini`,
+        desc: `Setiap pagi selama 15 menit, Developers meninjau progres menuju Sprint Goal. Fitur tampilan dan pemilihan slot telah memenuhi standar Definition of Done. Namun di tengah jalan muncul pertanyaan tentang aturan validasi dasar yang sempat memicu pengerjaan ulang (rework).`,
+        tip: `Lihat kurva aktual! Meski sempat datar di hari ke-4–5 saat tim menyelaraskan validasi, transparansi Daily Scrum membuat tim bisa beradaptasi tanpa mengubah Sprint Goal.`,
+        showDecision: true,
+        todo: [`Pesan konfirmasi instan`],
+        wip: [`Validasi dasar input`],
+        done: [`Tampilan ketersediaan slot`, `Pemilihan slot oleh pelanggan`],
+        actualPoints: [
+          { day: 0, left: 4 },
+          { day: 2, left: 3.4 },
+          { day: 4, left: 2.8 },
+          { day: 5, left: 2.8 },
+          { day: 7, left: 2.0 },
+          { day: 8, left: 1.5 }
+        ]
+      },
+      {
+        tag: `Hari 9 · Sprint Review`,
+        title: `Menguji Increment bersama pemangku kepentingan`,
+        desc: `Seluruh alur pemesanan slot kini selesai dan memenuhi Definition of Done—artinya sudah layak pakai! Dalam sesi kerja kolaboratif, pemangku kepentingan mencoba langsung alur tersebut lalu mengusulkan peningkatan pada opsi pembatalan dan pengingat janji temu untuk Sprint berikutnya.`,
+        tip: `Increment ini bernilai dan siap digunakan meski fitur janji temu lainnya masih menunggu di Product Backlog. Inilah arti pengiriman nilai bertahap!`,
+        showDecision: false,
+        todo: [],
+        wip: [],
+        done: [`Tampilan ketersediaan slot`, `Pemilihan slot oleh pelanggan`, `Pesan konfirmasi instan`, `Validasi dasar input`],
+        actualPoints: [
+          { day: 0, left: 4 },
+          { day: 2, left: 3.4 },
+          { day: 4, left: 2.8 },
+          { day: 5, left: 2.8 },
+          { day: 7, left: 2.0 },
+          { day: 8, left: 1.5 },
+          { day: 9, left: 0 }
+        ]
+      },
+      {
+        tag: `Hari 10 · Sprint Retrospective`,
+        title: `Menangkap pelajaran agar Sprint berikutnya lebih mulus`,
+        desc: `Tim Scrum mengevaluasi proses 2 minggu terakhir. Mereka menemukan bahwa keterlambatan memperjelas aturan validasi menyebabkan pekerjaan ulang. Sebagai aksi perbaikan nyata, tim sepakat menyempurnakan (refine) aturan validasi lebih awal sebelum Sprint Planning berikutnya.`,
+        tip: `Dengan menutup Sprint melalui tindakan perbaikan yang konkret, Northstar tidak hanya menghasilkan produk yang lebih baik, tetapi juga tim yang makin matang.`,
+        showDecision: false,
+        todo: [],
+        wip: [],
+        done: [`Tampilan ketersediaan slot`, `Pemilihan slot oleh pelanggan`, `Pesan konfirmasi instan`, `Validasi dasar input`],
+        actualPoints: [
+          { day: 0, left: 4 },
+          { day: 2, left: 3.4 },
+          { day: 4, left: 2.8 },
+          { day: 5, left: 2.8 },
+          { day: 7, left: 2.0 },
+          { day: 8, left: 1.5 },
+          { day: 9, left: 0 },
+          { day: 10, left: 0 }
+        ]
+      }
+    ];
+
+    function renderBurndown(points) {
+      const svg = document.getElementById('burndown-svg');
+      if (!svg) return;
+      const padL = 42, padR = 16, padT = 18, padB = 34;
+      const w = 420 - padL - padR;
+      const h = 210 - padT - padB;
+
+      function xOf(day) { return padL + (day / 10) * w; }
+      function yOf(val) { return padT + ((4 - val) / 4) * h; }
+
+      let grid = '';
+      for (let v = 0; v <= 4; v++) {
+        const y = yOf(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${420 - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1"></line>`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">${v}</text>`;
+      }
+      for (let d = 0; d <= 10; d += 2) {
+        const x = xOf(d);
+        grid += `<text x="${x}" y="${210 - 12}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">H${d}</text>`;
+      }
+
+      const idealPath = `M ${xOf(0)} ${yOf(4)} L ${xOf(10)} ${yOf(0)}`;
+      const actualCoords = points.map(function (pt, idx) {
+        return (idx === 0 ? 'M ' : 'L ') + xOf(pt.day).toFixed(1) + ' ' + yOf(pt.left).toFixed(1);
+      }).join(' ');
+
+      const dots = points.map(function (pt) {
+        return `<rect x="${(xOf(pt.day) - 4).toFixed(1)}" y="${(yOf(pt.left) - 4).toFixed(1)}" width="8" height="8" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"></rect>`;
+      }).join('');
+
+      const lastPt = points[points.length - 1];
+      svg.innerHTML = `
+        ${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + h}" stroke="var(--outline)" stroke-width="2"></line>
+        <line x1="${padL}" y1="${padT + h}" x2="${420 - padR}" y2="${padT + h}" stroke="var(--outline)" stroke-width="2"></line>
+        <path d="${idealPath}" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"></path>
+        <path d="${actualCoords}" fill="none" stroke="var(--data-1)" stroke-width="3"></path>
+        ${dots}
+        <text x="${xOf(10) - 2}" y="${yOf(0.5)}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Garis Ideal</text>
+        <rect x="${Math.min(xOf(lastPt.day) + 6, 330)}" y="${Math.max(yOf(lastPt.left) - 18, 12)}" width="74" height="18" fill="var(--primary)"></rect>
+        <text x="${Math.min(xOf(lastPt.day) + 43, 367)}" y="${Math.max(yOf(lastPt.left) - 6, 24)}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">Sisa: ${lastPt.left} item</text>
+      `;
+    }
+
+    function selectSimPhase(idx) {
+      for (let i = 0; i < SIM_PHASES.length; i++) {
+        const btn = document.getElementById('sim-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const p = SIM_PHASES[idx];
+      if (!p) return;
+
+      const tagEl = document.getElementById('sim-phase-tag');
+      const titleEl = document.getElementById('sim-phase-title');
+      const descEl = document.getElementById('sim-phase-desc');
+      const tipEl = document.getElementById('sim-mentor-tip');
+      const kanbanEl = document.getElementById('sim-kanban');
+      const decisionEl = document.getElementById('sim-decision-box');
+
+      if (tagEl) tagEl.textContent = p.tag;
+      if (titleEl) titleEl.textContent = p.title;
+      if (descEl) descEl.textContent = p.desc;
+      if (tipEl) tipEl.textContent = p.tip;
+      if (decisionEl) decisionEl.style.display = p.showDecision ? 'flex' : 'none';
+
+      if (kanbanEl) {
+        const todoCards = p.todo.length
+          ? p.todo.map(function (c) { return `<div class="kanban-card"><strong>${c}</strong><span>Menunggu dikerjakan</span></div>`; }).join('')
+          : `<div style="font-size:0.82rem; color:var(--on-surface-variant);">Kosong</div>`;
+        const wipCards = p.wip.length
+          ? p.wip.map(function (c) { return `<div class="kanban-card kanban-card--wip"><strong>${c}</strong><span>Sedang dikerjakan &amp; dicek</span></div>`; }).join('')
+          : `<div style="font-size:0.82rem; color:var(--on-surface-variant);">Kosong</div>`;
+        const doneCards = p.done.length
+          ? p.done.map(function (c) { return `<div class="kanban-card kanban-card--done"><strong>${c}</strong><span>Memenuhi DoD</span></div>`; }).join('')
+          : `<div style="font-size:0.82rem; color:var(--on-surface-variant);">Belum ada</div>`;
+
+        kanbanEl.innerHTML = `
+          <div class="kanban-col">
+            <div class="kanban-col-head">Akan Dikerjakan (${p.todo.length})</div>
+            ${todoCards}
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head">Sedang Dikerjakan (${p.wip.length})</div>
+            ${wipCards}
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-head">Selesai · DoD (${p.done.length})</div>
+            ${doneCards}
+          </div>
+        `;
+      }
+      renderBurndown(p.actualPoints);
+    }
+
+    function answerSimDecision(choice) {
+      const box = document.getElementById('sim-decision-feedback');
+      if (!box) return;
+      box.classList.remove('is-correct', 'is-wrong');
+      box.classList.add('is-visible');
+      if (choice === 'protect') {
+        box.classList.add('is-correct');
+        box.innerHTML = `<strong>Keputusan tepat!</strong> Dalam Scrum, tidak boleh ada perubahan yang membahayakan <em>Sprint Goal</em>. Fitur pengingat dicatat di <em>Product Backlog</em> untuk dipertimbangkan pada Sprint berikutnya (dan memang muncul sebagai masukan di Sprint Review!).`;
+      } else {
+        box.classList.add('is-wrong');
+        box.innerHTML = `<strong>Hati-hati!</strong> Mengorbankan kualitas (pengujian) atau membelokkan fokus dari <em>Sprint Goal</em> melanggar prinsip dasar Sprint. Ruang lingkup hanya boleh diklarifikasi selama tujuan Sprint tetap terlindungi.`;
+      }
+    }
+
+    /* ═══ DATA BAB 4: KALKULATOR TIMEBOX SPRINT ═══ */
+    const DURATION_DATA = {
+      1: {
+        plan: `2 Jam`,
+        daily: `15 Menit`,
+        review: `1 Jam`,
+        retro: `45 Menit`,
+        note: `<strong>Sprint 1 Minggu:</strong> Sangat baik saat ketidakpastian tinggi dan tim butuh umpan balik super cepat. Namun pastikan waktu acara tidak terasa terlalu padat dibanding waktu pengerjaan.`
+      },
+      2: {
+        plan: `4 Jam`,
+        daily: `15 Menit`,
+        review: `2 Jam`,
+        retro: `1,5 Jam`,
+        note: `<strong>Sprint 2 Minggu:</strong> Ritme paling populer bagi banyak tim karena menyeimbangkan waktu fokus menghasilkan Increment yang utuh dengan kecepatan memetik umpan balik pemangku kepentingan.`
+      },
+      3: {
+        plan: `6 Jam`,
+        daily: `15 Menit`,
+        review: `3 Jam`,
+        retro: `2,25 Jam`,
+        note: `<strong>Sprint 3 Minggu:</strong> Memberi ruang lebih luas bagi pekerjaan yang membutuhkan integrasi bertahap, namun tim harus tetap menjaga agar Sprint Goal tidak kehilangan relevansi.`
+      },
+      4: {
+        plan: `8 Jam`,
+        daily: `15 Menit`,
+        review: `4 Jam`,
+        retro: `3 Jam`,
+        note: `<strong>Sprint 4 Minggu (1 Bulan — Batas Maksimum Resmi):</strong> Batas maksimal di dalam panduan Scrum. Horizon lebih panjang membuat paparan risiko biaya dan usaha sebelum umpan balik menjadi lebih besar.`
+      }
+    };
+
+    function setSprintWeeks(weeks) {
+      for (let w = 1; w <= 4; w++) {
+        const btn = document.getElementById('dur-btn-' + w);
+        if (btn) btn.classList.toggle('is-active', w === weeks);
+      }
+      const d = DURATION_DATA[weeks];
+      if (!d) return;
+      const planEl = document.getElementById('tb-plan');
+      const dailyEl = document.getElementById('tb-daily');
+      const revEl = document.getElementById('tb-review');
+      const retEl = document.getElementById('tb-retro');
+      const guideEl = document.getElementById('dur-guidance');
+      if (planEl) planEl.textContent = d.plan;
+      if (dailyEl) dailyEl.textContent = d.daily;
+      if (revEl) revEl.textContent = d.review;
+      if (retEl) retEl.textContent = d.retro;
+      if (guideEl) guideEl.innerHTML = `<p style="font-size:0.95rem;">${d.note}</p>`;
+    }
+
+    /* ═══ DATA BAB 5: 6 JEBAKAN UMUM & KUIS AKHIR ═══ */
+    const PITFALLS = [
+      {
+        mistake: `Menganggap setiap permintaan mendesak sebagai izin mengganggu Sprint Goal`,
+        fix: `Tetapkan satu Sprint Goal yang jelas dan lindungi fokus tim; permintaan baru masuk ke Product Backlog terlebih dahulu.`
+      },
+      {
+        mistake: `Memakai Sprint Planning untuk membagi-bagikan tugas ke individu secara kaku`,
+        fix: `Biarkan Developers memilih item berbasis kapasitas nyata dan menyusun sendiri rencana pengerjaannya.`
+      },
+      {
+        mistake: `Mengubah Daily Scrum menjadi rapat laporan status kepada manajer`,
+        fix: `Kembalikan Daily Scrum sebagai momen 15 menit bagi Developers memeriksa progres menuju Sprint Goal dan mengadaptasi rencana hari itu.`
+      },
+      {
+        mistake: `Menjadikan Sprint Review sekadar demo pasif satu arah`,
+        fix: `Jalankan Sprint Review sebagai sesi kerja kolaboratif untuk membahas hasil, perubahan kondisi pasar, dan penyesuaian backlog.`
+      },
+      {
+        mistake: `Mengadakan Retrospective tanpa pernah menerapkan perbaikannya`,
+        fix: `Pilih perbaikan paling berdampak dan masukkan langsung ke Sprint berikutnya agar pembelajaran menjadi tindakan nyata.`
+      },
+      {
+        mistake: `Menghitung pekerjaan selesai sebelum memenuhi Definition of Done`,
+        fix: `Jaga kualitas secara ketat; pekerjaan yang belum memenuhi DoD tidak boleh dianggap bagian dari Increment.`
+      }
+    ];
+
+    const pitfallStates = PITFALLS.map(function () { return false; });
+
+    function renderPitfalls() {
+      const grid = document.getElementById('pitfall-grid');
+      if (!grid) return;
+      grid.innerHTML = PITFALLS.map(function (item, idx) {
+        const showFix = pitfallStates[idx];
+        return `
+          <div class="pitfall-card ${showFix ? 'block--yellow' : ''}">
+            <span class="tag ${showFix ? 'tag--blue' : ''}">${showFix ? 'Praktik Terbaik #' + (idx + 1) : 'Kesalahan Umum #' + (idx + 1)}</span>
+            <p style="font-weight: 600;">${showFix ? item.fix : item.mistake}</p>
+            <button type="button" class="btn pitfall-toggle" onclick="togglePitfall(${idx})">
+              ${showFix ? 'Lihat Kesalahannya' : 'Lihat Solusi Guru'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePitfall(idx) {
+      pitfallStates[idx] = !pitfallStates[idx];
+      renderPitfalls();
+    }
+
+    const QUIZ = [
+      {
+        q: `Berapakah batas durasi maksimum sebuah Sprint resmi dalam kerangka kerja Scrum?`,
+        opts: [
+          `Maksimal dua minggu agar rapat tidak terlalu lama.`,
+          `Satu bulan atau kurang, dan Sprint baru dimulai segera setelah Sprint sebelumnya berakhir.`,
+          `Tiga bulan per kuartal agar selaras dengan laporan keuangan.`
+        ],
+        correct: 1,
+        why: `Panduan resmi Scrum membatasi panjang Sprint maksimal satu bulan atau kurang, sehingga tim bisa cepat belajar dan mengendalikan risiko.`
+      },
+      {
+        q: `Manakah pernyataan yang paling tepat mengenai tujuan Daily Scrum berdurasi 15 menit?`,
+        opts: [
+          `Acara wajib bagi manajer proyek untuk menagih progres individu satu per satu.`,
+          `Sesi bagi Developers untuk memeriksa kemajuan menuju Sprint Goal dan mengadaptasi rencana kerja 24 jam ke depan.`,
+          `Rapat untuk mengundang pemangku kepentingan menyetujui fitur yang baru selesai.`
+        ],
+        correct: 1,
+        why: `Daily Scrum dimiliki oleh Developers untuk menyelaraskan rencana harian menuju Sprint Goal—bukan laporan status ke manajer.`
+      },
+      {
+        q: `Kapan sebuah fitur baru di dalam Sprint boleh dihitung sebagai bagian dari Increment?`,
+        opts: [
+          `Ketika Developers merasa kodenya sudah 95% selesai meski belum diuji.`,
+          `Saat fitur tersebut sudah memenuhi Definition of Done (DoD) yang disepakati tim.`,
+          `Setelah manajer proyek menyetujui tampilannya secara lisan.`
+        ],
+        correct: 1,
+        why: `Definition of Done adalah standar kualitas bersama. Pekerjaan hanya menjadi Increment yang layak pakai jika sudah memenuhi DoD.`
+      },
+      {
+        q: `Apa perbedaan mendasar antara "Sprint" dan "Scrum"?`,
+        opts: [
+          `Scrum adalah kerangka kerja lengkapnya, sedangkan Sprint adalah salah satu acara di dalam Scrum yang mewadahi acara lain.`,
+          `Keduanya adalah kata yang sama persis dan dapat dipertukarkan secara bebas.`,
+          `Sprint khusus untuk proyek non-software, sedangkan Scrum khusus untuk perangkat lunak.`
+        ],
+        correct: 0,
+        why: `Sprint bukanlah keseluruhan metodologi; Sprint adalah komponen acara di dalam kerangka kerja Scrum.`
+      },
+      {
+        q: `Dapatkah pendekatan Sprint diterapkan di luar tim pengembangan perangkat lunak, misalnya pada tim layanan pelanggan atau riset?`,
+        opts: [
+          `Tidak bisa, karena Scrum hanya dibuat untuk menulis kode program.`,
+          `Bisa, selama tim menghadapi masalah kompleks yang terbantu oleh siklus perencanaan singkat, umpan balik pemangku kepentingan, dan penciptaan nilai bertahap.`,
+          `Hanya bisa jika durasi Sprint diperpanjang menjadi enam bulan.`
+        ],
+        correct: 1,
+        why: `Syarat penerapan Sprint bukanlah industrinya, melainkan kompleksitas masalah yang diuntungkan oleh pembelajaran empiris jangka pendek.`
+      }
+    ];
+
+    let quizIdx = 0;
+    const quizAnswers = QUIZ.map(function () { return null; });
+
+    function renderQuiz() {
+      const qObj = QUIZ[quizIdx];
+      if (!qObj) return;
+      const badge = document.getElementById('quiz-progress-badge');
+      const scoreLbl = document.getElementById('quiz-score-label');
+      const qEl = document.getElementById('quiz-question');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      quizAnswers.forEach(function (ans, i) {
+        if (ans !== null) {
+          answeredCount++;
+          if (ans === QUIZ[i].correct) correctCount++;
+        }
+      });
+
+      if (badge) badge.textContent = `Uji Pemahaman · Soal ${quizIdx + 1} / ${QUIZ.length}`;
+      if (scoreLbl) scoreLbl.textContent = `Skor Sementara: ${correctCount} / ${QUIZ.length}`;
+      if (qEl) qEl.textContent = qObj.q;
+
+      const userChoice = quizAnswers[quizIdx];
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map(function (optText, oIdx) {
+          let cls = 'btn quiz-opt';
+          if (userChoice !== null) {
+            if (oIdx === qObj.correct) cls += ' is-chosen-right';
+            else if (oIdx === userChoice) cls += ' is-chosen-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="pickQuizOption(${oIdx})">${optText}</button>`;
+        }).join('');
+      }
+
+      if (fbEl) {
+        fbEl.classList.remove('is-visible', 'is-correct', 'is-wrong');
+        if (userChoice !== null) {
+          fbEl.classList.add('is-visible');
+          if (userChoice === qObj.correct) {
+            fbEl.classList.add('is-correct');
+            fbEl.innerHTML = `<strong>Benar!</strong> ${qObj.why}`;
+          } else {
+            fbEl.classList.add('is-wrong');
+            fbEl.innerHTML = `<strong>Kurang tepat.</strong> ${qObj.why}`;
+          }
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = quizIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = quizIdx === QUIZ.length - 1;
+        nextBtn.textContent = quizIdx === QUIZ.length - 1 ? `Soal Terakhir` : `Soal Berikutnya`;
+      }
+
+      const mTitle = document.getElementById('quiz-mastery-title');
+      const mDesc = document.getElementById('quiz-mastery-desc');
+      if (mTitle && mDesc) {
+        if (answeredCount === QUIZ.length) {
+          mTitle.textContent = `Hasil Akhir: ${correctCount} dari ${QUIZ.length} Soal Tepat`;
+          if (correctCount === QUIZ.length) {
+            mDesc.textContent = `Luar biasa! Anda menguasai seluruh fondasi Sprint: mulai dari batas waktu, tujuan tunggal, peran tim, hingga disiplin Definition of Done.`;
+          } else if (correctCount >= 3) {
+            mDesc.textContent = `Bagus sekali! Anda sudah memahami alur utama Sprint. Tinjau kembali soal yang masih keliru untuk mempertajam intuisi Scrum Anda.`;
+          } else {
+            mDesc.textContent = `Tidak masalah—belajar butuh pengulangan. Coba baca ulang catatan guru pada Bab 1 sampai Bab 4 lalu ulangi kuis ini.`;
+          }
+        } else {
+          mTitle.textContent = `Progres: ${answeredCount} dari ${QUIZ.length} Soal Dijawab`;
+          mDesc.textContent = `Jawab kelima soal kasus di sebelah kiri untuk menguji pemahaman Anda tentang prinsip inti Manajemen Proyek Sprint.`;
+        }
+      }
+    }
+
+    function pickQuizOption(oIdx) {
+      quizAnswers[quizIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function moveQuiz(delta) {
+      const next = quizIdx + delta;
+      if (next >= 0 && next < QUIZ.length) {
+        quizIdx = next;
+        renderQuiz();
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < quizAnswers.length; i++) {
+        quizAnswers[i] = null;
+      }
+      quizIdx = 0;
+      renderQuiz();
+    }
+
+    /* ═══ INITIAL RENDER ═══ */
+    selectPillar(0);
+    selectRole(0);
+    selectSimPhase(0);
+    setSprintWeeks(2);
+    renderPitfalls();
+    renderQuiz();
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

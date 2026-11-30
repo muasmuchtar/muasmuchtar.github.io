@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Kuliah Interaktif Dosen: Teknologi Pemesinan Berkas Elektron &amp; Laser (EBM &amp; LBM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.8vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 22ch;
+    }
+    .display-title em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Nocturne Panels & Wells */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+    }
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+      border-color: var(--primary);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-active {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: var(--data-4);
+    }
+    .btn-mint-active {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Hero layout */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .metric-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Lecture Stepper Nav */
+    .lecture-stepper {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .stepper-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stepper-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stepper-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .stepper-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .stepper-btn.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .stepper-btn.is-done {
+      border-color: color-mix(in srgb, var(--positive) 50%, var(--outline-variant));
+    }
+    .stepper-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stepper-btn.is-active .stepper-num {
+      color: var(--primary);
+    }
+    .stepper-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Section structure */
+    .lecture-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Analogy & Professor voice callout */
+    .professor-note {
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .professor-note-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .professor-note p {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+    }
+
+    /* Step selector pills inside labs */
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .stage-btn.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Lab telemetry row */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .telemetry-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .telemetry-val.is-ok { color: var(--positive); }
+    .telemetry-val.is-warn { color: var(--data-4); }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Media cards for LBM */
+    .media-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .media-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .media-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .media-btn.is-active {
+      border-color: var(--tertiary);
+      background: var(--sky-tint);
+    }
+
+    /* SVG styles inside observation wells */
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-bg-well { fill: var(--background); }
+    .svg-panel { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-panel-hi { fill: var(--surface-container-high); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-brass-fill { fill: var(--primary); }
+    .svg-brass-stroke { stroke: var(--primary); fill: none; }
+    .svg-sky-fill { fill: var(--tertiary); }
+    .svg-sky-stroke { stroke: var(--tertiary); fill: none; }
+    .svg-mint-stroke { stroke: var(--positive); fill: none; }
+    .svg-mint-fill { fill: var(--positive); }
+    .svg-coral-stroke { stroke: var(--data-4); fill: none; }
+    .svg-coral-fill { fill: var(--data-4); }
+    .svg-muted-stroke { stroke: var(--outline); fill: none; }
+    .svg-text {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .svg-text-muted {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 10px;
+    }
+    .svg-text-brass {
+      fill: var(--primary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-text-sky {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-text-coral {
+      fill: var(--data-4);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-text-mint {
+      fill: var(--positive);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-highlight-ring {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 2;
+      stroke-dasharray: 5 4;
+    }
+
+    @keyframes beamFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .beam-animated {
+      stroke-dasharray: 8 4;
+      animation: beamFlow 0.7s linear infinite;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    table.compare-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-md);
+      color: var(--tertiary);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    table.compare-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    table.compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.compare-table tr.is-highlighted {
+      background: var(--surface-container-high);
+    }
+    .aspect-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      width: 22%;
+    }
+
+    /* Scenario Matcher */
+    .scenario-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .scenario-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scenario-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      padding: 2px 8px;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+    }
+    .quiz-feedback.is-correct {
+      border-left: 3px solid var(--positive);
+      background: var(--mint-tint);
+    }
+    .quiz-feedback.is-wrong {
+      border-left: 3px solid var(--data-4);
+      background: var(--coral-tint);
+    }
+
+    /* Footer */
+    .lecture-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .stepper-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-asymmetric,
+      .lab-grid,
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .stepper-track {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <span class="coord-label">TEKNIK MESIN · TEKNOLOGI PRODUKSI 17 · NON-KONVENSIONAL</span>
+        <span class="badge badge-brass" id="lecture-progress-badge">PROGRES KULIAH: 0 / 5 MODUL</span>
+      </div>
+
+      <h1 class="title display-title">Kuliah Interaktif Dosen: Pemesinan Berkas Elektron &amp; <em>Laser</em></h1>
+      <p class="deck-brass">ELECTRON BEAM MACHINING (EBM) &amp; LASER BEAM MACHINING (LBM) — ANALOGI INTUITIF &amp; LAB SIMULASI</p>
+
+      <p class="prose" style="margin-top: var(--space-lg);">
+        Selamat malam, rekan-rekan mahasiswa. Hari ini kita membahas dua teknologi pemesinan paling canggih di teknik mesin modern—bukan lagi memakai pahat baja atau batu gerinda, melainkan memanfaatkan tembakan <strong>elektron berkecepatan ekstrem</strong> dan <strong>foton cahaya terstimulasi</strong> untuk memotong serta melubangi material pada skala mikro dengan presisi luar biasa.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="coord-label">MISI STASIUN MIR</span>
+          <span class="metric-value">5 kg</span>
+          <span class="muted-note">Bobot unit EBM portabel Rusia yang dibawa ke orbit untuk perbaikan antariksa.</span>
+        </div>
+        <div class="metric-card">
+          <span class="coord-label">BEDA POTENSIAL EBM</span>
+          <span class="metric-value">15–30 kV</span>
+          <span class="muted-note">Meloloskan ~90% elektron menembus lubang anoda dengan kecepatan sangat ekstrem.</span>
+        </div>
+        <div class="metric-card">
+          <span class="coord-label">PARADOKS EFISIENSI LBM</span>
+          <span class="metric-value">≤ 1%</span>
+          <span class="muted-note">Hanya foton horizontal sempurna yang keluar sebagai laser; sisanya berubah menjadi panas tabung.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEPPER NAVIGASI PERKULIAHAN -->
+    <nav class="lecture-stepper" aria-label="Navigasi Perkuliahan">
+      <div class="stepper-header">
+        <div>
+          <span class="coord-label">PETA PERKULIAHAN BERTAHAP</span>
+          <div class="muted-note">Pilih modul untuk melompat langsung atau ikuti alur kuliah dari atas ke bawah.</div>
+        </div>
+        <span class="badge" id="active-chapter-indicator">MODUL AKTIF: 01</span>
+      </div>
+      <div class="stepper-track">
+        <button type="button" class="stepper-btn is-active" id="nav-step-1" onclick="jumpToSection('sec-intro', 1)">
+          <span class="stepper-num"><span>MODUL 01</span><span id="done-1"></span></span>
+          <span class="stepper-label">Pengantar &amp; Kasus MIR</span>
+        </button>
+        <button type="button" class="stepper-btn" id="nav-step-2" onclick="jumpToSection('sec-ebm', 2)">
+          <span class="stepper-num"><span>MODUL 02</span><span id="done-2"></span></span>
+          <span class="stepper-label">Anatomi &amp; Lab EBM</span>
+        </button>
+        <button type="button" class="stepper-btn" id="nav-step-3" onclick="jumpToSection('sec-lbm', 3)">
+          <span class="stepper-num"><span>MODUL 03</span><span id="done-3"></span></span>
+          <span class="stepper-label">Anatomi &amp; Lab LBM</span>
+        </button>
+        <button type="button" class="stepper-btn" id="nav-step-4" onclick="jumpToSection('sec-compare', 4)">
+          <span class="stepper-num"><span>MODUL 04</span><span id="done-4"></span></span>
+          <span class="stepper-label">Duel EBM vs LBM</span>
+        </button>
+        <button type="button" class="stepper-btn" id="nav-step-5" onclick="jumpToSection('sec-quiz', 5)">
+          <span class="stepper-num"><span>MODUL 05</span><span id="done-5"></span></span>
+          <span class="stepper-label">Kuis Pemahaman Dosen</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODUL 01: PENGANTAR & SEJARAH MIR -->
+    <section id="sec-intro" class="lecture-section" data-module="1">
+      <div class="section-header-row">
+        <div>
+          <span class="coord-label">MODUL 01 · PENGANTAR &amp; SEJARAH ANTARIKSA</span>
+          <h2 class="title section-title">Ketika Stasiun MIR Dihantam Mikrometeorit, Unit EBM <em>5 kg</em> Menyelamatkan Orbit</h2>
+        </div>
+        <button type="button" class="btn" id="btn-mark-1" onclick="toggleModuleDone(1)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            Mari kita mulai dengan sebuah kisah nyata dari teknologi antariksa. Jika kita keluar dari atmosfer Bumi, kita akan menemukan sabuk meteoroid atau mikrometeorit yang terus berputar mengelilingi Bumi dengan kecepatan luar biasa tinggi. Stasiun luar angkasa pertama milik Rusia, bernama <strong>MIR</strong>, pernah mengalami hantaman mikrometeorit tersebut hingga beberapa bagiannya mengalami kerusakan struktural (dan bertahun-tahun kemudian akhirnya keluar dari format orbitnya sehingga harus di-<em>decommission</em>).
+          </p>
+          <p class="prose">
+            Untuk melakukan perbaikan langsung di luar angkasa, para insinyur Rusia melakukan terobosan yang tidak bisa ditiru negara lain saat itu: mereka merancang peralatan <strong>Electron Beam Machining &amp; Welding (EBM/EBW)</strong> dengan total bobot hanya <strong>5 kg</strong> dan membawanya langsung ke stasiun MIR! Mengapa EBM bekerja sempurna di sana? Karena luar angkasa adalah ruang vakum alami—syarat utama bagi berkas elektron.
+          </p>
+          <p class="prose">
+            Di Bumi sendiri, teknologi EBM dan LBM tergolong pemesinan paling maju untuk komponen khusus—misalnya di India dikembangkan dan digunakan di laboratorium riset khusus seperti <strong>ARCI</strong> di Hyderabad di bawah naungan <strong>DRDO</strong>. Namun ingat satu aturan emas teknik produksi: kita <em>tidak</em> memakai EBM untuk membuat lubang berukuran besar. Mengapa? Karena laju pembuangan materialnya sangat kecil; memaksa membuat lubang besar akan melambungkan waktu proses dan biaya produksi secara drastis.
+          </p>
+        </div>
+
+        <aside class="panel">
+          <span class="coord-label">LOG ANTARIKSA &amp; BATAS PRODUKTIVITAS</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Mengapa Insinyur Memilih EBM Portabel?</h3>
+          <div class="observation-well" style="margin: var(--space-md) 0;">
+            <svg class="schematic-svg" viewBox="0 0 360 190" role="img" aria-label="Ilustrasi stasiun luar angkasa MIR dan sabuk mikrometeorit">
+              <rect class="svg-bg-well" x="0" y="0" width="360" height="190" rx="4"></rect>
+              <!-- Orbit arc -->
+              <path class="svg-muted-stroke" stroke-dasharray="4 4" d="M 20 155 Q 180 75 340 155"></path>
+              <!-- Earth limb -->
+              <path class="svg-sky-stroke" stroke-width="1.5" opacity="0.45" d="M 10 185 Q 180 120 350 185"></path>
+              <text class="svg-text-muted" x="150" y="178">ATMOSFER BUMI</text>
+              <!-- MIR station simplified schematic -->
+              <g transform="translate(155, 62)">
+                <rect class="svg-panel-hi" x="-28" y="-8" width="56" height="16" rx="2"></rect>
+                <rect class="svg-panel" x="-10" y="-26" width="20" height="18" rx="2"></rect>
+                <!-- Solar panels -->
+                <rect class="svg-sky-stroke" stroke-width="1.5" x="-68" y="-5" width="36" height="10"></rect>
+                <rect class="svg-sky-stroke" stroke-width="1.5" x="32" y="-5" width="36" height="10"></rect>
+                <!-- Repair point -->
+                <circle class="svg-brass-fill" cx="12" cy="0" r="3.5"></circle>
+              </g>
+              <!-- Micrometeorite path -->
+              <line class="svg-coral-stroke beam-animated" stroke-width="2" x1="48" y1="22" x2="158" y2="59"></line>
+              <circle class="svg-coral-fill" cx="48" cy="22" r="3"></circle>
+              <text class="svg-text-coral" x="16" y="16">MIKROMETEORIT</text>
+              <text class="svg-text-brass" x="200" y="34">UNIT EBM PORTABEL (5 KG)</text>
+              <line class="svg-brass-stroke" stroke-width="1" x1="196" y1="36" x2="170" y2="58"></line>
+              <text class="svg-text-sky" x="122" y="112">RUANG VAKUM ALAMI</text>
+            </svg>
+          </div>
+          <div class="professor-note">
+            <div class="professor-note-title">
+              <i data-lucide="compass" aria-hidden="true" style="width:14px;height:14px;"></i>
+              <span>Pesan Kunci Dosen</span>
+            </div>
+            <p>Gunakan EBM dan LBM hanya untuk pekerjaan presisi mikro atau material khusus. Untuk lubang besar konvensional, pemesinan tradisional jauh lebih ekonomis!</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODUL 02: ANATOMI & PRINSIP KERJA EBM -->
+    <section id="sec-ebm" class="lecture-section" data-module="2">
+      <div class="section-header-row">
+        <div>
+          <span class="coord-label">MODUL 02 · ELECTRON BEAM MACHINING (EBM)</span>
+          <h2 class="title section-title">Anatomi EBM: Dari Katoda Cangkir hingga <em>“Undangan Palsu”</em> Anoda Berlubang</h2>
+        </div>
+        <button type="button" class="btn" id="btn-mark-2" onclick="toggleModuleDone(2)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <p class="prose">
+        Sebelum mengulik diagramnya, catat dulu hal ini: setup dasar <strong>EBM (Machining)</strong> dan <strong>EBW (Welding)</strong> hampir sama. Bedanya, pada EBM benda kerja diletakkan di atas <em>fixture</em> yang dapat digerakkan sesuai arah pemotongan, dan benda kerja selalu <strong>dibumikan (grounding)</strong>. Mari telusuri komponen kolom EBM satu per satu secara interaktif di bawah ini.
+      </p>
+
+      <!-- INTERACTIVE LAB EBM -->
+      <div class="lab-grid">
+        <!-- Left: Interactive Schematic Observatory -->
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <span class="coord-label">OBSERVATORIUM SKEMATIK EBM</span>
+            <span class="badge" id="ebm-status-badge">VAKUM OPTIMAL · GROUNDING AMAN</span>
+          </div>
+
+          <div class="observation-well">
+            <svg class="schematic-svg" id="ebm-svg" viewBox="0 0 460 440" role="img" aria-label="Diagram interaktif Electron Beam Machining">
+              <!-- Outer Vacuum Chamber -->
+              <rect class="svg-panel" id="ebm-chamber-box" x="45" y="18" width="370" height="398" rx="6"></rect>
+              <text class="svg-text-sky" x="60" y="38">VACUUM CHAMBER (RUANG HAMPA)</text>
+
+              <!-- Highlight indicator ring (moves dynamically) -->
+              <rect class="svg-highlight-ring" id="ebm-focus-ring" x="135" y="48" width="190" height="62" rx="4"></rect>
+
+              <!-- 1. Cup-shaped Cathode (-) -->
+              <path class="svg-panel-hi" d="M 165 55 L 295 55 L 285 95 L 265 95 L 265 75 L 195 75 L 195 95 L 175 95 Z"></path>
+              <!-- Tungsten filament -->
+              <path class="svg-brass-stroke" stroke-width="3" d="M 212 76 Q 230 92 248 76"></path>
+              <text class="svg-text-brass" x="305" y="72">KATODA CANGKIR (-)</text>
+              <text class="svg-text-muted" x="305" y="86">Tungsten + Tolakan Tepi</text>
+              <text class="svg-text-coral" x="176" y="69">(-)</text>
+              <text class="svg-text-coral" x="271" y="69">(-)</text>
+
+              <!-- 2. Perforated Anode (+) 15-30 kV -->
+              <rect class="svg-panel-hi" x="145" y="152" width="70" height="20" rx="2"></rect>
+              <rect class="svg-panel-hi" x="245" y="152" width="70" height="20" rx="2"></rect>
+              <!-- Water cooling markers on anode -->
+              <circle class="svg-sky-fill" cx="155" cy="162" r="3.5"></circle>
+              <circle class="svg-sky-fill" cx="305" cy="162" r="3.5"></circle>
+              <text class="svg-text-sky" x="322" y="159">ANODA BERLUBANG (+)</text>
+              <text class="svg-text-muted" x="322" y="173">15–30 kV · Water Cooled</text>
+              <text class="svg-text-mint" x="180" y="146">(+)</text>
+              <text class="svg-text-mint" x="267" y="146">(+)</text>
+
+              <!-- 3. Magnetic Focusing & Deflection Coils (12V DC) -->
+              <rect class="svg-panel-hi" x="155" y="218" width="45" height="34" rx="3"></rect>
+              <rect class="svg-panel-hi" x="260" y="218" width="45" height="34" rx="3"></rect>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="163" y1="226" x2="192" y2="226"></line>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="163" y1="235" x2="192" y2="235"></line>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="163" y1="244" x2="192" y2="244"></line>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="268" y1="226" x2="297" y2="226"></line>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="268" y1="235" x2="297" y2="235"></line>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="268" y1="244" x2="297" y2="244"></line>
+              <text class="svg-text-brass" x="315" y="232">KOIL MAGNETIK</text>
+              <text class="svg-text-muted" x="315" y="246">12 V DC Focusing Beam</text>
+
+              <!-- Air particles group (hidden when vacuum active) -->
+              <g id="ebm-air-particles" style="display:none;">
+                <circle class="svg-coral-fill" cx="215" cy="195" r="4"></circle>
+                <circle class="svg-coral-fill" cx="242" cy="208" r="3.5"></circle>
+                <circle class="svg-coral-fill" cx="222" cy="285" r="4.5"></circle>
+                <circle class="svg-coral-fill" cx="248" cy="306" r="4"></circle>
+                <circle class="svg-coral-fill" cx="198" cy="318" r="3.5"></circle>
+                <circle class="svg-coral-fill" cx="265" cy="272" r="3.5"></circle>
+                <text class="svg-text-coral" x="62" y="280">PARTIKEL UDARA!</text>
+                <text class="svg-text-coral" x="62" y="294">Elektron Terdefleksi</text>
+              </g>
+
+              <!-- Electron Beam Path (Nominal / Focused) -->
+              <g id="ebm-beam-nominal">
+                <polygon class="svg-brass-fill" opacity="0.22" points="218,86 242,86 238,162 222,162"></polygon>
+                <polygon class="svg-brass-fill" opacity="0.32" points="222,162 238,162 231,348 229,348"></polygon>
+                <line class="svg-brass-stroke beam-animated" stroke-width="3" x1="230" y1="86" x2="230" y2="348"></line>
+                <!-- 10% absorbed at anode edges -->
+                <line class="svg-sky-stroke" stroke-width="1.5" stroke-dasharray="3 3" x1="215" y1="90" x2="205" y2="152"></line>
+                <line class="svg-sky-stroke" stroke-width="1.5" stroke-dasharray="3 3" x1="245" y1="90" x2="255" y2="152"></line>
+                <text class="svg-text-brass" x="60" y="198">~90% ELEKTRON</text>
+                <text class="svg-text-muted" x="60" y="212">Bablas Lurus</text>
+              </g>
+
+              <!-- Scattered Beam Path (when air leaks in) -->
+              <g id="ebm-beam-scattered" style="display:none;">
+                <line class="svg-brass-stroke beam-animated" stroke-width="2.5" x1="230" y1="86" x2="230" y2="195"></line>
+                <line class="svg-coral-stroke beam-animated" stroke-width="2" x1="230" y1="195" x2="184" y2="348"></line>
+                <line class="svg-coral-stroke beam-animated" stroke-width="2" x1="230" y1="208" x2="279" y2="348"></line>
+                <line class="svg-coral-stroke beam-animated" stroke-width="1.5" x1="230" y1="285" x2="254" y2="348"></line>
+              </g>
+
+              <!-- 5. Workpiece & Fixture -->
+              <rect class="svg-panel-hi" x="155" y="348" width="150" height="24" rx="2"></rect>
+              <!-- Micro hole crater -->
+              <polygon class="svg-bg-well" points="225,348 235,348 231,364 229,364"></polygon>
+              <text class="svg-text" x="176" y="364">BENDA KERJA</text>
+              <!-- Fixture base -->
+              <rect class="svg-panel" x="140" y="372" width="180" height="14" rx="2"></rect>
+              <text class="svg-text-muted" x="60" y="382">FIXTURE GERAK</text>
+
+              <!-- Grounding connection -->
+              <g id="ebm-ground-ok">
+                <polyline class="svg-mint-stroke" stroke-width="2" points="305,360 345,360 345,388"></polyline>
+                <line class="svg-mint-stroke" stroke-width="2" x1="333" y1="388" x2="357" y2="388"></line>
+                <line class="svg-mint-stroke" stroke-width="2" x1="338" y1="394" x2="352" y2="394"></line>
+                <line class="svg-mint-stroke" stroke-width="2" x1="342" y1="400" x2="348" y2="400"></line>
+                <text class="svg-text-mint" x="318" y="352">GROUNDING</text>
+              </g>
+              <g id="ebm-ground-off" style="display:none;">
+                <line class="svg-coral-stroke" stroke-width="2" stroke-dasharray="4 3" x1="305" y1="360" x2="332" y2="360"></line>
+                <text class="svg-text-coral" x="312" y="342">TERPUTUS!</text>
+                <text class="svg-text-coral" x="312" y="378">MUATAN STATIS (+ / -)</text>
+                <circle class="svg-coral-fill" cx="165" cy="346" r="4"></circle>
+                <circle class="svg-coral-fill" cx="295" cy="346" r="4"></circle>
+              </g>
+            </svg>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="coord-label">ENERGI SAMPAI TARGET</span>
+              <div class="telemetry-val is-ok" id="ebm-tel-energy">~90% Lolos · Fokus Tajam</div>
+            </div>
+            <div class="telemetry-item">
+              <span class="coord-label">STATUS MUATAN &amp; KESELAMATAN</span>
+              <div class="telemetry-val is-ok" id="ebm-tel-ground">0 V · Terserap Aman ke Bumi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Step-by-Step Guide & Interactive Lab Switches -->
+        <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-md);">
+          <div>
+            <span class="coord-label">TAHAPAN KOMPONEN (KLIK UNTUK INSPEKSI)</span>
+            <div class="stage-tabs" style="margin-top:var(--space-sm);">
+              <button type="button" class="stage-btn is-active" id="ebm-tab-1" onclick="setEbmStage(1)">1. Katoda Cangkir</button>
+              <button type="button" class="stage-btn" id="ebm-tab-2" onclick="setEbmStage(2)">2. Anoda Berlubang</button>
+              <button type="button" class="stage-btn" id="ebm-tab-3" onclick="setEbmStage(3)">3. Koil Magnetik</button>
+              <button type="button" class="stage-btn" id="ebm-tab-4" onclick="setEbmStage(4)">4. Ruang Vakum</button>
+              <button type="button" class="stage-btn" id="ebm-tab-5" onclick="setEbmStage(5)">5. Grounding</button>
+            </div>
+
+            <div id="ebm-stage-content" style="margin-top:var(--space-lg);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <span class="coord-label">SAKELAR UJI KONDISI KRITIS EBM</span>
+            <p class="muted-note" style="margin: var(--space-xs) 0 0 0;">Uji sendiri apa yang terjadi pada skematik di samping bila syarat EBM dilanggar:</p>
+            <div class="toggle-row">
+              <button type="button" class="btn btn-mint-active" id="btn-ebm-vacuum" onclick="toggleEbmVacuum()">
+                <i data-lucide="shield-check" aria-hidden="true"></i>
+                <span>Ruang Vakum: Aktif</span>
+              </button>
+              <button type="button" class="btn btn-mint-active" id="btn-ebm-ground" onclick="toggleEbmGround()">
+                <i data-lucide="zap" aria-hidden="true"></i>
+                <span>Grounding: Terhubung</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EBM Applications Strip -->
+      <div class="card-grid">
+        <div class="panel-low">
+          <span class="coord-label">APLIKASI UTAMA 01</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Lubang Mikro Presisi (Fine Micro-Holes)</h3>
+          <p class="muted-note" style="margin:0;">Berkas elektron berenergi tinggi yang difokuskan koil magnetik sangat ideal mengebor lubang berdiameter sangat kecil dengan akurasi tinggi.</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">APLIKASI UTAMA 02</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Lembaran Berlubang Halus (Perforating Sheets)</h3>
+          <p class="muted-note" style="margin:0;">Dengan menggerakkan meja <em>fixture</em> di bawah berkas elektron, EBM mampu membuat ribuan perforasi halus secara seragam pada lembaran logam.</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">BATASAN TEKNIS</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Bukan untuk Lubang Besar</h3>
+          <p class="muted-note" style="margin:0;">Karena laju pelepasan material kecil, lubang besar membuat waktu mesin terlalu lama dan biaya produksi membengkak—pilih metode lain.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 03: ANATOMI & PRINSIP KERJA LBM -->
+    <section id="sec-lbm" class="lecture-section" data-module="3">
+      <div class="section-header-row">
+        <div>
+          <span class="coord-label">MODUL 03 · LASER BEAM MACHINING (LBM)</span>
+          <h2 class="title section-title">Anatomi LBM: Inversi Populasi, Paradoks <em>1%</em>, &amp; Cahaya yang Dingin hingga Terhalang</h2>
+        </div>
+        <button type="button" class="btn" id="btn-mark-3" onclick="toggleModuleDone(3)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <p class="prose">
+        Sekarang mari beralih ke <strong>Laser Beam Machining (LBM)</strong>. Jika EBM menembakkan partikel bermuatan (elektron), LBM menembakkan <strong>foton cahaya</strong> hasil penguatan energi atom. Uniknya, meskipun LBM bisa bekerja di udara terbuka tanpa ruang vakum, proses fisika di dalam tabung resonatornya menyimpan paradoks efisiensi yang sangat menarik!
+      </p>
+
+      <!-- Media Selector -->
+      <div class="panel-low">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+          <span class="coord-label">PILIH JENIS MEDIA LASER YANG DIPOMPA ATOMNYA</span>
+          <span class="badge badge-brass" id="lbm-media-badge">SOLID-STATE · RUBY</span>
+        </div>
+        <div class="media-selector">
+          <button type="button" class="media-btn is-active" id="media-ruby" onclick="selectLaserMedia('ruby')">
+            <span class="coord-label">PADAT (SOLID-STATE)</span>
+            <strong>Ruby Laser</strong>
+          </button>
+          <button type="button" class="media-btn" id="media-ndyag" onclick="selectLaserMedia('ndyag')">
+            <span class="coord-label">PADAT (SOLID-STATE)</span>
+            <strong>Nd:YAG Laser</strong>
+          </button>
+          <button type="button" class="media-btn" id="media-co2" onclick="selectLaserMedia('co2')">
+            <span class="coord-label">GAS (GASEOUS)</span>
+            <strong>CO₂ Laser</strong>
+          </button>
+          <button type="button" class="media-btn" id="media-liquid" onclick="selectLaserMedia('liquid')">
+            <span class="coord-label">KACA &amp; CAIRAN</span>
+            <strong>Silica Glass / Liquid</strong>
+          </button>
+        </div>
+        <p class="muted-note" id="lbm-media-desc" style="margin: var(--space-md) 0 0 0;"></p>
+      </div>
+
+      <!-- INTERACTIVE LAB LBM -->
+      <div class="lab-grid">
+        <!-- Left: LBM Interactive Schematic -->
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <span class="coord-label">OBSERVATORIUM RESONATOR OPTIK LBM</span>
+            <span class="badge badge-mint" id="lbm-status-badge">WATER COOLING AKTIF · TARGET TERHALANG</span>
+          </div>
+
+          <div class="observation-well">
+            <svg class="schematic-svg" id="lbm-svg" viewBox="0 0 460 410" role="img" aria-label="Diagram interaktif Laser Beam Machining">
+              <!-- Atomic Energy Levels Inset (Top Left) -->
+              <rect class="svg-panel" x="18" y="14" width="188" height="106" rx="4"></rect>
+              <text class="svg-text-sky" x="28" y="32">FISIKA ATOM LASER</text>
+              <line class="svg-muted-stroke" stroke-width="1.5" x1="30" y1="52" x2="120" y2="52"></line>
+              <text class="svg-text-muted" x="126" y="55">Energi Tinggi</text>
+              <line class="svg-brass-stroke" stroke-width="1.5" x1="30" y1="74" x2="120" y2="74"></line>
+              <text class="svg-text-brass" x="126" y="77">Metastable</text>
+              <line class="svg-sky-stroke" stroke-width="1.5" x1="30" y1="104" x2="120" y2="104"></line>
+              <text class="svg-text-sky" x="126" y="107">Ground Level</text>
+              <!-- Pumping & emission arrows -->
+              <line class="svg-mint-stroke" stroke-width="1.8" x1="48" y1="102" x2="48" y2="54"></line>
+              <polygon class="svg-mint-fill" points="48,51 44,58 52,58"></polygon>
+              <text class="svg-text-mint" x="54" y="92">Pump</text>
+              <line class="svg-brass-stroke" stroke-width="1.8" x1="94" y1="76" x2="94" y2="101"></line>
+              <polygon class="svg-brass-fill" points="94,103 90,96 98,96"></polygon>
+              <text class="svg-text-brass" x="98" y="92">Foton</text>
+
+              <!-- Focus ring -->
+              <rect class="svg-highlight-ring" id="lbm-focus-ring" x="18" y="14" width="188" height="106" rx="4"></rect>
+
+              <!-- Water cooling jacket around lasing tube -->
+              <rect class="svg-panel" id="lbm-cooling-jacket" x="24" y="138" width="276" height="94" rx="5"></rect>
+              <text class="svg-text-sky" id="lbm-cooling-label" x="34" y="154">WATER COOLING JACKET (PENDINGIN AIR)</text>
+
+              <!-- Lasing Tube -->
+              <rect class="svg-bg-well" x="38" y="162" width="248" height="54" rx="3"></rect>
+              <line class="svg-muted-stroke" x1="38" y1="162" x2="286" y2="162"></line>
+              <line class="svg-muted-stroke" x1="38" y1="216" x2="286" y2="216"></line>
+
+              <!-- 100% Reflecting Mirror (Left) -->
+              <rect class="svg-sky-fill" x="38" y="162" width="8" height="54"></rect>
+              <text class="svg-text-sky" x="22" y="246">100% PANTUL</text>
+
+              <!-- 98% Reflecting Mirror (Right) -->
+              <rect class="svg-brass-fill" opacity="0.85" x="278" y="162" width="8" height="54"></rect>
+              <text class="svg-text-brass" x="245" y="246">98% SEMI-TRANSPARAN</text>
+
+              <!-- Random photons lost inside tube (99%) -->
+              <line class="svg-coral-stroke" stroke-width="1.5" stroke-dasharray="3 3" x1="120" y1="189" x2="95" y2="164"></line>
+              <line class="svg-coral-stroke" stroke-width="1.5" stroke-dasharray="3 3" x1="160" y1="189" x2="188" y2="214"></line>
+              <line class="svg-coral-stroke" stroke-width="1.5" stroke-dasharray="3 3" x1="210" y1="189" x2="232" y2="164"></line>
+              <text class="svg-text-coral" x="62" y="176">~99% Foton Acak (Jadi Panas)</text>
+
+              <!-- 1% Horizontal coherent beam -->
+              <line class="svg-brass-stroke beam-animated" stroke-width="3" x1="48" y1="189" x2="352" y2="189"></line>
+
+              <!-- 45 deg turning mirror -->
+              <line class="svg-sky-stroke" stroke-width="4" x1="336" y1="173" x2="368" y2="205"></line>
+              <text class="svg-text-sky" x="315" y="162">CERMIN BELOK</text>
+
+              <!-- Beam down to focusing lens -->
+              <line class="svg-brass-stroke beam-animated" stroke-width="3" x1="352" y1="189" x2="352" y2="274"></line>
+
+              <!-- Focusing Lens -->
+              <ellipse class="svg-sky-stroke" stroke-width="2" cx="352" cy="278" rx="34" ry="8"></ellipse>
+              <text class="svg-text-sky" x="392" y="282">LENSA</text>
+              <text class="svg-text-muted" x="392" y="294">Fokus 90°</text>
+
+              <!-- Focused beam below lens -->
+              <polygon class="svg-brass-fill" opacity="0.25" points="334,284 370,284 353,344 351,344"></polygon>
+              <line class="svg-brass-stroke beam-animated" stroke-width="2.5" x1="352" y1="284" x2="352" y2="344"></line>
+
+              <!-- Open Air Note -->
+              <text class="svg-text-mint" x="155" y="314">DI UDARA TERBUKA: DINGIN</text>
+              <line class="svg-mint-stroke" stroke-dasharray="2 3" x1="312" y1="310" x2="345" y2="310"></line>
+
+              <!-- Workpiece (toggleable obstruction) -->
+              <g id="lbm-workpiece-group">
+                <rect class="svg-panel-hi" x="260" y="344" width="176" height="32" rx="2"></rect>
+                <!-- Liquid melt & vaporization zone -->
+                <path class="svg-coral-fill" d="M 340 344 Q 352 365 364 344 Z"></path>
+                <circle class="svg-brass-fill" cx="352" cy="344" r="4"></circle>
+                <text class="svg-text" x="270" y="365">BENDA KERJA</text>
+                <text class="svg-text-coral" x="255" y="394">TERHALANG: PANAS EKSTREM &amp; MELELEH</text>
+              </g>
+
+              <!-- No workpiece group -->
+              <g id="lbm-open-air-group" style="display:none;">
+                <line class="svg-brass-stroke beam-animated" opacity="0.5" stroke-width="2" x1="352" y1="344" x2="352" y2="395"></line>
+                <text class="svg-text-mint" x="225" y="378">TIDAK TERHALANG: CAHAYA LEWAT BEBAS</text>
+                <text class="svg-text-muted" x="225" y="392">(Tidak ada panas tercipta)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="coord-label">SUHU TABUNG RESONATOR</span>
+              <div class="telemetry-val is-ok" id="lbm-tel-temp">38 °C · Pendingin Air Stabil</div>
+            </div>
+            <div class="telemetry-item">
+              <span class="coord-label">INTERAKSI DI TITIK FOKUS</span>
+              <div class="telemetry-val is-ok" id="lbm-tel-heat">Zona Cair + Penguapan Mikro</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Step-by-Step Guide & Interactive Lab Switches -->
+        <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-md);">
+          <div>
+            <span class="coord-label">TAHAPAN FISIKA &amp; OPTIK (KLIK UNTUK INSPEKSI)</span>
+            <div class="stage-tabs" style="margin-top:var(--space-sm);">
+              <button type="button" class="stage-btn is-active" id="lbm-tab-1" onclick="setLbmStage(1)">1. Inversi Populasi</button>
+              <button type="button" class="stage-btn" id="lbm-tab-2" onclick="setLbmStage(2)">2. Resonator 100%/98%</button>
+              <button type="button" class="stage-btn" id="lbm-tab-3" onclick="setLbmStage(3)">3. Paradoks 1% &amp; Air</button>
+              <button type="button" class="stage-btn" id="lbm-tab-4" onclick="setLbmStage(4)">4. Cahaya Dingin</button>
+            </div>
+
+            <div id="lbm-stage-content" style="margin-top:var(--space-lg);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="panel-low">
+            <span class="coord-label">SAKELAR UJI LABORATORIUM LBM</span>
+            <p class="muted-note" style="margin: var(--space-xs) 0 0 0;">Buktikan paradoks pendinginan air &amp; prinsip “cahaya dingin hingga terhalang”:</p>
+            <div class="toggle-row">
+              <button type="button" class="btn btn-mint-active" id="btn-lbm-cooling" onclick="toggleLbmCooling()">
+                <i data-lucide="droplets" aria-hidden="true"></i>
+                <span>Water Cooling: Aktif</span>
+              </button>
+              <button type="button" class="btn btn-active" id="btn-lbm-target" onclick="toggleLbmTarget()">
+                <i data-lucide="crosshair" aria-hidden="true"></i>
+                <span>Target: Benda Kerja Terhalang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LBM Applications Strip -->
+      <div class="card-grid">
+        <div class="panel-low">
+          <span class="coord-label">APLIKASI LBM 01</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Profile Machining Presisi</h3>
+          <p class="muted-note" style="margin:0;">Memotong kontur atau bentuk profil rumit berukuran sangat kecil pada pelat logam tanpa menghasilkan geram (<em>chips</em>) seperti pahat konvensional.</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">APLIKASI LBM 02</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Pengeboran Lembaran Tipis</h3>
+          <p class="muted-note" style="margin:0;">Membuat lubang mikro secara cepat di udara terbuka tanpa perlu memasukkan benda kerja ke dalam ruang vakum yang mahal dan membatasi ukuran.</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">KEUNGGULAN OPERASIONAL</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Tanpa Kontak Fisik &amp; Tanpa Geram</h3>
+          <p class="muted-note" style="margin:0;">Tidak ada gaya potong mekanis terhadap benda kerja dan tidak perlu pembuangan serpihan geram logam—ideal untuk komponen sensitif.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 04: DUEL HEAD-TO-HEAD EBM VS LBM -->
+    <section id="sec-compare" class="lecture-section" data-module="4">
+      <div class="section-header-row">
+        <div>
+          <span class="coord-label">MODUL 04 · KOMPARASI TEKNIK PRODUKSI</span>
+          <h2 class="title section-title">Duel Head-to-Head: Kapan Insinyur Memilih <em>EBM</em> atau <em>LBM</em>?</h2>
+        </div>
+        <button type="button" class="btn" id="btn-mark-4" onclick="toggleModuleDone(4)">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>Tandai Paham</span>
+        </button>
+      </div>
+
+      <div class="stage-tabs" role="group" aria-label="Filter sorotan tabel perbandingan">
+        <button type="button" class="stage-btn is-active" id="cmp-filter-all" onclick="filterComparison('all')">Semua Aspek</button>
+        <button type="button" class="stage-btn" id="cmp-filter-env" onclick="filterComparison('env')">Lingkungan &amp; Keselamatan</button>
+        <button type="button" class="stage-btn" id="cmp-filter-mech" onclick="filterComparison('mech')">Mekanisme &amp; Efisiensi</button>
+        <button type="button" class="stage-btn" id="cmp-filter-app" onclick="filterComparison('app')">Aplikasi &amp; Batasan</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Dimensi Rekayasa</th>
+              <th>Electron Beam Machining (EBM)</th>
+              <th>Laser Beam Machining (LBM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="mech">
+              <td class="aspect-cell">Pembawa Energi</td>
+              <td>Berkas elektron berkecepatan ultra-tinggi (dipancarkan katoda tungsten berbentuk cangkir).</td>
+              <td>Berkas foton cahaya koheren (emisi terstimulasi dari atom pada keadaan metastabil).</td>
+            </tr>
+            <tr data-cat="env">
+              <td class="aspect-cell">Lingkungan Kerja</td>
+              <td><strong>Wajib Ruang Vakum</strong> agar energi elektron tidak terserap udara dan lintasan tidak terbelokkan.</td>
+              <td><strong>Udara Terbuka</strong> (atmosfer normal); tidak memerlukan ruang vakum sehingga fleksibel untuk benda besar.</td>
+            </tr>
+            <tr data-cat="env">
+              <td class="aspect-cell">Syarat Grounding</td>
+              <td><strong>Wajib di-grounding (dibumikan)</strong> untuk membuang muatan statis (analogi ban pesawat konduktif).</td>
+              <td><strong>Tidak perlu grounding</strong> listrik; laser adalah foton netral, cukup memfokuskan sudut datang 90° ke benda kerja.</td>
+            </tr>
+            <tr data-cat="mech">
+              <td class="aspect-cell">Parameter Sistem</td>
+              <td>Beda potensial katoda–anoda <span class="tabular">15–30 kV</span>; koil magnetik <span class="tabular">12 V DC</span>; ~<span class="tabular">90%</span> elektron lolos lubang anoda.</td>
+              <td>Pemompaan energi hingga inversi populasi; cermin pantul <span class="tabular">100%</span> &amp; semi-transparan <span class="tabular">98%</span>; lensa pemfokus.</td>
+            </tr>
+            <tr data-cat="mech">
+              <td class="aspect-cell">Efisiensi &amp; Pendinginan</td>
+              <td>Efisiensi transfer elektron melalui lubang anoda ~<span class="tabular">90%</span>; anoda/rod tetap memakai pendinginan air.</td>
+              <td>Efisiensi optik <strong>≤ <span class="tabular">1%</span></strong> (foton terpancar acak); mutlak butuh <em>water cooling</em> agar tabung tidak meleleh.</td>
+            </tr>
+            <tr data-cat="app">
+              <td class="aspect-cell">Mekanisme Panas</td>
+              <td>Energi kinetik elektron berubah menjadi panas lokal seketika saat menumbuk permukaan benda kerja.</td>
+              <td>Laser dingin di udara terbuka; panas pelelehan dan penguapan muncul hanya saat cahaya terhalang benda kerja.</td>
+            </tr>
+            <tr data-cat="app">
+              <td class="aspect-cell">Aplikasi Unggulan</td>
+              <td>Lubang sangat mikro (<em>fine micro-holes</em>), lembaran berlubang halus (<em>perforating sheets</em>), perbaikan antariksa (MIR <span class="tabular">5 kg</span>).</td>
+              <td>Pemotongan kontur mikro (<em>profile machining</em>), pengeboran lembaran tipis, aplikasi presisi tanpa geram (<em>chipless</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Decision Helper -->
+      <div class="panel">
+        <span class="coord-label">SIMULATOR KEPUTUSAN INSINYUR (PILIH KASUS NYATA)</span>
+        <h3 class="subhead" style="margin-top:var(--space-xs);">Jika Anda Menjadi Kepala Lab Produksi, Pilih EBM atau LBM?</h3>
+        <div class="card-grid" style="margin-top:var(--space-md);" id="scenario-grid">
+          <div class="scenario-card">
+            <span class="coord-label">KASUS A · ANTARIKSA</span>
+            <p style="margin:0;">Perbaikan komponen logam stasiun luar angkasa di orbit yang sudah berada dalam kondisi vakum alami dengan perangkat ringkas 5 kg.</p>
+            <div class="scenario-actions">
+              <button type="button" class="btn" onclick="answerScenario('A', 'EBM', this)">Pilih EBM</button>
+              <button type="button" class="btn" onclick="answerScenario('A', 'LBM', this)">Pilih LBM</button>
+            </div>
+            <div class="muted-note" id="scen-fb-A"></div>
+          </div>
+          <div class="scenario-card">
+            <span class="coord-label">KASUS B · LANTAI PABRIK</span>
+            <p style="margin:0;">Memotong kontur profil mikro yang rumit pada pelat panjang di udara terbuka tanpa memasukkan benda kerja ke ruang hampa.</p>
+            <div class="scenario-actions">
+              <button type="button" class="btn" onclick="answerScenario('B', 'EBM', this)">Pilih EBM</button>
+              <button type="button" class="btn" onclick="answerScenario('B', 'LBM', this)">Pilih LBM</button>
+            </div>
+            <div class="muted-note" id="scen-fb-B"></div>
+          </div>
+          <div class="scenario-card">
+            <span class="coord-label">KASUS C · PRODUKTIVITAS</span>
+            <p style="margin:0;">Membuat lubang berdiameter besar (misalnya 40 mm) secara massal pada balok baja tebal dengan biaya produksi serendah mungkin.</p>
+            <div class="scenario-actions">
+              <button type="button" class="btn" onclick="answerScenario('C', 'EBM', this)">Pilih EBM</button>
+              <button type="button" class="btn" onclick="answerScenario('C', 'NEITHER', this)">Bukan Keduanya</button>
+            </div>
+            <div class="muted-note" id="scen-fb-C"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 05: KUIS INTERAKTIF DOSEN -->
+    <section id="sec-quiz" class="lecture-section" data-module="5">
+      <div class="section-header-row">
+        <div>
+          <span class="coord-label">MODUL 05 · EVALUASI AKHIR PERKULIAHAN</span>
+          <h2 class="title section-title">Kuis Interaktif Dosen: Uji Pemahaman Konsep &amp; <em>Analogi</em></h2>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn" id="btn-quiz-reset" onclick="resetQuizInline(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Ulangi Kuis</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <span class="coord-label" id="quiz-q-counter">PERTANYAAN 1 DARI 6</span>
+            <span class="badge badge-brass" id="quiz-score-badge">SKOR: 0 / 6</span>
+          </div>
+          <h3 class="subhead" id="quiz-question-text" style="margin-top:var(--space-md);"></h3>
+
+          <div class="quiz-options" id="quiz-options-box"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback-box" style="display:none;"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg);flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-quiz-prev" onclick="prevQuizQuestion()">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Sebelumnya</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="nextQuizQuestion()">
+              <span>Berikutnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <aside class="panel-low">
+          <span class="coord-label">REKAP JAWABAN MAHASISWA</span>
+          <h3 class="subhead" style="margin-top:var(--space-xs);">Peta Soal Kuliah</h3>
+          <p class="muted-note" style="margin-top:0;">Klik nomor soal untuk meninjau ulang jawaban dan penjelasan dosen.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);margin:var(--space-md) 0;" id="quiz-nav-grid"></div>
+          <div class="observation-well" id="quiz-summary-box">
+            <span class="coord-label">CATATAN DOSEN</span>
+            <p class="muted-note" id="quiz-summary-text" style="margin:var(--space-xs) 0 0 0;">Jawab keenam pertanyaan konseptual untuk mendapatkan evaluasi akhir dari dosen.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="lecture-footer">
+      <div>
+        <strong>Kuliah Interaktif Teknologi Produksi</strong> — Electron Beam &amp; Laser Beam Machining (EBM &amp; LBM).
+      </div>
+      <div>
+        Sumber Materi: Transkrip kuliah “Production Technology 17 | Laser and Electron Beam Machining | Mechanical Engineering | GATE 2024” (GATE Wallah).
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const EBM_STAGES = [
+      {
+        id: 1,
+        badge: `TAHAP 01 · PEMANCAR ELEKTRON`,
+        title: `Katoda Berbentuk Cangkir (Cup-shaped Tungsten Cathode)`,
+        ring: { x: 135, y: 48, w: 190, h: 62 },
+        explanation: `Filamen tungsten pada katoda menghasilkan awan elektron bermuatan negatif. Mengapa bentuknya menyerupai cangkir dengan dinding sekelilingnya juga diberi muatan negatif? Karena muatan sejenis saling tolak-menolak! Elektron di pinggir terdorong ke tengah oleh dinding negatif cangkir sehingga tetap terpusat dalam satu jalur lurus dan tidak menyebar ke samping.`,
+        analogy: `Bayangkan koridor sempit yang kedua sisinya berpagar magnet tolak: siapa pun yang mencoba melenceng ke kiri atau kanan langsung terdorong kembali ke tengah barisan.`
+      },
+      {
+        id: 2,
+        badge: `TAHAP 02 · AKSELERASI EKSTREM`,
+        title: `Anoda Berlubang & Analogi “Undangan Palsu” (15–30 kV)`,
+        ring: { x: 135, y: 134, w: 190, h: 52 },
+        explanation: `Antara katoda dan anoda diberikan beda potensial tinggi sebesar 15 hingga 30 kV. Anoda bermuatan positif menarik elektron hingga melesat luar biasa cepat (~5 × 10⁶ km/s dalam paparan kuliah). Karena bagian tengah anoda dilubangi, elektron tidak sempat mengerem atau berbelok—sekitar 90% elektron bablas lurus menembus lubang menuju benda kerja.`,
+        analogy: `Dosen menyebutnya “jebakan undangan makan malam”: Anda mengundang tamu datang dengan ramah (tarikan muatan positif anoda), tetapi tepat di gerbang rumah sudah ada anjing galak—tamu yang berlari kencang langsung menerobos lurus melewati gerbang tanpa sempat berhenti!`
+      },
+      {
+        id: 3,
+        badge: `TAHAP 03 · PEMFOKUSAN BERKAS`,
+        title: `Kumparan Medan Magnetik (12 V DC) & Water Cooling`,
+        ring: { x: 140, y: 210, w: 180, h: 52 },
+        explanation: `Setelah elektron lolos dari lubang anoda, koil atau elektroda medan diberi suplai 12 Volt DC untuk membangkitkan medan magnetik. Medan magnetik ini memfokuskan dan mengarahkan elektron menjadi berkas (beam) sangat tajam tepat ke satu titik sasaran. Sementara itu, pendingin air (water cooling) menjaga anoda tetap aman dari panas tumbukan ~10% elektron yang tertahan.`,
+        analogy: `Seperti lensa pembesar pada cahaya matahari, namun untuk elektron kita tidak memakai kaca—kita memakai medan magnet sebagai “lensa tak kasatmata”.`
+      },
+      {
+        id: 4,
+        badge: `TAHAP 04 · SYARAT MUTLAK`,
+        title: `Ruang Hampa (Vacuum Chamber) — Dua Alasan Utama`,
+        ring: { x: 45, y: 18, w: 370, h: 398 },
+        explanation: `Seluruh kolom EBM wajib diletakkan di dalam ruang vakum. Ada dua alasan krusial: (1) jika ada partikel udara, elektron berenergi tinggi akan membombardir partikel udara sehingga energinya terserap dan melemah sebelum sampai ke benda kerja; (2) tabrakan dengan partikel udara membuat elektron terpantul atau terdefleksi melenceng dari target.`,
+        analogy: `Cobalah menembakkan anak panah supercepat melewati ruangan penuh bola pingpong beterbangan—energinya habis menumbuk bola dan arahnya berbelok ke mana-mana. Coba aktifkan sakelar “Udara Masuk” di bawah untuk melihat efeknya!`
+      },
+      {
+        id: 5,
+        badge: `TAHAP 05 · KESELAMATAN MUATAN`,
+        title: `Grounding Benda Kerja & Analogi Ban Pesawat Terbang`,
+        ring: { x: 135, y: 336, w: 235, h: 72 },
+        explanation: `Berbeda dengan benda kerja pengelasan biasa, pada EBM benda kerja diletakkan di atas fixture bergerak dan wajib di-grounding (dibumikan). Ketika miliaran elektron menumbuk benda kerja secara terus-menerus, terjadi penumpukan muatan statis yang berbahaya jika tidak dialirkan ke Bumi.`,
+        analogy: `Mengapa ban pesawat terbang komersial tidak murni karet seperti ban mobil, melainkan dibuat konduktif sebagian (partially conductive)? Karena saat pesawat mendarat, gesekan ekstrem dengan landasan menimbulkan muatan statis raksasa—tanpa ban konduktif yang membuangnya ke tanah, penumpang yang turun akan tersengat listrik! Begitu pula grounding pada EBM.`
+      }
+    ];
+
+    const LBM_STAGES = [
+      {
+        id: 1,
+        badge: `TAHAP 01 · FISIKA KUANTUM DASAR`,
+        title: `Pemompaan Energi, Inversi Populasi, & Keadaan Metastabil`,
+        ring: { x: 18, y: 14, w: 188, h: 106 },
+        explanation: `Atom di dalam medium laser awalnya tenang di tingkat energi dasar (ground level). Dengan memompa energi dari luar (pumping, misalnya lampu kilat), atom naik ke tingkat energi tinggi hingga tercapai Inversi Populasi—jumlah atom berenergi tinggi melampaui tingkat dasar. Atom lalu singgah ke keadaan metastabil sebelum kembali ke ground level sambil melepaskan foton.`,
+        analogy: `Seperti memompa air ke menara tandon atas hingga penuh sesak (inversi populasi), lalu membuka katup sehingga air turun serentak melepaskan energi.`
+      },
+      {
+        id: 2,
+        badge: `TAHAP 02 · RESONATOR OPTIK`,
+        title: `Tabung Lasing dengan Cermin 100% & Semi-Transparan 98%`,
+        ring: { x: 24, y: 138, w: 276, h: 112 },
+        explanation: `Di satu ujung tabung resonator dipasang cermin pantul penuh 100%, sedangkan di ujung lainnya dipasang cermin semi-transparan 98% reflektif. Foton yang bergerak lurus horizontal memantul bolak-balik di antara kedua cermin, memicu lebih banyak emisi terstimulasi, hingga berkas laser koheren akhirnya menembus keluar melalui sisi 98%.`,
+        analogy: `Dua cermin yang saling berhadapan menyeleksi hanya “pelari” (foton) yang berlari lurus sempurna sejajar sumbu tabung.`
+      },
+      {
+        id: 3,
+        badge: `TAHAP 03 · PARADOKS EFISIENSI`,
+        title: `Mengapa Efisiensi LBM Hanya ≤ 1% & Wajib Water Cooling?`,
+        ring: { x: 38, y: 162, w: 248, h: 54 },
+        explanation: `Saat atom turun dari keadaan metastabil ke ground level, foton sebenarnya terpancar ke segala arah secara acak! Hanya fraksi sangat kecil (~1%) yang kebetulan bergerak horizontal sempurna dan berhasil keluar sebagai sinar laser. Sekitar 99% energi lainnya menabrak dinding tabung dan berubah menjadi panas. Tanpa pendingin air (water cooling), tabung akan meleleh dalam sekejap!`,
+        analogy: `Dari ratusan percikan cahaya yang menyebar ke segala penjuru ruangan, hanya sinar yang pas melewati lubang jarum horizontal yang menjadi berkas kerja—sisanya memanaskan dinding tabung.`
+      },
+      {
+        id: 4,
+        badge: `TAHAP 04 · PRINSIP CAHAYA DINGIN`,
+        title: `Laser Tidak Menghasilkan Panas hingga Terhalang Benda Kerja`,
+        ring: { x: 250, y: 266, w: 188, h: 122 },
+        explanation: `Secara teknis, laser adalah cahaya. Selama berkas laser melintas di udara terbuka tanpa hambatan, ia sama sekali tidak menghasilkan panas! Panas ekstrem baru muncul seketika ketika foton yang difokuskan lensa (sudut datang 90°) terhalang dan diserap oleh permukaan benda kerja—membentuk zona cair (liquid pool) dan penguapan material presisi.`,
+        analogy: `Coba uji sakelar “Target: Udara Terbuka” di bawah: selama tidak ada benda yang menghalangi jalur cahaya, laser lewat dengan tenang tanpa panas.`
+      }
+    ];
+
+    const LASER_MEDIA = {
+      ruby: {
+        badge: `SOLID-STATE · RUBY`,
+        desc: `Laser Ruby termasuk kategori Solid-State Laser (medium padat). Kristal Ruby dipompa oleh flash lamp di sekeliling tabung resonator untuk menghasilkan pulsa foton berenergi tinggi pada pemesinan mikro dan pengeboran presisi.`
+      },
+      ndyag: {
+        badge: `SOLID-STATE · ND:YAG`,
+        desc: `Nd:YAG (Neodymium-doped Yttrium Aluminium Garnet) adalah andalan utama di kategori Solid-State Laser untuk pemesinan (LBM) maupun pengelasan presisi industri modern.`
+      },
+      co2: {
+        badge: `GAS · CARBON DIOXIDE (CO₂)`,
+        desc: `Laser CO₂ mewakili kategori Gaseous State Laser. Medium gas Karbon Dioksida sangat populer untuk pemotongan kontur presisi (profile machining) dan lembaran non-logam maupun logam tipis.`
+      },
+      liquid: {
+        badge: `KACA SILIKA & CAIRAN`,
+        desc: `Kaca silika (silica glass) juga dapat dimanfaatkan sebagai medium laser, sedangkan laser berwujud cairan (liquid-state lasers) dicatat dosen tidak populer digunakan pada pemesinan teknik mesin.`
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        question: `Mengapa unit EBM portabel Rusia berbobot 5 kg dapat langsung dioperasikan untuk perbaikan darurat di stasiun luar angkasa MIR?`,
+        options: [
+          `Karena EBM menggunakan cahaya matahari langsung sebagai sumber elektron`,
+          `Karena ruang angkasa sudah menyediakan kondisi vakum alami yang dibutuhkan berkas elektron`,
+          `Karena di luar angkasa gravitasi nol membuat lubang berdiameter besar jadi lebih cepat`,
+          `Karena stasiun MIR terbuat dari kaca silika yang mudah menyerap foton`
+        ],
+        correct: 1,
+        feedbackOk: `Tepat sekali! Di Bumi kita harus repot membuat ruang hampa buatan, sedangkan di orbit luar angkasa kondisi vakum sudah tersedia alami sehingga unit EBM 5 kg dapat bekerja efektif.`,
+        feedbackWrong: `Kurang tepat. Ingat bahwa syarat mutlak berkas elektron agar tidak menumbuk partikel udara adalah ruang vakum—dan di luar angkasa sekitar stasiun MIR, kondisi vakum sudah tersedia secara alami.`
+      },
+      {
+        question: `Dalam analogi dosen tentang “undangan makan malam palsu” pada EBM, mengapa sekitar 90% elektron justru bablas melewati anoda yang bermuatan positif?`,
+        options: [
+          `Karena anoda dilapisi isolator karet yang menolak elektron`,
+          `Karena katoda membalik kutubnya setiap milidetik`,
+          `Karena beda potensial 15–30 kV membuat elektron melesat ultra-cepat dan langsung menerobos lubang di tengah anoda`,
+          `Karena koil 12 V DC menarik elektron kembali ke tungsten`
+        ],
+        correct: 2,
+        feedbackOk: `Benar! Elektron tertarik sangat kencang menuju anoda akibat tegangan 15–30 kV, tetapi karena anoda berlubang di tengah dan laju elektron sangat ekstrem, ~90% elektron tidak sempat berhenti dan bablas menuju benda kerja.`,
+        feedbackWrong: `Coba ingat kembali analogi tamu dan anjing galak di gerbang: tarikan positif anoda (15–30 kV) memicu kecepatan ekstrem, lalu lubang di tengah anoda membuat ~90% elektron langsung menerobos lurus!`
+      },
+      {
+        question: `Mengapa benda kerja pada Electron Beam Machining (EBM) wajib di-grounding (dibumikan), yang dianalogikan dosen dengan ban pesawat terbang komersial?`,
+        options: [
+          `Agar benda kerja tidak meleleh oleh panas konduksi dari fixture`,
+          `Agar elektron berbalik arah kembali menuju katoda tungsten`,
+          `Untuk membuang akumulasi muatan listrik statis dari tumbukan berkas elektron secara aman ke Bumi`,
+          `Untuk memperbesar diameter lubang yang dihasilkan berkas elektron`
+        ],
+        correct: 2,
+        feedbackOk: `Mantap! Sama seperti ban pesawat yang dibuat konduktif sebagian agar muatan statis hasil gesekan mendarat terbuang ke tanah (supaya penumpang tidak tersengat), grounding EBM membuang penumpukan muatan elektron ke Bumi.`,
+        feedbackWrong: `Belum pas. Ingat analogi ban pesawat komersial yang konduktif sebagian: tujuannya membuang akumulasi muatan statis yang besar ke Bumi agar aman.`
+      },
+      {
+        question: `Apa dua konsekuensi fatal jika kebocoran udara terjadi di dalam ruang proses EBM?`,
+        options: [
+          `Tabung kaca pecah dan air pendingin menguap seketika`,
+          `Partikel udara menyerap energi elektron (energi melemah) serta menabrak elektron hingga terbelokkan (defleksi) dari target`,
+          `Katoda berubah menjadi anoda dan arah medan magnetik terbalik`,
+          `Laser berubah warna dan efisiensi turun hingga 1%`
+        ],
+        correct: 1,
+        feedbackOk: `Sempurna! Itulah dua alasan utama wajibnya ruang vakum pada EBM: mencegah hilangnya energi akibat tumbukan dengan partikel udara dan mencegah defleksi berkas keluar dari titik sasaran.`,
+        feedbackWrong: `Hati-hati membedakan EBM dan LBM. Pada EBM, udara menyebabkan elektron membombardir partikel udara sehingga (1) energi elektron berkurang dan (2) lintasan elektron terdefleksi.`
+      },
+      {
+        question: `Mengapa efisiensi optik Laser Beam Machining (LBM) hanya berkisar ≤ 1% dan tabungnya akan meleleh cepat tanpa pendingin air (water cooling)?`,
+        options: [
+          `Karena cermin 100% memantulkan sinar keluar lewat belakang tabung`,
+          `Karena foton dipancarkan ke segala arah secara acak dan hanya foton horizontal sempurna yang lolos cermin 98%, sementara sisanya memanaskan tabung`,
+          `Karena benda kerja memantulkan 99% energi laser kembali ke flash lamp`,
+          `Karena gas CO₂ membeku saat proses pemotongan berlangsung`
+        ],
+        correct: 1,
+        feedbackOk: `Tepat! Ketika atom turun dari keadaan metastabil ke ground level, foton terpancar ke segala arah. Hanya foton yang bergerak sejajar horizontal yang lolos keluar sebagai laser, sedangkan ~99% energi lain berubah menjadi panas di dinding tabung.`,
+        feedbackWrong: `Ingat paradoks LBM: atom melepaskan foton ke semua arah secara acak. Hanya foton berarah horizontal sempurna yang keluar melewati cermin semi-transparan 98%, sehingga ~99% energi tersisa menjadi panas tabung yang wajib didinginkan air.`
+      },
+      {
+        question: `Berdasarkan prinsip “cahaya dingin hingga terhalang” pada LBM, kapan panas ekstrem benar-benar timbul?`,
+        options: [
+          `Sepanjang berkas laser melintasi udara terbuka dari cermin ke lensa`,
+          `Hanya ketika foton laser terhalang dan diserap oleh permukaan benda kerja pada titik fokus`,
+          `Hanya saat tabung laser diisi cairan pendingin khusus`,
+          `Setiap kali ruangan produksi berada di dalam ruang vakum`
+        ],
+        correct: 1,
+        feedbackOk: `Benar sekali! Laser secara teknis adalah cahaya—ia tidak menghasilkan panas saat melintas bebas di udara terbuka, dan baru memanaskan hingga melelehkan/menguapkan material ketika terhalang oleh benda kerja.`,
+        feedbackWrong: `Coba ingat pernyataan dosen: “Laser is technically a light; it will not produce heat unless and until it is obstructed.” Panas ekstrem baru muncul saat cahaya terhalang benda kerja.`
+      }
+    ];
+
+    /* Global State */
+    let appState = {
+      activeModule: 1,
+      doneModules: [],
+      ebmStage: 1,
+      ebmVacuum: true,
+      ebmGrounded: true,
+      lbmStage: 1,
+      lbmMedia: `ruby`,
+      lbmCooling: true,
+      lbmObstructed: true,
+      quizIndex: 0,
+      quizAnswers: [null, null, null, null, null, null],
+      scenarios: {}
+    };
+
+    /* Persistence helpers */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore in standalone mode */
+      }
+    }
+
+    /* Navigation & Progress */
+    function jumpToSection(sectionId, moduleNum) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      setActiveNavStep(moduleNum);
+    }
+
+    function setActiveNavStep(moduleNum) {
+      appState.activeModule = moduleNum;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`nav-step-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === moduleNum);
+        }
+      }
+      const ind = document.getElementById(`active-chapter-indicator`);
+      if (ind) {
+        ind.textContent = `MODUL AKTIF: 0${moduleNum}`;
+      }
+    }
+
+    function toggleModuleDone(moduleNum) {
+      const idx = appState.doneModules.indexOf(moduleNum);
+      if (idx === -1) {
+        appState.doneModules.push(moduleNum);
+      } else {
+        appState.doneModules.splice(idx, 1);
+      }
+      renderProgressUI();
+      saveState();
+    }
+
+    function markModuleAutoDone(moduleNum) {
+      if (appState.doneModules.indexOf(moduleNum) === -1) {
+        appState.doneModules.push(moduleNum);
+        renderProgressUI();
+        saveState();
+      }
+    }
+
+    function renderProgressUI() {
+      const count = appState.doneModules.length;
+      const badge = document.getElementById(`lecture-progress-badge`);
+      if (badge) {
+        badge.textContent = `PROGRES KULIAH: ${count} / 5 MODUL`;
+      }
+      for (let i = 1; i <= 5; i++) {
+        const isDone = appState.doneModules.indexOf(i) !== -1;
+        const navBtn = document.getElementById(`nav-step-${i}`);
+        const doneEl = document.getElementById(`done-${i}`);
+        const markBtn = document.getElementById(`btn-mark-${i}`);
+        if (navBtn) navBtn.classList.toggle(`is-done`, isDone);
+        if (doneEl) doneEl.textContent = isDone ? `SELESAI` : ``;
+        if (markBtn) {
+          markBtn.classList.toggle(`btn-mint-active`, isDone);
+          const span = markBtn.querySelector(`span`);
+          if (span) span.textContent = isDone ? `Sudah Dipahami` : `Tandai Paham`;
+        }
+      }
+    }
+
+    /* EBM Lab Controls */
+    function setEbmStage(stageNum) {
+      appState.ebmStage = stageNum;
+      for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById(`ebm-tab-${i}`);
+        if (tab) tab.classList.toggle(`is-active`, i === stageNum);
+      }
+      const data = EBM_STAGES.find(function (s) { return s.id === stageNum; }) || EBM_STAGES[0];
+      const box = document.getElementById(`ebm-stage-content`);
+      if (box) {
+        box.innerHTML = `
+          <span class="badge">${data.badge}</span>
+          <h3 class="subhead" style="margin-top:var(--space-sm);">${data.title}</h3>
+          <p class="prose" style="font-size:0.96875rem;">${data.explanation}</p>
+          <div class="professor-note" style="margin-top:var(--space-md);">
+            <div class="professor-note-title"><span>Analogi Dosen</span></div>
+            <p>${data.analogy}</p>
+          </div>
+        `;
+      }
+      const ring = document.getElementById(`ebm-focus-ring`);
+      if (ring) {
+        ring.setAttribute(`x`, String(data.ring.x));
+        ring.setAttribute(`y`, String(data.ring.y));
+        ring.setAttribute(`width`, String(data.ring.w));
+        ring.setAttribute(`height`, String(data.ring.h));
+      }
+      saveState();
+    }
+
+    function toggleEbmVacuum() {
+      appState.ebmVacuum = !appState.ebmVacuum;
+      renderEbmFaultStates();
+      saveState();
+    }
+
+    function toggleEbmGround() {
+      appState.ebmGrounded = !appState.ebmGrounded;
+      renderEbmFaultStates();
+      saveState();
+    }
+
+    function renderEbmFaultStates() {
+      const airGroup = document.getElementById(`ebm-air-particles`);
+      const beamNom = document.getElementById(`ebm-beam-nominal`);
+      const beamScat = document.getElementById(`ebm-beam-scattered`);
+      const gndOk = document.getElementById(`ebm-ground-ok`);
+      const gndOff = document.getElementById(`ebm-ground-off`);
+      const vacBtn = document.getElementById(`btn-ebm-vacuum`);
+      const gndBtn = document.getElementById(`btn-ebm-ground`);
+      const telEnergy = document.getElementById(`ebm-tel-energy`);
+      const telGround = document.getElementById(`ebm-tel-ground`);
+      const badge = document.getElementById(`ebm-status-badge`);
+
+      if (airGroup) airGroup.style.display = appState.ebmVacuum ? `none` : `inline`;
+      if (beamNom) beamNom.style.display = appState.ebmVacuum ? `inline` : `none`;
+      if (beamScat) beamScat.style.display = appState.ebmVacuum ? `none` : `inline`;
+
+      if (gndOk) gndOk.style.display = appState.ebmGrounded ? `inline` : `none`;
+      if (gndOff) gndOff.style.display = appState.ebmGrounded ? `none` : `inline`;
+
+      if (vacBtn) {
+        vacBtn.className = appState.ebmVacuum ? `btn btn-mint-active` : `btn btn-danger-active`;
+        const sp = vacBtn.querySelector(`span`);
+        if (sp) sp.textContent = appState.ebmVacuum ? `Ruang Vakum: Aktif` : `Ruang Vakum: Udara Masuk!`;
+      }
+      if (gndBtn) {
+        gndBtn.className = appState.ebmGrounded ? `btn btn-mint-active` : `btn btn-danger-active`;
+        const sp = gndBtn.querySelector(`span`);
+        if (sp) sp.textContent = appState.ebmGrounded ? `Grounding: Terhubung` : `Grounding: Terputus!`;
+      }
+
+      if (telEnergy) {
+        telEnergy.textContent = appState.ebmVacuum ? `~90% Lolos · Fokus Tajam` : `Energi Turun · Terdefleksi Udara`;
+        telEnergy.className = appState.ebmVacuum ? `telemetry-val is-ok` : `telemetry-val is-warn`;
+      }
+      if (telGround) {
+        telGround.textContent = appState.ebmGrounded ? `0 V · Terserap Aman ke Bumi` : `Akumulasi Muatan Statis Berbahaya!`;
+        telGround.className = appState.ebmGrounded ? `telemetry-val is-ok` : `telemetry-val is-warn`;
+      }
+      if (badge) {
+        if (appState.ebmVacuum && appState.ebmGrounded) {
+          badge.className = `badge badge-mint`;
+          badge.textContent = `VAKUM OPTIMAL · GROUNDING AMAN`;
+        } else {
+          badge.className = `badge badge-coral`;
+          badge.textContent = `PERINGATAN LAB: KONDISI KRITIS TERGANGGU`;
+        }
+      }
+    }
+
+    /* LBM Lab Controls */
+    function selectLaserMedia(key) {
+      appState.lbmMedia = key;
+      const keys = [`ruby`, `ndyag`, `co2`, `liquid`];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`media-${keys[i]}`);
+        if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+      }
+      const info = LASER_MEDIA[key] || LASER_MEDIA.ruby;
+      const badge = document.getElementById(`lbm-media-badge`);
+      const desc = document.getElementById(`lbm-media-desc`);
+      if (badge) badge.textContent = info.badge;
+      if (desc) desc.textContent = info.desc;
+      saveState();
+    }
+
+    function setLbmStage(stageNum) {
+      appState.lbmStage = stageNum;
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById(`lbm-tab-${i}`);
+        if (tab) tab.classList.toggle(`is-active`, i === stageNum);
+      }
+      const data = LBM_STAGES.find(function (s) { return s.id === stageNum; }) || LBM_STAGES[0];
+      const box = document.getElementById(`lbm-stage-content`);
+      if (box) {
+        box.innerHTML = `
+          <span class="badge">${data.badge}</span>
+          <h3 class="subhead" style="margin-top:var(--space-sm);">${data.title}</h3>
+          <p class="prose" style="font-size:0.96875rem;">${data.explanation}</p>
+          <div class="professor-note" style="margin-top:var(--space-md);">
+            <div class="professor-note-title"><span>Analogi &amp; Intuisi Dosen</span></div>
+            <p>${data.analogy}</p>
+          </div>
+        `;
+      }
+      const ring = document.getElementById(`lbm-focus-ring`);
+      if (ring) {
+        ring.setAttribute(`x`, String(data.ring.x));
+        ring.setAttribute(`y`, String(data.ring.y));
+        ring.setAttribute(`width`, String(data.ring.w));
+        ring.setAttribute(`height`, String(data.ring.h));
+      }
+      saveState();
+    }
+
+    function toggleLbmCooling() {
+      appState.lbmCooling = !appState.lbmCooling;
+      renderLbmLabStates();
+      saveState();
+    }
+
+    function toggleLbmTarget() {
+      appState.lbmObstructed = !appState.lbmObstructed;
+      renderLbmLabStates();
+      saveState();
+    }
+
+    function renderLbmLabStates() {
+      const jacket = document.getElementById(`lbm-cooling-jacket`);
+      const coolLbl = document.getElementById(`lbm-cooling-label`);
+      const wpGroup = document.getElementById(`lbm-workpiece-group`);
+      const openGroup = document.getElementById(`lbm-open-air-group`);
+      const coolBtn = document.getElementById(`btn-lbm-cooling`);
+      const tgtBtn = document.getElementById(`btn-lbm-target`);
+      const telTemp = document.getElementById(`lbm-tel-temp`);
+      const telHeat = document.getElementById(`lbm-tel-heat`);
+      const badge = document.getElementById(`lbm-status-badge`);
+
+      if (jacket) {
+        jacket.setAttribute(`class`, appState.lbmCooling ? `svg-panel` : `svg-panel svg-coral-stroke`);
+      }
+      if (coolLbl) {
+        coolLbl.textContent = appState.lbmCooling ? `WATER COOLING JACKET (PENDINGIN AIR)` : `BAHAYA: TANPA WATER COOLING — TABUNG MELELEH!`;
+        coolLbl.setAttribute(`class`, appState.lbmCooling ? `svg-text-sky` : `svg-text-coral`);
+      }
+      if (wpGroup) wpGroup.style.display = appState.lbmObstructed ? `inline` : `none`;
+      if (openGroup) openGroup.style.display = appState.lbmObstructed ? `none` : `inline`;
+
+      if (coolBtn) {
+        coolBtn.className = appState.lbmCooling ? `btn btn-mint-active` : `btn btn-danger-active`;
+        const sp = coolBtn.querySelector(`span`);
+        if (sp) sp.textContent = appState.lbmCooling ? `Water Cooling: Aktif` : `Water Cooling: Mati!`;
+      }
+      if (tgtBtn) {
+        tgtBtn.className = appState.lbmObstructed ? `btn btn-active` : `btn btn-mint-active`;
+        const sp = tgtBtn.querySelector(`span`);
+        if (sp) sp.textContent = appState.lbmObstructed ? `Target: Benda Kerja Terhalang` : `Target: Udara Terbuka (Bebas)`;
+      }
+
+      if (telTemp) {
+        telTemp.textContent = appState.lbmCooling ? `38 °C · Pendingin Air Stabil` : `> 950 °C · Risiko Tabung Meleleh!`;
+        telTemp.className = appState.lbmCooling ? `telemetry-val is-ok` : `telemetry-val is-warn`;
+      }
+      if (telHeat) {
+        telHeat.textContent = appState.lbmObstructed ? `Terhalang: Zona Cair & Penguapan` : `Terbuka: 0 Panas (Hanya Cahaya)`;
+        telHeat.className = appState.lbmObstructed ? `telemetry-val is-ok` : `telemetry-val`;
+      }
+      if (badge) {
+        if (!appState.lbmCooling) {
+          badge.className = `badge badge-coral`;
+          badge.textContent = `PERINGATAN: TABUNG TERANCAM MELELEH`;
+        } else if (appState.lbmObstructed) {
+          badge.className = `badge badge-mint`;
+          badge.textContent = `WATER COOLING AKTIF · TARGET TERHALANG`;
+        } else {
+          badge.className = `badge`;
+          badge.textContent = `WATER COOLING AKTIF · CAHAYA DINGIN DI UDARA`;
+        }
+      }
+    }
+
+    /* Comparison Filter & Scenarios */
+    function filterComparison(category) {
+      const ids = [`all`, `env`, `mech`, `app`];
+      for (let i = 0; i < ids.length; i++) {
+        const b = document.getElementById(`cmp-filter-${ids[i]}`);
+        if (b) b.classList.toggle(`is-active`, ids[i] === category);
+      }
+      const rows = document.querySelectorAll(`.compare-table tbody tr`);
+      rows.forEach(function (row) {
+        const cat = row.getAttribute(`data-cat`);
+        if (category === `all`) {
+          row.classList.remove(`is-highlighted`);
+          row.style.opacity = `1`;
+        } else if (cat === category) {
+          row.classList.add(`is-highlighted`);
+          row.style.opacity = `1`;
+        } else {
+          row.classList.remove(`is-highlighted`);
+          row.style.opacity = `0.45`;
+        }
+      });
+    }
+
+    function answerScenario(caseKey, choice, btn) {
+      appState.scenarios[caseKey] = choice;
+      renderScenarioFeedback(caseKey, choice);
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`button`);
+        siblings.forEach(function (sb) { sb.classList.remove(`btn-active`); });
+        btn.classList.add(`btn-active`);
+      }
+      saveState();
+    }
+
+    function renderScenarioFeedback(caseKey, choice) {
+      const fb = document.getElementById(`scen-fb-${caseKey}`);
+      if (!fb) return;
+      if (caseKey === `A`) {
+        if (choice === `EBM`) {
+          fb.style.color = `var(--positive)`;
+          fb.textContent = `Tepat! Orbit sudah vakum alami, dan Rusia membuktikan unit EBM 5 kg efektif di stasiun MIR.`;
+        } else {
+          fb.style.color = `var(--data-4)`;
+          fb.textContent = `Untuk misi MIR dalam materi kuliah, insinyur memilih EBM portabel 5 kg karena ruang angkasa sudah vakum alami.`;
+        }
+      } else if (caseKey === `B`) {
+        if (choice === `LBM`) {
+          fb.style.color = `var(--positive)`;
+          fb.textContent = `Benar! LBM bekerja di udara terbuka tanpa ruang vakum dan unggul untuk profile machining kontur mikro tanpa geram.`;
+        } else {
+          fb.style.color = `var(--data-4)`;
+          fb.textContent = `EBM mewajibkan ruang vakum sehingga kurang praktis untuk pelat panjang di udara terbuka; pilih LBM!`;
+        }
+      } else if (caseKey === `C`) {
+        if (choice === `NEITHER`) {
+          fb.style.color = `var(--positive)`;
+          fb.textContent = `Cerdas! Dosen menekankan EBM dan LBM tidak dipakai untuk lubang besar karena laju materialnya kecil—biaya & waktu membengkak.`;
+        } else {
+          fb.style.color = `var(--data-4)`;
+          fb.textContent = `Hati-hati! Untuk lubang diameter besar dan produksi massal baja tebal, EBM terlalu lambat dan mahal. Gunakan pemesinan konvensional.`;
+        }
+      }
+    }
+
+    /* Quiz System */
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_DATA[qIdx];
+      const counter = document.getElementById(`quiz-q-counter`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsBox = document.getElementById(`quiz-options-box`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const prevBtn = document.getElementById(`btn-quiz-prev`);
+      const nextBtn = document.getElementById(`btn-quiz-next`);
+
+      if (counter) counter.textContent = `PERTANYAAN ${qIdx + 1} DARI ${QUIZ_DATA.length}`;
+      if (qText) qText.textContent = q.question;
+
+      const chosen = appState.quizAnswers[qIdx];
+      const letters = [`A`, `B`, `C`, `D`];
+      if (optsBox) {
+        let html = ``;
+        for (let i = 0; i < q.options.length; i++) {
+          let cls = `quiz-opt`;
+          if (chosen !== null) {
+            if (i === q.correct) cls += ` is-correct`;
+            else if (i === chosen) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" onclick="selectQuizOption(${i})" ${chosen !== null ? `disabled` : ``}>
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${q.options[i]}</span>
+            </button>
+          `;
+        }
+        optsBox.innerHTML = html;
+      }
+
+      if (fbBox) {
+        if (chosen === null) {
+          fbBox.style.display = `none`;
+        } else {
+          const isOk = chosen === q.correct;
+          fbBox.style.display = `block`;
+          fbBox.className = isOk ? `quiz-feedback is-correct` : `quiz-feedback is-wrong`;
+          fbBox.innerHTML = `
+            <strong style="display:block;margin-bottom:4px;">${isOk ? `Jawaban Tepat!` : `Belum Tepat — Koreksi Dosen:`}</strong>
+            <span>${isOk ? q.feedbackOk : q.feedbackWrong}</span>
+          `;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        const sp = nextBtn.querySelector(`span`);
+        if (sp) sp.textContent = qIdx === QUIZ_DATA.length - 1 ? `Selesai` : `Berikutnya`;
+        nextBtn.disabled = qIdx === QUIZ_DATA.length - 1;
+      }
+
+      renderQuizSidebar();
+    }
+
+    function selectQuizOption(optIdx) {
+      const qIdx = appState.quizIndex;
+      if (appState.quizAnswers[qIdx] !== null) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      const allAnswered = appState.quizAnswers.every(function (a) { return a !== null; });
+      if (allAnswered) {
+        markModuleAutoDone(5);
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_DATA.length - 1) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function jumpQuizQuestion(idx) {
+      appState.quizIndex = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuizSidebar() {
+      let score = 0;
+      let answered = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (appState.quizAnswers[i] !== null) {
+          answered += 1;
+          if (appState.quizAnswers[i] === QUIZ_DATA[i].correct) {
+            score += 1;
+          }
+        }
+      }
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      if (scoreBadge) scoreBadge.textContent = `SKOR: ${score} / ${QUIZ_DATA.length}`;
+
+      const navGrid = document.getElementById(`quiz-nav-grid`);
+      if (navGrid) {
+        let html = ``;
+        for (let i = 0; i < QUIZ_DATA.length; i++) {
+          const ans = appState.quizAnswers[i];
+          let cls = `btn`;
+          if (i === appState.quizIndex) cls += ` btn-active`;
+          else if (ans !== null && ans === QUIZ_DATA[i].correct) cls += ` btn-mint-active`;
+          else if (ans !== null) cls += ` btn-danger-active`;
+          html += `<button type="button" class="${cls}" onclick="jumpQuizQuestion(${i})">No. ${i + 1}</button>`;
+        }
+        navGrid.innerHTML = html;
+      }
+
+      const sumText = document.getElementById(`quiz-summary-text`);
+      if (sumText) {
+        if (answered === 0) {
+          sumText.textContent = `Jawab keenam pertanyaan konseptual untuk mendapatkan evaluasi akhir dari dosen.`;
+        } else if (answered < QUIZ_DATA.length) {
+          sumText.textContent = `Progres: ${answered} dari ${QUIZ_DATA.length} soal terjawab (${score} benar). Lanjutkan hingga tuntas!`;
+        } else if (score >= 5) {
+          sumText.textContent = `Luar biasa! Skor Anda ${score}/${QUIZ_DATA.length}. Anda sudah menguasai fisika, analogi, dan aplikasi EBM serta LBM dengan sangat matang.`;
+        } else {
+          sumText.textContent = `Skor akhir Anda ${score}/${QUIZ_DATA.length}. Coba tinjau kembali simulator EBM dan LBM di atas, lalu ulangi kuis untuk memperdalam pemahaman.`;
+        }
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Klik Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Ulangi Kuis`;
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = [null, null, null, null, null, null];
+      renderQuiz();
+      saveState();
+    }
+
+    /* Scroll observer for active chapter stepper */
+    function initScrollObserver() {
+      if (typeof IntersectionObserver === `undefined`) return;
+      const sections = document.querySelectorAll(`.lecture-section`);
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const mod = parseInt(entry.target.getAttribute(`data-module`), 10);
+            if (!isNaN(mod)) setActiveNavStep(mod);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    /* App Init */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        /* ignore if unavailable */
+      }
+
+      renderProgressUI();
+      setActiveNavStep(appState.activeModule || 1);
+      setEbmStage(appState.ebmStage || 1);
+      renderEbmFaultStates();
+      selectLaserMedia(appState.lbmMedia || `ruby`);
+      setLbmStage(appState.lbmStage || 1);
+      renderLbmLabStates();
+      renderQuiz();
+
+      if (appState.scenarios) {
+        Object.keys(appState.scenarios).forEach(function (k) {
+          renderScenarioFeedback(k, appState.scenarios[k]);
+        });
+      }
+
+      initScrollObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

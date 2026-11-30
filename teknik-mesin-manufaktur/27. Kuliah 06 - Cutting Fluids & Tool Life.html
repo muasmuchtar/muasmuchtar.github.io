@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Kuliah 06: Cutting Fluids &amp; Tool Life — Teknik Produksi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-strong: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted surfaces for status and analogies */
+      --gold-tint: #f5e6c4;
+      --pine-tint: #e3f1eb;
+      --red-tint: #fbeae8;
+      --slate-tint: #e4eef2;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Diagram material tones */
+      --metal-steel: #d5d9de;
+      --metal-steel-stroke: #56585c;
+      --tool-body: #32363d;
+      --tool-edge: #17181a;
+      --chip-fill: #c6ccd2;
+      --heat-peak: #b84a39;
+      --heat-warm: #d99000;
+      --mns-film: #f2b705;
+      --coolant-mist: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header & Section Bar (Briefing Treatment 1 & 2) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-header {
+      padding-top: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Lecturer Hook Intro */
+    .lecture-hook {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lecture-hook-quote {
+      margin: 0;
+      max-width: 62ch;
+    }
+    .lecture-hook-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .hook-stats {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+    }
+
+    /* Step-by-Step Lecture Journey Bar */
+    .journey-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .journey-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .journey-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .journey-progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .journey-btn {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .journey-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--border-strong);
+    }
+    .journey-btn.is-active {
+      background: var(--slate-tint);
+      border-color: var(--secondary);
+    }
+    .journey-btn.is-done {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+    }
+    .journey-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .journey-btn.is-done .journey-step-num {
+      color: var(--positive);
+    }
+    .journey-step-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Section Architecture */
+    .lecture-section {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+    .section-standfirst {
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Two-column editorial splits */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Briefing Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .figure-card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--gold-tint);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Numbered Index Items */
+    .index-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .index-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      display: inline-block;
+      width: fit-content;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .index-item h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .index-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Formula Band */
+    .formula-band {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+    }
+    .formula-expr {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .formula-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-analogy {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-analogy:hover {
+      background: var(--gold-tint);
+    }
+    .btn-complete {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-complete.is-completed {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Analogi Dosen Toggle Card */
+    .analogy-wrapper {
+      margin-top: var(--space-sm);
+    }
+    .analogy-drawer {
+      margin-top: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: none;
+    }
+    .analogy-drawer.is-open {
+      display: block;
+    }
+    .analogy-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .analogy-drawer p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Interactive Diagram Frame */
+    .diagram-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+    }
+    .diagram-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stage-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .step-tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-tab {
+      appearance: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Slider Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-value {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* Metric Bars for Mist vs Flood */
+    .meter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .mode-badge-large {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .mode-mist {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--data-2);
+    }
+    .mode-flood {
+      background: var(--slate-tint);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Comparison Table */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Material Selector Simulator */
+    .material-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .material-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mat-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mat-btn:hover {
+      background: var(--surface-container);
+    }
+    .mat-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mat-btn-name {
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+    .mat-btn-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+    .mat-output-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 320px;
+    }
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .status-safe {
+      background: var(--pine-tint);
+      color: var(--positive);
+    }
+    .status-warn {
+      background: var(--gold-tint);
+      color: var(--tertiary);
+    }
+    .status-danger {
+      background: var(--red-tint);
+      color: var(--error);
+    }
+    .mat-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .mat-spec-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .mat-spec-box.is-danger-box {
+      background: var(--red-tint);
+      border-left: 4px solid var(--error);
+    }
+    .mat-spec-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .mat-spec-box.is-danger-box .mat-spec-label {
+      color: var(--error);
+    }
+
+    /* Thermal Shock Box */
+    .thermal-card {
+      background: var(--surface-container);
+      border-top: 2px solid var(--error);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .thermal-result {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .thermal-result.is-crack {
+      border-left: 4px solid var(--error);
+      background: var(--red-tint);
+    }
+    .thermal-result.is-safe {
+      border-left: 4px solid var(--positive);
+      background: var(--pine-tint);
+    }
+
+    /* 4 Wear Mechanisms Grid */
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mech-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mech-card-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Tool Wear Interactive Inspector */
+    .wear-inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .microscope-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .vb-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .vb-readout.is-failed {
+      color: var(--error);
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-score-badge {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-item {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-item:last-of-type {
+      border-bottom: none;
+    }
+    .quiz-q {
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+    .quiz-opt {
+      appearance: none;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.65rem var(--space-md);
+      text-align: left;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--border-strong);
+    }
+    .quiz-opt.is-correct {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--red-tint);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      max-width: 65ch;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-good {
+      background: var(--pine-tint);
+      color: var(--on-surface);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--red-tint);
+      color: var(--on-surface);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .source-footer p {
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .lecture-hook,
+      .split-grid,
+      .material-sim-grid,
+      .wear-inspector-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .microscope-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & DOSSIER OPENING -->
+    <header class="hero-header" id="top">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kuliah 06 · Teknik Produksi</span>
+          <span class="dossier-meta">Cutting Fluids &amp; Tool Life</span>
+        </div>
+        <span class="dossier-meta">5 Bab Interaktif · Catatan Dosen</span>
+      </div>
+
+      <h1 class="hero-title">Rahasia Fluida Pemotong &amp; Anatomi Keausan Pahat</h1>
+      <p class="standfirst">
+        Mengapa tetesan oli mampu menurunkan daya mesin, kapan cairan justru memicu ledakan di bengkel, dan bagaimana pahat mengalami keausan hingga batas kritis 0.3 mm.
+      </p>
+
+      <div class="lecture-hook">
+        <div class="lecture-hook-quote">
+          <span class="lecture-hook-label">Pembuka Kuliah dari Dosen</span>
+          <p>
+            “Sebagian besar mahasiswa hanya menghafal bahwa <em>cutting fluid</em> berfungsi menurunkan daya mesin dan membuang panas—lalu selesai. Padahal, kalau kalian masuk ke ruang operasi pemesinan, ada reaksi kimia tersembunyi di antara aditif oli dan pengotor baja yang bekerja layaknya selapis mentega licin. Mari kita bedah fundamentalnya langkah demi langkah agar tidak sekadar hafal, tetapi paham sampai ke akar.”
+          </p>
+        </div>
+        <div class="hook-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Zona Suhu Puncak</span>
+            <span class="mini-stat-val">2–3 mm</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Batas Flank Wear (VB)</span>
+            <span class="mini-stat-val">0.30 mm</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Mekanisme Aus Utama</span>
+            <span class="mini-stat-val">4 Tipe</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP-BY-STEP LECTURE JOURNEY NAVIGATOR -->
+    <nav class="journey-panel" aria-label="Navigasi Langkah Kuliah">
+      <div class="journey-top">
+        <span class="journey-title">Alur Kuliah Langkah demi Langkah (Klik untuk Lompat ke Bab)</span>
+        <span class="journey-progress-text" id="journey-progress-text">0 / 5 Bab Diselesaikan</span>
+      </div>
+      <div class="journey-steps">
+        <button type="button" class="journey-btn is-active" id="nav-step-1" onclick="jumpToStep(1)">
+          <span class="journey-step-num"><span>BAB 01</span><span id="status-step-1">Aktif</span></span>
+          <span class="journey-step-name">Peran &amp; Kimia Aditif EP</span>
+        </button>
+        <button type="button" class="journey-btn" id="nav-step-2" onclick="jumpToStep(2)">
+          <span class="journey-step-num"><span>BAB 02</span><span id="status-step-2">Belum</span></span>
+          <span class="journey-step-name">Aplikasi Kabut vs Banjir</span>
+        </button>
+        <button type="button" class="journey-btn" id="nav-step-3" onclick="jumpToStep(3)">
+          <span class="journey-step-num"><span>BAB 03</span><span id="status-step-3">Belum</span></span>
+          <span class="journey-step-name">Simulator Material Kerja</span>
+        </button>
+        <button type="button" class="journey-btn" id="nav-step-4" onclick="jumpToStep(4)">
+          <span class="journey-step-num"><span>BAB 04</span><span id="status-step-4">Belum</span></span>
+          <span class="journey-step-name">Mekanisme &amp; Anatomi Aus</span>
+        </button>
+        <button type="button" class="journey-btn" id="nav-step-5" onclick="jumpToStep(5)">
+          <span class="journey-step-num"><span>BAB 05</span><span id="status-step-5">Belum</span></span>
+          <span class="journey-step-name">Ukur VB &amp; Kuis Akhir</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- BAB 01: PERAN & RAHASIA KIMIA CUTTING FLUIDS -->
+    <section class="lecture-section" id="sec-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 01</span>
+          <span class="dossier-meta">Fungsi Dasar &amp; Reaksi Kimia Aditif Extreme Pressure (EP)</span>
+        </div>
+        <button type="button" class="btn btn-complete" id="done-btn-1" onclick="toggleStepComplete(1)">
+          Tandai Bab 01 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title">Bagaimana Oli Pemotong Membentuk “Lapisan Mentega” MnS untuk Menurunkan Daya Mesin</h2>
+      <p class="section-standfirst">
+        Fluida pemotong tidak menurunkan daya secara ajaib; ia memutus gesekan antara geram (chip) dan permukaan pahat melalui reaksi kimia antara aditif EP dan Mangan (Mn).
+      </p>
+
+      <div class="index-list">
+        <article class="index-item">
+          <span class="index-num">FUNGSI 01</span>
+          <h3>Menurunkan Gaya Gesek</h3>
+          <p>Setelah pemotongan, geram meluncur di atas <em>rake face</em> sepanjang <em>contact length</em>. Fluida masuk ke celah ini untuk memangkas koefisien gesek.</p>
+        </article>
+        <article class="index-item">
+          <span class="index-num">FUNGSI 02</span>
+          <h3>Menurunkan Konsumsi Daya</h3>
+          <p>Total daya mesin adalah jumlah daya geser dan daya gesek. Begitu daya gesek turun karena pelumasan, total daya pemesinan otomatis menurun.</p>
+        </article>
+        <article class="index-item">
+          <span class="index-num">FUNGSI 03</span>
+          <h3>Membuang Panas Berlebih</h3>
+          <p>Panas memicu <em>Built-Up Edge</em> (BUE), mempercepat keausan pahat, dan merusak <em>surface finish</em> apabila geram panas mengenai bagian yang sudah jadi.</p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-col">
+          <p>
+            Mari kita bedah persamaan dasarnya terlebih dahulu. Selama proses pemotongan logam, energi yang dikeluarkan motor mesin tidak hanya dipakai untuk menggeser logam, tetapi juga habis melawan gesekan antara geram dan bidang <em>rake face</em> pahat:
+          </p>
+          <div class="formula-band">
+            <div class="formula-expr">Total Daya Pemesinan = Daya Geser (P<sub>shear</sub>) + Daya Gesek (P<sub>friction</sub>)</div>
+            <p class="formula-note">Jika fluida pemotong berhasil masuk ke panjang kontak (<em>contact length</em>), nilai P<sub>friction</sub> turun, sehingga total daya mesin ikut berkurang.</p>
+          </div>
+          <p>
+            Sekarang masuk ke rahasia ilmu materialnya. Mengapa benda kerja baja memiliki unsur <strong>Mangan (Mn)</strong>? Dalam pembuatan baja, pengotor <strong>Sulfur (S)</strong> sangat berbahaya karena menimbulkan kerapuhan panas (<em>hot shortness</em>). Untuk menetralkannya, pabrik baja sengaja menambahkan Mangan (Mn) agar mengikat sulfur pengotor tersebut. Akibatnya, di permukaan benda kerja selalu tersimpan kandungan Mn.
+          </p>
+          <p>
+            Ketika kita menyemprotkan <strong>Neat Oil</strong> yang mengandung <strong>Aditif Extreme Pressure (EP)</strong>—yaitu unsur <strong>Sulfur (S), Klorin (Cl), dan Fosfor (P)</strong>—ke zona pemesinan, aditif EP bereaksi dengan Mangan (Mn) pada permukaan benda kerja. Hasilnya adalah terbentuknya <strong>lapisan tipis Mangan Sulfida (MnS)</strong> dengan kekuatan geser sangat rendah (<em>thin film of lower shear strength</em>).
+          </p>
+
+          <div class="analogy-wrapper">
+            <button type="button" class="btn btn-analogy" onclick="toggleAnalogy('analogy-1', this)" aria-expanded="false">
+              Buka Analogi Dosen: Lapisan Pelicin / Mentega
+            </button>
+            <div class="analogy-drawer" id="analogy-1">
+              <span class="analogy-kicker">Analogi Dosen di Kelas</span>
+              <p>
+                “Bayangkan dua permukaan logam yang saling bergesekan keras di bawah tekanan tinggi—pasti berat dan boros tenaga, bukan? Nah, reaksi antara Sulfur dari aditif EP dan Mangan pada benda kerja itu menciptakan selapis tipis ‘mentega’ atau pelicin MnS tepat di bidang potong. Karena kekuatan gesernya sangat rendah, pahat tidak lagi bertarung langsung melawan baja keras, melainkan meluncur di atas lapisan lunak MnS. Energi pemesinan pun langsung turun!”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE DIAGRAM 1: CHEMICAL REACTION STEPPER -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Simulasi Reaksi Kimia Zona Kontak</h3>
+            <span class="figure-card-tag">Klik 3 Tahap</span>
+          </div>
+
+          <div class="step-tab-row" role="group" aria-label="Tahap Reaksi Kimia MnS">
+            <button type="button" class="step-tab is-active" id="chem-btn-1" onclick="setChemStep(1)">1. Kontak Kering</button>
+            <button type="button" class="step-tab" id="chem-btn-2" onclick="setChemStep(2)">2. Injeksi EP + Mn</button>
+            <button type="button" class="step-tab" id="chem-btn-3" onclick="setChemStep(3)">3. Lapisan MnS Terbentuk</button>
+          </div>
+
+          <div class="diagram-stage" style="min-height: 280px;">
+            <svg viewBox="0 0 520 270" role="img" aria-label="Diagram kontak pahat dan benda kerja selama reaksi aditif EP membentuk lapisan MnS">
+              <!-- Workpiece -->
+              <rect x="20" y="165" width="460" height="80" fill="var(--metal-steel)" stroke="var(--metal-steel-stroke)" stroke-width="1.5"/>
+              <text x="36" y="212" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">BENDA KERJA BAJA (Mengandung Unsur Mn)</text>
+
+              <!-- Mn Atoms in Workpiece -->
+              <g id="svg-mn-atoms">
+                <circle cx="170" cy="172" r="5" fill="var(--secondary)"/>
+                <circle cx="205" cy="172" r="5" fill="var(--secondary)"/>
+                <circle cx="240" cy="172" r="5" fill="var(--secondary)"/>
+                <text x="155" y="192" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)" font-weight="600">Mn</text>
+                <text x="195" y="192" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)" font-weight="600">Mn</text>
+                <text x="230" y="192" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)" font-weight="600">Mn</text>
+              </g>
+
+              <!-- Chip flowing over rake face -->
+              <path d="M 210 165 C 225 130, 260 95, 315 58 L 348 74 C 300 110, 272 138, 258 165 Z" fill="var(--chip-fill)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="322" y="50" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">GERAM (CHIP)</text>
+
+              <!-- Cutting Tool -->
+              <polygon points="212,165 365,55 470,55 470,152 212,165" fill="var(--tool-body)" stroke="var(--tool-edge)" stroke-width="2"/>
+              <text x="355" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="var(--on-primary)">PAHAT POTONG</text>
+              <text x="255" y="128" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary)" transform="rotate(-35 255 128)">RAKE FACE</text>
+
+              <!-- Step 1: High Friction Zone -->
+              <g id="chem-layer-1">
+                <line x1="215" y1="162" x2="295" y2="105" stroke="var(--data-4)" stroke-width="6" stroke-dasharray="6 4"/>
+                <rect x="45" y="34" width="180" height="44" rx="4" fill="var(--red-tint)" stroke="var(--error)" stroke-width="1.5"/>
+                <text x="55" y="53" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">GESEKAN KONTAK TINGGI</text>
+                <text x="55" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Daya gesek &amp; panas melonjak</text>
+              </g>
+
+              <!-- Step 2: EP Injection -->
+              <g id="chem-layer-2" style="display: none;">
+                <line x1="120" y1="62" x2="212" y2="152" stroke="var(--coolant-mist)" stroke-width="3" stroke-dasharray="5 4"/>
+                <circle cx="155" cy="98" r="7" fill="var(--data-2)"/>
+                <circle cx="176" cy="119" r="7" fill="var(--data-2)"/>
+                <circle cx="197" cy="140" r="7" fill="var(--data-2)"/>
+                <text x="150" y="102" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">S</text>
+                <text x="170" y="123" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">Cl</text>
+                <text x="193" y="144" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">P</text>
+                <rect x="30" y="25" width="215" height="46" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="40" y="44" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">INJEKSI NEAT OIL + EP</text>
+                <text x="40" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Aditif S, Cl, P bertumbukan dengan Mn</text>
+              </g>
+
+              <!-- Step 3: MnS Thin Film -->
+              <g id="chem-layer-3" style="display: none;">
+                <line x1="212" y1="164" x2="305" y2="97" stroke="var(--mns-film)" stroke-width="7"/>
+                <line x1="185" y1="165" x2="245" y2="165" stroke="var(--mns-film)" stroke-width="5"/>
+                <rect x="30" y="25" width="230" height="48" rx="4" fill="var(--gold-tint)" stroke="var(--data-2)" stroke-width="1.5"/>
+                <text x="40" y="44" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">LAPISAN TIPIS MnS TERBENTUK</text>
+                <text x="40" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Kekuatan geser rendah — daya mesin turun</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-caption" id="chem-caption">
+            <strong>Tahap 1 — Tanpa Pelumasan Kimia:</strong> Geram logam bergesekan langsung pada panjang kontak di <em>rake face</em> pahat. Koefisien gesek tinggi menyebabkan konsumsi daya P<sub>friction</sub> dan suhu zona potong meningkat tajam.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02: APLIKASI KABUT (MIST) VS BANJIR (FLOOD) -->
+    <section class="lecture-section" id="sec-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 02</span>
+          <span class="dossier-meta">Metode Aplikasi Fluida: Mist vs Flood</span>
+        </div>
+        <button type="button" class="btn btn-complete" id="done-btn-2" onclick="toggleStepComplete(2)">
+          Tandai Bab 02 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title">Kecepatan Potong Menentukan Segalanya: Kapan Pakai Kabut (Mist), Kapan Harus Banjir (Flood)?</h2>
+      <p class="section-standfirst">
+        Reaksi kimia membutuhkan waktu. Pada kecepatan potong rendah, kita mengejar pelumasan kimia MnS; pada kecepatan potong tinggi, kita berpacu mendinginkan panas dengan air.
+      </p>
+
+      <div class="split-grid">
+        <!-- INTERACTIVE SPEED SIMULATOR -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="figure-card-title">Simulator Kecepatan Potong</h3>
+            <span class="figure-card-tag">Geser Parameter</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="speed-slider">
+              <span>Kecepatan Potong (Cutting Speed)</span>
+              <span class="control-value" id="speed-val-display">35 m/min (Rendah)</span>
+            </label>
+            <input type="range" id="speed-slider" min="10" max="180" value="35" oninput="updateSpeedSim(this.value)">
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary" onclick="setSpeedPreset(25)">Preset Rendah (25)</button>
+              <button type="button" class="btn btn-secondary" onclick="setSpeedPreset(85)">Transisi (85)</button>
+              <button type="button" class="btn btn-secondary" onclick="setSpeedPreset(155)">Preset Tinggi (155)</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--space-md);">
+            <span class="mode-badge-large mode-mist" id="speed-mode-badge">Rekomendasi: Mist Application (Kabut Bertekanan)</span>
+          </div>
+
+          <div class="meter-grid">
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>Waktu Tersedia untuk Reaksi Kimia (EP + Mn)</span>
+                <span id="meter-chem-val">88%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="meter-chem-bar" style="width: 88%; background: var(--data-2);"></div>
+              </div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>Laju Pembangkitan Panas Pemesinan</span>
+                <span id="meter-heat-val">24%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="meter-heat-bar" style="width: 24%; background: var(--data-4);"></div>
+              </div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>Proporsi Kandungan Air (Menurunkan Viskositas)</span>
+                <span id="meter-water-val">10%</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="meter-water-bar" style="width: 10%; background: var(--data-1);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-caption" id="speed-sim-explanation" style="margin-top: var(--space-md);">
+            <strong>Analisis Dosen:</strong> Pada kecepatan potong rendah, geram bergerak pelan sehingga tersedia cukup waktu bagi aditif EP bereaksi dengan Mangan (Mn). Fluida disemprotkan bertekanan (<em>mist</em>) untuk memperbesar probabilitas reaksi kimia membentuk lapisan MnS.
+          </div>
+        </div>
+
+        <div class="prose-col">
+          <div class="data-table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Mist Application (Kabut)</th>
+                  <th>Flood Application (Banjir)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kecepatan Potong</strong></td>
+                  <td>Rendah (<em>Low cutting speed</em>)</td>
+                  <td>Tinggi (<em>High cutting speed</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Mekanisme Utama</strong></td>
+                  <td>Pelumasan kimia: aditif EP sempat bereaksi dengan Mn membentuk film MnS.</td>
+                  <td>Pendinginan cepat: waktu reaksi tidak cukup, sehingga fokus membuang panas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Komposisi Fluida</strong></td>
+                  <td><em>Neat oil</em> dengan aditif EP, diinjeksikan bertekanan sebagai kabut halus.</td>
+                  <td>Emulsi dengan kandungan air tinggi agar viskositas turun dan menyebar cepat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin-top: var(--space-md);">
+            Mengapa pada aplikasi <em>mist</em> fluida harus disemprotkan <strong>bertekanan</strong>? Tujuannya adalah memperbesar peluang tumbukan dan reaksi kimia antara molekul aditif EP dan atom Mn di permukaan logam.
+          </p>
+          <p>
+            Sebaliknya, saat kecepatan potong sangat tinggi, geram melesat terlalu cepat sehingga aditif EP tidak memiliki cukup waktu untuk bereaksi. Di saat yang sama, suhu melonjak drastis. Maka kita beralih ke <em>flood application</em> dengan menambahkan lebih banyak air—karena air menurunkan viskositas fluida dan memiliki kemampuan pembuangan panas jauh lebih baik. Semakin tinggi kecepatan potong, semakin besar kandungan air yang dibutuhkan.
+          </p>
+
+          <div class="analogy-wrapper">
+            <button type="button" class="btn btn-analogy" onclick="toggleAnalogy('analogy-2', this)" aria-expanded="false">
+              Buka Catatan Dosen: Apakah Oli Banjir Terbuang Sia-sia?
+            </button>
+            <div class="analogy-drawer" id="analogy-2">
+              <span class="analogy-kicker">Catatan Lapangan Dosen</span>
+              <p>
+                “Mahasiswa sering mengira aplikasi banjir (<em>flood</em>) itu boros karena mengguyur terus-menerus. Tidak! Fluida kerja disirkulasikan ulang (<em>recirculated</em>): setelah mendinginkan zona potong, cairan jatuh ke bak penampungan bawah, melewati proses penyaringan (<em>filtration</em>) untuk memisahkan serpihan geram, lalu dipompa kembali ke nosel. Dan selama suhu oli tidak melewati titik nyala (<em>flash point</em> &amp; <em>fire point</em>), olinya aman tidak terbakar.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03: PANDUAN PEMILIHAN FLUIDA BERDASARKAN MATERIAL -->
+    <section class="lecture-section" id="sec-3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 03</span>
+          <span class="dossier-meta">Simulator Pemilihan Fluida &amp; Peringatan Thermal Shock</span>
+        </div>
+        <button type="button" class="btn btn-complete" id="done-btn-3" onclick="toggleStepComplete(3)">
+          Tandai Bab 03 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title">Salah Pilih Fluida Bisa Memicu Kebakaran atau Merusak Permukaan: Panduan 5 Material Kerja</h2>
+      <p class="section-standfirst">
+        Pilih material benda kerja di bawah ini untuk melihat fluida yang wajib digunakan, larangan keras di bengkel, dan alasan metalurgi di baliknya.
+      </p>
+
+      <div class="material-sim-grid">
+        <div class="material-list" role="group" aria-label="Pilih Material Kerja">
+          <button type="button" class="mat-btn is-active" id="mat-btn-castiron" onclick="selectMaterial('castiron')">
+            <div>
+              <span class="mat-btn-name">Cast Iron (Besi Cor)</span>
+              <span class="mat-btn-sub">Mengandung serpihan grafit</span>
+            </div>
+            <span class="dossier-meta">01</span>
+          </button>
+          <button type="button" class="mat-btn" id="mat-btn-steel" onclick="selectMaterial('steel')">
+            <div>
+              <span class="mat-btn-name">Steel (Baja)</span>
+              <span class="mat-btn-sub">Mengandung pengotor Mn</span>
+            </div>
+            <span class="dossier-meta">02</span>
+          </button>
+          <button type="button" class="mat-btn" id="mat-btn-aluminium" onclick="selectMaterial('aluminium')">
+            <div>
+              <span class="mat-btn-name">Aluminium</span>
+              <span class="mat-btn-sub">Material lunak rawan BUE</span>
+            </div>
+            <span class="dossier-meta">03</span>
+          </button>
+          <button type="button" class="mat-btn" id="mat-btn-magnesium" onclick="selectMaterial('magnesium')">
+            <div>
+              <span class="mat-btn-name">Magnesium</span>
+              <span class="mat-btn-sub">Reaktif pada suhu potong</span>
+            </div>
+            <span class="dossier-meta">04</span>
+          </button>
+          <button type="button" class="mat-btn" id="mat-btn-brass" onclick="selectMaterial('brass')">
+            <div>
+              <span class="mat-btn-name">Brass &amp; Bronze</span>
+              <span class="mat-btn-sub">Kuningan &amp; Perunggu</span>
+            </div>
+            <span class="dossier-meta">05</span>
+          </button>
+        </div>
+
+        <div class="mat-output-card" id="mat-output-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 id="mat-title" style="font-family: var(--font-headline); font-size: 1.5rem; margin: 0;">Cast Iron (Besi Cor)</h3>
+            <span class="status-pill status-warn" id="mat-status-pill">Wajib Potong Kering (Dry)</span>
+          </div>
+
+          <div class="mat-spec-grid">
+            <div class="mat-spec-box">
+              <span class="mat-spec-label">Fluida Direkomendasikan</span>
+              <strong id="mat-rec">Dry Cutting (Tanpa Cutting Fluid)</strong>
+            </div>
+            <div class="mat-spec-box is-danger-box">
+              <span class="mat-spec-label">Larangan &amp; Risiko</span>
+              <strong id="mat-ban">Jangan beri cairan — serpihan grafit akan berubah menjadi lumpur kotor.</strong>
+            </div>
+          </div>
+
+          <p id="mat-reason" style="margin: 0 0 var(--space-md); max-width: 65ch;">
+            Saat besi cor dipotong, serpihan grafit (<em>graphite flakes</em>) di dalam strukturnya terlepas dan bertindak sebagai <strong>pelumas padat alami</strong>. Jika kita menyemprotkan cairan pemotong, bubuk grafit tersebut bercampur dengan cairan membentuk lumpur kotor (<em>paste/sludge</em>) yang menyumbat dan merusak kualitas pemesinan.
+          </p>
+
+          <div class="analogy-wrapper" id="mat-analogy-wrap">
+            <button type="button" class="btn btn-analogy" onclick="toggleAnalogy('analogy-mat', this)" aria-expanded="false">
+              Buka Analogi / Catatan Dosen untuk Material Ini
+            </button>
+            <div class="analogy-drawer" id="analogy-mat">
+              <span class="analogy-kicker">Catatan Dosen</span>
+              <p id="mat-analogy-text">
+                “Besi cor sudah membawa pelumasnya sendiri di dalam tubuhnya berupa serpihan grafit. Memberinya cairan justru menciptakan bubur hitam yang mengotori mesin dan benda kerja.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THERMAL SHOCK INTERACTIVE PANEL -->
+      <div class="thermal-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0;">Aturan Wajib Pahat Keramik &amp; Karbida: Cegah <em>Thermal Shock</em>!</h3>
+          <span class="status-pill status-danger">Aturan Kritis Bengkel</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md); max-width: 65ch;">
+          Untuk pahat berbahan <strong>Keramik (<em>Ceramic</em>)</strong> atau <strong>Karbida (<em>Carbide</em>)</strong>, urutan menyalakan fluida pemotong tidak boleh terbalik. Uji dua skenario di bawah ini:
+        </p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="ts-btn-wrong" onclick="setThermalScenario('wrong')">
+            Skenario A: Potong dulu baru nyalakan fluida
+          </button>
+          <button type="button" class="btn btn-primary" id="ts-btn-right" onclick="setThermalScenario('right')">
+            Skenario B: Nyalakan fluida SEBELUM pemotongan
+          </button>
+        </div>
+        <div class="thermal-result is-safe" id="thermal-result-box">
+          <strong>Prosedur Benar (Skenario B):</strong> Fluida pemotong dinyalakan <em>sebelum</em> mata pahat menyentuh benda kerja (atau seluruh proses dilakukan kering konsisten). Suhu pahat keramik/karbida terjaga stabil tanpa kejutan suhu mendadak, sehingga pahat terhindar dari retak termal.
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04: MEKANISME & ANATOMI KEAUSAN PAHAT (TOOL WEAR) -->
+    <section class="lecture-section" id="sec-4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 04</span>
+          <span class="dossier-meta">4 Mekanisme Utama &amp; Anatomi Flank vs Crater Wear</span>
+        </div>
+        <button type="button" class="btn btn-complete" id="done-btn-4" onclick="toggleStepComplete(4)">
+          Tandai Bab 04 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title">Empat Penyebab Pahat Rusak &amp; Mengapa Kawah Suhu Puncak Muncul 2–3 mm dari Ujung Potong</h2>
+      <p class="section-standfirst">
+        Meski terdapat lebih dari selusin mekanisme keausan (termasuk oksidasi), empat mekanisme utama menghasilkan dua luka fisik pada pahat: Flank Wear dan Crater Wear.
+      </p>
+
+      <div class="mech-grid">
+        <article class="mech-card">
+          <span class="mech-card-tag">01 · Abrasi (Abrasive Wear)</span>
+          <h3 style="font-family: var(--font-headline); margin: 0; font-size: 1.15rem;">Goresan Partikel Keras</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Partikel sangat keras menggores pahat. Contoh klasik dari bahan <em>casting</em>: turbulensi logam cair mengikis pasir cetakan hingga membentuk senyawa keras yang mengabrasi mata potong.
+          </p>
+        </article>
+        <article class="mech-card">
+          <span class="mech-card-tag">02 · Adhesi (Adhesive Wear)</span>
+          <h3 style="font-family: var(--font-headline); margin: 0; font-size: 1.15rem;">Las Mikro &amp; Pencabutan</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Pada skala mikroskopik, titik kontak pahat dan geram mengalami penyatuan akibat tekanan dan panas, lalu robek saat geram bergerak dan mencabut partikel pahat.
+          </p>
+        </article>
+        <article class="mech-card">
+          <span class="mech-card-tag">03 · Difusi (Diffusion Wear)</span>
+          <h3 style="font-family: var(--font-headline); margin: 0; font-size: 1.15rem;">Perpindahan Atom Suhu Tinggi</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Sangat bergantung pada suhu. Pada zona isoterm puncak berjarak <strong>2–3 mm dari mata potong</strong> di <em>rake face</em>, atom material pahat berdifusi masuk ke dalam geram panas.
+          </p>
+        </article>
+        <article class="mech-card">
+          <span class="mech-card-tag">04 · Fatigue (Fatigue Wear)</span>
+          <h3 style="font-family: var(--font-headline); margin: 0; font-size: 1.15rem;">Beban Kejut Kantong Keras</h3>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            Ketika pahat menabrak kantong/inklusi keras secara berulang, gaya pemotongan melonjak lalu turun tiba-tiba. Kelelahan siklik ini sangat dominan pada pahat <strong>Keramik &amp; Karbida</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE TOOL WEAR DIAGRAM & SIMULATOR -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <h3 class="figure-card-title">Diagram Interaktif Anatomi Keausan: Flank Wear vs Crater Wear</h3>
+          <span class="figure-card-tag">Visualisasi Potong &amp; Isoterm</span>
+        </div>
+
+        <div class="wear-inspector-grid">
+          <div>
+            <div class="step-tab-row" role="group" aria-label="Pilih Fokus Anatomi Keausan">
+              <button type="button" class="step-tab is-active" id="wear-mode-both" onclick="setWearFocus('both')">Tampilkan Keduanya</button>
+              <button type="button" class="step-tab" id="wear-mode-flank" onclick="setWearFocus('flank')">Fokus Flank Wear</button>
+              <button type="button" class="step-tab" id="wear-mode-crater" onclick="setWearFocus('crater')">Fokus Crater Wear</button>
+            </div>
+
+            <div class="diagram-stage" style="min-height: 310px;">
+              <svg viewBox="0 0 540 300" role="img" aria-label="Diagram anatomi Flank Wear pada relief face dan Crater Wear 2 hingga 3 mm dari mata potong pada rake face">
+                <!-- Workpiece -->
+                <rect x="20" y="195" width="490" height="80" fill="var(--metal-steel)" stroke="var(--metal-steel-stroke)" stroke-width="1.5"/>
+                <text x="34" y="242" font-family="Geist Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">BENDA KERJA (WORKPIECE)</text>
+
+                <!-- Chip -->
+                <path d="M 190 195 C 205 152, 240 105, 300 58 L 336 74 C 282 115, 254 156, 242 195 Z" fill="var(--chip-fill)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <text x="290" y="45" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">GERAM MELUNCUR</text>
+
+                <!-- Cutting Tool Body -->
+                <polygon points="190,195 360,55 495,55 495,180 190,195" fill="var(--tool-body)" stroke="var(--tool-edge)" stroke-width="2"/>
+                <text x="365" y="128" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="var(--on-primary)">PAHAT POTONG</text>
+
+                <!-- Isotherm Peak Temp Marker (2-3 mm from cutting edge) -->
+                <g id="svg-isotherm-zone">
+                  <ellipse cx="255" cy="142" rx="34" ry="13" transform="rotate(-39 255 142)" fill="var(--heat-peak)" fill-opacity="0.32" stroke="var(--heat-peak)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="190" y1="195" x2="255" y2="142" stroke="var(--mns-film)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <line x1="255" y1="142" x2="150" y2="90" stroke="var(--heat-peak)" stroke-width="1.5"/>
+                  <rect x="28" y="64" width="150" height="44" rx="4" fill="var(--red-tint)" stroke="var(--error)" stroke-width="1"/>
+                  <text x="38" y="82" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--error)">ISOTERM SUHU PUNCAK</text>
+                  <text x="38" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">2–3 mm dari mata potong</text>
+                </g>
+
+                <!-- Dynamic Crater Wear Cup on Rake Face -->
+                <path id="svg-crater-cup" d="M 226 165 Q 256 146 286 116 Q 252 136 226 165 Z" fill="var(--mns-film)" stroke="var(--error)" stroke-width="2"/>
+
+                <!-- Dynamic Flank Wear Land on Relief Face -->
+                <rect id="svg-flank-land" x="190" y="191" width="38" height="7" fill="var(--data-2)" stroke="var(--error)" stroke-width="1.5"/>
+
+                <!-- Flank Wear Dimension Callout -->
+                <g id="svg-flank-callout">
+                  <line x1="190" y1="208" x2="190" y2="225" stroke="var(--on-surface)" stroke-width="1.5"/>
+                  <line id="svg-flank-end-tick" x1="228" y1="208" x2="228" y2="225" stroke="var(--on-surface)" stroke-width="1.5"/>
+                  <line id="svg-flank-dim-line" x1="190" y1="218" x2="228" y2="218" stroke="var(--error)" stroke-width="2"/>
+                  <rect x="278" y="204" width="195" height="44" rx="4" fill="var(--gold-tint)" stroke="var(--data-2)" stroke-width="1"/>
+                  <text x="288" y="222" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--tertiary)">FLANK WEAR (VB) DI RELIEF FACE</text>
+                  <text x="288" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Akibat gesekan abrasi benda kerja</text>
+                </g>
+
+                <!-- Crater Wear Callout -->
+                <g id="svg-crater-callout">
+                  <line x1="264" y1="134" x2="365" y2="170" stroke="var(--secondary)" stroke-width="1.5"/>
+                  <rect x="335" y="158" width="185" height="42" rx="4" fill="var(--slate-tint)" stroke="var(--secondary)" stroke-width="1"/>
+                  <text x="344" y="175" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">CRATER WEAR (RAKE FACE)</text>
+                  <text x="344" y="191" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Kawah cekung akibat difusi</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: WEAR PROGRESSION & TOOLMAKER'S MICROSCOPE -->
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="wear-time-slider">
+                <span>Simulasi Waktu Pemesinan</span>
+                <span class="control-value" id="wear-time-val">24 menit</span>
+              </label>
+              <input type="range" id="wear-time-slider" min="0" max="45" value="24" oninput="updateWearProgression(this.value)">
+            </div>
+
+            <div class="microscope-box">
+              <svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+                <line x1="50" y1="6" x2="50" y2="94" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="6" y1="50" x2="94" y2="50" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="18" y1="62" x2="82" y2="62" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect id="micro-vb-bar" x="28" y="34" width="44" height="22" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <text x="50" y="84" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--on-surface-variant)">VB LIMIT</text>
+              </svg>
+              <div>
+                <span class="mat-spec-label" style="margin-bottom: 2px;">Pembacaan Toolmaker's Microscope</span>
+                <div class="vb-readout" id="vb-readout-val">0.22 mm</div>
+                <div style="margin-top: var(--space-xs);">
+                  <span class="status-pill status-safe" id="vb-status-pill">Pahat Masih Layak Pakai</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-caption" id="wear-focus-caption" style="margin-top: var(--space-md);">
+              <strong>Flank Wear vs Crater Wear:</strong> Keausan tepi (<em>flank wear</em>, VB) terjadi di <em>relief face</em> akibat abrasi langsung terhadap benda kerja. Sementara itu, keausan kawah (<em>crater wear</em>) membentuk cekungan di <em>rake face</em> tepat pada zona suhu puncak 2–3 mm dari ujung mata potong karena mekanisme difusi atom.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 05: PENGUKURAN, KRITERIA KEGAGALAN & MINI KUIS -->
+    <section class="lecture-section" id="sec-5">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 05</span>
+          <span class="dossier-meta">Kriteria Umur Pahat &amp; Checkpoint Pemahaman Mahasiswa</span>
+        </div>
+        <button type="button" class="btn btn-complete" id="done-btn-5" onclick="toggleStepComplete(5)">
+          Tandai Bab 05 Selesai
+        </button>
+      </div>
+
+      <h2 class="section-title">Kapan Pahat Dinyatakan Gagal? Kriteria VB = 0.3 mm &amp; Pengukurannya</h2>
+      <p class="section-standfirst">
+        Kita tidak menunggu hingga pahat patah berantakan di mesin. Umur pahat (tool life) ditentukan melalui kriteria geometris terukur menggunakan instrumen optik presisi.
+      </p>
+
+      <div class="split-grid-equal">
+        <div class="figure-card">
+          <span class="index-num">KRITERIA KEGAGALAN</span>
+          <div style="font-family: var(--font-headline); font-weight: 700; font-size: 2.5rem; line-height: 1.1; margin: var(--space-sm) 0; color: var(--secondary); font-variant-numeric: tabular-nums;">
+            VB = 0.3 mm
+          </div>
+          <p style="margin: 0; color: var(--on-surface);">
+            Pahat dinyatakan mencapai batas umur pakai apabila <strong>Uniform Flank Wear (VB)</strong> mencapai <strong>0.3 mm</strong>, atau ketika cekungan <strong>Crater Wear</strong> telah melemahkan ujung mata potong secara kritis (serta nilai maksimum lokal VB<sub>max</sub> di sisi masuk/keluar melampaui ambang batas).
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">INSTRUMEN PENGUKURAN</span>
+          <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.85rem; line-height: 1.2; margin: var(--space-sm) 0; color: var(--on-surface);">
+            Toolmaker's Microscope
+          </div>
+          <p style="margin: 0; color: var(--on-surface);">
+            Berbeda dengan alat ukur kekasaran permukaan (<em>surface finish</em> / profilometer), lebar pita keausan <em>flank wear</em> (VB) diukur secara presisi di bawah lensa optik <strong>Toolmaker's Microscope</strong> hingga ketelitian sub-milimeter.
+          </p>
+        </div>
+      </div>
+
+      <!-- MINI KUIS / CHECKPOINT MAHASISWA -->
+      <div class="quiz-card" id="quiz-section">
+        <div class="quiz-header">
+          <div>
+            <span class="dossier-pill" style="margin-bottom: var(--space-xs);">Checkpoint Mahasiswa</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.4rem; margin: 0;">Mini Kuis: Uji Pemahaman Kuliah 06</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="quiz-score-badge" id="quiz-score-badge">Skor: 0 / 5</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p><strong>Sumber Materi Kuliah:</strong> Transkrip Video <em>“Production Technology 06 | Cutting Fluids &amp; Tool life | ME | GATE 2024 Series”</em> — kanal GATE Wallah - ME, CE, XE, CH, PI &amp; ES.</p>
+      <p>Seluruh konsep, angka batas kritis (VB = 0.3 mm, zona isoterm 2–3 mm), mekanisme kimia MnS, panduan material, dan instrumen pengukuran bersumber langsung dari paparan kuliah tersebut.</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. STATE & DATA DEFINITIONS (Backtick literals only)
+    // =========================================================
+    var appState = {
+      activeStep: 1,
+      completedSteps: [],
+      speed: 35,
+      selectedMaterial: `castiron`,
+      wearMinutes: 24,
+      wearFocus: `both`,
+      quizAnswers: {}
+    };
+
+    var materialCatalog = {
+      castiron: {
+        title: `Cast Iron (Besi Cor)`,
+        statusText: `Wajib Potong Kering (Dry)`,
+        statusClass: `status-warn`,
+        rec: `Dry Cutting (Tanpa Cutting Fluid)`,
+        ban: `Jangan beri cairan — serpihan grafit akan berubah menjadi lumpur kotor.`,
+        reason: `Saat besi cor dipotong, serpihan grafit (graphite flakes) di dalam strukturnya terlepas dan bertindak sebagai pelumas padat alami. Jika kita menyemprotkan cairan pemotong, bubuk grafit tersebut bercampur dengan cairan membentuk lumpur kotor (paste/sludge) yang menyumbat dan merusak kualitas pemesinan.`,
+        analogy: `“Besi cor sudah membawa pelumasnya sendiri di dalam tubuhnya berupa serpihan grafit. Memberinya cairan justru menciptakan bubur hitam yang mengotori mesin dan benda kerja.”`
+      },
+      steel: {
+        title: `Steel (Baja)`,
+        statusText: `Bergantung Kecepatan Potong`,
+        statusClass: `status-safe`,
+        rec: `Kecepatan Rendah: Neat Oil + EP | Kecepatan Tinggi: Water Emulsion`,
+        ban: `Jangan gunakan Neat Oil murni tanpa air saat kecepatan tinggi (panas tidak terbuang cepat).`,
+        reason: `Baja mengandung unsur Mangan (Mn) hasil pengikatan sulfur pengotor saat proses pembuatan baja. Pada kecepatan potong sangat rendah, Neat Oil beraditif EP bereaksi dengan Mn membentuk lapisan pelicin MnS. Pada kecepatan tinggi, gunakan emulsi air (flood) untuk pembuangan panas maksimal.`,
+        analogy: `“Untuk baja, ingat pasangan serasi EP + Mn di kecepatan rendah untuk membentuk lapisan mentega MnS, lalu ganti strategi ke banjir air saat kecepatan melonjak tinggi.”`
+      },
+      aluminium: {
+        title: `Aluminium`,
+        statusText: `Cegah Built-Up Edge (BUE)`,
+        statusClass: `status-safe`,
+        rec: `Light Mineral Oil atau Water Emulsion (juga Kerosene pada kondisi tertentu)`,
+        ban: `Hindari pemesinan kering bertekanan gesek tinggi pada kecepatan rendah karena memicu BUE.`,
+        reason: `Aluminium adalah material yang lunak (soft material). Ketika dipotong pada kecepatan rendah, material mudah menempel pada mata pahat membentuk Built-Up Edge (BUE). Penggunaan light mineral oil atau water emulsion (atau kerosene) menjaga aliran geram tetap licin dan dingin.`,
+        analogy: `“Aluminium itu lunak dan manja—kalau suhunya naik dan tidak dilicinkan dengan fluida ringan, ia mudah menempel di ujung pahat membentuk gumpalan BUE yang merusak permukaan.”`
+      },
+      magnesium: {
+        title: `Magnesium`,
+        statusText: `BAHAYA KEBAKARAN & LEDAKAN`,
+        statusClass: `status-danger`,
+        rec: `Neat Oil / Mineral Oil Bebas Air (atau potong kering sangat terkontrol)`,
+        ban: `DILARANG KERAS menggunakan Water Emulsion / cairan berbasis air!`,
+        reason: `Magnesium sangat penting (termasuk untuk implan biomedis yang dapat menyatu/terserap tubuh), tetapi sangat berbahaya saat dimesin. Panas pemotongan yang tinggi jika bertemu dengan emulsi air akan memicu reaksi eksotermis hingga menyebabkan kebakaran atau ledakan hebat di mesin.`,
+        analogy: `“Ingat aturan emas di bengkel: air dan geram panas Magnesium adalah kombinasi pemicu api! Sekali kena water emulsion di suhu potong, mesin bisa langsung terbakar.”`
+      },
+      brass: {
+        title: `Brass &amp; Bronze (Kuningan &amp; Perunggu)`,
+        statusText: `Wajib Bebas Aditif EP`,
+        statusClass: `status-warn`,
+        rec: `Pure Neat Oil TANPA Aditif EP (sering memakai Kerosene)`,
+        ban: `DILARANG menggunakan aditif EP (Sulfur, Klorin, Fosfor) — merusak surface finish!`,
+        reason: `Berbeda dengan baja yang justru membutuhkan aditif EP untuk membentuk lapisan MnS, kuningan (brass) dan perunggu (bronze) akan bereaksi merugikan dengan aditif EP. Aditif tersebut menodai dan merusak kehalusan permukaan (surface finish) benda kerja.`,
+        analogy: `“Kuningan dan Perunggu itu seperti tamu yang gampang ‘ngambek’: mereka bilang ‘datanglah sendirian saja, jangan ajak temanmu (aditif EP)!’ Kalau kamu bawa aditif EP, permukaan benda kerja langsung ternoda dan rusak.”`
+      }
+    };
+
+    var quizQuestions = [
+      {
+        id: `q1`,
+        question: `1. Mengapa penyemprotan Neat Oil beraditif EP (seperti Sulfur) dapat menurunkan konsumsi daya saat memotong baja?`,
+        options: [
+          `Aditif EP mendinginkan baja hingga di bawah nol derajat`,
+          `Aditif EP bereaksi dengan Mangan (Mn) di baja membentuk lapisan tipis MnS berdaya geser rendah`,
+          `Aditif EP melarutkan seluruh mata pahat agar lebih tajam`,
+          `Aditif EP menaikkan kekuatan geser geram agar cepat patah`
+        ],
+        correct: 1,
+        explanation: `Benar! Sulfur/aditif EP bereaksi dengan Mangan (Mn) pada permukaan benda kerja membentuk film tipis Mangan Sulfida (MnS) berdaya geser rendah—layaknya selapis mentega—yang menurunkan gaya gesek dan daya mesin.`
+      },
+      {
+        id: `q2`,
+        question: `2. Pada kondisi apa Mist Application (aplikasi kabut bertekanan) paling tepat digunakan dibanding Flood Application?`,
+        options: [
+          `Pada kecepatan potong tinggi ketika pendinginan air mutlak diperlukan`,
+          `Hanya pada pemotongan Besi Cor (Cast Iron)`,
+          `Pada kecepatan potong rendah agar aditif EP punya cukup waktu bereaksi kimia dengan Mn`,
+          `Ketika pahat keramik sudah terlanjur panas membara`
+        ],
+        correct: 2,
+        explanation: `Tepat! Mist digunakan pada kecepatan potong rendah karena tersedia waktu yang cukup bagi aditif EP untuk bereaksi kimia dengan Mn, dan penyemprotan bertekanan meningkatkan peluang reaksi tersebut.`
+      },
+      {
+        id: `q3`,
+        question: `3. Seorang operator menyemprotkan Water Emulsion saat memotong Magnesium dan Brass. Apa akibat fatal dari masing-masing tindakan tersebut?`,
+        options: [
+          `Keduanya menjadi lebih halus dan mengilap`,
+          `Magnesium berisiko terbakar/meledak akibat reaksi air di suhu tinggi; Brass aman-aman saja`,
+          `Magnesium berisiko terbakar akibat kontak air dengan suhu potong, sedangkan Brass butuh minyak murni tanpa EP agar surface finish tidak ternoda`,
+          `Keduanya hanya membentuk lumpur grafit`
+        ],
+        correct: 2,
+        explanation: `Betul sekali! Magnesium + emulsi air pada suhu potong tinggi memicu api/ledakan, sedangkan Brass/Bronze wajib menggunakan oli murni (atau kerosene) tanpa aditif EP agar permukaannya tidak rusak.`
+      },
+      {
+        id: `q4`,
+        question: `4. Di manakah lokasi zona suhu puncak penyebab Crater Wear (difusi suhu tinggi) pada pahat potong?`,
+        options: [
+          `Tepat di ujung paling lancip mata potong (0 mm)`,
+          `Pada rake face sekitar 2–3 mm dari ujung mata potong`,
+          `Di bagian belakang gagang pemegang pahat`,
+          `Di tengah-tengah relief face bagian bawah`
+        ],
+        correct: 1,
+        explanation: `Sangat akurat! Berdasarkan peta isoterm pada rake face, suhu puncak berada sekitar 2–3 mm dari ujung mata potong, tempat terjadinya keausan kawah (crater wear) akibat mekanisme difusi.`
+      },
+      {
+        id: `q5`,
+        question: `5. Berapakah batas standar keausan tepi seragam (Uniform Flank Wear, VB) sebagai kriteria kegagalan pahat, dan alat apa yang dipakai mengukurnya?`,
+        options: [
+          `VB = 0.3 mm, diukur menggunakan Toolmaker's Microscope`,
+          `VB = 3.0 mm, diukur menggunakan mistar baja`,
+          `VB = 0.03 mm, diukur menggunakan profilometer kekasaran`,
+          `VB = 1.5 mm, diukur menggunakan jangka sorong biasa`
+        ],
+        correct: 0,
+        explanation: `Tepat! Batas standar seragam Flank Wear adalah VB = 0.3 mm, dan lebar pita keausannya diukur secara presisi menggunakan Toolmaker's Microscope.`
+      }
+    ];
+
+    // =========================================================
+    // 2. PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors safely in standalone preview
+      }
+    }
+
+    function restoreUIState() {
+      // Restore completed steps
+      updateProgressUI();
+
+      // Restore speed simulator
+      var slider = document.getElementById(`speed-slider`);
+      if (slider) slider.value = String(appState.speed);
+      renderSpeedSim(appState.speed);
+
+      // Restore material selector
+      renderMaterial(appState.selectedMaterial);
+
+      // Restore wear simulator
+      var wearSlider = document.getElementById(`wear-time-slider`);
+      if (wearSlider) wearSlider.value = String(appState.wearMinutes);
+      renderWearFocus(appState.wearFocus);
+      renderWearProgression(appState.wearMinutes);
+
+      // Restore quiz
+      renderQuiz();
+    }
+
+    // =========================================================
+    // 3. STEP-BY-STEP LECTURE JOURNEY HANDLERS
+    // =========================================================
+    function jumpToStep(stepNum) {
+      appState.activeStep = stepNum;
+      updateProgressUI();
+      var target = document.getElementById(`sec-` + stepNum);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      saveAppState();
+    }
+
+    function toggleStepComplete(stepNum) {
+      var idx = appState.completedSteps.indexOf(stepNum);
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function updateProgressUI() {
+      var doneCount = appState.completedSteps.length;
+      var progEl = document.getElementById(`journey-progress-text`);
+      if (progEl) {
+        progEl.textContent = doneCount + ` / 5 Bab Diselesaikan`;
+      }
+
+      for (var i = 1; i <= 5; i++) {
+        var navBtn = document.getElementById(`nav-step-` + i);
+        var statusEl = document.getElementById(`status-step-` + i);
+        var doneBtn = document.getElementById(`done-btn-` + i);
+        var isDone = appState.completedSteps.indexOf(i) !== -1;
+        var isActive = appState.activeStep === i;
+
+        if (navBtn) {
+          navBtn.classList.toggle(`is-done`, isDone);
+          navBtn.classList.toggle(`is-active`, !isDone && isActive);
+        }
+        if (statusEl) {
+          statusEl.textContent = isDone ? `Selesai` : (isActive ? `Aktif` : `Belum`);
+        }
+        if (doneBtn) {
+          doneBtn.classList.toggle(`is-completed`, isDone);
+          doneBtn.textContent = isDone ? `Bab 0` + i + ` Selesai` : `Tandai Bab 0` + i + ` Selesai`;
+        }
+      }
+    }
+
+    // =========================================================
+    // 4. ANALOGI DOSEN TOGGLE
+    // =========================================================
+    function toggleAnalogy(drawerId, btnEl) {
+      var drawer = document.getElementById(drawerId);
+      if (!drawer) return;
+      var isOpen = drawer.classList.toggle(`is-open`);
+      if (btnEl) {
+        btnEl.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      }
+    }
+
+    // =========================================================
+    // 5. BAB 01: CHEMICAL REACTION STEPPER
+    // =========================================================
+    function setChemStep(step) {
+      for (var i = 1; i <= 3; i++) {
+        var btn = document.getElementById(`chem-btn-` + i);
+        var layer = document.getElementById(`chem-layer-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === step);
+        if (layer) layer.style.display = (i === step) ? `block` : `none`;
+      }
+      var cap = document.getElementById(`chem-caption`);
+      if (!cap) return;
+      if (step === 1) {
+        cap.innerHTML = `<strong>Tahap 1 — Tanpa Pelumasan Kimia:</strong> Geram logam bergesekan langsung pada panjang kontak di <em>rake face</em> pahat. Koefisien gesek tinggi menyebabkan konsumsi daya P<sub>friction</sub> dan suhu zona potong meningkat tajam.`;
+      } else if (step === 2) {
+        cap.innerHTML = `<strong>Tahap 2 — Injeksi Neat Oil + EP Additives:</strong> Oli murni pembawa aditif Sulfur (S), Klorin (Cl), dan Fosfor (P) disemprotkan bertekanan ke celah potong agar bertumbukan dengan atom Mangan (Mn) di permukaan baja.`;
+      } else {
+        cap.innerHTML = `<strong>Tahap 3 — Lapisan Tipis MnS Terbentuk:</strong> Reaksi kimia menghasilkan selapis tipis Mangan Sulfida (MnS) yang kekuatan gesernya sangat rendah—bertindak bagaikan mentega licin yang memangkas gesekan dan daya mesin.`;
+      }
+    }
+
+    // =========================================================
+    // 6. BAB 02: MIST VS FLOOD SIMULATOR
+    // =========================================================
+    function setSpeedPreset(val) {
+      var slider = document.getElementById(`speed-slider`);
+      if (slider) slider.value = String(val);
+      updateSpeedSim(val);
+    }
+
+    function updateSpeedSim(val) {
+      var num = Number(val);
+      if (isNaN(num)) num = 35;
+      appState.speed = num;
+      renderSpeedSim(num);
+      saveAppState();
+    }
+
+    function renderSpeedSim(speed) {
+      var disp = document.getElementById(`speed-val-display`);
+      var badge = document.getElementById(`speed-mode-badge`);
+      var chemValEl = document.getElementById(`meter-chem-val`);
+      var chemBar = document.getElementById(`meter-chem-bar`);
+      var heatValEl = document.getElementById(`meter-heat-val`);
+      var heatBar = document.getElementById(`meter-heat-bar`);
+      var waterValEl = document.getElementById(`meter-water-val`);
+      var waterBar = document.getElementById(`meter-water-bar`);
+      var expEl = document.getElementById(`speed-sim-explanation`);
+
+      var norm = (speed - 10) / 170; // 0 to 1
+      var chemPct = Math.round(Math.max(8, 96 - norm * 88));
+      var heatPct = Math.round(Math.min(98, 12 + norm * 86));
+      var waterPct = speed < 75 ? Math.round(5 + (speed - 10) * 0.3) : Math.round(45 + ((speed - 75) / 105) * 50);
+
+      var categoryLabel = speed < 75 ? `Rendah` : (speed < 115 ? `Menengah-Tinggi` : `Tinggi`);
+      if (disp) disp.textContent = speed + ` m/min (` + categoryLabel + `)`;
+
+      if (chemValEl) chemValEl.textContent = chemPct + `%`;
+      if (chemBar) chemBar.style.width = chemPct + `%`;
+      if (heatValEl) heatValEl.textContent = heatPct + `%`;
+      if (heatBar) heatBar.style.width = heatPct + `%`;
+      if (waterValEl) waterValEl.textContent = waterPct + `%`;
+      if (waterBar) waterBar.style.width = waterPct + `%`;
+
+      if (speed < 75) {
+        if (badge) {
+          badge.className = `mode-badge-large mode-mist`;
+          badge.textContent = `Rekomendasi: Mist Application (Kabut Bertekanan)`;
+        }
+        if (expEl) {
+          expEl.innerHTML = `<strong>Analisis Dosen:</strong> Pada kecepatan potong rendah, geram bergerak pelan sehingga tersedia cukup waktu bagi aditif EP bereaksi dengan Mangan (Mn). Fluida disemprotkan bertekanan (<em>mist</em>) untuk memperbesar peluang reaksi membentuk lapisan pelumas MnS.`;
+        }
+      } else {
+        if (badge) {
+          badge.className = `mode-badge-large mode-flood`;
+          badge.textContent = `Rekomendasi: Flood Application (Banjir Emulsi Air)`;
+        }
+        if (expEl) {
+          expEl.innerHTML = `<strong>Analisis Dosen:</strong> Pada kecepatan potong tinggi, geram melintas terlalu cepat sehingga aditif EP tidak sempat bereaksi membentuk MnS, sedangkan panas melonjak. Kita wajib membanjiri zona potong dengan kandungan air tinggi untuk menurunkan viskositas dan membuang panas secara cepat.`;
+        }
+      }
+    }
+
+    // =========================================================
+    // 7. BAB 03: MATERIAL SELECTOR & THERMAL SHOCK
+    // =========================================================
+    function selectMaterial(matKey) {
+      if (!materialCatalog[matKey]) return;
+      appState.selectedMaterial = matKey;
+      renderMaterial(matKey);
+      saveAppState();
+    }
+
+    function renderMaterial(matKey) {
+      var data = materialCatalog[matKey] || materialCatalog.castiron;
+      var keys = [`castiron`, `steel`, `aluminium`, `magnesium`, `brass`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`mat-btn-` + keys[i]);
+        if (btn) btn.classList.toggle(`is-active`, keys[i] === matKey);
+      }
+
+      var titleEl = document.getElementById(`mat-title`);
+      var pillEl = document.getElementById(`mat-status-pill`);
+      var recEl = document.getElementById(`mat-rec`);
+      var banEl = document.getElementById(`mat-ban`);
+      var reasonEl = document.getElementById(`mat-reason`);
+      var analogyEl = document.getElementById(`mat-analogy-text`);
+
+      if (titleEl) titleEl.innerHTML = data.title;
+      if (pillEl) {
+        pillEl.textContent = data.statusText;
+        pillEl.className = `status-pill ` + data.statusClass;
+      }
+      if (recEl) recEl.textContent = data.rec;
+      if (banEl) banEl.textContent = data.ban;
+      if (reasonEl) reasonEl.textContent = data.reason;
+      if (analogyEl) analogyEl.textContent = data.analogy;
+    }
+
+    function setThermalScenario(mode) {
+      var box = document.getElementById(`thermal-result-box`);
+      var btnWrong = document.getElementById(`ts-btn-wrong`);
+      var btnRight = document.getElementById(`ts-btn-right`);
+      if (!box) return;
+
+      if (mode === `wrong`) {
+        if (btnWrong) { btnWrong.className = `btn btn-primary`; }
+        if (btnRight) { btnRight.className = `btn btn-secondary`; }
+        box.className = `thermal-result is-crack`;
+        box.innerHTML = `<strong>BAHAYA THERMAL SHOCK (Skenario A):</strong> Pahat keramik atau karbida sudah mencapai suhu sangat tinggi akibat memotong kering. Ketika cairan pendingin mendadak disemprotkan, terjadi penyusutan termal tiba-tiba (<em>thermal shock</em>) yang langsung meretakkan dan memecahkan pahat!`;
+      } else {
+        if (btnWrong) { btnWrong.className = `btn btn-secondary`; }
+        if (btnRight) { btnRight.className = `btn btn-primary`; }
+        box.className = `thermal-result is-safe`;
+        box.innerHTML = `<strong>Prosedur Benar (Skenario B):</strong> Fluida pemotong dinyalakan <em>sebelum</em> pemotongan dimulai (atau seluruh pemesinan dilakukan kering konsisten). Suhu pahat keramik/karbida terkendali tanpa perubahan temperatur mendadak.`;
+      }
+    }
+
+    // =========================================================
+    // 8. BAB 04: TOOL WEAR INSPECTOR
+    // =========================================================
+    function setWearFocus(mode) {
+      appState.wearFocus = mode;
+      renderWearFocus(mode);
+      saveAppState();
+    }
+
+    function renderWearFocus(mode) {
+      var modes = [`both`, `flank`, `crater`];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById(`wear-mode-` + modes[i]);
+        if (btn) btn.classList.toggle(`is-active`, modes[i] === mode);
+      }
+
+      var iso = document.getElementById(`svg-isotherm-zone`);
+      var craterCup = document.getElementById(`svg-crater-cup`);
+      var craterCallout = document.getElementById(`svg-crater-callout`);
+      var flankLand = document.getElementById(`svg-flank-land`);
+      var flankCallout = document.getElementById(`svg-flank-callout`);
+      var cap = document.getElementById(`wear-focus-caption`);
+
+      var showFlank = (mode === `both` || mode === `flank`);
+      var showCrater = (mode === `both` || mode === `crater`);
+
+      if (flankLand) flankLand.style.opacity = showFlank ? `1` : `0.2`;
+      if (flankCallout) flankCallout.style.display = showFlank ? `block` : `none`;
+      if (iso) iso.style.opacity = showCrater ? `1` : `0.2`;
+      if (craterCup) craterCup.style.opacity = showCrater ? `1` : `0.2`;
+      if (craterCallout) craterCallout.style.display = showCrater ? `block` : `none`;
+
+      if (cap) {
+        if (mode === `flank`) {
+          cap.innerHTML = `<strong>Fokus Flank Wear (VB):</strong> Terjadi pada bidang bebas (<em>relief face</em>) karena gesekan abrasi dengan benda kerja. Lebar VB terus membesar seiring waktu potong dan diukur menggunakan Toolmaker's Microscope hingga batas gagal <strong>0.30 mm</strong>.`;
+        } else if (mode === `crater`) {
+          cap.innerHTML = `<strong>Fokus Crater Wear:</strong> Cekungan berbentuk kawah di <em>rake face</em>, muncul tepat di zona isoterm suhu puncak <strong>2–3 mm dari ujung mata potong</strong> akibat difusi atom pahat ke dalam geram panas.`;
+        } else {
+          cap.innerHTML = `<strong>Flank Wear vs Crater Wear:</strong> Keausan tepi (<em>flank wear</em>, VB) terjadi di <em>relief face</em> akibat abrasi langsung terhadap benda kerja. Sementara itu, keausan kawah (<em>crater wear</em>) membentuk cekungan di <em>rake face</em> tepat pada zona suhu puncak 2–3 mm dari ujung mata potong karena mekanisme difusi atom.`;
+        }
+      }
+    }
+
+    function updateWearProgression(minutesVal) {
+      var mins = Number(minutesVal);
+      if (isNaN(mins)) mins = 24;
+      appState.wearMinutes = mins;
+      renderWearProgression(mins);
+      saveAppState();
+    }
+
+    function renderWearProgression(mins) {
+      var timeEl = document.getElementById(`wear-time-val`);
+      var vbEl = document.getElementById(`vb-readout-val`);
+      var statusEl = document.getElementById(`vb-status-pill`);
+      var flankLand = document.getElementById(`svg-flank-land`);
+      var flankTick = document.getElementById(`svg-flank-end-tick`);
+      var flankDim = document.getElementById(`svg-flank-dim-line`);
+      var craterCup = document.getElementById(`svg-crater-cup`);
+      var microBar = document.getElementById(`micro-vb-bar`);
+
+      // Linear progression mapping: 33 min -> 0.30 mm limit, 45 min -> 0.41 mm
+      var vb = Math.round((mins / 33) * 0.30 * 100) / 100;
+      var vbFixed = vb.toFixed(2);
+
+      if (timeEl) timeEl.textContent = mins + ` menit`;
+      if (vbEl) {
+        vbEl.textContent = vbFixed + ` mm`;
+        vbEl.classList.toggle(`is-failed`, vb >= 0.30);
+      }
+
+      if (statusEl) {
+        if (vb >= 0.30) {
+          statusEl.textContent = `GAGAL — Melewati Batas VB 0.30 mm`;
+          statusEl.className = `status-pill status-danger`;
+        } else if (vb >= 0.24) {
+          statusEl.textContent = `Waspada — Mendekati Batas 0.30 mm`;
+          statusEl.className = `status-pill status-warn`;
+        } else {
+          statusEl.textContent = `Pahat Masih Layak Pakai`;
+          statusEl.className = `status-pill status-safe`;
+        }
+      }
+
+      var landW = Math.max(4, Math.round(4 + (mins / 45) * 58));
+      if (flankLand) flankLand.setAttribute(`width`, String(landW));
+      if (flankTick) {
+        flankTick.setAttribute(`x1`, String(190 + landW));
+        flankTick.setAttribute(`x2`, String(190 + landW));
+      }
+      if (flankDim) flankDim.setAttribute(`x2`, String(190 + landW));
+
+      // Crater cup depth scales with minutes
+      var depthOffset = Math.round((mins / 45) * 16);
+      if (craterCup) {
+        var ctrlX = 256 + Math.round(depthOffset * 0.5);
+        var ctrlY = 146 + depthOffset;
+        craterCup.setAttribute(`d`, `M 226 165 Q ` + ctrlX + ` ` + ctrlY + ` 286 116 Q 252 136 226 165 Z`);
+      }
+
+      // Microscope reticle height representation (34 to 70px)
+      if (microBar) {
+        var microH = Math.max(4, Math.round((vb / 0.41) * 40));
+        microBar.setAttribute(`height`, String(microH));
+        microBar.setAttribute(`fill`, vb >= 0.30 ? `var(--data-4)` : `var(--data-2)`);
+      }
+    }
+
+    // =========================================================
+    // 9. BAB 05: MINI KUIS / CHECKPOINT
+    // =========================================================
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      var html = ``;
+      var score = 0;
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var q = quizQuestions[i];
+        var chosen = appState.quizAnswers[q.id];
+        var isAnswered = (chosen !== undefined && chosen !== null);
+        if (isAnswered && chosen === q.correct) score++;
+
+        html += `<div class="quiz-item">`;
+        html += `<p class="quiz-q">` + q.question + `</p>`;
+        html += `<div class="quiz-options">`;
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = `quiz-opt`;
+          if (isAnswered) {
+            if (j === q.correct) cls += ` is-correct`;
+            else if (j === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerQuiz('` + q.id + `', ` + j + `)">` + q.options[j] + `</button>`;
+        }
+        html += `</div>`;
+
+        var fbClass = `quiz-feedback`;
+        var fbText = ``;
+        if (isAnswered) {
+          fbClass += ` is-visible ` + (chosen === q.correct ? `is-good` : `is-bad`);
+          fbText = (chosen === q.correct ? `Tepat! ` : `Kurang tepat. `) + q.explanation;
+        }
+        html += `<div class="` + fbClass + `">` + fbText + `</div>`;
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      var scoreEl = document.getElementById(`quiz-score-badge`);
+      if (scoreEl) {
+        scoreEl.textContent = `Skor: ` + score + ` / ` + quizQuestions.length;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Kuis`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================
+    // 10. INITIALIZATION
+    // =========================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeStep === `number`) appState.activeStep = saved.activeStep;
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+            if (typeof saved.speed === `number`) appState.speed = saved.speed;
+            if (typeof saved.selectedMaterial === `string` && materialCatalog[saved.selectedMaterial]) {
+              appState.selectedMaterial = saved.selectedMaterial;
+            }
+            if (typeof saved.wearMinutes === `number`) appState.wearMinutes = saved.wearMinutes;
+            if (typeof saved.wearFocus === `string`) appState.wearFocus = saved.wearFocus;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback safely to default initial state
+      }
+
+      restoreUIState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

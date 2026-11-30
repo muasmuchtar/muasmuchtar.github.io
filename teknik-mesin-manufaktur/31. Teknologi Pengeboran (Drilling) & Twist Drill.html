@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Teknologi Pengeboran (Drilling) & Geometri Twist Drill — Kuliah Interaktif Teknik Mesin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #136f3f;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    em { font-style: normal; font-weight: 600; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top Course Bar */
+    .course-header {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .top-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-medium);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kicker-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--border-medium);
+    }
+
+    .kicker-badge--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker-badge--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .progress-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container-high);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+    }
+
+    /* Hero asymmetric grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .lecturer-greeting {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .lecturer-greeting p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 65ch;
+    }
+    .lecturer-greeting p:last-child { margin-bottom: 0; }
+
+    /* Module Navigation Strip */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--border-medium);
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-jump:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .nav-jump:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .nav-jump.is-done {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Key Figures Row */
+    .key-figures-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .figure-card--highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card--highlight .figure-label {
+      color: var(--on-primary-container);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .figure-card--highlight .figure-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Sections & One-Accent Openings */
+    .module-section {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--space-sm) solid var(--accent-color, var(--tertiary));
+    }
+
+    .module-section--blue { --accent-color: var(--tertiary); }
+    .module-section--red { --accent-color: var(--secondary); }
+    .module-section--yellow { --accent-color: var(--primary-container); }
+    .module-section--black { --accent-color: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0 0 0;
+      max-width: 28ch;
+    }
+
+    /* Asymmetric module layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout--reverse {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    /* Bauhaus Blocks & Callouts */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--paper {
+      background: var(--surface-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Pedagogical Callout Cards */
+    .callout-stack {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .callout-box {
+      border: var(--border-thick);
+      border-left-width: 8px;
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .callout-box--analogy { border-left-color: var(--tertiary); }
+    .callout-box--dosen { border-left-color: var(--primary-container); background: var(--surface-container); }
+    .callout-box--trap { border-left-color: var(--error); }
+
+    .callout-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border: var(--border-medium);
+    }
+
+    .callout-tag--analogy { background: var(--tertiary); color: var(--on-tertiary); }
+    .callout-tag--dosen { background: var(--primary-container); color: var(--on-primary-container); }
+    .callout-tag--trap { background: var(--error); color: var(--on-error); }
+
+    .callout-box p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn.is-complete {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: transparent;
+      border: none;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"]:focus {
+      border-bottom-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Diagram Frame */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thick);
+      margin-bottom: var(--space-md);
+    }
+
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .diagram-readout {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--border-medium);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Readout Grid */
+    .mini-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .mini-stat {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Module 2 Operation Selector */
+    .op-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .op-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      margin-top: var(--space-xl);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .td-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Module 3 Anatomy Hotspots */
+    .anatomy-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover { opacity: 0.82; }
+
+    /* Module 4 Math Display */
+    .formula-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-thick);
+      margin: var(--space-md) 0;
+    }
+
+    .math-expr {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      font-size: 0.95em;
+    }
+    .math-frac-num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 4px 2px 4px;
+    }
+    .math-frac-den {
+      padding: 2px 4px 0 4px;
+    }
+
+    /* Module 5 Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: var(--space-md);
+    }
+
+    .quiz-option-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .quiz-option-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-feedback {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+    }
+
+    .quiz-feedback--correct { border-left: 8px solid var(--positive); }
+    .quiz-feedback--wrong { border-left: 8px solid var(--error); }
+
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-medium);
+    }
+
+    .question-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .q-dot.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .q-dot.is-answered-ok {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .q-dot.is-answered-bad {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Footer */
+    .lecture-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-heavy);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-layout,
+      .split-layout--reverse,
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+      .key-figures-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md);
+      }
+      .mini-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER & ORIENTATION -->
+    <header class="course-header">
+      <div class="top-meta-strip">
+        <span class="kicker-badge">Teknik Produksi &amp; Pemesinan — Modul Seri GATE</span>
+        <div class="progress-pill-strip">
+          <span class="progress-counter" id="module-progress-readout">MODUL SELESAI: 0/5</span>
+          <span class="progress-counter" id="quiz-score-readout">SKOR KUIS: 0/6</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Membedah <mark>Drilling</mark> &amp; Geometri Twist Drill</h1>
+          <p class="hero-lede">
+            Selamat sore semuanya! Hari ini kita masuk ke salah satu operasi paling fundamental sekaligus paling sering menjebak di ujian Teknik Mesin: pembuatan lubang menggunakan mata bor spiral.
+          </p>
+          <div class="lecturer-greeting">
+            <p><strong>Sapaan Dosen:</strong> "Jangan hanya menghafal rumus di papan tulis. Pahami <em>mengapa</em> lubang hasil bor selalu meleset dari angka yang tertulis di badan pahat, mengapa ujung bor tidak dibuat runcing seperti jarum, dan bagaimana sudut 2&beta; mengendalikan ketebalan geram. Ikuti lima modul ini secara berurutan!"</p>
+          </div>
+        </div>
+
+        <!-- Hero Technical Schematic -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <h2 class="diagram-title">Skema Dasar Pengeboran</h2>
+            <span class="diagram-readout">CONTOH: 32 HSS</span>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 420 280" role="img" aria-label="Ilustrasi teknis mata bor Twist Drill menyayat benda kerja">
+              <!-- Workpiece -->
+              <rect x="40" y="135" width="340" height="125" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Crosshatch pattern lines on workpiece -->
+              <line x1="40" y1="165" x2="145" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+              <line x1="275" y1="165" x2="380" y2="165" stroke="var(--outline-variant)" stroke-width="2"/>
+              <line x1="40" y1="200" x2="145" y2="200" stroke="var(--outline-variant)" stroke-width="2"/>
+              <line x1="275" y1="200" x2="380" y2="200" stroke="var(--outline-variant)" stroke-width="2"/>
+              <!-- Machined Hole Cavity -->
+              <polygon points="145,135 275,135 275,210 210,245 145,210" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Drill Body -->
+              <rect x="150" y="18" width="120" height="190" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Drill Tip Cone -->
+              <polygon points="150,208 270,208 210,242" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Chisel edge flat at tip -->
+              <line x1="203" y1="242" x2="217" y2="242" stroke="var(--secondary)" stroke-width="5"/>
+              <!-- Helical Flutes -->
+              <path d="M150,45 L270,95 M150,95 L270,145 M150,145 L270,195" stroke="var(--outline)" stroke-width="3"/>
+              <path d="M150,65 L270,115 M150,115 L270,165" stroke="var(--tertiary)" stroke-width="4"/>
+              <!-- Center Axis -->
+              <line x1="210" y1="8" x2="210" y2="265" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="8 5"/>
+              <!-- Rotation Arrow -->
+              <path d="M175,26 C195,12 225,12 245,26" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+              <polygon points="247,28 236,27 242,18" fill="var(--tertiary)"/>
+              <!-- Feed Arrow -->
+              <line x1="315" y1="45" x2="315" y2="105" stroke="var(--outline)" stroke-width="3"/>
+              <polygon points="315,112 308,98 322,98" fill="var(--outline)"/>
+              <!-- Labels inside SVG -->
+              <rect x="282" y="18" width="122" height="24" fill="var(--primary)"/>
+              <text x="343" y="34" text-anchor="middle" fill="var(--on-primary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">FEED (f) KE BAWAH</text>
+              <rect x="12" y="24" width="118" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="71" y="40" text-anchor="middle" fill="var(--on-primary-container)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">32 HSS BODY</text>
+              <rect x="280" y="218" width="126" height="24" fill="var(--tertiary)"/>
+              <text x="343" y="234" text-anchor="middle" fill="var(--on-tertiary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">POINT ANGLE (2β)</text>
+            </svg>
+          </div>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+            Perhatikan jarak tipis antara badan bor (150–270) dan dinding lubang (145–275): getaran putar membuat lubang selalu lebih besar dari ukuran fisik bor!
+          </p>
+        </div>
+      </div>
+
+      <!-- Module Jump Links -->
+      <nav class="module-nav" aria-label="Navigasi Modul Kuliah">
+        <a href="#modul-1" class="nav-jump" id="nav-mod-1">01 · Paradoks Ukuran Lubang</a>
+        <a href="#modul-2" class="nav-jump" id="nav-mod-2">02 · Operasi Pembuatan Lubang</a>
+        <a href="#modul-3" class="nav-jump" id="nav-mod-3">03 · Anatomi Twist Drill</a>
+        <a href="#modul-4" class="nav-jump" id="nav-mod-4">04 · Mekanika Sudut &amp; t₁</a>
+        <a href="#modul-5" class="nav-jump" id="nav-mod-5">05 · Ruang Latihan GATE</a>
+      </nav>
+
+      <!-- Key Figures -->
+      <div class="key-figures-row">
+        <div class="figure-card figure-card--highlight">
+          <div class="figure-label">Label Pahat vs Fakta Fisik</div>
+          <div class="figure-value">32 mm &rarr; 31,7 mm</div>
+          <p class="figure-caption">Mata bor bertanda 32 HSS sengaja dibuat sedikit lebih kecil (undersized) oleh pabrik.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Lubang Hasil Drilling Kasar</div>
+          <div class="figure-value">~31,8 mm</div>
+          <p class="figure-caption">Lebih besar dari fisik bor (31,7 mm) akibat gerakan eksentrik, tapi tetap di bawah 32,0 mm.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Koreksi Finishing Reaming</div>
+          <div class="figure-value">0,1 mm / sisi</div>
+          <p class="figure-caption">Pembuangan tipis agar pemulihan elastis hanya berskala mikrometer hingga tepat 32,00 mm.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 1 -->
+    <!-- ===================================================================== -->
+    <section id="modul-1" class="module-section module-section--blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-badge kicker-badge--blue">Modul 01 · Konsep Fundamental</span>
+          <h2 class="section-title">Mengapa Bor 32 mm Tidak Menghasilkan Lubang 32,0 mm?</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-1" onclick="toggleModuleComplete(1)">Tandai Modul 1 Selesai</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Mari kita mulai dari fakta yang sering mengejutkan mahasiswa baru. Coba ambil sebuah mata bor dari bengkel dengan tulisan <strong>32 HSS</strong> (diameter nominal 32 mm, terbuat dari <em>High Speed Steel</em>). Jika kalian langsung mengebor sepotong benda kerja dengan bor tersebut, apakah diameter lubangnya tepat 32,0 mm?
+          </p>
+          <p>
+            <strong>Tidak!</strong> Lubang yang tercipta rata-rata hanya sekitar <strong>31,8 mm</strong>. Lebih mengejutkan lagi, jika kalian mengukur langsung badan mata bor 32 HSS itu dengan mikrometer atau jangka sorong, diameter fisiknya ternyata sekitar <strong>31,7 mm</strong>! Apakah pabrik berbuat curang? Sama sekali bukan. Ada dua mekanisme fisika di balik desain cerdas ini:
+          </p>
+          <p>
+            <strong>1. Gerakan Eksentrik &amp; Getaran (Runout):</strong> Saat mata bor berputar cepat dan gaya potong mulai bekerja, mata bor tidak pernah berputar 100% sentris; pasti ada sedikit deviasi atau goyangan eksentrik dari sumbunya. Akibatnya, bor berdiameter fisik 31,7 mm akan menyapu area sedikit lebih lebar menjadi lubang 31,8 mm. Jika pabrik membuatnya tepat 32,0 mm, lubang jadinya akan kebesaran (<em>oversize</em>) dan benda kerja langsung rusak!
+          </p>
+          <p>
+            <strong>2. Pemulihan Elastis (Elastic Recovery) &amp; Persiapan Reaming:</strong> Pada proses <em>drilling</em>, kita membuang material secara masif (<em>mass removal</em>), sehingga terjadi deformasi dan pemulihan elastis yang cukup besar. Karena itu, pengeboran hanya menghasilkan lubang kasar mendekati 31,8 mm—sengaja disisakan <strong>0,1 mm di tiap sisi</strong> agar nantinya operasi <em>reaming</em> bisa memolesnya tepat ke 32,00 mm dengan pemulihan elastis sekecil skala mikrometer.
+          </p>
+
+          <div class="callout-stack">
+            <div class="callout-box callout-box--analogy">
+              <span class="callout-tag callout-tag--analogy">Analogi Dosen</span>
+              <p>Bayangkan <strong>Drilling</strong> seperti <em>menggali terowongan awal yang kasar</em> untuk menembus bukit secepatnya. <strong>Boring</strong> seperti <em>memperlebar terowongan dengan alat pahat khusus</em>, sedangkan <strong>Reaming</strong> seperti <em>memoles dinding terowongan dengan amplas halus agar ukurannya presisi mikrometer</em>.</p>
+            </div>
+            <div class="callout-box callout-box--trap">
+              <span class="callout-tag callout-tag--trap">Waspada Miskonsepsi</span>
+              <p>Mahasiswa sering mengira lubang mengecil dibanding mata bor semata-mata karena dinding menyusut. Faktanya: ukuran fisik bor memang sengaja dibuat sedikit lebih kecil (31,7 mm), lalu getaran eksentrik membuatnya memotong lebih lebar (31,8 mm) dari diameter fisik bor itu sendiri!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Lab Module 1 -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <h3 class="diagram-title">Laboratorium Paradoks Ukuran Lubang</h3>
+            <span class="diagram-readout" id="lab1-status">MODE: DRILLING KASAR</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-runout">Amplitudo Runout / Gerakan Eksentrik (mm)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-runout" min="0.00" max="0.25" step="0.01" value="0.05" oninput="syncRunoutFromSlider(this.value)">
+              <input type="number" id="input-runout" min="0.00" max="0.25" step="0.01" value="0.05" oninput="syncRunoutFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <button type="button" class="btn is-active" id="btn-mode-drill" onclick="setLab1Mode('drill')">1. Drilling Saja (Kasar)</button>
+            <button type="button" class="btn" id="btn-mode-ream" onclick="setLab1Mode('ream')">2. Lanjut Reaming (Finishing)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 460 270" id="svg-lab1" role="img" aria-label="Simulasi perbandingan diameter nominal, fisik mata bor, dan diameter lubang aktual">
+              <!-- Background reference ruler -->
+              <line x1="30" y1="35" x2="430" y2="35" stroke="var(--outline-variant)" stroke-width="2"/>
+              <!-- Nominal 32.0 mm boundary lines -->
+              <line x1="90" y1="45" x2="90" y2="245" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4"/>
+              <line x1="370" y1="45" x2="370" y2="245" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="230" y="28" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">TARGET NOMINAL = 32,00 mm</text>
+
+              <!-- Workpiece walls -->
+              <rect id="lab1-wall-left" x="30" y="75" width="80" height="160" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <rect id="lab1-wall-right" x="350" y="75" width="80" height="160" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+
+              <!-- Tool inside hole -->
+              <rect id="lab1-tool" x="118" y="45" width="224" height="150" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Center axis -->
+              <line id="lab1-axis" x1="230" y1="38" x2="230" y2="245" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- Eccentricity indicator -->
+              <line id="lab1-ecc-arrow" x1="230" y1="120" x2="242" y2="120" stroke="var(--secondary)" stroke-width="4"/>
+
+              <!-- Dimension bar for Tool -->
+              <rect x="135" y="102" width="190" height="28" fill="var(--primary)"/>
+              <text id="lab1-tool-label" x="230" y="120" text-anchor="middle" fill="var(--on-primary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FISIK BOR: 31,70 mm</text>
+
+              <!-- Dimension bar for Hole -->
+              <rect x="115" y="205" width="230" height="28" fill="var(--tertiary)"/>
+              <text id="lab1-hole-label" x="230" y="223" text-anchor="middle" fill="var(--on-tertiary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">LUBANG AKTUAL: 31,80 mm</text>
+            </svg>
+          </div>
+
+          <div class="mini-stats-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Fisik Pahat</div>
+              <div class="mini-stat-val" id="stat-tool-dia">31,70 mm</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Diameter Lubang</div>
+              <div class="mini-stat-val" id="stat-hole-dia">31,80 mm</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Elastic Recovery</div>
+              <div class="mini-stat-val" id="stat-recovery">Tinggi (Mass)</div>
+            </div>
+          </div>
+          <p id="lab1-explanation" style="margin:var(--space-md) 0 0 0; font-size:0.9375rem;">
+            Dengan runout radial 0,05 mm (total ayunan +0,10 mm), mata bor 31,70 mm menyayat lubang sebesar 31,80 mm—masih menyisakan 0,10 mm per sisi untuk tahap Reaming.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 2 -->
+    <!-- ===================================================================== -->
+    <section id="modul-2" class="module-section module-section--red">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-badge">Modul 02 · Ragam Operasi Lubang</span>
+          <h2 class="section-title">Dari Membuat, Memperbesar, Hingga Memoles Lubang Presisi</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-2" onclick="toggleModuleComplete(2)">Tandai Modul 2 Selesai</button>
+      </div>
+
+      <p style="max-width:65ch; margin:0 0 var(--space-lg) 0;">
+        Dalam rekayasa produksi, membuat lubang jarang berhenti pada satu langkah <em>drilling</em>. Mengapa kita butuh <em>Boring</em> padahal bisa membeli bor 100 mm? Bagaimana cara menghemat energi saat membuat lubang raksasa? Pilih operasi di bawah ini untuk membedah mekanisme dan analoginya satu per satu!
+      </p>
+
+      <div class="op-selector-grid" role="tablist" aria-label="Pilih Operasi Pembuatan Lubang">
+        <button type="button" class="btn op-btn is-active" id="op-btn-reaming" onclick="selectOperation('reaming')">1. Reaming</button>
+        <button type="button" class="btn op-btn" id="op-btn-boring" onclick="selectOperation('boring')">2. Boring</button>
+        <button type="button" class="btn op-btn" id="op-btn-broaching" onclick="selectOperation('broaching')">3. Broaching</button>
+        <button type="button" class="btn op-btn" id="op-btn-trepanning" onclick="selectOperation('trepanning')">4. Trepanning</button>
+        <button type="button" class="btn op-btn" id="op-btn-gundrilling" onclick="selectOperation('gundrilling')">5. Gundrilling</button>
+        <button type="button" class="btn op-btn" id="op-btn-counterboring" onclick="selectOperation('counterboring')">6. Counterboring</button>
+        <button type="button" class="btn op-btn" id="op-btn-countersinking" onclick="selectOperation('countersinking')">7. Countersinking</button>
+        <button type="button" class="btn op-btn" id="op-btn-spotfacing" onclick="selectOperation('spotfacing')">8. Spot Facing</button>
+      </div>
+
+      <div class="split-layout split-layout--reverse">
+        <!-- Dynamic SVG Diagram -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <h3 class="diagram-title" id="op-diagram-title">Reaming — Finishing Presisi Tinggi</h3>
+            <span class="diagram-readout" id="op-diagram-badge">MULTI-POINT GENAP</span>
+          </div>
+          <div class="svg-stage" id="op-svg-container">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="callout-box callout-box--analogy" style="margin-top:0;">
+            <span class="callout-tag callout-tag--analogy">Analogi Cerdas</span>
+            <p id="op-analogy-text">...</p>
+          </div>
+        </div>
+
+        <!-- Operation Detail Card -->
+        <div class="block">
+          <div class="figure-label" id="op-category-label">Operasi Penyempurnaan Ukuran</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.65rem; margin:var(--space-xs) 0 var(--space-md) 0;" id="op-detail-heading">Reaming</h3>
+          <p id="op-detail-desc" style="margin:0 0 var(--space-md) 0;"></p>
+          <div class="callout-stack" style="margin-top:var(--space-md);">
+            <div class="callout-box callout-box--dosen">
+              <span class="callout-tag callout-tag--dosen">Dosen Note &amp; Tips GATE</span>
+              <p id="op-dosen-note"></p>
+            </div>
+          </div>
+          <div class="mini-stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Jenis Pahat</div>
+              <div class="mini-stat-val" id="op-tool-type" style="font-size:1rem;">Multi-point</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Bisa Buat Lubang Baru?</div>
+              <div class="mini-stat-val" id="op-create-new" style="font-size:1rem;">Tidak (Butuh Pra-Lubang)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Matrix Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operasi</th>
+              <th>Tujuan Utama</th>
+              <th>Karakteristik Pahat</th>
+              <th>Catatan Penting Kuliah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Reaming</strong></td>
+              <td>Finishing dimensi presisi &amp; kehalusan</td>
+              <td>Multi-point, jumlah mata potong <strong>genap</strong></td>
+              <td>Menyeimbangkan gaya potong; buang ~0,1 mm/sisi.</td>
+            </tr>
+            <tr>
+              <td><strong>Boring</strong></td>
+              <td>Memperbesar diameter lubang yang sudah ada</td>
+              <td><em>Single-point cutting tool</em> (boring bar)</td>
+              <td>Alternatif ekonomis daripada beli bor raksasa (mis. 100 mm).</td>
+            </tr>
+            <tr>
+              <td><strong>Broaching</strong></td>
+              <td>Super finishing sekali lintasan</td>
+              <td>50–60 gigi naik bertahap (<em>pitch</em> &amp; <em>rise/tooth</em>)</td>
+              <td>Hasil seperti cermin, tapi mesin mahal &amp; sulit dibuat.</td>
+            </tr>
+            <tr>
+              <td><strong>Trepanning</strong></td>
+              <td>Lubang besar hemat energi</td>
+              <td>Pipa berlubang, mata potong di keliling luar</td>
+              <td>Menyisakan inti padat di tengah (analogi cetakan donat).</td>
+            </tr>
+            <tr>
+              <td><strong>Gundrilling</strong></td>
+              <td>Pengeboran lubang sangat dalam</td>
+              <td>Saluran pendingin di pusat sumbu pahat</td>
+              <td>Fluida bertekanan tinggi mendorong geram keluar lubang.</td>
+            </tr>
+            <tr>
+              <td><strong>Counterboring</strong></td>
+              <td>Dudukan kepala baut silinder / mur</td>
+              <td>Proses <em>end milling</em> (dengan <em>dwell</em> G04)</td>
+              <td>Ujung silindris rata agar baut tidak menonjol keluar.</td>
+            </tr>
+            <tr>
+              <td><strong>Countersinking</strong></td>
+              <td>Dudukan kepala sekrup tirus</td>
+              <td><em>Special sinking tool</em> berbentuk kerucut</td>
+              <td>Membentuk sudut tirus agar kepala sekrup rata permukaan.</td>
+            </tr>
+            <tr>
+              <td><strong>Spot Facing</strong></td>
+              <td>Meratakan dudukan baut di sekitar lubang</td>
+              <td>Cutter rata permukaan (memakai <em>dwell</em>)</td>
+              <td>Menghasilkan bidang kontak rata sempurna bagi ring/kepala baut.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 3 -->
+    <!-- ===================================================================== -->
+    <section id="modul-3" class="module-section module-section--yellow">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-badge kicker-badge--yellow">Modul 03 · Anatomi Geometri</span>
+          <h2 class="section-title">Bedah 7 Bagian Kritis pada Sebuah Twist Drill</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-3" onclick="toggleModuleComplete(3)">Tandai Modul 3 Selesai</button>
+      </div>
+
+      <p style="max-width:65ch; margin:0 0 var(--space-lg) 0;">
+        Sekarang kita pegang mata bornya dan lihat lebih dekat. Setiap lekuk pada <em>Twist Drill</em> bukan hiasan—setiap milimeter dirancang untuk bertahan dari gaya tekan aksial dan torsi tinggi. Klik salah satu bagian pada gambar teknik atau tombol indeks untuk membedah fungsinya!
+      </p>
+
+      <div class="anatomy-buttons" role="tablist" aria-label="Pilih Bagian Twist Drill">
+        <button type="button" class="btn is-active" id="part-btn-chisel" onclick="selectPart('chisel')">1. Chisel Edge</button>
+        <button type="button" class="btn" id="part-btn-lip" onclick="selectPart('lip')">2. Lip (Cutting Edge)</button>
+        <button type="button" class="btn" id="part-btn-flute" onclick="selectPart('flute')">3. Flute Heliks</button>
+        <button type="button" class="btn" id="part-btn-web" onclick="selectPart('web')">4. Web</button>
+        <button type="button" class="btn" id="part-btn-margin" onclick="selectPart('margin')">5. Margin</button>
+        <button type="button" class="btn" id="part-btn-body" onclick="selectPart('body')">6. Body (Back Taper)</button>
+        <button type="button" class="btn" id="part-btn-shank" onclick="selectPart('shank')">7. Shank</button>
+      </div>
+
+      <div class="split-layout">
+        <!-- Interactive Anatomy SVG -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <h3 class="diagram-title">Tampak Samping &amp; Tampak Ujung (End View)</h3>
+            <span class="diagram-readout" id="part-readout-tag">CHISEL EDGE</span>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 540 310" id="svg-anatomy" role="img" aria-label="Diagram anatomi interaktif Twist Drill tampak samping dan ujung">
+              <!-- Labels Side View vs End View -->
+              <text x="175" y="24" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">TAMPAK SAMPING (SIDE VIEW)</text>
+              <text x="445" y="24" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">TAMPAK UJUNG (END VIEW)</text>
+              <line x1="355" y1="15" x2="355" y2="295" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 4"/>
+
+              <!-- SHANK (left) -->
+              <g class="svg-hotspot" id="hs-shank" onclick="selectPart('shank')">
+                <rect x="25" y="105" width="95" height="70" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+                <line x1="25" y1="120" x2="40" y2="120" stroke="var(--outline)" stroke-width="2"/>
+                <line x1="25" y1="160" x2="40" y2="160" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- NECK -->
+              <rect x="120" y="114" width="16" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+
+              <!-- BODY (with slight back-taper visual) -->
+              <g class="svg-hotspot" id="hs-body" onclick="selectPart('body')">
+                <polygon points="136,105 292,102 292,178 136,175" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              </g>
+
+              <!-- FLUTES (helical channels) -->
+              <g class="svg-hotspot" id="hs-flute" onclick="selectPart('flute')">
+                <polygon points="150,105 182,104 218,176 186,176" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>
+                <polygon points="215,104 247,103 283,177 251,177" fill="var(--data-context)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- MARGIN (narrow bright edge along body rim) -->
+              <g class="svg-hotspot" id="hs-margin" onclick="selectPart('margin')">
+                <rect x="136" y="100" width="156" height="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                <rect x="136" y="174" width="156" height="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- LIP / CUTTING EDGE (Side View) -->
+              <g class="svg-hotspot" id="hs-lip-side" onclick="selectPart('lip')">
+                <polygon points="292,102 332,135 332,145 292,178" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+                <line x1="292" y1="102" x2="332" y2="135" stroke="var(--tertiary)" stroke-width="5"/>
+                <line x1="292" y1="178" x2="332" y2="145" stroke="var(--tertiary)" stroke-width="5"/>
+              </g>
+
+              <!-- CHISEL EDGE (Side View flat tip) -->
+              <g class="svg-hotspot" id="hs-chisel-side" onclick="selectPart('chisel')">
+                <rect x="329" y="133" width="7" height="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+
+              <!-- Dimension Annotations on Side View -->
+              <text x="72" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">SHANK</text>
+              <text x="214" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">BODY &amp; FLUTE</text>
+              <text x="214" y="92" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">MARGIN</text>
+              <text x="318" y="88" text-anchor="middle" fill="var(--tertiary)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">LIP</text>
+
+              <!-- END VIEW (Right Circle) -->
+              <circle cx="445" cy="145" r="72" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Flutes in End View -->
+              <g class="svg-hotspot" id="hs-flute-end" onclick="selectPart('flute')">
+                <path d="M445,145 L410,82 A72,72 0 0,1 482,82 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                <path d="M445,145 L408,208 A72,72 0 0,0 480,208 Z" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+              <!-- Web Core -->
+              <g class="svg-hotspot" id="hs-web" onclick="selectPart('web')">
+                <circle cx="445" cy="145" r="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              </g>
+              <!-- Lips in End View -->
+              <g class="svg-hotspot" id="hs-lip-end" onclick="selectPart('lip')">
+                <line x1="378" y1="126" x2="432" y2="140" stroke="var(--tertiary)" stroke-width="6"/>
+                <line x1="458" y1="150" x2="512" y2="164" stroke="var(--tertiary)" stroke-width="6"/>
+              </g>
+              <!-- Chisel Edge in End View -->
+              <g class="svg-hotspot" id="hs-chisel-end" onclick="selectPart('chisel')">
+                <line x1="432" y1="140" x2="458" y2="150" stroke="var(--secondary)" stroke-width="6"/>
+              </g>
+              <!-- Margin on End View rim -->
+              <g class="svg-hotspot" id="hs-margin-end" onclick="selectPart('margin')">
+                <path d="M375,125 A72,72 0 0,1 384,104" fill="none" stroke="var(--primary)" stroke-width="6"/>
+                <path d="M515,165 A72,72 0 0,1 506,186" fill="none" stroke="var(--primary)" stroke-width="6"/>
+              </g>
+
+              <!-- End view labels -->
+              <text x="445" y="242" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">CHISEL EDGE (PIPIH) DI PUSAT WEB</text>
+            </svg>
+          </div>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            Tip Interaksi: Klik elemen berwarna di gambar teknik atau gunakan tombol bernomor di atas untuk melihat rincian tiap bagian.
+          </p>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="block">
+          <div class="figure-label" id="part-role-label">Elemen Ujung Pahat</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.7rem; margin:var(--space-xs) 0 var(--space-md) 0;" id="part-title">Chisel Edge (Tepi Pahat Pipih)</h3>
+          <p id="part-desc" style="margin:0 0 var(--space-md) 0;"></p>
+          <div class="callout-stack" style="margin-top:var(--space-md);">
+            <div class="callout-box callout-box--analogy" id="part-analogy-wrap">
+              <span class="callout-tag callout-tag--analogy">Analogi Dosen</span>
+              <p id="part-analogy"></p>
+            </div>
+            <div class="callout-box callout-box--dosen">
+              <span class="callout-tag callout-tag--dosen">Mengapa Didesain Seperti Ini?</span>
+              <p id="part-why"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 4 -->
+    <!-- ===================================================================== -->
+    <section id="modul-4" class="module-section module-section--blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-badge kicker-badge--blue">Modul 04 · Mekanika Pemotongan &amp; Rumus GATE</span>
+          <h2 class="section-title">Sudut Point Angle (2&beta;), Variasi Rake Angle &amp; Uncut Chip Thickness</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-4" onclick="toggleModuleComplete(4)">Tandai Modul 4 Selesai</button>
+      </div>
+
+      <div class="split-layout">
+        <!-- Theory & Math Derivation -->
+        <div class="prose-col">
+          <p>
+            Ini adalah bagian paling penting untuk ujian kompetensi maupun GATE! Di mata kuliah pemotongan logam sebelumnya, kalian mengenal <em>single-point cutting tool</em> yang memiliki <em>side cutting edge angle</em>. Pada <em>twist drill</em>, peran sudut tersebut digantikan langsung oleh <strong>Point Angle (2&beta;)</strong>.
+          </p>
+
+          <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-lg) 0 var(--space-sm) 0;">1. Mengapa Rake Angle Berubah Sepanjang Mata Potong?</h3>
+          <p>
+            Berbeda dengan pahat bubut yang nilai <em>rake angle</em>-nya konstan, pada <em>twist drill</em> sudut heliks dan kecepatan potong berubah dari pusat ke tepi luar:
+          </p>
+          <p>
+            Di bagian pusat (<em>chisel edge</em>), <em>rake angle</em> bernilai <strong>negatif atau nol</strong>. Mata bor di titik pusat ini tidak menyayat mulus, melainkan mendorong dan menekan material logam ke samping. Semakin bergerak keluar ke arah tepi luar (<em>outer periphery</em>), <em>rake angle</em> terus meningkat hingga mencapai <strong>nilai positif maksimum</strong> di tepi luar, di mana pemotongan berlangsung paling tajam dan efisien!
+          </p>
+
+          <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-lg) 0 var(--space-sm) 0;">2. Penurunan Rumus Uncut Chip Thickness (t₁)</h3>
+          <p>
+            Misalkan mata bor turun dengan pemakanan total per putaran sebesar <strong>f</strong> (mm/rev). Karena <em>twist drill</em> memiliki <strong>2 mata potong (lips)</strong> yang simetris, beban pemakanan vertikal yang ditanggung masing-masing mata potong adalah <strong>f / 2</strong>.
+          </p>
+          <p>
+            Namun geram tidak terpotong ke arah vertikal—ia terukur tegak lurus (<em>normal</em>) terhadap sisi miring mata potong yang membentuk setengah sudut puncak sebesar <strong>&beta;</strong> terhadap sumbu bor. Dengan memproyeksikan vektor gerakan ke arah normal terhadap mata potong, kita peroleh:
+          </p>
+
+          <div class="formula-banner">
+            <div class="math-expr">
+              <span>t<sub>1</sub> =</span>
+              <span class="math-frac">
+                <span class="math-frac-num">f</span>
+                <span class="math-frac-den">2</span>
+              </span>
+              <span>&middot; sin(&beta;)</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:0.85rem;">
+              dengan Point Angle = 2&beta; (standar baja &approx; 118&deg; &rarr; &beta; = 59&deg;)
+            </div>
+          </div>
+
+          <div class="callout-stack">
+            <div class="callout-box callout-box--dosen">
+              <span class="callout-tag callout-tag--dosen">Lip Clearance Angle</span>
+              <p>Di belakang setiap <em>lip</em> wajib ada <strong>Lip Clearance Angle</strong> (sudut pembebas). Tanpanya, bagian punggung mata bor akan menggesek dasar lubang dan pahat mustahil masuk menembus benda kerja meski ditekan sekuat apa pun.</p>
+            </div>
+            <div class="callout-box callout-box--trap">
+              <span class="callout-tag callout-tag--trap">Jebakan Klasik Ujian GATE</span>
+              <p>Dua kesalahan paling sering di soal hitungan: (1) Memasukkan sudut puncak utuh <strong>118&deg;</strong> ke dalam sin(&beta;), padahal yang dipakai adalah setengah sudutnya yaitu <strong>59&deg;</strong>; (2) Lupa membagi <em>feed</em> <strong>f</strong> dengan <strong>2</strong> karena mengabaikan fakta bahwa twist drill memiliki dua mata potong!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mechanics Lab -->
+        <div class="diagram-frame">
+          <div class="diagram-header">
+            <h3 class="diagram-title">Simulator Geometri Sudut &amp; t₁</h3>
+            <span class="diagram-readout" id="lab4-t1-badge">t₁ = 0,171 mm</span>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-point-angle">Point Angle 2&beta; (derajat)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-point-angle" min="90" max="140" step="1" value="118" oninput="syncPointFromSlider(this.value)">
+              <input type="number" id="input-point-angle" min="90" max="140" step="1" value="118" oninput="syncPointFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-feed">Feed Rate per Putaran, f (mm/rev)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-feed" min="0.10" max="0.60" step="0.02" value="0.40" oninput="syncFeedFromSlider(this.value)">
+              <input type="number" id="input-feed" min="0.10" max="0.60" step="0.02" value="0.40" oninput="syncFeedFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-radial">Posisi Radial Sepanjang Lip, r / R (% dari Pusat ke Tepi Luar)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-radial" min="0" max="100" step="5" value="80" oninput="syncRadialFromSlider(this.value)">
+              <input type="number" id="input-radial" min="0" max="100" step="5" value="80" oninput="syncRadialFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 480 280" id="svg-lab4" role="img" aria-label="Diagram interaktif Point Angle, vektor f/2, t1, dan profil Rake Angle radial">
+              <!-- Left Side: Point Angle & Uncut Chip Thickness Vector -->
+              <text x="145" y="22" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">PROYEKSI SUDUT 2β &amp; t₁</text>
+              <!-- Axis -->
+              <line x1="145" y1="35" x2="145" y2="255" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- Dynamic Drill Tip & Chip Layer (updated via JS) -->
+              <polygon id="lab4-chip-band" points="65,115 145,195 225,115 225,135 145,215 65,135" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <polygon id="lab4-drill-cone" points="65,45 225,45 225,115 145,195 65,115" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Cutting lips highlight -->
+              <line id="lab4-lip-left" x1="65" y1="115" x2="145" y2="195" stroke="var(--tertiary)" stroke-width="5"/>
+              <line id="lab4-lip-right" x1="145" y2="195" x2="225" y1="115" stroke="var(--tertiary)" stroke-width="5"/>
+              <!-- Vector f/2 vertical arrow -->
+              <line x1="195" y1="145" x2="195" y2="188" stroke="var(--outline)" stroke-width="3"/>
+              <polygon points="195,194 189,182 201,182" fill="var(--outline)"/>
+              <text x="206" y="176" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">f/2</text>
+              <!-- Angle badge -->
+              <rect x="82" y="232" width="126" height="24" fill="var(--primary)"/>
+              <text id="lab4-angle-text" x="145" y="248" text-anchor="middle" fill="var(--on-primary)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2β = 118° (β = 59°)</text>
+
+              <!-- Divider -->
+              <line x1="290" y1="15" x2="290" y2="265" stroke="var(--outline-variant)" stroke-width="2"/>
+
+              <!-- Right Side: Radial Rake Angle Profile -->
+              <text x="385" y="22" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">PROFIL RAKE ANGLE RADIAL</text>
+              <!-- Zero baseline -->
+              <line x1="310" y1="165" x2="465" y2="165" stroke="var(--outline)" stroke-width="2"/>
+              <text x="310" y="180" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">0°</text>
+              <text x="310" y="230" fill="var(--error)" font-family="JetBrains Mono, monospace" font-size="10">NEGATIF</text>
+              <text x="412" y="55" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">+MAKS</text>
+              <!-- Curve from negative at r=0 to positive max at r=100 -->
+              <path d="M 320,215 Q 375,160 455,62" fill="none" stroke="var(--tertiary)" stroke-width="4"/>
+              <!-- Active marker point -->
+              <circle id="lab4-rake-dot" cx="428" cy="92" r="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+              <rect x="310" y="238" width="155" height="24" fill="var(--surface-container)"/>
+              <text id="lab4-rake-text" x="387" y="254" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">r/R = 80% → +24°</text>
+            </svg>
+          </div>
+
+          <div class="mini-stats-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Setengah Sudut (&beta;)</div>
+              <div class="mini-stat-val" id="stat-beta">59,0&deg;</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Feed per Lip (f/2)</div>
+              <div class="mini-stat-val" id="stat-fhalf">0,200 mm</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Uncut Chip (t₁)</div>
+              <div class="mini-stat-val" id="stat-t1">0,171 mm</div>
+            </div>
+          </div>
+          <p id="lab4-rake-explain" style="margin:var(--space-md) 0 0 0; font-size:0.9375rem;">
+            Pada r/R = 80% (dekat tepi luar), rake angle bernilai positif tinggi (+24&deg;) sehingga geram tersayat bersih dengan gaya potong efisien.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 5 -->
+    <!-- ===================================================================== -->
+    <section id="modul-5" class="module-section module-section--black">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker-badge">Modul 05 · Evaluasi Pemahaman &amp; Persiapan GATE</span>
+          <h2 class="section-title">Ruang Latihan Interaktif: Uji Naluri Insinyur Mesinmu</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn" id="btn-complete-5" onclick="toggleModuleComplete(5)">Tandai Modul 5 Selesai</button>
+          <button type="button" class="btn" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Reset Latihan</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid">
+        <!-- Active Question Card -->
+        <div class="block" id="quiz-card">
+          <div class="diagram-header">
+            <span class="kicker-badge kicker-badge--yellow" id="quiz-q-tag">SOAL 1 DARI 6 · KONSEP</span>
+            <span class="diagram-readout" id="quiz-status-badge">BELUM DIJAWAB</span>
+          </div>
+
+          <h3 id="quiz-question-text" style="font-family:var(--font-headline); font-size:1.35rem; line-height:1.3; margin:0 0 var(--space-md) 0;">
+            Memuat pertanyaan...
+          </h3>
+
+          <div class="quiz-options" id="quiz-options-container">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="quiz-feedback-box" class="quiz-feedback" hidden>
+            <strong id="quiz-feedback-title" style="display:block; margin-bottom:var(--space-xs);"></strong>
+            <p id="quiz-feedback-body" style="margin:0;"></p>
+          </div>
+
+          <div class="quiz-nav-row">
+            <button type="button" class="btn" id="btn-prev-q" onclick="stepQuestion(-1)">&larr; Sebelumnya</button>
+            <div class="question-dots" id="quiz-dots-row">
+              <!-- Populated by JS -->
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-next-q" onclick="stepQuestion(1)">Berikutnya &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Scoreboard & Checklist Summary -->
+        <div class="block block--paper">
+          <div class="figure-label">Rekap Progres Belajar</div>
+          <div class="figure-value" id="quiz-big-score" style="margin-bottom:var(--space-sm);">0 / 6 Benar</div>
+          <p id="quiz-summary-msg" style="margin:0 0 var(--space-lg) 0; color:var(--on-surface-variant);">
+            Belum ada soal yang dijawab. Mulai dari Soal 1 untuk menguji pemahamanmu terhadap materi kuliah Drilling &amp; Twist Drill!
+          </p>
+
+          <div style="border-top:var(--border-thick); padding-top:var(--space-md);">
+            <div class="figure-label" style="margin-bottom:var(--space-sm);">Ceklist Penguasaan Modul</div>
+            <ul style="list-style:none; padding:0; margin:0; display:grid; gap:var(--space-xs);" id="module-checklist">
+              <li id="chk-1">[ ] Modul 1: Paradoks Ukuran 32 mm</li>
+              <li id="chk-2">[ ] Modul 2: Operasi Pembuatan Lubang</li>
+              <li id="chk-3">[ ] Modul 3: Anatomi 7 Bagian Twist Drill</li>
+              <li id="chk-4">[ ] Modul 4: Mekanika 2&beta;, Rake &amp; t₁</li>
+              <li id="chk-5">[ ] Modul 5: Evaluasi Latihan GATE</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lecture-footer">
+      <div>
+        <strong>Sumber Materi:</strong> Disusun dari kuliah <em>Production Technology 11 | Drilling | Mechanical Engineering | GATE 2024 Series</em>.
+      </div>
+      <div>
+        Progres latihan dan pengaturan simulator tersimpan otomatis di sesi aplikasi Anda.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Backticks used for all strings per Defensive JS rules)
+    // =========================================================================
+    const OPERATIONS_DATA = {
+      reaming: {
+        title: `Reaming — Finishing Presisi Tinggi`,
+        badge: `MULTI-POINT GENAP`,
+        category: `Operasi Penyempurnaan Ukuran`,
+        heading: `Reaming`,
+        desc: `Reaming adalah operasi finishing untuk menyempurnakan ketepatan ukuran dan kehalusan dinding lubang hasil drilling. Karena hanya membuang material sangat tipis (misalnya dari 31,8 mm menjadi tepat 32,0 mm, yakni 0,1 mm per sisi), pemulihan elastis yang terjadi hanya dalam skala mikrometer.`,
+        analogy: `Seperti memoles dinding terowongan dengan amplas halus agar ukurannya presisi mikrometer—bukan menggali ulang dari nol.`,
+        dosenNote: `Pertanyaan klasik ujian: Mengapa reamer selalu memiliki jumlah mata potong GENAP (even number)? Jawabannya adalah untuk menyeimbangkan gaya potong (balance cutting forces) di setiap sisi lubang agar pahat tidak bergetar dan lubang tetap bulat sempurna.`,
+        toolType: `Multi-point (Mata Genap)`,
+        createNew: `Tidak (Wajib Pra-Lubang)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Reaming">
+          <rect x="40" y="75" width="340" height="125" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="145" y="75" width="130" height="125" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="152" y="25" width="116" height="160" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="175" y1="25" x2="175" y2="185" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="210" y1="25" x2="210" y2="185" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="245" y1="25" x2="245" y2="185" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="145" y="75" width="7" height="110" fill="var(--tertiary)"/>
+          <rect x="268" y="75" width="7" height="110" fill="var(--tertiary)"/>
+          <text x="210" y="212" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SAYATAN TIPIS ~0,1 mm PER SISI</text>
+        </svg>`
+      },
+      boring: {
+        title: `Boring — Memperbesar Diameter Lubang`,
+        badge: `SINGLE-POINT TOOL`,
+        category: `Operasi Pembesaran Lubang`,
+        heading: `Boring`,
+        desc: `Boring digunakan untuk memperbesar diameter lubang yang sudah ada sebelumnya menggunakan pahat bermata potong tunggal (single-point cutting tool) yang dipasang pada boring bar. Boring tidak dapat menciptakan lubang dari material padat tanpa lubang awal.`,
+        analogy: `Seperti memperlebar terowongan awal menggunakan alat pahat khusus secara bertahap, ketimbang mencoba mengebor sekali jalan dengan bor raksasa.`,
+        dosenNote: `Mahasiswa bertanya: "Mengapa tidak langsung beli mata bor 100 mm saja?" Karena mata bor berdiameter raksasa sangat langka di pasaran, harga pahatnya mahal, konsumsi dayanya luar biasa besar, dan membutuhkan mesin berkapasitas raksasa. Jauh lebih ekonomis membuat lubang awal kecil lalu memperbesarnya dengan boring!`,
+        toolType: `Single-Point Cutting Tool`,
+        createNew: `Tidak (Wajib Pra-Lubang)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Boring">
+          <rect x="40" y="75" width="340" height="125" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="135" y="75" width="150" height="125" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="188" y="20" width="44" height="150" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="188,145 135,155 188,165" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="232,145 285,155 232,165" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="210" y1="12" x2="210" y2="200" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SINGLE-POINT BORING BAR MEMPERLEBAR LUBANG</text>
+        </svg>`
+      },
+      broaching: {
+        title: `Broaching — Super Finishing Sekali Lewat`,
+        badge: `50–60 GIGI BERTAHAP`,
+        category: `Operasi Super Finishing`,
+        heading: `Broaching`,
+        desc: `Broaching menarik atau mendorong sebuah batang pahat panjang (broach) yang memiliki 50 hingga 60 mata potong dengan diameter yang meningkat secara bertahap. Jarak antar gigi disebut pitch dan kenaikan tinggi tiap gigi disebut rise per tooth.`,
+        analogy: `Seperti barisan 60 tukang serut kayu yang berbaris rapi: tukang pertama menyerut sangat tipis, tukang kedua sedikit lebih dalam, hingga tukang terakhir menghasilkan permukaan sehalus cermin dalam satu tarikan.`,
+        dosenNote: `Karena feed per gigi (rise per tooth) sangat kecil, broaching menghasilkan kualitas permukaan super halus (mirror-like finish). Namun kekurangannya: pahat broach dan mesin broaching sangat mahal serta sulit dibuat.`,
+        toolType: `Multi-Tooth (50–60 Gigi)`,
+        createNew: `Tidak (Untuk Finishing/Profil)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Broaching">
+          <rect x="40" y="75" width="340" height="125" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="150" y="75" width="120" height="125" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="178,20 242,20 256,195 164,195" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <line x1="175" y1="50" x2="245" y2="50" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="172" y1="80" x2="248" y2="80" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="169" y1="110" x2="251" y2="110" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="166" y1="140" x2="254" y2="140" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="165" y1="170" x2="255" y2="170" stroke="var(--outline)" stroke-width="2"/>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">PITCH &amp; RISE PER TOOTH MENAIK BERTAHAP</text>
+        </svg>`
+      },
+      trepanning: {
+        title: `Trepanning (Core Cutting) — Hemat Energi`,
+        badge: `HEMAT ENERGI`,
+        category: `Pembuatan Lubang Berdiameter Besar`,
+        heading: `Trepanning / Core Cutting`,
+        desc: `Untuk membuat lubang berdiameter besar pada pelat atau beton tanpa menghancurkan seluruh material bagian tengah menjadi serbuk geram, digunakan pahat berbentuk pipa berongga dengan mata potong hanya di keliling luarnya (periphery).`,
+        analogy: `Seperti cetakan kue donat berlubang di tengah: kita cukup menyayat keliling lingkaran luarnya lalu mengangkat inti padatnya, jauh lebih hemat energi daripada menggerus seluruh adonan menjadi remah halus.`,
+        dosenNote: `Ingat prinsip energi pemesinan: energi yang dikonsumsi berbanding lurus dengan volume material yang diubah menjadi geram! Karena Trepanning hanya memotong cincin keliling (annular ring) dan menyisakan core padat, penghematan energinya sangat drastis. Contoh nyatanya ada pada alat core cutting saat memasang pipa AC menembus dinding beton.`,
+        toolType: `Hollow Pipe + Peripheral Edges`,
+        createNew: `Ya (Lubang Besar)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Trepanning atau Core Cutting">
+          <rect x="40" y="100" width="340" height="95" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="130" y="100" width="160" height="95" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Solid remaining core -->
+          <rect x="160" y="100" width="100" height="95" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <!-- Pipe cutter walls -->
+          <rect x="132" y="25" width="24" height="145" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="264" y="25" width="24" height="145" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="132" y="25" width="156" height="22" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="210" y="152" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">INTI PADAT</text>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">HANYA MENYAYAT KELILING LUAR</text>
+        </svg>`
+      },
+      gundrilling: {
+        title: `Gundrilling & Peck Drilling — Lubang Dalam`,
+        badge: `COOLANT BERTEKANAN`,
+        category: `Pengeboran Lubang Dalam (Deep Hole)`,
+        heading: `Gundrilling`,
+        desc: `Saat mengebor lubang yang sangat dalam, geram terjebak di dasar dan cairan pendingin (cutting fluid) dari luar gagal mencapai ujung potong. Gundrilling mengatasi ini dengan saluran internal tepat di sumbu bor untuk memompa pendingin bertekanan tinggi langsung ke zona potong.`,
+        analogy: `Seperti selang pemadam bertekanan tinggi yang ditanam di dalam pipa bor untuk menyemburkan pendingin sekaligus meniup serpihan logam keluar dari sumur dalam.`,
+        dosenNote: `Selain gundrilling, untuk lubang yang agak dalam di bengkel konvensional dilakukan Peck Drilling—bor masuk sebentar lalu ditarik keluar berulang kali untuk mematahkan dan membuang geram agar mata bor tidak macet atau patah.`,
+        toolType: `Internal Coolant Channel`,
+        createNew: `Ya (Lubang Sangat Dalam)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Gundrilling dengan aliran pendingin internal">
+          <rect x="40" y="65" width="340" height="135" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="160" y="65" width="100" height="135" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="172" y="20" width="76" height="165" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <!-- Central coolant channel -->
+          <rect x="202" y="20" width="16" height="165" fill="var(--tertiary)"/>
+          <!-- Coolant pressure exiting tip and flushing chips up -->
+          <path d="M210,185 C195,195 170,185 166,145 L166,50" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="6 4"/>
+          <path d="M210,185 C225,195 250,185 254,145 L254,50" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="6 4"/>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SALURAN TENGAH MEMOMPA FLUIDA &amp; MENDORONG GERAM</text>
+        </svg>`
+      },
+      counterboring: {
+        title: `Counterboring — Garasi Kepala Baut Silindris`,
+        badge: `DWELL G04 (END MILL)`,
+        category: `Modifikasi Ujung Lubang`,
+        heading: `Counterboring`,
+        desc: `Counterboring memperbesar bagian atas lubang secara silindris dengan dasar datar (umumnya menggunakan proses end milling) sehingga kepala baut silindris atau mur dapat duduk tenggelam dan tidak menonjol keluar dari permukaan komponen mesin.`,
+        analogy: `Seperti garasi atau tempat parkir berbentuk silinder rata khusus untuk kepala baut agar permukaannya rata dan aman saat komponen bergerak.`,
+        dosenNote: `Bagaimana cara membuat pojok dasar counterbore yang tajam dan rata pada mesin CNC? Gunakan instruksi DWELL (G04) selama beberapa detik di akhir langkah pemakanan agar pahat tetap berputar di tempat dan membersihkan sudut tajam tanpa beranjak.`,
+        toolType: `End Mill / Counterbore`,
+        createNew: `Tidak (Modifikasi Mulut Lubang)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Counterboring">
+          <rect x="40" y="80" width="340" height="115" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <!-- Stepped cylindrical recess -->
+          <polygon points="120,80 300,80 300,128 245,128 245,195 175,195 175,128 120,128" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <!-- Bolt seated flush -->
+          <rect x="132" y="84" width="156" height="42" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="180" y="126" width="60" height="69" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="210" y="110" text-anchor="middle" fill="var(--on-primary-container)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KEPALA BAUT RATA</text>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LUBANG BERTINGKAT SILINDRIS RATA</text>
+        </svg>`
+      },
+      countersinking: {
+        title: `Countersinking — Garasi Kepala Sekrup Tirus`,
+        badge: `KERUCUT TIRUS`,
+        category: `Modifikasi Ujung Lubang`,
+        heading: `Countersinking`,
+        desc: `Countersinking membuat mulut lubang berbentuk kerucut tirus menggunakan alat khusus (special sinking tool) sebagai tempat duduk kepala sekrup tirus (flat-head screw) agar rata dengan permukaan pelat.`,
+        analogy: `Jika counterboring adalah garasi silinder rata, countersinking adalah garasi berbentuk kerucut tirus tempat kepala sekrup kerucut bersembunyi rata dengan permukaan benda.`,
+        dosenNote: `Pastikan membedakan dua istilah ini di ujian: Counterboring = dudukan silindris datar untuk kepala baut/mur (bolt head & nut); Countersinking = dudukan kerucut tirus untuk kepala sekrup (screw head).`,
+        toolType: `Special Countersink Tool`,
+        createNew: `Tidak (Modifikasi Mulut Lubang)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Countersinking">
+          <rect x="40" y="80" width="340" height="115" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="115,80 305,80 245,130 245,195 175,195 175,130" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="124,82 296,82 242,128 178,128" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="178" y="128" width="64" height="67" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="210" y="64" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">KEPALA SEKRUP TIRUS RATA PERMUKAAN</text>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LUBANG KERUCUT TIRUS</text>
+        </svg>`
+      },
+      spotfacing: {
+        title: `Spot Facing — Bidang Duduk Rata Sekitar Lubang`,
+        badge: `PERATAAN PERMUKAAN`,
+        category: `Modifikasi Permukaan Mulut Lubang`,
+        heading: `Spot Facing`,
+        desc: `Spot facing memotong sangat tipis bagian permukaan kasar di sekeliling lubang agar membentuk bidang kontak yang rata dan tegak lurus sumbu lubang sebagai dudukan kepala baut atau ring (washer).`,
+        analogy: `Seperti meratakan tanah berlumpur tepat di sekitar tiang pondasi agar pelat penahannya bisa duduk rata tanpa miring.`,
+        dosenNote: `Seperti counterboring, operasi spot facing pada mesin CNC juga memanfaatkan perintah DWELL agar bidang dudukan baut bersih rata sempurna tanpa meninggalkan garis bekas langkah cutter.`,
+        toolType: `Spot Facer / End Mill`,
+        createNew: `Tidak (Meratakan Mulut Lubang)`,
+        svg: `<svg viewBox="0 0 420 220" role="img" aria-label="Diagram operasi Spot Facing">
+          <path d="M40,92 L120,92 L120,104 L300,104 L300,92 L380,92 L380,195 L40,195 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="175" y="104" width="70" height="91" fill="var(--background)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="122" y="96" width="176" height="8" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="210" y="72" text-anchor="middle" fill="var(--on-surface)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">BIDANG RATA TIPIS UNTUK RING / BAUT</text>
+          <text x="210" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SPOT FACING (MENGGUNAKAN DWELL)</text>
+        </svg>`
+      }
+    };
+
+    const PARTS_DATA = {
+      chisel: {
+        tag: `CHISEL EDGE`,
+        role: `Elemen Pusat Ujung Pahat`,
+        title: `Chisel Edge (Tepi Pahat Pipih)`,
+        desc: `Jika diperhatikan tepat di puncak paling ujung mata bor, bentuknya bukanlah titik lancip seperti jarum, melainkan sebuah garis datar/pipih pendek yang menghubungkan kedua mata potong utama (lip).`,
+        analogy: `Bayangkan ujung mata cangkul atau ujung obeng minus yang pipih dan sedikit tumpul. Di pusat ini, pahat lebih banyak menekan/mendorong material ketimbang menyayat halus.`,
+        why: `Jika ujung paling tengah dibuat runcing sempurna seperti ujung jarum, begitu mata bor menyentuh permukaan logam keras di bawah beban aksial besar, titik ujung itu akan langsung patah seketika! Adanya bidang pipih Chisel Edge inilah yang menjaga keawetan umur pahat (drill life).`
+      },
+      lip: {
+        tag: `LIP / CUTTING EDGE`,
+        role: `Mata Potong Utama`,
+        title: `Lip (Cutting Edge)`,
+        desc: `Dua sisi tajam simetris di bagian kerucut ujung mata bor yang secara aktif menyayat benda kerja dan menghasilkan geram (chip) saat bor berputar.`,
+        analogy: `Ibarat dua bilah pisau kembar yang berputar serempak: keduanya harus sama panjang dan simetris agar tarikan potongnya seimbang.`,
+        why: `Jumlahnya dua (genap) agar gaya potong radial saling meniadakan. Jika salah satu lip diasah tidak sama panjang atau sudutnya miring, bor akan menyimpang eksentrik dan menghasilkan lubang yang membesar tidak karuan.`
+      },
+      flute: {
+        tag: `FLUTE HELIKS`,
+        role: `Alur Spiral Evakuasi`,
+        title: `Flute (Alur Heliks)`,
+        desc: `Dua alur spiral yang membelit sepanjang badan mata bor mulai dari ujung potong hingga mendekati pangkal shank.`,
+        analogy: `Tangga spiral atau eskalator serpihan logam! Tanpa tangga spiral ini, geram panas akan menumpuk di dasar lubang sempit hingga mengunci dan mematahkan mata bor.`,
+        why: `Flute menjalankan tiga fungsi sekaligus: (1) Jalur keluarnya geram ke atas, (2) Jalur masuknya cairan pendingin (cutting fluid) ke ujung potong, dan (3) Sudut kemiringan heliksnya membentuk rake angle positif pada tepi luar mata potong.`
+      },
+      web: {
+        tag: `WEB`,
+        role: `Tulang Punggung Inti`,
+        title: `Web (Inti Tengah Bor)`,
+        desc: `Kolom logam padat di pusat penampang mata bor yang memisahkan kedua alur flute di kiri dan kanannya. Ujung paling depan dari web inilah yang membentuk chisel edge.`,
+        analogy: `Seperti tulang punggung atau tiang inti beton di dalam gedung bertangga spiral yang menahan seluruh struktur agar tidak terpuntir patah.`,
+        why: `Web memberikan kekakuan mekanis (rigidity) agar twist drill sanggup menahan torsi besar dan gaya dorong aksial tanpa melengkung atau patah.`
+      },
+      margin: {
+        tag: `MARGIN`,
+        role: `Pemandu Diameter Luar`,
+        title: `Margin`,
+        desc: `Pita sempit yang sedikit menonjol di sepanjang tepi terluar bagian land (mengikuti alur flute). Bagian inilah yang menyentuh dan memandu bor di dalam dinding lubang.`,
+        analogy: `Seperti rel pemandu atau bantalan geser tipis di sisi luar bor agar bor melaju lurus dan tidak bergesekan di seluruh permukaan badannya.`,
+        why: `Hanya pita sempit margin yang berdiameter penuh, sedangkan area land di belakangnya dikurangi sedikit diameternya (body clearance) agar gesekan dan panas terhadap dinding lubang seminimal mungkin.`
+      },
+      body: {
+        tag: `BODY (BACK TAPER)`,
+        role: `Badan Utama Bersalur`,
+        title: `Body (dengan Back Taper)`,
+        desc: `Bagian utama mata bor antara ujung potong hingga leher (neck) tempat flute dan margin berada. Diameternya dibuat sedikit mengecil ke arah belakang (back taper).`,
+        analogy: `Seperti perahu yang sedikit meruncing ke buritan agar tidak menyeret dinding saluran air yang baru saja dilewatinya.`,
+        why: `Sebagaimana ditekankan di kuliah: jika badan bor tidak tirus mengecil ke belakang, badan bor akan terus menggesek dan menghantam dinding lubang yang sudah selesai dimesin sehingga merusak kualitas permukaan dan memicu panas berlebih!`
+      },
+      shank: {
+        tag: `SHANK`,
+        role: `Pangkal Pencekam`,
+        title: `Shank`,
+        desc: `Bagian pangkal mata bor yang mulus (silindris lurus atau tirus Morse Taper) untuk dicekam pada chuck atau spindel mesin bor.`,
+        analogy: `Seperti gagang perkakas tempat tangan mesin mencengkeram kuat untuk menyalurkan tenaga putar (torsi) dan dorongan ke bawah (feed).`,
+        why: `Shank harus kokoh, bebas alur, dan sepusat dengan sumbu putar spindel agar runout (ketidaksepusatan) bisa ditekan serendah mungkin.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        tag: `SOAL 1 DARI 6 · PARADOKS UKURAN`,
+        q: `Sebuah mata bor bertanda "32 HSS" digunakan untuk mengebor pelat baja. Mengapa diameter lubang yang dihasilkan umumnya sekitar 31,8 mm, padahal diameter fisik mata bornya terukur ~31,7 mm?`,
+        options: [
+          `Pabrik selalu salah cetak label 32 HSS pada pahat 31,7 mm`,
+          `Pahat sengaja dibuat undersized (31,7 mm); getaran/runout eksentrik memperlebar lubang ke ~31,8 mm sehingga tersisa 0,1 mm/sisi untuk reaming`,
+          `Logam benda kerja memuai permanen sebesar 0,2 mm setelah dingin`,
+          `Chisel edge membuat lubang menyusut drastis lebih kecil dari ukuran fisik bor`
+        ],
+        correct: 1,
+        explain: `Tepat sekali! Produsen sengaja membuat diameter fisik bor sedikit lebih kecil (31,7 mm). Saat berputar, gerakan eksentrik/runout membuat lubang lebih besar dari bor (menjadi 31,8 mm), namun masih menyisakan ~0,1 mm per sisi agar bisa diselesaikan secara presisi dengan Reaming.`
+      },
+      {
+        tag: `SOAL 2 DARI 6 · REAMING`,
+        q: `Mengapa sebuah Reamer selalu dirancang memiliki jumlah mata potong GENAP (even number of cutting edges) dan hanya membuang material sangat tipis (~0,1 mm/sisi)?`,
+        options: [
+          `Agar gaya potong saling menyeimbangkan (balance) dan pemulihan elastis hanya berskala mikrometer`,
+          `Karena jumlah mata potong ganjil tidak bisa berputar searah jarum jam`,
+          `Untuk memperbesar lubang dari 32 mm menjadi 100 mm dalam satu langkah`,
+          `Agar geram menumpuk di dasar lubang dan memadatkan dinding`
+        ],
+        correct: 0,
+        explain: `Benar! Mata potong genap menyeimbangkan gaya potong di kedua sisi agar pahat tidak oleng. Sementara pembuangan material yang sangat tipis memastikan pemulihan elastis (elastic recovery) terjadi hanya dalam skala mikrometer.`
+      },
+      {
+        tag: `SOAL 3 DARI 6 · HEMAT ENERGI`,
+        q: `Anda perlu membuat lubang berdiameter besar (misal 100 mm) menembus dinding atau pelat tebal dengan konsumsi energi mesin yang paling hemat. Metode mana yang paling tepat?`,
+        options: [
+          `Twist drill padat berdiameter 100 mm`,
+          `Broaching 60 gigi dari kondisi pelat padat tanpa lubang awal`,
+          `Trepanning / Core Cutting (pahat pipa bermata potong di keliling luar)`,
+          `Countersinking bertahap dengan sudut tirus`
+        ],
+        correct: 2,
+        explain: `Cerdas! Trepanning (seperti cetakan donat) hanya menyayat cincin keliling luar dan menyisakan inti padat di tengah. Karena energi sebanding dengan volume material yang diubah menjadi geram, metode ini sangat menghemat energi.`
+      },
+      {
+        tag: `SOAL 4 DARI 6 · ANATOMI BOR`,
+        q: `Mengapa bagian paling ujung tengah sebuah Twist Drill berupa bidang pipih (Chisel Edge) dan TIDAK dibuat runcing tajam seperti jarum?`,
+        options: [
+          `Untuk memperbesar ukuran lubang melebihi diameter nominal`,
+          `Agar titik ujung tidak langsung patah saat pertama kali menekan logam keras sehingga menjaga drill life`,
+          `Agar cairan pendingin bisa keluar dari ujung jarum`,
+          `Supaya mata bor bisa digunakan sebagai alat countersinking`
+        ],
+        correct: 1,
+        explain: `Tepat! Jika ujung tengah dibuat tajam runcing seperti titik/jarum, ia akan langsung patah begitu menyentuh benda kerja logam. Bidang pipih Chisel Edge (ibarat ujung cangkul/obeng minus) menjaga ketahanan umur pahat.`
+      },
+      {
+        tag: `SOAL 5 DARI 6 · RAKE ANGLE`,
+        q: `Bagaimana karakteristik nilai Rake Angle di sepanjang sisi potong (lip) sebuah Twist Drill?`,
+        options: [
+          `Konstan sama di seluruh panjang lip dari pusat hingga tepi luar`,
+          `Positif maksimum di bagian tengah (chisel edge) dan negatif di tepi luar`,
+          `Negatif atau nol di pusat (chisel edge), lalu meningkat hingga positif maksimum di tepi luar`,
+          `Selalu bernilai 90 derajat sepanjang alur shank`
+        ],
+        correct: 2,
+        explain: `Benar sekali! Di pusat (chisel edge) rake angle bernilai negatif/nol sehingga cenderung mendorong dan menekan material. Makin ke tepi luar (outer periphery), sudut heliks dan rake angle meningkat hingga positif maksimum.`
+      },
+      {
+        tag: `SOAL 6 DARI 6 · HITUNGAN GATE`,
+        q: `Sebuah Twist Drill standar memiliki Point Angle 2β = 118° dan bekerja dengan feed rate f = 0,40 mm/rev. Berapakah ketebalan geram tak terpotong (uncut chip thickness, t₁) pada masing-masing mata potong? (Diketahui sin 59° ≈ 0,857; sin 118° ≈ 0,883)`,
+        options: [
+          `0,343 mm`,
+          `0,353 mm`,
+          `0,171 mm`,
+          `0,200 mm`
+        ],
+        correct: 2,
+        explain: `Mantap! Rumusnya adalah t₁ = (f / 2) × sin(β). Karena 2β = 118°, maka β = 59°, dan f / 2 = 0,40 / 2 = 0,20 mm. Jadi t₁ = 0,20 × sin(59°) = 0,20 × 0,8572 ≈ 0,171 mm. Hati-hati terhadap opsi pengecoh 0,343 mm (lupa bagi 2)!`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      completedModules: [],
+      runout: 0.05,
+      lab1Mode: `drill`,
+      selectedOp: `reaming`,
+      selectedPart: `chisel`,
+      pointAngle: 118,
+      feedRate: 0.40,
+      radialPos: 80,
+      currentQ: 0,
+      quizAnswers: {}
+    };
+
+    function formatIdNum(val, decimals) {
+      return Number(val).toFixed(decimals).replace(`.`, `,`);
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    function applyStateToUI() {
+      // Module completion badges
+      for (let m = 1; m <= 5; m++) {
+        const done = appState.completedModules.includes(m);
+        const btn = document.getElementById(`btn-complete-${m}`);
+        const nav = document.getElementById(`nav-mod-${m}`);
+        const chk = document.getElementById(`chk-${m}`);
+        if (btn) {
+          btn.classList.toggle(`is-complete`, done);
+          btn.textContent = done ? `Modul ${m} Selesai ✓` : `Tandai Modul ${m} Selesai`;
+        }
+        if (nav) {
+          nav.classList.toggle(`is-done`, done);
+        }
+        if (chk) {
+          const labels = [
+            ``,
+            `Modul 1: Paradoks Ukuran 32 mm`,
+            `Modul 2: Operasi Pembuatan Lubang`,
+            `Modul 3: Anatomi 7 Bagian Twist Drill`,
+            `Modul 4: Mekanika 2β, Rake & t₁`,
+            `Modul 5: Evaluasi Latihan GATE`
+          ];
+          chk.textContent = (done ? `[✓] ` : `[ ] `) + labels[m];
+          chk.style.fontWeight = done ? `700` : `400`;
+        }
+      }
+      const progEl = document.getElementById(`module-progress-readout`);
+      if (progEl) {
+        progEl.textContent = `MODUL SELESAI: ${appState.completedModules.length}/5`;
+      }
+
+      // Sync Lab 1 inputs
+      const sr = document.getElementById(`slider-runout`);
+      const ir = document.getElementById(`input-runout`);
+      if (sr) sr.value = appState.runout;
+      if (ir) ir.value = appState.runout;
+      updateLab1View();
+
+      // Sync Op & Part
+      renderOperation(appState.selectedOp);
+      renderPart(appState.selectedPart);
+
+      // Sync Lab 4 inputs
+      const sp = document.getElementById(`slider-point-angle`);
+      const ip = document.getElementById(`input-point-angle`);
+      const sf = document.getElementById(`slider-feed`);
+      const inf = document.getElementById(`input-feed`);
+      const srd = document.getElementById(`slider-radial`);
+      const ird = document.getElementById(`input-radial`);
+      if (sp) sp.value = appState.pointAngle;
+      if (ip) ip.value = appState.pointAngle;
+      if (sf) sf.value = appState.feedRate;
+      if (inf) inf.value = appState.feedRate;
+      if (srd) srd.value = appState.radialPos;
+      if (ird) ird.value = appState.radialPos;
+      updateLab4View();
+
+      // Render Quiz
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // MODULE COMPLETION HANDLER
+    // =========================================================================
+    function toggleModuleComplete(modNum) {
+      const idx = appState.completedModules.indexOf(modNum);
+      if (idx === -1) {
+        appState.completedModules.push(modNum);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      applyStateToUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // MODULE 1 LAB HANDLERS
+    // =========================================================================
+    function syncRunoutFromSlider(val) {
+      const num = Math.max(0, Math.min(0.25, parseFloat(val) || 0));
+      appState.runout = num;
+      const numInput = document.getElementById(`input-runout`);
+      if (numInput) numInput.value = num;
+      updateLab1View();
+      saveState();
+    }
+
+    function syncRunoutFromNumber(val) {
+      const num = Math.max(0, Math.min(0.25, parseFloat(val) || 0));
+      appState.runout = num;
+      const sliderInput = document.getElementById(`slider-runout`);
+      if (sliderInput) sliderInput.value = num;
+      updateLab1View();
+      saveState();
+    }
+
+    function setLab1Mode(mode) {
+      appState.lab1Mode = mode;
+      updateLab1View();
+      saveState();
+    }
+
+    function updateLab1View() {
+      const isReam = appState.lab1Mode === `ream`;
+      const btnDrill = document.getElementById(`btn-mode-drill`);
+      const btnReam = document.getElementById(`btn-mode-ream`);
+      const statusEl = document.getElementById(`lab1-status`);
+      const toolEl = document.getElementById(`lab1-tool`);
+      const toolLabel = document.getElementById(`lab1-tool-label`);
+      const holeLabel = document.getElementById(`lab1-hole-label`);
+      const wallL = document.getElementById(`lab1-wall-left`);
+      const wallR = document.getElementById(`lab1-wall-right`);
+      const eccArrow = document.getElementById(`lab1-ecc-arrow`);
+      const statTool = document.getElementById(`stat-tool-dia`);
+      const statHole = document.getElementById(`stat-hole-dia`);
+      const statRec = document.getElementById(`stat-recovery`);
+      const explain = document.getElementById(`lab1-explanation`);
+
+      if (btnDrill) btnDrill.classList.toggle(`is-active`, !isReam);
+      if (btnReam) btnReam.classList.toggle(`is-active`, isReam);
+
+      if (isReam) {
+        if (statusEl) statusEl.textContent = `MODE: REAMING PRESISI`;
+        if (statTool) statTool.textContent = `32,00 mm (Reamer)`;
+        if (statHole) statHole.textContent = `32,00 mm`;
+        if (statRec) statRec.textContent = `Mikrometer (~µm)`;
+        if (toolLabel) toolLabel.textContent = `REAMER: 32,00 mm`;
+        if (holeLabel) holeLabel.textContent = `LUBANG AKHIR: 32,00 mm`;
+        if (wallL) wallL.setAttribute(`width`, `60`);
+        if (wallR) {
+          wallR.setAttribute(`x`, `370`);
+          wallR.setAttribute(`width`, `60`);
+        }
+        if (toolEl) {
+          toolEl.setAttribute(`x`, `92`);
+          toolEl.setAttribute(`width`, `276`);
+          toolEl.setAttribute(`fill`, `var(--tertiary)`);
+        }
+        if (toolLabel) toolLabel.setAttribute(`fill`, `var(--on-primary)`);
+        if (eccArrow) eccArrow.setAttribute(`x2`, `230`);
+        if (explain) {
+          explain.textContent = `Setelah lubang kasar 31,80 mm terbentuk, Reamer hanya menyayat 0,10 mm per sisi dengan mata potong genap yang seimbang. Elastic recovery hanya beberapa mikrometer—lubang mencapai tepat 32,00 mm!`;
+        }
+      } else {
+        const physicalDia = 31.70;
+        const actualHole = physicalDia + 2 * appState.runout;
+        const oversizeWarning = actualHole > 32.005;
+        if (statusEl) statusEl.textContent = oversizeWarning ? `PERINGATAN: LUBANG OVERSIZE!` : `MODE: DRILLING KASAR`;
+        if (statTool) statTool.textContent = `31,70 mm (32 HSS)`;
+        if (statHole) statHole.textContent = `${formatIdNum(actualHole, 2)} mm`;
+        if (statRec) statRec.textContent = `Tinggi (Mass)`;
+        if (toolLabel) toolLabel.textContent = `FISIK BOR: 31,70 mm`;
+        if (holeLabel) holeLabel.textContent = `LUBANG AKTUAL: ${formatIdNum(actualHole, 2)} mm`;
+
+        const extraGap = Math.round(appState.runout * 85);
+        const leftWallW = Math.max(45, 80 - extraGap);
+        const rightWallX = Math.min(385, 350 + extraGap);
+        const rightWallW = 430 - rightWallX;
+        if (wallL) wallL.setAttribute(`width`, String(leftWallW));
+        if (wallR) {
+          wallR.setAttribute(`x`, String(rightWallX));
+          wallR.setAttribute(`width`, String(rightWallW));
+        }
+        if (toolEl) {
+          const shiftX = Math.round(appState.runout * 40);
+          toolEl.setAttribute(`x`, String(118 + shiftX));
+          toolEl.setAttribute(`width`, `224`);
+          toolEl.setAttribute(`fill`, `var(--primary-container)`);
+        }
+        if (eccArrow) eccArrow.setAttribute(`x2`, String(230 + Math.round(appState.runout * 90)));
+
+        if (explain) {
+          if (oversizeWarning) {
+            explain.textContent = `Hati-hati! Karena runout radial terlalu besar (${formatIdNum(appState.runout, 2)} mm), lubang melebar menjadi ${formatIdNum(actualHole, 2)} mm—sudah melewati target 32,00 mm dan tidak bisa lagi diperbaiki oleh Reaming!`;
+          } else {
+            const remPerSide = (32.00 - actualHole) / 2;
+            explain.textContent = `Dengan runout radial ${formatIdNum(appState.runout, 2)} mm (total ayunan +${formatIdNum(2 * appState.runout, 2)} mm), mata bor 31,70 mm menyayat lubang sebesar ${formatIdNum(actualHole, 2)} mm—masih menyisakan ${formatIdNum(remPerSide, 2)} mm per sisi untuk tahap Reaming.`;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODULE 2 OPERATION EXPLORER
+    // =========================================================================
+    function selectOperation(opKey) {
+      if (!OPERATIONS_DATA[opKey]) return;
+      appState.selectedOp = opKey;
+      renderOperation(opKey);
+      saveState();
+    }
+
+    function renderOperation(opKey) {
+      const data = OPERATIONS_DATA[opKey];
+      if (!data) return;
+      Object.keys(OPERATIONS_DATA).forEach(function (k) {
+        const b = document.getElementById(`op-btn-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === opKey);
+      });
+      const elTitle = document.getElementById(`op-diagram-title`);
+      const elBadge = document.getElementById(`op-diagram-badge`);
+      const elSvg = document.getElementById(`op-svg-container`);
+      const elAnalogy = document.getElementById(`op-analogy-text`);
+      const elCat = document.getElementById(`op-category-label`);
+      const elHead = document.getElementById(`op-detail-heading`);
+      const elDesc = document.getElementById(`op-detail-desc`);
+      const elNote = document.getElementById(`op-dosen-note`);
+      const elTool = document.getElementById(`op-tool-type`);
+      const elNew = document.getElementById(`op-create-new`);
+
+      if (elTitle) elTitle.textContent = data.title;
+      if (elBadge) elBadge.textContent = data.badge;
+      if (elSvg) elSvg.innerHTML = data.svg;
+      if (elAnalogy) elAnalogy.textContent = data.analogy;
+      if (elCat) elCat.textContent = data.category;
+      if (elHead) elHead.textContent = data.heading;
+      if (elDesc) elDesc.textContent = data.desc;
+      if (elNote) elNote.textContent = data.dosenNote;
+      if (elTool) elTool.textContent = data.toolType;
+      if (elNew) elNew.textContent = data.createNew;
+    }
+
+    // =========================================================================
+    // MODULE 3 ANATOMY INSPECTOR
+    // =========================================================================
+    function selectPart(partKey) {
+      if (!PARTS_DATA[partKey]) return;
+      appState.selectedPart = partKey;
+      renderPart(partKey);
+      saveState();
+    }
+
+    function renderPart(partKey) {
+      const data = PARTS_DATA[partKey];
+      if (!data) return;
+
+      Object.keys(PARTS_DATA).forEach(function (k) {
+        const b = document.getElementById(`part-btn-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === partKey);
+      });
+
+      const elTag = document.getElementById(`part-readout-tag`);
+      const elRole = document.getElementById(`part-role-label`);
+      const elTitle = document.getElementById(`part-title`);
+      const elDesc = document.getElementById(`part-desc`);
+      const elAnalogy = document.getElementById(`part-analogy`);
+      const elWhy = document.getElementById(`part-why`);
+
+      if (elTag) elTag.textContent = data.tag;
+      if (elRole) elRole.textContent = data.role;
+      if (elTitle) elTitle.textContent = data.title;
+      if (elDesc) elDesc.textContent = data.desc;
+      if (elAnalogy) elAnalogy.textContent = data.analogy;
+      if (elWhy) elWhy.textContent = data.why;
+
+      // Highlight SVG hotspots visually via opacity/stroke cues
+      const groups = [
+        { id: `hs-shank`, key: `shank` },
+        { id: `hs-body`, key: `body` },
+        { id: `hs-flute`, key: `flute` },
+        { id: `hs-flute-end`, key: `flute` },
+        { id: `hs-margin`, key: `margin` },
+        { id: `hs-margin-end`, key: `margin` },
+        { id: `hs-lip-side`, key: `lip` },
+        { id: `hs-lip-end`, key: `lip` },
+        { id: `hs-chisel-side`, key: `chisel` },
+        { id: `hs-chisel-end`, key: `chisel` },
+        { id: `hs-web`, key: `web` }
+      ];
+      groups.forEach(function (g) {
+        const node = document.getElementById(g.id);
+        if (node) {
+          node.style.opacity = (g.key === partKey) ? `1` : `0.45`;
+        }
+      });
+    }
+
+    // =========================================================================
+    // MODULE 4 MECHANICS & ANGLES LAB
+    // =========================================================================
+    function syncPointFromSlider(val) {
+      const v = Math.max(90, Math.min(140, parseInt(val, 10) || 118));
+      appState.pointAngle = v;
+      const inp = document.getElementById(`input-point-angle`);
+      if (inp) inp.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function syncPointFromNumber(val) {
+      const v = Math.max(90, Math.min(140, parseInt(val, 10) || 118));
+      appState.pointAngle = v;
+      const sld = document.getElementById(`slider-point-angle`);
+      if (sld) sld.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function syncFeedFromSlider(val) {
+      const v = Math.max(0.10, Math.min(0.60, parseFloat(val) || 0.40));
+      appState.feedRate = v;
+      const inp = document.getElementById(`input-feed`);
+      if (inp) inp.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function syncFeedFromNumber(val) {
+      const v = Math.max(0.10, Math.min(0.60, parseFloat(val) || 0.40));
+      appState.feedRate = v;
+      const sld = document.getElementById(`slider-feed`);
+      if (sld) sld.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function syncRadialFromSlider(val) {
+      const v = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.radialPos = v;
+      const inp = document.getElementById(`input-radial`);
+      if (inp) inp.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function syncRadialFromNumber(val) {
+      const v = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.radialPos = v;
+      const sld = document.getElementById(`slider-radial`);
+      if (sld) sld.value = v;
+      updateLab4View();
+      saveState();
+    }
+
+    function updateLab4View() {
+      const twoBeta = appState.pointAngle;
+      const betaDeg = twoBeta / 2;
+      const betaRad = (betaDeg * Math.PI) / 180;
+      const fHalf = appState.feedRate / 2;
+      const t1 = fHalf * Math.sin(betaRad);
+
+      // Update numbers
+      const elBeta = document.getElementById(`stat-beta`);
+      const elFhalf = document.getElementById(`stat-fhalf`);
+      const elT1 = document.getElementById(`stat-t1`);
+      const elBadge = document.getElementById(`lab4-t1-badge`);
+      const elAngTxt = document.getElementById(`lab4-angle-text`);
+
+      if (elBeta) elBeta.textContent = `${formatIdNum(betaDeg, 1)}°`;
+      if (elFhalf) elFhalf.textContent = `${formatIdNum(fHalf, 3)} mm`;
+      if (elT1) elT1.textContent = `${formatIdNum(t1, 3)} mm`;
+      if (elBadge) elBadge.textContent = `t₁ = ${formatIdNum(t1, 3)} mm`;
+      if (elAngTxt) elAngTxt.textContent = `2β = ${twoBeta}° (β = ${formatIdNum(betaDeg, 1)}°)`;
+
+      // Update SVG Drill Cone Geometry
+      // Half-width of drill = 80px (from x=65 to x=225, center x=145)
+      // Tip at yTip = 195; shoulder y = 195 - 80 / tan(beta)
+      const tipY = 195;
+      const halfW = 80;
+      const drop = Math.round(halfW / Math.tan(betaRad));
+      const shoulderY = tipY - drop;
+      const chipOffset = Math.round(14 + (appState.feedRate - 0.10) * 50);
+
+      const cone = document.getElementById(`lab4-drill-cone`);
+      const band = document.getElementById(`lab4-chip-band`);
+      const lipL = document.getElementById(`lab4-lip-left`);
+      const lipR = document.getElementById(`lab4-lip-right`);
+
+      if (cone) {
+        cone.setAttribute(`points`, `65,45 225,45 225,${shoulderY} 145,${tipY} 65,${shoulderY}`);
+      }
+      if (band) {
+        band.setAttribute(`points`, `65,${shoulderY} 145,${tipY} 225,${shoulderY} 225,${shoulderY + chipOffset} 145,${tipY + chipOffset} 65,${shoulderY + chipOffset}`);
+      }
+      if (lipL) {
+        lipL.setAttribute(`y1`, String(shoulderY));
+        lipL.setAttribute(`y2`, String(tipY));
+      }
+      if (lipR) {
+        lipR.setAttribute(`y1`, String(shoulderY));
+        lipR.setAttribute(`y2`, String(tipY));
+      }
+
+      // Update Radial Rake Angle Profile Dot & Explanation
+      // Quadratic bezier from (320,215) control (375,160) to (455,62)
+      const t = appState.radialPos / 100;
+      const bx = Math.pow(1 - t, 2) * 320 + 2 * (1 - t) * t * 375 + Math.pow(t, 2) * 455;
+      const by = Math.pow(1 - t, 2) * 215 + 2 * (1 - t) * t * 160 + Math.pow(t, 2) * 62;
+      // Map t in [0, 1] to illustrative rake angle from -18° at chisel edge to +30° at periphery
+      const rakeVal = Math.round(-18 + t * 48);
+      const rakeSign = rakeVal > 0 ? `+${rakeVal}°` : `${rakeVal}°`;
+
+      const dot = document.getElementById(`lab4-rake-dot`);
+      const rakeTxt = document.getElementById(`lab4-rake-text`);
+      const rakeExp = document.getElementById(`lab4-rake-explain`);
+      if (dot) {
+        dot.setAttribute(`cx`, String(Math.round(bx)));
+        dot.setAttribute(`cy`, String(Math.round(by)));
+      }
+      if (rakeTxt) {
+        rakeTxt.textContent = `r/R = ${appState.radialPos}% → ${rakeSign}`;
+      }
+      if (rakeExp) {
+        if (appState.radialPos <= 20) {
+          rakeExp.textContent = `Pada r/R = ${appState.radialPos}% (zona pusat / Chisel Edge), rake angle bernilai negatif/nol (${rakeSign}). Pahat mendorong dan menekan material dengan beban tekan tinggi.`;
+        } else if (appState.radialPos <= 60) {
+          rakeExp.textContent = `Pada r/R = ${appState.radialPos}% (zona tengah lip), rake angle mulai meningkat ke arah positif (${rakeSign}) seiring bertambahnya sudut heliks efektif.`;
+        } else {
+          rakeExp.textContent = `Pada r/R = ${appState.radialPos}% (dekat tepi luar), rake angle bernilai positif tinggi (${rakeSign}) sehingga geram tersayat bersih dengan gaya potong efisien.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODULE 5 INTERACTIVE QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const idx = appState.currentQ;
+      const item = QUIZ_QUESTIONS[idx];
+      if (!item) return;
+
+      const qTag = document.getElementById(`quiz-q-tag`);
+      const qBadge = document.getElementById(`quiz-status-badge`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optBox = document.getElementById(`quiz-options-container`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbBody = document.getElementById(`quiz-feedback-body`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (qTag) qTag.textContent = item.tag;
+      if (qText) qText.textContent = item.q;
+
+      const userChoice = appState.quizAnswers[idx];
+      const hasAnswered = typeof userChoice === `number`;
+
+      if (qBadge) {
+        if (!hasAnswered) {
+          qBadge.textContent = `BELUM DIJAWAB`;
+          qBadge.style.background = `var(--primary)`;
+        } else if (userChoice === item.correct) {
+          qBadge.textContent = `JAWABAN BENAR ✓`;
+          qBadge.style.background = `var(--positive)`;
+        } else {
+          qBadge.textContent = `PERLU KOREKSI`;
+          qBadge.style.background = `var(--error)`;
+        }
+      }
+
+      if (optBox) {
+        optBox.innerHTML = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `btn quiz-option-btn`;
+          if (hasAnswered) {
+            if (optIdx === item.correct) {
+              btn.classList.add(`is-correct`);
+            } else if (optIdx === userChoice) {
+              btn.classList.add(`is-wrong`);
+            }
+          }
+          btn.textContent = `${letters[optIdx]}. ${optText}`;
+          btn.onclick = function () { answerQuestion(idx, optIdx); };
+          optBox.appendChild(btn);
+        });
+      }
+
+      if (fbBox && fbTitle && fbBody) {
+        if (hasAnswered) {
+          fbBox.hidden = false;
+          const isOk = userChoice === item.correct;
+          fbBox.className = `quiz-feedback ${isOk ? `quiz-feedback--correct` : `quiz-feedback--wrong`}`;
+          fbTitle.textContent = isOk ? `Tepat sekali! Penjelasan Dosen:` : `Hati-hati, ini jebakan umum! Penjelasan Dosen:`;
+          fbBody.textContent = item.explain;
+        } else {
+          fbBox.hidden = true;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+
+      // Dots
+      const dotsRow = document.getElementById(`quiz-dots-row`);
+      if (dotsRow) {
+        dotsRow.innerHTML = ``;
+        QUIZ_QUESTIONS.forEach(function (qObj, qIdx) {
+          const d = document.createElement(`button`);
+          d.type = `button`;
+          d.className = `q-dot`;
+          if (qIdx === idx) d.classList.add(`is-current`);
+          const ans = appState.quizAnswers[qIdx];
+          if (typeof ans === `number`) {
+            d.classList.add(ans === qObj.correct ? `is-answered-ok` : `is-answered-bad`);
+          }
+          d.textContent = String(qIdx + 1);
+          d.setAttribute(`aria-label`, `Buka Soal ${qIdx + 1}`);
+          d.onclick = function () { jumpQuestion(qIdx); };
+          dotsRow.appendChild(d);
+        });
+      }
+
+      // Scoreboard summary
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function (qObj, qIdx) {
+        const ans = appState.quizAnswers[qIdx];
+        if (typeof ans === `number`) {
+          answeredCount++;
+          if (ans === qObj.correct) correctCount++;
+        }
+      });
+
+      const scoreReadout = document.getElementById(`quiz-score-readout`);
+      const bigScore = document.getElementById(`quiz-big-score`);
+      const sumMsg = document.getElementById(`quiz-summary-msg`);
+      if (scoreReadout) scoreReadout.textContent = `SKOR KUIS: ${correctCount}/6`;
+      if (bigScore) bigScore.textContent = `${correctCount} / 6 Benar`;
+      if (sumMsg) {
+        if (answeredCount === 0) {
+          sumMsg.textContent = `Belum ada soal yang dijawab. Mulai dari Soal 1 untuk menguji pemahamanmu terhadap materi kuliah Drilling & Twist Drill!`;
+        } else if (answeredCount < 6) {
+          sumMsg.textContent = `Kamu sudah menjawab ${answeredCount} dari 6 soal (${correctCount} benar). Lanjutkan hingga soal terakhir untuk evaluasi lengkap.`;
+        } else if (correctCount === 6) {
+          sumMsg.textContent = `Sempurna 6/6! Naluri mekanika pemesinan dan ketelitian rumusmu sudah siap menghadapi soal Drilling di ujian GATE.`;
+        } else {
+          sumMsg.textContent = `Semua 6 soal selesai dengan skor ${correctCount}/6. Klik nomor soal yang berwarna merah untuk mengulas kembali catatan dosennya.`;
+        }
+      }
+    }
+
+    function answerQuestion(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function stepQuestion(delta) {
+      const next = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.currentQ + delta));
+      appState.currentQ = next;
+      renderQuiz();
+      saveState();
+    }
+
+    function jumpQuestion(qIdx) {
+      appState.currentQ = qIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Latihan`;
+      appState.quizAnswers = {};
+      appState.currentQ = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================================
+    // STARTUP INITIALIZATION
+    // =========================================================================
+    (async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (typeof saved.runout === `number`) appState.runout = saved.runout;
+            if (typeof saved.lab1Mode === `string`) appState.lab1Mode = saved.lab1Mode;
+            if (typeof saved.selectedOp === `string` && OPERATIONS_DATA[saved.selectedOp]) appState.selectedOp = saved.selectedOp;
+            if (typeof saved.selectedPart === `string` && PARTS_DATA[saved.selectedPart]) appState.selectedPart = saved.selectedPart;
+            if (typeof saved.pointAngle === `number`) appState.pointAngle = saved.pointAngle;
+            if (typeof saved.feedRate === `number`) appState.feedRate = saved.feedRate;
+            if (typeof saved.radialPos === `number`) appState.radialPos = saved.radialPos;
+            if (typeof saved.currentQ === `number`) appState.currentQ = saved.currentQ;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          // Fall back cleanly to defaults
+        }
+      }
+
+      applyStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>

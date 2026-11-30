@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Manajemen Integrasi Proyek — Panduan Belajar Langkah demi Langkah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Moderne style tokens */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1px solid var(--outline-variant);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10.5rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* 2. Shared design foundation tokens */
+      --positive: #1d6346;
+      --positive-bg: #cde4d7;
+      --warning: #8f5f08;
+      --warning-bg: #f3dfb0;
+      --error-bg: #f6d5dc;
+      --focus: #1f6f6b;
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Title Block with Moderne Multiplied Orbs */
+    .top-header {
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-lg);
+    }
+
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg) 0;
+    }
+    .title-block > * {
+      padding-inline-end: var(--orb-clearance);
+    }
+
+    .kicker-stamp {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 18ch;
+      color: var(--on-surface);
+    }
+    .display-title .accent-word {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    .north-star {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--primary);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Progress & Step Navigation Bar */
+    .course-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--ink-border-thin);
+    }
+
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-pill.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .nav-pill.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .progress-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 120px;
+      height: 10px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Leaf Cards (Moderne Defining Treatment 1) */
+    .leaf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .leaf:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .leaf-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .leaf-figure {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .leaf-caption {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Buttons & Ink Chips (Moderne Defining Treatment 3) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--on-surface);
+    }
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .chip-teal {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .chip-orange {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-border);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chapter-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chapter-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      max-width: 26ch;
+      color: var(--on-surface);
+    }
+    .section-title .accent-word {
+      color: var(--secondary);
+    }
+
+    .prose-col {
+      max-width: 64ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Teacher Note Callout */
+    .teacher-note {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      max-width: 68ch;
+    }
+    .teacher-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .teacher-note-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .teacher-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Asymmetric 2-Column Editorial Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Visual Sandbox / Diagram Panels */
+    .visual-panel {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .visual-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .visual-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--ink-border-thin);
+      border-radius: 1rem;
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-btn[aria-pressed="true"],
+    .toggle-btn.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Responsibilities List */
+    .numbered-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .numbered-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border-thin);
+    }
+    .numbered-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--mustard-wash);
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+
+    /* 7-Process Interactive Stepper */
+    .process-stepper-shell {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .process-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .process-node-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: var(--ink-border);
+      border-radius: 0.85rem;
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .process-node-btn:hover {
+      background: var(--surface-container);
+    }
+    .process-node-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .process-node-btn.is-learned:not(.is-active) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .node-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+    .node-short {
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .process-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .process-main-card {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .process-side-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--mustard-soft);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .process-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--ink-border-thin);
+    }
+
+    /* Full Scannable Summary Grid of all 7 processes */
+    .seven-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-process-card {
+      border: var(--ink-border);
+      border-radius: 1rem;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mini-process-card.is-highlighted {
+      background: var(--primary-container);
+    }
+    .mini-process-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* ITTO Interactive Explorer */
+    .itto-shell {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .itto-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .itto-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .itto-box {
+      border: var(--ink-border);
+      border-radius: 1rem;
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .itto-box h4 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+    .itto-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* 5 Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Case Studies Interactive Lab */
+    .case-lab {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .case-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .case-stage-row {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .case-stage {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .case-stage.is-challenge {
+      border-left-color: var(--secondary);
+    }
+    .case-stage-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .reflection-drawer {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--primary-container);
+      color: var(--on-surface);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Best Practices & Challenges Table / Split */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.moderne-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+    table.moderne-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--ink-border-thin);
+      vertical-align: top;
+    }
+    table.moderne-table tbody tr.is-highlight {
+      background: var(--mustard-wash);
+    }
+
+    /* Flashcards / Summary Cards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .flashcard {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      min-height: 200px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .flashcard.is-flipped {
+      background: var(--mustard-wash);
+    }
+    .flashcard-q {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .flashcard-a {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--ink-border-thin);
+    }
+
+    /* Interactive Mini-Quiz */
+    .quiz-shell {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border-thin);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: 1rem;
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      border: var(--ink-border);
+      border-radius: 1rem;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--warning-bg);
+    }
+
+    .quiz-summary-panel {
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      background: var(--mustard-wash);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Inline Chapter Next/Complete Footer */
+    .chapter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--ink-border-thin);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--ink-border);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container query example on visual panels */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 500px) {
+      .process-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .process-rail { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      .process-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-lg) 0 var(--space-md) 0;
+        background-image: none;
+      }
+      .title-block > * {
+        padding-inline-end: 0;
+      }
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & OPENING TITLE BLOCK -->
+    <header class="top-header" id="beranda">
+      <div class="title-block">
+        <span class="kicker-stamp">Kelas Interaktif · Manajemen Proyek</span>
+        <h1 class="display-title">Seni Menyatukan Proyek: Menguasai <span class="accent-word">Integrasi</span></h1>
+        <p class="north-star">
+          Selamat datang di kelas interaktif kita! Hari ini kita akan membedah bagaimana seorang Manajer Proyek berperan layaknya seorang konduktor orkestra—menyatukan ruang lingkup, jadwal, biaya, sumber daya, risiko, dan pemangku kepentingan agar bergerak dalam satu irama yang harmonis.
+        </p>
+
+        <div class="leaf-grid" aria-label="Ringkasan struktur pembelajaran">
+          <article class="leaf">
+            <span class="leaf-kicker">Peta Proses</span>
+            <span class="leaf-figure">7</span>
+            <p class="leaf-caption">Proses utama dari Piagam Proyek hingga Penutupan.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Pilar Pengikat</span>
+            <span class="leaf-figure">5</span>
+            <p class="leaf-caption">Elemen krusial: Komunikasi, Perubahan, Risiko, SDM, &amp; Pemangku Kepentingan.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Studi Kasus Nyata</span>
+            <span class="leaf-figure">2</span>
+            <p class="leaf-caption">Pelajaran dari proyek TechSphere dan BrightBuild.</p>
+          </article>
+        </div>
+      </div>
+
+      <nav class="course-nav-strip" aria-label="Navigasi langkah demi langkah">
+        <div class="pill-nav" id="chapter-nav">
+          <a href="#bab-1" class="nav-pill is-active" data-chapter="bab-1" onclick="setActiveChapter('bab-1')">1. Konsep Dasar</a>
+          <a href="#bab-2" class="nav-pill" data-chapter="bab-2" onclick="setActiveChapter('bab-2')">2. Tujuh Proses Inti</a>
+          <a href="#bab-3" class="nav-pill" data-chapter="bab-3" onclick="setActiveChapter('bab-3')">3. Elemen &amp; Kasus</a>
+          <a href="#bab-4" class="nav-pill" data-chapter="bab-4" onclick="setActiveChapter('bab-4')">4. Praktik &amp; Ringkasan</a>
+          <a href="#bab-5" class="nav-pill" data-chapter="bab-5" onclick="setActiveChapter('bab-5')">5. Kuis Pemahaman</a>
+        </div>
+
+        <div class="progress-readout" aria-live="polite">
+          <span id="progress-label">Progres Belajar: 0/5 Bab</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: none; margin: 0;">
+
+      <!-- BAB 1: PENGENALAN KONSEP DASAR -->
+      <section class="chapter-section" id="bab-1" aria-labelledby="heading-bab-1">
+        <div class="chapter-header">
+          <div class="chapter-meta-row">
+            <span class="chapter-kicker">Bab 01 · Fondasi Berpikir Terpadu</span>
+            <span class="chip chip-teal" id="status-bab-1">Belum Ditandai Selesai</span>
+          </div>
+          <h2 class="section-title" id="heading-bab-1">Mengapa Proyek Hebat Tetap Gagal Tanpa <span class="accent-word">Integrasi</span>?</h2>
+        </div>
+
+        <div class="teacher-note">
+          <div class="teacher-badge" aria-hidden="true">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div>
+            <p class="teacher-note-title">Catatan Pembuka dari Guru</p>
+            <p class="teacher-quote">“Tim terbaik sekalipun bisa menghasilkan kebisingan jika setiap bagian bermain dengan partiturnya sendiri.”</p>
+            <p style="margin: 0;">Bayangkan sebuah orkestra. Pemain biola sangat terampil, penabuh perkusi menjaga tempo dengan akurat, dan pemain tiup tampil penuh energi. Namun tanpa konduktor yang menyatukan semuanya, musik tidak akan pernah terdengar utuh. Dalam proyek, peran konduktor itulah <strong>Manajemen Integrasi Proyek</strong>.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="prose-col">
+            <p><strong>Manajemen Integrasi Proyek (<em>Project Integration Management</em>)</strong> adalah kumpulan proses yang memastikan seluruh elemen proyek—mulai dari tugas, sumber daya, pemangku kepentingan (<em>stakeholders</em>), hingga hasil akhir (<em>deliverables</em>)—terkoordinasi secara tepat.</p>
+            <p>Tujuannya jelas: mengidentifikasi, mendefinisikan, menggabungkan, serta menyelaraskan berbagai proses dan aktivitas di dalam kelompok proses manajemen proyek. Berbeda dengan bidang pengetahuan lain yang fokus pada satu aspek (seperti biaya saja atau jadwal saja), manajemen integrasi bertanggung jawab menjalankan dan mengelola proyek secara utuh dari awal hingga selesai.</p>
+
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.5rem; margin: var(--space-lg) 0 var(--space-md) 0;">4 Tanggung Jawab Utama Manajer Integrasi</h3>
+            <ol class="numbered-list">
+              <li class="numbered-item">
+                <span class="item-num">1</span>
+                <div>
+                  <strong>Memahami &amp; Mengelola Ruang Lingkup</strong><br>
+                  Mengembangkan, meninjau, menganalisis, dan memahami batas ruang lingkup proyek agar tidak melebar tanpa kendali.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">2</span>
+                <div>
+                  <strong>Menyusun Rencana Terstruktur</strong><br>
+                  Mengubah seluruh informasi proyek yang terkumpul menjadi <em>Project Management Plan</em> menggunakan pendekatan yang sistematis.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">3</span>
+                <div>
+                  <strong>Mengarahkan Eksekusi Deliverables</strong><br>
+                  Menjalankan serta mengarahkan aktivitas tim untuk menghasilkan produk atau layanan (<em>deliverables</em>) sesuai target.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">4</span>
+                <div>
+                  <strong>Mengukur, Memantau &amp; Bertindak</strong><br>
+                  Mengawasi kemajuan proyek secara terus-menerus dan mengambil tindakan korektif yang tepat demi mencapai sasaran proyek.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Interactive Visual 1: Silo vs Terintegrasi -->
+          <div class="visual-panel">
+            <div class="visual-panel-head">
+              <h3 class="visual-panel-title">Ilustrasi Konsep: Silo vs. Terintegrasi</h3>
+              <div class="toggle-group" role="group" aria-label="Pilih mode ilustrasi proyek">
+                <button type="button" class="toggle-btn is-active" id="btn-mode-integrated" aria-pressed="true" onclick="setIntegrationVisual('integrated')">Terintegrasi</button>
+                <button type="button" class="toggle-btn" id="btn-mode-silo" aria-pressed="false" onclick="setIntegrationVisual('silo')">Tanpa Integrasi (Silo)</button>
+              </div>
+            </div>
+
+            <div class="svg-stage" id="svg-concept-stage">
+              <svg viewBox="0 0 520 340" role="img" aria-labelledby="svg-concept-title">
+                <title id="svg-concept-title">Diagram perbandingan sistem proyek terintegrasi dan sistem silo</title>
+                <!-- Background subtle grid -->
+                <line x1="20" y1="170" x2="500" y2="170" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="260" y1="20" x2="260" y2="320" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Connection lines (toggled by JS) -->
+                <g id="svg-connections-integrated">
+                  <line x1="260" y1="170" x2="105" y2="75" stroke="var(--primary)" stroke-width="3"/>
+                  <line x1="260" y1="170" x2="415" y2="75" stroke="var(--primary)" stroke-width="3"/>
+                  <line x1="260" y1="170" x2="90" y2="170" stroke="var(--primary)" stroke-width="3"/>
+                  <line x1="260" y1="170" x2="430" y2="170" stroke="var(--primary)" stroke-width="3"/>
+                  <line x1="260" y1="170" x2="115" y2="265" stroke="var(--primary)" stroke-width="3"/>
+                  <line x1="260" y1="170" x2="405" y2="265" stroke="var(--primary)" stroke-width="3"/>
+                </g>
+                <g id="svg-connections-silo" style="display: none;">
+                  <line x1="105" y1="75" x2="205" y2="135" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                  <line x1="415" y1="75" x2="315" y2="135" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                  <line x1="90" y1="170" x2="185" y2="170" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                  <line x1="430" y1="170" x2="335" y2="170" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                  <line x1="115" y1="265" x2="205" y2="205" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                  <line x1="405" y1="265" x2="315" y2="205" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 6"/>
+                </g>
+
+                <!-- Outer Nodes -->
+                <g id="node-scope">
+                  <rect x="35" y="48" width="136" height="44" rx="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="103" y="75" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Ruang Lingkup</text>
+                </g>
+                <g id="node-schedule">
+                  <rect x="349" y="48" width="136" height="44" rx="22" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="417" y="75" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Jadwal Kerja</text>
+                </g>
+                <g id="node-cost">
+                  <rect x="24" y="148" width="118" height="44" rx="22" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="83" y="175" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Anggaran</text>
+                </g>
+                <g id="node-risk">
+                  <rect x="378" y="148" width="118" height="44" rx="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="437" y="175" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Risiko</text>
+                </g>
+                <g id="node-hr">
+                  <rect x="35" y="248" width="144" height="44" rx="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="107" y="275" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">SDM &amp; Material</text>
+                </g>
+                <g id="node-stakeholder">
+                  <rect x="341" y="248" width="150" height="44" rx="22" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="416" y="275" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">Stakeholders</text>
+                </g>
+
+                <!-- Center Hub -->
+                <g id="svg-hub-integrated">
+                  <circle cx="260" cy="170" r="64" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <text x="260" y="164" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="var(--on-primary)">Integrasi</text>
+                  <text x="260" y="184" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="500" fill="var(--on-primary)">Satu Sistem Utuh</text>
+                </g>
+                <g id="svg-hub-silo" style="display: none;">
+                  <circle cx="260" cy="170" r="64" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  <text x="260" y="164" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="var(--secondary)">Terputus</text>
+                  <text x="260" y="184" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="500" fill="var(--on-surface-variant)">Bekerja Sendiri</text>
+                </g>
+              </svg>
+            </div>
+
+            <p id="svg-concept-caption" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface);">
+              <strong>Mode Terintegrasi:</strong> Manajer Integrasi menyelaraskan keputusan, mengendalikan perubahan, dan memastikan setiap tugas mendukung satu tujuan akhir proyek.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button type="button" class="btn btn-primary" onclick="toggleChapterComplete('bab-1')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span id="btn-text-bab-1">Tandai Bab 1 Dipahami</span>
+          </button>
+          <a href="#bab-2" class="btn btn-tertiary" onclick="setActiveChapter('bab-2')">
+            <span>Lanjut ke Bab 2: Tujuh Proses Inti</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- BAB 2: 7 PROSES UTAMA MANAJEMEN INTEGRASI -->
+      <section class="chapter-section" id="bab-2" aria-labelledby="heading-bab-2">
+        <div class="chapter-header">
+          <div class="chapter-meta-row">
+            <span class="chapter-kicker">Bab 02 · Alur Kerja dari Hulu ke Hilir</span>
+            <span class="chip chip-teal" id="status-bab-2">Belum Ditandai Selesai</span>
+          </div>
+          <h2 class="section-title" id="heading-bab-2">Tujuh Langkah Utama yang Menjaga Proyek Tetap <span class="accent-word">Selaras</span></h2>
+        </div>
+
+        <div class="prose-col">
+          <p><strong>Proses Manajemen Integrasi Proyek</strong> adalah pendekatan terstruktur untuk menyatukan tugas, sumber daya, jadwal, pemangku kepentingan, perubahan, dan hasil proyek ke dalam satu sistem yang terkoordinasi. Klik setiap tahapan di bawah ini untuk menelusuri alurnya langkah demi langkah.</p>
+        </div>
+
+        <!-- Interactive 7-Step Walkthrough -->
+        <div class="process-stepper-shell card-wrapper" aria-label="Penjelajah 7 proses manajemen integrasi">
+          <div class="process-rail" role="tablist" aria-label="Pilih langkah proses integrasi">
+            <button type="button" class="process-node-btn is-active" role="tab" aria-selected="true" data-step="0" onclick="selectProcessStep(0)">
+              <span class="node-index">Langkah 01</span>
+              <span class="node-short">Project Charter</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="1" onclick="selectProcessStep(1)">
+              <span class="node-index">Langkah 02</span>
+              <span class="node-short">Rencana Proyek</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="2" onclick="selectProcessStep(2)">
+              <span class="node-index">Langkah 03</span>
+              <span class="node-short">Eksekusi Kerja</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="3" onclick="selectProcessStep(3)">
+              <span class="node-index">Langkah 04</span>
+              <span class="node-short">Pantau &amp; Kendali</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="4" onclick="selectProcessStep(4)">
+              <span class="node-index">Langkah 05</span>
+              <span class="node-short">Kontrol Perubahan</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="5" onclick="selectProcessStep(5)">
+              <span class="node-index">Langkah 06</span>
+              <span class="node-short">Kelola Pengetahuan</span>
+            </button>
+            <button type="button" class="process-node-btn" role="tab" aria-selected="false" data-step="6" onclick="selectProcessStep(6)">
+              <span class="node-index">Langkah 07</span>
+              <span class="node-short">Penutupan Proyek</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Detail Panel -->
+          <div class="process-detail-grid" id="process-detail-panel" aria-live="polite">
+            <div class="process-main-card">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <span class="chip chip-orange" id="proc-phase-tag">Inisiasi Proyek</span>
+                <span id="proc-step-counter" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; color: var(--on-surface-variant);">LANGKAH 1 DARI 7</span>
+              </div>
+              <h3 id="proc-title" style="font-family: var(--font-headline); font-weight: 400; font-size: 1.75rem; line-height: 1.15; margin: 0;">1. Mengembangkan Project Charter</h3>
+              <p id="proc-desc" style="margin: 0;"></p>
+              <div style="border-top: var(--ink-border-thin); padding-top: var(--space-md);">
+                <span class="chapter-kicker" style="display: block; margin-bottom: var(--space-xs);">Mengapa Langkah Ini Krusial?</span>
+                <p id="proc-why" style="margin: 0; font-size: 0.96rem;"></p>
+              </div>
+            </div>
+
+            <aside class="process-side-card" aria-label="Tips guru untuk langkah aktif">
+              <span class="chapter-kicker">Analogi &amp; Pesan Guru</span>
+              <p id="proc-teacher-tip" style="margin: 0; font-weight: 500;"></p>
+              <div style="border-top: var(--ink-border-thin); padding-top: var(--space-sm);">
+                <span class="chapter-kicker" style="display: block; margin-bottom: var(--space-xs);">Fokus Utama Anda</span>
+                <p id="proc-focus" style="margin: 0; font-size: 0.9375rem;"></p>
+              </div>
+              <button type="button" class="btn btn-ghost" id="btn-mark-step" onclick="toggleCurrentStepLearned()">
+                <i data-lucide="bookmark-check" aria-hidden="true"></i>
+                <span id="btn-mark-step-text">Tandai Langkah Ini Dipahami</span>
+              </button>
+            </aside>
+          </div>
+
+          <div class="process-controls">
+            <button type="button" class="btn btn-tertiary" id="btn-prev-step" onclick="stepProcess(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Langkah Sebelumnya</span>
+            </button>
+            <span id="learned-steps-count" style="font-family: var(--font-label); font-size: 0.875rem; font-weight: 500; color: var(--on-surface-variant);">0 dari 7 proses ditandai dipahami</span>
+            <button type="button" class="btn btn-primary" id="btn-next-step" onclick="stepProcess(1)">
+              <span>Langkah Berikutnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scannable full overview of all 7 processes in scroll flow -->
+        <div>
+          <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.5rem; margin: 0 0 var(--space-md) 0;">Peta Ringkas 7 Proses Manajemen Integrasi</h3>
+          <div class="seven-overview-grid" id="seven-overview-grid">
+            <!-- Populated cleanly in JS or HTML so full text is immediately visible -->
+          </div>
+        </div>
+
+        <!-- Deep Dive: Develop a Project Management Plan (ITTO Explorer) -->
+        <div class="itto-shell" aria-labelledby="heading-itto">
+          <div>
+            <span class="chapter-kicker">Bedah Mendalam · Proses Inti #2</span>
+            <h3 id="heading-itto" style="font-family: var(--font-headline); font-weight: 400; font-size: 1.65rem; margin: var(--space-xs) 0 var(--space-xs) 0;">Bagaimana Menyusun <em>Project Management Plan</em>?</h3>
+            <p style="margin: 0; max-width: 64ch;">
+              <em>Project Management Plan</em> adalah dokumen terpenting yang mendefinisikan dasar seluruh pekerjaan proyek—mulai dari cara eksekusi, pemantauan dan pengendalian, hingga penutupan. Proses ini menggabungkan semua rencana turunan menjadi satu panduan induk melalui alur <strong>Input → Alat &amp; Teknik → Output</strong>.
+            </p>
+          </div>
+
+          <!-- Visual SVG blueprint of Plan Consolidation -->
+          <div class="svg-stage">
+            <svg viewBox="0 0 680 175" role="img" aria-labelledby="svg-itto-title">
+              <title id="svg-itto-title">Diagram alur penyusunan Project Management Plan dari Input, Alat dan Teknik, hingga Output</title>
+              <!-- Input Box -->
+              <rect x="12" y="22" width="188" height="130" rx="18" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="106" y="50" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">1. INPUT (MASUKAN)</text>
+              <text x="106" y="76" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="var(--on-surface)">Piagam &amp; Aset</text>
+              <text x="106" y="99" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-surface)">• Project Charter</text>
+              <text x="106" y="117" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-surface)">• Output Proses Lain</text>
+              <text x="106" y="135" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-surface)">• EEF &amp; OPA Organisasi</text>
+
+              <!-- Arrow 1 -->
+              <line x1="205" y1="87" x2="240" y2="87" stroke="var(--outline)" stroke-width="2.5"/>
+              <polygon points="240,81 252,87 240,93" fill="var(--outline)"/>
+
+              <!-- Tools Box -->
+              <rect x="256" y="22" width="168" height="130" rx="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="340" y="50" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">2. ALAT &amp; TEKNIK</text>
+              <text x="340" y="76" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="var(--on-surface)">Keahlian &amp; Kolaborasi</text>
+              <text x="340" y="102" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-surface)">• Penilaian Ahli</text>
+              <text x="340" y="122" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-surface)">• Teknik Fasilitasi</text>
+
+              <!-- Arrow 2 -->
+              <line x1="429" y1="87" x2="464" y2="87" stroke="var(--outline)" stroke-width="2.5"/>
+              <polygon points="464,81 476,87 464,93" fill="var(--outline)"/>
+
+              <!-- Output Box -->
+              <rect x="480" y="22" width="188" height="130" rx="18" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="574" y="50" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">3. OUTPUT (KELUARAN)</text>
+              <text x="574" y="76" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="var(--on-primary)">Rencana Induk</text>
+              <text x="574" y="99" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-primary)">• 3 Baseline Utama</text>
+              <text x="574" y="117" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-primary)">• 11 Rencana Turunan</text>
+              <text x="574" y="135" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11.5" fill="var(--on-primary)">• Dokumen Pendukung</text>
+            </svg>
+          </div>
+
+          <div class="itto-tabs" role="tablist" aria-label="Pilih komponen penyusunan Project Management Plan">
+            <button type="button" class="toggle-btn is-active" role="tab" aria-selected="true" data-itto="inputs" onclick="selectIttoTab('inputs')">1. Input (Masukan)</button>
+            <button type="button" class="toggle-btn" role="tab" aria-selected="false" data-itto="tools" onclick="selectIttoTab('tools')">2. Alat &amp; Teknik</button>
+            <button type="button" class="toggle-btn" role="tab" aria-selected="false" data-itto="outputs" onclick="selectIttoTab('outputs')">3. Output (Keluaran)</button>
+          </div>
+
+          <div class="itto-columns" id="itto-content" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button type="button" class="btn btn-primary" onclick="toggleChapterComplete('bab-2')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span id="btn-text-bab-2">Tandai Bab 2 Dipahami</span>
+          </button>
+          <a href="#bab-3" class="btn btn-tertiary" onclick="setActiveChapter('bab-3')">
+            <span>Lanjut ke Bab 3: Elemen &amp; Studi Kasus</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- BAB 3: ELEMEN PENTING & STUDI KASUS NYATA -->
+      <section class="chapter-section" id="bab-3" aria-labelledby="heading-bab-3">
+        <div class="chapter-header">
+          <div class="chapter-meta-row">
+            <span class="chapter-kicker">Bab 03 · Teori Bertemu Praktik Lapangan</span>
+            <span class="chip chip-teal" id="status-bab-3">Belum Ditandai Selesai</span>
+          </div>
+          <h2 class="section-title" id="heading-bab-3">Lima Elemen Pengikat &amp; Kisah Sukses <span class="accent-word">Nyata</span></h2>
+        </div>
+
+        <div class="prose-col">
+          <p>Agar seluruh aspek proyek saling terhubung tanpa celah, Manajer Integrasi harus menjaga lima area kunci tetap berkoordinasi tepat waktu. Mari kita lihat kelima pilar ini sebelum melihat bagaimana keduanya bekerja dalam dua proyek dunia nyata.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="leaf">
+            <span class="leaf-kicker">Elemen 01</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Komunikasi Proyek</h3>
+            <p style="margin: 0; font-size: 0.95rem;">Rencana komunikasi terstruktur menjamin semua pemangku kepentingan selalu terinformasi tentang progres, perubahan, dan tantangan—membangun kepercayaan di dalam tim.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Elemen 02</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Manajemen Perubahan</h3>
+            <p style="margin: 0; font-size: 0.95rem;">Integrasi yang baik menuntut fleksibilitas dan kemampuan adaptasi untuk mengantisipasi perubahan, memahami dampaknya, dan menjaga kelangsungan proyek.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Elemen 03</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Manajemen Risiko</h3>
+            <p style="margin: 0; font-size: 0.95rem;">Menganalisis potensi risiko sejak awal sangat krusial. Manajer proyek wajib memahami risiko yang terlibat dan sigap menanganinya saat masalah muncul.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Elemen 04</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Manajemen SDM &amp; Aset</h3>
+            <p style="margin: 0; font-size: 0.95rem;">Penggunaan sumber daya—baik material maupun tenaga manusia (SDM)—secara tepat guna memastikan jadwal dan anggaran proyek tetap terjaga.</p>
+          </article>
+          <article class="leaf">
+            <span class="leaf-kicker">Elemen 05</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.4rem; margin: 0;">Pemangku Kepentingan</h3>
+            <p style="margin: 0; font-size: 0.95rem;">Pemangku kepentingan harus terus dilibatkan lewat komunikasi rutin, penyelarasan ekspektasi, dan penyelesaian kekhawatiran mereka secara proaktif.</p>
+          </article>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.65rem; margin: var(--space-md) 0 var(--space-md) 0;">Studi Kasus Nyata: Ketika Integrasi Menyelamatkan Proyek</h3>
+          <div class="case-lab">
+            <!-- Case 1: TechSphere -->
+            <article class="case-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <span class="chip chip-orange">Industri Perangkat Lunak</span>
+                <span class="chapter-kicker">Studi Kasus 01</span>
+              </div>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.6rem; margin: 0;">Modul Perangkat Lunak TechSphere</h4>
+
+              <!-- Inline SVG Scenario Illustration -->
+              <div class="svg-stage" style="padding: var(--space-sm);">
+                <svg viewBox="0 0 380 120" role="img" aria-label="Ilustrasi integrasi modul perangkat lunak TechSphere">
+                  <rect x="14" y="24" width="76" height="32" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="52" y="44" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface)">Modul A</text>
+                  <rect x="14" y="68" width="76" height="32" rx="8" fill="var(--error-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+                  <text x="52" y="88" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">Modul B (Revisi)</text>
+                  <line x1="94" y1="40" x2="148" y2="60" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="94" y1="84" x2="148" y2="60" stroke="var(--secondary)" stroke-width="2"/>
+                  <rect x="152" y="34" width="102" height="52" rx="26" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="203" y="57" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Rencana</text>
+                  <text x="203" y="72" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Komunikasi</text>
+                  <line x1="258" y1="60" x2="286" y2="60" stroke="var(--outline)" stroke-width="2"/>
+                  <polygon points="286,55 296,60 286,65" fill="var(--outline)"/>
+                  <rect x="300" y="34" width="68" height="52" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="334" y="57" text-anchor="middle" font-family="Lexend, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-surface)">Tepat Waktu</text>
+                  <text x="334" y="72" text-anchor="middle" font-family="Lexend, sans-serif" font-size="10.5" fill="var(--on-surface)">&amp; Anggaran</text>
+                </svg>
+              </div>
+
+              <div class="case-stage-row">
+                <div class="case-stage is-challenge">
+                  <span class="case-stage-label">Tantangan</span>
+                  <p style="margin: 0;">Perusahaan perangkat lunak global TechSphere menghadapi kendala saat menggabungkan berbagai modul software dari tim yang berbeda. Salah satu modul bahkan membutuhkan perombakan total (<em>complete overhaul</em>).</p>
+                </div>
+                <div class="case-stage">
+                  <span class="case-stage-label">Aksi Manajer Integrasi</span>
+                  <p style="margin: 0;">Manajer Integrasi menghubungi seluruh tim untuk menyajikan gambaran besar rencana komunikasi agar semua pihak memahami konteks lintas tim.</p>
+                </div>
+                <div class="case-stage">
+                  <span class="case-stage-label">Hasil Akhir</span>
+                  <p style="margin: 0;">Seluruh modul berhasil digabungkan dengan cepat. Produk dirilis <strong>tepat jadwal</strong> dan <strong>tetap sesuai anggaran</strong>.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Case 2: BrightBuild -->
+            <article class="case-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <span class="chip chip-teal">Industri Konstruksi</span>
+                <span class="chapter-kicker">Studi Kasus 02</span>
+              </div>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.6rem; margin: 0;">Proyek Konstruksi BrightBuild</h4>
+
+              <!-- Inline SVG Scenario Illustration -->
+              <div class="svg-stage" style="padding: var(--space-sm);">
+                <svg viewBox="0 0 380 120" role="img" aria-label="Ilustrasi koordinasi subkontraktor dan cetak biru proyek BrightBuild">
+                  <rect x="14" y="24" width="90" height="32" rx="8" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="59" y="44" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface)">Subkontraktor</text>
+                  <rect x="14" y="68" width="90" height="32" rx="8" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="59" y="88" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="var(--on-surface)">Revisi Desain</text>
+                  <line x1="108" y1="40" x2="148" y2="60" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="108" y1="84" x2="148" y2="60" stroke="var(--primary)" stroke-width="2"/>
+                  <rect x="152" y="34" width="106" height="52" rx="26" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="205" y="57" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Komunikasi</text>
+                  <text x="205" y="72" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Dinamis &amp; SDM</text>
+                  <line x1="262" y1="60" x2="286" y2="60" stroke="var(--outline)" stroke-width="2"/>
+                  <polygon points="286,55 296,60 286,65" fill="var(--outline)"/>
+                  <rect x="300" y="34" width="68" height="52" rx="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="334" y="57" text-anchor="middle" font-family="Lexend, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-surface)">Lampaui</text>
+                  <text x="334" y="72" text-anchor="middle" font-family="Lexend, sans-serif" font-size="10.5" fill="var(--on-surface)">Ekspektasi</text>
+                </svg>
+              </div>
+
+              <div class="case-stage-row">
+                <div class="case-stage is-challenge">
+                  <span class="case-stage-label">Tantangan</span>
+                  <p style="margin: 0;">BrightBuild memulai proyek konstruksi menantang yang melibatkan banyak subkontraktor sekaligus, ditambah risiko perubahan desain serta operasional di lapangan.</p>
+                </div>
+                <div class="case-stage">
+                  <span class="case-stage-label">Aksi Manajer Integrasi</span>
+                  <p style="margin: 0;">Menerapkan strategi komunikasi dinamis agar pemangku kepentingan terus terhubung, memodifikasi cetak biru (<em>blueprint</em>) tanpa menghentikan operasi, dan mengelola alokasi sumber daya secara efektif.</p>
+                </div>
+                <div class="case-stage">
+                  <span class="case-stage-label">Hasil Akhir</span>
+                  <p style="margin: 0;">Proyek tetap sesuai anggaran dan selesai <strong>jauh melampaui ekspektasi</strong> seluruh pemangku kepentingan.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Pedagogical Reflection -->
+        <div class="reflection-drawer">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <div>
+              <span class="chapter-kicker">Pertanyaan Refleksi Guru</span>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.35rem; margin: var(--space-xs) 0 0 0;">Apa benang merah yang membuat TechSphere dan BrightBuild sama-sama berhasil?</h4>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-toggle-reflection" onclick="toggleCaseReflection()">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span id="btn-reflection-text">Buka Jawaban Guru</span>
+            </button>
+          </div>
+          <p id="case-reflection-answer" style="display: none; margin: var(--space-sm) 0 0 0; padding-top: var(--space-sm); border-top: var(--ink-border-thin);">
+            Meskipun keduanya berasal dari industri yang sangat berbeda (perangkat lunak vs. konstruksi), kesuksesan TechSphere dan BrightBuild bertumpu pada hal yang sama: <strong>komunikasi aktif yang memberikan gambaran besar</strong>, <strong>adaptasi terhadap perubahan desain/modul tanpa melumpuhkan eksekusi</strong>, serta <strong>pengelolaan sumber daya yang disiplin</strong>. Integrasi memastikan perubahan di satu sisi langsung tersinkronisasi dengan seluruh bagian lain!
+          </p>
+        </div>
+
+        <div class="chapter-footer">
+          <button type="button" class="btn btn-primary" onclick="toggleChapterComplete('bab-3')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span id="btn-text-bab-3">Tandai Bab 3 Dipahami</span>
+          </button>
+          <a href="#bab-4" class="btn btn-tertiary" onclick="setActiveChapter('bab-4')">
+            <span>Lanjut ke Bab 4: Praktik Terbaik &amp; Tantangan</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- BAB 4: PRAKTIK TERBAIK, TANTANGAN & KARTU RINGKASAN -->
+      <section class="chapter-section" id="bab-4" aria-labelledby="heading-bab-4">
+        <div class="chapter-header">
+          <div class="chapter-meta-row">
+            <span class="chapter-kicker">Bab 04 · Bekal Praktis &amp; Kartu Hafalan</span>
+            <span class="chip chip-teal" id="status-bab-4">Belum Ditandai Selesai</span>
+          </div>
+          <h2 class="section-title" id="heading-bab-4">Tips Praktik Terbaik, Tantangan Lapangan &amp; <span class="accent-word">Ringkasan</span></h2>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.55rem; margin: 0 0 var(--space-md) 0;">5 Praktik Terbaik untuk Meningkatkan Keberhasilan</h3>
+            <ol class="numbered-list">
+              <li class="numbered-item">
+                <span class="item-num">1</span>
+                <div>
+                  <strong>Tetapkan Tujuan Sejak Awal</strong><br>
+                  Susun dan komunikasikan rencana manajemen proyek dari hari pertama agar seluruh tim memiliki satu tujuan yang jelas.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">2</span>
+                <div>
+                  <strong>Libatkan Pemangku Kepentingan</strong><br>
+                  Sertakan anggota tim, klien, sponsor, dan pihak berkepentingan lainnya. Komunikasi rutin mencegah kesalahpahaman dan menjaga fokus bersama.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">3</span>
+                <div>
+                  <strong>Gunakan Perangkat Secara Efektif</strong><br>
+                  Manfaatkan alat bantu manajemen integrasi untuk mempercepat koordinasi, menjaga komunikasi, melacak progres, dan menekan kesalahan manusia (<em>human error</em>).
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">4</span>
+                <div>
+                  <strong>Pantau &amp; Kendalikan Pekerjaan</strong><br>
+                  Periksa progres pekerjaan secara berkala. Begitu muncul ketidaksesuaian, segera lakukan tindakan perbaikan sebelum membesar.
+                </div>
+              </li>
+              <li class="numbered-item">
+                <span class="item-num">5</span>
+                <div>
+                  <strong>Dokumentasikan Pro &amp; Kontra Masa Depan</strong><br>
+                  Setelah proyek tuntas, evaluasi apa yang berhasil dan apa yang perlu diperbaiki. Catatan pengalaman ini menjadi strategi berharga untuk proyek berikutnya.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="visual-panel">
+            <h3 class="visual-panel-title">3 Tantangan Utama di Lapangan</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Sehebat apa pun rencananya, Manajer Integrasi sering menghadapi tiga hambatan klasik berikut ini:
+            </p>
+            <div class="table-wrap">
+              <table class="moderne-table">
+                <thead>
+                  <tr>
+                    <th>Tantangan</th>
+                    <th>Mengapa Sulit &amp; Dampaknya</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-highlight">
+                    <td><strong>1. Menyelaraskan Komponen Proyek</strong></td>
+                    <td>Menyatukan jadwal, tugas, dan sumber daya yang saling bergantung membutuhkan koordinasi terus-menerus.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Menjaga Komunikasi</strong></td>
+                    <td>Komunikasi adalah kunci keberhasilan, tetapi mempertahankan kejelasan informasi di antara banyak pihak sangat menantang.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Mengalokasikan Sumber Daya</strong></td>
+                    <td>Membagi material dan tenaga manusia secara adil ke berbagai tugas prioritas tanpa mengganggu anggaran maupun tenggat.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Summary Flashcards (Grounded in FAQs) -->
+        <div>
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div>
+              <span class="chapter-kicker">Kartu Ringkasan Interaktif (Klik Kartu untuk Membuka Jawaban)</span>
+              <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.65rem; margin: var(--space-xs) 0 0 0;">Tanya-Jawab Inti untuk Mengunci Ingatan</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-tertiary" onclick="toggleAllFlashcards(true)">Buka Semua Kartu</button>
+              <button type="button" class="btn btn-ghost" onclick="downloadStudySheet()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Unduh Ringkasan (.txt)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flashcard-grid" id="flashcard-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button type="button" class="btn btn-primary" onclick="toggleChapterComplete('bab-4')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span id="btn-text-bab-4">Tandai Bab 4 Dipahami</span>
+          </button>
+          <a href="#bab-5" class="btn btn-tertiary" onclick="setActiveChapter('bab-5')">
+            <span>Lanjut ke Bab 5: Kuis Pemahaman</span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- BAB 5: KUIS MINI / CEK PEMAHAMAN -->
+      <section class="chapter-section" id="bab-5" aria-labelledby="heading-bab-5">
+        <div class="chapter-header">
+          <div class="chapter-meta-row">
+            <span class="chapter-kicker">Bab 05 · Evaluasi &amp; Cek Pemahaman</span>
+            <span class="chip chip-teal" id="status-bab-5">Belum Ditandai Selesai</span>
+          </div>
+          <h2 class="section-title" id="heading-bab-5">Uji Pemahaman Anda Bersama <span class="accent-word">Guru</span></h2>
+        </div>
+
+        <div class="prose-col">
+          <p>Jawab 6 pertanyaan singkat ini untuk mengukur sejauh mana Anda menguasai konsep Manajemen Integrasi Proyek. Setiap jawaban akan langsung disertai penjelasan guru agar Anda benar-benar memahami alasannya.</p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-shell">
+          <div class="quiz-header-bar">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+              <span class="chip chip-orange" id="quiz-progress-badge">Soal 1 dari 6</span>
+              <span id="quiz-score-badge" style="font-family: var(--font-label); font-size: 0.9rem; font-weight: 600; color: var(--primary);">Skor Sementara: 0 / 6</span>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-reset-quiz" onclick="resetQuiz(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Ulangi Kuis</span>
+            </button>
+          </div>
+
+          <div id="quiz-question-area" aria-live="polite">
+            <h3 id="quiz-question-text" style="font-family: var(--font-headline); font-weight: 400; font-size: 1.5rem; line-height: 1.25; margin: 0 0 var(--space-md) 0;"></h3>
+            <div class="quiz-options" id="quiz-options-list"></div>
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;" aria-live="polite">
+            <p id="quiz-feedback-heading" style="font-weight: 600; margin: 0 0 var(--space-xs) 0;"></p>
+            <p id="quiz-feedback-text" style="margin: 0;"></p>
+          </div>
+
+          <div class="quiz-summary-panel" id="quiz-summary-panel" style="display: none;" aria-live="polite">
+            <span class="chapter-kicker">Hasil Akhir Evaluasi</span>
+            <h3 id="quiz-final-title" style="font-family: var(--font-headline); font-weight: 400; font-size: 1.75rem; margin: 0;"></h3>
+            <p id="quiz-final-desc" style="margin: 0;"></p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--ink-border-thin);">
+            <button type="button" class="btn btn-tertiary" id="btn-quiz-prev" onclick="navigateQuiz(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Soal Sebelumnya</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-quiz-next" onclick="navigateQuiz(1)">
+              <span>Soal Berikutnya</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Sumber Materi:</strong> Disusun dan diadaptasi secara pedagogis dari referensi <em>Project Integration Management: Key Processes &amp; Examples</em> (Academy for International Modern Studies / AIMS).
+      </div>
+      <div>
+        <a href="#beranda" class="btn btn-ghost" onclick="setActiveChapter('bab-1')">
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+          <span>Kembali ke Atas</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODELS (Backtick literals used for safe escaping)
+    // =========================================================================
+    const PROCESS_STEPS = [
+      {
+        num: `01`,
+        short: `Project Charter`,
+        phase: `Inisiasi`,
+        title: `1. Mengembangkan Project Charter (Piagam Proyek)`,
+        desc: `Untuk setiap proyek baru, langkah pertama adalah menyusun Project Charter. Dokumen inilah yang secara resmi memberikan otorisasi kepada manajer proyek untuk memulai pekerjaan dan menggunakan sumber daya organisasi.`,
+        why: `Tanpa Project Charter, proyek tidak memiliki batas tingkat tinggi (high-level boundaries) yang jelas dan proses integrasi lainnya belum bisa bergerak secara sah.`,
+        tip: `Anggap Project Charter seperti "surat tugas dan izin terbang" bagi seorang pilot. Sebelum mesin pesawat dinyalakan, izin resmi dan rute besar harus disepakati lebih dulu.`,
+        focus: `Menetapkan ruang lingkup awal, tujuan utama, dan wewenang Manajer Proyek.`
+      },
+      {
+        num: `02`,
+        short: `Rencana Proyek`,
+        phase: `Perencanaan`,
+        title: `2. Menyusun Project Management Plan (Rencana Manajemen Proyek)`,
+        desc: `Setelah Project Charter terbit, disusunlah Project Management Plan—dokumen terpenting dalam proyek. Rencana ini menjadi panduan utama tentang segala hal yang akan terjadi di sepanjang proyek: bagaimana eksekusi, pemantauan, pengendalian, hingga penutupan dilakukan.`,
+        why: `Dokumen ini mengintegrasikan 3 baseline utama (Ruang Lingkup, Jadwal, Biaya) bersama 11 rencana turunan agar semua tim merujuk pada satu sumber kebenaran yang sama.`,
+        tip: `Jika Project Charter adalah izin terbang, maka Project Management Plan adalah rencana penerbangan lengkap—mulai dari jalur udara, bahan bakar, hingga prosedur darurat.`,
+        focus: `Menggabungkan seluruh rencana turunan dan baseline menjadi panduan induk.`
+      },
+      {
+        num: `03`,
+        short: `Eksekusi Kerja`,
+        phase: `Pelaksanaan`,
+        title: `3. Mengarahkan & Mengelola Eksekusi Proyek`,
+        desc: `Setelah perencanaan rampung, proses berikutnya adalah Direct and Manage Project Execution. Di sinilah rencana proyek benar-benar dijalankan untuk menghasilkan deliverables, sambil memastikan setiap anggota tim mengerjakan tugas yang seharusnya mereka lakukan.`,
+        why: `Rencana terbaik di atas kertas tidak akan menghasilkan nilai apa pun jika koordinasi eksekusi harian di lapangan tidak diarahkan dengan tepat.`,
+        tip: `Di tahap ini sang konduktor mulai mengangkat tongkatnya—memastikan setiap tim tidak hanya sibuk bekerja, tetapi menghasilkan output yang saling cocok satu sama lain.`,
+        focus: `Menjalankan rencana kerja dan memproduksi deliverables proyek.`
+      },
+      {
+        num: `04`,
+        short: `Pantau & Kendali`,
+        phase: `Pemantauan`,
+        title: `4. Memantau & Mengendalikan Pekerjaan Proyek`,
+        desc: `Selanjutnya adalah proses Monitor and Control Project Work. Sebagai manajer proyek yang andal, Anda harus memantau setiap hal yang berlangsung di dalam proyek secara berkelanjutan serta membandingkan kinerja aktual dengan baseline.`,
+        why: `Pemantauan rutin menyingkap penyimpangan (varians) sejak dini sehingga tindakan korektif dapat diambil sebelum jadwal atau biaya terlanjur meleset jauh.`,
+        tip: `Jangan menunggu laporan akhir bulan untuk mengetahui proyek bermasalah. Perhatikan sinyal-sinyal kecil di dasbor harian proyek Anda.`,
+        focus: `Melacak progres terhadap baseline dan mengambil tindakan korektif.`
+      },
+      {
+        num: `05`,
+        short: `Kontrol Perubahan`,
+        phase: `Pengendalian`,
+        title: `5. Melakukan Pengendalian Perubahan Terpadu (Integrated Change Control)`,
+        desc: `Proses ini berjalan ketika ditemukan masalah atau muncul permintaan perubahan. Anda wajib bekerja sama dengan para pemangku kepentingan untuk menganalisis dampak perubahan dan menentukan cara menanganinya melalui prosedur formal—menyetujui atau menolaknya demi melindungi baseline.`,
+        why: `Catatan penting: menemukan masalah pada tahap yang lebih akhir jauh lebih sulit dan jauh lebih mahal untuk diperbaiki.`,
+        tip: `Perubahan dalam proyek itu wajar, tetapi perubahan tanpa kendali (scope creep) adalah musuh utama. Selalu nilai dampak perubahan ke jadwal, biaya, dan risiko secara bersamaan.`,
+        focus: `Meninjau, menganalisis dampak, dan menyetujui/menolak perubahan secara formal.`
+      },
+      {
+        num: `06`,
+        short: `Kelola Pengetahuan`,
+        phase: `Pembelajaran`,
+        title: `6. Mengelola Pengetahuan Proyek (Manage Project Knowledge)`,
+        desc: `Dalam proses ini, anggota tim proyek saling berbagi ide, pengetahuan, dan pengalaman praktis. Manajer memastikan informasi tersebut disunting, dikontrol kualitasnya, dan dimanfaatkan secara efektif bagi keberhasilan proyek saat ini maupun mendatang.`,
+        why: `Pengetahuan yang hanya tersimpan di kepala individu akan hilang ketika tim bubar; mengelolanya secara sistematis membuat kualitas keputusan tim terus meningkat.`,
+        tip: `Jadikan sesi berbagi pelajaran kecil selama proyek berjalan sebagai kebiasaan, bukan sekadar catatan kilat di hari terakhir proyek.`,
+        focus: `Mengumpulkan, menyaring kualitas, dan menyebarkan ide serta pengalaman tim.`
+      },
+      {
+        num: `07`,
+        short: `Penutupan Proyek`,
+        phase: `Penutupan`,
+        title: `7. Menutup Proyek atau Fase (Close Project or Phase)`,
+        desc: `Langkah terakhir adalah menutup proyek atau fase ketika tujuan telah tercapai (atau usaha dihentikan). Pastikan Anda memformalkan penerimaan hasil, menyelesaikan pengadaan, mengarsipkan seluruh dokumen, dan mencatat lessons learned yang dipelajari Anda dan tim sepanjang perjalanan.`,
+        why: `Penutupan yang rapi mencegah pekerjaan menggantung tanpa serah terima resmi dan memastikan pelajaran berharga diwariskan ke proyek organisasi berikutnya.`,
+        tip: `Tutup proyek dengan perayaan pencapaian tim sekaligus dokumentasi jujur tentang apa yang berhasil dan apa yang bisa ditingkatkan.`,
+        focus: `Serah terima resmi, pengarsipan dokumen, dan dokumentasi lessons learned.`
+      }
+    ];
+
+    const ITTO_DATA = {
+      inputs: [
+        {
+          title: `1. Project Charter & Output Proses Lain`,
+          items: [
+            `Project Charter sebagai output proses "Develop Project Charter" yang menjadi titik awal perencanaan dan penentu batas proyek.`,
+            `Output dari proses lain: berbagai rencana manajemen turunan yang diintegrasikan menjadi satu Project Management Plan.`
+          ]
+        },
+        {
+          title: `2. Faktor Lingkungan Perusahaan (EEF)`,
+          items: [
+            `Standar pemerintah atau standar industri yang berlaku.`,
+            `Kerangka pengetahuan manajemen proyek untuk sektor/fokus pasar tertentu.`,
+            `Sistem informasi manajemen proyek (PMIS).`,
+            `Struktur organisasi, budaya, praktik manajemen, dan keberlanjutan.`,
+            `Infrastruktur organisasi.`,
+            `Administrasi kepegawaian.`
+          ]
+        },
+        {
+          title: `3. Aset Proses Organisasi (OPA)`,
+          items: [
+            `Pedoman terstandar terkait pekerjaan, evaluasi personal, dan kinerja.`,
+            `Template Project Management Plan perusahaan.`,
+            `Prosedur pengendalian perubahan (change control procedures).`,
+            `Arsip proyek dari proyek-proyek sebelumnya.`,
+            `Informasi historis & basis pengetahuan lessons learned.`,
+            `Basis pengetahuan manajemen konfigurasi.`
+          ]
+        }
+      ],
+      tools: [
+        {
+          title: `1. Penilaian Ahli (Expert Judgement)`,
+          items: [
+            `Berdiskusi dengan pemangku kepentingan dan/atau pakar (SME) untuk menyusun detail teknis dan manajemen.`,
+            `Menentukan kebutuhan sumber daya dan tingkat keahlian yang diperlukan tim.`,
+            `Menetapkan tingkat manajemen konfigurasi proyek.`,
+            `Menentukan dokumen proyek mana yang wajib tunduk pada proses kontrol perubahan formal.`,
+            `Memastikan alokasi sumber daya yang tepat pada waktu yang tepat.`
+          ]
+        },
+        {
+          title: `2. Teknik Fasilitasi (Facilitation Techniques)`,
+          items: [
+            `Curah pendapat (Brainstorming) untuk menggali solusi dan risiko bersama tim.`,
+            `Resolusi konflik (Conflict resolution) saat terjadi perbedaan prioritas antar bagian.`,
+            `Pemecahan masalah (Problem solving) secara kolaboratif.`,
+            `Pengelolaan rapat (Meeting management) agar diskusi penyusunan rencana berjalan produktif.`
+          ]
+        }
+      ],
+      outputs: [
+        {
+          title: `1. Project Management Plan & 3 Baseline`,
+          items: [
+            `Project Management Plan (satu-satunya output utama) yang mendefinisikan cara proyek dieksekusi, dipantau & dikendalikan, dan ditutup.`,
+            `Scope Baseline: mencakup Scope Statement, Work Breakdown Structure (WBS), dan WBS Dictionary.`,
+            `Schedule Baseline (patokan jadwal resmi).`,
+            `Cost Baseline (patokan anggaran resmi).`
+          ]
+        },
+        {
+          title: `2. Sebelas (11) Rencana Turunan`,
+          items: [
+            `Scope, Requirements, Schedule, dan Cost management plan.`,
+            `Quality dan Process improvement plan.`,
+            `Human resource dan Communications management plan.`,
+            `Risk, Procurement, dan Stakeholder management plan.`
+          ]
+        },
+        {
+          title: `3. Dokumen Manajemen Proyek Lainnya`,
+          items: [
+            `Dokumen kerja pendukung selain Project Management Plan utama yang dipakai tim untuk memantau jalannya proyek secara terpadu.`
+          ]
+        }
+      ]
+    };
+
+    const FLASHCARDS = [
+      {
+        q: `Apa inti peran seorang Manajer Integrasi Proyek dalam memberi nilai tambah?`,
+        a: `Menyatukan berbagai masukan, menyelesaikan konflik lintas bagian, mengelola trade-off (kompromi jadwal/biaya/ruang lingkup), dan menyelaraskan keputusan dengan rencana proyek yang disetujui.`
+      },
+      {
+        q: `Mengapa Project Charter disebut pemicu utama proses integrasi?`,
+        a: `Karena Project Charter secara resmi mengesahkan proyek dan memberi wewenang kepada manajer proyek, mendefinisikan batas ruang lingkup awal, serta memicu dimulainya proses integrasi lainnya.`
+      },
+      {
+        q: `Apa saja isi utama dari sebuah Project Management Plan?`,
+        a: `Gabungan dari 3 baseline utama (Scope, Schedule, Cost) ditambah 11 rencana turunan untuk ruang lingkup, kebutuhan, jadwal, biaya, mutu, perbaikan proses, SDM, komunikasi, risiko, pengadaan, dan pemangku kepentingan.`
+      },
+      {
+        q: `Bagaimana Integrated Change Control menjaga kesehatan proyek?`,
+        a: `Dengan mengidentifikasi dan menganalisis perubahan, berkonsultasi dengan pemangku kepentingan, lalu menyetujui atau menolak perubahan lewat prosedur formal demi melindungi baseline proyek.`
+      },
+      {
+        q: `Apa peran Manajemen Pengetahuan (Knowledge Management) dalam proyek?`,
+        a: `Menangkap, menyaring mutu, dan membagikan pengalaman serta ide anggota tim sehingga kualitas keputusan meningkat dan proyek masa depan dapat belajar dari pengalaman proyek berjalan.`
+      },
+      {
+        q: `Kapan sebuah proyek atau fase dinyatakan siap ditutup?`,
+        a: `Ketika sasaran proyek telah tercapai atau upaya diakhiri—ditandai dengan penerimaan hasil secara formal, penyelesaian kontrak pengadaan, pengarsipan dokumen, dan pencatatan lessons learned.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Sebuah tim pengembang bekerja sangat cepat, tetapi tim desain mengubah tampilan tanpa memberi tahu tim teknis sehingga hasil akhir tidak cocok. Prinsip Manajemen Integrasi apa yang sedang hilang?`,
+        options: [
+          `Koordinasi terpadu antar elemen proyek dan rencana komunikasi yang menyatukan seluruh tim.`,
+          `Penambahan anggaran mendadak tanpa persetujuan pemangku kepentingan.`,
+          `Penghapusan dokumen Project Charter agar tim bisa bekerja lebih bebas.`,
+          `Penundaan pemantauan proyek hingga hari penutupan.`
+        ],
+        correct: 0,
+        explanation: `Benar! Manajemen Integrasi bertugas menyatukan tugas, sumber daya, perubahan, dan pemangku kepentingan ke dalam satu sistem terkoordinasi agar setiap bagian bergerak menuju tujuan akhir yang sama.`
+      },
+      {
+        question: `Dokumen apa yang harus dibuat paling awal untuk mengesahkan proyek serta memberi wewenang resmi kepada Manajer Proyek untuk memulai pekerjaan?`,
+        options: [
+          `WBS Dictionary`,
+          `Project Charter`,
+          `Laporan Lessons Learned`,
+          `Procurement Management Plan`
+        ],
+        correct: 1,
+        explanation: `Tepat sekali! Project Charter adalah proses pertama dalam integrasi yang mendefinisikan batas tingkat tinggi proyek dan mengesahkan Manajer Proyek untuk memulai kerja.`
+      },
+      {
+        question: `Mengapa proses "Perform Integrated Change Control" menekankan penanganan masalah sesegera mungkin bersama pemangku kepentingan?`,
+        options: [
+          `Karena perubahan tidak perlu didokumentasikan jika diselesaikan cepat.`,
+          `Karena menemukan dan memperbaiki masalah di tahap proyek yang lebih akhir jauh lebih sulit dan jauh lebih mahal.`,
+          `Karena Manajer Proyek boleh mengubah Cost Baseline secara sepihak.`,
+          `Karena semua permintaan perubahan harus selalu ditolak.`
+        ],
+        correct: 1,
+        explanation: `Sangat tepat! Prinsip pentingnya adalah menemukan masalah lebih lambat jauh lebih sulit dan lebih mahal untuk diperbaiki. Konsultasi pemangku kepentingan dan prosedur formal melindungi baseline.`
+      },
+      {
+        question: `Manakah komponen yang membentuk "Scope Baseline" di dalam output Project Management Plan?`,
+        options: [
+          `Scope Statement, Work Breakdown Structure (WBS), dan WBS Dictionary`,
+          `Schedule Baseline, Cost Baseline, dan Risk Register`,
+          `Project Charter, Komunikasi, dan Pengadaan`,
+          `Rencana SDM, Rencana Mutu, dan Arsip Historis`
+        ],
+        correct: 0,
+        explanation: `Bagus! Scope Baseline terdiri dari tiga elemen: Scope Statement (pernyataan ruang lingkup), Work Breakdown Structure (WBS), dan WBS Dictionary.`
+      },
+      {
+        question: `Dalam studi kasus TechSphere dan BrightBuild, langkah kunci apa yang membantu keduanya tetap sesuai anggaran meski menghadapi perombakan modul atau revisi cetak biru?`,
+        options: [
+          `Menghentikan komunikasi dengan subkontraktor dan klien selama revisi berlangsung.`,
+          `Mengabaikan risiko demi mengejar kecepatan eksekusi.`,
+          `Menerapkan strategi komunikasi yang jelas/dinamis, pengelolaan sumber daya yang efektif, dan koordinasi perubahan tanpa melumpuhkan operasi.`,
+          `Menghapus seluruh rencana turunan dan hanya mengandalkan intuisi.`
+        ],
+        correct: 2,
+        explanation: `Benar! TechSphere mengandalkan gambaran besar rencana komunikasi untuk menyatukan modul, sementara BrightBuild menggunakan komunikasi dinamis dan alokasi sumber daya efektif saat memodifikasi blueprint.`
+      },
+      {
+        question: `Saat menutup proyek atau fase (Close Project or Phase), apa hal terpenting yang wajib didokumentasikan oleh Manajer Proyek dan timnya?`,
+        options: [
+          `Hanya daftar gaji staf administrasi.`,
+          `Seluruh dokumen proyek terutama pelajaran berharga (lessons learned) — apa yang berhasil dan apa yang perlu diperbaiki.`,
+          `Rencana pemasaran produk baru untuk lima tahun ke depan.`,
+          `Daftar permintaan perubahan baru untuk proyek yang sudah selesai.`
+        ],
+        correct: 1,
+        explanation: `Luar biasa! Menutup proyek tidak hanya soal serah terima formal, tetapi juga mendokumentasikan seluruh arsip dan lessons learned (pro dan kontra) sebagai bekal berharga bagi proyek masa depan.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with Gemini Notebook Shim API)
+    // =========================================================================
+    let appState = {
+      activeChapter: `bab-1`,
+      completedChapters: [],
+      activeProcessStep: 0,
+      learnedSteps: [],
+      activeIttoTab: `inputs`,
+      flippedFlashcards: [],
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent fallback in local browser testing
+        }
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & CHAPTER PROGRESS
+    // =========================================================================
+    function setActiveChapter(chapterId) {
+      appState.activeChapter = chapterId;
+      const pills = document.querySelectorAll(`#chapter-nav .nav-pill`);
+      pills.forEach(function (pill) {
+        if (pill.dataset.chapter === chapterId) {
+          pill.classList.add(`is-active`);
+        } else {
+          pill.classList.remove(`is-active`);
+        }
+      });
+      persistState();
+    }
+
+    function toggleChapterComplete(chapterId) {
+      const idx = appState.completedChapters.indexOf(chapterId);
+      if (idx === -1) {
+        appState.completedChapters.push(chapterId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderChapterProgress();
+      persistState();
+    }
+
+    function renderChapterProgress() {
+      const total = 5;
+      const doneCount = appState.completedChapters.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      if (labelEl) labelEl.textContent = `Progres Belajar: ${doneCount}/${total} Bab`;
+
+      const fillEl = document.getElementById(`progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      [`bab-1`, `bab-2`, `bab-3`, `bab-4`, `bab-5`].forEach(function (id, index) {
+        const isDone = appState.completedChapters.includes(id);
+        const statusEl = document.getElementById(`status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = isDone ? `Selesai Dipahami` : `Belum Ditandai Selesai`;
+          statusEl.className = isDone ? `chip chip-orange` : `chip chip-teal`;
+        }
+        const btnTextEl = document.getElementById(`btn-text-${id}`);
+        if (btnTextEl) {
+          btnTextEl.textContent = isDone ? `Bab ${index + 1} Sudah Dipahami (Klik untuk Batal)` : `Tandai Bab ${index + 1} Dipahami`;
+        }
+        const navPill = document.querySelector(`#chapter-nav .nav-pill[data-chapter="${id}"]`);
+        if (navPill) {
+          if (isDone) navPill.classList.add(`is-done`);
+          else navPill.classList.remove(`is-done`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // BAB 1: VISUAL CONCEPT TOGGLE (INTEGRATED vs SILO)
+    // =========================================================================
+    function setIntegrationVisual(mode) {
+      const btnInt = document.getElementById(`btn-mode-integrated`);
+      const btnSilo = document.getElementById(`btn-mode-silo`);
+      const connInt = document.getElementById(`svg-connections-integrated`);
+      const connSilo = document.getElementById(`svg-connections-silo`);
+      const hubInt = document.getElementById(`svg-hub-integrated`);
+      const hubSilo = document.getElementById(`svg-hub-silo`);
+      const caption = document.getElementById(`svg-concept-caption`);
+
+      if (!btnInt || !btnSilo || !connInt || !connSilo || !hubInt || !hubSilo || !caption) return;
+
+      if (mode === `integrated`) {
+        btnInt.classList.add(`is-active`);
+        btnInt.setAttribute(`aria-pressed`, `true`);
+        btnSilo.classList.remove(`is-active`);
+        btnSilo.setAttribute(`aria-pressed`, `false`);
+        connInt.style.display = `block`;
+        connSilo.style.display = `none`;
+        hubInt.style.display = `block`;
+        hubSilo.style.display = `none`;
+        caption.innerHTML = `<strong>Mode Terintegrasi:</strong> Manajer Integrasi menyelaraskan keputusan, mengendalikan perubahan, dan memastikan setiap tugas mendukung satu tujuan akhir proyek.`;
+      } else {
+        btnSilo.classList.add(`is-active`);
+        btnSilo.setAttribute(`aria-pressed`, `true`);
+        btnInt.classList.remove(`is-active`);
+        btnInt.setAttribute(`aria-pressed`, `false`);
+        connInt.style.display = `none`;
+        connSilo.style.display = `block`;
+        hubInt.style.display = `none`;
+        hubSilo.style.display = `block`;
+        caption.innerHTML = `<strong>Mode Tanpa Integrasi (Silo):</strong> Tiap tim bekerja terpisah. Jadwal bentrok dengan anggaran, risiko terlambat terdeteksi, dan pemangku kepentingan kebingungan.`;
+      }
+    }
+
+    // =========================================================================
+    // BAB 2: 7-STEP PROCESS WALKTHROUGH & OVERVIEW GRID
+    // =========================================================================
+    function selectProcessStep(index) {
+      if (index < 0 || index >= PROCESS_STEPS.length) return;
+      appState.activeProcessStep = index;
+      renderProcessStep();
+      persistState();
+    }
+
+    function stepProcess(delta) {
+      const next = appState.activeProcessStep + delta;
+      if (next >= 0 && next < PROCESS_STEPS.length) {
+        selectProcessStep(next);
+      }
+    }
+
+    function toggleCurrentStepLearned() {
+      const stepIndex = appState.activeProcessStep;
+      const pos = appState.learnedSteps.indexOf(stepIndex);
+      if (pos === -1) {
+        appState.learnedSteps.push(stepIndex);
+      } else {
+        appState.learnedSteps.splice(pos, 1);
+      }
+      renderProcessStep();
+      persistState();
+    }
+
+    function renderProcessStep() {
+      const idx = appState.activeProcessStep;
+      const data = PROCESS_STEPS[idx];
+      if (!data) return;
+
+      const phaseTag = document.getElementById(`proc-phase-tag`);
+      const counter = document.getElementById(`proc-step-counter`);
+      const title = document.getElementById(`proc-title`);
+      const desc = document.getElementById(`proc-desc`);
+      const why = document.getElementById(`proc-why`);
+      const tip = document.getElementById(`proc-teacher-tip`);
+      const focus = document.getElementById(`proc-focus`);
+      const btnPrev = document.getElementById(`btn-prev-step`);
+      const btnNext = document.getElementById(`btn-next-step`);
+      const btnMarkText = document.getElementById(`btn-mark-step-text`);
+      const learnedCountEl = document.getElementById(`learned-steps-count`);
+
+      if (phaseTag) phaseTag.textContent = `Fase: ${data.phase}`;
+      if (counter) counter.textContent = `LANGKAH ${idx + 1} DARI ${PROCESS_STEPS.length}`;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (why) why.textContent = data.why;
+      if (tip) tip.textContent = data.tip;
+      if (focus) focus.textContent = data.focus;
+
+      if (btnPrev) btnPrev.disabled = (idx === 0);
+      if (btnNext) btnNext.disabled = (idx === PROCESS_STEPS.length - 1);
+
+      const isLearned = appState.learnedSteps.includes(idx);
+      if (btnMarkText) {
+        btnMarkText.textContent = isLearned ? `Sudah Dipahami (Klik untuk Batal)` : `Tandai Langkah Ini Dipahami`;
+      }
+      if (learnedCountEl) {
+        learnedCountEl.textContent = `${appState.learnedSteps.length} dari 7 proses ditandai dipahami`;
+      }
+
+      const tabBtns = document.querySelectorAll(`.process-node-btn`);
+      tabBtns.forEach(function (btn, i) {
+        btn.classList.toggle(`is-active`, i === idx);
+        btn.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        btn.classList.toggle(`is-learned`, appState.learnedSteps.includes(i));
+      });
+
+      renderSevenOverviewGrid();
+    }
+
+    function renderSevenOverviewGrid() {
+      const grid = document.getElementById(`seven-overview-grid`);
+      if (!grid) return;
+      grid.innerHTML = PROCESS_STEPS.map(function (step, i) {
+        const isCurrent = (i === appState.activeProcessStep);
+        const isDone = appState.learnedSteps.includes(i);
+        return `
+          <article class="mini-process-card ${isCurrent ? `is-highlighted` : ``}">
+            <div class="mini-process-head">
+              <span class="chapter-kicker">Langkah ${step.num} · ${step.phase}</span>
+              ${isDone ? `<span class="chip chip-teal">Dipahami</span>` : ``}
+            </div>
+            <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.2rem; margin: 0;">${step.short}</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">${step.focus}</p>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // BAB 2: ITTO EXPLORER
+    // =========================================================================
+    function selectIttoTab(tabKey) {
+      if (!ITTO_DATA[tabKey]) return;
+      appState.activeIttoTab = tabKey;
+      renderIttoTab();
+      persistState();
+    }
+
+    function renderIttoTab() {
+      const tabKey = appState.activeIttoTab;
+      const container = document.getElementById(`itto-content`);
+      if (!container) return;
+
+      const btns = document.querySelectorAll(`.itto-tabs .toggle-btn`);
+      btns.forEach(function (btn) {
+        const active = btn.dataset.itto === tabKey;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+
+      const cols = ITTO_DATA[tabKey];
+      container.innerHTML = cols.map(function (col) {
+        const listItems = col.items.map(function (item) {
+          return `<li>${item}</li>`;
+        }).join(``);
+        return `
+          <div class="itto-box">
+            <h4>${col.title}</h4>
+            <ul class="itto-list">${listItems}</ul>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // BAB 3: CASE REFLECTION DRAWER
+    // =========================================================================
+    function toggleCaseReflection() {
+      const answer = document.getElementById(`case-reflection-answer`);
+      const btnText = document.getElementById(`btn-reflection-text`);
+      if (!answer || !btnText) return;
+      const isHidden = (answer.style.display === `none`);
+      answer.style.display = isHidden ? `block` : `none`;
+      btnText.textContent = isHidden ? `Tutup Jawaban Guru` : `Buka Jawaban Guru`;
+    }
+
+    // =========================================================================
+    // BAB 4: FLASHCARDS & DOWNLOADABLE STUDY SHEET
+    // =========================================================================
+    function toggleFlashcard(index) {
+      const pos = appState.flippedFlashcards.indexOf(index);
+      if (pos === -1) {
+        appState.flippedFlashcards.push(index);
+      } else {
+        appState.flippedFlashcards.splice(pos, 1);
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleAllFlashcards(openAll) {
+      if (openAll) {
+        appState.flippedFlashcards = FLASHCARDS.map(function (_, idx) { return idx; });
+      } else {
+        appState.flippedFlashcards = [];
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcard-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = FLASHCARDS.map(function (card, idx) {
+        const isFlipped = appState.flippedFlashcards.includes(idx);
+        return `
+          <button type="button" class="flashcard ${isFlipped ? `is-flipped` : ``}" onclick="toggleFlashcard(${idx})" aria-expanded="${isFlipped ? `true` : `false`}">
+            <div>
+              <span class="chapter-kicker" style="display: block; margin-bottom: var(--space-xs);">Kartu Ringkas 0${idx + 1}</span>
+              <p class="flashcard-q">${card.q}</p>
+            </div>
+            ${isFlipped
+              ? `<p class="flashcard-a">${card.a}</p>`
+              : `<span style="font-family: var(--font-label); font-size: 0.85rem; font-weight: 500; color: var(--primary);">Klik untuk lihat ringkasan jawaban →</span>`
+            }
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function downloadStudySheet() {
+      const lines = [
+        `RINGKASAN BELAJAR: MANAJEMEN INTEGRASI PROYEK`,
+        `===================================================`,
+        ``,
+        `1. KONSEP DASAR`,
+        `- Manajemen Integrasi Proyek menyatukan tugas, sumber daya, jadwal, pemangku kepentingan, perubahan, dan hasil proyek ke dalam satu sistem terkoordinasi dari awal hingga akhir.`,
+        ``,
+        `2. TUJUH PROSES UTAMA`,
+        ...PROCESS_STEPS.map(function (s) { return `  ${s.num}. ${s.title} — ${s.focus}`; }),
+        ``,
+        `3. LIMA ELEMEN KUNCI`,
+        `- Komunikasi Proyek, Manajemen Perubahan, Manajemen Risiko, Manajemen SDM & Sumber Daya, dan Manajemen Pemangku Kepentingan.`,
+        ``,
+        `4. STUDI KASUS`,
+        `- TechSphere: Menyatukan modul perangkat lunak lintas tim lewat rencana komunikasi terpadu sehingga tepat waktu & anggaran.`,
+        `- BrightBuild: Mengelola subkontraktor dan revisi cetak biru lewat komunikasi dinamis & alokasi sumber daya efektif.`,
+        ``,
+        `5. LIMA PRAKTIK TERBAIK`,
+        `- Tetapkan tujuan sejak awal; libatkan pemangku kepentingan; gunakan perangkat secara efektif; pantau & kendalikan kerja; dokumentasikan pro-kontra (lessons learned).`,
+        ``,
+        `Sumber referensi: Project Integration Management: Key Processes & Examples (AIMS).`
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ringkasan-manajemen-integrasi-proyek.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // BAB 5: INTERACTIVE MINI-QUIZ
+    // =========================================================================
+    function answerQuiz(optionIdx) {
+      const qIdx = appState.quizIndex;
+      if (typeof appState.quizAnswers[qIdx] === `number`) return; // Lock after answered
+      appState.quizAnswers[qIdx] = optionIdx;
+
+      // Auto-mark Bab 5 complete once all 6 questions are answered
+      if (Object.keys(appState.quizAnswers).length === QUIZ_QUESTIONS.length) {
+        if (!appState.completedChapters.includes(`bab-5`)) {
+          appState.completedChapters.push(`bab-5`);
+          renderChapterProgress();
+        }
+      }
+
+      renderQuiz();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.quizIndex + delta;
+      if (next >= 0 && next < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = next;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Klik Sekali Lagi untuk Reset</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Ulangi Kuis</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q, i) {
+        if (appState.quizAnswers[i] === q.correct) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      if (!q) return;
+
+      const progressBadge = document.getElementById(`quiz-progress-badge`);
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optionsList = document.getElementById(`quiz-options-list`);
+      const feedbackBox = document.getElementById(`quiz-feedback-box`);
+      const feedbackHeading = document.getElementById(`quiz-feedback-heading`);
+      const feedbackText = document.getElementById(`quiz-feedback-text`);
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      const finalTitle = document.getElementById(`quiz-final-title`);
+      const finalDesc = document.getElementById(`quiz-final-desc`);
+      const btnPrev = document.getElementById(`btn-quiz-prev`);
+      const btnNext = document.getElementById(`btn-quiz-next`);
+
+      const currentScore = computeQuizScore();
+      const totalAnswered = Object.keys(appState.quizAnswers).length;
+      const chosen = appState.quizAnswers[qIdx];
+      const hasAnswered = (typeof chosen === `number`);
+
+      if (progressBadge) progressBadge.textContent = `Soal ${qIdx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      if (scoreBadge) scoreBadge.textContent = `Skor Sementara: ${currentScore} / ${QUIZ_QUESTIONS.length}`;
+      if (qText) qText.textContent = `${qIdx + 1}. ${q.question}`;
+
+      if (optionsList) {
+        const letters = [`A`, `B`, `C`, `D`];
+        optionsList.innerHTML = q.options.map(function (opt, i) {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (i === q.correct) cls += ` is-correct`;
+            else if (i === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${i})">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (feedbackBox && feedbackHeading && feedbackText) {
+        if (hasAnswered) {
+          const isRight = (chosen === q.correct);
+          feedbackBox.style.display = `block`;
+          feedbackBox.className = isRight ? `quiz-feedback` : `quiz-feedback is-wrong`;
+          feedbackHeading.textContent = isRight ? `Jawaban Anda Tepat!` : `Belum Tepat — Mari Kita Luruskan`;
+          feedbackText.textContent = q.explanation;
+        } else {
+          feedbackBox.style.display = `none`;
+        }
+      }
+
+      if (btnPrev) btnPrev.disabled = (qIdx === 0);
+      if (btnNext) btnNext.disabled = (qIdx === QUIZ_QUESTIONS.length - 1);
+
+      if (summaryPanel && finalTitle && finalDesc) {
+        if (totalAnswered === QUIZ_QUESTIONS.length) {
+          summaryPanel.style.display = `flex`;
+          let rank = `Calon Konduktor Proyek`;
+          let msg = `Anda sudah memahami dasar integrasi. Coba tinjau kembali proses yang masih keliru di Bab 2 agar semakin mantap!`;
+          if (currentScore >= 5) {
+            rank = `Maestro Integrasi Proyek`;
+            msg = `Luar biasa! Anda menguasai alur dari Project Charter hingga Penutupan, termasuk cara menyikapi perubahan dan studi kasus nyata.`;
+          } else if (currentScore >= 3) {
+            rank = `Manajer Integrasi Andal`;
+            msg = `Bagus sekali! Fondasi Anda sudah kuat. Ulangi kartu ringkas di Bab 4 untuk mempertajam detail baseline dan perubahan.`;
+          }
+          finalTitle.textContent = `Predikat: ${rank} (${currentScore}/${QUIZ_QUESTIONS.length})`;
+          finalDesc.textContent = msg;
+        } else {
+          summaryPanel.style.display = `none`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      setActiveChapter(appState.activeChapter || `bab-1`);
+      renderChapterProgress();
+      renderProcessStep();
+      renderIttoTab();
+      renderFlashcards();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Segitiga Manajemen Proyek — Panduan Interaktif Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared tokens */
+      --positive: #156d3f;
+      --warning: #9a7300;
+      --focus: var(--tertiary);
+
+      /* Type scale (Narrative + Bauhaus display push) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Bauhaus core containers */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block--blue h3,
+    .block--blue p,
+    .block--blue .caption {
+      color: var(--on-primary);
+    }
+
+    .block--paper {
+      background: var(--background);
+    }
+
+    .teacher-note {
+      border: var(--border-thick);
+      border-left: var(--space-sm) solid var(--tertiary);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .teacher-note--yellow {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .teacher-note-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Section openings (Treatment 3) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-xl) 0 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--primary:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag--black {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Lesson nav strip */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+    }
+
+    .lesson-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .lesson-nav a:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Grids */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asym-grid--wide-right {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .four-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Header & Hero */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Interactive Hero Triangle */
+    .svg-frame {
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      display: block;
+    }
+
+    .tri-edge-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .tri-edge-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96875rem;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Range inputs (Bauhaus style) */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      margin: var(--space-xs) 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    /* Tension bar meters */
+    .meter-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .meter-track {
+      height: 20px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Pillar color strip */
+    .pillar-bar {
+      height: 10px;
+      width: 100%;
+      margin-bottom: var(--space-md);
+      border: var(--border-medium);
+    }
+
+    .pillar-bar--blue { background: var(--tertiary); }
+    .pillar-bar--red { background: var(--secondary); }
+    .pillar-bar--yellow { background: var(--primary-container); }
+
+    /* Case study stage cards */
+    .option-card {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+
+    .option-card--selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Quiz styles */
+    .quiz-choice {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    .quiz-choice--correct {
+      background: var(--surface-container-low);
+      border: 3px solid var(--positive);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .quiz-choice--wrong {
+      background: var(--surface-container-low);
+      border: 3px solid var(--error);
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    .quiz-feedback--correct {
+      border-left: 8px solid var(--positive);
+    }
+
+    .quiz-feedback--wrong {
+      border-left: 8px solid var(--error);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-medium);
+    }
+
+    .status-badge--ok {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .status-badge--warn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-badge--danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Numbered list blocks */
+    .step-index-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+    }
+
+    .step-num-box {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container query example for dense inner blocks */
+    .card-wrapper { container-type: inline-size; }
+    .split-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    @container (min-width: 460px) {
+      .split-inner {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .asym-grid,
+      .asym-grid--wide-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+      .lesson-nav {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER (static) -->
+    <header class="hero-header">
+      <div class="hero-meta-bar">
+        <span class="kicker">Modul Kelas · Manajemen Proyek</span>
+        <span class="tag tag--yellow">7 Langkah Pembelajaran Interaktif</span>
+      </div>
+
+      <div class="asym-grid">
+        <div>
+          <h1 class="title">
+            Memahami <mark>Segitiga Manajemen</mark> Proyek.
+          </h1>
+          <p class="prose" style="margin-top: var(--space-lg);">
+            Bayangkan kamu adalah seorang manajer proyek yang baru saja menyepakati pembuatan aplikasi dalam 16 minggu. Tiba-tiba, di tengah jalan, sponsor proyek datang dan berkata: <em>“Bisakah kita tambah satu fitur dasbor laporan baru, tapi tanggal rilis dan anggarannya tetap sama?”</em>
+          </p>
+          <p class="prose">
+            Di kelas interaktif ini, kita akan membedah cara kerja <strong>Project Management Triangle</strong>—sering disebut <strong>Triple Constraints</strong> atau <strong>Iron Triangle</strong>—langkah demi langkah agar kamu tahu persis bagaimana menjawab situasi seperti itu secara logis dan profesional.
+          </p>
+
+          <div class="teacher-note" style="margin-top: var(--space-lg);">
+            <span class="teacher-note-label">Pesan Pembuka Guru</span>
+            <p class="prose">
+              Segitiga proyek bukanlah rumus matematika yang kaku. Ia adalah <strong>alat bantu pengambilan keputusan</strong> agar kamu, tim, dan pemangku kepentingan bisa melihat konsekuensi sebelum menyetujui perubahan apa pun.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Illustration -->
+        <div class="block block--paper">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="kicker kicker--blue">Diagram Interaktif</span>
+            <span class="caption">Klik sisi atau pusat segitiga</span>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <svg viewBox="0 0 420 340" role="img" aria-label="Diagram interaktif Segitiga Manajemen Proyek: Ruang Lingkup, Waktu, Biaya, dan Kualitas di tengah">
+              <!-- Outer structural frame grid lines -->
+              <line x1="20" y1="310" x2="400" y2="310" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="210" y1="20" x2="210" y2="320" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Inner Quality Triangle -->
+              <polygon points="210,120 135,250 285,250" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5" />
+
+              <!-- Scope Edge (Left: Top to Bottom-Left) -->
+              <g class="tri-edge-btn" onclick="selectHeroPart('scope')" tabindex="0" role="button" aria-label="Pilih sisi Scope">
+                <line x1="210" y1="44" x2="64" y2="294" stroke="var(--tertiary)" stroke-width="14" stroke-linecap="square" />
+                <line x1="210" y1="44" x2="64" y2="294" stroke="var(--outline)" stroke-width="3" />
+                <rect x="42" y="138" width="114" height="34" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="99" y="160" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-weight="700" font-size="13">SCOPE</text>
+              </g>
+
+              <!-- Time Edge (Right: Top to Bottom-Right) -->
+              <g class="tri-edge-btn" onclick="selectHeroPart('time')" tabindex="0" role="button" aria-label="Pilih sisi Time">
+                <line x1="210" y1="44" x2="356" y2="294" stroke="var(--secondary)" stroke-width="14" stroke-linecap="square" />
+                <line x1="210" y1="44" x2="356" y2="294" stroke="var(--outline)" stroke-width="3" />
+                <rect x="266" y="138" width="110" height="34" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="321" y="160" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-weight="700" font-size="13">TIME</text>
+              </g>
+
+              <!-- Cost Edge (Bottom: Bottom-Left to Bottom-Right) -->
+              <g class="tri-edge-btn" onclick="selectHeroPart('cost')" tabindex="0" role="button" aria-label="Pilih sisi Cost">
+                <line x1="64" y1="294" x2="356" y2="294" stroke="var(--primary-container)" stroke-width="14" stroke-linecap="square" />
+                <line x1="64" y1="294" x2="356" y2="294" stroke="var(--outline)" stroke-width="3" />
+                <rect x="155" y="277" width="110" height="34" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="210" y="299" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-weight="700" font-size="13">COST</text>
+              </g>
+
+              <!-- Vertices (Bauhaus geometric joints) -->
+              <circle cx="210" cy="44" r="11" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="64" cy="294" r="11" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="356" cy="294" r="11" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+
+              <!-- Center Quality Target -->
+              <g class="tri-edge-btn" onclick="selectHeroPart('quality')" tabindex="0" role="button" aria-label="Pilih pusat Quality">
+                <circle cx="210" cy="204" r="40" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+                <text x="210" y="200" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-weight="700" font-size="12">QUALITY</text>
+                <text x="210" y="217" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10">Hasil Keseimbangan</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="hero-inspector" class="block block--yellow" style="margin-top: var(--space-md); box-shadow: var(--offset-shadow-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <strong id="hero-part-title" style="font-family: var(--font-headline); font-size: 1.125rem;">Klik salah satu elemen di atas</strong>
+              <span id="hero-part-tag" class="tag tag--black">Gambaran Umum</span>
+            </div>
+            <p id="hero-part-desc" class="prose" style="margin-top: var(--space-xs); font-size: 0.98rem;">
+              Setiap sisi segitiga mewakili satu batasan proyek utama. Jika satu sisi ditarik atau dipotong, satu atau kedua sisi lainnya ikut terdampak untuk menjaga kualitas di bagian tengah.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- LESSON SYLLABUS NAVIGATION -->
+    <nav class="lesson-nav" aria-label="Peta Langkah Pembelajaran">
+      <a href="#langkah-1">01 · Konsep Dasar</a>
+      <a href="#langkah-2">02 · Tiga Batasan</a>
+      <a href="#langkah-3">03 · Simulator Interaktif</a>
+      <a href="#langkah-4">04 · Studi Kasus £120k</a>
+      <a href="#langkah-5">05 · Posisi Kualitas</a>
+      <a href="#langkah-6">06 · Prediktif vs Agile</a>
+      <a href="#langkah-7">07 · Batasan &amp; Kuis</a>
+    </nav>
+
+    <main>
+      <!-- LANGKAH 1 -->
+      <section id="langkah-1" class="section-open section-open--blue reveal">
+        <span class="kicker kicker--blue">Langkah 01 · Fondasi Konsep</span>
+        <h2 class="section-title">Apa Itu Batasan Proyek dan Mengapa Disebut “Segitiga Besi”?</h2>
+
+        <div class="asym-grid">
+          <div>
+            <p class="prose">
+              Sebelum menggambar segitiganya, mari kita pahami dulu arti kata <strong>batasan proyek (project constraints)</strong>. Batasan proyek adalah kondisi atau limit yang membatasi bagaimana sebuah proyek dapat direncanakan dan dijalankan. Batasan ini bisa datang dari klien, kontrak, regulasi, tenggat waktu peluncuran, pagu anggaran, ketersediaan tim, hingga syarat teknis.
+            </p>
+            <p class="prose">
+              Dari sekian banyak kondisi tersebut, ada tiga batasan klasik yang selalu hadir di hampir setiap proyek: <strong>Ruang Lingkup (Scope)</strong>, <strong>Waktu (Time)</strong>, dan <strong>Biaya (Cost)</strong>. Ketiganya saling terhubung layaknya tiga sisi segitiga yang menyatu di sudut-sudutnya.
+            </p>
+            <p class="prose">
+              Mengapa dijuluki <em>Iron Triangle</em> (Segitiga Besi)? Julukan ini menekankan bahwa kamu tidak bisa seenaknya mengubah satu sisi tanpa memicu tekanan atau konsekuensi pada sisi yang lain. Namun ingat pesan penting ini: <strong>hubungan antar sisi bukanlah hukum fisika yang seragam</strong>—ia selalu bergantung pada konteks dan pilihan strategi tim.
+            </p>
+
+            <div class="teacher-note" style="margin-top: var(--space-lg);">
+              <span class="teacher-note-label">Tips Guru · Cara Menggunakan Model Ini</span>
+              <p class="prose">
+                Jangan jadikan segitiga ini alasan untuk menolak permintaan klien mentah-mentah. Gunakan ia sebagai <strong>bahasa bersama</strong> untuk bernegosiasi: <em>“Jika fitur A masuk sekarang, kita perlu memilih salah satu dari opsi dampak ini.”</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- Supporting Illustration 1: Domino Effect SVG -->
+          <div class="block block--paper">
+            <span class="kicker">Ilustrasi 01 · Efek Tarik-Ulur</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Apa yang Terjadi Saat Satu Sisi Berubah?</h3>
+            <div class="svg-frame" style="min-height: 260px;">
+              <svg viewBox="0 0 420 270" role="img" aria-label="Ilustrasi perbandingan segitiga seimbang dan segitiga yang meregang saat scope bertambah">
+                <!-- Left: Balanced Triangle -->
+                <text x="95" y="26" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">KONDISI AWAL (BASELINE)</text>
+                <polygon points="95,50 30,175 160,175" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+                <line x1="95" y1="50" x2="30" y2="175" stroke="var(--tertiary)" stroke-width="5" />
+                <line x1="95" y1="50" x2="160" y2="175" stroke="var(--secondary)" stroke-width="5" />
+                <line x1="30" y1="175" x2="160" y2="175" stroke="var(--primary-container)" stroke-width="6" />
+                <text x="48" y="108" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--tertiary)">SCOPE</text>
+                <text x="142" y="108" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">TIME</text>
+                <text x="95" y="196" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">COST</text>
+                <rect x="26" y="212" width="138" height="40" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+                <text x="95" y="236" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">Ketiga sisi seimbang</text>
+
+                <!-- Arrow between -->
+                <line x1="184" y1="120" x2="222" y2="120" stroke="var(--outline)" stroke-width="3" />
+                <polygon points="222,113 234,120 222,127" fill="var(--outline)" />
+                <text x="208" y="104" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">+SCOPE</text>
+
+                <!-- Right: Stretched Triangle -->
+                <text x="322" y="26" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">TANPA PENYESUAIAN</text>
+                <!-- Ghost original -->
+                <polygon points="322,50 262,175 382,175" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+                <!-- Expanded Scope pulling out -->
+                <polygon points="322,36 244,185 398,185" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+                <line x1="322" y1="36" x2="244" y2="185" stroke="var(--tertiary)" stroke-width="8" />
+                <line x1="322" y1="36" x2="398" y2="185" stroke="var(--secondary)" stroke-width="5" stroke-dasharray="6 3" />
+                <line x1="244" y1="185" x2="398" y2="185" stroke="var(--primary-container)" stroke-width="7" />
+                <rect x="242" y="212" width="160" height="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="322" y="230" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-primary-container)">PERLU PENYEIMBANG:</text>
+                <text x="322" y="244" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary-container)">Tambah Waktu / Biaya / Tunda Fitur</text>
+              </svg>
+            </div>
+            <p class="caption" style="margin-top: var(--space-sm);">
+              Menambah pekerjaan tanpa menggeser waktu atau anggaran membuat struktur segitiga tertekan dan mengancam kualitas hasil.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 2 -->
+      <section id="langkah-2" class="section-open section-open--red reveal">
+        <span class="kicker">Langkah 02 · Bedah Tiga Pilar</span>
+        <h2 class="section-title">Mengenal Scope, Time, Cost dan Logika Tukar-Gulingnya</h2>
+
+        <p class="prose" style="margin-bottom: var(--space-lg);">
+          Banyak pemula tertukar antara arti ruang lingkup dan jadwal, atau menganggap memperpanjang waktu selalu menghemat biaya. Mari kita bedah satu per satu dengan tepat.
+        </p>
+
+        <!-- Three Pillar Cards with Geometric Illustrations -->
+        <div class="card-grid" style="margin-bottom: var(--space-xl);">
+          <!-- Pillar 1: Scope -->
+          <article class="block">
+            <div class="pillar-bar pillar-bar--blue"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="tag tag--blue">Pilar 01</span>
+              <span class="caption">Apa yang dibangun</span>
+            </div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Scope (Ruang Lingkup)</h3>
+            <div class="svg-frame" style="min-height: 120px; margin-bottom: var(--space-md); padding: var(--space-sm);">
+              <svg viewBox="0 0 240 100" role="img" aria-label="Ilustrasi kotak ruang lingkup yang memisahkan fitur di dalam batas dan eksklusi di luar batas">
+                <rect x="14" y="14" width="128" height="72" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="3" />
+                <text x="78" y="32" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--tertiary)">DALAM BATAS</text>
+                <rect x="26" y="42" width="44" height="16" fill="var(--tertiary)" />
+                <rect x="78" y="42" width="52" height="16" fill="var(--primary)" />
+                <rect x="26" y="64" width="104" height="12" fill="var(--outline-variant)" />
+                <rect x="156" y="24" width="70" height="52" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="191" y="47" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-surface-variant)">EKSKLUSI</text>
+                <text x="191" y="62" text-anchor="middle" font-family="var(--font-body)" font-size="9" fill="var(--on-surface-variant)">(Di luar proyek)</text>
+              </svg>
+            </div>
+            <p class="prose" style="font-size: 0.98rem;">
+              Mendefinisikan <strong>pekerjaan, hasil akhir (deliverables), fitur, batasan, pengecualian, dan kriteria penerimaan</strong>. Ingat: scope bukan durasi proyek! Pengelolaan scope yang jelas mencegah <em>scope creep</em>—penambahan pekerjaan secara diam-diam tanpa persetujuan.
+            </p>
+          </article>
+
+          <!-- Pillar 2: Time -->
+          <article class="block">
+            <div class="pillar-bar pillar-bar--red"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="tag tag--black">Pilar 02</span>
+              <span class="caption">Kapan harus selesai</span>
+            </div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Time (Waktu / Jadwal)</h3>
+            <div class="svg-frame" style="min-height: 120px; margin-bottom: var(--space-md); padding: var(--space-sm);">
+              <svg viewBox="0 0 240 100" role="img" aria-label="Ilustrasi jadwal Gantt dan jalur kritis">
+                <line x1="16" y1="82" x2="224" y2="82" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="20" y="18" width="66" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="76" y="38" width="84" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+                <rect x="148" y="58" width="64" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5" />
+                <line x1="86" y1="25" x2="86" y2="38" stroke="var(--outline)" stroke-width="2" />
+                <line x1="160" y1="45" x2="160" y2="58" stroke="var(--outline)" stroke-width="2" />
+                <polygon points="212,75 218,82 212,89 206,82" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="120" y="96" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-surface-variant)">WBS · JALUR KRITIS · GANTT</text>
+              </svg>
+            </div>
+            <p class="prose" style="font-size: 0.98rem;">
+              Mencakup durasi aktivitas, ketergantungan antar tugas, tonggak pencapaian (<em>milestones</em>), kalender sumber daya, waktu tinjauan, dan tenggat akhir. Alat seperti <strong>Work Breakdown Structure (WBS)</strong>, <strong>Critical Path Method</strong>, dan <strong>Gantt chart</strong> membantu memantau apakah tenggat realistis.
+            </p>
+          </article>
+
+          <!-- Pillar 3: Cost -->
+          <article class="block">
+            <div class="pillar-bar pillar-bar--yellow"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="tag tag--yellow">Pilar 03</span>
+              <span class="caption">Sumber daya finansial</span>
+            </div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Cost (Biaya / Anggaran)</h3>
+            <div class="svg-frame" style="min-height: 120px; margin-bottom: var(--space-md); padding: var(--space-sm);">
+              <svg viewBox="0 0 240 100" role="img" aria-label="Ilustrasi alokasi anggaran proyek termasuk tenaga kerja, teknologi, dan cadangan">
+                <rect x="24" y="48" width="38" height="36" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="72" y="24" width="38" height="60" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="120" y="38" width="38" height="46" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="168" y="58" width="38" height="26" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <line x1="16" y1="20" x2="224" y2="20" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 3" />
+                <text x="195" y="14" text-anchor="end" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-surface)">BATAS ANGGARAN</text>
+                <text x="43" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">ALAT</text>
+                <text x="91" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">TIM</text>
+                <text x="139" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">VENDOR</text>
+                <text x="187" y="96" text-anchor="middle" font-family="var(--font-label)" font-size="8" fill="var(--on-surface-variant)">CADANGAN</text>
+              </svg>
+            </div>
+            <p class="prose" style="font-size: 0.98rem;">
+              Mewakili batas dana yang disetujui untuk tenaga kerja, material, perangkat keras/lunak, fasilitas, pengadaan pihak ketiga, dan <strong>dana cadangan (contingency)</strong>. Manajer memantau belanja aktual agar tetap sesuai proyeksi anggaran.
+            </p>
+          </article>
+        </div>
+
+        <!-- Trade-off Table -->
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Tabel Tukar-Guling Klasik (Triple Constraints)</h3>
+        <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>Batasan</th>
+                <th>Apa yang Dikendalikan</th>
+                <th>Tukar-Guling Khas Saat Diubah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="font-family: var(--font-headline);">Scope</strong></td>
+                <td>Pekerjaan, persyaratan, hasil akhir (<em>deliverables</em>), fitur, dan batas proyek.</td>
+                <td>Menambah scope biasanya menuntut tambahan waktu, biaya, kapasitas tim, atau penataan ulang prioritas.</td>
+              </tr>
+              <tr>
+                <td><strong style="font-family: var(--font-headline);">Time</strong></td>
+                <td>Jadwal proyek, tonggak pencapaian, durasi aktivitas, ketergantungan, dan tanggal selesai.</td>
+                <td>Mempercepat jadwal sering menuntut biaya lebih besar, pengurangan scope, perubahan urutan kerja, atau risiko pengiriman lebih tinggi.</td>
+              </tr>
+              <tr>
+                <td><strong style="font-family: var(--font-headline);">Cost</strong></td>
+                <td>Dana untuk tenaga kerja, material, peralatan, pemasok, teknologi, dan belanja proyek lain.</td>
+                <td>Memangkas anggaran dapat menuntut scope lebih kecil, waktu lebih panjang, sumber daya berbiaya rendah, atau metode kerja berbeda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Debunking the Time-Cost Myth -->
+        <div class="block block--paper">
+          <div class="asym-grid">
+            <div>
+              <span class="kicker kicker--yellow">Mitos yang Sering Keliru</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">
+                Apakah Memperpanjang Waktu Selalu Menurunkan Biaya? Tidak!
+              </h3>
+              <p class="prose">
+                Di kelas manajemen proyek, ini adalah kesalahpahaman paling umum. Hubungan antara <strong>Time</strong> dan <strong>Cost</strong> tidak selalu berbanding terbalik.
+              </p>
+              <p class="prose">
+                Mempercepat jadwal memang bisa menaikkan biaya (karena lembur, tambahan spesialis, atau pengiriman ekspres). <strong>Tetapi memperpanjang durasi proyek juga bisa menaikkan biaya</strong>, karena gaji tim, sewa fasilitas, peralatan, dan biaya <em>overhead</em> terus berjalan lebih lama! Oleh sebab itu, selalu lakukan analisis skenario.
+              </p>
+            </div>
+            <div class="svg-frame" style="min-height: 220px;">
+              <svg viewBox="0 0 380 210" role="img" aria-label="Grafik hubungan waktu dan biaya yang berbentuk U: terlalu cepat atau terlalu lambat sama-sama menaikkan biaya">
+                <!-- Axes -->
+                <line x1="48" y1="24" x2="48" y2="170" stroke="var(--outline)" stroke-width="2.5" />
+                <line x1="48" y1="170" x2="352" y2="170" stroke="var(--outline)" stroke-width="2.5" />
+                <line x1="48" y1="70" x2="352" y2="70" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="48" y1="120" x2="352" y2="120" stroke="var(--outline-variant)" stroke-width="1" />
+
+                <!-- U-curve in flat Bauhaus polyline segments -->
+                <polyline points="72,44 120,108 190,138 265,112 330,52" fill="none" stroke="var(--secondary)" stroke-width="4" />
+                <rect x="66" y="38" width="12" height="12" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="184" y="132" width="12" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="324" y="46" width="12" height="12" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Labels -->
+                <text x="16" y="96" transform="rotate(-90 16 96)" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">TOTAL BIAYA</text>
+                <text x="200" y="196" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">DURASI PROYEK (WAKTU)</text>
+
+                <rect x="64" y="18" width="96" height="20" fill="var(--primary)" />
+                <text x="112" y="32" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-primary)">LEMBUR / CRASH</text>
+
+                <rect x="136" y="148" width="108" height="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="190" y="160" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-primary-container)">TITIK OPTIMAL</text>
+
+                <rect x="242" y="18" width="110" height="20" fill="var(--tertiary)" />
+                <text x="297" y="32" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="9" fill="var(--on-primary)">OVERHEAD MEMBENGKAK</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 3: INTERACTIVE SIMULATOR -->
+      <section id="langkah-3" class="section-open section-open--yellow reveal">
+        <span class="kicker kicker--yellow">Langkah 03 · Bengkel Praktik</span>
+        <h2 class="section-title">Simulator Interaktif: Uji Sendiri Keseimbangan Segitiga</h2>
+
+        <p class="prose" style="margin-bottom: var(--space-lg);">
+          Sekarang giliranmu mencoba! Bayangkan kita mulai dengan baseline proyek yang sehat: <strong>100% Ruang Lingkup</strong> (10 fitur), <strong>16 Minggu</strong> jadwal kerja, dan <strong>£120.000</strong> anggaran. Pilih batasan mana yang ingin kamu kunci, lalu ubah parameter atau klik skenario cepat untuk melihat bagaimana bentuk segitiga dan diagnosis guru berubah.
+        </p>
+
+        <div class="asym-grid asym-grid--wide-right">
+          <!-- Controls Panel -->
+          <div class="block">
+            <span class="kicker">Panel Kendali Proyek</span>
+
+            <div style="margin-top: var(--space-md);">
+              <span class="control-label" style="display: block; margin-bottom: var(--space-xs);">1. Pilih Prioritas yang Dikunci (Tidak Boleh Berubah)</span>
+              <div class="btn-row" role="group" aria-label="Pilih prioritas yang dikunci">
+                <button type="button" class="btn btn--active" id="lock-time" onclick="setSimLock('time')">Kunci Waktu</button>
+                <button type="button" class="btn" id="lock-cost" onclick="setSimLock('cost')">Kunci Biaya</button>
+                <button type="button" class="btn" id="lock-scope" onclick="setSimLock('scope')">Kunci Scope</button>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: var(--space-md); margin-top: var(--space-lg);">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="slider-scope">Ruang Lingkup (Scope)</label>
+                  <span class="mono-num" id="val-scope">100% (10 Fitur)</span>
+                </div>
+                <input type="range" id="slider-scope" min="60" max="140" step="5" value="100" oninput="onSimSlider('scope', this.value)">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="slider-time">Jadwal (Time)</label>
+                  <span class="mono-num" id="val-time">16 Minggu</span>
+                </div>
+                <input type="range" id="slider-time" min="10" max="24" step="1" value="16" oninput="onSimSlider('time', this.value)">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="slider-cost">Anggaran (Cost)</label>
+                  <span class="mono-num" id="val-cost">£120.000</span>
+                </div>
+                <input type="range" id="slider-cost" min="80" max="170" step="5" value="120" oninput="onSimSlider('cost', this.value)">
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);">
+              <span class="control-label" style="display: block; margin-bottom: var(--space-xs);">2. Atau Coba Skenario Tekanan Nyata</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn--primary" onclick="applySimPreset('baseline')">Baseline Sehat</button>
+                <button type="button" class="btn" onclick="applySimPreset('addscope')">+20% Scope Baru</button>
+                <button type="button" class="btn" onclick="applySimPreset('rush')">Deadline Dipotong</button>
+                <button type="button" class="btn" onclick="applySimPreset('cutbudget')">Anggaran Dipangkas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Triangle & Diagnosis Output -->
+          <div class="block block--paper">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <h3 class="subhead">Visualisasi Kondisi Segitiga</h3>
+              <span id="sim-status-badge" class="status-badge status-badge--ok">Seimbang</span>
+            </div>
+
+            <div class="svg-frame" style="min-height: 280px;">
+              <svg id="sim-svg" viewBox="0 0 420 290" role="img" aria-label="Segitiga proyek dinamis yang berubah bentuk sesuai Scope, Time, dan Cost">
+                <!-- Baseline dashed reference -->
+                <polygon points="210,48 84,242 336,242" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+                <text x="210" y="26" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">GARIS PUTUS-PUTUS = BASELINE AWAL (100% / 16 MGG / £120K)</text>
+
+                <!-- Dynamic Triangle Fill -->
+                <polygon id="sim-tri-poly" points="210,48 84,242 336,242" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+
+                <!-- Dynamic Colored Sides -->
+                <line id="sim-edge-scope" x1="210" y1="48" x2="84" y2="242" stroke="var(--tertiary)" stroke-width="8" />
+                <line id="sim-edge-time" x1="210" y1="48" x2="336" y2="242" stroke="var(--secondary)" stroke-width="8" />
+                <line id="sim-edge-cost" x1="84" y1="242" x2="336" y2="242" stroke="var(--primary-container)" stroke-width="9" />
+
+                <!-- Vertices -->
+                <circle id="sim-v-top" cx="210" cy="48" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+                <circle id="sim-v-left" cx="84" cy="242" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+                <circle id="sim-v-right" cx="336" cy="242" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+
+                <!-- Quality Core -->
+                <circle id="sim-quality-core" cx="210" cy="176" r="34" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+                <text x="210" y="172" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">KUALITAS</text>
+                <text id="sim-quality-pct" x="210" y="189" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--positive)">100%</text>
+
+                <!-- Side labels -->
+                <text x="72" y="140" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--tertiary)">SCOPE</text>
+                <text x="346" y="140" text-anchor="end" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">TIME</text>
+                <text x="210" y="268" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">COST</text>
+              </svg>
+            </div>
+
+            <!-- Tension meters -->
+            <div class="meter-list" style="margin-top: var(--space-md);">
+              <div>
+                <div class="control-label-row">
+                  <span class="control-label">Tekanan Beban Tim &amp; Jadwal</span>
+                  <span class="mono-num" id="meter-schedule-val">Normal (0%)</span>
+                </div>
+                <div class="meter-track"><div id="meter-schedule" class="meter-fill" style="width: 30%;"></div></div>
+              </div>
+
+              <div>
+                <div class="control-label-row">
+                  <span class="control-label">Risiko Penurunan Kualitas / Cacat</span>
+                  <span class="mono-num" id="meter-risk-val">Rendah (10%)</span>
+                </div>
+                <div class="meter-track"><div id="meter-risk" class="meter-fill" style="width: 15%;"></div></div>
+              </div>
+            </div>
+
+            <!-- Live Teacher Diagnosis -->
+            <div class="teacher-note" style="margin-top: var(--space-md);">
+              <span class="teacher-note-label">Diagnosis Guru</span>
+              <p id="sim-diagnosis" class="prose" style="font-size: 0.98rem;">
+                Proyek berada pada kondisi seimbang. Kapasitas tim untuk 100% ruang lingkup cocok dengan durasi 16 minggu dan anggaran £120.000. Kualitas terjaga dengan baik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 4: CASE STUDY WALKTHROUGH -->
+      <section id="langkah-4" class="section-open section-open--black reveal">
+        <span class="kicker">Langkah 04 · Bedah Kasus Nyata</span>
+        <h2 class="section-title">Studi Kasus: Tambahan Fitur Dasbor pada Proyek £120.000</h2>
+
+        <p class="prose" style="margin-bottom: var(--space-lg);">
+          Mari lihat bagaimana seorang manajer proyek menerapkan teori ini pada kasus nyata pengembangan perangkat lunak. Ikuti keempat tahap berikut secara berurutan untuk melihat proses berpikirnya.
+        </p>
+
+        <!-- Stage Switcher -->
+        <div class="btn-row" style="margin-bottom: var(--space-lg);" role="tablist" aria-label="Tahapan studi kasus">
+          <button type="button" class="btn btn--active" id="case-btn-1" onclick="setCaseStage(1)">Tahap 1 · Baseline Awal</button>
+          <button type="button" class="btn" id="case-btn-2" onclick="setCaseStage(2)">Tahap 2 · Perubahan Masuk</button>
+          <button type="button" class="btn" id="case-btn-3" onclick="setCaseStage(3)">Tahap 3 · Evaluasi 4 Opsi</button>
+          <button type="button" class="btn" id="case-btn-4" onclick="setCaseStage(4)">Tahap 4 · Keputusan Final</button>
+        </div>
+
+        <div class="asym-grid">
+          <!-- Stage Narrative & Interactive Options -->
+          <div class="block" id="case-content-box">
+            <span id="case-stage-kicker" class="tag tag--yellow">Tahap 1 dari 4</span>
+            <h3 id="case-stage-title" class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">
+              Kesepakatan Awal Proyek Perangkat Lunak
+            </h3>
+            <p id="case-stage-desc" class="prose">
+              Tim pengembang menyepakati pembuatan aplikasi dengan anggaran dasar <strong>£120.000</strong> dan waktu pengerjaan <strong>16 minggu</strong>. Seluruh fitur inti telah masuk dalam baseline ruang lingkup yang disetujui sponsor.
+            </p>
+
+            <!-- Interactive 4 Options (shown in Stage 3, or previewed cleanly) -->
+            <div id="case-options-panel" style="display: none; margin-top: var(--space-md);">
+              <span class="control-label" style="display: block; margin-bottom: var(--space-sm);">Klik setiap alternatif untuk membandingkan dampaknya:</span>
+              <div class="two-col-grid">
+                <button type="button" class="option-card option-card--selected" id="opt-card-1" onclick="selectCaseOption(1)">
+                  <strong style="font-family: var(--font-headline); display: block;">Opsi A · Tambah Spesialis</strong>
+                  <span class="caption">Rekrut tenaga ahli sementara agar selesai tepat waktu.</span>
+                </button>
+                <button type="button" class="option-card" id="opt-card-2" onclick="selectCaseOption(2)">
+                  <strong style="font-family: var(--font-headline); display: block;">Opsi B · Tunda Fitur Rendah</strong>
+                  <span class="caption">Geser fitur berprioritas rendah ke rilis berikutnya.</span>
+                </button>
+                <button type="button" class="option-card" id="opt-card-3" onclick="selectCaseOption(3)">
+                  <strong style="font-family: var(--font-headline); display: block;">Opsi C · Mundurkan Deadline</strong>
+                  <span class="caption">Tambah 3 minggu menjadi 19 minggu.</span>
+                </button>
+                <button type="button" class="option-card" id="opt-card-4" onclick="selectCaseOption(4)">
+                  <strong style="font-family: var(--font-headline); display: block;">Opsi D · Tolak Permintaan</strong>
+                  <span class="caption">Pertahankan rencana awal tanpa dasbor baru.</span>
+                </button>
+              </div>
+              <div id="case-option-detail" class="teacher-note" style="margin-top: var(--space-md);">
+                <span class="teacher-note-label">Analisis Opsi A</span>
+                <p class="prose" style="font-size: 0.96rem;">Menambah spesialis sementara menjaga jadwal tetap 16 minggu dan semua fitur tetap jalan, tetapi membutuhkan kenaikan anggaran yang cukup besar jika dikerjakan sendirian tanpa menukar fitur lain.</p>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-lg);">
+              <button type="button" class="btn btn--primary" id="case-next-btn" onclick="nextCaseStage()">Lanjut ke Tahap Berikutnya →</button>
+            </div>
+          </div>
+
+          <!-- Supporting Visual 4: Case Timeline & Budget SVG -->
+          <div class="block block--paper">
+            <span class="kicker kicker--blue">Visual Dampak Jadwal &amp; Biaya</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Perbandingan Baseline vs. Kondisi Tahap Ini</h3>
+
+            <div class="svg-frame" style="min-height: 250px;">
+              <svg viewBox="0 0 400 230" role="img" aria-label="Diagram batang perbandingan jadwal 16 minggu dan anggaran £120.000 pada studi kasus">
+                <!-- Section 1: Timeline -->
+                <text x="20" y="24" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">JADWAL PENGERJAAN (TARGET: 16 MINGGU)</text>
+                <!-- 16-week baseline bar -->
+                <rect x="20" y="36" width="260" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="150" y="52" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">BASELINE: 16 MINGGU (KAMPANYE PEMASARAN)</text>
+                <!-- Deadline vertical line -->
+                <line x1="280" y1="30" x2="280" y2="105" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="4 3" />
+
+                <!-- Active schedule bar -->
+                <rect id="case-svg-time-bar" x="20" y="70" width="260" height="26" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+                <rect id="case-svg-extra-time" x="280" y="70" width="0" height="26" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <text id="case-svg-time-txt" x="150" y="87" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-primary)">16 MINGGU (TEPAT WAKTU)</text>
+
+                <!-- Section 2: Budget -->
+                <text x="20" y="138" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">ANGGARAN PROYEK (BASELINE: £120.000)</text>
+                <rect x="20" y="150" width="260" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="150" y="166" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">£120.000</text>
+
+                <rect id="case-svg-cost-bar" x="20" y="184" width="260" height="26" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <rect id="case-svg-extra-cost" x="280" y="184" width="0" height="26" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text id="case-svg-cost-txt" x="150" y="201" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-primary-container)">£120.000 (SESUAI ANGGARAN)</text>
+              </svg>
+            </div>
+
+            <div class="four-col-grid" style="margin-top: var(--space-md);">
+              <div class="block" style="padding: var(--space-sm); box-shadow: none;">
+                <span class="caption">Jadwal</span>
+                <div class="mono-num" id="case-kpi-time">16 Minggu</div>
+              </div>
+              <div class="block" style="padding: var(--space-sm); box-shadow: none;">
+                <span class="caption">Anggaran</span>
+                <div class="mono-num" id="case-kpi-cost">£120.000</div>
+              </div>
+              <div class="block" style="padding: var(--space-sm); box-shadow: none;">
+                <span class="caption">Dasbor Baru</span>
+                <div class="mono-num" id="case-kpi-dash">Belum Ada</div>
+              </div>
+              <div class="block" style="padding: var(--space-sm); box-shadow: none;">
+                <span class="caption">Fitur Rendah</span>
+                <div class="mono-num" id="case-kpi-feat">Dipertahankan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 5: QUALITY -->
+      <section id="langkah-5" class="section-open section-open--blue reveal">
+        <span class="kicker kicker--blue">Langkah 05 · Peran Kualitas</span>
+        <h2 class="section-title">Di Mana Letak Kualitas? Mengapa Memotong Testing Itu Berbahaya</h2>
+
+        <div class="asym-grid">
+          <div>
+            <p class="prose">
+              Sering ada pertanyaan dari murid di kelas: <em>“Pak/Bu, kalau Scope, Time, dan Cost adalah tiga sisinya, lalu Kualitas ada di mana?”</em>
+            </p>
+            <p class="prose">
+              Dalam model klasik, <strong>kualitas (Quality) bukanlah salah satu dari tiga sisi utama, melainkan berada di bagian tengah segitiga</strong> sebagai hasil yang dipengaruhi oleh cara ketiga batasan diseimbangkan. Pada beberapa model yang diperluas, kualitas juga bisa diperlakukan sebagai batasan keempat atau kriteria keberhasilan tersendiri.
+            </p>
+            <p class="prose">
+              Bahayanya muncul ketika tim mencoba menyelamatkan tenggat waktu dengan <strong>mengorbankan proses penjaminan kualitas (QA / testing)</strong>. Di atas kertas jadwal tampak selamat, tetapi produk cacat memicu perbaikan ulang (<em>rework</em>) yang justru memakan waktu dan biaya jauh lebih besar!
+            </p>
+
+            <div class="btn-row" style="margin-top: var(--space-lg);">
+              <button type="button" class="btn btn--active" id="qa-btn-safe" onclick="setQualityMode('safe')">Pendekatan Seimbang (QA Terjaga)</button>
+              <button type="button" class="btn" id="qa-btn-cut" onclick="setQualityMode('cut')">Jalan Pintas (Pangkas Testing)</button>
+            </div>
+
+            <div id="qa-teacher-box" class="teacher-note" style="margin-top: var(--space-md);">
+              <span class="teacher-note-label">Pelajaran Kunci Kualitas</span>
+              <p id="qa-teacher-text" class="prose" style="font-size: 0.98rem;">
+                Dengan menjaga aktivitas pengujian dan kriteria penerimaan yang jelas, produk memenuhi standar fungsi sejak peluncuran pertama tanpa memicu biaya perbaikan darurat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quality Illustration SVG -->
+          <div class="block block--paper">
+            <span class="kicker">Ilustrasi 05 · Efek Pengorbanan Kualitas</span>
+            <h3 id="qa-chart-title" class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Kualitas Terjaga: Kerja Tuntas di Peluncuran</h3>
+            <div class="svg-frame" style="min-height: 240px;">
+              <svg viewBox="0 0 400 220" role="img" aria-label="Ilustrasi dampak menjaga testing dibanding memangkas testing terhadap biaya pengerjaan ulang">
+                <!-- Baseline Grid -->
+                <line x1="30" y1="180" x2="370" y2="180" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="85" y="200" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">PENGEMBANGAN</text>
+                <text x="200" y="200" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">TESTING / QA</text>
+                <text x="315" y="200" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">PERBAIKAN (REWORK)</text>
+
+                <!-- Bars -->
+                <rect x="52" y="68" width="66" height="112" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="85" y="58" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">100 Unit</text>
+
+                <rect id="qa-bar-test" x="167" y="120" width="66" height="60" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <text id="qa-txt-test" x="200" y="110" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">30 Unit</text>
+
+                <rect id="qa-bar-rework" x="282" y="168" width="66" height="12" fill="var(--positive)" stroke="var(--outline)" stroke-width="2.5" />
+                <text id="qa-txt-rework" x="315" y="158" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--positive)">Minimal</text>
+              </svg>
+            </div>
+            <p class="caption" style="margin-top: var(--space-sm);">
+              Klik tombol di samping untuk membandingkan perbedaan antara menjaga kualitas dan memangkas pengujian demi mengejar tenggat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 6: PREDICTIVE VS AGILE + 7 BEST PRACTICES -->
+      <section id="langkah-6" class="section-open section-open--red reveal">
+        <span class="kicker">Langkah 06 · Pendekatan Modern &amp; Praktik</span>
+        <h2 class="section-title">Prediktif vs. Agile: Segitiga yang Dibalik, Prinsip yang Tetap Sama</h2>
+
+        <div class="asym-grid" style="margin-bottom: var(--space-xl);">
+          <div class="block block--paper">
+            <span class="kicker kicker--blue">Perbandingan Metodologi</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Pilih Pendekatan Pengelolaan</h3>
+
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn--active" id="method-btn-pred" onclick="setMethodMode('pred')">Prediktif (Waterfall)</button>
+              <button type="button" class="btn" id="method-btn-agile" onclick="setMethodMode('agile')">Adaptif (Agile)</button>
+              <button type="button" class="btn" id="method-btn-hybrid" onclick="setMethodMode('hybrid')">Hibrida</button>
+            </div>
+
+            <div class="svg-frame" style="min-height: 230px;">
+              <svg id="method-svg" viewBox="0 0 380 220" role="img" aria-label="Perbandingan segitiga prediktif dengan scope tetap di atas dan segitiga agile dengan waktu serta biaya tetap di atas">
+                <!-- Dynamic orientation triangle -->
+                <polygon id="method-poly" points="190,34 80,186 300,186" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+                <!-- Top Fixed Label -->
+                <rect id="method-top-box" x="90" y="18" width="200" height="30" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+                <text id="method-top-txt" x="190" y="38" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-primary-container)">TETAP: SCOPE</text>
+
+                <!-- Bottom Flexible Labels -->
+                <rect id="method-bot-left" x="30" y="172" width="142" height="32" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5" />
+                <text id="method-bot-left-txt" x="101" y="192" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-primary)">ESTIMASI: TIME</text>
+
+                <rect id="method-bot-right" x="208" y="172" width="142" height="32" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5" />
+                <text id="method-bot-right-txt" x="279" y="192" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-primary)">ESTIMASI: COST</text>
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <h3 id="method-title" class="subhead" style="margin-bottom: var(--space-sm);">Pendekatan Prediktif (Waterfall): Mengunci Scope Sejak Awal</h3>
+            <p id="method-desc-1" class="prose">
+              Dalam proyek prediktif, ruang lingkup dirinci dan ditetapkan sebagai baseline sejak fase perencanaan awal. Jika muncul perubahan di tengah jalan, perubahan tersebut harus melewati prosedur kontrol perubahan formal yang mengevaluasi tambahan waktu dan biaya.
+            </p>
+            <p id="method-desc-2" class="prose">
+              Pendekatan ini cocok saat persyaratan sudah sangat jelas, regulasi ketat, atau perubahan di akhir proyek berbiaya sangat mahal. Namun ingat: <strong>segitiga proyek bersifat netral terhadap metodologi</strong>—Agile tidak menghapus Scope, Time, dan Cost, melainkan hanya membalik variabel mana yang dibuat fleksibel.
+            </p>
+
+            <div class="teacher-note teacher-note--yellow" style="margin-top: var(--space-md);">
+              <span class="teacher-note-label">Inti Pengajaran</span>
+              <p id="method-takeaway" class="prose" style="font-size: 0.96rem;">
+                Di Agile, tim menjaga durasi iterasi (Time) dan kapasitas tim (Cost) tetap stabil, lalu membiarkan prioritas fitur dalam product backlog (Scope) beradaptasi seiring pembelajaran.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Best Practices -->
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">7 Langkah Praktis Manajer Proyek Mengendalikan Tiga Batasan</h3>
+        <div class="two-col-grid">
+          <div class="step-index-item">
+            <div class="step-num-box">01</div>
+            <div>
+              <strong>Tetapkan Prioritas Utama</strong>
+              <p class="caption">Pastikan mana yang paling tidak fleksibel (misalnya tenggat regulasi vs. kelengkapan fitur).</p>
+            </div>
+          </div>
+          <div class="step-index-item">
+            <div class="step-num-box">02</div>
+            <div>
+              <strong>Tetapkan Ekspektasi yang Jelas</strong>
+              <p class="caption">Definisikan deliverables, batas anggaran, asumsi, eksklusi, dan siapa pemegang otoritas keputusan.</p>
+            </div>
+          </div>
+          <div class="step-index-item">
+            <div class="step-num-box">03</div>
+            <div>
+              <strong>Komunikasikan Opsi Tukar-Guling</strong>
+              <p class="caption">Jangan sekadar melapor “jadwal terancam”—tawarkan opsi konkret (kurangi fitur, tambah kapasitas, atau geser tanggal).</p>
+            </div>
+          </div>
+          <div class="step-index-item">
+            <div class="step-num-box">04</div>
+            <div>
+              <strong>Siapkan Prosedur Manajemen Risiko</strong>
+              <p class="caption">Kegagalan pemasok, kerumitan teknis, atau kekurangan tim dapat menghantam ketiga sisi sekaligus.</p>
+            </div>
+          </div>
+          <div class="step-index-item">
+            <div class="step-num-box">05</div>
+            <div>
+              <strong>Terapkan Prosedur Kontrol Perubahan</strong>
+              <p class="caption">Catat setiap permintaan, ukur dampaknya pada jadwal dan biaya, minta persetujuan, lalu perbarui baseline.</p>
+            </div>
+          </div>
+          <div class="step-index-item">
+            <div class="step-num-box">06</div>
+            <div>
+              <strong>Pilih Pendekatan Pengiriman yang Tepat</strong>
+              <p class="caption">Sesuaikan antara Prediktif, Agile, atau Hibrida berdasarkan tingkat ketidakpastian proyek.</p>
+            </div>
+          </div>
+          <div class="step-index-item" style="grid-column: 1 / -1;">
+            <div class="step-num-box">07</div>
+            <div>
+              <strong>Gunakan Alat Manajemen Proyek untuk Visibilitas</strong>
+              <p class="caption">Perangkat lunak penjadwalan dan anggaran membantu memprediksi keterlambatan serta konflik beban kerja lebih dini—namun keputusan tetap di tangan manajer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- LANGKAH 7: BENEFITS, LIMITATIONS & INTERACTIVE QUIZ -->
+      <section id="langkah-7" class="section-open section-open--yellow reveal">
+        <span class="kicker kicker--yellow">Langkah 07 · Evaluasi &amp; Ujian Mini</span>
+        <h2 class="section-title">Manfaat, Keterbatasan Model, dan Uji Pemahamanmu</h2>
+
+        <div class="two-col-grid" style="margin-bottom: var(--space-xl);">
+          <div class="block">
+            <span class="tag tag--blue">5 Manfaat Utama</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Mengapa Model Ini Sangat Berguna</h3>
+            <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm);">
+              <li><strong>Prioritas tujuan lebih jernih</strong> ketika semua keinginan pemangku kepentingan tidak bisa dipenuhi bersamaan.</li>
+              <li><strong>Keputusan sumber daya dan anggaran lebih rasional</strong>, menghindari asumsi bahwa menambah orang otomatis menyelesaikan keterlambatan.</li>
+              <li><strong>Kesadaran risiko lebih kuat</strong> karena setiap keputusan dianalisis efek sampingnya terlebih dahulu.</li>
+              <li><strong>Komunikasi dengan pemangku kepentingan lebih transparan</strong> menggunakan bahasa sebab-akibat yang mudah dipahami.</li>
+              <li><strong>Adaptabilitas lebih tinggi</strong> saat kondisi proyek berubah di tengah jalan.</li>
+            </ol>
+          </div>
+
+          <div class="block block--paper">
+            <span class="tag tag--black">Keterbatasan Penting</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">Kapan Segitiga Ini Tidak Cukup?</h3>
+            <p class="prose" style="font-size: 0.98rem; margin-bottom: var(--space-sm);">
+              Sebuah proyek bisa saja selesai <strong>tepat scope, tepat waktu, dan tepat anggaran</strong>, tetapi tetap dianggap gagal! Mengapa?
+            </p>
+            <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm);">
+              <li>Menyederhanakan realitas kompleks hanya menjadi tiga variabel besar.</li>
+              <li>Bisa membuat tim fokus pada efisiensi eksekusi sambil melupakan <strong>nilai bisnis dan manfaat nyata</strong> bagi pengguna.</li>
+              <li>Penempatan kualitas tidak selalu seragam antar diagram.</li>
+              <li>Belum otomatis mencakup risiko, kepatuhan regulasi, kapabilitas tim, keberlanjutan, serta keselarasan strategis organisasi.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Teacher Quiz -->
+        <div class="block block--paper">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--border-thick); padding-bottom: var(--space-md); margin-bottom: var(--space-lg);">
+            <div>
+              <span class="kicker kicker--blue">Uji Pemahaman Murid</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">4 Skenario Keputusan Manajer Proyek</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-md);">
+              <span class="mono-num" id="quiz-score-readout" style="font-size: 1.25rem;">Skor: 0 / 4</span>
+              <button type="button" class="btn" onclick="resetQuiz()">Ulangi Kuis</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" style="display: grid; gap: var(--space-xl);"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SOURCE ATTRIBUTION FOOTER -->
+    <footer class="source-footer">
+      <div class="asym-grid">
+        <div>
+          <span class="kicker">Sumber Materi &amp; Referensi</span>
+          <p class="prose" style="margin-top: var(--space-sm); font-size: 0.95rem;">
+            Materi konseptual, tabel tukar-guling, studi kasus proyek perangkat lunak £120.000 (16 minggu), dan pembahasan relevansi Agile dirangkum serta diadaptasi untuk keperluan pembelajaran dari artikel <em>“Project Management Triangle: Triple Constraints Scope, Time, Cost”</em> oleh Academy for International Modern Studies (AIMS, aims.education) serta kerangka praktik standar dalam <em>PMBOK Guide</em> oleh Project Management Institute (PMI).
+          </p>
+        </div>
+        <div class="block block--yellow" style="box-shadow: var(--offset-shadow-sm);">
+          <strong style="font-family: var(--font-headline); display: block; margin-bottom: var(--space-xs);">Ringkasan Satu Kalimat</strong>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Setiap perubahan pada Ruang Lingkup, Waktu, atau Biaya selalu menuntut kesepakatan tukar-guling yang sadar—demi melindungi Kualitas dan nilai nyata proyek.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // --- 1. HERO INSPECTOR ---
+    const heroParts = {
+      scope: {
+        title: `Scope (Ruang Lingkup Proyek)`,
+        tag: `Pilar 01 · Apa yang Dibuat`,
+        desc: `Menentukan deliverables, fitur, persyaratan, dan batas apa yang termasuk maupun dikecualikan. Jika scope bertambah tanpa izin dan tanpa penyesuaian waktu atau biaya, proyek terkena scope creep.`
+      },
+      time: {
+        title: `Time (Jadwal & Tenggat)`,
+        tag: `Pilar 02 · Kapan Selesai`,
+        desc: `Mengatur durasi aktivitas, ketergantungan antar tugas, tonggak pencapaian, dan tanggal rilis. Mempercepat tenggat secara mendadak berisiko menaikkan biaya lembur atau mengorbankan ketelitian.`
+      },
+      cost: {
+        title: `Cost (Anggaran & Sumber Daya)`,
+        tag: `Pilar 03 · Berapa Biayanya`,
+        desc: `Mencakup biaya tenaga kerja, perangkat lunak, peralatan, pemasok, dan cadangan risiko. Pemangkasan anggaran menuntut penyesuaian fitur, jadwal, atau strategi pengerjaan.`
+      },
+      quality: {
+        title: `Quality (Kualitas di Pusat Segitiga)`,
+        tag: `Hasil Keseimbangan`,
+        desc: `Kualitas bukan sekadar sisi keempat yang terpisah—ia adalah cerminan seberapa bijak kamu menyeimbangkan Scope, Time, dan Cost. Mengorbankan QA demi deadline hanya memindahkan masalah menjadi biaya perbaikan ulang.`
+      }
+    };
+
+    function selectHeroPart(key) {
+      const data = heroParts[key];
+      if (!data) return;
+      const titleEl = document.getElementById('hero-part-title');
+      const tagEl = document.getElementById('hero-part-tag');
+      const descEl = document.getElementById('hero-part-desc');
+      if (titleEl) titleEl.textContent = data.title;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    // --- 2. SIMULATOR STATE & LOGIC ---
+    let simState = {
+      lock: 'time',
+      scope: 100,
+      time: 16,
+      cost: 120
+    };
+
+    function setSimLock(lockKey) {
+      simState.lock = lockKey;
+      const locks = ['time', 'cost', 'scope'];
+      locks.forEach(function (k) {
+        const btn = document.getElementById('lock-' + k);
+        if (btn) {
+          if (k === lockKey) {
+            btn.classList.add('btn--active');
+          } else {
+            btn.classList.remove('btn--active');
+          }
+        }
+      });
+      updateSimulatorUI();
+    }
+
+    function onSimSlider(changedKey, rawVal) {
+      const val = Number(rawVal);
+      if (Number.isNaN(val)) return;
+      simState[changedKey] = val;
+
+      // Auto-compensate slightly if the user changed the locked variable? No, keep slider direct
+      // and let the teacher diagnosis & tension meters show the exact consequence clearly!
+      updateSimulatorUI();
+    }
+
+    function applySimPreset(presetKey) {
+      if (presetKey === 'baseline') {
+        simState.scope = 100;
+        simState.time = 16;
+        simState.cost = 120;
+      } else if (presetKey === 'addscope') {
+        simState.scope = 120;
+        if (simState.lock === 'time') {
+          simState.time = 16;
+          simState.cost = 120;
+        } else if (simState.lock === 'cost') {
+          simState.time = 19;
+          simState.cost = 120;
+        } else {
+          simState.time = 18;
+          simState.cost = 135;
+        }
+      } else if (presetKey === 'rush') {
+        simState.scope = 100;
+        simState.time = 12;
+        simState.cost = simState.lock === 'cost' ? 120 : 145;
+      } else if (presetKey === 'cutbudget') {
+        simState.cost = 95;
+        if (simState.lock === 'time') {
+          simState.scope = 80;
+          simState.time = 16;
+        } else {
+          simState.scope = 100;
+          simState.time = 16;
+        }
+      }
+
+      const sScope = document.getElementById('slider-scope');
+      const sTime = document.getElementById('slider-time');
+      const sCost = document.getElementById('slider-cost');
+      if (sScope) sScope.value = String(simState.scope);
+      if (sTime) sTime.value = String(simState.time);
+      if (sCost) sCost.value = String(simState.cost);
+
+      updateSimulatorUI();
+    }
+
+    function updateSimulatorUI() {
+      const valScope = document.getElementById('val-scope');
+      const valTime = document.getElementById('val-time');
+      const valCost = document.getElementById('val-cost');
+      const fiturCount = Math.round(simState.scope / 10);
+
+      if (valScope) valScope.textContent = simState.scope + '% (' + fiturCount + ' Fitur)';
+      if (valTime) valTime.textContent = simState.time + ' Minggu';
+      if (valCost) valCost.textContent = '£' + simState.cost + '.000';
+
+      // Compute required effort vs available capacity (baseline: 100 scope = 16 wks * £120k)
+      const capacityRatio = (simState.time / 16) * (simState.cost / 120);
+      const demandRatio = simState.scope / 100;
+      // Overhead penalty if time extends too much (>20 wks)
+      const overheadFactor = simState.time > 20 ? 1 + (simState.time - 20) * 0.04 : 1;
+      const effectiveBalance = capacityRatio / (demandRatio * overheadFactor);
+
+      // Calculate pressure percentages
+      let schedulePressure = Math.round(Math.max(0, Math.min(100, (demandRatio / (simState.time / 16) - 0.7) * 85)));
+      let qualityRisk = Math.round(Math.max(5, Math.min(98, (1.08 - effectiveBalance) * 140)));
+
+      if (effectiveBalance >= 0.96 && effectiveBalance <= 1.15 && simState.time <= 20) {
+        qualityRisk = Math.min(qualityRisk, 15);
+      }
+
+      const qualityScore = Math.max(25, Math.min(100, Math.round(105 - qualityRisk * 0.85)));
+
+      // Morph SVG triangle coordinates safely within viewBox (420 x 290)
+      const topY = Math.round(48 - (simState.scope - 100) * 0.48);
+      const leftX = Math.round(84 - (simState.cost - 120) * 0.65);
+      const rightX = Math.round(336 + (simState.time - 16) * 5.2);
+      const baseY = 242;
+
+      const poly = document.getElementById('sim-tri-poly');
+      const eScope = document.getElementById('sim-edge-scope');
+      const eTime = document.getElementById('sim-edge-time');
+      const eCost = document.getElementById('sim-edge-cost');
+      const vTop = document.getElementById('sim-v-top');
+      const vLeft = document.getElementById('sim-v-left');
+      const vRight = document.getElementById('sim-v-right');
+      const qCore = document.getElementById('sim-quality-core');
+      const qPct = document.getElementById('sim-quality-pct');
+
+      if (poly) poly.setAttribute('points', '210,' + topY + ' ' + leftX + ',' + baseY + ' ' + rightX + ',' + baseY);
+      if (eScope) {
+        eScope.setAttribute('x1', '210'); eScope.setAttribute('y1', String(topY));
+        eScope.setAttribute('x2', String(leftX)); eScope.setAttribute('y2', String(baseY));
+      }
+      if (eTime) {
+        eTime.setAttribute('x1', '210'); eTime.setAttribute('y1', String(topY));
+        eTime.setAttribute('x2', String(rightX)); eTime.setAttribute('y2', String(baseY));
+      }
+      if (eCost) {
+        eCost.setAttribute('x1', String(leftX)); eCost.setAttribute('y1', String(baseY));
+        eCost.setAttribute('x2', String(rightX)); eCost.setAttribute('y2', String(baseY));
+      }
+      if (vTop) vTop.setAttribute('cy', String(topY));
+      if (vLeft) vLeft.setAttribute('cx', String(leftX));
+      if (vRight) vRight.setAttribute('cx', String(rightX));
+
+      const centroidX = Math.round((210 + leftX + rightX) / 3);
+      const centroidY = Math.round((topY + baseY + baseY) / 3);
+      if (qCore) {
+        qCore.setAttribute('cx', String(centroidX));
+        qCore.setAttribute('cy', String(centroidY));
+      }
+      if (qPct) {
+        qPct.setAttribute('x', String(centroidX));
+        qPct.setAttribute('y', String(centroidY + 13));
+        qPct.textContent = qualityScore + '%';
+      }
+
+      // Update status badge & meters
+      const badge = document.getElementById('sim-status-badge');
+      const mSched = document.getElementById('meter-schedule');
+      const mSchedVal = document.getElementById('meter-schedule-val');
+      const mRisk = document.getElementById('meter-risk');
+      const mRiskVal = document.getElementById('meter-risk-val');
+      const diag = document.getElementById('sim-diagnosis');
+
+      if (mSched) {
+        mSched.style.width = schedulePressure + '%';
+        mSched.style.backgroundColor = schedulePressure > 70 ? 'var(--secondary)' : (schedulePressure > 45 ? 'var(--primary-container)' : 'var(--tertiary)');
+      }
+      if (mSchedVal) {
+        mSchedVal.textContent = (schedulePressure > 70 ? 'Tinggi' : (schedulePressure > 45 ? 'Moderat' : 'Normal')) + ' (' + schedulePressure + '%)';
+      }
+      if (mRisk) {
+        mRisk.style.width = qualityRisk + '%';
+        mRisk.style.backgroundColor = qualityRisk > 55 ? 'var(--error)' : (qualityRisk > 25 ? 'var(--primary-container)' : 'var(--positive)');
+      }
+      if (mRiskVal) {
+        mRiskVal.textContent = (qualityRisk > 55 ? 'Kritis' : (qualityRisk > 25 ? 'Waspada' : 'Rendah')) + ' (' + qualityRisk + '%)';
+      }
+      if (qPct) {
+        qPct.setAttribute('fill', qualityRisk > 55 ? 'var(--error)' : (qualityRisk > 25 ? 'var(--warning)' : 'var(--positive)'));
+      }
+
+      if (badge) {
+        badge.className = 'status-badge ' + (qualityRisk > 55 ? 'status-badge--danger' : (qualityRisk > 25 ? 'status-badge--warn' : 'status-badge--ok'));
+        badge.textContent = qualityRisk > 55 ? 'Tidak Seimbang (Bahaya)' : (qualityRisk > 25 ? 'Perlu Penyesuaian' : 'Seimbang');
+      }
+
+      // Teacher Diagnosis Text
+      if (diag) {
+        let msg = ``;
+        const lockLabel = simState.lock === 'time' ? `Waktu` : (simState.lock === 'cost' ? `Biaya` : `Ruang Lingkup`);
+        if (qualityRisk > 55) {
+          if (simState.scope > 105 && simState.time <= 16 && simState.cost <= 125) {
+            msg = `Peringatan Guru: Kamu menambah scope menjadi ${simState.scope}% tanpa memberi tambahan waktu atau biaya memadai. Karena ${lockLabel} dikunci, tim terpaksa memotong pengujian—risiko cacat kualitas melonjak menjadi ${qualityRisk}%.`;
+          } else if (simState.time < 14 && simState.cost <= 125) {
+            msg = `Peringatan Guru: Jadwal dipercepat ke ${simState.time} minggu dengan anggaran terbatas. Tanpa memangkas fitur atau menambah biaya spesialis, tekanan jadwal (${schedulePressure}%) akan memicu kelelahan tim dan cacat produk.`;
+          } else {
+            msg = `Peringatan Guru: Anggaran £${simState.cost}.000 tidak cukup menopang ${simState.scope}% ruang lingkup pada jadwal ${simState.time} minggu. Segera rundingkan penundaan fitur bernilai rendah atau ajukan tambahan dana.`;
+          }
+        } else if (simState.time > 20) {
+          msg = `Catatan Guru: Durasi sangat panjang (${simState.time} minggu). Meski tekanan harian turun, waspadai pembengkakan biaya overhead fasilitas dan koordinasi tim yang terlalu lama!`;
+        } else if (qualityRisk > 25) {
+          msg = `Analisis Guru: Karena prioritas ${lockLabel} dikunci, segitiga mulai agak tegang (risiko kualitas ${qualityRisk}%). Pertimbangkan menukar 1–2 fitur prioritas rendah atau sedikit penyesuaian cadangan biaya agar hasil tetap aman.`;
+        } else {
+          msg = `Analisis Guru: Keseimbangan ideal tercapai! Kapasitas jadwal (${simState.time} minggu) dan anggaran (£${simState.cost}.000) selaras untuk menuntaskan ${simState.scope}% ruang lingkup dengan kualitas terjaga (${qualityScore}%).`;
+        }
+        diag.textContent = msg;
+      }
+    }
+
+    // --- 3. CASE STUDY WALKTHROUGH ---
+    const caseStages = {
+      1: {
+        tag: `Tahap 1 dari 4`,
+        title: `Baseline Awal Proyek Perangkat Lunak`,
+        desc: `Tim menyepakati anggaran dasar £120.000 dan durasi pengiriman 16 minggu untuk menyelesaikan seluruh fitur inti yang telah didefinisikan bersama sponsor.`,
+        showOpts: false,
+        timeW: 260, extraTimeW: 0, timeColor: `var(--tertiary)`, timeTxt: `16 MINGGU (BASELINE)`,
+        costW: 260, extraCostW: 0, costTxt: `£120.000 (BASELINE)`,
+        kpiTime: `16 Minggu`, kpiCost: `£120.000`, kpiDash: `Belum Ada`, kpiFeat: `Dipertahankan`,
+        nextTxt: `Lanjut ke Tahap 2: Permintaan Baru →`
+      },
+      2: {
+        tag: `Tahap 2 dari 4`,
+        title: `Sponsor Meminta Dasbor Pelaporan Tambahan`,
+        desc: `Di tengah pengembangan, sponsor meminta 1 fitur baru: dasbor pelaporan. Dengan tim saat ini, fitur itu butuh ~3 minggu tambahan. Masalahnya: tanggal rilis minggu ke-16 HARUS tetap karena mendukung kampanye pemasaran!`,
+        showOpts: false,
+        timeW: 260, extraTimeW: 52, timeColor: `var(--tertiary)`, timeTxt: `16 + 3 MGG = 19 MGG (LEWAT DEADLINE!)`,
+        costW: 260, extraCostW: 0, costTxt: `£120.000 (TIM SAAT INI KURANG KAPASITAS)`,
+        kpiTime: `19 Minggu (!)`, kpiCost: `£120.000`, kpiDash: `Diminta (+3 Mgg)`, kpiFeat: `Semua Masuk`,
+        nextTxt: `Lanjut ke Tahap 3: Evaluasi 4 Opsi →`
+      },
+      3: {
+        tag: `Tahap 3 dari 4`,
+        title: `Manajer Proyek Mengevaluasi 4 Alternatif`,
+        desc: `Seorang manajer proyek tidak langsung berkata “ya” atau “tidak”. Ia memetakan dampak setiap alternatif terhadap Scope, Time, dan Cost sebelum rapat keputusan bersama sponsor.`,
+        showOpts: true,
+        timeW: 260, extraTimeW: 0, timeColor: `var(--tertiary)`, timeTxt: `16 MINGGU (DIKUNCI KAMPANYE)`,
+        costW: 260, extraCostW: 28, costTxt: `£120.000 + OPSI PENYESUAIAN`,
+        kpiTime: `16 Minggu`, kpiCost: `Dievaluasi`, kpiDash: `Dievaluasi`, kpiFeat: `Dievaluasi`,
+        nextTxt: `Lanjut ke Tahap 4: Keputusan Final →`
+      },
+      4: {
+        tag: `Tahap 4 dari 4 · Solusi Terpilih`,
+        title: `Tukar-Guling Seimbang: Tunda 1 Fitur + Tambah £7.000`,
+        desc: `Sponsor dan tim sepakat: menunda 1 fitur berprioritas lebih rendah ke rilis berikutnya DAN menyetujui tambahan anggaran £7.000 untuk dukungan spesialis sementara. Perubahan didokumentasikan dan baseline diperbarui!`,
+        showOpts: false,
+        timeW: 260, extraTimeW: 0, timeColor: `var(--positive)`, timeTxt: `16 MINGGU (PELUNCURAN TEPAT WAKTU)`,
+        costW: 260, extraCostW: 16, costTxt: `£127.000 (+£7.000 SPESIALIS)`,
+        kpiTime: `16 Minggu (Aman)`, kpiCost: `£127.000`, kpiDash: `Selesai Rilis Ini`, kpiFeat: `1 Fitur Ditunda`,
+        nextTxt: `Ulangi dari Tahap 1`
+      }
+    };
+
+    const caseOptionsInfo = {
+      1: {
+        label: `Analisis Opsi A · Tambah Kapasitas Spesialis`,
+        text: `Membawa tenaga spesialis sementara dapat menyingkat durasi pengerjaan dasbor agar masuk dalam tenggat 16 minggu, tetapi memerlukan tambahan dana yang perlu disetujui sponsor.`
+      },
+      2: {
+        label: `Analisis Opsi B · Tunda Fitur Bernilai Rendah`,
+        text: `Mengeluarkan fitur yang dampaknya kecil bagi kampanye peluncuran akan membebaskan kapasitas tim. Bila dikombinasikan dengan sedikit dana spesialis, seluruh jadwal 16 minggu terselamatkan.`
+      },
+      3: {
+        label: `Analisis Opsi C · Mundurkan Tenggat ke Minggu 19`,
+        text: `Opsi ini menjaga seluruh scope dan anggaran awal £120.000 tetap utuh, tetapi bertabrakan dengan peluncuran kampanye pemasaran yang sudah dijadwalkan.`
+      },
+      4: {
+        label: `Analisis Opsi D · Tolak Permintaan Dasbor Baru`,
+        text: `Menjaga baseline tetap utuh tanpa tambahan biaya atau risiko jadwal, tetapi sponsor tidak mendapatkan laporan yang dibutuhkan saat kampanye berjalan.`
+      }
+    };
+
+    let currentCaseStage = 1;
+
+    function setCaseStage(stageNum) {
+      currentCaseStage = stageNum;
+      const d = caseStages[stageNum];
+      if (!d) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById('case-btn-' + i);
+        if (b) {
+          if (i === stageNum) b.classList.add('btn--active');
+          else b.classList.remove('btn--active');
+        }
+      }
+
+      const tagEl = document.getElementById('case-stage-kicker');
+      const titleEl = document.getElementById('case-stage-title');
+      const descEl = document.getElementById('case-stage-desc');
+      const optsPanel = document.getElementById('case-options-panel');
+      const nextBtn = document.getElementById('case-next-btn');
+
+      if (tagEl) tagEl.textContent = d.tag;
+      if (titleEl) titleEl.textContent = d.title;
+      if (descEl) descEl.textContent = d.desc;
+      if (optsPanel) optsPanel.style.display = d.showOpts ? 'block' : 'none';
+      if (nextBtn) nextBtn.textContent = d.nextTxt;
+
+      // Update SVG bars
+      const tBar = document.getElementById('case-svg-time-bar');
+      const tExtra = document.getElementById('case-svg-extra-time');
+      const tTxt = document.getElementById('case-svg-time-txt');
+      const cBar = document.getElementById('case-svg-cost-bar');
+      const cExtra = document.getElementById('case-svg-extra-cost');
+      const cTxt = document.getElementById('case-svg-cost-txt');
+
+      if (tBar) { tBar.setAttribute('width', String(d.timeW)); tBar.setAttribute('fill', d.timeColor); }
+      if (tExtra) { tExtra.setAttribute('width', String(d.extraTimeW)); }
+      if (tTxt) tTxt.textContent = d.timeTxt;
+      if (cBar) cBar.setAttribute('width', String(d.costW));
+      if (cExtra) cExtra.setAttribute('width', String(d.extraCostW));
+      if (cTxt) cTxt.textContent = d.costTxt;
+
+      const kTime = document.getElementById('case-kpi-time');
+      const kCost = document.getElementById('case-kpi-cost');
+      const kDash = document.getElementById('case-kpi-dash');
+      const kFeat = document.getElementById('case-kpi-feat');
+      if (kTime) kTime.textContent = d.kpiTime;
+      if (kCost) kCost.textContent = d.kpiCost;
+      if (kDash) kDash.textContent = d.kpiDash;
+      if (kFeat) kFeat.textContent = d.kpiFeat;
+    }
+
+    function nextCaseStage() {
+      const next = currentCaseStage >= 4 ? 1 : currentCaseStage + 1;
+      setCaseStage(next);
+    }
+
+    function selectCaseOption(optNum) {
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById('opt-card-' + i);
+        if (card) {
+          if (i === optNum) card.classList.add('option-card--selected');
+          else card.classList.remove('option-card--selected');
+        }
+      }
+      const info = caseOptionsInfo[optNum];
+      const box = document.getElementById('case-option-detail');
+      if (box && info) {
+        box.innerHTML = `<span class="teacher-note-label">${info.label}</span><p class="prose" style="font-size: 0.96rem;">${info.text}</p>`;
+      }
+    }
+
+    // --- 4. QUALITY TOGGLE ---
+    function setQualityMode(mode) {
+      const btnSafe = document.getElementById('qa-btn-safe');
+      const btnCut = document.getElementById('qa-btn-cut');
+      const title = document.getElementById('qa-chart-title');
+      const txt = document.getElementById('qa-teacher-text');
+      const barTest = document.getElementById('qa-bar-test');
+      const txtTest = document.getElementById('qa-txt-test');
+      const barRework = document.getElementById('qa-bar-rework');
+      const txtRework = document.getElementById('qa-txt-rework');
+
+      if (mode === 'safe') {
+        if (btnSafe) btnSafe.classList.add('btn--active');
+        if (btnCut) btnCut.classList.remove('btn--active');
+        if (title) title.textContent = `Kualitas Terjaga: Kerja Tuntas di Peluncuran`;
+        if (txt) txt.textContent = `Dengan menjaga aktivitas pengujian dan kriteria penerimaan yang jelas, produk memenuhi standar fungsi sejak peluncuran pertama tanpa memicu biaya perbaikan darurat.`;
+        if (barTest) { barTest.setAttribute('y', '120'); barTest.setAttribute('height', '60'); }
+        if (txtTest) { txtTest.setAttribute('y', '110'); txtTest.textContent = '30 Unit'; }
+        if (barRework) { barRework.setAttribute('y', '168'); barRework.setAttribute('height', '12'); barRework.setAttribute('fill', 'var(--positive)'); }
+        if (txtRework) { txtRework.setAttribute('y', '158'); txtRework.setAttribute('fill', 'var(--positive)'); txtRework.textContent = 'Minimal'; }
+      } else {
+        if (btnSafe) btnSafe.classList.remove('btn--active');
+        if (btnCut) btnCut.classList.add('btn--active');
+        if (title) title.textContent = `Pangkas Testing: Cacat Memicu Rework Besar`;
+        if (txt) txt.textContent = `Mengurangi testing demi menjaga tenggat waktu memang tampak cepat di awal, tetapi menghasilkan cacat serius sehingga tim harus menghabiskan biaya dan waktu berlipat ganda untuk perbaikan ulang (rework).`;
+        if (barTest) { barTest.setAttribute('y', '166'); barTest.setAttribute('height', '14'); }
+        if (txtTest) { txtTest.setAttribute('y', '156'); txtTest.textContent = '5 Unit'; }
+        if (barRework) { barRework.setAttribute('y', '42'); barRework.setAttribute('height', '138'); barRework.setAttribute('fill', 'var(--error)'); }
+        if (txtRework) { txtRework.setAttribute('y', '32'); txtRework.setAttribute('fill', 'var(--error)'); txtRework.textContent = '120 Unit!'; }
+      }
+    }
+
+    // --- 5. PREDICTIVE VS AGILE ---
+    const methodData = {
+      pred: {
+        title: `Pendekatan Prediktif (Waterfall): Mengunci Scope Sejak Awal`,
+        desc1: `Dalam proyek prediktif, ruang lingkup dirinci dan ditetapkan sebagai baseline sejak fase perencanaan awal. Jika muncul perubahan di tengah jalan, perubahan tersebut harus melewati prosedur kontrol perubahan formal yang mengevaluasi tambahan waktu dan biaya.`,
+        desc2: `Pendekatan ini cocok saat persyaratan sudah sangat jelas, regulasi ketat, atau perubahan di akhir proyek berbiaya sangat mahal.`,
+        takeaway: `Rumus kuncinya: Scope dikunci di atas, sedangkan Waktu dan Biaya menyesuaikan melalui persetujuan perubahan resmi.`,
+        poly: `190,34 80,186 300,186`,
+        topY: 18, topTxt: `TETAP: SCOPE`,
+        botY: 172, botLeftTxt: `ESTIMASI: TIME`, botRightTxt: `ESTIMASI: COST`
+      },
+      agile: {
+        title: `Pendekatan Adaptif (Agile): Segitiga Dibalik, Scope yang Lentur`,
+        desc1: `Di lingkungan Agile, tim bekerja dalam iterasi berdurasi tetap (Time) dengan komposisi tim dan anggaran yang relatif stabil (Cost). Dengan demikian, batas waktu dan biaya menjadi jangkar yang pasti di bagian atas.`,
+        desc2: `Sebagai gantinya, fitur berprioritas rendah di dalam product backlog (Scope) dapat ditukar, ditambah, atau ditunda seiring umpan balik dan pembelajaran tim di setiap iterasi.`,
+        takeaway: `Inti pengajaran: Agile tidak menghapus segitiga batasan—ia hanya memilih untuk mengunci Waktu & Biaya agar Ruang Lingkup dapat beradaptasi.`,
+        poly: `190,188 80,36 300,36`,
+        topY: 172, topTxt: `FLEKSIBEL: SCOPE`,
+        botY: 20, botLeftTxt: `TETAP: TIME`, botRightTxt: `TETAP: COST`
+      },
+      hybrid: {
+        title: `Pendekatan Hibrida: Menggabungkan Kepastian dan Kelincahan`,
+        desc1: `Banyak proyek modern menggabungkan keduanya: menggunakan kerangka jadwal tonggak (milestone) dan tata kelola anggaran prediktif di tingkat manajemen, sekaligus menerapkan iterasi adaptif untuk bagian produk yang masih bereksperimen.`,
+        desc2: `Pemilihan pendekatan selalu bergantung pada tingkat ketidakpastian, kebutuhan pemangku kepentingan, tata kelola organisasi, dan biaya perubahan.`,
+        takeaway: `Inti pengajaran: Segitiga proyek bersifat netral terhadap metode—tugas manajerlah memilih kombinasi yang paling melindungi nilai bisnis.`,
+        poly: `190,34 80,186 300,186`,
+        topY: 18, topTxt: `BASELINE: TONGGAK & BIAYA`,
+        botY: 172, botLeftTxt: `ADAPTIF: FITUR`, botRightTxt: `KONTROL: RISIKO`
+      }
+    };
+
+    function setMethodMode(key) {
+      const d = methodData[key];
+      if (!d) return;
+      ['pred', 'agile', 'hybrid'].forEach(function (k) {
+        const b = document.getElementById('method-btn-' + k);
+        if (b) {
+          if (k === key) b.classList.add('btn--active');
+          else b.classList.remove('btn--active');
+        }
+      });
+
+      const title = document.getElementById('method-title');
+      const d1 = document.getElementById('method-desc-1');
+      const d2 = document.getElementById('method-desc-2');
+      const tk = document.getElementById('method-takeaway');
+      const poly = document.getElementById('method-poly');
+      const topBox = document.getElementById('method-top-box');
+      const topTxt = document.getElementById('method-top-txt');
+      const bLeft = document.getElementById('method-bot-left');
+      const bLeftTxt = document.getElementById('method-bot-left-txt');
+      const bRight = document.getElementById('method-bot-right');
+      const bRightTxt = document.getElementById('method-bot-right-txt');
+
+      if (title) title.textContent = d.title;
+      if (d1) d1.textContent = d.desc1;
+      if (d2) d2.textContent = d.desc2;
+      if (tk) tk.textContent = d.takeaway;
+      if (poly) poly.setAttribute('points', d.poly);
+      if (topBox) topBox.setAttribute('y', String(d.topY));
+      if (topTxt) { topTxt.setAttribute('y', String(d.topY + 20)); topTxt.textContent = d.topTxt; }
+      if (bLeft) bLeft.setAttribute('y', String(d.botY));
+      if (bLeftTxt) { bLeftTxt.setAttribute('y', String(d.botY + 20)); bLeftTxt.textContent = d.botLeftTxt; }
+      if (bRight) bRight.setAttribute('y', String(d.botY));
+      if (bRightTxt) { bRightTxt.setAttribute('y', String(d.botY + 20)); bRightTxt.textContent = d.botRightTxt; }
+    }
+
+    // --- 6. INTERACTIVE QUIZ ---
+    const quizQuestions = [
+      {
+        q: `1. Sponsor meminta tambahan fitur besar di tengah proyek, tetapi tanggal peluncuran tidak boleh mundur. Langkah pertama terbaik menurut prinsip Segitiga Proyek adalah…`,
+        options: [
+          `Langsung menyetujui permintaan tersebut dan meminta tim bekerja lebih keras tanpa mengubah rencana.`,
+          `Menganalisis dampaknya terhadap waktu, biaya, serta kualitas, lalu menawarkan alternatif tukar-guling kepada sponsor sebelum menyetujuinya.`,
+          `Menghapus fase pengujian perangkat lunak agar fitur tambahan muat dalam jadwal semula.`
+        ],
+        correct: 1,
+        explain: `Tepat sekali! Manajer proyek harus mengevaluasi konsekuensi pada waktu, biaya, risiko, dan kualitas terlebih dahulu, lalu menyajikan pilihan tukar-guling (seperti menunda fitur lain atau menambah kapasitas) sebelum perubahan disetujui.`
+      },
+      {
+        q: `2. Benarkah pernyataan bahwa memperpanjang jadwal proyek (Time) selalu menurunkan biaya proyek (Cost)?`,
+        options: [
+          `Benar, karena pekerjaan lebih santai sehingga pengeluaran pasti turun.`,
+          `Salah, karena memperpanjang jadwal justru dapat menaikkan biaya akibat gaji tim, sewa fasilitas, dan overhead yang terus berjalan lebih lama.`,
+          `Benar, kecuali pada proyek konstruksi besar.`
+        ],
+        correct: 1,
+        explain: `Benar! Hubungan Time dan Cost bukan rumus berbanding terbalik otomatis. Baik percepatan jadwal (lembur/spesialis) maupun perpanjangan jadwal (overhead berkepanjangan) sama-sama berpotensi menaikkan total biaya.`
+      },
+      {
+        q: `3. Dalam pendekatan Agile dengan durasi sprint dan kapasitas tim yang stabil, variabel manakah yang biasanya paling fleksibel untuk disesuaikan?`,
+        options: [
+          `Ruang Lingkup (Scope) melalui prioritas ulang product backlog.`,
+          `Kualitas hasil kerja diturunkan setiap kali sprint terasa padat.`,
+          `Durasi sprint selalu diperpanjang setiap ada ide fitur baru.`
+        ],
+        correct: 0,
+        explain: `Betul! Dalam Agile, Time (durasi iterasi) dan Cost (kapasitas tim stabil) dijaga tetap, sedangkan Scope di dalam product backlog diatur ulang prioritasnya seiring tim belajar dari umpan balik.`
+      },
+      {
+        q: `4. Sebuah proyek selesai tepat waktu, tepat anggaran, dan seluruh daftar fiturnya terpenuhi. Apakah otomatis berarti proyek itu sukses total?`,
+        options: [
+          `Ya, karena ketiga sisi Segitiga Proyek adalah satu-satunya ukuran keberhasilan proyek.`,
+          `Belum tentu—proyek bisa memenuhi Scope, Time, dan Cost namun tetap gagal memberi nilai bisnis, kepuasan pengguna, atau manfaat jangka panjang.`,
+          `Ya, selama tidak ada dokumen perubahan yang terlambat ditandatangani.`
+        ],
+        correct: 1,
+        explain: `Tepat! Itu adalah keterbatasan utama Segitiga Manajemen Proyek: ia mengukur efisiensi pelaksanaan, tetapi keberhasilan sejati juga harus menilai kualitas, nilai bisnis, risiko, dan dampak bagi pemangku kepentingan.`
+      }
+    ];
+
+    let quizAnswers = [null, null, null, null];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreEl = document.getElementById('quiz-score-readout');
+      if (!container) return;
+
+      let html = ``;
+      let score = 0;
+
+      quizQuestions.forEach(function (item, idx) {
+        const chosen = quizAnswers[idx];
+        const answered = chosen !== null;
+        if (answered && chosen === item.correct) score++;
+
+        html += `<div class="block" style="box-shadow: var(--offset-shadow-sm); background: var(--surface-container-low);">`;
+        html += `<p style="font-family: var(--font-headline); font-weight: 700; font-size: 1.1rem; margin: 0 0 var(--space-md) 0;">${item.q}</p>`;
+        html += `<div style="display: grid; gap: var(--space-sm);">`;
+
+        item.options.forEach(function (optText, oIdx) {
+          let cls = `quiz-choice`;
+          if (answered) {
+            if (oIdx === item.correct) cls += ` quiz-choice--correct`;
+            else if (oIdx === chosen) cls += ` quiz-choice--wrong`;
+          }
+          const letter = oIdx === 0 ? 'A' : (oIdx === 1 ? 'B' : 'C');
+          html += `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oIdx})">`;
+          html += `<strong style="font-family: var(--font-label); min-width: 24px;">${letter}.</strong>`;
+          html += `<span>${optText}</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+
+        if (answered) {
+          const isOk = chosen === item.correct;
+          html += `<div class="quiz-feedback ${isOk ? 'quiz-feedback--correct' : 'quiz-feedback--wrong'}">`;
+          html += `<strong style="font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.06em; color: ${isOk ? 'var(--positive)' : 'var(--error)'}; display: block; margin-bottom: var(--space-xs);">${isOk ? 'Jawaban Tepat — Catatan Guru' : 'Kurang Tepat — Penjelasan Guru'}</strong>`;
+          html += `<p class="prose" style="font-size: 0.96rem;">${item.explain}</p>`;
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      if (scoreEl) scoreEl.textContent = 'Skor: ' + score + ' / ' + quizQuestions.length;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = [null, null, null, null];
+      renderQuiz();
+    }
+
+    // --- 7. SCROLL REVEAL (IntersectionObserver) ---
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    // --- 8. KEYBOARD SUPPORT FOR HERO SVG ---
+    function initHeroKeyboard() {
+      const triggers = document.querySelectorAll('.tri-edge-btn');
+      triggers.forEach(function (el) {
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          }
+        });
+      });
+    }
+
+    // Init on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function () {
+      updateSimulatorUI();
+      setCaseStage(1);
+      renderQuiz();
+      initScrollReveal();
+      initHeroKeyboard();
+    });
+  </script>
+</body>
+</html>

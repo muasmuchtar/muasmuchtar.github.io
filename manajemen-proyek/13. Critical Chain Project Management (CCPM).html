@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Critical Chain Project Management (CCPM) — Panduan Interaktif Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-btn: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Soft surface tints for semantic zones & badges (derived from palette) */
+      --tint-secondary: #e7eff2;
+      --tint-gold: #f5e6c4;
+      --tint-positive: #e6f2ec;
+      --tint-error: #faeae8;
+      --tint-conflict: #fdf0ed;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared design foundation tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 62ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Hero & Syllabus layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-thesis {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .thesis-stat .index-num {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .thesis-stat strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .thesis-stat span {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* Aside / Pedagogical callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    /* Syllabus navigation */
+    .syllabus-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .syllabus-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      padding: var(--space-sm) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .syllabus-link:last-child { border-bottom: none; }
+    .syllabus-link:hover {
+      background-color: var(--surface-container-high);
+    }
+    .syllabus-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    .syllabus-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Crisp white figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .figure-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section splits */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid var(--outline-btn);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-toggle[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Inputs & Labels */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 36px;
+      cursor: pointer;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-gold { background: var(--tint-gold); color: var(--tertiary); }
+    .tag-slate { background: var(--tint-secondary); color: var(--secondary); }
+    .tag-green { background: var(--tint-positive); color: var(--positive); }
+    .tag-red { background: var(--tint-error); color: var(--error); }
+
+    /* Simulation 1: Multitasking bars */
+    .sim-wrapper { container-type: inline-size; }
+    .gantt-grid {
+      display: grid;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .task-lane {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .lane-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .lane-meta span {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .day-cells {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      min-height: 40px;
+    }
+    .day-cell {
+      border-radius: 2px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .day-cell.work-c {
+      background: var(--data-1);
+      border-color: var(--data-1);
+      color: var(--on-primary);
+    }
+    .day-cell.work-d {
+      background: var(--data-2);
+      border-color: var(--data-2);
+      color: var(--on-primary-container);
+    }
+    .day-cell.work-switch {
+      background: var(--tint-error);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .day-cell.done-marker {
+      box-shadow: inset 0 -3px 0 var(--positive);
+    }
+    .day-axis {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .day-axis-nums {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .kpi-box .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-box .kpi-num {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Nova Systems SVG Stage */
+    .viz-stage {
+      width: 100%;
+      min-height: 310px;
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .viz-stage svg {
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      display: block;
+    }
+    .svg-task-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-task-node:hover rect.task-rect {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .inspector-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-top: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: var(--background); }
+    .td-label {
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Buffer Cards */
+    .buffer-accent-pb { border-top: 4px solid var(--data-3); }
+    .buffer-accent-fb { border-top: 4px solid var(--data-2); }
+    .buffer-accent-rb { border-top: 4px solid var(--data-1); }
+
+    /* 7 Steps Interactive Stepper */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .step-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 48px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover { background: var(--surface-container); }
+    .step-btn[aria-selected="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary-container);
+    }
+    .step-badge-num {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .step-btn[aria-selected="true"] .step-badge-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Lab Buffer Bars */
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-track-row {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .track-canvas {
+      position: relative;
+      height: 36px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .track-seg {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: left var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
+    }
+    .seg-cc { background: var(--data-1); color: var(--on-primary); }
+    .seg-feed { background: var(--surface-container-high); color: var(--on-surface); border: 1px solid var(--outline-variant); }
+    .seg-delay { background: var(--data-4); color: var(--on-error); }
+    .seg-pb { background: var(--data-3); color: var(--on-primary); }
+    .seg-fb { background: var(--data-2); color: var(--on-primary-container); }
+    .seg-consumed {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--tint-error),
+        var(--tint-error) 5px,
+        var(--surface-container-low) 5px,
+        var(--surface-container-low) 10px
+      );
+      border: 1px dashed var(--error);
+      color: var(--error);
+    }
+    .commit-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary);
+      z-index: 4;
+    }
+
+    /* Fever Chart */
+    .fever-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .fever-svg-wrap {
+      min-height: 320px;
+      width: 100%;
+    }
+    .fever-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .quiz-opt.is-correct {
+      background: var(--tint-positive);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .quiz-feedback.visible { display: block; }
+    .quiz-feedback.ok { background: var(--tint-positive); border-left: 3px solid var(--positive); }
+    .quiz-feedback.no { background: var(--tint-error); border-left: 3px solid var(--error); }
+
+    /* Container Queries & Mobile Breakpoints */
+    @container (max-width: 560px) {
+      .task-lane, .day-axis, .timeline-track-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .two-col-asymmetric,
+      .two-col-reverse,
+      .steps-grid,
+      .fever-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-thesis {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header aria-label="Pengantar Modul">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL PEMBELAJARAN</span>
+          <span class="dossier-meta">Manajemen Proyek &bull; Theory of Constraints</span>
+        </div>
+        <span class="dossier-meta">5 Bab &bull; 4 Simulasi Interaktif</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Critical Chain Project Management (CCPM)</h1>
+          <p class="standfirst">
+            Mengapa jadwal proyek sering meleset meski setiap tugas terlihat aman di atas kertas?
+            Pelajari cara Eliyahu M. Goldratt merancang jadwal yang realistis secara sumber daya dan melindungi tanggal selesai lewat pengelolaan buffer bersama.
+          </p>
+
+          <div class="hero-thesis">
+            <div class="thesis-stat">
+              <span class="index-num">INTI 01</span>
+              <strong>Sumber Daya Nyata</strong>
+              <span>Dua tugas independen tidak bisa berjalan bersamaan jika memakai spesialis yang sama.</span>
+            </div>
+            <div class="thesis-stat">
+              <span class="index-num">INTI 02</span>
+              <strong>Buffer Bersama</strong>
+              <span>Alih-alih menumpuk bantalan waktu di tiap tugas, perlindungan dikumpulkan ke <em>Project</em> &amp; <em>Feeding Buffer</em>.</span>
+            </div>
+            <div class="thesis-stat">
+              <span class="index-num">INTI 03</span>
+              <strong>Kontrol Aliran</strong>
+              <span>Keberhasilan diukur lewat konsumsi buffer dan fokus kerja, bukan panik pada keterlambatan tugas terpisah.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside-box" aria-label="Peta Pembelajaran">
+          <span class="aside-label">Peta Pembelajaran Guru</span>
+          <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+            Ikuti urutan bab di bawah ini secara berurutan agar konsep dasar terbentuk sebelum mencoba simulasi lanjutan.
+          </p>
+          <nav aria-label="Daftar Bab">
+            <ul class="syllabus-list">
+              <li>
+                <a class="syllabus-link" href="#bab-1">
+                  <span class="index-num">01</span>
+                  <span class="syllabus-title">Akar Masalah &amp; Theory of Constraints
+                    <span class="syllabus-sub">Simulasi bahaya multitasking vs fokus</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="syllabus-link" href="#bab-2">
+                  <span class="index-num">02</span>
+                  <span class="syllabus-title">Critical Path vs. Critical Chain
+                    <span class="syllabus-sub">Bedah kasus Portal Pelanggan Nova Systems</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="syllabus-link" href="#bab-3">
+                  <span class="index-num">03</span>
+                  <span class="syllabus-title">Tiga Jenis Buffer &amp; 7 Langkah CCPM
+                    <span class="syllabus-sub">Lab interaktif Project, Feeding &amp; Resource Buffer</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="syllabus-link" href="#bab-4">
+                  <span class="index-num">04</span>
+                  <span class="syllabus-title">Mengendalikan Eksekusi lewat Buffer
+                    <span class="syllabus-sub">Grafik Fever Chart &amp; sinyal keputusan manajer</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="syllabus-link" href="#bab-5">
+                  <span class="index-num">05</span>
+                  <span class="syllabus-title">Kapan Menggunakan CCPM &amp; Uji Pemahaman
+                    <span class="syllabus-sub">Kelebihan, batasan, dan kuis diagnostik</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </header>
+
+    <!-- BAB 01: KONSEP DASAR & MULTITASKING -->
+    <section id="bab-1" class="chapter-section" aria-labelledby="h-bab-1">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 01</span>
+          <span class="dossier-meta">Konsep Dasar &bull; Eliyahu M. Goldratt (1997)</span>
+        </div>
+        <span class="dossier-meta">Theory of Constraints</span>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <h2 id="h-bab-1" class="section-heading">Jadwal yang Mengabaikan Sumber Daya adalah Jadwal Khayalan</h2>
+          <p class="prose">
+            Bayangkan Anda memimpin sebuah tim kecil. Di atas bagan proyek, tugas <strong>Desain Basis Data</strong> dan tugas <strong>Pengembangan API</strong> tidak saling bergantung—keduanya bisa dimulai hari ini. Secara logika urutan, jadwal Anda terlihat cepat dan efisien.
+          </p>
+          <p class="prose">
+            Namun, ada satu fakta lapangan yang sering dilupakan metode tradisional: <strong>keduanya membutuhkan satu orang Spesialis Backend Senior yang sama</strong>. Mustahil satu orang mengerjakan dua pekerjaan teknis berat pada waktu yang persis bersamaan.
+          </p>
+          <p class="prose">
+            Inilah titik berangkat <strong>Critical Chain Project Management (CCPM)</strong> yang dipopulerkan oleh Eliyahu M. Goldratt lewat pendekatan <em>Theory of Constraints</em> dan bukunya <em>Critical Chain</em> (1997). Prinsip utamanya sederhana tetapi mendasar: memperbaiki setiap aktivitas secara terpisah tidak otomatis mempercepat keseluruhan proyek. Manajer harus mengidentifikasi <strong>kendala (constraint)</strong> yang membatasi aliran proyek, lalu menata seluruh jadwal di sekitar kendala tersebut.
+          </p>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <span class="aside-label">Catatan Pengajar: Jebakan Multitasking</span>
+            <p style="margin: 0; font-size: 0.94rem;">
+              Saat satu spesialis dipaksa membagi hari di antara dua tugas agar keduanya terlihat "sedang berjalan", pekerjaan justru terbuka lebih lama dan alur proyek terhenti. CCPM mendorong <strong>penyelesaian fokus</strong> sebelum beralih ke tugas berikutnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERAKTIF 1: MULTITASKING SIMULATOR -->
+        <div class="figure-card sim-wrapper" aria-labelledby="sim1-title">
+          <div class="figure-header">
+            <div>
+              <span class="figure-kicker">Simulasi Interaktif 01</span>
+              <h3 id="sim1-title" class="subhead" style="margin: 0;">Fokus Berurutan vs. Multitasking pada 1 Spesialis</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Pilih mode kerja">
+              <button type="button" id="btn-mode-focus" class="btn btn-toggle" aria-pressed="true" onclick="setSim1Mode('focus')">
+                Fokus CCPM
+              </button>
+              <button type="button" id="btn-mode-multi" class="btn btn-toggle" aria-pressed="false" onclick="setSim1Mode('multi')">
+                Multitasking
+              </button>
+            </div>
+          </div>
+
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+            Satu Spesialis Backend Senior ditugaskan mengerjakan <strong>Tugas C (4 hari)</strong> dan <strong>Tugas D (5 hari)</strong>. Bandingkan kapan masing-masing tugas benar-benar selesai dan siap dipakai tim lain.
+          </p>
+
+          <label class="checkbox-row" for="chk-switch-penalty">
+            <input type="checkbox" id="chk-switch-penalty" checked onchange="renderSim1()">
+            <span>Sertakan jeda pindah konteks (<em>switching cost</em>) saat multitasking (+2 hari total)</span>
+          </label>
+
+          <div class="gantt-grid" id="sim1-gantt">
+            <div class="day-axis">
+              <span class="dossier-meta">Aktivitas</span>
+              <div class="day-axis-nums" id="sim1-axis"></div>
+            </div>
+            <div class="task-lane">
+              <div class="lane-meta">
+                <strong>Tugas C: Basis Data</strong>
+                <span>Butuh 4 hari fokus</span>
+              </div>
+              <div class="day-cells" id="sim1-lane-c"></div>
+            </div>
+            <div class="task-lane">
+              <div class="lane-meta">
+                <strong>Tugas D: API</strong>
+                <span>Butuh 5 hari fokus</span>
+              </div>
+              <div class="day-cells" id="sim1-lane-d"></div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-label">Tugas C Selesai</span>
+              <span class="kpi-num" id="sim1-c-done">Hari ke-4</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Tugas D Selesai</span>
+              <span class="kpi-num" id="sim1-d-done">Hari ke-9</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Rata-rata Tunggu</span>
+              <span class="kpi-num" id="sim1-avg">6,5 hari</span>
+            </div>
+          </div>
+
+          <div class="inspector-box" id="sim1-insight" style="margin-top: var(--space-md);">
+            <strong>Analisis Guru:</strong> Dengan fokus penuh, Tugas C tuntas pada <strong>Hari ke-4</strong> dan langsung memberi umpan balik lebih cepat. Tanpa berpindah konteks, seluruh beban kerja selesai dalam 9 hari bersih.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02: CRITICAL PATH VS CRITICAL CHAIN (NOVA SYSTEMS) -->
+    <section id="bab-2" class="chapter-section" aria-labelledby="h-bab-2">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 02</span>
+          <span class="dossier-meta">Studi Kasus &bull; Nova Systems</span>
+        </div>
+        <span class="dossier-meta">Critical Path vs. Critical Chain</span>
+      </div>
+
+      <div>
+        <h2 id="h-bab-2" class="section-heading">Mengapa <em>Critical Chain</em> Berbeda dengan <em>Critical Path</em>?</h2>
+        <p class="prose">
+          Banyak praktisi mengira <em>Critical Chain</em> hanyalah istilah baru untuk <em>Critical Path</em>. Padahal keduanya menjawab pertanyaan yang berbeda. <strong>Critical Path Method (CPM)</strong> mencari rantai tugas terpanjang berdasarkan urutan logis dan durasi saja. Sebaliknya, <strong>Critical Chain (CCPM)</strong> mencari rantai terpanjang yang <strong>benar-benar layak dikerjakan setelah konflik sumber daya diselesaikan</strong>.
+        </p>
+        <p class="prose">
+          Mari kita bedah langkah demi langkah lewat kasus nyata proyek <strong>Portal Pelanggan Nova Systems</strong> (6 aktivitas dari A hingga F). Gunakan tombol tahapan di bawah diagram untuk melihat bagaimana jadwal berubah saat kendala sumber daya dan buffer dimasukkan.
+        </p>
+      </div>
+
+      <!-- INTERAKTIF 2: NOVA SYSTEMS SCHEDULE EXPLORER -->
+      <div class="figure-card" aria-labelledby="sim2-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Simulasi Interaktif 02 &bull; Studi Kasus Nova Systems</span>
+            <h3 id="sim2-title" class="subhead" style="margin: 0;">Transformasi Jadwal: dari CPM (11 Hari) ke CCPM Lengkap</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih tahap jadwal Nova Systems">
+            <button type="button" id="stage-cpm" class="btn btn-toggle" aria-pressed="true" onclick="setNovaStage('cpm')">
+              1. Pandangan CPM (11h)
+            </button>
+            <button type="button" id="stage-resolved" class="btn btn-toggle" aria-pressed="false" onclick="setNovaStage('resolved')">
+              2. Resolusi Konflik (15h)
+            </button>
+            <button type="button" id="stage-ccpm" class="btn btn-toggle" aria-pressed="false" onclick="setNovaStage('ccpm')">
+              3. CCPM + Buffer (19h)
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="tag tag-slate">Rantai Kritis / Kritis</span>
+            <span class="tag tag-gold">Feeding Buffer</span>
+            <span class="tag tag-green">Project Buffer</span>
+            <span class="tag tag-red">Konflik / Batas Kritis</span>
+          </div>
+          <div id="nova-order-wrap" style="display: none;">
+            <button type="button" id="btn-swap-cd" class="btn" onclick="toggleNovaOrder()" style="min-height: 36px; font-size: 0.84rem;">
+              Tukar Urutan Spesialis: C lalu D
+            </button>
+          </div>
+        </div>
+
+        <div class="viz-stage" id="nova-svg-stage">
+          <!-- SVG dirender dinamis oleh JavaScript dengan variabel token CSS -->
+        </div>
+
+        <div class="inspector-box" id="nova-inspector">
+          <span class="aside-label" id="nova-inspector-tag">Ringkasan Tahap 1 — CPM Tradisional</span>
+          <p id="nova-inspector-text" style="margin: 0; font-size: 0.95rem;">
+            Pada pandangan CPM, aktivitas B (3 hari), C (4 hari), dan D (5 hari) terlihat berjalan paralel setelah A selesai, sehingga total durasi tampak 11 hari. Namun diagram menyorot kotak merah pada C dan D: <strong>keduanya menuntut Spesialis Backend Senior yang sama pada Hari ke-2 hingga ke-6</strong>. Jadwal ini tidak realistis untuk dijalankan.
+          </p>
+        </div>
+      </div>
+
+      <!-- TABEL PERBANDINGAN CPM VS CCPM -->
+      <div>
+        <h3 class="subhead">Perbandingan Terstruktur: Critical Path vs. Critical Chain</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Dimensi</th>
+                <th scope="col">Critical Path Method (CPM)</th>
+                <th scope="col">Critical Chain Project Management (CCPM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-label">Fokus Utama</td>
+                <td>Durasi aktivitas dan ketergantungan logis antar tugas.</td>
+                <td>Ketergantungan logis, kendala sumber daya, aliran proyek, dan ketidakpastian.</td>
+              </tr>
+              <tr>
+                <td class="td-label">Penentu Jadwal</td>
+                <td>Jalur terpanjang berbasis ketergantungan dalam jaringan proyek.</td>
+                <td>Rantai terpanjang yang layak secara sumber daya (<em>resource-feasible</em>) setelah konflik diselesaikan.</td>
+              </tr>
+              <tr>
+                <td class="td-label">Kendala Sumber Daya</td>
+                <td>Tidak otomatis masuk dalam perhitungan dasar jalur kritis (dianalisis terpisah).</td>
+                <td>Diperhitungkan secara eksplisit sebelum <em>critical chain</em> ditetapkan.</td>
+              </tr>
+              <tr>
+                <td class="td-label">Pengelolaan Ketidakpastian</td>
+                <td>Dikelola lewat bantalan di estimasi tiap tugas atau cadangan terpisah.</td>
+                <td>Mengonsolidasikan perlindungan waktu ke dalam <em>Project Buffer</em> dan <em>Feeding Buffer</em>.</td>
+              </tr>
+              <tr>
+                <td class="td-label">Perilaku Multitasking</td>
+                <td>Tidak secara inheren melarang atau mengatur pengalihan tugas sumber daya.</td>
+                <td>Secara aktif menekan multitasking yang merusak kelancaran penyelesaian tugas kritis.</td>
+              </tr>
+              <tr>
+                <td class="td-label">Kontrol Jadwal</td>
+                <td>Kemajuan diukur dari ketepatan tanggal masing-masing tugas dan tonggak (<em>milestone</em>).</td>
+                <td>Tingkat konsumsi buffer menjadi indikator utama kesehatan jadwal proyek.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03: TIGA JENIS BUFFER & 7 LANGKAH PRAKTIS -->
+    <section id="bab-3" class="chapter-section" aria-labelledby="h-bab-3">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 03</span>
+          <span class="dossier-meta">Arsitektur Perlindungan &bull; 3 Buffer &amp; 7 Langkah</span>
+        </div>
+        <span class="dossier-meta">Pengelolaan Ketidakpastian</span>
+      </div>
+
+      <div>
+        <h2 id="h-bab-3" class="section-heading">Tiga Mekanisme Buffer: Mengapa Bantalan Tidak Lagi Disembunyikan per Tugas</h2>
+        <p class="prose">
+          Dalam jadwal biasa, setiap anggota tim cenderung menambahkan "waktu jaga-jaga" ke dalam estimasi tugasnya masing-masing. Akibatnya, estimasi membengkak, namun bantalan itu sering habis tanpa terlihat oleh hukum Parkinson atau penundaan awal (<em>student syndrome</em>).
+        </p>
+        <p class="prose">
+          CCPM mengubah pendekatan itu: tim menggunakan <strong>estimasi durasi yang realistis namun menantang</strong> (sering sekitar ~50% probabilitas selesai tepat waktu—bukan aturan mekanis memotong separuh semua angka secara membabi buta), lalu mengumpulkan margin keamanan ke dalam <strong>tiga jenis buffer</strong> yang transparan.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card buffer-accent-pb">
+          <span class="tag tag-green">Penyangga Akhir</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">1. Project Buffer</h3>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            Ditempatkan <strong>setelah aktivitas terakhir pada Critical Chain</strong> dan tepat sebelum tanggal komitmen penyerahan proyek.
+          </p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Fungsi:</strong> Menyerap keterlambatan yang terjadi di tugas-tugas rantai kritis sehingga janji tanggal selesai proyek kepada pemangku kepentingan tetap aman. Ini bukan aktivitas tambahan, melainkan perlindungan jadwal bersama.
+          </p>
+        </article>
+
+        <article class="figure-card buffer-accent-fb">
+          <span class="tag tag-gold">Penyangga Jalur Samping</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">2. Feeding Buffer</h3>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            Ditempatkan pada <strong>titik pertemuan tempat jalur non-kritis bergabung masuk ke Critical Chain</strong>.
+          </p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Fungsi:</strong> Mencegah keterlambatan di jalur samping (seperti Desain Antarmuka B pada Nova Systems) agar tidak langsung menabrak dan menunda aktivitas rantai kritis (Integrasi E).
+          </p>
+        </article>
+
+        <article class="figure-card buffer-accent-rb">
+          <span class="tag tag-slate">Sinyal Kesiapan</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">3. Resource Buffer</h3>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            Berfungsi sebagai <strong>peringatan dini atau sinyal manajemen</strong> menjelang dimulainya aktivitas penting pada Critical Chain.
+          </p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Penting dipahami:</strong> Berbeda dari dua buffer lainnya, <em>Resource Buffer</em> <strong>bukan tambahan waktu jadwal dan bukan tambahan orang/alat</strong>—melainkan notifikasi awal agar spesialis langka siap sedia tepat saat tugas sebelumnya tuntas.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERAKTIF 3: BUFFER DELAY & PROTECTION LAB -->
+      <div class="figure-card sim-wrapper" aria-labelledby="sim3-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Simulasi Interaktif 03 &bull; Laboratorium Buffer</span>
+            <h3 id="sim3-title" class="subhead" style="margin: 0;">Uji Daya Tahan Buffer terhadap Keterlambatan Lapangan</h3>
+          </div>
+          <button type="button" class="btn" onclick="resetBufferLab()">Reset Skenario</button>
+        </div>
+
+        <div class="lab-controls">
+          <div class="control-group">
+            <label class="control-label" for="rng-pb">
+              <span>Ukuran Project Buffer</span>
+              <span class="control-val" id="val-pb">4 hari</span>
+            </label>
+            <input type="range" id="rng-pb" min="2" max="6" step="1" value="4" oninput="updateBufferLab()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="rng-fb">
+              <span>Ukuran Feeding Buffer</span>
+              <span class="control-val" id="val-fb">2 hari</span>
+            </label>
+            <input type="range" id="rng-fb" min="1" max="4" step="1" value="2" oninput="updateBufferLab()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="rng-delay-b">
+              <span>Hambatan Tugas B (Non-Kritis)</span>
+              <span class="control-val" id="val-delay-b">0 hari</span>
+            </label>
+            <input type="range" id="rng-delay-b" min="0" max="5" step="1" value="0" oninput="updateBufferLab()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="rng-delay-d">
+              <span>Hambatan Tugas D (Rantai Kritis)</span>
+              <span class="control-val" id="val-delay-d">0 hari</span>
+            </label>
+            <input type="range" id="rng-delay-d" min="0" max="6" step="1" value="0" oninput="updateBufferLab()">
+          </div>
+        </div>
+
+        <div aria-live="polite">
+          <div class="timeline-track-row">
+            <div class="lane-meta">
+              <strong>Rantai Kritis (A-C-D-E-F)</strong>
+              <span>15h kerja + Project Buffer</span>
+            </div>
+            <div class="track-canvas" id="lab-track-cc"></div>
+          </div>
+
+          <div class="timeline-track-row">
+            <div class="lane-meta">
+              <strong>Jalur Pengumpan (Tugas B)</strong>
+              <span>3h kerja + Feeding Buffer → E</span>
+            </div>
+            <div class="track-canvas" id="lab-track-fb"></div>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">Tanggal Komitmen Rilis</span>
+            <span class="kpi-num" id="lab-commit-day">Hari ke-19</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Sisa Project Buffer</span>
+            <span class="kpi-num" id="lab-pb-left">4 / 4 hari</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Status Komitmen</span>
+            <span class="kpi-num" id="lab-status">Aman Terlindungi</span>
+          </div>
+        </div>
+
+        <div class="inspector-box" id="lab-diagnosis" style="margin-top: var(--space-md);">
+          <strong>Diagnosis Guru:</strong> Coba geser <em>Hambatan Tugas B</em> hingga 2 hari. Anda akan melihat <em>Feeding Buffer</em> menyerap seluruh keterlambatan tersebut sehingga Integrasi (E) dan <em>Project Buffer</em> sama sekali tidak terganggu!
+        </div>
+      </div>
+
+      <!-- 7 LANGKAH PRAKTIS STEPPER -->
+      <div class="figure-card" aria-labelledby="steps-title">
+        <div class="figure-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="figure-kicker">Alur Kerja Metodologis</span>
+            <h3 id="steps-title" class="subhead" style="margin: 0;">7 Langkah Praktis Menerapkan CCPM</h3>
+          </div>
+          <span class="dossier-meta">Klik tiap langkah untuk pendalaman</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-list" role="tablist" aria-label="Tujuh Langkah CCPM">
+            <button type="button" class="step-btn" role="tab" aria-selected="true" onclick="selectStep(0)">
+              <span class="step-badge-num">01</span>
+              <span>Definisikan aktivitas &amp; dependensi logis</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(1)">
+              <span class="step-badge-num">02</span>
+              <span>Estimasi durasi realistis namun menantang</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(2)">
+              <span class="step-badge-num">03</span>
+              <span>Identifikasi kebutuhan sumber daya</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(3)">
+              <span class="step-badge-num">04</span>
+              <span>Selesaikan konflik sumber daya</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(4)">
+              <span class="step-badge-num">05</span>
+              <span>Tentukan rantai kritis (Critical Chain)</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(5)">
+              <span class="step-badge-num">06</span>
+              <span>Tambahkan penyangga (PB, FB &amp; sinyal RB)</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" onclick="selectStep(6)">
+              <span class="step-badge-num">07</span>
+              <span>Kendalikan eksekusi via status buffer</span>
+            </button>
+          </div>
+
+          <div class="aside-box" id="step-detail-panel" style="min-height: 270px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="aside-label" id="step-detail-tag">Langkah 01 dari 07</span>
+              <h4 id="step-detail-title" class="subhead" style="margin-top: 0;">Definisikan Aktivitas &amp; Dependensi Logis</h4>
+              <p id="step-detail-body" style="margin: 0 0 var(--space-md) 0; font-size: 0.96rem;">
+                Petakan seluruh pekerjaan yang dibutuhkan dan tentukan urutan logisnya: tugas mana yang wajib selesai sebelum tugas lain boleh dimulai. Diagram jaringan proyek (<em>project network diagram</em>) menjadi fondasi awal sebelum melihat keterbatasan tim.
+              </p>
+            </div>
+            <div style="padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant); font-size: 0.88rem; color: var(--secondary); font-weight: 600;" id="step-detail-example">
+              Contoh Nova Systems: Tugas B, C, dan D baru bisa berjalan setelah Analisis Kebutuhan (A) selesai.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04: BUFFER MANAGEMENT & FEVER CHART -->
+    <section id="bab-4" class="chapter-section" aria-labelledby="h-bab-4">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 04</span>
+          <span class="dossier-meta">Pengendalian Eksekusi &bull; Buffer Management</span>
+        </div>
+        <span class="dossier-meta">Early Warning System</span>
+      </div>
+
+      <div>
+        <h2 id="h-bab-4" class="section-heading">Berhenti Panik Tiap Tugas Terlambat: Pantau Laju Konsumsi Buffer</h2>
+        <p class="prose">
+          Pada manajemen proyek tradisional, manajer sering bereaksi keras setiap kali satu tugas meleset dari jadwal lokalnya—meskipun proyek secara keseluruhan masih aman. Di CCPM, buffer bukan sekadar cadangan pasif; ia adalah <strong>alat kendali aktif</strong>.
+        </p>
+        <p class="prose">
+          Alih-alih mengejar tenggat artifisial tiap aktivitas, manajer membandingkan dua angka sederhana: <strong>berapa persen Critical Chain sudah tuntas</strong> versus <strong>berapa persen Project Buffer sudah terpakai</strong>. Hubungan keduanya dipetakan dalam grafik pemantauan yang dikenal sebagai <em>Buffer Fever Chart</em>.
+        </p>
+      </div>
+
+      <!-- INTERAKTIF 4: FEVER CHART -->
+      <div class="figure-card" aria-labelledby="sim4-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Simulasi Interaktif 04 &bull; Grafik Kendali Buffer</span>
+            <h3 id="sim4-title" class="subhead" style="margin: 0;">Buffer Fever Chart: Kapan Manajer Cukup Memantau vs. Bertindak?</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applyFeverPreset(45, 20)" style="min-height: 36px; font-size: 0.84rem;">Skenario Sehat</button>
+            <button type="button" class="btn" onclick="applyFeverPreset(55, 52)" style="min-height: 36px; font-size: 0.84rem;">Sinyal Waspada</button>
+            <button type="button" class="btn" onclick="applyFeverPreset(35, 72)" style="min-height: 36px; font-size: 0.84rem;">Kritis / Pemulihan</button>
+          </div>
+        </div>
+
+        <div class="fever-layout">
+          <div class="fever-svg-wrap" id="fever-chart-wrap">
+            <!-- SVG Fever Chart dirender di sini -->
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="lab-controls" style="margin-bottom: 0; grid-template-columns: 1fr;">
+              <div class="control-group">
+                <label class="control-label" for="rng-cc-prog">
+                  <span>Kemajuan Critical Chain (%)</span>
+                  <span class="control-val" id="val-cc-prog">45%</span>
+                </label>
+                <input type="range" id="rng-cc-prog" min="5" max="95" step="5" value="45" oninput="updateFeverChart()">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="rng-pb-used">
+                  <span>Konsumsi Project Buffer (%)</span>
+                  <span class="control-val" id="val-pb-used">20%</span>
+                </label>
+                <input type="range" id="rng-pb-used" min="0" max="100" step="5" value="20" oninput="updateFeverChart()">
+              </div>
+            </div>
+
+            <div class="aside-box" id="fever-advice-box" style="border-top-width: 3px;">
+              <span class="tag tag-green" id="fever-zone-badge">ZONA HIJAU — KONSUMSI RENDAH</span>
+              <h4 id="fever-zone-title" class="subhead" style="margin: var(--space-sm) 0 var(--space-xs) 0;">Perlindungan Jadwal Memadai</h4>
+              <p id="fever-zone-desc" style="margin: 0; font-size: 0.93rem;">
+                Konsumsi buffer masih jauh di bawah laju penyelesaian rantai kritis. Variabilitas seperti ini normal; manajer cukup membiarkan tim tetap fokus tanpa intervensi korektif yang mengganggu alur kerja.
+              </p>
+            </div>
+
+            <div style="font-size: 0.86rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+              <div><strong style="color: var(--positive);">Konsumsi Rendah (Hijau):</strong> Variabilitas wajar, belum perlu koreksi.</div>
+              <div><strong style="color: var(--tertiary);">Konsumsi Meningkat (Kuning):</strong> Selidiki tugas/sumber daya yang menggerus buffer, siapkan rencana mitigasi.</div>
+              <div><strong style="color: var(--error);">Konsumsi Tinggi (Merah):</strong> Jalankan pemulihan terfokus untuk menyelamatkan tanggal selesai proyek.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 05: KELAYAKAN, KEUNGGULAN VS BATASAN & KUIS -->
+    <section id="bab-5" class="chapter-section" aria-labelledby="h-bab-5">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 05</span>
+          <span class="dossier-meta">Penerapan Nyata &amp; Evaluasi</span>
+        </div>
+        <span class="dossier-meta">Kesimpulan &amp; Latihan Guru</span>
+      </div>
+
+      <div>
+        <h2 id="h-bab-5" class="section-heading">Kapan CCPM Layak Dipilih—dan Apa Batasannya?</h2>
+        <p class="prose">
+          CCPM bukan peluru perak untuk semua jenis proyek. Metode ini paling bersinar ketika <strong>banyak aktivitas atau proyek berebut sumber daya spesialis yang sama</strong>, ketidakpastian durasi tinggi, keandalan tenggat sangat krusial, dan kebiasaan multitasking mulai memperlambat penyelesaian kerja.
+        </p>
+        <p class="prose">
+          Sebaliknya, untuk proyek sangat kecil dengan sedikit ketergantungan dan tanpa persaingan sumber daya, disiplin tambahan CCPM mungkin kurang sepadan. Begitu pula di lingkungan kerja yang sangat eksploratif di mana prioritas memang sengaja dirombak terus-menerus—CCPM dapat melengkapi sebagian pendekatan pengiriman, tetapi tidak otomatis diperlakukan sebagai metode Agile.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Area Evaluasi</th>
+              <th scope="col">Keunggulan CCPM</th>
+              <th scope="col">Keterbatasan &amp; Prasyarat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-label">Perencanaan Sumber Daya</td>
+              <td>Konflik sumber daya diselesaikan sebelum jadwal final dikunci.</td>
+              <td>Menuntut data ketersediaan dan kapabilitas sumber daya yang akurat.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Perlindungan Jadwal</td>
+              <td>Buffer bersama melindungi komitmen penyelesaian dari variabilitas normal.</td>
+              <td>Penentuan ukuran buffer yang keliru berisiko memberi perlindungan kurang atau terlalu longgar.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Fokus Tim</td>
+              <td>Mengurangi multitasking yang tidak perlu sehingga kesinambungan kerja meningkat.</td>
+              <td>Membutuhkan perubahan perilaku dan budaya organisasi yang kerap mendapat resistensi awal.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Kontrol Proyek</td>
+              <td>Konsumsi buffer memberi sinyal peringatan dini sebelum tanggal rilis terancam.</td>
+              <td>Manajer harus paham membaca sinyal buffer, bukan bereaksi mekanis terhadap tiap tugas terlambat.</td>
+            </tr>
+            <tr>
+              <td class="td-label">Kesesuaian Proyek</td>
+              <td>Sangat bernilai ketika sumber daya langka dan ketidakpastian sangat menentukan hasil.</td>
+              <td>Manfaat terbatas untuk proyek yang sangat kecil atau sangat sederhana.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERAKTIF 5: UJI PEMAHAMAN PEDAGOGIS -->
+      <div aria-labelledby="quiz-heading" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <div>
+            <span class="figure-kicker">Uji Pemahaman Akhir</span>
+            <h3 id="quiz-heading" class="subhead" style="margin: 0;">Latihan Diagnostik: Sudahkah Konsep CCPM Melekat?</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="dossier-meta" id="quiz-score-label">Skor: 0 / 4 Terjawab</span>
+            <button type="button" class="btn" onclick="resetQuiz()" style="min-height: 36px; font-size: 0.84rem;">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="quiz-container">
+          <!-- Soal dirender oleh JS agar interaktif & bersih -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCE ATTRIBUTION FOOTER -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); font-size: 0.86rem; color: var(--on-surface-variant);">
+      <div>
+        <strong style="color: var(--on-surface);">Sumber Materi &amp; Referensi:</strong>
+        Disusun berdasarkan materi kajian <em>Critical Chain Project Management (CCPM): Method, Scheduling, Buffers and Example</em> (AIMS Education) serta kerangka <em>Theory of Constraints</em> oleh Eliyahu M. Goldratt (<em>Critical Chain</em>, 1997).
+      </div>
+      <div class="dossier-meta">Panduan Pedagogis Interaktif &bull; Bahasa Indonesia</div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       SIMULASI 1: MULTITASKING VS FOKUS BERURUTAN
+       ========================================================= */
+    var sim1Mode = 'focus';
+
+    function setSim1Mode(mode) {
+      sim1Mode = mode;
+      var btnFocus = document.getElementById('btn-mode-focus');
+      var btnMulti = document.getElementById('btn-mode-multi');
+      if (btnFocus) btnFocus.setAttribute('aria-pressed', mode === 'focus' ? 'true' : 'false');
+      if (btnMulti) btnMulti.setAttribute('aria-pressed', mode === 'multi' ? 'true' : 'false');
+      renderSim1();
+    }
+
+    function renderSim1() {
+      var axisEl = document.getElementById('sim1-axis');
+      var laneCEl = document.getElementById('sim1-lane-c');
+      var laneDEl = document.getElementById('sim1-lane-d');
+      var cDoneEl = document.getElementById('sim1-c-done');
+      var dDoneEl = document.getElementById('sim1-d-done');
+      var avgEl = document.getElementById('sim1-avg');
+      var insightEl = document.getElementById('sim1-insight');
+      var chkPenalty = document.getElementById('chk-switch-penalty');
+
+      if (!axisEl || !laneCEl || !laneDEl) return;
+
+      var hasPenalty = chkPenalty ? chkPenalty.checked : true;
+      var totalCols = 12;
+
+      var axisHtml = '';
+      for (var d = 1; d <= totalCols; d++) {
+        axisHtml += `<span>H${d}</span>`;
+      }
+      axisEl.innerHTML = axisHtml;
+
+      var cCells = [];
+      var dCells = [];
+      var cDoneDay = 4;
+      var dDoneDay = 9;
+
+      if (sim1Mode === 'focus') {
+        for (var i = 1; i <= totalCols; i++) {
+          if (i <= 4) {
+            cCells.push({ cls: i === 4 ? 'work-c done-marker' : 'work-c', label: i === 4 ? 'C4' : `C${i}` });
+          } else {
+            cCells.push({ cls: '', label: '' });
+          }
+          if (i >= 5 && i <= 9) {
+            dCells.push({ cls: i === 9 ? 'work-d done-marker' : 'work-d', label: i === 9 ? 'D5' : `D${i - 4}` });
+          } else {
+            dCells.push({ cls: '', label: '' });
+          }
+        }
+        cDoneDay = 4;
+        dDoneDay = 9;
+        if (insightEl) {
+          insightEl.innerHTML = `<strong>Analisis Guru:</strong> Dengan fokus penuh, Tugas C tuntas di <strong>Hari ke-4</strong>. Tim lain bisa segera memakai hasil basis data sambil spesialis beralih mengerjakan API (Tugas D) hingga Hari ke-9. Total beban bersih: 9 hari.`;
+        }
+      } else {
+        if (!hasPenalty) {
+          /* Bergantian tiap hari tanpa penalty: C(1,3,5,7), D(2,4,6,8,9) */
+          var cDays = [1, 3, 5, 7];
+          var dDays = [2, 4, 6, 8, 9];
+          for (var j = 1; j <= totalCols; j++) {
+            var cIdx = cDays.indexOf(j);
+            var dIdx = dDays.indexOf(j);
+            cCells.push(cIdx >= 0 ? { cls: j === 7 ? 'work-c done-marker' : 'work-c', label: `C${cIdx + 1}` } : { cls: '', label: '' });
+            dCells.push(dIdx >= 0 ? { cls: j === 9 ? 'work-d done-marker' : 'work-d', label: `D${dIdx + 1}` } : { cls: '', label: '' });
+          }
+          cDoneDay = 7;
+          dDoneDay = 9;
+          if (insightEl) {
+            insightEl.innerHTML = `<strong>Analisis Guru:</strong> Bahkan <em>tanpa</em> jeda pindah konteks, multitasking membuat Tugas C baru selesai di <strong>Hari ke-7</strong> (molor 3 hari dibanding fokus!). Kedua tugas terus menggantung bersamaan hampir sepanjang minggu.`;
+          }
+        } else {
+          /* Dengan penalty pindah konteks: C(1,4,6,8), D(2,5,7,10,11), switch cost di H3 & H9 */
+          var cDaysP = [1, 4, 6, 8];
+          var dDaysP = [2, 5, 7, 10, 11];
+          for (var k = 1; k <= totalCols; k++) {
+            var cpIdx = cDaysP.indexOf(k);
+            var dpIdx = dDaysP.indexOf(k);
+            if (k === 3 || k === 9) {
+              cCells.push({ cls: 'work-switch', label: 'Jeda' });
+              dCells.push({ cls: 'work-switch', label: 'Jeda' });
+            } else {
+              cCells.push(cpIdx >= 0 ? { cls: k === 8 ? 'work-c done-marker' : 'work-c', label: `C${cpIdx + 1}` } : { cls: '', label: '' });
+              dCells.push(dpIdx >= 0 ? { cls: k === 11 ? 'work-d done-marker' : 'work-d', label: `D${dpIdx + 1}` } : { cls: '', label: '' });
+            }
+          }
+          cDoneDay = 8;
+          dDoneDay = 11;
+          if (insightEl) {
+            insightEl.innerHTML = `<strong>Analisis Guru:</strong> Saat spesialis bolak-balik mengganti tugas, muncul <em>switching cost</em> (kotak merah Jeda). Tugas C baru selesai di <strong>Hari ke-8</strong> (2x lebih lambat!) dan total proyek membengkak menjadi <strong>11 hari</strong>.`;
+          }
+        }
+      }
+
+      laneCEl.innerHTML = cCells.map(function(cell) {
+        return `<div class="day-cell ${cell.cls}">${cell.label}</div>`;
+      }).join('');
+      laneDEl.innerHTML = dCells.map(function(cell) {
+        return `<div class="day-cell ${cell.cls}">${cell.label}</div>`;
+      }).join('');
+
+      var avg = ((cDoneDay + dDoneDay) / 2).toFixed(1).replace('.', ',');
+      if (cDoneEl) cDoneEl.textContent = `Hari ke-${cDoneDay}`;
+      if (dDoneEl) dDoneEl.textContent = `Hari ke-${dDoneDay}`;
+      if (avgEl) avgEl.textContent = `${avg} hari`;
+    }
+
+    /* =========================================================
+       SIMULASI 2: NOVA SYSTEMS (CPM VS CCPM EXPLORER)
+       ========================================================= */
+    var novaStage = 'cpm';
+    var novaOrder = 'cd'; /* 'cd' = C lalu D, 'dc' = D lalu C */
+
+    var novaDescriptions = {
+      A: `<strong>Aktivitas A — Analisis Kebutuhan (2 hari):</strong> Tugas pembuka proyek Nova Systems. Setelah A tuntas, desain antarmuka (B), basis data (C), dan API (D) secara logika siap dimulai.`,
+      B: `<strong>Aktivitas B — Desain Antarmuka (3 hari):</strong> Dikerjakan oleh Desainer UI. Tidak berebut sumber daya dengan C atau D, sehingga membentuk jalur pengumpan (<em>feeding path</em>) yang menyatu ke Integrasi (E).`,
+      C: `<strong>Aktivitas C — Desain Basis Data (4 hari):</strong> Membutuhkan <strong>Spesialis Backend Senior</strong>. Di metode CPM tampak paralel dengan D, padahal di lapangan harus diurutkan dengan D.`,
+      D: `<strong>Aktivitas D — Pengembangan API (5 hari):</strong> Juga membutuhkan <strong>Spesialis Backend Senior yang sama</strong>. Karena paling panjang pada pandangan CPM, jalur A-D-E-F tampak sebagai jalur kritis 11 hari, padahal mustahil tanpa menyelesaikan konflik C & D.`,
+      E: `<strong>Aktivitas E — Integrasi Sistem (3 hari):</strong> Titik temu! E tidak bisa dimulai sebelum B, C, dan D semuanya selesai. Oleh karena itu jalur B dilindungi oleh <em>Feeding Buffer</em> tepat sebelum menyambung ke E.`,
+      F: `<strong>Aktivitas F — Deployment (1 hari):</strong> Aktivitas terakhir pada rantai kritis sebelum memasuki <em>Project Buffer</em> dan tanggal komitmen peluncuran.`,
+      FB: `<strong>Feeding Buffer (2 hari):</strong> Penyangga waktu yang ditempatkan di ujung jalur non-kritis B tepat sebelum bertemu E. Jika Desain Antarmuka (B) terlambat hingga 2 hari, Integrasi (E) dan rantai kritis tetap aman.`,
+      PB: `<strong>Project Buffer (4 hari):</strong> Perlindungan jadwal bersama di akhir rantai kritis (setelah F) sebelum Tanggal Komitmen Hari ke-19. Menyerap variasi durasi di tugas A, C, D, E, atau F.`,
+      RB: `<strong>Resource Buffer (Sinyal Kesiapan — 0 hari tambahan):</strong> Peringatan dini kepada Spesialis Backend Senior menjelang dimulainya pekerjaan kritis agar ia tidak sedang tersangkut tugas lain.`
+    };
+
+    function setNovaStage(stage) {
+      novaStage = stage;
+      var stages = ['cpm', 'resolved', 'ccpm'];
+      stages.forEach(function(s) {
+        var btn = document.getElementById(`stage-${s}`);
+        if (btn) btn.setAttribute('aria-pressed', s === stage ? 'true' : 'false');
+      });
+
+      var orderWrap = document.getElementById('nova-order-wrap');
+      if (orderWrap) {
+        orderWrap.style.display = stage === 'cpm' ? 'none' : 'block';
+      }
+
+      renderNovaViz();
+      updateNovaDefaultInspector();
+    }
+
+    function toggleNovaOrder() {
+      novaOrder = novaOrder === 'cd' ? 'dc' : 'cd';
+      var btn = document.getElementById('btn-swap-cd');
+      if (btn) {
+        btn.textContent = novaOrder === 'cd' ? `Tukar Urutan Spesialis: C lalu D` : `Tukar Urutan Spesialis: D lalu C`;
+      }
+      renderNovaViz();
+      updateNovaDefaultInspector();
+    }
+
+    function inspectNovaNode(key) {
+      var tagEl = document.getElementById('nova-inspector-tag');
+      var textEl = document.getElementById('nova-inspector-text');
+      if (!tagEl || !textEl) return;
+      tagEl.textContent = `Bedah Elemen: ${key}`;
+      textEl.innerHTML = novaDescriptions[key] || '';
+    }
+
+    function updateNovaDefaultInspector() {
+      var tagEl = document.getElementById('nova-inspector-tag');
+      var textEl = document.getElementById('nova-inspector-text');
+      if (!tagEl || !textEl) return;
+
+      if (novaStage === 'cpm') {
+        tagEl.textContent = `Ringkasan Tahap 1 — CPM Tradisional (11 Hari)`;
+        textEl.innerHTML = `Pada pandangan CPM, aktivitas B (3 hari), C (4 hari), dan D (5 hari) digambar paralel setelah A, menghasilkan durasi total 11 hari. Namun area merah pada C &amp; D menandakan <strong>konflik sumber daya mustahil</strong>: satu Spesialis Backend Senior dituntut bekerja di dua tempat sekaligus! Klik kotak aktivitas mana saja untuk detailnya.`;
+      } else if (novaStage === 'resolved') {
+        var seq = novaOrder === 'cd' ? `A → C → D → E → F` : `A → D → C → E → F`;
+        tagEl.textContent = `Ringkasan Tahap 2 — Konflik Sumber Daya Diselesaikan (15 Hari)`;
+        textEl.innerHTML = `Konflik C dan D diselesaikan dengan mengurutkan pekerjaan Spesialis Backend menjadi <strong>${seq}</strong>. Kini tercipta <strong>Critical Chain</strong> sepanjang <strong>15 hari</strong> yang benar-benar layak secara sumber daya. Tugas B tetap paralel karena dikerjakan Desainer UI.`;
+      } else {
+        tagEl.textContent = `Ringkasan Tahap 3 — Jadwal CCPM Lengkap + Buffer (Komitmen Hari ke-19)`;
+        textEl.innerHTML = `Jadwal dilengkapi dengan <strong>Feeding Buffer (2h)</strong> setelah B sebelum menyambung ke E, <strong>Resource Buffer</strong> sebagai sinyal kesiapan sebelum Spesialis Backend bekerja, serta <strong>Project Buffer (4h)</strong> setelah F untuk menjaga komitmen Hari ke-19.`;
+      }
+    }
+
+    function renderNovaViz() {
+      var container = document.getElementById('nova-svg-stage');
+      if (!container) return;
+
+      var maxDays = 20;
+      var leftMargin = 155;
+      var rightPad = 24;
+      var svgW = 860;
+      var plotW = svgW - leftMargin - rightPad;
+      var dayW = plotW / maxDays;
+
+      function xOf(day) { return leftMargin + day * dayW; }
+
+      var tasks = [];
+      var conflictOverlay = '';
+      var buffers = [];
+      var rbFlags = [];
+
+      if (novaStage === 'cpm') {
+        tasks = [
+          { key: 'A', label: 'A: Analisis (2h)', role: 'Analis Sistem', start: 0, dur: 2, row: 0, kind: 'crit' },
+          { key: 'B', label: 'B: UI Design (3h)', role: 'Desainer UI', start: 2, dur: 3, row: 1, kind: 'normal' },
+          { key: 'C', label: 'C: Database (4h)', role: 'Backend Senior', start: 2, dur: 4, row: 2, kind: 'conflict' },
+          { key: 'D', label: 'D: API Dev (5h)', role: 'Backend Senior', start: 2, dur: 5, row: 3, kind: 'conflict' },
+          { key: 'E', label: 'E: Integrasi (3h)', role: 'Tim Integrasi', start: 7, dur: 3, row: 4, kind: 'crit' },
+          { key: 'F', label: 'F: Deploy (1h)', role: 'Tim Rilis', start: 10, dur: 1, row: 5, kind: 'crit' }
+        ];
+        conflictOverlay = `<rect x="${xOf(2)}" y="96" width="${4 * dayW}" height="82" rx="4" fill="var(--tint-conflict)" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="${xOf(4)}" y="191" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">KONFLIK HARI 2–6: 1 SPESIALIS BACKEND DIBAGI DUA!</text>`;
+      } else {
+        var cStart = novaOrder === 'cd' ? 2 : 7;
+        var dStart = novaOrder === 'cd' ? 6 : 2;
+        var bStart = novaStage === 'ccpm' ? 6 : 2;
+
+        tasks = [
+          { key: 'A', label: 'A: Analisis (2h)', role: 'Analis Sistem', start: 0, dur: 2, row: 0, kind: 'crit' },
+          { key: 'B', label: 'B: UI Design (3h)', role: 'Desainer UI', start: bStart, dur: 3, row: 1, kind: 'normal' },
+          { key: 'C', label: 'C: Database (4h)', role: 'Backend Senior', start: cStart, dur: 4, row: 2, kind: 'crit' },
+          { key: 'D', label: 'D: API Dev (5h)', role: 'Backend Senior', start: dStart, dur: 5, row: 3, kind: 'crit' },
+          { key: 'E', label: 'E: Integrasi (3h)', role: 'Tim Integrasi', start: 11, dur: 3, row: 4, kind: 'crit' },
+          { key: 'F', label: 'F: Deploy (1h)', role: 'Tim Rilis', start: 14, dur: 1, row: 5, kind: 'crit' }
+        ];
+
+        if (novaStage === 'ccpm') {
+          buffers = [
+            { key: 'FB', label: 'FB (2h)', start: 9, dur: 2, row: 1, fill: 'var(--data-2)', textFill: 'var(--on-primary-container)' },
+            { key: 'PB', label: 'Project Buffer (4h)', start: 15, dur: 4, row: 5, fill: 'var(--data-3)', textFill: 'var(--on-primary)' }
+          ];
+          rbFlags = [
+            { key: 'RB', day: 2, row: 2, label: 'RB' },
+            { key: 'RB', day: 11, row: 4, label: 'RB' }
+          ];
+        }
+      }
+
+      var rowTop = 36;
+      var rowStep = 40;
+      var svgH = 305;
+
+      var gridLines = '';
+      for (var d = 0; d <= maxDays; d += 1) {
+        var gx = xOf(d);
+        var isMajor = d % 5 === 0 || d === 11 || d === 15 || d === 19;
+        gridLines += `<line x1="${gx}" y1="24" x2="${gx}" y2="275" stroke="var(--outline-variant)" stroke-width="${isMajor ? '1.2' : '0.7'}" stroke-dasharray="${isMajor ? 'none' : '2 3'}" />`;
+        if (d % 2 === 0 || d === 11 || d === 15 || d === 19) {
+          gridLines += `<text x="${gx}" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">H${d}</text>`;
+        }
+      }
+
+      var rowLabels = '';
+      var taskBars = '';
+      tasks.forEach(function(t) {
+        var y = rowTop + t.row * rowStep;
+        rowLabels += `<text x="6" y="${y + 15}" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">${t.label}</text>
+                      <text x="6" y="${y + 28}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${t.role}</text>`;
+
+        var fill = 'var(--surface-container-high)';
+        var txt = 'var(--on-surface)';
+        var stroke = 'var(--outline-variant)';
+        if (t.kind === 'crit') {
+          fill = 'var(--data-1)';
+          txt = 'var(--on-primary)';
+          stroke = 'var(--data-1)';
+        } else if (t.kind === 'conflict') {
+          fill = 'var(--data-4)';
+          txt = 'var(--on-error)';
+          stroke = 'var(--error)';
+        }
+
+        var bx = xOf(t.start);
+        var bw = t.dur * dayW;
+        taskBars += `<g class="svg-task-node" onclick="inspectNovaNode('${t.key}')" tabindex="0" role="button" aria-label="${t.label}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectNovaNode('${t.key}');}">
+          <rect class="task-rect" x="${bx}" y="${y + 3}" width="${bw}" height="28" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1" />
+          <text x="${bx + bw / 2}" y="${y + 21}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="${txt}">${t.key} (${t.dur}h)</text>
+        </g>`;
+      });
+
+      var bufferBars = '';
+      buffers.forEach(function(b) {
+        var y = rowTop + b.row * rowStep;
+        var bx = xOf(b.start);
+        var bw = b.dur * dayW;
+        bufferBars += `<g class="svg-task-node" onclick="inspectNovaNode('${b.key}')" tabindex="0" role="button" aria-label="${b.label}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectNovaNode('${b.key}');}">
+          <rect class="task-rect" x="${bx}" y="${y + 3}" width="${bw}" height="28" rx="3" fill="${b.fill}" stroke="var(--on-surface)" stroke-width="0.8" />
+          <text x="${bx + bw / 2}" y="${y + 21}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="${b.textFill}">${b.label}</text>
+        </g>`;
+      });
+
+      var rbSvg = '';
+      rbFlags.forEach(function(r) {
+        var y = rowTop + r.row * rowStep;
+        var rx = xOf(r.day);
+        rbSvg += `<g class="svg-task-node" onclick="inspectNovaNode('RB')" tabindex="0" role="button" aria-label="Resource Buffer" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectNovaNode('RB');}">
+          <line x1="${rx}" y1="${y - 4}" x2="${rx}" y2="${y + 34}" stroke="var(--primary-container)" stroke-width="2.5" />
+          <rect x="${rx - 12}" y="${y - 12}" width="24" height="15" rx="2" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="0.8" />
+          <text x="${rx}" y="${y - 1.5}" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--on-primary-container)">${r.label}</text>
+        </g>`;
+      });
+
+      var endDay = novaStage === 'cpm' ? 11 : (novaStage === 'resolved' ? 15 : 19);
+      var endX = xOf(endDay);
+      var endLabel = novaStage === 'cpm' ? 'Selesai Teoretis: H11 (Invalid)' : (novaStage === 'resolved' ? 'Akhir Kerja Fokus: H15' : 'Komitmen Peluncuran: H19');
+      var endColor = novaStage === 'cpm' ? 'var(--error)' : 'var(--primary)';
+
+      var finishMarker = `<line x1="${endX}" y1="24" x2="${endX}" y2="282" stroke="${endColor}" stroke-width="2" />
+        <text x="${endX - 4}" y="294" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="${endColor}">${endLabel}</text>`;
+
+      container.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Diagram Jadwal Proyek Nova Systems">
+        ${gridLines}
+        ${conflictOverlay}
+        ${rowLabels}
+        ${taskBars}
+        ${bufferBars}
+        ${rbSvg}
+        ${finishMarker}
+      </svg>`;
+    }
+
+    /* =========================================================
+       SIMULASI 3: BUFFER DELAY & PROTECTION LAB + 7 STEPS
+       ========================================================= */
+    function resetBufferLab() {
+      var pb = document.getElementById('rng-pb');
+      var fb = document.getElementById('rng-fb');
+      var db = document.getElementById('rng-delay-b');
+      var dd = document.getElementById('rng-delay-d');
+      if (pb) pb.value = 4;
+      if (fb) fb.value = 2;
+      if (db) db.value = 0;
+      if (dd) dd.value = 0;
+      updateBufferLab();
+    }
+
+    function updateBufferLab() {
+      var pbEl = document.getElementById('rng-pb');
+      var fbEl = document.getElementById('rng-fb');
+      var dbEl = document.getElementById('rng-delay-b');
+      var ddEl = document.getElementById('rng-delay-d');
+      if (!pbEl || !fbEl || !dbEl || !ddEl) return;
+
+      var pbSize = parseInt(pbEl.value, 10);
+      var fbSize = parseInt(fbEl.value, 10);
+      var delayB = parseInt(dbEl.value, 10);
+      var delayD = parseInt(ddEl.value, 10);
+
+      var valPb = document.getElementById('val-pb');
+      var valFb = document.getElementById('val-fb');
+      var valDb = document.getElementById('val-delay-b');
+      var valDd = document.getElementById('val-delay-d');
+      if (valPb) valPb.textContent = `${pbSize} hari`;
+      if (valFb) valFb.textContent = `${fbSize} hari`;
+      if (valDb) valDb.textContent = `+${delayB} hari`;
+      if (valDd) valDd.textContent = `+${delayD} hari`;
+
+      var baseWork = 15;
+      var commitDay = baseWork + pbSize;
+      var scaleMax = 26; /* skala 26 hari max untuk track */
+      function pct(days) { return `${Math.min(100, (days / scaleMax) * 100).toFixed(2)}%`; }
+
+      /* Efek keterlambatan B terhadap E */
+      var fbConsumed = Math.min(delayB, fbSize);
+      var fbLeft = fbSize - fbConsumed;
+      var spillFromB = Math.max(0, delayB - fbSize);
+
+      /* Efek total dorongan terhadap rantai kritis setelah C & D */
+      var totalPush = delayD + spillFromB;
+      var pbConsumed = Math.min(totalPush, pbSize);
+      var pbLeft = pbSize - pbConsumed;
+      var slipDays = Math.max(0, totalPush - pbSize);
+      var projectedFinish = baseWork + totalPush;
+
+      /* Render Track Rantai Kritis */
+      var trackCc = document.getElementById('lab-track-cc');
+      if (trackCc) {
+        var ccHtml = '';
+        /* A+C+D dasar = 11h, lalu delayD + spillFromB, lalu E+F = 4h */
+        ccHtml += `<div class="track-seg seg-cc" style="left: 0%; width: ${pct(11)};">A+C+D (11h)</div>`;
+        if (totalPush > 0) {
+          ccHtml += `<div class="track-seg seg-delay" style="left: ${pct(11)}; width: ${pct(totalPush)};">+${totalPush}h</div>`;
+        }
+        ccHtml += `<div class="track-seg seg-cc" style="left: ${pct(11 + totalPush)}; width: ${pct(4)};">E+F (4h)</div>`;
+
+        if (pbConsumed > 0) {
+          ccHtml += `<div class="track-seg seg-consumed" style="left: ${pct(baseWork)}; width: ${pct(pbConsumed)};">Terpakai</div>`;
+        }
+        if (pbLeft > 0) {
+          ccHtml += `<div class="track-seg seg-pb" style="left: ${pct(baseWork + pbConsumed)}; width: ${pct(pbLeft)};">PB (${pbLeft}h)</div>`;
+        }
+        ccHtml += `<div class="commit-line" style="left: ${pct(commitDay)};" title="Tanggal Komitmen Hari ke-${commitDay}"></div>`;
+        trackCc.innerHTML = ccHtml;
+      }
+
+      /* Render Track Jalur Pengumpan B -> menyatu ke E di hari ke-11 */
+      var trackFb = document.getElementById('lab-track-fb');
+      if (trackFb) {
+        var bStart = Math.max(2, 11 - 3 - fbSize);
+        var fbHtml = '';
+        fbHtml += `<div class="track-seg seg-feed" style="left: ${pct(bStart)}; width: ${pct(3)};">B (3h)</div>`;
+        if (delayB > 0) {
+          fbHtml += `<div class="track-seg seg-delay" style="left: ${pct(bStart + 3)}; width: ${pct(delayB)};">+${delayB}h</div>`;
+        }
+        if (fbLeft > 0) {
+          fbHtml += `<div class="track-seg seg-fb" style="left: ${pct(bStart + 3 + fbConsumed)}; width: ${pct(fbLeft)};">FB (${fbLeft}h)</div>`;
+        }
+        fbHtml += `<div class="commit-line" style="left: ${pct(11 + totalPush)}; background: var(--secondary);" title="Titik mulai Integrasi E"></div>`;
+        trackFb.innerHTML = fbHtml;
+      }
+
+      var commitEl = document.getElementById('lab-commit-day');
+      var pbLeftEl = document.getElementById('lab-pb-left');
+      var statusEl = document.getElementById('lab-status');
+      var diagEl = document.getElementById('lab-diagnosis');
+
+      if (commitEl) commitEl.textContent = `Hari ke-${commitDay}`;
+      if (pbLeftEl) pbLeftEl.textContent = `${pbLeft} / ${pbSize} hari`;
+
+      if (statusEl) {
+        if (slipDays > 0) {
+          statusEl.textContent = `Lewat +${slipDays} hari`;
+          statusEl.style.color = 'var(--error)';
+        } else if (pbConsumed > 0) {
+          statusEl.textContent = `Komitmen Terjaga (PB Terpakai ${pbConsumed}h)`;
+          statusEl.style.color = 'var(--tertiary)';
+        } else {
+          statusEl.textContent = `Aman Terlindungi`;
+          statusEl.style.color = 'var(--positive)';
+        }
+      }
+
+      if (diagEl) {
+        var msg = '';
+        if (delayB === 0 && delayD === 0) {
+          msg = `<strong>Diagnosis Guru:</strong> Tidak ada gangguan. Coba geser <em>Hambatan Tugas B</em> sampai ${fbSize} hari untuk melihat <em>Feeding Buffer</em> menyerapnya tanpa menyentuh Project Buffer sedikit pun!`;
+        } else if (spillFromB === 0 && delayD === 0) {
+          msg = `<strong>Diagnosis Guru:</strong> Tugas B terlambat ${delayB} hari, namun <strong>seluruhnya diserap oleh Feeding Buffer</strong>. Pekerjaan Integrasi (E) tetap dimulai di Hari ke-11 dan Project Buffer tetap utuh ${pbSize} hari.`;
+        } else if (slipDays === 0) {
+          var spillNote = spillFromB > 0 ? `Keterlambatan B melampaui Feeding Buffer sebesar ${spillFromB} hari sehingga ikut menggeser Integrasi (E). ` : '';
+          msg = `<strong>Diagnosis Guru:</strong> ${spillNote}Total dorongan ke rantai kritis adalah ${totalPush} hari, dan <strong>Project Buffer berhasil menyerapnya</strong>. Pekerjaan selesai di Hari ke-${projectedFinish}, sehingga Tanggal Komitmen (Hari ke-${commitDay}) tetap selamat!`;
+        } else {
+          msg = `<strong>Diagnosis Guru:</strong> Hambatan total (${totalPush} hari) telah menghabiskan seluruh Project Buffer (${pbSize} hari) dan menggeser penyelesaian ke <strong>Hari ke-${projectedFinish}</strong> (+${slipDays} hari melewati komitmen). Di sinilah manajer harus mengaktifkan rencana pemulihan.`;
+        }
+        diagEl.innerHTML = msg;
+      }
+    }
+
+    var ccpmStepsData = [
+      {
+        tag: `Langkah 01 dari 07`,
+        title: `Definisikan Aktivitas & Dependensi Logis`,
+        body: `Petakan seluruh pekerjaan yang diperlukan untuk menyelesaikan proyek dan tentukan urutan ketergantungan antar tugas: aktivitas mana yang wajib selesai lebih dulu sebelum aktivitas berikutnya dapat dimulai.`,
+        example: `Contoh Nova Systems: Tugas B, C, dan D bergantung pada selesainya Analisis Kebutuhan (A); sedangkan Integrasi (E) menunggu B, C, dan D.`
+      },
+      {
+        tag: `Langkah 02 dari 07`,
+        title: `Estimasi Durasi Realistis namun Menantang`,
+        body: `Alih-alih membiarkan bantalan aman menumpuk diam-diam di tiap tugas, gunakan estimasi yang cukup menantang (sering sekitar 50% peluang selesai tepat waktu). Ingat: ini bukan aturan mekanis memotong separuh semua angka, melainkan memisahkan kerja murni dari cadangan keamanan.`,
+        example: `Prinsip Utama: Fokus pada durasi kerja yang jujur dan efisien; cadangan keamanannya akan digabung ke buffer bersama di Langkah 06.`
+      },
+      {
+        tag: `Langkah 03 dari 07`,
+        title: `Identifikasi Kebutuhan Sumber Daya`,
+        body: `Tentukan siapa orang, peralatan, fasilitas, atau keahlian khusus yang dibutuhkan oleh setiap aktivitas. Langkah ini membuat keterbatasan kapasitas tim terlihat secara eksplisit sejak fase perencanaan.`,
+        example: `Contoh Nova Systems: Baik Desain Basis Data (C) maupun Pengembangan API (D) membutuhkan Spesialis Backend Senior yang sama.`
+      },
+      {
+        tag: `Langkah 04 dari 07`,
+        title: `Selesaikan Konflik Sumber Daya`,
+        body: `Sesuaikan jadwal bila dua tugas berebut sumber daya terbatas pada waktu yang sama. Jangan biarkan jadwal memaksa satu orang melakukan multitasking paralel yang justru memperlambat penyelesaian kedua tugas.`,
+        example: `Contoh Nova Systems: Tugas C dan D diurutkan secara sekuensial (C → D) agar Spesialis Backend bekerja fokus menuntaskan satu per satu.`
+      },
+      {
+        tag: `Langkah 05 dari 07`,
+        title: `Identifikasi Critical Chain`,
+        body: `Setelah ketergantungan logis DAN konflik sumber daya diselesaikan, carilah rantai aktivitas terpanjang yang menentukan tanggal selesai proyek. Itulah Critical Chain—rantai kerja yang benar-benar layak dijalankan.`,
+        example: `Contoh Nova Systems: Rantai kritisnya menjadi A (2h) → C (4h) → D (5h) → E (3h) → F (1h) = 15 hari kerja fokus.`
+      },
+      {
+        tag: `Langkah 06 dari 07`,
+        title: `Tambahkan Penyangga Pelindung (Buffers)`,
+        body: `Lindungi proyek dengan menempatkan Project Buffer di akhir rantai kritis, Feeding Buffer di titik masuk jalur samping ke rantai kritis, dan Resource Buffer sebagai sinyal kesiapan sumber daya langka.`,
+        example: `Contoh Nova Systems: Feeding Buffer sebelum Integrasi (E) melindungi dari telatnya B; Project Buffer setelah F menjaga komitmen Hari ke-19.`
+      },
+      {
+        tag: `Langkah 07 dari 07`,
+        title: `Kendalikan Eksekusi Melalui Status Buffer`,
+        body: `Selama proyek berjalan, pantau seberapa cepat buffer terpakai dibandingkan kemajuan rantai kritis. Fokuskan tindakan manajemen hanya ketika konsumsi buffer memberi sinyal ancaman nyata terhadap tanggal penyelesaian.`,
+        example: `Prinsip Kendali: Jika konsumsi buffer masih rendah, tim cukup dibiarkan bekerja fokus tanpa intervensi panik.`
+      }
+    ];
+
+    function selectStep(idx) {
+      var btns = document.querySelectorAll('.step-btn');
+      btns.forEach(function(b, i) {
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      var data = ccpmStepsData[idx];
+      if (!data) return;
+      var tagEl = document.getElementById('step-detail-tag');
+      var titleEl = document.getElementById('step-detail-title');
+      var bodyEl = document.getElementById('step-detail-body');
+      var exEl = document.getElementById('step-detail-example');
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (exEl) exEl.textContent = data.example;
+    }
+
+    /* =========================================================
+       SIMULASI 4: BUFFER FEVER CHART
+       ========================================================= */
+    function applyFeverPreset(prog, used) {
+      var pEl = document.getElementById('rng-cc-prog');
+      var uEl = document.getElementById('rng-pb-used');
+      if (pEl) pEl.value = prog;
+      if (uEl) uEl.value = used;
+      updateFeverChart();
+    }
+
+    function updateFeverChart() {
+      var pEl = document.getElementById('rng-cc-prog');
+      var uEl = document.getElementById('rng-pb-used');
+      var wrap = document.getElementById('fever-chart-wrap');
+      if (!pEl || !uEl || !wrap) return;
+
+      var prog = parseInt(pEl.value, 10);
+      var used = parseInt(uEl.value, 10);
+
+      var valProg = document.getElementById('val-cc-prog');
+      var valUsed = document.getElementById('val-pb-used');
+      if (valProg) valProg.textContent = `${prog}%`;
+      if (valUsed) valUsed.textContent = `${used}%`;
+
+      /* Batas Zona Diagonal */
+      var greenLimitAtProg = 15 + (0.55 * prog); /* 15% -> 70% */
+      var yellowLimitAtProg = 40 + (0.60 * prog); /* 40% -> 100% */
+
+      var zone = 'green';
+      if (used > yellowLimitAtProg) {
+        zone = 'red';
+      } else if (used > greenLimitAtProg) {
+        zone = 'yellow';
+      }
+
+      /* Render SVG Fever Chart */
+      var W = 520, H = 330;
+      var ml = 54, mr = 20, mt = 20, mb = 44;
+      var pw = W - ml - mr;
+      var ph = H - mt - mb;
+
+      function sx(p) { return ml + (p / 100) * pw; }
+      function sy(u) { return mt + ph - (u / 100) * ph; }
+
+      var redPoly = `${sx(0)},${sy(40)} ${sx(100)},${sy(100)} ${sx(0)},${sy(100)}`;
+      var yellowPoly = `${sx(0)},${sy(15)} ${sx(100)},${sy(70)} ${sx(100)},${sy(100)} ${sx(0)},${sy(40)}`;
+      var greenPoly = `${sx(0)},${sy(0)} ${sx(100)},${sy(0)} ${sx(100)},${sy(70)} ${sx(0)},${sy(15)}`;
+
+      var grid = '';
+      for (var t = 0; t <= 100; t += 25) {
+        grid += `<line x1="${sx(0)}" y1="${sy(t)}" x2="${sx(100)}" y2="${sy(t)}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />`;
+        grid += `<text x="${sx(0) - 8}" y="${sy(t) + 4}" text-anchor="end" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">${t}%</text>`;
+        grid += `<line x1="${sx(t)}" y1="${sy(0)}" x2="${sx(t)}" y2="${sy(100)}" stroke="var(--outline-variant)" stroke-dasharray="2 3" />`;
+        grid += `<text x="${sx(t)}" y="${sy(0) + 18}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">${t}%</text>`;
+      }
+
+      var dotColor = zone === 'red' ? 'var(--error)' : (zone === 'yellow' ? 'var(--tertiary)' : 'var(--positive)');
+      var px = sx(prog);
+      var py = sy(used);
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik Fever Chart Konsumsi Buffer">
+        <polygon points="${redPoly}" fill="var(--tint-error)" />
+        <polygon points="${yellowPoly}" fill="var(--tint-gold)" />
+        <polygon points="${greenPoly}" fill="var(--tint-positive)" />
+        ${grid}
+        <rect x="${sx(0)}" y="${sy(100)}" width="${pw}" height="${ph}" fill="none" stroke="var(--outline)" stroke-width="1.2" />
+        <line x1="${sx(0)}" y1="${sy(15)}" x2="${sx(100)}" y2="${sy(70)}" stroke="var(--positive)" stroke-width="1.5" />
+        <line x1="${sx(0)}" y1="${sy(40)}" x2="${sx(100)}" y2="${sy(100)}" stroke="var(--error)" stroke-width="1.5" />
+
+        <text x="${sx(12)}" y="${sy(86)}" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--error)">ZONA MERAH: PEMULIHAN</text>
+        <text x="${sx(52)}" y="${sy(58)}" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--tertiary)">ZONA KUNING: WASPADA</text>
+        <text x="${sx(58)}" y="${sy(20)}" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--positive)">ZONA HIJAU: AMAN</text>
+
+        <line x1="${px}" y1="${sy(0)}" x2="${px}" y2="${py}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="${sx(0)}" y1="${py}" x2="${px}" y2="${py}" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="${px}" cy="${py}" r="8" fill="${dotColor}" stroke="var(--surface-container-low)" stroke-width="2.5" />
+        <text x="${prog > 72 ? px - 12 : px + 12}" y="${py < 45 ? py + 18 : py - 10}" text-anchor="${prog > 72 ? 'end' : 'start'}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">(${prog}%, ${used}%)</text>
+
+        <text x="${sx(50)}" y="${H - 8}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">Kemajuan Critical Chain (%)</text>
+        <text x="15" y="${sy(50)}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" transform="rotate(-90 15 ${sy(50)})">Konsumsi Buffer (%)</text>
+      </svg>`;
+
+      var badgeEl = document.getElementById('fever-zone-badge');
+      var titleEl = document.getElementById('fever-zone-title');
+      var descEl = document.getElementById('fever-zone-desc');
+      var boxEl = document.getElementById('fever-advice-box');
+
+      if (zone === 'green') {
+        if (badgeEl) { badgeEl.className = 'tag tag-green'; badgeEl.textContent = `ZONA HIJAU — KONSUMSI RENDAH`; }
+        if (titleEl) titleEl.textContent = `Perlindungan Jadwal Memadai`;
+        if (descEl) descEl.textContent = `Pada kemajuan ${prog}%, buffer baru terpakai ${used}%. Variabilitas saat ini wajar dan belum mengancam tanggal selesai proyek. Hindari intervensi yang memecah fokus tim.`;
+        if (boxEl) boxEl.style.borderTopColor = 'var(--positive)';
+      } else if (zone === 'yellow') {
+        if (badgeEl) { badgeEl.className = 'tag tag-gold'; badgeEl.textContent = `ZONA KUNING — KONSUMSI MENINGKAT`; }
+        if (titleEl) titleEl.textContent = `Risiko Jadwal Naik: Investigasi Penyebab`;
+        if (descEl) descEl.textContent = `Buffer sudah tergerus ${used}% sementara rantai kritis baru mencapai ${prog}%. Manajer perlu menelisik aktivitas atau sumber daya mana yang menggerus buffer dan menyiapkan opsi pemulihan.`;
+        if (boxEl) boxEl.style.borderTopColor = 'var(--warning)';
+      } else {
+        if (badgeEl) { badgeEl.className = 'tag tag-red'; badgeEl.textContent = `ZONA MERAH — KONSUMSI TINGGI`; }
+        if (titleEl) titleEl.textContent = `Tindakan Pemulihan Terfokus Diperlukan`;
+        if (descEl) descEl.textContent = `Konsumsi buffer (${used}%) melampaui batas aman untuk kemajuan ${prog}%. Segera prioritaskan langkah penyelamatan tanggal selesai proyek (misalnya menambah fokus pada kendala kritis), bukan mengoptimalkan tugas non-kritis.`;
+        if (boxEl) boxEl.style.borderTopColor = 'var(--error)';
+      }
+    }
+
+    /* =========================================================
+       INTERAKTIF 5: KUIS DIAGNOSTIK GURU
+       ========================================================= */
+    var quizQuestions = [
+      {
+        q: `Pada kasus Nova Systems, C (4h) dan D (5h) tidak saling bergantung secara logis, tetapi memakai Spesialis Backend yang sama. Apa dampak utama jika kita beralih dari CPM ke CCPM?`,
+        options: [
+          `C dan D tetap dijadwalkan paralel, lalu durasinya dipotong separuh.`,
+          `C dan D diurutkan secara sekuensial agar layak secara sumber daya, sehingga Critical Chain menjadi 15 hari sebelum buffer.`,
+          `Tugas B (Desain Antarmuka) menjadi bagian dari rantai kritis baru.`
+        ],
+        correct: 1,
+        feedbackOk: `Tepat sekali! CCPM menyelesaikan konflik sumber daya lebih dulu sebelum menetapkan rantai kritis, sehingga C (4h) dan D (5h) diurutkan menjadi 9 hari berurutan.`,
+        feedbackNo: `Kurang tepat. Di CCPM, konflik sumber daya harus diselesaikan terlebih dahulu dengan mengurutkan C dan D secara sekuensial agar jadwal realistis.`
+      },
+      {
+        q: `Manakah pernyataan yang paling akurat mengenai Resource Buffer dalam CCPM?`,
+        options: [
+          `Cadangan waktu tambahan di kalender proyek yang memperpanjang tanggal selesai.`,
+          `Perekrutan satu spesialis cadangan penuh waktu untuk berjaga-jaga.`,
+          `Mekanisme sinyal kesiapan atau peringatan dini agar sumber daya penting siap saat tugas kritis dimulai.`
+        ],
+        correct: 2,
+        feedbackOk: `Benar! Berbeda dengan Project Buffer dan Feeding Buffer yang berupa waktu, Resource Buffer adalah sinyal kesiapan manajemen—bukan tambahan waktu jadwal atau tambahan orang.`,
+        feedbackNo: `Hati-hati—ini jebakan umum! Resource Buffer bukanlah tambahan waktu di kalender dan bukan tambahan personel, melainkan sinyal peringatan dini agar sumber daya langka siap tepat waktu.`
+      },
+      {
+        q: `Jika sebuah aktivitas di jalur non-kritis (seperti Desain Antarmuka B) mengalami keterlambatan, buffer manakah yang bertugas pertama kali menyerap dampaknya?`,
+        options: [
+          `Feeding Buffer yang diletakkan sebelum jalur tersebut menyatu ke Critical Chain.`,
+          `Project Buffer di ujung akhir proyek.`,
+          `Resource Buffer pada awal proyek.`
+        ],
+        correct: 0,
+        feedbackOk: `Tepat! Feeding Buffer dipasang tepat di titik masuk jalur non-kritis ke rantai kritis agar keterlambatan jalur samping tidak langsung menabrak pekerjaan kritis.`,
+        feedbackNo: `Belum tepat. Jalur non-kritis dilindungi oleh Feeding Buffer di titik pertemuannya dengan Critical Chain, sehingga gangguan lokal tidak langsung merembet ke rantai kritis.`
+      },
+      {
+        q: `Seorang anggota tim terlambat 1 hari pada satu tugas, namun konsumsi Project Buffer proyek masih di Zona Hijau (15% terpakai pada kemajuan 50%). Apa sikap manajer CCPM yang tepat?`,
+        options: [
+          `Langsung menekan semua tim untuk lembur dan menggeser ulang prioritas seluruh tugas.`,
+          `Membiarkan tim tetap bekerja fokus karena perlindungan buffer bersama masih memadai.`,
+          `Menghapus Project Buffer dan mengembalikan bantalan waktu ke tiap tugas individu.`
+        ],
+        correct: 1,
+        feedbackOk: `Sempurna! Inilah esensi Buffer Management: manajer mengendalikan proyek berdasarkan ancaman terhadap buffer bersama, bukan bereaksi panik atas keterlambatan tugas tunggal di zona hijau.`,
+        feedbackNo: `Kurang sesuai dengan prinsip CCPM. Di zona hijau, konsumsi buffer masih wajar sehingga manajer tidak perlu panik atau memecah fokus tim.`
+      }
+    ];
+
+    var quizAnswers = {};
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(function(item, qIdx) {
+        var optsHtml = item.options.map(function(optText, oIdx) {
+          return `<button type="button" class="btn quiz-opt" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join('');
+
+        return `<article class="quiz-item">
+          <div>
+            <span class="index-num">SOAL 0${qIdx + 1}</span>
+            <h4 style="margin: var(--space-xs) 0 0 0; font-size: 1rem; line-height: 1.45;">${item.q}</h4>
+          </div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback" id="q-${qIdx}-fb" aria-live="polite"></div>
+        </article>`;
+      }).join('');
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      var item = quizQuestions[qIdx];
+      if (!item) return;
+      quizAnswers[qIdx] = oIdx === item.correct;
+
+      item.options.forEach(function(_, i) {
+        var btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+        if (!btn) return;
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (i === item.correct && (i === oIdx || oIdx !== item.correct)) {
+          if (i === oIdx) btn.classList.add('is-correct');
+        }
+        if (i === oIdx && i !== item.correct) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      var fb = document.getElementById(`q-${qIdx}-fb`);
+      if (fb) {
+        fb.classList.add('visible');
+        fb.classList.remove('ok', 'no');
+        if (oIdx === item.correct) {
+          fb.classList.add('ok');
+          fb.textContent = item.feedbackOk;
+        } else {
+          fb.classList.add('no');
+          fb.textContent = item.feedbackNo;
+        }
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      var label = document.getElementById('quiz-score-label');
+      if (!label) return;
+      var keys = Object.keys(quizAnswers);
+      var correctCount = keys.filter(function(k) { return quizAnswers[k] === true; }).length;
+      label.textContent = `Skor: ${correctCount} / ${quizQuestions.length} Benar (${keys.length} Terjawab)`;
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    /* Initial Boot */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderSim1();
+      setNovaStage('cpm');
+      updateBufferLab();
+      selectStep(0);
+      updateFeverChart();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

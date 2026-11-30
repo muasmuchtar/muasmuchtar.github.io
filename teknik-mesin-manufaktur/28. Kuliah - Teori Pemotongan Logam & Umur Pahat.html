@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliah Interaktif: Teori Pemotongan Logam & Umur Pahat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax CDN for LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .gradient-border {
+            border-image: linear-gradient(to right, #3b82f6, #06b6d4) 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between custom-scrollbar">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-blue-600 rounded-lg text-white shadow-md shadow-blue-500/20">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-300">
+                        Kelas Dosen: Teori Pemotongan Logam & Umur Pahat
+                    </h1>
+                    <p class="text-xs text-slate-400">Modul Pembelajaran Interaktif berdasarkan Sumber GATE Mechanical Engineering</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 text-xs font-medium">
+                <span class="px-3 py-1 rounded-full bg-blue-900/40 text-blue-300 border border-blue-700/50 flex items-center gap-1">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Sumber Resmi GATE 2023
+                </span>
+                <span class="px-3 py-1 rounded-full bg-emerald-900/40 text-emerald-300 border border-emerald-700/50 flex items-center gap-1">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Lab Digital
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+        
+        <!-- INTRO BANNER -->
+        <div class="bg-gradient-to-r from-slate-800 via-slate-800/80 to-blue-950/40 border border-slate-700/80 rounded-2xl p-6 sm:p-8 mb-8 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
+                    <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Pendekatan Dosen Interaktif & Analogi
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
+                    Selamat Datang di Ruang Perkuliahan Pemotongan Logam!
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                    Memahami mekanika pemotongan logam (*Metal Cutting*) tidak perlu rumit dengan hafalan rumus buta. Di kelas ini, kita akan membongkar setiap istilah teknis—mulai dari bidang geser (*shear plane*), sudut garuk (*rake angle*), lingkaran Merchant, hingga hukum umur pahat Taylor—menggunakan **analogi kehidupan sehari-hari** yang intuitif.
+                </p>
+                <div class="flex flex-wrap gap-3 text-xs text-slate-400">
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle2" class="w-4 h-4 text-cyan-400"></i> 6 Modul Komprehensif</div>
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle2" class="w-4 h-4 text-cyan-400"></i> Kalkulator Lab Otomatis</div>
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle2" class="w-4 h-4 text-cyan-400"></i> Kuis Evaluasi Berbasis GATE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB NAVIGATION -->
+        <div class="flex space-x-2 border-b border-slate-800 overflow-x-auto pb-2 mb-8 custom-scrollbar">
+            <button onclick="switchTab('modul1')" id="tab-modul1" class="tab-btn active bg-blue-600 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4"></i> 1. Pengenalan & Deformasi
+            </button>
+            <button onclick="switchTab('modul2')" id="tab-modul2" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="scissors" class="w-4 h-4"></i> 2. Geometri Pahat & Rake Angle
+            </button>
+            <button onclick="switchTab('modul3')" id="tab-modul3" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="compass" class="w-4 h-4"></i> 3. Orthogonal vs Oblique & Designation
+            </button>
+            <button onclick="switchTab('modul4')" id="tab-modul4" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4"></i> 4. Kinematika & Regangan Geser
+            </button>
+            <button onclick="switchTab('modul5')" id="tab-modul5" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-4 h-4"></i> 5. Lingkaran Merchant & Daya
+            </button>
+            <button onclick="switchTab('modul6')" id="tab-modul6" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4"></i> 6. Keausan & Umur Pahat Taylor
+            </button>
+            <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2 border border-cyan-500/30 text-cyan-300">
+                <i data-lucide="calculator" class="w-4 h-4"></i> Lab Kalkulator Digital
+            </button>
+            <button onclick="switchTab('kuis')" id="tab-kuis" class="tab-btn bg-slate-800 text-slate-400 hover:text-slate-200 px-4 py-2.5 rounded-xl font-medium text-sm transition-all whitespace-nowrap flex items-center gap-2 border border-amber-500/30 text-amber-300">
+                <i data-lucide="help-circle" class="w-4 h-4"></i> Kuis Evaluasi
+            </button>
+        </div>
+
+        <!-- TAB CONTENT SECTIONS -->
+
+        <!-- MODUL 1 -->
+        <section id="content-modul1" class="tab-content block space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 1: Konsep Dasar Machining & Pembentukan Geram (*Chip*)</h3>
+                        <p class="text-xs text-slate-400">Mengapa pemotongan logam harus dilakukan berlapis-lapis (*layer by layer*)?</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Mengupas Apel vs Mencukur Janggut</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Bayangkan Anda ingin membuang kulit apel atau mencukur janggut. Jika Anda memotong sekaligus dalam satu hantaman besar, apel akan hancur berantakan dan wajah Anda terluka (*Rough Machining*). Namun, jika pisau memotong secara bertahap berlapis-lapis (*layer by layer*), hasil permukaan menjadi sangat halus dan ukurannya presisi (*Finishing Machining*).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60">
+                        <h4 class="font-semibold text-blue-400 mb-2 flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4"></i> Definisi Machining
+                        </h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            *Machining* adalah proses penyelesaian (*finishing process*) di mana kelebihan material (*excess material*) pada bahan mentah (*blank*) dibuang secara bertahap dalam bentuk **geram (*chip*)** untuk mencapai dimensi dan kehalusan permukaan yang diinginkan.
+                        </p>
+                        <div class="space-y-2 text-xs text-slate-400">
+                            <div class="p-2 bg-slate-800 rounded border border-slate-700">
+                                <strong class="text-slate-200">\(t_0\) (Uncut Chip Thickness):</strong> Ketebalan awal kedalaman potong sebelum geram terbentuk.
+                            </div>
+                            <div class="p-2 bg-slate-800 rounded border border-slate-700">
+                                <strong class="text-slate-200">\(t_c\) (Chip Thickness):</strong> Ketebalan geram setelah terpotong (\(t_c > t_0\)).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60">
+                        <h4 class="font-semibold text-cyan-400 mb-2 flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4"></i> 3 Zona Deformasi Utama
+                        </h4>
+                        <ul class="space-y-3 text-xs sm:text-sm">
+                            <li class="p-3 bg-blue-950/30 border border-blue-800/40 rounded-lg">
+                                <strong class="text-blue-300 block mb-1">1. Primary Deformation Zone (Bidang Geser A-B)</strong>
+                                Terjadi pemutusan ikatan kristal logam akibat Gaya Geser (\(F_s\)). Zona ini menyerap **70% - 80% total daya pemesinan**.
+                            </li>
+                            <li class="p-3 bg-teal-950/30 border border-teal-800/40 rounded-lg">
+                                <strong class="text-teal-300 block mb-1">2. Secondary Deformation Zone (Muka Pahat / Rake Face)</strong>
+                                Terjadi gesekan (*friction/rubbing*) saat geram mengalir naik melintasi Muka Pahat (*Rake Face*). Menyerap **25% - 30% total daya**.
+                            </li>
+                            <li class="p-3 bg-slate-800 border border-slate-700 rounded-lg">
+                                <strong class="text-slate-300 block mb-1">3. Tertiary Deformation Zone (Flank Face)</strong>
+                                Terjadi gesekan kecil antara permukaan bebas pahat (*Flank Face*) dengan permukaan hasil pemotongan (*finished surface*).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DIAGRAM VISUALISASI Sederhana -->
+                <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+                    <h4 class="text-sm font-semibold text-slate-300 mb-4">Skema Pembentukan Geram pada Pemotongan Logam</h4>
+                    <div class="inline-block bg-slate-950 p-6 rounded-lg border border-slate-800 max-w-lg w-full text-left font-mono text-xs text-slate-300 leading-snug">
+                        <pre class="overflow-x-auto text-cyan-300">
+          Geram (Chip) [tc]
+             /  ^  /
+            /  /  /  (Aliran Geram naik)
+           /  /  /
+----------+  /  +-----------------
+Workpiece  \ \  |  PAHAT (TOOL)
+ (Logam)    \ \ |  Rake Face (Alpha)
+             \ \|
+  [t0] -------\A (Bidang Geser A-B, Sudut Phi)
+               ----------------B-----------------
+   [ Finished Machine Surface ]
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 2 -->
+        <section id="content-modul2" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 2: Geometri Pahat & Sudut Garuk (*Rake Angle* \(lpha\))</h3>
+                        <p class="text-xs text-slate-400">Memahami perbedaan Positive, Zero, dan Negative Rake Angle.</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Silet Dapur vs Pahat Beton Raksasa</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                • **Positive Rake Angle (+α)** seperti **Pisau Bedah atau Silet Dapur**. Tajam sekali dan mudah memotong bahan lunak dengan gaya kecil, tapi jika menabrak batu keras akan langsung patah karena penyokong di belakang mata pisau sangat tipis.<br>
+                                • **Negative Rake Angle (-α)** seperti **Pahat Beton / Punggung Sekop**. Tidak tajam secara fisik dan butuh dorongan tenaga besar (*huge power*), tapi material penyokong di belakangnya sangat tebal sehingga **sangat kuat secara struktural dan tahan panas tinggi (*structurally and thermally strong*)**.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Positive Rake -->
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-emerald-500/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded text-xs font-bold">+ Positive Rake Angle</span>
+                                <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Muka pahat miring menjauhi garis normal arah pemotongan.
+                            </p>
+                            <ul class="text-xs text-slate-300 space-y-2 mb-4">
+                                <li class="flex items-center gap-2 text-emerald-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Tajam (*sharp cutting edge*)</li>
+                                <li class="flex items-center gap-2 text-emerald-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Gaya potong & daya kecil</li>
+                                <li class="flex items-center gap-2 text-rose-400"><i data-lucide="x" class="w-3.5 h-3.5"></i> Lemah secara struktural & termal</li>
+                            </ul>
+                        </div>
+                        <div class="p-2.5 bg-slate-950 rounded text-xs text-slate-400 text-center border border-slate-800">
+                            Digunakan untuk material lunak (Aluminium, Tembaga, Baja Karbon Rendah).
+                        </div>
+                    </div>
+
+                    <!-- Zero Rake -->
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-blue-500/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded text-xs font-bold">0 Zero Rake Angle</span>
+                                <i data-lucide="minus" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Muka pahat tepat tegak lurus terhadap sumbu referensi/normal.
+                            </p>
+                            <ul class="text-xs text-slate-300 space-y-2 mb-4">
+                                <li class="flex items-center gap-2 text-blue-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Kekuatan sedang</li>
+                                <li class="flex items-center gap-2 text-blue-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Pembuatan sederhana</li>
+                                <li class="flex items-center gap-2 text-blue-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Hasil terprediksi</li>
+                            </ul>
+                        </div>
+                        <div class="p-2.5 bg-slate-950 rounded text-xs text-slate-400 text-center border border-slate-800">
+                            Digunakan untuk pembubutan umum, kuningan (*brass*), besi tuang (*cast iron*).
+                        </div>
+                    </div>
+
+                    <!-- Negative Rake -->
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-purple-500/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 bg-purple-500/20 text-purple-300 rounded text-xs font-bold">- Negative Rake Angle</span>
+                                <i data-lucide="shield-check" class="w-4 h-4 text-purple-400"></i>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Muka pahat miring mengarah ke arah pemotongan.
+                            </p>
+                            <ul class="text-xs text-slate-300 space-y-2 mb-4">
+                                <li class="flex items-center gap-2 text-purple-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Sangat kuat struktural & termal</li>
+                                <li class="flex items-center gap-2 text-purple-400"><i data-lucide="check" class="w-3.5 h-3.5"></i> Tahan beban kejut/intermitten</li>
+                                <li class="flex items-center gap-2 text-rose-400"><i data-lucide="x" class="w-3.5 h-3.5"></i> Butuh gaya & daya sangat besar</li>
+                            </ul>
+                        </div>
+                        <div class="p-2.5 bg-slate-950 rounded text-xs text-slate-400 text-center border border-slate-800">
+                            Wajib untuk pahat Karbida, Keramik, Pemotongan Berkecepatan Tinggi (*HSC*).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 3 -->
+        <section id="content-modul3" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-cyan-500/10 text-cyan-400 rounded-xl border border-cyan-500/20">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 3: Orthogonal vs Oblique Cutting & Sistem Penamaan Pahat (ASA vs ORS)</h3>
+                        <p class="text-xs text-slate-400">Perbedaan mekanika 2D vs 3D dan tata nama *Tool Signature*.</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Mesin Pemotong Kertas vs Pisau Pengupas Miring</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                • **Orthogonal Cutting (2D)** seperti **Guillotine Pemotong Kertas**. Pisau lurus menekan tepat tegak lurus (\(90^\circ\)), sehingga kertas terdorong lurus ke atas tanpa melenceng ke samping.<br>
+                                • **Oblique Cutting (3D)** seperti **Pisau Pengupas Sayur / Tajakan Miring**. Karena pisau dipasang miring (\(i 
+eq 0\)), hasil kupasan terlempar menyamping ke arah tiga dimensi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABEL PERBANDINGAN ORTHOGONAL VS OBLIQUE -->
+                <div class="bg-slate-900 rounded-xl border border-slate-700 p-5 mb-6 overflow-x-auto">
+                    <h4 class="text-sm font-bold text-slate-200 mb-3 flex items-center gap-2">
+                        <i data-lucide="git-compare" class="w-4 h-4 text-cyan-400"></i> Tabel Perbandingan Orthogonal vs Oblique Cutting
+                    </h4>
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-slate-300 border-b border-slate-700">
+                                <th class="p-3">Parameter / Fitur</th>
+                                <th class="p-3 text-cyan-300">Orthogonal Cutting (2D)</th>
+                                <th class="p-3 text-purple-300">Oblique Cutting (3D)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-300">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-400">Sudut Mata Potong & V</td>
+                                <td class="p-3">Tegak Lurus (\(90^\circ\)) terhadap Kecepatan Potong</td>
+                                <td class="p-3">Miring (Tidak Tegak Lurus, ada sudut kemiringan \(i\))</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-400">Arah Aliran Geram</td>
+                                <td class="p-3">Tegak Lurus mata potong (Hanya dalam 1 Bidang)</td>
+                                <td class="p-3">Menyamping / Miring (Tiga Dimensi)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-400">Jumlah Komponen Gaya</td>
+                                <td class="p-3">2 Gaya (\(F_c\) Cutting Force & \(F_t\) Thrust Force)</td>
+                                <td class="p-3">3 Gaya (\(F_c\) Cutting, \(F_f\) Feed, \(F_r\) Radial)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-400">Lebar Pahat vs Workpiece</td>
+                                <td class="p-3">Pahat Wajib Lebih Lebar dari Benda Kerja</td>
+                                <td class="p-3">Pahat Lebih Sempit dari Benda Kerja (Sering dipakai)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TATA NAMA PAHAT ASA VS ORS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-700">
+                        <span class="px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded text-xs font-bold mb-2 inline-block">ASA System (American Standard Association)</span>
+                        <p class="text-xs text-slate-300 mb-3">Diukur terhadap 3 bidang tegak lurus pada *base/shank* pahat.</p>
+                        <div class="p-3 bg-slate-950 rounded text-xs code-font text-blue-400 mb-3 border border-slate-800">
+                            \(lpha_b - lpha_s - 	heta_e - 	heta_s - C_e - C_s - NR\)
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <strong>Urutan:</strong> Back Rake \(ightarrow\) Side Rake \(ightarrow\) End Relief \(ightarrow\) Side Relief \(ightarrow\) End Cutting Edge \(ightarrow\) Side Cutting Edge \(ightarrow\) Nose Radius (inci).<br>
+                            <em>Kelebihan:</em> Sangat mudah digambar dan dibuat di bengkel.<br>
+                            <em>Kekurangan:</em> Sangat rumit untuk analisis perhitungan gaya mekanika.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-700">
+                        <span class="px-2.5 py-1 bg-cyan-500/20 text-cyan-300 rounded text-xs font-bold mb-2 inline-block">ORS System (Orthogonal Rake System)</span>
+                        <p class="text-xs text-slate-300 mb-3">Diukur relatif terhadap bidang bidang geser/potong (*Orthogonal Plane*).</p>
+                        <div class="p-3 bg-slate-950 rounded text-xs code-font text-cyan-400 mb-3 border border-slate-800">
+                            \(i - lpha - 	heta_s - 	heta_e - C_e - \lambda - NR\)
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            <strong>Urutan:</strong> Inclination Angle (\(i\)) \(ightarrow\) Orthogonal Rake (\(lpha\)) \(ightarrow\) Side Relief \(ightarrow\) End Relief \(ightarrow\) End Cutting Edge \(ightarrow\) Approach Angle (\(\lambda = 90^\circ - C_s\)) \(ightarrow\) Nose Radius (mm).<br>
+                            <em>Kelebihan:</em> Sangat ideal untuk perhitungan Gaya & Daya Pemesinan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 4 -->
+        <section id="content-modul4" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 4: Kinematika Pemotongan, Rasio Geram (\(r\)), & Sudut Geser (\(\phi\))</h3>
+                        <p class="text-xs text-slate-400">Hubungan matematika antara ketebalan pemotongan, regangan geser, dan kecepatan.</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Aksordeon / Lipatan Karpet yang Terdorong</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Saat Anda mendorong karpet di lantai melintasi suatu penghalang miring, karpet itu memendek secara panjang tetapi menjadi tebal menggelembung (*Chip Thickness \(t_c > t_0\)*). Inilah mengapa **Chip Thickness Ratio (\(r = t_0/t_c\)) selalu bernilai kurang dari 1 (\(r < 1\))**!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- RUMUS UTAMA -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-4">
+                        <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4"></i> Persamaan Rasio Geram & Sudut Geser
+                        </h4>
+                        
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">1. Rasio Ketebalan Geram (\(r\)):</span>
+                            <div class="text-cyan-300 font-mono">
+                                \[r = rac{t_0}{t_c} = rac{L_c}{L} = rac{V_c}{V} = rac{\sin \phi}{\cos(\phi - lpha)}\]
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">2. Sudut Geser (*Shear Angle* \(\phi\)):</span>
+                            <div class="text-emerald-300 font-mono">
+                                \[	an \phi = rac{r \cos lpha}{1 - r \sin lpha}\]
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">3. Regangan Geser (*Shear Strain* \(\gamma\)):</span>
+                            <div class="text-amber-300 font-mono">
+                                \[\gamma = \cot \phi + 	an(\phi - lpha)\]
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">
+                                *Catatan Dosen:* Jika \(lpha = 0^\circ\), nilai minimum teoritis regangan geser adalah **\(\gamma_{\min} = 2\)** (saat \(\phi = 45^\circ\)).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SEGITIGA KECEPATAN -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-4">
+                        <h4 class="text-sm font-bold text-blue-400 flex items-center gap-2">
+                            <i data-lucide="triangle" class="w-4 h-4"></i> Segitiga Kecepatan & Laju Regangan
+                        </h4>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">1. Hukum Sinus Segitiga Kecepatan:</span>
+                            <div class="text-blue-300 font-mono">
+                                \[rac{V}{\cos(\phi - lpha)} = rac{V_c}{\sin \phi} = rac{V_s}{\cos lpha}\]
+                            </div>
+                            <div class="text-xs text-slate-400 mt-2 space-y-1">
+                                <div>• \(V\): Kecepatan Potong Utama (*Cutting Velocity*)</div>
+                                <div>• \(V_c\): Kecepatan Aliran Geram (*Chip Velocity*)</div>
+                                <div>• \(V_s\): Kecepatan Geser (*Shear Velocity*)</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">2. Laju Regangan Geser (*Shear Strain Rate* \(\dot{\gamma}\)):</span>
+                            <div class="text-purple-300 font-mono">
+                                \[\dot{\gamma} = rac{V_s}{t_s}\]
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Di mana \(t_s\) adalah ketebalan zona deformasi geser (jika tidak diketahui, nilai standar ujian GATE \(= 25\ \mu	ext{m}\)).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 5 -->
+        <section id="content-modul5" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-purple-500/10 text-purple-400 rounded-xl border border-purple-500/20">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 5: Lingkaran Merchant (*Merchant Circle Diagram*) & Analisis Daya</h3>
+                        <p class="text-xs text-slate-400">Keseimbangan gaya-gaya pemetosan dan Teori Energi Minimum.</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Air Mengalir Menuju Jalur Energi Terendah</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Sama seperti air sungai yang selalu memilih jalur berhambatan paling sedikit, material logam saat dipotong akan menyesuaikan sudut gesernya (\(\phi\)) secara alamiah untuk **meminimalkan total energi potong mesin**. Inilah dasar Teori Merchant Energi Minimum: \(2\phi + eta - lpha = 90^\circ\)!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- LINGKARAN MERCHANT FORMULA -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-bold text-purple-300 flex items-center gap-2">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Rumus Gaya Lingkaran Merchant
+                        </h4>
+                        <p class="text-xs text-slate-300">
+                            Hanya gaya \(F_c\) (Cutting) dan \(F_t\) (Thrust) yang diukur oleh Dynamometer. Gaya lainnya diturunkan melalui persamaan:
+                        </p>
+                        
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm space-y-2 font-mono">
+                            <div class="text-cyan-300">Gaya Gesek: \(F = F_c \sin lpha + F_t \cos lpha\)</div>
+                            <div class="text-cyan-300">Gaya Normal Pahat: \(N = F_c \cos lpha - F_t \sin lpha\)</div>
+                            <div class="text-amber-300">Koefisien Gesek Rata-rata: \(\mu = rac{F}{N} = 	an eta\)</div>
+                            <div class="text-emerald-300">Gaya Geser: \(F_s = F_c \cos \phi - F_t \sin \phi = 	au_0 \cdot A_s\)</div>
+                            <div class="text-emerald-300">Luas Bidang Geser: \(A_s = rac{w \cdot t_0}{\sin \phi}\)</div>
+                        </div>
+                    </div>
+
+                    <!-- MERCHANT MINIMUM ENERGY -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-bold text-teal-300 flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Teori Merchant & Konsumsi Daya
+                        </h4>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">1. Persamaan Merchant (Teori Energi Minimum):</span>
+                            <div class="text-teal-300 font-mono">
+                                \[2\phi + eta - lpha = 90^\circ \quad \implies \quad \phi = 45^\circ + rac{lpha}{2} - rac{eta}{2}\]
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">2. Perhitungan Daya Potong (*Cutting Power* \(P_c\)):</span>
+                            <div class="text-amber-300 font-mono">
+                                \[P_c = F_c 	imes V \quad (	ext{Watt atau Joule/detik})\]
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">3. Energi Potong Spesifik (*Specific Cutting Energy* \(e_c\)):</span>
+                            <div class="text-blue-300 font-mono">
+                                \[e_c = rac{P_c}{MRR} = rac{F_c \cdot V}{w \cdot t_0 \cdot V} = rac{F_c}{w \cdot t_0}\]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 6 -->
+        <section id="content-modul6" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-rose-500/10 text-rose-400 rounded-xl border border-rose-500/20">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Modul 6: Keausan Pahat (*Tool Wear*) & Persamaan Umur Pahat Taylor</h3>
+                        <p class="text-xs text-slate-400">Mekanisme Flank Wear, Crater Wear, dan Hukum Kecepatan Potong Taylor.</p>
+                    </div>
+                </div>
+
+                <!-- ANALOGI DOSEN -->
+                <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 mb-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="text-sm font-semibold text-amber-300 mb-1">Analogi Dosen: Ban Mobil di Jalan Tol (Kecepatan = Musuh Utama!)</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Mengebut dengan kecepatan sangat tinggi di jalan tol membuat ban mobil aus berkali-kali lipat lebih cepat daripada hanya menambah muatan beban penumpang. Demikian pula dalam pemesinan: **Kecepatan Potong (\(V\)) adalah musuh nomor satu umur pahat**, disusul oleh Umpan (*Feed* \(f\)), dan yang paling aman adalah Kedalaman Potong (*Depth of Cut* \(d\))!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIGA ZONA KEAUSAN -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                        <h4 class="text-sm font-bold text-rose-400 mb-3 flex items-center gap-2">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i> Jenis Keausan Pahat (*Slow Death*)
+                        </h4>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3 bg-slate-950 rounded border border-slate-800">
+                                <strong class="text-rose-300 block mb-1">1. Flank Wear (Keausan Bevel / Samping)</strong>
+                                Terjadi pada permukaan bebas pahat (*flank*) akibat gesekan kecepatan rendah dengan benda kerja. **Merusak kehalusan permukaan hasil jadi (*spoil surface finish*)**.
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded border border-slate-800">
+                                <strong class="text-amber-300 block mb-1">2. Crater Wear (Keausan Kawah Muka Pahat)</strong>
+                                Terjadi pada Muka Pahat (*Rake Face*) akibat gesekan geram pada kecepatan potong tinggi & suhu panas ekstrem (\(>700^\circ	ext{C}\)).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PERSAMAAN TAYLOR -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-bold text-cyan-300 flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4"></i> Persamaan Umur Pahat Taylor
+                        </h4>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">1. Persamaan Standar Taylor:</span>
+                            <div class="text-cyan-300 font-mono">
+                                \[V \cdot T^n = C\]
+                            </div>
+                            <div class="text-xs text-slate-400 mt-1">
+                                • \(V\): Kecepatan Potong (m/min)<br>
+                                • \(T\): Umur Pahat (*Tool Life* dalam menit)<br>
+                                • \(n\): Eksponen material pahat (HSS: \(0.1-0.2\), Karbida: \(0.2-0.5\))
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-950 rounded border border-slate-800 text-xs sm:text-sm">
+                            <span class="text-slate-400 block mb-1">2. Persamaan Taylor Diperluas (*Extended Taylor*):</span>
+                            <div class="text-emerald-300 font-mono">
+                                \[V \cdot T^n \cdot f^a \cdot d^b = C \quad \implies \quad T = rac{C^{1/n}}{V^{1/n} \cdot f^{a/n} \cdot d^{b/n}}\]
+                            </div>
+                            <div class="p-2 bg-slate-900 rounded border border-slate-800 text-xs text-amber-300 mt-2">
+                                <strong>Peringkat Dampak terhadap Umur Pahat:</strong><br>
+                                \(	ext{Kecepatan Potong } (V) > 	ext{Umpan } (f) > 	ext{Kedalaman Potong } (d)\)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAB KALKULATOR DIGITAL INTERAKTIF -->
+        <section id="content-lab" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-cyan-500/10 text-cyan-400 rounded-xl border border-cyan-500/20">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Laboratorium Digital: Simulai Perhitungan Pemotongan Logam</h3>
+                        <p class="text-xs text-slate-400">Uji coba parameter numerik untuk menghitung Sudut Geser, Gaya Merchant, dan Umur Pahat secara real-time.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- KALKULATOR 1: KINEMATIKA & SUDUT GESER -->
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 space-y-4">
+                        <h4 class="text-sm font-bold text-cyan-300 flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <i data-lucide="activity" class="w-4 h-4"></i> 1. Kalkulator Sudut Geser (\(\phi\)) & Regangan (\(\gamma\))
+                        </h4>
+
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <label class="block text-slate-400 mb-1">Rake Angle \(lpha\) (derajat):</label>
+                                <input type="number" id="lab-alpha" value="10" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-cyan-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Chip Ratio \(r = t_0/t_c\):</label>
+                                <input type="number" id="lab-r" value="0.4" step="0.05" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-cyan-500 outline-none">
+                            </div>
+                        </div>
+
+                        <button onclick="calculateKinematics()" class="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs rounded transition shadow">
+                            Hitung Sudut & Regangan Geser
+                        </button>
+
+                        <div class="p-4 bg-slate-950 rounded border border-slate-800 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Sudut Geser (\(\phi\)):</span>
+                                <span id="res-phi" class="text-emerald-400 font-bold">22.94°</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Regangan Geser (\(\gamma\)):</span>
+                                <span id="res-gamma" class="text-amber-400 font-bold">2.59</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KALKULATOR 2: PERSAMAAN UMUR PAHAT TAYLOR -->
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 space-y-4">
+                        <h4 class="text-sm font-bold text-emerald-300 flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <i data-lucide="clock" class="w-4 h-4"></i> 2. Kalkulator Umur Pahat Taylor (\(V T^n = C\))
+                        </h4>
+
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <label class="block text-slate-400 mb-1">Kecepatan Awal \(V_1\) (m/min):</label>
+                                <input type="number" id="lab-v1" value="100" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Umur Pahat Awal \(T_1\) (min):</label>
+                                <input type="number" id="lab-t1" value="10" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Eksponen Pahat \(n\):</label>
+                                <input type="number" id="lab-n" value="0.25" step="0.05" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-slate-400 mb-1">Kecepatan Baru \(V_2\) (m/min):</label>
+                                <input type="number" id="lab-v2" value="75" class="w-full bg-slate-950 border border-slate-800 rounded p-2 text-white font-mono focus:border-emerald-500 outline-none">
+                            </div>
+                        </div>
+
+                        <button onclick="calculateTaylor()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded transition shadow">
+                            Hitung Umur Pahat Baru (\(T_2\))
+                        </button>
+
+                        <div class="p-4 bg-slate-950 rounded border border-slate-800 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Konstanta Taylor (\(C\)):</span>
+                                <span id="res-c" class="text-cyan-400 font-bold">177.83</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Umur Pahat Baru (\(T_2\)):</span>
+                                <span id="res-t2" class="text-emerald-400 font-bold">31.60 menit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KUIS EVALUASI INTERAKTIF -->
+        <section id="content-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-md">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Kuis Evaluasi Dosen (Soal Berbasis GATE / Ujian Teknik Mesin)</h3>
+                        <p class="text-xs text-slate-400">Uji pemahaman konsep Anda dan dapatkan umpan balik beserta penjelasan langsung!</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6" id="quiz-container">
+                    <!-- SOAL 1 -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-200">
+                            1. Mengapa Negative Rake Angle (-α) sangat disukai untuk pahat Karbida dan Keramik pada pemotongan kecepatan tinggi?
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q1" value="a" class="text-amber-500">
+                                <span>A. Karena mengurangi gaya potong utama hingga nol.</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q1" value="b" class="text-amber-500">
+                                <span>B. Karena memberikan kekuatan struktural dan termal yang tinggi di belakang mata potong.</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q1" value="c" class="text-amber-500">
+                                <span>C. Karena membuat mata potong menjadi lebih tajam seperti silet.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 2 -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-200">
+                            2. Berdasarkan Persamaan Taylor Diperluas (\(V T^n f^a d^b = C\)), manakah variabel yang paling dominan mempengaruhi penurunan umur pahat?
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q2" value="a" class="text-amber-500">
+                                <span>A. Kecepatan Potong (\(V\))</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q2" value="b" class="text-amber-500">
+                                <span>B. Kecepatan Umpan (*Feed* \(f\))</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q2" value="c" class="text-amber-500">
+                                <span>C. Kedalaman Potong (*Depth of Cut* \(d\))</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 3 -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-200">
+                            3. Pada zona deformasi manakah konsumsi daya pemesinan terbesar (70% - 80%) diserap?
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q3" value="a" class="text-amber-500">
+                                <span>A. Zona Deformasi Sekunder (Muka Pahat / Rake Face)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q3" value="b" class="text-amber-500">
+                                <span>B. Zona Deformasi Primer (Bidang Geser A-B)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-950 rounded hover:bg-slate-800 cursor-pointer border border-slate-800">
+                                <input type="radio" name="q3" value="c" class="text-amber-500">
+                                <span>C. Permukaan Bebas (*Flank Face*)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="checkQuiz()" class="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg hover:brightness-110">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+
+                    <div id="quiz-result" class="hidden p-4 rounded-xl border text-xs sm:text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>Website Pembelajaran Interaktif Teori Pemotongan Logam & Umur Pahat &copy; 2026. Dibuat berdasarkan Sumber Resmi GATE Mechanical Engineering.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Lucide Icons Initialization
+        lucide.createIcons();
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-400');
+            });
+
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-400');
+            activeBtn.classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Kalkulator Kinematika
+        function calculateKinematics() {
+            const alphaDeg = parseFloat(document.getElementById('lab-alpha').value);
+            const r = parseFloat(document.getElementById('lab-r').value);
+            const alphaRad = alphaDeg * Math.PI / 180;
+
+            // tan(phi) = r cos(alpha) / (1 - r sin(alpha))
+            const num = r * Math.cos(alphaRad);
+            const den = 1 - r * Math.sin(alphaRad);
+            const phiRad = Math.atan2(num, den);
+            const phiDeg = phiRad * 180 / Math.PI;
+
+            // gamma = cot(phi) + tan(phi - alpha)
+            const gamma = (1 / Math.tan(phiRad)) + Math.tan(phiRad - alphaRad);
+
+            document.getElementById('res-phi').innerText = phiDeg.toFixed(2) + '°';
+            document.getElementById('res-gamma').innerText = gamma.toFixed(2);
+        }
+
+        // Kalkulator Taylor
+        function calculateTaylor() {
+            const v1 = parseFloat(document.getElementById('lab-v1').value);
+            const t1 = parseFloat(document.getElementById('lab-t1').value);
+            const n = parseFloat(document.getElementById('lab-n').value);
+            const v2 = parseFloat(document.getElementById('lab-v2').value);
+
+            // C = V1 * (T1 ^ n)
+            const c = v1 * Math.pow(t1, n);
+            // T2 = (C / V2) ^ (1 / n)
+            const t2 = Math.pow(c / v2, 1 / n);
+
+            document.getElementById('res-c').innerText = c.toFixed(2);
+            document.getElementById('res-t2').innerText = t2.toFixed(2) + ' menit';
+        }
+
+        // Kuis Logic
+        function checkQuiz() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+
+            if (q1 === 'b') score++;
+            if (q2 === 'a') score++;
+            if (q3 === 'b') score++;
+
+            const resDiv = document.getElementById('quiz-result');
+            resDiv.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'bg-rose-950/40', 'border-rose-500/40');
+
+            if (score === 3) {
+                resDiv.classList.add('bg-emerald-950/40', 'border-emerald-500/40', 'text-emerald-200');
+                resDiv.innerHTML = '<strong>Sempurna! (Skor: 3/3)</strong><br>Selamat! Anda telah memahami seluruh konsep dasar Teori Pemotongan Logam & Umur Pahat dengan sangat baik.';
+            } else {
+                resDiv.classList.add('bg-amber-950/40', 'border-amber-500/40', 'text-amber-200');
+                resDiv.innerHTML = `<strong>Hasil Kuis: ${score}/3 Benar</strong><br>• Q1 (Jawaban: B) - Negative Rake memperkuat pahat secara struktural & termal.<br>• Q2 (Jawaban: A) - Kecepatan Potong (V) paling dominan memengaruhi umur pahat.<br>• Q3 (Jawaban: B) - Bidang geser primer menyerap 70%-80% daya.`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Kuliah Pemesinan Gerinda — Teknologi Produksi (GATE Series)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdf2f2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #edf7f2;
+      --warning: #9a5b00;
+      --warning-bg: #fef7e6;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Engineering diagram colors */
+      --diagram-bg: #fcfbf8;
+      --metal-light: #d7dce0;
+      --metal-dark: #7d8790;
+      --abrasive-grain: #b84a39;
+      --bond-clay: #d99000;
+      --chip-hot: #d9531e;
+      --wheel-body: #cfd4d8;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.4rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    /* Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .progress-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    /* Hero Section */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.4;
+      margin-bottom: var(--space-lg);
+      max-width: 60ch;
+    }
+
+    /* Lecture Professor Note */
+    .professor-note {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .professor-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Syllabus Card (Sidebar in Hero) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .syllabus-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+    }
+    .syllabus-list {
+      list-style: none;
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .syllabus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .syllabus-item:hover {
+      background: var(--surface-container-high);
+    }
+    .syllabus-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      flex: 1;
+      min-height: 36px;
+      padding-top: var(--space-xs);
+    }
+    .syllabus-link:hover { color: var(--secondary); text-decoration: underline; }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Module Check Toggle Button */
+    .done-btn {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 32px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .done-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+    .done-btn.is-done {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Key Takeaways Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Lecture Sections */
+    .lecture-section {
+      padding-top: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    .section-standfirst {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-lg);
+      max-width: 68ch;
+    }
+
+    /* Two-column Content + Interactive Lab */
+    .module-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .module-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Analogy Callout */
+    .analogy-box {
+      background: var(--tag-warm-bg);
+      border-left: 4px solid var(--tertiary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .analogy-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Warning & Golden Rule Callouts */
+    .callout-warning {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning);
+      border-left-width: 4px;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error);
+      border-left-width: 4px;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout-positive {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive);
+      border-left-width: 4px;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .lab-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons & Interactive Pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn-primary {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-select, .field-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-range {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* SVG Diagram Stage */
+    .svg-stage {
+      background: var(--diagram-bg);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Info Output Box inside Labs */
+    .readout-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+    }
+    .readout-panel h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: var(--space-xs);
+      color: var(--secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    /* Standard Marking Decoder */
+    .code-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .code-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-width: 72px;
+      min-height: 68px;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-slot:hover { border-color: var(--secondary); }
+    .code-slot.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .code-slot-val {
+      font-family: var(--font-label);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .code-slot-pos {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .code-slot.is-selected .code-slot-pos { color: var(--on-primary-container); font-weight: 600; }
+    .code-dash {
+      font-family: var(--font-label);
+      font-size: 1.4rem;
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container); border-color: var(--outline); }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .lecture-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container query adaptation inside lab cards */
+    @container (max-width: 460px) {
+      .control-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Media Query */
+    @media (max-width: 860px) {
+      .hero-layout,
+      .module-grid,
+      .module-grid-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lab-card, .figure-card, .professor-note {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & KULIAH PEMBUKA -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Ruang Kuliah Interaktif</span>
+          <span class="dossier-meta">Teknik Mesin · Teknologi Produksi 12 · Seri GATE</span>
+        </div>
+        <span class="progress-chip" id="progress-counter">Progres: 0 / 7 Modul</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1 class="title">Pemesinan Gerinda: Seni Pemotongan Abrasif Mikro</h1>
+          <p class="standfirst">Panduan kuliah langkah demi langkah — dari anatomi roda gerinda, paradoks roda lunak untuk baja keras, hingga dekoder kode standar ISO.</p>
+
+          <div class="professor-note">
+            <span class="professor-tag">Catatan Pembuka Pak Dosen</span>
+            <p>Selamat datang di ruang kuliah! Jika sebelumnya kita membahas pahat bermata potong tunggal pada mesin bubut atau pahat bermata jamak teratur pada mesin frais, hari ini kita memasuki dunia <strong>Pemesinan Gerinda (Grinding)</strong>. Bayangkan ribuan mata potong mikroskopis dari material keramik super keras bekerja serempak pada kecepatan tinggi.</p>
+            <p>Di kuliah ini, jangan terburu-buru menghafal rumus. Kita akan memahami fisika di baliknya melalui analogi sehari-hari — dari <em>biskuit chocochip</em> hingga <em>gigi hiu</em> — agar Anda tidak terjebak pada paradoks klasik yang paling sering keluar di ujian GATE!</p>
+          </div>
+        </div>
+
+        <nav class="aside-box" aria-label="Silabus Kuliah">
+          <h2 class="syllabus-title">Peta Modul Kuliah</h2>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">Klik modul untuk melompat atau tandai modul yang sudah Anda kuasai.</p>
+          <ul class="syllabus-list" id="syllabus-list">
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-1"><span class="index-num">01</span><span>Anatomi &amp; Pengikat Roda</span></a>
+              <button type="button" class="done-btn" data-module="1" onclick="toggleModuleDone(1)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-2"><span class="index-num">02</span><span>Kinematika &amp; Centerless</span></a>
+              <button type="button" class="done-btn" data-module="2" onclick="toggleModuleDone(2)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-3"><span class="index-num">03</span><span>Struktur &amp; Bahaya Loading</span></a>
+              <button type="button" class="done-btn" data-module="3" onclick="toggleModuleDone(3)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-4"><span class="index-num">04</span><span>Grade &amp; Paradoks Self-Sharpening</span></a>
+              <button type="button" class="done-btn" data-module="4" onclick="toggleModuleDone(4)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-5"><span class="index-num">05</span><span>Perawatan: Dressing vs Truing</span></a>
+              <button type="button" class="done-btn" data-module="5" onclick="toggleModuleDone(5)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-6"><span class="index-num">06</span><span>Dekoder Standar Penamaan</span></a>
+              <button type="button" class="done-btn" data-module="6" onclick="toggleModuleDone(6)">Tandai</button>
+            </li>
+            <li class="syllabus-item">
+              <a class="syllabus-link" href="#modul-7"><span class="index-num">07</span><span>Konsultasi Dosen &amp; Kuis GATE</span></a>
+              <button type="button" class="done-btn" data-module="7" onclick="toggleModuleDone(7)">Tandai</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="kpi-strip" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <span class="kicker">Mekanisme Utama</span>
+          <div class="value">Multipoint Mikro</div>
+          <p class="caption">Ribuan butiran abrasif keramik memotong benda kerja secara bersamaan dengan kedalaman sangat halus.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Distribusi Panas Geram</span>
+          <div class="value">~80% di Geram</div>
+          <p class="caption">Suhu ekstrem terperangkap di geram panas; memicu risiko pengelasan jika celah roda terlalu sempit.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Aturan Emas Paradoks</span>
+          <div class="value">Keras &rarr; Lunak</div>
+          <p class="caption">Benda kerja keras wajib dipasangkan dengan roda bergred lunak (Soft Wheel) agar terus mengasah diri.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: 100%;">
+
+      <!-- MODUL 01: ANATOMI RODA GERINDA -->
+      <section id="modul-1" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 01</span>
+            <span class="dossier-meta">Fundamen &amp; Material Roda</span>
+          </div>
+          <button type="button" class="done-btn" data-module="1" onclick="toggleModuleDone(1)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Anatomi Roda Gerinda: Dua Komponen Penentu Performa</h2>
+        <p class="section-standfirst">Mengapa roda gerinda bukan sekadar batu padat, melainkan komposit terencana antara butiran pemotong keras dan perekat penahan?</p>
+
+        <div class="module-grid">
+          <div>
+            <p>Pada proses gerinda, kita melakukan <strong>pemotongan multipoint abrasif</strong>. Roda gerinda tidak memiliki satu mata pahat besar, melainkan ribuan butiran abrasif tajam yang bekerja serentak menyayat material dalam skala mikron.</p>
+            <p>Secara fisik, setiap roda gerinda tersusun dari dua bahan utama plus ruang kosong (pori-pori) di antaranya:</p>
+            <ul>
+              <li><strong>Butiran Abrasif (Abrasive Grains):</strong> Material keramik super keras (seperti Aluminium Oksida atau Silikon Karbida) yang berfungsi sebagai mata potong aktif.</li>
+              <li><strong>Agen Pengikat (Bonding Agent):</strong> Perekat yang memegang dan menyatukan seluruh butiran abrasif pada posisinya selama roda berputar cepat.</li>
+            </ul>
+
+            <div class="analogy-box">
+              <span class="analogy-label">Analogi Ruang Kuliah — Biskuit Tabur Chocochip Super Keras</span>
+              <p>Bayangkan sebuah <strong>biskuit chocochip</strong> yang dipanggang keras. <strong>Adonan kue</strong> yang rapuh atau liat adalah <em>bonding agent</em> (perekat), sedangkan <strong>butiran chocochip tajam</strong> yang menonjol di permukaan dan tertanam di dalamnya adalah <em>abrasive grains</em>. Jika adonannya terlalu rapuh, chocochip mudah lepas; jika adonannya terlalu kuat, chocochip tetap menempel meski sudah tumpul!</p>
+            </div>
+
+            <p>Cara pembuatan roda gerinda di pabrik ternyata bergantung langsung pada jenis agen pengikat yang dipilih — konsep favorit yang sering ditanyakan di ujian produksi.</p>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="lab-card">
+              <div class="lab-header">
+                <h3 class="lab-title">Inspeksi Anatomi &amp; Jenis Perekat</h3>
+                <span class="lab-badge">Interaktif 01</span>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 460 220" role="img" aria-label="Diagram penampang mikro roda gerinda">
+                  <!-- Background Wheel Section -->
+                  <rect x="20" y="25" width="420" height="165" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <!-- Bond bridges (adonan) -->
+                  <path d="M40,120 Q95,95 145,115 Q205,135 260,110 Q320,90 385,115 L415,175 L40,175 Z" fill="var(--bond-clay)" opacity="0.32"/>
+                  <!-- Bond Connectors -->
+                  <line x1="95" y1="88" x2="180" y2="96" stroke="var(--bond-clay)" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="180" y1="96" x2="275" y2="85" stroke="var(--bond-clay)" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="275" y1="85" x2="365" y2="94" stroke="var(--bond-clay)" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="130" y1="145" x2="230" y2="140" stroke="var(--bond-clay)" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="230" y1="140" x2="330" y2="145" stroke="var(--bond-clay)" stroke-width="10" stroke-linecap="round"/>
+                  <!-- Abrasive Grains (Chocochips) -->
+                  <polygon points="95,52 118,78 106,105 74,98 72,70" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="182,58 206,82 194,112 162,106 160,76" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="275,48 302,75 288,105 256,96 254,68" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="365,55 390,82 378,110 344,102 345,74" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="130,122 152,145 140,168 110,162 112,135" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="232,118 256,142 244,168 212,160 214,132" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <polygon points="330,122 356,146 342,169 312,162 314,136" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <!-- Labels inside SVG -->
+                  <line x1="95" y1="52" x2="62" y2="36" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="65" y="34" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Butiran Abrasif (Chocochip)</text>
+                  <line x1="228" y1="90" x2="228" y2="36" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="234" y="34" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">Pori / Ruang Geram</text>
+                  <line x1="280" y1="142" x2="310" y2="178" stroke="var(--outline)" stroke-width="1.2"/>
+                  <text x="250" y="205" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Jembatan Pengikat (Adonan Kue)</text>
+                </svg>
+                <div class="svg-caption">Klik jenis perekat di bawah ini untuk melihat proses manufaktur dan sifat ikatannya.</div>
+              </div>
+
+              <div class="btn-row" role="group" aria-label="Pilihan Agen Pengikat">
+                <button type="button" class="btn-secondary is-active" id="bond-btn-V" onclick="selectBond('V')">Vitrified (Clay)</button>
+                <button type="button" class="btn-secondary" id="bond-btn-B" onclick="selectBond('B')">Resinoid</button>
+                <button type="button" class="btn-secondary" id="bond-btn-R" onclick="selectBond('R')">Rubber</button>
+                <button type="button" class="btn-secondary" id="bond-btn-S" onclick="selectBond('S')">Silicate</button>
+                <button type="button" class="btn-secondary" id="bond-btn-M" onclick="selectBond('M')">Metal</button>
+              </div>
+
+              <div class="readout-panel" id="bond-readout">
+                <h4>Vitrified Bond (Lempung / Clay — Kode: V)</h4>
+                <p style="font-size: 0.9375rem;"><strong>Metode Manufaktur:</strong> Dibuat melalui proses <strong>Casting (pengecoran)</strong> lempung yang kemudian dibakar hingga mengeras seperti keramik.</p>
+                <p style="font-size: 0.9375rem; margin-bottom: 0;"><strong>Karakteristik Kuliah:</strong> Merupakan perekat yang paling luas digunakan di industri. Lempung tergolong perekat yang relatif <em>lemah/getas (weak bonding agent)</em>, sehingga mendukung sifat <em>self-sharpening</em> yang sangat baik sekaligus tahan terhadap panas dan cairan pendingin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 02: KINEMATIKA & JENIS OPERASI -->
+      <section id="modul-2" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 02</span>
+            <span class="dossier-meta">Kinematika Pemotongan &amp; Centerless Grinding</span>
+          </div>
+          <button type="button" class="done-btn" data-module="2" onclick="toggleModuleDone(2)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Arah Umpan, Kecepatan Roda &amp; Kecerdikan Centerless Grinding</h2>
+        <p class="section-standfirst">Bagaimana mengombinasikan arah umpan dengan kecepatan putar tanpa membuat roda gerinda pecah, serta bagaimana benda kecil digerinda tanpa dijepit?</p>
+
+        <p>Dalam gerinda datar maupun silindris, terdapat dua arah gerakan umpan (<em>feed</em>) yang memiliki fungsi dan risiko mekanis berlawanan:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis Umpan</th>
+                <th>Arah Gerakan Terhadap Permukaan</th>
+                <th>Tujuan Operasi</th>
+                <th>Kombinasi Kecepatan Roda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>In-feed</strong></td>
+                <td>Normal / tegak lurus permukaan (masuk ke arah ketebalan benda kerja).</td>
+                <td><strong>Bulk Material Removal</strong> (pengikisan material kasar dalam jumlah besar).</td>
+                <td><strong>In-feed tinggi + Kecepatan roda rendah</strong>. <em>Peringatan: jika keduanya tinggi, roda akan pecah!</em></td>
+              </tr>
+              <tr>
+                <td><strong>Through-feed / Cross-feed</strong></td>
+                <td>Paralel / sejajar permukaan benda kerja (melintas ke kiri atau kanan).</td>
+                <td><strong>Finishing Halus</strong> (kehalusan permukaan &amp; presisi dimensi tinggi).</td>
+                <td><strong>In-feed rendah + Kecepatan roda tinggi</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-grid-reverse" style="margin-top: var(--space-lg);">
+          <div class="card-wrapper">
+            <div class="lab-card">
+              <div class="lab-header">
+                <h3 class="lab-title">Simulator Operasi &amp; Centerless</h3>
+                <span class="lab-badge">Interaktif 02</span>
+              </div>
+
+              <div class="btn-row" role="group" aria-label="Pilih Jenis Operasi Gerinda">
+                <button type="button" class="btn-secondary is-active" id="op-btn-centerless" onclick="selectOperation('centerless')">Centerless</button>
+                <button type="button" class="btn-secondary" id="op-btn-surface" onclick="selectOperation('surface')">Surface</button>
+                <button type="button" class="btn-secondary" id="op-btn-external" onclick="selectOperation('external')">External Cyl.</button>
+                <button type="button" class="btn-secondary" id="op-btn-internal" onclick="selectOperation('internal')">Internal Cyl.</button>
+              </div>
+
+              <div class="svg-stage" id="op-svg-container">
+                <!-- Dynamic SVG rendered by JS -->
+              </div>
+
+              <div id="centerless-controls" style="margin-bottom: var(--space-md);">
+                <div class="control-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="tilt-slider">Sudut Kemiringan Regulating Wheel (&alpha;): <span id="tilt-val">3.0&deg;</span></label>
+                    <input type="range" id="tilt-slider" class="field-range" min="0" max="6" step="0.5" value="3" oninput="updateCenterlessTilt(this.value)">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="center-pos-select">Posisi Pusat Benda Kerja</label>
+                    <select id="center-pos-select" class="field-select" onchange="updateCenterlessPos(this.value)">
+                      <option value="above">Sedikit di Atas Garis Sumbu (Standar GATE)</option>
+                      <option value="aligned">Tepat Sejajar Garis Sumbu</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="readout-panel" id="op-readout">
+                <!-- Dynamic readout -->
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Mengapa Harus Centerless Grinding?</h3>
+            <p>Bayangkan Anda harus menggerinda poros silinder yang sangat tipis atau ratusan bola baja kecil untuk <em>bearing</em>. Jika benda kerja itu dijepit di antara dua senter (<em>chuck</em> atau <em>dead centers</em>), benda akan mudah <strong>tertekuk atau patah</strong>!</p>
+            <p>Solusinya adalah <strong>Centerless Grinding</strong>: benda kerja tidak dijepit sama sekali, melainkan ditumpu di atas <em>Work Rest Blade</em> di antara dua roda — <strong>Grinding Wheel</strong> (pengikis) dan <strong>Regulating Wheel</strong> (pengatur putaran &amp; umpan).</p>
+
+            <div class="callout-warning">
+              <span class="analogy-label" style="color: var(--warning);">Dua Rahasia Penting Ujian GATE pada Centerless Grinding</span>
+              <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem;">
+                <li><strong>Pusat benda kerja diletakkan sedikit DI ATAS garis sumbu kedua roda:</strong> Menjamin benda tertumpu mantap di atas <em>work rest blade</em> dan menghasilkan kebulatan geometris yang sempurna.</li>
+                <li><strong>Sumbu Regulating Wheel sengaja dimiringkan sudut kecil (&alpha;):</strong> Secara tampak depan keduanya tampak sejajar, tetapi kemiringan kecil ini membuat gaya normal antara benda kerja dan <em>regulating wheel</em> memiliki komponen dorong ke arah aksial! Hasilnya: terjadi <strong>Automatic Through-Feed</strong> — benda bergerak maju sendiri sambil digerinda dan jatuh keluar di sisi lain.</li>
+              </ol>
+            </div>
+
+            <div class="analogy-box">
+              <span class="analogy-label">Analogi Ruang Kuliah — Memilin Pensil di Telapak Tangan</span>
+              <p>Letakkan pensil atau gulungan adonan di antara kedua telapak tangan Anda. Jika kedua tangan sejajar lalu digeser, pensil hanya berputar di tempat. Namun, begitu salah satu telapak tangan dimiringkan sedikit saja, pensil akan <strong>berputar sekaligus berjalan maju keluar secara otomatis</strong>. Itulah cara kerja sudut kemiringan <em>Regulating Wheel</em>!</p>
+            </div>
+
+            <p style="font-size: 0.9375rem; color: var(--on-surface-variant);"><strong>Catatan Industri (Pembuatan Bola Baja Bearing):</strong> Bola baja dibentuk awal lewat <em>rolling</em>, <em>upsetting</em>, atau <em>dropping</em>, lalu dimasukkan ke dalam alur (<em>groove</em>) pada meja berputar dan digerinda secara serempak (seperti pada pabrik bearing besar seperti NBC) untuk memperoleh presisi bulat tinggi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 03: STRUKTUR RODA & MASALAH LOADING -->
+      <section id="modul-3" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 03</span>
+            <span class="dossier-meta">Struktur Butiran (1–16) &amp; Fenomena Loading</span>
+          </div>
+          <button type="button" class="done-btn" data-module="3" onclick="toggleModuleDone(3)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Struktur Roda (Open vs Closed) &amp; Tragedi Geram Terlas ('Loading')</h2>
+        <p class="section-standfirst">Mengapa jarak antar butiran abrasif menentukan hidup-matinya pemotongan logam ulet seperti Aluminium?</p>
+
+        <div class="module-grid">
+          <div>
+            <p>Jika Anda memperbesar permukaan roda gerinda dengan kaca pembesar, Anda akan melihat celah atau jarak di antara dua butiran abrasif yang berdekatan. Jarak kerapatan inilah yang disebut <strong>Struktur Roda</strong> (dinyatakan dalam angka 1 hingga 16):</p>
+            <ul>
+              <li><strong>Open Structure (Struktur Terbuka):</strong> Jarak antar butiran renggang (ruang kosong besar).</li>
+              <li><strong>Closed Structure (Struktur Tertutup):</strong> Jarak antar butiran sangat rapat (mata potong padat).</li>
+            </ul>
+
+            <div class="analogy-box">
+              <span class="analogy-label">Analogi Ruang Kuliah — Kursi Penumpang / Bagasi Geram</span>
+              <p>Celah di antara dua butiran abrasif adalah <strong>"tempat duduk sementara" bagi geram (chips)</strong> hasil penyayatan. Saat butiran memotong benda kerja, geram masuk duduk di celah ini sejenak. Begitu roda berputar menjauhi area kontak benda kerja, <strong>gaya sentrifugal</strong> melemparkan geram keluar dari kursinya!</p>
+            </div>
+
+            <p>Dari prinsip kursi geram ini, lahirlah aturan pemilihan yang mutlak:</p>
+            <ul>
+              <li><strong>Logam Ulet (Ductile — misal Aluminium, Baja Lunak):</strong> Menghasilkan geram panjang dan kontinu. Wajib memakai <strong>Open Structure</strong> agar geram panjang punya ruang duduk yang lega sebelum terlempar gaya sentrifugal.</li>
+              <li><strong>Logam Getas (Brittle — misal Besi Tuang):</strong> Menghasilkan geram halus menyerupai serbuk (<em>powder-like</em>) yang bisa masuk di mana saja. Gunakan <strong>Closed Structure</strong> agar lebih banyak mata potong menyentuh benda kerja sekaligus sehingga laju pembuangan material (<strong>MRR</strong>) meningkat!</li>
+            </ul>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="lab-card">
+              <div class="lab-header">
+                <h3 class="lab-title">Lab Simulasi Ruang Geram &amp; Loading</h3>
+                <span class="lab-badge">Interaktif 03</span>
+              </div>
+
+              <div class="control-grid">
+                <div class="field-group">
+                  <label class="field-label" for="struct-mat-select">Sifat Material Benda Kerja</label>
+                  <select id="struct-mat-select" class="field-select" onchange="updateStructureSim()">
+                    <option value="ductile">Logam Ulet / Ductile (Geram Panjang &amp; Panas)</option>
+                    <option value="brittle">Logam Getas / Brittle (Serbuk Halus)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="struct-type-select">Pilihan Struktur Roda</label>
+                  <select id="struct-type-select" class="field-select" onchange="updateStructureSim()">
+                    <option value="open">Open Structure (Renggang, Kode 10–16)</option>
+                    <option value="closed">Closed Structure (Rapat, Kode 1–6)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="svg-stage" id="struct-svg-container">
+                <!-- Dynamic SVG rendered by JS -->
+              </div>
+
+              <div id="struct-feedback">
+                <!-- Dynamic feedback box -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 04: GRADE & PARADOKS SELF-SHARPENING -->
+      <section id="modul-4" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 04</span>
+            <span class="dossier-meta">Kekerasan Roda (Grade A–Z) &amp; Mekanisme Self-Sharpening</span>
+          </div>
+          <button type="button" class="done-btn" data-module="4" onclick="toggleModuleDone(4)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Paradoks Aturan Emas: Mengapa Baja Keras Butuh Roda Lunak?</h2>
+        <p class="section-standfirst">Grade roda gerinda (A–Z) bukan mengukur kekerasan butiran abrasifnya, melainkan kekuatan lem perekat yang menahannya.</p>
+
+        <div class="module-grid-reverse">
+          <div class="card-wrapper">
+            <div class="lab-card">
+              <div class="lab-header">
+                <h3 class="lab-title">Simulator Paradoks Grade &amp; Kurva Keausan</h3>
+                <span class="lab-badge">Interaktif 04</span>
+              </div>
+
+              <div class="control-grid">
+                <div class="field-group">
+                  <label class="field-label" for="grade-mat-select">Kekerasan Benda Kerja</label>
+                  <select id="grade-mat-select" class="field-select" onchange="updateGradeSim()">
+                    <option value="hard">Benda Kerja Keras (Hardened Steel)</option>
+                    <option value="soft">Benda Kerja Lunak (Mild Steel / Al)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="grade-wheel-select">Pilihan Grade Roda Gerinda</label>
+                  <select id="grade-wheel-select" class="field-select" onchange="updateGradeSim()">
+                    <option value="soft">Soft Wheel (Ikatan Lemah, Kode A–H)</option>
+                    <option value="hard">Hard Wheel (Ikatan Kuat, Kode Q–Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="grade-feedback" style="margin-bottom: var(--space-md);">
+                <!-- Dynamic feedback -->
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 460 215" role="img" aria-label="Grafik Kurva Keausan Roda Gerinda terhadap Waktu">
+                  <!-- Axes -->
+                  <line x1="55" y1="175" x2="435" y2="175" stroke="var(--outline)" stroke-width="1.8"/>
+                  <line x1="55" y1="22" x2="55" y2="175" stroke="var(--outline)" stroke-width="1.8"/>
+                  <!-- Horizontal guide -->
+                  <line x1="55" y1="90" x2="435" y2="90" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <!-- Dressing threshold vertical line -->
+                  <line x1="315" y1="28" x2="315" y2="175" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <!-- Wear Curve -->
+                  <path d="M55,175 Q95,122 145,112 L305,94 Q345,86 388,30" fill="none" stroke="var(--data-1)" stroke-width="3.2" stroke-linecap="round"/>
+                  <!-- Zones annotations -->
+                  <text x="72" y="148" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">1. Tajam Awal</text>
+                  <text x="175" y="128" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-1)">2. Zona Stabil</text>
+                  <rect x="322" y="34" width="108" height="36" rx="3" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1"/>
+                  <text x="328" y="49" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--error)">3. Zona Akselerasi</text>
+                  <text x="328" y="62" font-family="Geist Mono, monospace" font-size="9" fill="var(--error)">Risiko Roda Pecah!</text>
+                  <!-- Dressing marker -->
+                  <circle cx="315" cy="92" r="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="225" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="var(--data-4)">Lakukan Dressing di sini</text>
+                  <line x1="295" y1="48" x2="313" y2="85" stroke="var(--data-4)" stroke-width="1.2"/>
+                  <!-- Axis labels -->
+                  <text x="215" y="198" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Waktu Pemakaian (Time)</text>
+                  <text x="18" y="125" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)" transform="rotate(-90 18 125)">Keausan (Wheel Wear)</text>
+                </svg>
+                <div class="svg-caption">Kurva Keausan Roda (dari kuliah): Dressing wajib dilakukan sebelum roda memasuki fase akselerasi keausan.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p>Ketika Anda melihat kode huruf <strong>Grade (A hingga Z)</strong>, ingatlah bahwa huruf tersebut menyatakan seberapa kuat lem (<em>bonding agent</em>) menggenggam butiran abrasif. <strong>Soft Wheel</strong> memiliki ikatan perekat yang lemah; <strong>Hard Wheel</strong> memiliki ikatan yang sangat kuat.</p>
+
+            <div class="analogy-box">
+              <span class="analogy-label">Analogi Ruang Kuliah — Mekanisme 'Gigi Hiu' (Self-Sharpening)</span>
+              <p>Seiring waktu pemotongan, ujung butiran abrasif akan menumpul (<em>blunt</em>). Luas kontak antara butir dan benda kerja melebar, sehingga <strong>gaya seret (drag force) melonjak tajam</strong>. Jika pengikatnya cukup lunak (<em>Soft Wheel</em>), gaya seret tersebut akan menarik lepas butiran yang tumpul itu—dan seketika memunculkan <strong>butiran tajam baru dari lapisan di belakangnya!</strong> Persis seperti gigi hiu yang tanggal dan langsung digantikan gigi tajam baru.</p>
+            </div>
+
+            <div class="callout-positive">
+              <span class="analogy-label" style="color: var(--positive);">Aturan Emas Pemasangan Grade Roda</span>
+              <ul style="margin: 0; padding-left: 1.25rem;">
+                <li><strong>Benda Kerja Keras &rarr; WAJIB Roda Lunak (Soft Wheel):</strong> Benda kerja keras sangat cepat menumpulkan ujung abrasif. Kita butuh butiran tumpul itu cepat tanggal agar mata potong baru terus muncul (<em>self-sharpening</em> dominan). Jika Anda nekat memakai <em>Hard Wheel</em>, butir tumpul tetap bertahan di tempatnya hingga seluruh permukaan licin mengkilap dan hanya menggesek tanpa memotong (<strong>Glazing</strong>).</li>
+                <li><strong>Benda Kerja Lunak &rarr; Gunakan Roda Keras (Hard Wheel):</strong> Benda lunak tidak cepat menumpulkan butiran. Jika memakai <em>Soft Wheel</em>, roda akan rontok dan habis sia-sia sebelum sempat tumpul (<em>keausan berlebih</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 05: PERAWATAN RODA (DRESSING VS TRUING) -->
+      <section id="modul-5" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 05</span>
+            <span class="dossier-meta">Pemulihan Roda &amp; Pahat Intan</span>
+          </div>
+          <button type="button" class="done-btn" data-module="5" onclick="toggleModuleDone(5)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Perawatan Roda Gerinda: Dressing vs Truing</h2>
+        <p class="section-standfirst">Sebelum roda memasuki zona akselerasi keausan dan pecah, kita memulihkannya menggunakan pahat intan (diamond tool).</p>
+
+        <p>Mengapa harus memakai <strong>pahat intan (diamond tool)</strong>? Karena butiran abrasif pada roda terbuat dari material keramik super keras, sehingga hanya intan — material paling keras di alam — yang mampu mengupas permukaannya. Ada dua operasi perawatan yang sering tertukar oleh mahasiswa:</p>
+
+        <div class="lab-card" style="margin-bottom: var(--space-lg);">
+          <div class="lab-header">
+            <h3 class="lab-title">Bandingkan Kondisi Sebelum &amp; Sesudah Perawatan</h3>
+            <div class="btn-row" style="margin-bottom: 0;">
+              <button type="button" class="btn-secondary is-active" id="care-btn-before" onclick="toggleCareState('before')">Kondisi Bermasalah</button>
+              <button type="button" class="btn-secondary" id="care-btn-after" onclick="toggleCareState('after')">Sesudah Diamond Tool</button>
+            </div>
+          </div>
+
+          <div class="compare-grid" id="care-visual-grid">
+            <!-- Dynamic Dressing & Truing SVG cards rendered by JS -->
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Istilah Gangguan / Perawatan</th>
+                <th>Penyebab Utama di Lapangan</th>
+                <th>Ciri Fisik pada Roda</th>
+                <th>Cara Mengatasi / Mencegah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Loading</strong></td>
+                <td>Logam ulet (<em>ductile</em>) digerinda dengan <em>Closed Structure</em>.</td>
+                <td>Geram panas terlas menyumbat celah pori roda hingga licin.</td>
+                <td>Gunakan <em>Open Structure</em> &amp; lakukan <strong>Dressing</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Glazing</strong></td>
+                <td>Benda kerja keras (<em>hard</em>) digerinda dengan <em>Hard Wheel</em>.</td>
+                <td>Butiran tumpul tidak tanggal; permukaan roda mengkilap &amp; menggesek saja.</td>
+                <td>Gunakan <em>Soft Wheel</em> &amp; lakukan <strong>Dressing</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Dressing</strong></td>
+                <td>Perawatan rutin saat roda mulai tumpul atau mengalami <em>loading</em>.</td>
+                <td>Mengupas tipis lapisan luar untuk membuka butir tajam baru.</td>
+                <td>Analogi: <strong>Mengasah pisau dapur yang tumpul</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Truing</strong></td>
+                <td>Roda aus tidak merata sehingga menjadi oval/peyang atau tidak sepusat.</td>
+                <td>Mengembalikan bentuk agar benar-benar silindris &amp; konsentris terhadap poros.</td>
+                <td>Analogi: <strong>Menyetel velg roda sepeda yang peyang</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODUL 06: DEKODER STANDAR PENAMAAN RODA GERINDA -->
+      <section id="modul-6" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 06</span>
+            <span class="dossier-meta">Standard Marking System (ISO)</span>
+          </div>
+          <button type="button" class="done-btn" data-module="6" onclick="toggleModuleDone(6)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Dekoder Standar Penamaan Roda Gerinda</h2>
+        <p class="section-standfirst">Saat membeli roda gerinda di katalog teknik, tujuh segmen kode di label roda merangkum seluruh spesifikasi mekanisnya.</p>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">Dekoder Interaktif Kode Roda Gerinda</h3>
+            <span class="lab-badge">Interaktif 06</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Preset Industri">
+            <button type="button" class="btn-secondary" onclick="applyCodePreset('standard')">Preset: Baja Serbaguna (51-A-46-L-5-V-23)</button>
+            <button type="button" class="btn-secondary" onclick="applyCodePreset('hardsteel')">Preset: Baja Keras (32-A-60-H-12-V-08)</button>
+            <button type="button" class="btn-secondary" onclick="applyCodePreset('castiron')">Preset: Besi Tuang Getas (19-C-36-P-4-B-14)</button>
+          </div>
+
+          <div class="code-ribbon" id="code-ribbon">
+            <button type="button" class="code-slot is-selected" id="slot-0" onclick="focusCodeSlot(0)">
+              <span class="code-slot-val" id="val-0">51</span>
+              <span class="code-slot-pos">1. Prefix</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-1" onclick="focusCodeSlot(1)">
+              <span class="code-slot-val" id="val-1">A</span>
+              <span class="code-slot-pos">2. Abrasif</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-2" onclick="focusCodeSlot(2)">
+              <span class="code-slot-val" id="val-2">46</span>
+              <span class="code-slot-pos">3. Grit</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-3" onclick="focusCodeSlot(3)">
+              <span class="code-slot-val" id="val-3">L</span>
+              <span class="code-slot-pos">4. Grade</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-4" onclick="focusCodeSlot(4)">
+              <span class="code-slot-val" id="val-4">5</span>
+              <span class="code-slot-pos">5. Struktur</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-5" onclick="focusCodeSlot(5)">
+              <span class="code-slot-val" id="val-5">V</span>
+              <span class="code-slot-pos">6. Perekat</span>
+            </button>
+            <span class="code-dash" aria-hidden="true">-</span>
+            <button type="button" class="code-slot" id="slot-6" onclick="focusCodeSlot(6)">
+              <span class="code-slot-val" id="val-6">23</span>
+              <span class="code-slot-pos">7. Pabrik</span>
+            </button>
+          </div>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label class="field-label" for="dec-abrasive">2. Tipe Abrasif</label>
+              <select id="dec-abrasive" class="field-select" onchange="updateCodeFromControls()">
+                <option value="A">A — Aluminium Oxide</option>
+                <option value="C">C — Silicon Carbide</option>
+                <option value="D">D — Diamond</option>
+                <option value="B">B — Cubic Boron Nitride (CBN)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dec-grit">3. Ukuran Butir (Sieve No.)</label>
+              <select id="dec-grit" class="field-select" onchange="updateCodeFromControls()">
+                <option value="16">16 — Sangat Kasar (Coarse)</option>
+                <option value="36">36 — Kasar (Roughing)</option>
+                <option value="46">46 — Sedang (General)</option>
+                <option value="60">60 — Sedang-Halus</option>
+                <option value="120">120 — Halus (Finishing)</option>
+                <option value="220">220 — Sangat Halus (Superfinish)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dec-grade">4. Tingkat Kekerasan (Grade A–Z)</label>
+              <select id="dec-grade" class="field-select" onchange="updateCodeFromControls()">
+                <option value="F">F — Lunak (Soft)</option>
+                <option value="H">H — Lunak-Sedang (Soft)</option>
+                <option value="L">L — Sedang (Medium)</option>
+                <option value="P">P — Keras-Sedang (Hard)</option>
+                <option value="T">T — Keras (Hard)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dec-structure">5. Struktur (1–16)</label>
+              <select id="dec-structure" class="field-select" onchange="updateCodeFromControls()">
+                <option value="2">2 — Sangat Rapat (Closed)</option>
+                <option value="4">4 — Rapat (Closed)</option>
+                <option value="5">5 — Sedang-Rapat</option>
+                <option value="8">8 — Sedang</option>
+                <option value="12">12 — Renggang (Open)</option>
+                <option value="15">15 — Sangat Renggang (Open)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dec-bond">6. Jenis Perekat (Bond)</label>
+              <select id="dec-bond" class="field-select" onchange="updateCodeFromControls()">
+                <option value="V">V — Vitrified (Clay / Casting)</option>
+                <option value="B">B — Resinoid (Bakelite / Molding)</option>
+                <option value="R">R — Rubber (Rolling)</option>
+                <option value="S">S — Silicate</option>
+                <option value="M">M — Metal (Powder Metallurgy)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="readout-panel" id="decoder-readout">
+            <!-- Dynamic explanation -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 07: KONSULTASI DOSEN, KUIS GATE & GLOSARIUM -->
+      <section id="modul-7" class="lecture-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Modul 07</span>
+            <span class="dossier-meta">Simulator Konsultasi, Kuis GATE &amp; Papan Tulis</span>
+          </div>
+          <button type="button" class="done-btn" data-module="7" onclick="toggleModuleDone(7)">Tandai Selesai</button>
+        </div>
+
+        <h2 class="section-title">Ruang Konsultasi Dosen &amp; Uji Pemahaman GATE</h2>
+        <p class="section-standfirst">Terapkan seluruh teori yang baru saja kita bahas untuk merancang spesifikasi roda gerinda dan menguji ketajaman analisis Anda.</p>
+
+        <!-- SIMULATOR KONSULTASI DOSEN -->
+        <div class="lab-card" style="margin-bottom: var(--space-xl);">
+          <div class="lab-header">
+            <h3 class="lab-title">Simulator 'Konsultasi Dosen' — Pilih Spesifikasi Roda</h3>
+            <span class="lab-badge">Simulasi Kasus</span>
+          </div>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label class="field-label" for="cons-material">Material Benda Kerja yang Akan Digerinda</label>
+              <select id="cons-material" class="field-select" onchange="updateConsultation()">
+                <option value="hard_steel">Baja Perkakas Keras (Hardened Steel)</option>
+                <option value="ductile_al">Aluminium / Baja Lunak (Ulet &amp; Lunak)</option>
+                <option value="brittle_ci">Besi Tuang Kelabu (Getas / Brittle)</option>
+                <option value="carbide">Karbida Tungsten / Keramik Super Keras</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cons-goal">Target Operasi Pemesinan</label>
+              <select id="cons-goal" class="field-select" onchange="updateConsultation()">
+                <option value="bulk">Pembuangan Material Kasar (Bulk Removal)</option>
+                <option value="finish">Finishing Permukaan Presisi Halus</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cons-output">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- KUIS KONSEP GATE -->
+        <div style="margin-bottom: var(--space-xl);">
+          <div class="section-head-row">
+            <div>
+              <h3 style="font-size: 1.5rem;">Kuis Konsep Khas GATE (6 Soal)</h3>
+              <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: 0;">Setiap jawaban langsung menampilkan pembahasan lengkap ala ruang kuliah.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="progress-chip" id="quiz-score-chip">Skor: 0 / 6</span>
+              <button type="button" class="btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">Reset Kuis</button>
+            </div>
+          </div>
+
+          <div id="quiz-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- PAPAN TULIS DOSEN & GLOSARIUM -->
+        <div class="aside-box" style="margin-bottom: var(--space-xl);">
+          <h3 style="font-size: 1.35rem; margin-bottom: var(--space-sm);">Ringkasan Papan Tulis Pak Dosen (Hukum Emas Ujian)</h3>
+          <ol style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Bulk Removal vs Finishing:</strong> Bulk = In-feed tinggi + kecepatan roda rendah; Finishing = Through-feed tinggi + kecepatan roda tinggi. Jangan tinggi keduanya agar roda tidak pecah!</li>
+            <li><strong>Centerless Grinding:</strong> Pusat benda kerja sedikit di atas garis sumbu; <em>Regulating wheel</em> dimiringkan sudut kecil untuk menghasilkan <em>Automatic through-feed</em>.</li>
+            <li><strong>Struktur:</strong> Material ulet (<em>ductile</em>) &rarr; <em>Open structure</em> (cegah <strong>Loading</strong>); Material getas (<em>brittle</em>) &rarr; <em>Closed structure</em> (naikkan MRR).</li>
+            <li><strong>Grade (Kekerasan Perekat):</strong> Material keras &rarr; <em>Soft wheel</em> (cegah <strong>Glazing</strong> lewat <em>self-sharpening</em>); Material lunak &rarr; <em>Hard wheel</em> (cegah keausan berlebih).</li>
+            <li><strong>Dressing vs Truing:</strong> <em>Dressing</em> = mengasah ketajaman mikro &amp; buang loading; <em>Truing</em> = membuat roda silindris &amp; konsentris sepusat dengan poros.</li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="section-head-row">
+            <h3 style="font-size: 1.45rem;">Glosarium Istilah Teknis</h3>
+            <div class="field-group" style="min-width: 240px;">
+              <label class="field-label" for="glossary-search">Cari Istilah</label>
+              <input type="text" id="glossary-search" class="field-input" placeholder="Ketik kata kunci, mis. Loading..." oninput="filterGlossary(this.value)">
+            </div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="lecture-footer">
+      <span>Sumber Materi: Diadaptasi dari transkrip kuliah "Production Technology 12 | Grinding" — Seri GATE Mechanical Engineering.</span>
+      <span>Ruang Kuliah Interaktif Teknik Mesin · Tersimpan otomatis di sesi Anda.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BOND_DATA = {
+      V: {
+        title: `Vitrified Bond (Lempung / Clay — Kode: V)`,
+        method: `Dibuat melalui proses Casting (pengecoran) lempung yang dibakar pada suhu tinggi seperti keramik.`,
+        detail: `Paling populer di industri. Karena ikatan lempung relatif lemah/rapuh (weak bonding agent), butiran tumpul cepat lepas sehingga sifat self-sharpening sangat dominan. Tahan panas dan cairan pendingin.`
+      },
+      B: {
+        title: `Resinoid Bond (Bakelite / Resin — Kode: B)`,
+        method: `Dibuat melalui proses Compression Molding (pencetakan tekan) dengan resin termoset.`,
+        detail: `Lebih elastis dan kuat terhadap beban kejut dibandingkan lempung, cocok untuk roda gerinda berkecepatan putar tinggi dan operasi pemotongan kasar maupun cut-off.`
+      },
+      R: {
+        title: `Rubber Bond (Karet — Kode: R)`,
+        method: `Dibuat melalui proses Rolling (penggilingan lembaran karet bercampur butiran abrasif).`,
+        detail: `Memberikan efek bantalan halus dan fleksibel. Sangat ideal untuk regulating wheel pada centerless grinding atau untuk menghasilkan permukaan akhir yang sangat mengkilap.`
+      },
+      S: {
+        title: `Silicate Bond (Silikat — Kode: S)`,
+        method: `Dicetak dan dipanggang pada suhu lebih rendah dibanding vitrified bond menggunakan natrium silikat.`,
+        detail: `Melepaskan butiran tumpul sedikit lebih mudah daripada vitrified, menghasilkan pemotongan yang lebih sejuk untuk alat potong sensitif panas.`
+      },
+      M: {
+        title: `Metal Bond (Logam — Kode: M)`,
+        method: `Dibuat melalui proses Powder Metallurgy (metalurgi serbuk — penekanan & sintering serbuk logam).`,
+        detail: `Ikatan sangat kuat dan awet; umumnya dipakai untuk mengikat butiran superabrasif mahal seperti Intan (Diamond) atau CBN agar tidak mudah terbuang percuma.`
+      }
+    };
+
+    const OP_DATA = {
+      centerless: {
+        title: `Centerless Grinding (Gerinda Tanpa Senter)`,
+        desc: `Benda kerja silinder tipis atau bola baja ditumpu oleh Work Rest Blade tanpa dijepit chuck. Kemiringan Regulating Wheel menciptakan komponen gaya dorong aksial untuk Automatic Through-Feed.`
+      },
+      surface: {
+        title: `Surface Grinding (Gerinda Datar)`,
+        desc: `Roda berputar di atas meja datar yang bergerak bolak-balik. In-feed bergerak turun ke arah ketebalan benda kerja; Through-feed melintas sejajar permukaan datar.`
+      },
+      external: {
+        title: `External Cylindrical Grinding`,
+        desc: `Roda gerinda berada di sisi luar benda kerja silinder yang diputar di antara senter untuk mengikis permukaan diameter luar (OD).`
+      },
+      internal: {
+        title: `Internal Cylindrical Grinding`,
+        desc: `Roda gerinda berukuran lebih kecil masuk ke dalam lubang silinder benda kerja untuk mengikis dan menghaluskan permukaan dinding dalam (ID).`
+      }
+    };
+
+    const CODE_SLOTS_INFO = [
+      {
+        label: `1. Simbol Manufaktur (Prefix — Opsional)`,
+        desc: `Kode opsional dari pabrik (misal 51, 32, 19) untuk mengomunikasikan formulasi khusus internal pabrikan.`
+      },
+      {
+        label: `2. Tipe Butiran Abrasif`,
+        desc: `Menentukan material mata potong mikro: A (Aluminium Oxide untuk baja), C (Silicon Carbide untuk besi tuang/non-ferro), D (Diamond), atau B (CBN).`
+      },
+      {
+        label: `3. Ukuran Butir / Grit Size (Sieve Number)`,
+        desc: `Menunjukkan jumlah bukaan ayakan per inci persegi (openings per square inch). Angka kecil (16–36) = butir besar/kasar; angka besar (120–220) = butir sangat halus.`
+      },
+      {
+        label: `4. Tingkat Kekerasan Perekat (Grade A–Z)`,
+        desc: `Mengukur kekuatan ikatan perekat (bukan kekerasan abrasif!). A–H = Soft Wheel (untuk benda kerja keras); I–P = Medium; Q–Z = Hard Wheel (untuk benda kerja lunak).`
+      },
+      {
+        label: `5. Struktur Roda (Angka 1–16)`,
+        desc: `Mengatur jarak antar butiran abrasif. Angka kecil (1–6) = Closed Structure (rapat, untuk material getas); angka besar (10–16) = Open Structure (renggang, untuk material ulet).`
+      },
+      {
+        label: `6. Jenis Perekat (Bond Type)`,
+        desc: `Menentukan adonan pengikat butiran: V (Vitrified/Clay via casting), B (Resinoid via molding), R (Rubber via rolling), S (Silicate), M (Metal via powder metallurgy).`
+      },
+      {
+        label: `7. Catatan Pabrik (Suffix — Opsional)`,
+        desc: `Angka kode internal pabrik (misal 23, 08, 14) untuk mencatat nomor batch atau variasi proses produksi khusus.`
+      }
+    ];
+
+    const ABRASIVE_TEXT = {
+      A: `Aluminium Oxide (untuk baja karbon, baja perkakas, material ulet berkekuatan tarik tinggi)`,
+      C: `Silicon Carbide (untuk besi tuang getas, non-ferro, dan karbida)`,
+      D: `Diamond (untuk keramik super keras, kaca, dan karbida tungsten)`,
+      B: `Cubic Boron Nitride / CBN (untuk baja paduan super keras)`
+    };
+
+    const GRIT_TEXT = {
+      16: `Sangat kasar — pengikisan cepat & berat`,
+      36: `Kasar — cocok untuk roughing / pembuangan material awal`,
+      46: `Sedang — ukuran serbaguna paling umum di bengkel`,
+      60: `Sedang-halus — keseimbangan laju potong dan kehalusan`,
+      120: `Halus — untuk operasi finishing presisi`,
+      220: `Sangat halus — untuk superfinishing mengkilap`
+    };
+
+    const GRADE_TEXT = {
+      F: `Soft Wheel — ikatan lemah, self-sharpening sangat cepat`,
+      H: `Soft-Medium Wheel — ideal untuk baja keras agar tidak glazing`,
+      L: `Medium Wheel — serbaguna untuk baja umum`,
+      P: `Hard-Medium Wheel — menahan butir lebih lama pada benda lunak/getas`,
+      T: `Hard Wheel — ikatan kuat agar roda tidak lekas aus`
+    };
+
+    const STRUCT_TEXT = {
+      2: `Sangat rapat (Closed) — ruang geram minimal, mata potong maksimal`,
+      4: `Rapat (Closed) — cocok untuk serbuk material getas (cast iron)`,
+      5: `Sedang-rapat — keseimbangan standar`,
+      8: `Sedang — ruang geram cukup leluasa`,
+      12: `Renggang (Open) — ruang geram lega untuk geram panjang/ulet`,
+      15: `Sangat renggang (Open) — mencegah loading pada aluminium/logam sangat ulet`
+    };
+
+    const BOND_TEXT = {
+      V: `Vitrified (Clay) — dibuat lewat Casting`,
+      B: `Resinoid (Bakelite) — dibuat lewat Compression Molding`,
+      R: `Rubber (Karet) — dibuat lewat Rolling`,
+      S: `Silicate — pemotongan relatif sejuk`,
+      M: `Metal — dibuat lewat Powder Metallurgy`
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Kinematika Umpan`,
+        question: `Untuk melakukan pembuangan material secara kasar dalam jumlah besar (bulk material removal) tanpa memecahkan roda gerinda, kombinasi manakah yang paling tepat?`,
+        options: [
+          `In-feed tinggi dan kecepatan roda gerinda tinggi`,
+          `In-feed tinggi dan kecepatan roda gerinda rendah`,
+          `Through-feed tinggi dan kecepatan roda gerinda rendah`,
+          `In-feed rendah dan kecepatan roda gerinda tinggi`
+        ],
+        correct: 1,
+        explain: `Benar! Jika in-feed tinggi digabungkan dengan kecepatan roda yang juga tinggi, beban kejut mekanis akan memecahkan roda gerinda. Jadi bulk removal memakai in-feed tinggi dengan kecepatan roda lebih rendah, sedangkan finishing memakai in-feed rendah dengan kecepatan roda tinggi.`
+      },
+      {
+        id: `q2`,
+        topic: `Centerless Grinding`,
+        question: `Pada operasi Centerless Grinding, mengapa sumbu Regulating Wheel sengaja dimiringkan pada sudut kecil terhadap sumbu Grinding Wheel?`,
+        options: [
+          `Agar benda kerja bisa dijepit kencang oleh senter mesin`,
+          `Untuk mencegah gaya sentrifugal melemparkan geram keluar`,
+          `Untuk menghasilkan komponen gaya dorong aksial agar terjadi automatic through-feed`,
+          `Untuk mengubah struktur roda dari tertutup menjadi terbuka`
+        ],
+        correct: 2,
+        explain: `Tepat sekali! Seperti analogi memilin pensil di antara dua telapak tangan yang dimiringkan, sudut kecil pada regulating wheel memecah gaya normal sehingga timbul gaya aksial yang mendorong benda kerja maju otomatis melewati celah gerinda.`
+      },
+      {
+        id: `q3`,
+        topic: `Struktur & Loading`,
+        question: `Seorang mahasiswa menggerinda batangan Aluminium (logam ulet/ductile) menggunakan roda gerinda berstruktur sangat rapat (Closed Structure). Fenomena kegagalan apa yang akan terjadi?`,
+        options: [
+          `Glazing — butiran abrasif terlalu keras menahan beban kejut`,
+          `Truing — roda menjadi tidak konsentris terhadap poros`,
+          `Loading — geram panas dan panjang terjepit lalu terlas ke permukaan roda`,
+          `Self-sharpening berlebihan — roda habis seketika`
+        ],
+        correct: 2,
+        explain: `Betul! Logam ulet menghasilkan geram panjang dengan ~80% panas tertahan padanya. Di celah sempit Closed Structure, geram tidak punya "kursi" yang cukup sehingga terjepit dan terlas (welding) menyumbat roda. Ini disebut Loading.`
+      },
+      {
+        id: `q4`,
+        topic: `Paradoks Wheel Grade`,
+        question: `Anda diminta menggerinda baja perkakas yang sudah dikeraskan (Hardened Steel). Jenis grade roda apakah yang wajib dipilih dan apa akibatnya jika salah memilih?`,
+        options: [
+          `Pilih Hard Wheel; jika pakai Soft Wheel akan terjadi Glazing`,
+          `Pilih Soft Wheel; jika pakai Hard Wheel butir tumpul tak mau lepas sehingga terjadi Glazing`,
+          `Pilih Hard Wheel agar butiran abrasif lebih kuat memotong baja`,
+          `Pilih Closed Structure agar geram terlas dan mengasah permukaan`
+        ],
+        correct: 1,
+        explain: `Sempurna! Inilah Aturan Emas Gerinda: Benda kerja keras cepat menumpulkan butir abrasif, sehingga wajib memakai Soft Wheel agar gaya seret yang naik segera melepas butir tumpul (self-sharpening). Jika memakai Hard Wheel, butir tumpul tertahan dan membuat roda mengkilap licin (Glazing).`
+      },
+      {
+        id: `q5`,
+        topic: `Manufaktur Roda`,
+        question: `Pasangan jenis perekat (bonding agent) dan proses pembuatannya yang BENAR sesuai kuliah Teknologi Produksi adalah...`,
+        options: [
+          `Vitrified (Clay) via Powder Metallurgy; Metal via Casting`,
+          `Rubber via Casting; Resinoid via Rolling`,
+          `Vitrified (Clay) via Casting; Metal via Powder Metallurgy`,
+          `Metal via Rolling; Vitrified via Compression Molding`
+        ],
+        correct: 2,
+        explain: `Tepat! Ingat empat pasangan utama di kuliah: Vitrified (Clay) dibuat lewat Casting, Resinoid lewat Compression Molding, Rubber lewat Rolling, dan Metal lewat Powder Metallurgy.`
+      },
+      {
+        id: `q6`,
+        topic: `Perawatan & Marking`,
+        question: `Sebuah roda gerinda bertuliskan kode "51 - A - 46 - H - 12 - V - 23" mulai tampak oval/peyang akibat keausan tak merata. Tindakan perawatan apakah yang harus dilakukan untuk mengembalikan kesilindrisannya?`,
+        options: [
+          `Truing menggunakan pahat intan (diamond tool)`,
+          `Dressing menggunakan kikir baja lunak`,
+          `Mengganti grit dari 46 ke 16 secara manual`,
+          `Mengurangi sudut regulating wheel menjadi nol`
+        ],
+        correct: 0,
+        explain: `Benar! Truing dengan pahat intan berfungsi membentuk ulang roda agar kembali silindris sempurna dan konsentris sepusat dengan sumbu putar poros (seperti menyetel velg sepeda peyang). Sementara Dressing berfokus mengembalikan ketajaman mikro dan membersihkan loading.`
+      }
+    ];
+
+    const GLOSSARY_DATA = [
+      { term: `Abrasive Grains`, en: `Butiran Abrasif`, def: `Material keramik super keras (Al₂O₃, SiC, CBN, Intan) yang bertindak sebagai ribuan mata potong mikro (analogi: chocochip pada biskuit).` },
+      { term: `Bonding Agent`, en: `Agen Pengikat / Perekat`, def: `Material matriks (Vitrified/Clay, Resinoid, Rubber, Silicate, Metal) yang memegang butiran abrasif (analogi: adonan kue biskuit).` },
+      { term: `In-feed`, en: `Umpan Normal`, def: `Gerakan umpan tegak lurus permukaan ke arah ketebalan benda kerja. In-feed tinggi + speed rendah digunakan untuk bulk material removal.` },
+      { term: `Through-feed / Cross-feed`, en: `Umpan Sejajar`, def: `Gerakan umpan paralel terhadap permukaan benda kerja; dipasangkan dengan kecepatan roda tinggi untuk finishing halus.` },
+      { term: `Centerless Grinding`, en: `Gerinda Tanpa Senter`, def: `Penggerindaan silinder tipis atau bola baja tanpa penjepitan senter agar tidak patah, memakai Grinding Wheel, Work Rest Blade, dan Regulating Wheel miring.` },
+      { term: `Open vs Closed Structure`, en: `Struktur Terbuka & Tertutup`, def: `Skala jarak antar butiran (1–16). Open (renggang) untuk logam ulet ber-geram panjang; Closed (rapat) untuk logam getas berserbuk halus guna menaikkan MRR.` },
+      { term: `Loading`, en: `Penyumbatan Geram Terlas`, def: `Kegagalan saat geram panas logam ulet terjepit di celah sempit Closed Structure lalu terlas ke roda, membuat roda licin tanpa memotong.` },
+      { term: `Wheel Grade (A–Z)`, en: `Kekerasan Ikatan Roda`, def: `Kekuatan perekat menahan butiran (A paling lunak, Z paling keras). Benda keras butuh Soft Wheel; benda lunak butuh Hard Wheel.` },
+      { term: `Self-Sharpening`, en: `Mengasah Diri Sendiri`, def: `Pelepasan otomatis butiran tumpul akibat naiknya drag force pada Soft Wheel sehingga butiran tajam baru di belakangnya muncul (analogi: gigi hiu).` },
+      { term: `Glazing`, en: `Pengkilapan Butir Tumpul`, def: `Kegagalan saat benda keras digerinda memakai Hard Wheel; butiran tumpul tidak mau tanggal, permukaan roda mengkilap dan hanya menggesek.` },
+      { term: `Dressing`, en: `Pengupasan Ketajaman`, def: `Mengupas lapisan luar roda dengan pahat intan untuk membuang butir tumpul & serpihan loading (analogi: mengasah pisau dapur).` },
+      { term: `Truing`, en: `Penyetelan Silindrisitas`, def: `Membentuk ulang roda dengan pahat intan agar silindris sempurna dan konsentris dengan sumbu poros (analogi: menyetel velg roda sepeda peyang).` },
+      { term: `Grit / Sieve Number`, en: `Ukuran Butir Abrasif`, def: `Jumlah bukaan ayakan per inci persegi. Angka kecil berarti butir besar/kasar; angka besar berarti butir sangat halus.` }
+    ];
+
+    /* Persistent Application State */
+    let appState = {
+      completedModules: [],
+      quizAnswers: {},
+      selectedBond: `V`,
+      selectedOp: `centerless`,
+      centerlessTilt: 3,
+      centerlessPos: `above`,
+      structMat: `ductile`,
+      structType: `open`,
+      gradeMat: `hard`,
+      gradeWheel: `soft`,
+      careView: `before`,
+      code: { prefix: `51`, abrasive: `A`, grit: `46`, grade: `L`, structure: `5`, bond: `V`, suffix: `23` },
+      selectedSlot: 0,
+      consMat: `hard_steel`,
+      consGoal: `bulk`,
+      consMistakeMode: `none`
+    };
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe silent fallback in preview environments */
+        }
+      }
+    }
+
+    function updateModuleUI() {
+      const btns = document.querySelectorAll(`.done-btn`);
+      btns.forEach(function (btn) {
+        const mod = Number(btn.getAttribute(`data-module`));
+        const isDone = appState.completedModules.indexOf(mod) !== -1;
+        if (isDone) {
+          btn.classList.add(`is-done`);
+          btn.textContent = btn.closest(`#syllabus-list`) ? `Selesai` : `Modul Selesai`;
+        } else {
+          btn.classList.remove(`is-done`);
+          btn.textContent = btn.closest(`#syllabus-list`) ? `Tandai` : `Tandai Selesai`;
+        }
+      });
+      const counter = document.getElementById(`progress-counter`);
+      if (counter) {
+        counter.textContent = `Progres: ` + appState.completedModules.length + ` / 7 Modul`;
+      }
+    }
+
+    function toggleModuleDone(modNum) {
+      const idx = appState.completedModules.indexOf(modNum);
+      if (idx === -1) {
+        appState.completedModules.push(modNum);
+      } else {
+        appState.completedModules.splice(idx, 1);
+      }
+      updateModuleUI();
+      saveAppState();
+    }
+
+    /* MODUL 01: BOND SELECTOR */
+    function selectBond(code) {
+      appState.selectedBond = code;
+      const keys = [`V`, `B`, `R`, `S`, `M`];
+      keys.forEach(function (k) {
+        const b = document.getElementById(`bond-btn-` + k);
+        if (b) {
+          if (k === code) b.classList.add(`is-active`);
+          else b.classList.remove(`is-active`);
+        }
+      });
+      const data = BOND_DATA[code];
+      const box = document.getElementById(`bond-readout`);
+      if (box && data) {
+        box.innerHTML = `<h4>` + data.title + `</h4>` +
+          `<p style="font-size: 0.9375rem;"><strong>Metode Manufaktur:</strong> ` + data.method + `</p>` +
+          `<p style="font-size: 0.9375rem; margin-bottom: 0;"><strong>Karakteristik Kuliah:</strong> ` + data.detail + `</p>`;
+      }
+      saveAppState();
+    }
+
+    /* MODUL 02: KINEMATICS & CENTERLESS */
+    function selectOperation(op) {
+      appState.selectedOp = op;
+      [`centerless`, `surface`, `external`, `internal`].forEach(function (k) {
+        const btn = document.getElementById(`op-btn-` + k);
+        if (btn) {
+          if (k === op) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+      const cc = document.getElementById(`centerless-controls`);
+      if (cc) {
+        cc.style.display = op === `centerless` ? `block` : `none`;
+      }
+      renderOperationView();
+      saveAppState();
+    }
+
+    function updateCenterlessTilt(val) {
+      appState.centerlessTilt = Number(val);
+      const label = document.getElementById(`tilt-val`);
+      if (label) label.textContent = appState.centerlessTilt.toFixed(1) + `°`;
+      renderOperationView();
+      saveAppState();
+    }
+
+    function updateCenterlessPos(val) {
+      appState.centerlessPos = val;
+      renderOperationView();
+      saveAppState();
+    }
+
+    function renderOperationView() {
+      const container = document.getElementById(`op-svg-container`);
+      const readout = document.getElementById(`op-readout`);
+      if (!container || !readout) return;
+
+      const op = appState.selectedOp;
+      let svgHtml = ``;
+      let extraNote = ``;
+
+      if (op === `centerless`) {
+        const tilt = appState.centerlessTilt;
+        const isAbove = appState.centerlessPos === `above`;
+        const wpY = isAbove ? 92 : 112;
+        const axialLen = Math.round(tilt * 10);
+        const bladeY = wpY + 18;
+        svgHtml = `<svg viewBox="0 0 460 225" role="img" aria-label="Diagram Centerless Grinding">
+          <!-- Reference centerline -->
+          <line x1="20" y1="112" x2="440" y2="112" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+          <!-- Grinding Wheel (Left) -->
+          <circle cx="115" cy="112" r="76" fill="var(--wheel-body)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="115" cy="112" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="58" y="208" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--on-surface)">Grinding Wheel</text>
+          <!-- Work Rest Blade -->
+          <polygon points="204,` + bladeY + ` 232,` + (bladeY + 8) + ` 232,192 204,192" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="176" y="208" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">Work Rest</text>
+          <!-- Workpiece -->
+          <circle cx="215" cy="` + wpY + `" r="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="215" cy="` + wpY + `" r="2.5" fill="var(--outline)"/>
+          <!-- Regulating Wheel (Right, tilted visual) -->
+          <g transform="rotate(` + (-tilt * 2.2) + ` 328 112)">
+            <circle cx="328" cy="112" r="56" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="318" y="56" width="20" height="112" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
+          <text x="275" y="208" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--on-surface)">Regulating (&alpha;=` + tilt.toFixed(1) + `&deg;)</text>
+          <!-- Axial Force Indicator on Top Right -->
+          <rect x="270" y="12" width="176" height="38" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="280" y="28" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--secondary)">Gaya Dorong Aksial:</text>
+          <line x1="280" y1="39" x2="` + (284 + axialLen) + `" y2="39" stroke="var(--data-4)" stroke-width="4" stroke-linecap="round"/>
+          <text x="360" y="42" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-4)">` + (tilt === 0 ? `0 (Diam)` : `Auto-Feed`) + `</text>
+          <!-- Center offset label -->
+          <text x="155" y="24" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="` + (isAbove ? `var(--positive)` : `var(--error)`) + `">` + (isAbove ? `Pusat Benda Kerja: Di Atas Sumbu` : `Pusat Sejajar Sumbu (Kurang Stabil)`) + `</text>
+        </svg>
+        <div class="svg-caption">Ubah sudut &alpha; dan posisi sumbu di atas untuk mengamati munculnya gaya dorong aksial otomatis.</div>`;
+
+        if (tilt === 0) {
+          extraNote = `<strong>Peringatan Simulasi (&alpha; = 0&deg;):</strong> Karena Regulating Wheel sejajar sempurna, komponen gaya aksial bernilai nol — benda kerja hanya berputar di tempat dan <em>tidak terjadi automatic through-feed</em>.`;
+        } else if (!isAbove) {
+          extraNote = `<strong>Catatan Geometri:</strong> Meskipun through-feed berjalan pada sudut ` + tilt.toFixed(1) + `&deg;, posisi pusat benda kerja yang sejajar garis sumbu membuat kestabilan dan kebulatan geometri berkurang. Standar kuliah GATE selalu menempatkan pusat benda sedikit di atas garis sumbu.`;
+        } else {
+          extraNote = `<strong>Konfigurasi Optimal:</strong> Sudut kemiringan ` + tilt.toFixed(1) + `&deg; menghasilkan gaya aksial dorong otomatis (<em>Automatic Through-Feed</em>), sementara posisi pusat di atas garis sumbu menjamin kebulatan sempurna tanpa penjepitan!`;
+        }
+      } else if (op === `surface`) {
+        svgHtml = `<svg viewBox="0 0 460 210" role="img" aria-label="Diagram Surface Grinding">
+          <!-- Workpiece -->
+          <rect x="75" y="128" width="310" height="44" fill="var(--metal-light)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="190" y="155" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Benda Kerja Datar</text>
+          <!-- Grinding Wheel -->
+          <circle cx="220" cy="76" r="50" fill="var(--wheel-body)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="220" cy="76" r="11" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Feed arrows -->
+          <line x1="295" y1="55" x2="295" y2="108" stroke="var(--data-4)" stroke-width="2.5"/>
+          <polygon points="295,114 290,104 300,104" fill="var(--data-4)"/>
+          <text x="304" y="84" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--data-4)">In-feed (Normal)</text>
+          <line x1="95" y1="188" x2="365" y2="188" stroke="var(--data-1)" stroke-width="2.5"/>
+          <polygon points="372,188 362,183 362,193" fill="var(--data-1)"/>
+          <polygon points="88,188 98,183 98,193" fill="var(--data-1)"/>
+          <text x="155" y="204" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--data-1)">Through-feed (Paralel Permukaan)</text>
+        </svg>
+        <div class="svg-caption">Surface Grinding: In-feed tegak lurus menuju ketebalan; Through-feed sejajar permukaan benda kerja.</div>`;
+        extraNote = `Untuk <strong>bulk removal</strong>: naikkan In-feed dan turunkan kecepatan roda. Untuk <strong>finishing</strong>: minimalkan In-feed, gunakan Through-feed dengan kecepatan roda tinggi.`;
+      } else if (op === `external`) {
+        svgHtml = `<svg viewBox="0 0 460 210" role="img" aria-label="Diagram External Cylindrical Grinding">
+          <!-- Workpiece Cylinder -->
+          <circle cx="155" cy="105" r="46" fill="var(--metal-light)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="155" cy="105" r="5" fill="var(--outline)"/>
+          <text x="115" y="172" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--on-surface)">Silinder Kerja</text>
+          <!-- Grinding Wheel Outside -->
+          <circle cx="285" cy="105" r="76" fill="var(--wheel-body)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="285" cy="105" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="235" y="198" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--secondary)">Roda di Sisi Luar</text>
+          <!-- Contact glow -->
+          <line x1="205" y1="88" x2="205" y2="122" stroke="var(--data-4)" stroke-width="3"/>
+          <text x="25" y="34" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--data-4)">Pengikisan Permukaan Luar (OD)</text>
+        </svg>
+        <div class="svg-caption">External Cylindrical Grinding: Roda gerinda berada di luar benda kerja untuk meratakan diameter luar.</div>`;
+        extraNote = `Benda kerja berputar berlawanan arah kontak dengan roda gerinda guna memaksimalkan kecepatan potong relatif.`;
+      } else {
+        svgHtml = `<svg viewBox="0 0 460 210" role="img" aria-label="Diagram Internal Cylindrical Grinding">
+          <!-- Outer Ring Workpiece -->
+          <circle cx="230" cy="105" r="78" fill="var(--metal-light)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="230" cy="105" r="50" fill="var(--diagram-bg)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Small Internal Grinding Wheel -->
+          <circle cx="255" cy="105" r="24" fill="var(--wheel-body)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="255" cy="105" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <line x1="280" y1="90" x2="280" y2="120" stroke="var(--data-4)" stroke-width="3"/>
+          <text x="24" y="34" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--secondary)">Roda Kecil di Dalam Lubang Kerja (ID)</text>
+          <text x="150" y="200" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--on-surface)">Internal Cylindrical Grinding</text>
+        </svg>
+        <div class="svg-caption">Internal Cylindrical Grinding: Roda berdiameter kecil masuk ke rongga dalam untuk memoles dinding lubang.</div>`;
+        extraNote = `Karena roda berada di dalam lubang benda kerja, panjang busur kontak jauh lebih besar dibandingkan gerinda eksternal.`;
+      }
+
+      container.innerHTML = svgHtml;
+      const info = OP_DATA[op];
+      readout.innerHTML = `<h4>` + info.title + `</h4>` +
+        `<p style="font-size: 0.9375rem;">` + info.desc + `</p>` +
+        `<p style="font-size: 0.9375rem; margin-bottom: 0;">` + extraNote + `</p>`;
+    }
+
+    /* MODUL 03: STRUCTURE & LOADING SIM */
+    function updateStructureSim() {
+      const matEl = document.getElementById(`struct-mat-select`);
+      const typeEl = document.getElementById(`struct-type-select`);
+      const svgBox = document.getElementById(`struct-svg-container`);
+      const fbBox = document.getElementById(`struct-feedback`);
+      if (!matEl || !typeEl || !svgBox || !fbBox) return;
+
+      appState.structMat = matEl.value;
+      appState.structType = typeEl.value;
+
+      const isOpen = appState.structType === `open`;
+      const isDuctile = appState.structMat === `ductile`;
+      const isLoading = isDuctile && !isOpen;
+
+      let grainsSvg = ``;
+      const positions = isOpen ? [75, 195, 315, 410] : [60, 118, 176, 234, 292, 350, 408];
+      positions.forEach(function (px) {
+        grainsSvg += `<polygon points="` + px + `,65 ` + (px + 18) + `,96 ` + (px + 8) + `,120 ` + (px - 14) + `,115 ` + (px - 16) + `,85" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>`;
+      });
+
+      let chipsSvg = ``;
+      if (isDuctile && isOpen) {
+        chipsSvg = `<path d="M120,74 Q138,52 152,78 T168,94" fill="none" stroke="var(--chip-hot)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M242,72 Q260,50 274,78 T288,92" fill="none" stroke="var(--chip-hot)" stroke-width="5" stroke-linecap="round"/>
+          <text x="112" y="34" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--positive)">Geram Panjang Duduk Lega &rarr; Terlempar Sentrifugal</text>`;
+      } else if (isLoading) {
+        chipsSvg = `<path d="M84,82 Q90,98 100,86 Q106,102 104,116" fill="none" stroke="var(--chip-hot)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M142,82 Q150,98 158,86 Q164,102 162,116" fill="none" stroke="var(--chip-hot)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M200,82 Q210,98 216,86 Q224,102 220,116" fill="none" stroke="var(--chip-hot)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M258,82 Q268,98 274,86 Q282,102 278,116" fill="none" stroke="var(--chip-hot)" stroke-width="7" stroke-linecap="round"/>
+          <rect x="65" y="16" width="330" height="26" rx="3" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.2"/>
+          <text x="76" y="33" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--error)">BAHAYA LOADING: Geram Panas Terlas Menutup Celah!</text>`;
+      } else if (!isDuctile && !isOpen) {
+        chipsSvg = `<circle cx="90" cy="86" r="3.5" fill="var(--metal-dark)"/><circle cx="148" cy="88" r="3.5" fill="var(--metal-dark)"/>
+          <circle cx="206" cy="84" r="3.5" fill="var(--metal-dark)"/><circle cx="264" cy="86" r="3.5" fill="var(--metal-dark)"/>
+          <circle cx="322" cy="88" r="3.5" fill="var(--metal-dark)"/><circle cx="380" cy="85" r="3.5" fill="var(--metal-dark)"/>
+          <text x="78" y="34" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--positive)">Serbuk Halus Masuk Mudah &rarr; Mata Potong Maksimal (MRR Tinggi)</text>`;
+      } else {
+        chipsSvg = `<circle cx="135" cy="88" r="3.5" fill="var(--metal-dark)"/><circle cx="255" cy="86" r="3.5" fill="var(--metal-dark)"/>
+          <text x="90" y="34" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--warning)">Aman dari Loading, namun MRR Lebih Rendah (Kurang Mata Potong)</text>`;
+      }
+
+      svgBox.innerHTML = `<svg viewBox="0 0 460 185" role="img" aria-label="Simulasi Struktur Roda dan Aliran Geram">
+        <!-- Workpiece top strip -->
+        <rect x="20" y="45" width="420" height="22" fill="var(--metal-light)" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="190" y="60" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">Benda Kerja</text>
+        <!-- Wheel matrix -->
+        <rect x="20" y="114" width="420" height="55" fill="var(--bond-clay)" opacity="0.35" stroke="var(--outline)" stroke-width="1.5"/>
+        ` + grainsSvg + chipsSvg + `
+      </svg>
+      <div class="svg-caption">Visualisasi celah antar butiran abrasif sebagai "kursi geram" terhadap tipe geram material.</div>`;
+
+      if (isLoading) {
+        fbBox.innerHTML = `<div class="callout-error" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--error);">Diagnosa Kegagalan: Terjadi LOADING!</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Geram panjang dan panas (~80% energi panas) memaksa masuk ke celah sempit <em>Closed Structure</em> yang tidak muat. Akibatnya geram <strong>terlas (welding)</strong> ke roda di antara butiran abrasif! Roda tersumbat, menjadi licin, dan hanya menggesek benda kerja tanpa memotong.</p>
+        </div>`;
+      } else if (isDuctile && isOpen) {
+        fbBox.innerHTML = `<div class="callout-positive" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--positive);">Pasangan Ideal untuk Logam Ulet</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Ruang renggang <em>Open Structure</em> memberi "tempat duduk" yang cukup bagi geram panjang hingga terlempar keluar oleh gaya sentrifugal. Pemotongan tetap bersih dan sejuk.</p>
+        </div>`;
+      } else if (!isDuctile && !isOpen) {
+        fbBox.innerHTML = `<div class="callout-positive" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--positive);">Pasangan Ideal untuk Logam Getas (MRR Maksimal)</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Logam getas menghasilkan serbuk halus yang mudah masuk ke celah kecil. Memakai <em>Closed Structure</em> memperbanyak jumlah mata potong aktif di area kontak sehingga <strong>MRR (Material Removal Rate)</strong> meningkat drastis!</p>
+        </div>`;
+      } else {
+        fbBox.innerHTML = `<div class="callout-warning" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--warning);">Kurang Optimal (Overkill Ruang)</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Material getas hanya menghasilkan serbuk halus sehingga tidak membutuhkan ruang sebesar <em>Open Structure</em>. Gunakan <em>Closed Structure</em> agar mata potong lebih padat dan laju produksi (MRR) jauh lebih tinggi.</p>
+        </div>`;
+      }
+      saveAppState();
+    }
+
+    /* MODUL 04: GRADE PARADOX SIM */
+    function updateGradeSim() {
+      const matEl = document.getElementById(`grade-mat-select`);
+      const wheelEl = document.getElementById(`grade-wheel-select`);
+      const fbEl = document.getElementById(`grade-feedback`);
+      if (!matEl || !wheelEl || !fbEl) return;
+
+      appState.gradeMat = matEl.value;
+      appState.gradeWheel = wheelEl.value;
+
+      if (appState.gradeMat === `hard` && appState.gradeWheel === `soft`) {
+        fbEl.innerHTML = `<div class="callout-positive" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--positive);">Tepat — Hukum Emas: Benda Keras &rarr; Roda Lunak!</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Saat butiran cepat tumpul menyayat baja keras, gaya seret (<em>drag force</em>) langsung melepaskannya dari ikatan lunak. Butiran tajam baru muncul otomatis (<strong>Self-Sharpening dominan</strong>).</p>
+        </div>`;
+      } else if (appState.gradeMat === `hard` && appState.gradeWheel === `hard`) {
+        fbEl.innerHTML = `<div class="callout-error" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--error);">Diagnosa Kegagalan: Terjadi GLAZING!</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Benda keras menumpulkan butiran, tetapi perekat <em>Hard Wheel</em> terlalu kuat menahannya sehingga butir tumpul tidak tanggal! Permukaan roda berubah rata mengkilap seperti kaca dan <strong>hanya menggesek permukaan tanpa pemotongan</strong>.</p>
+        </div>`;
+      } else if (appState.gradeMat === `soft` && appState.gradeWheel === `hard`) {
+        fbEl.innerHTML = `<div class="callout-positive" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--positive);">Tepat — Hukum Emas: Benda Lunak &rarr; Roda Keras!</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Benda kerja lunak tidak cepat menumpulkan mata potong. Ikatan kuat <em>Hard Wheel</em> menjaga butiran awet memotong dalam waktu lama tanpa roda lekas habis tergerus.</p>
+        </div>`;
+      } else {
+        fbEl.innerHTML = `<div class="callout-warning" style="margin: 0;">
+          <span class="analogy-label" style="color: var(--warning);">Pemborosan: Keausan Roda Berlebih!</span>
+          <p style="font-size: 0.9375rem; margin-bottom: 0;">Benda lunak belum sempat menumpulkan butiran abrasif, namun ikatan lunak sudah cepat rontok. Akibatnya roda gerinda terlalu boros dan cepat mengecil diameternya.</p>
+        </div>`;
+      }
+      saveAppState();
+    }
+
+    /* MODUL 05: DRESSING VS TRUING */
+    function toggleCareState(state) {
+      appState.careView = state;
+      const bBefore = document.getElementById(`care-btn-before`);
+      const bAfter = document.getElementById(`care-btn-after`);
+      if (bBefore && bAfter) {
+        if (state === `before`) {
+          bBefore.classList.add(`is-active`);
+          bAfter.classList.remove(`is-active`);
+        } else {
+          bBefore.classList.remove(`is-active`);
+          bAfter.classList.add(`is-active`);
+        }
+      }
+      renderCareVisuals();
+      saveAppState();
+    }
+
+    function renderCareVisuals() {
+      const grid = document.getElementById(`care-visual-grid`);
+      if (!grid) return;
+      const isAfter = appState.careView === `after`;
+
+      const dressingCard = `<div class="svg-stage" style="margin-bottom: 0;">
+        <strong style="font-family: var(--font-headline); font-size: 1.15rem;">1. Dressing (Analogi: Mengasah Pisau Tumpul)</strong>
+        <svg viewBox="0 0 360 155" role="img" aria-label="Ilustrasi Dressing roda gerinda">
+          <rect x="20" y="85" width="320" height="45" fill="var(--bond-clay)" opacity="0.35" stroke="var(--outline)" stroke-width="1.5"/>
+          ` + (isAfter
+            ? `<polygon points="65,45 84,85 52,85" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+               <polygon points="145,42 164,85 132,85" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+               <polygon points="225,45 244,85 212,85" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+               <polygon points="300,44 318,85 286,85" fill="var(--abrasive-grain)" stroke="var(--outline)" stroke-width="1.5"/>
+               <polygon points="10,20 45,35 10,48" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+               <text x="55" y="30" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--positive)">Pahat Intan Mengupas &rarr; Tajam Baru Terbuka!</text>`
+            : `<rect x="52" y="65" width="34" height="20" rx="2" fill="var(--metal-dark)" stroke="var(--outline)" stroke-width="1.5"/>
+               <rect x="132" y="66" width="34" height="19" rx="2" fill="var(--metal-dark)" stroke="var(--outline)" stroke-width="1.5"/>
+               <rect x="212" y="65" width="34" height="20" rx="2" fill="var(--metal-dark)" stroke="var(--outline)" stroke-width="1.5"/>
+               <rect x="86" y="72" width="46" height="13" fill="var(--chip-hot)" opacity="0.8"/>
+               <text x="38" y="34" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--error)">Butir Tumpul &amp; Serpihan Loading Menutupi Pori</text>`
+          ) + `
+        </svg>
+        <div class="svg-caption">` + (isAfter ? `Lapisan tipis dikupas pahat intan; pori terbuka dan butiran tajam kembali menggigit.` : `Ujung butir membulat tumpul dan geram menyumbat celah.`) + `</div>
+      </div>`;
+
+      const truingCard = `<div class="svg-stage" style="margin-bottom: 0;">
+        <strong style="font-family: var(--font-headline); font-size: 1.15rem;">2. Truing (Analogi: Menyetel Velg Sepeda Peyang)</strong>
+        <svg viewBox="0 0 360 155" role="img" aria-label="Ilustrasi Truing roda gerinda">
+          ` + (isAfter
+            ? `<circle cx="180" cy="82" r="54" fill="var(--wheel-body)" stroke="var(--positive)" stroke-width="2.5"/>
+               <circle cx="180" cy="82" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+               <circle cx="180" cy="82" r="2.5" fill="var(--outline)"/>
+               <line x1="234" y1="55" x2="270" y2="55" stroke="var(--secondary)" stroke-width="3"/>
+               <polygon points="234,55 244,49 244,61" fill="var(--secondary)"/>
+               <text x="35" y="22" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--positive)">Silindris Sempurna &amp; Konsentris Sepusat Poros</text>`
+            : `<ellipse cx="188" cy="82" rx="60" ry="44" fill="var(--wheel-body)" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3"/>
+               <circle cx="180" cy="82" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+               <circle cx="180" cy="82" r="2.5" fill="var(--outline)"/>
+               <text x="38" y="22" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--error)">Bentuk Oval / Peyang &amp; Tidak Sepusat (Runout)</text>`
+          ) + `
+        </svg>
+        <div class="svg-caption">` + (isAfter ? `Pahat intan meratakan diameter luar hingga bulat sempurna sepusat dengan sumbu poros.` : `Aus tidak merata menyebabkan roda bergetar (chatter) dan hasil gerinda bergelombang.`) + `</div>
+      </div>`;
+
+      grid.innerHTML = dressingCard + truingCard;
+    }
+
+    /* MODUL 06: STANDARD MARKING DECODER */
+    function focusCodeSlot(idx) {
+      appState.selectedSlot = idx;
+      for (let i = 0; i < 7; i++) {
+        const slot = document.getElementById(`slot-` + i);
+        if (slot) {
+          if (i === idx) slot.classList.add(`is-selected`);
+          else slot.classList.remove(`is-selected`);
+        }
+      }
+      renderDecoderReadout();
+      saveAppState();
+    }
+
+    function applyCodePreset(preset) {
+      if (preset === `standard`) {
+        appState.code = { prefix: `51`, abrasive: `A`, grit: `46`, grade: `L`, structure: `5`, bond: `V`, suffix: `23` };
+      } else if (preset === `hardsteel`) {
+        appState.code = { prefix: `32`, abrasive: `A`, grit: `60`, grade: `H`, structure: `12`, bond: `V`, suffix: `08` };
+      } else {
+        appState.code = { prefix: `19`, abrasive: `C`, grit: `36`, grade: `P`, structure: `4`, bond: `B`, suffix: `14` };
+      }
+      syncDecoderControls();
+      renderDecoderRibbon();
+      renderDecoderReadout();
+      saveAppState();
+    }
+
+    function updateCodeFromControls() {
+      const a = document.getElementById(`dec-abrasive`);
+      const g = document.getElementById(`dec-grit`);
+      const gr = document.getElementById(`dec-grade`);
+      const s = document.getElementById(`dec-structure`);
+      const b = document.getElementById(`dec-bond`);
+      if (a) appState.code.abrasive = a.value;
+      if (g) appState.code.grit = g.value;
+      if (gr) appState.code.grade = gr.value;
+      if (s) appState.code.structure = s.value;
+      if (b) appState.code.bond = b.value;
+      renderDecoderRibbon();
+      renderDecoderReadout();
+      saveAppState();
+    }
+
+    function syncDecoderControls() {
+      const a = document.getElementById(`dec-abrasive`);
+      const g = document.getElementById(`dec-grit`);
+      const gr = document.getElementById(`dec-grade`);
+      const s = document.getElementById(`dec-structure`);
+      const b = document.getElementById(`dec-bond`);
+      if (a) a.value = appState.code.abrasive;
+      if (g) g.value = appState.code.grit;
+      if (gr) gr.value = appState.code.grade;
+      if (s) s.value = appState.code.structure;
+      if (b) b.value = appState.code.bond;
+    }
+
+    function renderDecoderRibbon() {
+      const vals = [
+        appState.code.prefix,
+        appState.code.abrasive,
+        appState.code.grit,
+        appState.code.grade,
+        appState.code.structure,
+        appState.code.bond,
+        appState.code.suffix
+      ];
+      vals.forEach(function (v, idx) {
+        const el = document.getElementById(`val-` + idx);
+        if (el) el.textContent = v;
+      });
+    }
+
+    function renderDecoderReadout() {
+      const box = document.getElementById(`decoder-readout`);
+      if (!box) return;
+      const idx = appState.selectedSlot;
+      const slotInfo = CODE_SLOTS_INFO[idx];
+      const c = appState.code;
+      const fullCode = c.prefix + ` - ` + c.abrasive + ` - ` + c.grit + ` - ` + c.grade + ` - ` + c.structure + ` - ` + c.bond + ` - ` + c.suffix;
+
+      box.innerHTML = `<h4>Sorotan Segmen: ` + slotInfo.label + `</h4>` +
+        `<p style="font-size: 0.9375rem;">` + slotInfo.desc + `</p>` +
+        `<div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); margin-top: var(--space-sm);">` +
+        `<span class="professor-tag">Pembacaan Lengkap Kode ` + fullCode + `</span>` +
+        `<ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem;">` +
+        `<li><strong>Abrasif (` + c.abrasive + `):</strong> ` + ABRASIVE_TEXT[c.abrasive] + `</li>` +
+        `<li><strong>Ukuran Butir (` + c.grit + `):</strong> ` + GRIT_TEXT[c.grit] + `</li>` +
+        `<li><strong>Grade (` + c.grade + `):</strong> ` + GRADE_TEXT[c.grade] + `</li>` +
+        `<li><strong>Struktur (` + c.structure + `):</strong> ` + STRUCT_TEXT[c.structure] + `</li>` +
+        `<li><strong>Perekat (` + c.bond + `):</strong> ` + BOND_TEXT[c.bond] + `</li>` +
+        `</ul></div>`;
+    }
+
+    /* MODUL 07: KONSULTASI DOSEN SIMULATOR */
+    function setMistakeMode(mode) {
+      appState.consMistakeMode = mode;
+      updateConsultation();
+    }
+
+    function updateConsultation() {
+      const matEl = document.getElementById(`cons-material`);
+      const goalEl = document.getElementById(`cons-goal`);
+      const outEl = document.getElementById(`cons-output`);
+      if (!matEl || !goalEl || !outEl) return;
+
+      appState.consMat = matEl.value;
+      appState.consGoal = goalEl.value;
+
+      const matMap = {
+        hard_steel: {
+          name: `Baja Perkakas Keras (Hardened Steel)`,
+          abrasive: `A (Aluminium Oxide) atau B (CBN)`,
+          structure: `Open–Medium Structure (Skala 8–12)`,
+          grade: `Soft Wheel (Grade F–H)`,
+          why: `Material keras sangat cepat menumpulkan butir abrasif. Kita wajib memakai Soft Wheel agar butir tumpul cepat tanggal dan memicu Self-Sharpening.`,
+          wrongStruct: `Menggunakan Closed Structure yang terlalu rapat memperburuk panas kontak pada baja keras.`,
+          wrongGrade: `Bahaya GLAZING! Jika Anda memakai Hard Wheel, butir yang tumpul akan ditahan kuat oleh perekat. Permukaan roda menjadi mengkilap rata dan hanya menggesek baja tanpa memotong.`
+        },
+        ductile_al: {
+          name: `Aluminium / Baja Lunak (Ulet & Lunak)`,
+          abrasive: `C (Silicon Carbide) untuk Aluminium / A untuk Baja Lunak`,
+          structure: `WAJIB Open Structure (Skala 12–15)`,
+          grade: `Hard Wheel (Grade P–T)`,
+          why: `Logam ulet menghasilkan geram panjang sehingga butuh ruang kursi lega (Open Structure). Karena materialnya lunak, pakai Hard Wheel agar roda tidak cepat habis rontok.`,
+          wrongStruct: `Bahaya LOADING! Jika memakai Closed Structure, geram panjang yang panas (~80% energi panas) terjepit dan terlas ke roda, menyumbat seluruh permukaan hingga gagal memotong.`,
+          wrongGrade: `Jika memakai Soft Wheel pada benda lunak, roda akan rontok dan aus berlebih sebelum butirnya sempat tumpul.`
+        },
+        brittle_ci: {
+          name: `Besi Tuang Kelabu (Getas / Brittle)`,
+          abrasive: `C (Silicon Carbide)`,
+          structure: `Closed Structure (Skala 2–5)`,
+          grade: `Medium–Hard Wheel (Grade M–Q)`,
+          why: `Besi tuang menghasilkan geram serbuk halus yang muat di ruang sempit. Closed Structure memaksimalkan jumlah mata potong aktif untuk mendongkrak MRR.`,
+          wrongStruct: `Jika memakai Open Structure, tidak terjadi Loading, tetapi jumlah mata potong berkurang sehingga laju pembuangan material (MRR) menjadi lambat.`,
+          wrongGrade: `Grade terlalu lunak menyebabkan roda cepat aus, sedangkan grade terlalu keras bisa memicu glazing ringan jika ada butir tumpul tertahan.`
+        },
+        carbide: {
+          name: `Karbida Tungsten / Keramik Super Keras`,
+          abrasive: `D (Diamond) atau C (Silicon Carbide)`,
+          structure: `Open–Medium Structure`,
+          grade: `Soft Wheel (dengan ikatan Metal/Resinoid terkalibrasi)`,
+          why: `Material super keras menuntut abrasif jauh lebih keras (Intan/SiC) dengan pelepasan butir tumpul yang terkontrol agar tidak membakar benda kerja.`,
+          wrongStruct: `Struktur terlalu rapat menahan panas di zona potong dan berisiko meretakkan keramik akibat thermal shock.`,
+          wrongGrade: `Bahaya GLAZING & Panas Berlebih! Jika perekat terlalu keras menahan butiran tumpul, terjadi gesekan murni tanpa penyayatan.`
+        }
+      };
+
+      const goalMap = {
+        bulk: `In-feed Tinggi + Kecepatan Roda Lebih Rendah (Bulk Removal — mencegah roda pecah akibat beban kejut).`,
+        finish: `In-feed Rendah + Through-feed + Kecepatan Roda Tinggi (Finishing Permukaan Halus).`
+      };
+
+      const rec = matMap[appState.consMat];
+      const kin = goalMap[appState.consGoal];
+      const mMode = appState.consMistakeMode;
+
+      let mistakeBanner = ``;
+      if (mMode === `wrong_struct`) {
+        mistakeBanner = `<div class="callout-error" style="margin-top: var(--space-md);">
+          <span class="analogy-label" style="color: var(--error);">Simulasi Kesalahan Pemilihan Struktur</span>
+          <p style="margin-bottom: 0;">` + rec.wrongStruct + `</p>
+        </div>`;
+      } else if (mMode === `wrong_grade`) {
+        mistakeBanner = `<div class="callout-error" style="margin-top: var(--space-md);">
+          <span class="analogy-label" style="color: var(--error);">Simulasi Kesalahan Pemilihan Grade</span>
+          <p style="margin-bottom: 0;">` + rec.wrongGrade + `</p>
+        </div>`;
+      } else if (mMode === `wrong_speed`) {
+        mistakeBanner = `<div class="callout-error" style="margin-top: var(--space-md);">
+          <span class="analogy-label" style="color: var(--error);">Simulasi Kesalahan Kinematika Umpan &amp; Kecepatan</span>
+          <p style="margin-bottom: 0;"><strong>Bahaya Roda Pecah!</strong> Menggabungkan In-feed tinggi sekaligus kecepatan putar roda tinggi melampaui kekuatan tarik pengikat dan dapat menghancurkan roda gerinda saat beroperasi.</p>
+        </div>`;
+      }
+
+      outEl.innerHTML = `<div class="readout-panel">
+        <h4>Resep Rekomendasi Pak Dosen untuk: ` + rec.name + `</h4>
+        <div class="kpi-strip" style="margin: var(--space-md) 0;">
+          <div class="figure-card">
+            <span class="kicker">Rekomendasi Struktur</span>
+            <div class="value" style="font-size: 1.15rem;">` + rec.structure + `</div>
+          </div>
+          <div class="figure-card">
+            <span class="kicker">Rekomendasi Grade</span>
+            <div class="value" style="font-size: 1.15rem;">` + rec.grade + `</div>
+          </div>
+          <div class="figure-card">
+            <span class="kicker">Tipe Abrasif</span>
+            <div class="value" style="font-size: 1.15rem;">` + rec.abrasive + `</div>
+          </div>
+        </div>
+        <p style="font-size: 0.9375rem;"><strong>Kinematika Umpan:</strong> ` + kin + `</p>
+        <p style="font-size: 0.9375rem;"><strong>Alasan Fisika:</strong> ` + rec.why + `</p>
+
+        <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); margin-top: var(--space-md);">
+          <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">Uji Skenario Risiko — Bagaimana Jika Salah Pilih?</span>
+          <div class="btn-row" style="margin-bottom: 0;">
+            <button type="button" class="btn-secondary ` + (mMode === `none` ? `is-active` : ``) + `" onclick="setMistakeMode('none')">Kondisi Benar</button>
+            <button type="button" class="btn-secondary ` + (mMode === `wrong_struct` ? `is-active` : ``) + `" onclick="setMistakeMode('wrong_struct')">Salah Struktur</button>
+            <button type="button" class="btn-secondary ` + (mMode === `wrong_grade` ? `is-active` : ``) + `" onclick="setMistakeMode('wrong_grade')">Salah Grade</button>
+            <button type="button" class="btn-secondary ` + (mMode === `wrong_speed` ? `is-active` : ``) + `" onclick="setMistakeMode('wrong_speed')">In-feed &amp; Speed Tinggi</button>
+          </div>
+          ` + mistakeBanner + `
+        </div>
+      </div>`;
+      saveAppState();
+    }
+
+    /* QUIZ RENDERING & LOGIC */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let score = 0;
+      let html = ``;
+
+      QUIZ_QUESTIONS.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        if (isAnswered && chosen === q.correct) score++;
+
+        let optsHtml = ``;
+        q.options.forEach(function (optText, optIdx) {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          optsHtml += `<button type="button" class="` + cls + `" onclick="answerQuiz('` + q.id + `', ` + optIdx + `)">` +
+            `<strong style="font-family: var(--font-label); margin-right: 0.4rem;">` + String.fromCharCode(65 + optIdx) + `.</strong> ` + optText +
+            `</button>`;
+        });
+
+        let fbHtml = ``;
+        if (isAnswered) {
+          const isRight = chosen === q.correct;
+          fbHtml = `<div class="quiz-feedback" style="background: ` + (isRight ? `var(--positive-bg)` : `var(--error-bg)`) + `; border-left: 4px solid ` + (isRight ? `var(--positive)` : `var(--error)`) + `;">` +
+            `<strong>` + (isRight ? `Pembahasan Pak Dosen (Benar): ` : `Pembahasan Pak Dosen (Kurang Tepat): `) + `</strong>` + q.explain +
+            `</div>`;
+        }
+
+        html += `<article class="quiz-card">
+          <div class="quiz-q-header">
+            <span class="index-num">SOAL 0` + (qIdx + 1) + `</span>
+            <span class="lab-badge">` + q.topic + `</span>
+          </div>
+          <p style="font-weight: 600; margin-bottom: var(--space-sm);">` + q.question + `</p>
+          <div class="quiz-options">` + optsHtml + `</div>
+          ` + fbHtml + `
+        </article>`;
+      });
+
+      container.innerHTML = html;
+      const chip = document.getElementById(`quiz-score-chip`);
+      if (chip) {
+        chip.textContent = `Skor: ` + score + ` / ` + QUIZ_QUESTIONS.length;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* GLOSSARY */
+    function renderGlossary(filterText) {
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+      const query = (filterText || ``).trim().toLowerCase();
+      const filtered = GLOSSARY_DATA.filter(function (item) {
+        return item.term.toLowerCase().indexOf(query) !== -1 ||
+               item.en.toLowerCase().indexOf(query) !== -1 ||
+               item.def.toLowerCase().indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="readout-panel" style="grid-column: 1 / -1;">
+          <p style="margin-bottom: 0;">Tidak ditemukan istilah yang cocok dengan "` + query + `". Hapus teks pencarian untuk melihat seluruh 13 istilah teknis.</p>
+        </div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function (item) {
+        html += `<div class="glossary-item">
+          <div class="glossary-term">` + item.term + `</div>
+          <span class="dossier-meta" style="display: block; margin-bottom: var(--space-xs);">` + item.en + `</span>
+          <p style="font-size: 0.9rem; margin-bottom: 0;">` + item.def + `</p>
+        </div>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function filterGlossary(val) {
+      renderGlossary(val);
+    }
+
+    /* INITIALIZATION */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedModules)) appState.completedModules = saved.completedModules;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.selectedBond) appState.selectedBond = saved.selectedBond;
+            if (saved.selectedOp) appState.selectedOp = saved.selectedOp;
+            if (typeof saved.centerlessTilt === `number`) appState.centerlessTilt = saved.centerlessTilt;
+            if (saved.centerlessPos) appState.centerlessPos = saved.centerlessPos;
+            if (saved.structMat) appState.structMat = saved.structMat;
+            if (saved.structType) appState.structType = saved.structType;
+            if (saved.gradeMat) appState.gradeMat = saved.gradeMat;
+            if (saved.gradeWheel) appState.gradeWheel = saved.gradeWheel;
+            if (saved.careView) appState.careView = saved.careView;
+            if (saved.code && typeof saved.code === `object`) appState.code = saved.code;
+            if (typeof saved.selectedSlot === `number`) appState.selectedSlot = saved.selectedSlot;
+            if (saved.consMat) appState.consMat = saved.consMat;
+            if (saved.consGoal) appState.consGoal = saved.consGoal;
+            if (saved.consMistakeMode) appState.consMistakeMode = saved.consMistakeMode;
+          }
+        } catch (err) {
+          /* Ignore state restore error on fresh session */
+        }
+      }
+
+      /* Sync UI Controls to restored state */
+      const tiltSlider = document.getElementById(`tilt-slider`);
+      const tiltVal = document.getElementById(`tilt-val`);
+      const centerPos = document.getElementById(`center-pos-select`);
+      if (tiltSlider) tiltSlider.value = appState.centerlessTilt;
+      if (tiltVal) tiltVal.textContent = appState.centerlessTilt.toFixed(1) + `°`;
+      if (centerPos) centerPos.value = appState.centerlessPos;
+
+      const sMat = document.getElementById(`struct-mat-select`);
+      const sType = document.getElementById(`struct-type-select`);
+      if (sMat) sMat.value = appState.structMat;
+      if (sType) sType.value = appState.structType;
+
+      const gMat = document.getElementById(`grade-mat-select`);
+      const gWheel = document.getElementById(`grade-wheel-select`);
+      if (gMat) gMat.value = appState.gradeMat;
+      if (gWheel) gWheel.value = appState.gradeWheel;
+
+      const cMat = document.getElementById(`cons-material`);
+      const cGoal = document.getElementById(`cons-goal`);
+      if (cMat) cMat.value = appState.consMat;
+      if (cGoal) cGoal.value = appState.consGoal;
+
+      updateModuleUI();
+      selectBond(appState.selectedBond);
+      selectOperation(appState.selectedOp);
+      updateStructureSim();
+      updateGradeSim();
+      toggleCareState(appState.careView);
+      syncDecoderControls();
+      renderDecoderRibbon();
+      focusCodeSlot(appState.selectedSlot);
+      updateConsultation();
+      renderQuiz();
+      renderGlossary(``);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

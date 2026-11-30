@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Ilmu Teknik Pengecoran Logam — Panduan Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-hair: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0f6b32;
+      --warning: #7a5900;
+      --focus: var(--tertiary);
+
+      /* Type scale (Narrative + Bauhaus display push) */
+      --display-size: clamp(2.75rem, 1.5rem + 4.8vw, 5.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    strong { font-weight: 600; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .hero-top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xl);
+      max-width: 58ch;
+    }
+
+    /* Bauhaus Block & Shadows */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--blue h3,
+    .block--blue h4,
+    .block--blue p,
+    .block--blue .figure-caption {
+      color: var(--on-tertiary);
+    }
+    .block--paper {
+      background: var(--surface-container);
+    }
+
+    /* Key figure row */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-caption {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Roadmap sidebar inside hero */
+    .roadmap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .roadmap-title {
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-xs);
+    }
+    .roadmap-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .roadmap-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: var(--space-sm);
+      min-height: 44px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-link:hover {
+      background: var(--primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+    }
+
+    /* Section openers & heavy dividers */
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-lg);
+    }
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .section-headline {
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+    }
+    .section-teacher-note {
+      border-left: var(--border-thick);
+      padding-left: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Content layouts */
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-1-1 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stack-lg {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Analogy & Teacher Callouts */
+    .analogy-box {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .analogy-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      width: fit-content;
+    }
+
+    /* Process Pipeline (Bab 1) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .pipe-step {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .pipe-step--accent {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .pipe-step--accent .pipe-sub,
+    .pipe-step--accent p {
+      color: var(--on-tertiary);
+    }
+    .pipe-sub {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Mold Inspector */
+    .mold-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-frame {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .part-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .part-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .part-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .part-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.85;
+    }
+
+    /* Grain comparison */
+    .grain-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Pattern Materials Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      width: fit-content;
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Interactive Cooling Lab */
+    .lab-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    .num-input {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+      color: var(--on-surface);
+      border: none;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      width: 100%;
+    }
+    .num-input:focus {
+      border-bottom-color: var(--tertiary);
+    }
+    .select-input {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* Sequential calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .calc-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .status-good {
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .status-bad {
+      color: var(--error);
+      font-weight: 700;
+    }
+    .status-warn {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    /* Allowances Interactive Studio */
+    .allowance-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--border-hair);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+    .row-highlight {
+      background: var(--primary-container);
+    }
+
+    /* Quiz */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-correct {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--surface-container-high);
+      text-decoration: line-through;
+    }
+    .quiz-feedback {
+      border-left: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-scorebar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Footer */
+    .footer-note {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero,
+      .section-header-grid,
+      .split-2-1,
+      .split-1-1,
+      .mold-layout,
+      .grain-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .calc-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-grid,
+      .pipeline,
+      .part-list,
+      .calc-compare,
+      .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .block,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <div class="hero-top-strip">
+          <span class="kicker kicker--yellow">Kelas Teknik Manufaktur</span>
+          <span class="kicker">Bab Pengecoran Logam</span>
+        </div>
+        <h1 class="title">Pengecoran <mark>Logam</mark>: Dari Pasir Pantai hingga Blok Mesin</h1>
+        <p class="lede">
+          Selamat datang di kelas pengantar teknik pengecoran logam. Anggap saja kita sedang duduk di ruang praktik sambil menggambar di papan tulis—tanpa istilah yang dibikin rumit. Kita akan membedah cara logam cair berubah menjadi komponen presisi, mulai dari cetakan es batu hingga rahasia mengapa pola harus dibuat lebih besar atau justru lebih kecil.
+        </p>
+
+        <div class="figure-grid">
+          <div>
+            <span class="figure-label">Input Produksi</span>
+            <span class="figure-value">4M</span>
+            <span class="figure-caption">Material, Machine, Manpower, dan Manufacturing Process.</span>
+          </div>
+          <div>
+            <span class="figure-label">Suhu Tuang Baja</span>
+            <span class="figure-value">1.200–1.700°C</span>
+            <span class="figure-caption">Logam cair panas ekstrem yang tidak bisa dituang sembarangan.</span>
+          </div>
+          <div>
+            <span class="figure-label">Tahap Penyusutan</span>
+            <span class="figure-value">3 Fasa</span>
+            <span class="figure-caption">Cair (A–B), Pembekuan (B–C), dan Padat (C–D) dengan penangkal berbeda.</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="block block--paper roadmap" aria-label="Peta langkah belajar">
+        <h2 class="roadmap-title">Peta Belajar 6 Langkah</h2>
+        <p class="figure-caption">Ikuti urutan ini secara bertahap agar konsep dasar menancap sebelum masuk ke hitungan.</p>
+        <ol class="roadmap-list">
+          <li>
+            <a class="roadmap-link" href="#bab-1">
+              <span class="step-num">01</span>
+              <span>Alur Manufaktur &amp; Analogi Es Batu</span>
+            </a>
+          </li>
+          <li>
+            <a class="roadmap-link" href="#bab-2">
+              <span class="step-num">02</span>
+              <span>Anatomi Cetakan Pasir &amp; Saluran Tuang</span>
+            </a>
+          </li>
+          <li>
+            <a class="roadmap-link" href="#bab-3">
+              <span class="step-num">03</span>
+              <span>Pola: Jejak Kaki di Pasir Pantai</span>
+            </a>
+          </li>
+          <li>
+            <a class="roadmap-link" href="#bab-4">
+              <span class="step-num">04</span>
+              <span>Kurva Pendinginan &amp; 3 Penyusutan</span>
+            </a>
+          </li>
+          <li>
+            <a class="roadmap-link" href="#bab-5">
+              <span class="step-num">05</span>
+              <span>5 Kelonggaran Pola &amp; Trik Lubang</span>
+            </a>
+          </li>
+          <li>
+            <a class="roadmap-link" href="#bab-6">
+              <span class="step-num">06</span>
+              <span>Uji Paham Ala Kelas Pak Dosen</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- BAB 1: ALUR MANUFAKTUR & ANALOGI ES BATU -->
+    <section id="bab-1" class="section-open section-open--blue reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker kicker--blue">Langkah 01 · Gambaran Besar</span>
+          <h2 class="section-headline">Mengapa logam dilelehkan lalu dituang?</h2>
+        </div>
+        <p class="section-teacher-note">
+          Sebelum menyentuh pasir cetak, pahami dulu posisi pengecoran di dunia manufaktur: ia adalah jalur tercepat mengubah bahan baku mentah menjadi bentuk rumit dalam sekali tuang.
+        </p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-step">
+          <span class="pipe-sub">Tahap 1</span>
+          <h3>Bahan Baku Bumi</h3>
+          <p>Logam ditambang dalam wujud bijih mentah (crude) lalu dimurnikan secara metalurgi—dipanaskan dan dicampur unsur paduan seperti silikon atau vanadium.</p>
+        </div>
+        <div class="pipe-step pipe-step--accent">
+          <span class="pipe-sub">Tahap 2 · Fokus Kita</span>
+          <h3>Proses Manufaktur</h3>
+          <p>Material teknik (aluminium, baja, besi cor, tembaga) dibentuk menjadi produk bernilai lewat pengecoran (casting), pembentukan, penyambungan, atau pemesinan.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-sub">Tahap 3</span>
+          <h3>Inspeksi Mutu</h3>
+          <p>Produk jadi tidak langsung dipakai! Ia dicek apakah dimensinya cocok dengan desain. Jika lolos, produk siap dipasarkan sebagai barang jadi.</p>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-sub">Tahap 4 · Loop Tertutup</span>
+          <h3>Umpan Balik (Feedback)</h3>
+          <p>Jika produk cacat atau ditolak (reject), penyebab kesalahannya dikirim balik ke desain, material, atau proses pengecoran agar tidak terulang.</p>
+        </div>
+      </div>
+
+      <div class="split-2-1">
+        <div class="block stack">
+          <h3>Apa sebenarnya Pengecoran Logam (Metal Casting)?</h3>
+          <p>
+            Definisi resminya sederhana: <strong>menuangkan logam cair yang telah dipanaskan di tungku melampaui titik leburnya ke dalam rongga cetakan kosong (hollow cavity)</strong>, lalu membiarkannya mendingin dan membeku mengikuti bentuk rongga tersebut. Benda padat yang keluar dari cetakan inilah yang disebut <strong>coran (casting)</strong>.
+          </p>
+          <p>
+            Kapan insinyur memilih pengecoran dibanding membubut atau menggiling logam utuh? Saat bentuk bendanya <strong>sangat rumit</strong> (seperti blok mesin mobil yang penuh lekukan dan saluran dalam), ukurannya sangat besar, dibutuhkan untuk <strong>produksi massal</strong>, dan tentu saja demi <strong>menekan biaya</strong>.
+          </p>
+        </div>
+
+        <div class="analogy-box">
+          <span class="analogy-label">Analogi Guru · Cetakan Es Batu</span>
+          <h3>Bayangkan Membuat Es Batu di Kulkas</h3>
+          <p>
+            Air putih adalah <strong>logam cair</strong>. Nampan cetakan es di freezer adalah <strong>rongga cetakan (hollow cavity)</strong>. Ketika Anda menuangkan air lalu membiarkannya di suhu dingin, air membeku menjadi es yang bentuknya persis sama dengan rongga nampan. Bedanya, logam cair tidak butuh kulkas—suhu ruangan (30°C) sudah jauh lebih dingin daripada logam cair (1.700°C)!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAB 2: ANATOMI CETAKAN & SALURAN TUANG -->
+    <section id="bab-2" class="section-open section-open--red reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker">Langkah 02 · Bedah Sistem Cetakan</span>
+          <h2 class="section-headline">Mengapa tidak dituang langsung seperti air ke gelas?</h2>
+        </div>
+        <p class="section-teacher-note">
+          Logam cair bersuhu 1.200–1.700°C berbahaya dan sangat berat. Jika dituang bebas langsung ke lubang pasir, dinding pasir akan rontok dan menyisakan cacat.
+        </p>
+      </div>
+
+      <div class="mold-layout">
+        <div class="svg-frame">
+          <svg viewBox="0 0 640 420" role="img" aria-label="Diagram interaktif penampang cetakan pasir dan sistem saluran tuang">
+            <!-- Flask / Kotak Rangka -->
+            <rect x="30" y="55" width="580" height="330" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="4" />
+            <!-- Sand particles background -->
+            <rect x="42" y="67" width="556" height="306" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+            <!-- Parting line -->
+            <line x1="30" y1="220" x2="610" y2="220" stroke="var(--outline)" stroke-width="2" stroke-dasharray="8 6" />
+            <text x="48" y="210" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">GARIS PISAH (PARTING LINE)</text>
+
+            <!-- Pouring Cup -->
+            <polygon id="svg-cup" class="svg-hotspot" onclick="selectMoldPart('cup')" points="90,45 170,45 148,95 112,95" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+            <!-- Down Sprue -->
+            <polygon id="svg-sprue" class="svg-hotspot" onclick="selectMoldPart('sprue')" points="115,95 145,95 138,265 122,265" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+            <!-- Runner -->
+            <rect id="svg-runner" class="svg-hotspot" onclick="selectMoldPart('runner')" x="122" y="245" width="178" height="22" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Hollow Cavity / Casting -->
+            <rect id="svg-cavity" class="svg-hotspot" onclick="selectMoldPart('cavity')" x="300" y="180" width="190" height="125" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Core (Inti di tengah rongga) -->
+            <rect id="svg-core" class="svg-hotspot" onclick="selectMoldPart('core')" x="360" y="160" width="70" height="165" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Riser -->
+            <rect id="svg-riser" class="svg-hotspot" onclick="selectMoldPart('riser')" x="435" y="45" width="46" height="135" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Labels with clean callouts -->
+            <rect x="64" y="15" width="132" height="24" fill="var(--primary)" />
+            <text x="130" y="31" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">CAWAN TUANG (CUP)</text>
+
+            <rect x="38" y="145" width="74" height="24" fill="var(--primary)" />
+            <text x="75" y="161" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">SPRUE</text>
+
+            <rect x="165" y="280" width="90" height="24" fill="var(--primary)" />
+            <text x="210" y="296" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">RUNNER</text>
+
+            <rect x="498" y="228" width="94" height="24" fill="var(--primary)" />
+            <text x="545" y="244" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">RONGGA COR</text>
+
+            <rect x="348" y="335" width="94" height="24" fill="var(--tertiary)" />
+            <text x="395" y="351" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-tertiary)">INTI (CORE)</text>
+
+            <rect x="415" y="15" width="90" height="24" fill="var(--primary)" />
+            <text x="460" y="31" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">RISER</text>
+
+            <text x="395" y="398" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">KLIK BAGIAN BERWARNA PADA DIAGRAM UNTUK PENJELASAN GURU</text>
+          </svg>
+        </div>
+
+        <div class="stack">
+          <div class="part-list" role="group" aria-label="Pilih komponen cetakan">
+            <button type="button" class="part-btn is-active" id="btn-part-cup" onclick="selectMoldPart('cup')">
+              <span>1. Cawan Tuang</span><span>→</span>
+            </button>
+            <button type="button" class="part-btn" id="btn-part-sprue" onclick="selectMoldPart('sprue')">
+              <span>2. Down Sprue</span><span>→</span>
+            </button>
+            <button type="button" class="part-btn" id="btn-part-runner" onclick="selectMoldPart('runner')">
+              <span>3. Runner</span><span>→</span>
+            </button>
+            <button type="button" class="part-btn" id="btn-part-cavity" onclick="selectMoldPart('cavity')">
+              <span>4. Rongga Cor</span><span>→</span>
+            </button>
+            <button type="button" class="part-btn" id="btn-part-riser" onclick="selectMoldPart('riser')">
+              <span>5. Riser</span><span>→</span>
+            </button>
+            <button type="button" class="part-btn" id="btn-part-core" onclick="selectMoldPart('core')">
+              <span>6. Inti (Core)</span><span>→</span>
+            </button>
+          </div>
+
+          <div class="block block--yellow stack" id="mold-detail-panel" aria-live="polite">
+            <span class="kicker" id="mold-detail-kicker">Bagian 1 · Pintu Masuk</span>
+            <h3 id="mold-detail-title">Cawan Tuang (Pouring Cup)</h3>
+            <p id="mold-detail-desc">
+              Corong di bagian paling atas cetakan untuk menerima logam cair dari sendok tuang (ladle). Tujuannya menenangkan aliran logam agar tidak memercik dan tidak menyeret udara masuk ke dalam cetakan.
+            </p>
+            <p id="mold-detail-analogy">
+              <strong>Analogi Guru:</strong> Seperti corong minyak saat menuang bensin ke botol—aliran jadi terarah, tidak tumpah ke mana-mana, dan gelembung udaranya minimal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sifat Luar vs Dalam + Kelebihan/Kekurangan -->
+      <div class="grain-bar">
+        <div class="block stack">
+          <span class="tag tag--blue">Fenomena Pendinginan</span>
+          <h3>Mengapa Bagian Luar Keras &amp; Bagian Dalam Lebih Ulet?</h3>
+          <p>
+            Saat logam cair 1.700°C menyentuh dinding pasir bersuhu 30°C, perbedaan suhu yang ekstrem membuat tepi luar membeku sangat cepat. Terbentuklah butiran kristal (<em>grains</em>) yang halus dan kecil—sifatnya <strong>keras tetapi getas (brittle)</strong>.
+          </p>
+          <p>
+            Sebaliknya, bagian tengah yang lebih jauh dari pasir mendingin secara perlahan. Kristalnya sempat tumbuh besar membentuk struktur dendritik yang sifatnya <strong>lunak dan ulet (ductile)</strong>. Inilah mengapa sifat coran tidak seragam dari luar ke dalam!
+          </p>
+        </div>
+
+        <div class="block block--paper stack">
+          <span class="tag">Catatan Kritis Bengkel</span>
+          <h3>Dua Sisi Pengecoran Logam</h3>
+          <p>
+            <strong>Keunggulan:</strong> Cocok untuk geometri super rumit (blok mesin), biaya murah untuk produksi massal, mampu mencetak benda berukuran raksasa, serta kekerasan dapat diatur lewat laju pendinginan.
+          </p>
+          <p>
+            <strong>Keterbatasan:</strong> Permukaan kasar karena jejak butiran pasir (butuh penggerindaan/grinding lanjutan), padat karya (laborious), sifat mekanis kurang seragam, dan rentan <strong>cacat coran</strong> (gas terjebak, butiran pasir tercampur, atau oksidasi).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAB 3: POLA (PATTERN) -->
+    <section id="bab-3" class="section-open section-open--yellow reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker kicker--yellow">Langkah 03 · Pola (Pattern)</span>
+          <h2 class="section-headline">Bagaimana cara membuat rongga kosong di dalam pasir?</h2>
+        </div>
+        <p class="section-teacher-note">
+          Pasir tidak bisa dipahat begitu saja menjadi rongga kosong yang presisi. Kita butuh cetakan pembentuk rongga yang disebut Pola (Pattern).
+        </p>
+      </div>
+
+      <div class="split-2-1">
+        <div class="analogy-box">
+          <span class="analogy-label">Analogi Guru · Jejak Kaki di Pantai</span>
+          <h3>Pola Adalah Kaki Anda; Rongga Pasir Adalah Jejaknya</h3>
+          <p>
+            Pernah bermain di pantai? Anda menginjakkan kaki ke pasir basah, menimbunnya rapat, lalu mengangkat kaki Anda perlahan. Terbentuklah lubang kosong di pasir yang bentuknya persis kaki Anda. Jika lubang itu diisi cairan yang bisa membeku, jadilah patung kaki Anda!
+          </p>
+          <p>
+            Dalam pengecoran: <strong>kaki Anda itulah Pola (Pattern)</strong>—tiruan fisik (replika) dari benda akhir yang ingin dibuat. Pasir dipadatkan mengelilingi pola, kotak cetakan dibalik, pola dicabut keluar, barulah rongga kosong siap dituangi logam cair.
+          </p>
+        </div>
+
+        <div class="block stack">
+          <h3>Alur Praktik Membuat Rongga</h3>
+          <p>1. Siapkan <strong>pola</strong> (replika benda coran dengan ukuran yang sudah disesuaikan).</p>
+          <p>2. Masukkan ke kotak cetakan (flask), timbun dan padatkan pasir (ramming).</p>
+          <p>3. Balik kotak cetakan, lalu <strong>cabut pola</strong> secara hati-hati.</p>
+          <p>4. Rongga kosong terbentuk—siap dituangi logam cair!</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="block stack">
+          <span class="tag">Material 01</span>
+          <h3>Kayu (Jati / Mahoni)</h3>
+          <p>Paling umum untuk pengecoran pasir. Mudah dibentuk, tetapi di pabrik besar (seperti divisi mesin pesawat), ruang penyimpanan pola kayu wajib dijaga suhu dan kelembapannya agar kayu tidak memuai atau melengkung.</p>
+        </article>
+        <article class="block stack">
+          <span class="tag">Material 02</span>
+          <h3>Logam &amp; Paduan</h3>
+          <p>Aluminium, besi cor, baja, atau kuningan. Dipakai bila pola digunakan berulang-ulang untuk produksi massal agar tidak cepat aus saat dipadatkan pasir.</p>
+        </article>
+        <article class="block block--blue stack">
+          <span class="tag">Material 03 · Trik Cerdas</span>
+          <h3>Plastik / Busa (Thermocol)</h3>
+          <p>Massa jenisnya super ringan sehingga tidak perlu dicabut! Logam cair dituang langsung mengenai pola busa—busa langsung terbakar dan menguap menjadi gas, lalu logam menggantikan ruangnya.</p>
+        </article>
+        <article class="block stack">
+          <span class="tag">Material 04</span>
+          <h3>Lilin (Wax)</h3>
+          <p>Digunakan untuk metode presisi tinggi (<em>Investment Casting</em>), di mana pola lilin dilapisi keramik lalu lilinnya dilelehkan keluar sebelum logam cair masuk.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAB 4: KURVA PENDINGINAN & 3 PENYUSUTAN -->
+    <section id="bab-4" class="section-open section-open--blue reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker kicker--blue">Langkah 04 · Laboratorium Pendinginan</span>
+          <h2 class="section-headline">Rahasia Kurva Pendinginan: Mengapa Logam Menyusut 3 Kali?</h2>
+        </div>
+        <p class="section-teacher-note">
+          Ini bagian paling krusial di seluruh kuliah pengecoran! Geser garis waktu di bawah untuk melihat kapan Riser menyelamatkan coran, dan kapan giliran Pola yang harus bekerja.
+        </p>
+      </div>
+
+      <div class="split-2-1">
+        <div class="svg-frame stack">
+          <div class="control-group">
+            <label class="control-label" for="cooling-slider">
+              <span>Simulasi Waktu Pendinginan (A → D)</span>
+              <span id="cooling-stage-badge" class="tag">Titik A · Suhu Tuang</span>
+            </label>
+            <input type="range" id="cooling-slider" min="0" max="100" value="18" oninput="updateCoolingLab()">
+          </div>
+
+          <svg id="cooling-svg" viewBox="0 0 600 320" role="img" aria-label="Grafik kurva temperatur terhadap waktu selama pendinginan logam coran">
+            <!-- Gridlines -->
+            <line x1="70" y1="50" x2="565" y2="50" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="70" y1="145" x2="565" y2="145" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="5 5" />
+            <line x1="70" y1="260" x2="565" y2="260" stroke="var(--outline-variant)" stroke-width="1" />
+
+            <!-- Highlight band for B-C phase change -->
+            <rect x="200" y="30" width="165" height="240" fill="var(--surface-container-high)" />
+            <text x="282" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">B–C: PERUBAHAN FASA (CAIR + PADAT)</text>
+
+            <!-- Axes -->
+            <line x1="70" y1="25" x2="70" y2="275" stroke="var(--outline)" stroke-width="3" />
+            <line x1="70" y1="275" x2="570" y2="275" stroke="var(--outline)" stroke-width="3" />
+
+            <!-- Axis Labels -->
+            <text x="18" y="155" transform="rotate(-90 18 155)" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TEMPERATUR (T)</text>
+            <text x="320" y="305" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">WAKTU PENDINGINAN →</text>
+
+            <!-- Temp markers -->
+            <text x="62" y="54" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Tp</text>
+            <text x="62" y="149" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Tf</text>
+            <text x="62" y="264" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Ta</text>
+
+            <!-- Curve segments -->
+            <path d="M 90 50 L 200 145" stroke="var(--data-1)" stroke-width="4" stroke-linecap="square" fill="none" />
+            <path d="M 200 145 L 365 145" stroke="var(--data-2)" stroke-width="4" stroke-linecap="square" fill="none" />
+            <path id="curve-cd" d="M 365 145 L 540 260" stroke="var(--data-3)" stroke-width="4" stroke-linecap="square" fill="none" />
+
+            <!-- Segment direct labels -->
+            <rect x="108" y="70" width="84" height="22" fill="var(--primary)" />
+            <text x="150" y="85" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">A–B: CAIR</text>
+
+            <rect x="236" y="160" width="94" height="22" fill="var(--tertiary)" />
+            <text x="283" y="175" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-tertiary)">B–C: MEMBEKU</text>
+
+            <rect x="445" y="182" width="86" height="22" fill="var(--primary)" />
+            <text x="488" y="197" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">C–D: PADAT</text>
+
+            <!-- Key vertices A, B, C, D (square Bauhaus markers) -->
+            <rect x="84" y="44" width="12" height="12" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="90" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">A</text>
+
+            <rect x="194" y="139" width="12" height="12" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="194" y="131" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">B</text>
+
+            <rect x="359" y="139" width="12" height="12" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="366" y="131" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">C</text>
+
+            <rect x="534" y="254" width="12" height="12" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="545" y="246" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">D</text>
+
+            <!-- Moving interactive marker -->
+            <rect id="cooling-marker" x="104" y="61" width="16" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          </svg>
+        </div>
+
+        <div class="block stack lab-controls">
+          <div class="control-group">
+            <label class="control-label" for="alloy-select">Pilih Jenis Logam</label>
+            <select id="alloy-select" class="select-input" onchange="updateCoolingLab()">
+              <option value="normal">Logam Umum (Baja / Aluminium / Kuningan)</option>
+              <option value="gci">Kasus Khusus: Besi Cor Kelabu (Grey Cast Iron)</option>
+            </select>
+          </div>
+
+          <div class="block block--paper stack" id="cooling-explanation" aria-live="polite">
+            <span class="kicker" id="cool-kicker">Tahap A → B · Penyusutan Cair</span>
+            <h3 id="cool-title">Suhu Turun dari Tp ke Tf (Masih 100% Cair)</h3>
+            <p id="cool-body">
+              Dari suhu tuang (Tp) menuju titik beku (Tf), logam menyusut karena kontraksi termal. Karena masih cair sepenuhnya, kekurangan volume ini langsung diisi oleh cairan cadangan dari Riser.
+            </p>
+            <p id="cool-compensator" class="status-good">
+              Penangkal: Dikompensasi oleh RISER (waduk cairan).
+            </p>
+          </div>
+
+          <div class="block stack">
+            <span class="figure-label">Simulasi Ukuran Benda vs Rongga Cetakan</span>
+            <svg viewBox="0 0 280 96" role="img" aria-label="Perbandingan visual volume logam terhadap batas rongga cetakan">
+              <rect x="20" y="12" width="240" height="72" fill="var(--background)" stroke="var(--outline)" stroke-width="3" stroke-dasharray="6 4" />
+              <rect id="metal-volume-box" x="24" y="16" width="232" height="64" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+              <text id="metal-volume-text" x="140" y="53" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">VOLUME CAIR PENUH</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengecualian Grey Cast Iron -->
+      <div class="block block--yellow split-2-1">
+        <div class="stack">
+          <span class="kicker">Pengecualian Wajib Ingat!</span>
+          <h3>Besi Cor Kelabu (Grey Cast Iron): Mengapa Ia Justru Memuai?</h3>
+          <p>
+            Hampir semua logam menyusut saat dingin. Namun pada <strong>Besi Cor Kelabu</strong>, ketika mendingin di wujud padat, struktur atomnya berubah dari <strong>BCC</strong> (<em>Body-Centered Cubic</em>) menjadi <strong>HCP</strong> (<em>Hexagonal Closed Packing</em>) karena karbon berubah membentuk <strong>serpihan grafit (graphite flakes)</strong>.
+          </p>
+          <p>
+            Akibatnya volumenya <strong>MEMUAI (koefisien muai negatif)</strong>! Tetap ada sedikit penyusutan saat cair (A–B), tetapi sebagian terkompensasi oleh pemuaian padat tersebut. Konsekuensinya: <strong>ukuran Pola harus dibuat LEBIH KECIL daripada produk akhir (V<sub>pola</sub> / V<sub>coran</sub> &lt; 1)</strong>, dan pasir cetakan tidak boleh dipadatkan terlalu keras agar ada ruang untuk memuai!
+          </p>
+        </div>
+        <div class="block stack">
+          <span class="figure-label">Aturan Emas Kuliah</span>
+          <span class="figure-value">V<sub>pola</sub> &lt; V<sub>coran</sub></span>
+          <p class="figure-caption">Khusus untuk Besi Cor Kelabu karena efek pembentukan serpihan grafit saat pendinginan padat.</p>
+        </div>
+      </div>
+
+      <!-- Kalkulator Penyusutan Berurutan -->
+      <div class="block stack-lg">
+        <div class="split-2-1">
+          <div class="stack">
+            <span class="kicker kicker--blue">Praktik Hitungan Kelas</span>
+            <h3>Kalkulator Penyusutan Berurutan (Jangan Dijumlahkan!)</h3>
+            <p>
+              Jebakan ujian paling klasik: banyak mahasiswa menjumlahkan langsung penyusutan pembekuan (4%) + penyusutan padat (6%) menjadi 10%. <strong>Itu keliru!</strong> Kedua penyusutan terjadi berurutan: tahap C–D menyusutkan volume yang <em>sudah terlebih dahulu menyusut</em> di tahap B–C.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="loadShrinkPreset('cube')">Soal Kelas 1: Kubus 50 mm</button>
+            <button type="button" class="btn btn--secondary" onclick="loadShrinkPreset('sphere')">Soal Kelas 2: Bola 20 mm</button>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="control-group">
+            <label class="control-label" for="calc-shape">Bentuk Benda</label>
+            <select id="calc-shape" class="select-input" onchange="calculateShrinkage()">
+              <option value="cube">Kubus (Sisi mm)</option>
+              <option value="sphere">Bola (Diameter mm)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="calc-size">Ukuran Awal (mm)</label>
+            <input type="number" id="calc-size" class="num-input" value="50" min="1" max="1000" step="1" oninput="calculateShrinkage()">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="calc-bc">Penyusutan Pembekuan B–C (%)</label>
+            <input type="number" id="calc-bc" class="num-input" value="4" min="0" max="25" step="0.5" oninput="calculateShrinkage()">
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="control-group">
+            <label class="control-label" for="calc-cd">Kontraksi Padat C–D (%)</label>
+            <input type="number" id="calc-cd" class="num-input" value="6" min="0" max="25" step="0.5" oninput="calculateShrinkage()">
+          </div>
+          <div class="block block--paper">
+            <span class="figure-label">Volume Akhir Benar</span>
+            <span class="figure-value" id="calc-vol-out">112.800 mm³</span>
+            <span class="figure-caption" id="calc-formula-out">(1 - 0,06) × (1 - 0,04) × V_awal</span>
+          </div>
+          <div class="block block--yellow">
+            <span class="figure-label">Ukuran Akhir Benar (Tanpa Riser &amp; Pola)</span>
+            <span class="figure-value" id="calc-dim-out">48,32 mm</span>
+            <span class="figure-caption" id="calc-compare-out">Bandingkan cara salah (dijumlah): 48,27 mm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAB 5: 5 KELONGGARAN POLA & ATURAN LUBANG -->
+    <section id="bab-5" class="section-open section-open--red reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker">Langkah 05 · 5 Kelonggaran Pola</span>
+          <h2 class="section-headline">Mengapa ukuran Pola hampir tak pernah sama dengan produk akhir?</h2>
+        </div>
+        <p class="section-teacher-note">
+          Seperti membeli baju katun agak longgar sebelum dicuci, pembuat pola harus mengantisipasi 5 hal yang terjadi selama pencetakan dan pendinginan.
+        </p>
+      </div>
+
+      <div class="allowance-tabs" role="tablist" aria-label="Lima jenis kelonggaran pola">
+        <button type="button" class="tab-btn is-active" id="tab-allow-0" onclick="selectAllowance(0)">1. Shrinkage (Penyusutan)</button>
+        <button type="button" class="tab-btn" id="tab-allow-1" onclick="selectAllowance(1)">2. Draft (Kemiringan)</button>
+        <button type="button" class="tab-btn" id="tab-allow-2" onclick="selectAllowance(2)">3. Machining (Pemesinan)</button>
+        <button type="button" class="tab-btn" id="tab-allow-3" onclick="selectAllowance(3)">4. Shake (Ketukan)</button>
+        <button type="button" class="tab-btn" id="tab-allow-4" onclick="selectAllowance(4)">5. Distortion (Melengkung)</button>
+      </div>
+
+      <div class="split-2-1 block" id="allowance-stage" aria-live="polite">
+        <div class="stack">
+          <span class="tag" id="allow-sign-tag">Kelonggaran Positif (+) · Tahap C–D</span>
+          <h3 id="allow-title">1. Kelonggaran Penyusutan (Shrinkage / Contraction Allowance)</h3>
+          <p id="allow-desc">
+            Karena logam padat (tahap C–D) menyusut saat turun ke suhu ruangan sesuai rumus ΔL = L · α · ΔT, ukuran pola harus dibuat lebih besar agar hasil akhir yang menyusut tepat mengenai target desain. (Pengecualian: Besi Cor Kelabu justru negatif!)
+          </p>
+          <p id="allow-analogy">
+            <strong>Analogi Guru:</strong> Membeli celana berbahan katun satu ukuran lebih panjang karena tahu setelah dicuci dan dijemur bahan akan mengerut pas ke ukuran kaki Anda.
+          </p>
+        </div>
+        <div class="svg-frame">
+          <svg id="allow-svg" viewBox="0 0 280 180" role="img" aria-label="Ilustrasi visual kelonggaran pola">
+            <rect x="55" y="30" width="170" height="120" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="75" y="45" width="130" height="90" fill="var(--background)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="140" y="95" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TARGET CORAN</text>
+            <text x="140" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">POLA DIBUAT LEBIH BESAR</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Simulator Dimensi Luar vs Lubang Dalam -->
+      <div class="block block--paper stack-lg">
+        <div class="split-2-1">
+          <div class="stack">
+            <span class="kicker kicker--blue">Bengkel Interaktif · Jebakan Dimensi Lubang</span>
+            <h3>Contoh Soal Kelas: Balok 100 × 150 × 80 mm dengan Lubang Ø 50 mm</h3>
+            <p>
+              Permukaan hasil coran pasir itu kasar, sehingga harus dikikis lewat pemesinan. Untuk sisi luar, ukuran pola <strong>ditambah</strong> agar setelah dikikis ukurannya pas. <strong>Tetapi hati-hati pada lubang di tengah!</strong> Saat lubang dibor/dibubut untuk dihaluskan, diameternya justru membesar—jadi di pola, diameter lubang harus <strong>DIKURANGI</strong>!
+            </p>
+          </div>
+          <div class="stack">
+            <div class="control-group">
+              <label class="control-label" for="mach-slider">
+                <span>Kelonggaran Pemesinan per Permukaan</span>
+                <span id="mach-val-label">1,0 mm</span>
+              </label>
+              <input type="range" id="mach-slider" min="0" max="3" step="0.5" value="1" oninput="updatePatternWorkshop()">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="shake-slider">
+                <span>Kelonggaran Ketukan / Rapping (Negatif)</span>
+                <span id="shake-val-label">0,0 mm</span>
+              </label>
+              <input type="range" id="shake-slider" min="0" max="2" step="0.5" value="0" oninput="updatePatternWorkshop()">
+            </div>
+          </div>
+        </div>
+
+        <div class="split-1-1">
+          <div class="svg-frame">
+            <svg viewBox="0 0 360 220" role="img" aria-label="Skema tampak depan dimensi luar pola dan lubang dalam">
+              <!-- Outer pattern -->
+              <rect x="45" y="30" width="270" height="150" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+              <!-- Target casting outline -->
+              <rect x="57" y="42" width="246" height="126" fill="var(--background)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4" />
+              <!-- Target hole (dashed larger) -->
+              <circle cx="180" cy="105" r="40" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 4" />
+              <!-- Pattern hole (solid smaller) -->
+              <circle id="svg-hole-pattern" cx="180" cy="105" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+              <text x="180" y="101" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">LUBANG POLA</text>
+              <text id="svg-hole-text" x="180" y="116" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Ø 48,0 mm</text>
+              <text x="180" y="20" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">GARIS KUNING: EXTRA UNTUK PEMESINAN LUAR</text>
+              <text x="180" y="202" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">GARIS BIRU PUTUS: TARGET LUBANG AKHIR (50 mm)</text>
+            </svg>
+          </div>
+
+          <div class="stack">
+            <div class="block">
+              <span class="figure-label">Dimensi Luar Pola (P × L × T)</span>
+              <span class="figure-value" id="out-ext-dim">102 × 152 × 82 mm</span>
+              <span class="figure-caption">Target akhir 100 × 150 × 80 mm (+2 × kelonggaran pemesinan − efek ketukan).</span>
+            </div>
+            <div class="block block--blue">
+              <span class="figure-label">Diameter Lubang di Pola (Dimensi Dalam)</span>
+              <span class="figure-value" id="out-hole-dim">48,0 mm</span>
+              <span class="figure-caption">Target lubang akhir 50 mm. Dibuat lebih kecil supaya saat dibor/dibubut ukurannya naik tepat ke 50 mm!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Penyusutan Material -->
+      <div class="stack">
+        <h3>Perbandingan Penyusutan Padat Berbagai Logam (per 1 Meter Panjang)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Material Logam</th>
+                <th class="num-col">Penyusutan (mm / m)</th>
+                <th>Catatan Penting dari Kuliah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bismuth &amp; Invar</strong></td>
+                <td class="num-col">0 mm/m</td>
+                <td>Material khusus tanpa penyusutan saat dingin maupun dipanaskan.</td>
+              </tr>
+              <tr>
+                <td><strong>Besi Cor (Cast Iron)</strong></td>
+                <td class="num-col">10 mm/m</td>
+                <td>Penyusutan paling kecil di antara logam teknik umum.</td>
+              </tr>
+              <tr>
+                <td><strong>Aluminium</strong></td>
+                <td class="num-col">13 mm/m</td>
+                <td>Penyusutan padat sedang, tetapi <strong>penyusutan cair &amp; pembekuan (A–C) terbesar</strong>—butuh Riser besar!</td>
+              </tr>
+              <tr>
+                <td><strong>Tembaga (Copper)</strong></td>
+                <td class="num-col">17 mm/m</td>
+                <td>Menyusut cukup tinggi pada wujud padat.</td>
+              </tr>
+              <tr>
+                <td><strong>Baja (Steel)</strong></td>
+                <td class="num-col">20 mm/m</td>
+                <td>Titik lebur tinggi, membutuhkan kelonggaran pola besar.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Kuningan (Brass)</strong></td>
+                <td class="num-col">24 mm/m</td>
+                <td><strong>Penyusutan padat tertinggi!</strong> Membutuhkan ukuran Pola paling besar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BAB 6: UJI PAHAM ALA KELAS PAK DOSEN -->
+    <section id="bab-6" class="section-open section-open--black reveal">
+      <div class="section-header-grid">
+        <div>
+          <span class="kicker">Langkah 06 · Evaluasi Mandiri</span>
+          <h2 class="section-headline">Uji Paham: 6 Pertanyaan Klasik di Kelas</h2>
+        </div>
+        <p class="section-teacher-note">
+          Pilih jawaban yang menurut Anda paling tepat. Setiap pilihan langsung menampilkan pembahasan guru—termasuk soal jebakan yang sering mengecoh mahasiswa!
+        </p>
+      </div>
+
+      <div class="block block--yellow quiz-scorebar">
+        <div>
+          <span class="figure-label">Skor Pemahaman Anda</span>
+          <span class="figure-value" id="quiz-score-display">0 / 6</span>
+        </div>
+        <button type="button" class="btn btn--secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Semua Soal</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="footer-note">
+      <strong>Catatan Sumber Materi:</strong>
+      <p>
+        Disusun dan diadaptasi ke dalam bahasa Indonesia dari transkrip kuliah <em>Manufacturing and Industrial Engineering L1 (Metal Casting)</em> oleh IITians GATE CLASSES — IGC, mencakup pengantar manufaktur, sistem saluran cetak, kurva pendinginan, perhitungan penyusutan berurutan, serta kelonggaran pola dan latihan kelas.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Data untuk Inspektor Cetakan Pasir (Bab 2)
+    const MOLD_PARTS = {
+      cup: {
+        kicker: `Bagian 1 · Pintu Masuk`,
+        title: `Cawan Tuang (Pouring Cup)`,
+        desc: `Corong di bagian paling atas cetakan untuk menerima logam cair dari sendok tuang (ladle). Tujuannya menenangkan aliran logam agar tidak memercik dan tidak menyeret udara masuk ke dalam cetakan.`,
+        analogy: `Analogi Guru: Seperti corong saat menuang minyak ke botol—aliran jadi terarah, tidak tumpah ke mana-mana, dan gelembung udaranya minimal.`
+      },
+      sprue: {
+        kicker: `Bagian 2 · Saluran Vertikal`,
+        title: `Saluran Turun (Down Sprue)`,
+        desc: `Saluran tegak berbentuk agak tirus (mengecil ke bawah) yang menghubungkan cawan tuang ke dasar cetakan. Bentuk tirusnya mencegah terjadinya ruang hampa yang bisa mengisap udara luar masuk ke logam cair.`,
+        analogy: `Analogi Guru: Seperti perosotan air yang menyempit agar aliran tetap penuh dan rapat, tidak pecah berantakan saat jatuh ke bawah.`
+      },
+      runner: {
+        kicker: `Bagian 3 · Jalur Mendatar`,
+        title: `Saluran Pengarah (Runner)`,
+        desc: `Saluran horizontal di bagian dasar yang mendistribusikan logam cair secara halus menuju rongga cetakan utama sehingga tidak menghantam dinding pasir dengan kecepatan tinggi.`,
+        analogy: `Analogi Guru: Seperti selokan irigasi mendatar yang membagi air tenang ke petak sawah agar tanah di petak sawah tidak tergerus.`
+      },
+      cavity: {
+        kicker: `Bagian 4 · Bentuk Produk`,
+        title: `Rongga Cetakan (Hollow Cavity)`,
+        desc: `Ruang kosong di dalam pasir yang dibentuk oleh Pola (Pattern). Ketika logam cair mengisi penuh ruang ini lalu membeku, jadilah produk coran akhir.`,
+        analogy: `Analogi Guru: Persis seperti ruang kosong di dalam cetakan es batu—bentuk rongganya menentukan bentuk hasil akhirnya.`
+      },
+      riser: {
+        kicker: `Bagian 5 · Waduk Cadangan`,
+        title: `Penambah (Riser)`,
+        desc: `Waduk penyimpan cadangan logam cair yang diletakkan di atas rongga coran. Saat logam di dalam rongga menyusut pada fasa cair (A–B) dan fasa pembekuan (B–C), riser mengalirkan cairan tambahan agar coran tidak berlubang atau kempis!`,
+        analogy: `Analogi Guru: Seperti tangki tandon air di atap rumah—kalau air di pipa bawah berkurang, air dari tandon langsung turun mengisi.`
+      },
+      core: {
+        kicker: `Bagian 6 · Pembentuk Lubang`,
+        title: `Inti (Core)`,
+        desc: `Sisipan pasir padat yang diletakkan di tengah rongga cetakan agar logam cair tidak mengisi bagian tersebut. Setelah logam membeku, pasir inti dihancurkan dan dikeluarkan sehingga terbentuk bagian berlubang (hollow section).`,
+        analogy: `Analogi Guru: Seperti menaruh gelas terbalik di tengah loyang agar puding yang tercetak berbentuk cincin berlubang di tengah.`
+      }
+    };
+
+    function selectMoldPart(partKey) {
+      const data = MOLD_PARTS[partKey];
+      if (!data) return;
+
+      const keys = Object.keys(MOLD_PARTS);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById('btn-part-' + k);
+        if (btn) {
+          if (k === partKey) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+        const svgEl = document.getElementById('svg-' + k);
+        if (svgEl) {
+          svgEl.setAttribute('stroke-width', k === partKey ? '5' : '3');
+        }
+      }
+
+      const kickerEl = document.getElementById('mold-detail-kicker');
+      const titleEl = document.getElementById('mold-detail-title');
+      const descEl = document.getElementById('mold-detail-desc');
+      const analogyEl = document.getElementById('mold-detail-analogy');
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (analogyEl) analogyEl.innerHTML = `<strong>Analogi Guru:</strong> ` + data.analogy.replace(`Analogi Guru: `, ``);
+    }
+
+    // Kurva Pendinginan Lab (Bab 4)
+    function updateCoolingLab() {
+      const slider = document.getElementById('cooling-slider');
+      const alloySel = document.getElementById('alloy-select');
+      if (!slider || !alloySel) return;
+
+      const val = Number(slider.value);
+      const isGci = alloySel.value === 'gci';
+
+      const marker = document.getElementById('cooling-marker');
+      const badge = document.getElementById('cooling-stage-badge');
+      const kicker = document.getElementById('cool-kicker');
+      const title = document.getElementById('cool-title');
+      const body = document.getElementById('cool-body');
+      const comp = document.getElementById('cool-compensator');
+      const volBox = document.getElementById('metal-volume-box');
+      const volText = document.getElementById('metal-volume-text');
+      const curveCd = document.getElementById('curve-cd');
+
+      if (curveCd) {
+        curveCd.setAttribute('stroke', isGci ? 'var(--tertiary)' : 'var(--data-3)');
+      }
+
+      // Compute marker coordinates along A(90,50) -> B(200,145) -> C(365,145) -> D(540,260)
+      let mx = 90;
+      let my = 50;
+      if (val <= 30) {
+        const t = val / 30;
+        mx = 90 + t * (200 - 90);
+        my = 50 + t * (145 - 50);
+      } else if (val <= 65) {
+        const t = (val - 30) / 35;
+        mx = 200 + t * (365 - 200);
+        my = 145;
+      } else {
+        const t = (val - 65) / 35;
+        mx = 365 + t * (540 - 365);
+        my = 145 + t * (260 - 145);
+      }
+      if (marker) {
+        marker.setAttribute('x', String(mx - 8));
+        marker.setAttribute('y', String(my - 8));
+      }
+
+      if (val <= 30) {
+        if (badge) badge.textContent = `A → B · Penyusutan Cair`;
+        if (kicker) kicker.textContent = `Tahap A → B · Wujud 100% Cair`;
+        if (title) title.textContent = `Suhu Turun dari Tp ke Titik Beku (Tf)`;
+        if (body) {
+          body.textContent = isGci
+            ? `Pada Besi Cor Kelabu sekalipun, saat masih berwujud cair (A → B) logam tetap mengalami sedikit penyusutan volume karena suhu turun.`
+            : `Dari suhu tuang (Tp) turun menuju titik beku (Tf), volume cairan mulai berkontraksi karena kontraksi termal. Logam masih mengalir bebas.`;
+        }
+        if (comp) {
+          comp.className = `status-good`;
+          comp.textContent = `Penangkal: Dikompensasi oleh RISER (cairan cadangan terus masuk).`;
+        }
+        if (volBox && volText) {
+          const shrinkPx = (val / 30) * 14;
+          volBox.setAttribute('width', String(232 - shrinkPx));
+          volBox.setAttribute('fill', 'var(--secondary)');
+          volText.textContent = `CAIR MENYUSUT (RISER MENGISI)`;
+          volText.setAttribute('fill', 'var(--on-primary)');
+        }
+      } else if (val <= 65) {
+        if (badge) badge.textContent = `B → C · Pembekuan`;
+        if (kicker) kicker.textContent = `Tahap B → C · Perubahan Fasa (Suhu Tetap)`;
+        if (title) title.textContent = `Cair Berubah Menjadi Padat pada Suhu Tf`;
+        if (body) {
+          body.textContent = `Perhatikan grafik mendatar! Suhu tidak turun karena energi panas dilepaskan untuk mengubah fasa cair menjadi padat. Di tengah B–C terdapat campuran cair + padat, dan volume kembali menyusut.`;
+        }
+        if (comp) {
+          comp.className = `status-good`;
+          comp.textContent = `Penangkal: Masih dikompensasi oleh RISER karena fasa cair masih tersedia.`;
+        }
+        if (volBox && volText) {
+          const shrinkPx = 14 + ((val - 30) / 35) * 18;
+          volBox.setAttribute('width', String(232 - shrinkPx));
+          volBox.setAttribute('fill', 'var(--primary-container)');
+          volText.textContent = `MEMBEKU (RISER MASIH BEKERJA)`;
+          volText.setAttribute('fill', 'var(--on-primary-container)');
+        }
+      } else {
+        if (badge) badge.textContent = isGci ? `C → D · Ekspansi Padat!` : `C → D · Kontraksi Padat`;
+        if (kicker) kicker.textContent = `Tahap C → D · Wujud 100% Padat`;
+        if (isGci) {
+          if (title) title.textContent = `Fenomena Unik: Besi Cor Kelabu Justru MEMUAI!`;
+          if (body) body.textContent = `Struktur kristal berubah dari BCC ke HCP akibat terbentuknya serpihan grafit (graphite flakes). Volumenya bertambah, dan sebagian mengompensasi penyusutan cair sebelumnya.`;
+          if (comp) {
+            comp.className = `status-warn`;
+            comp.textContent = `Penangkal: Riser sudah beku! Pola wajib dibuat LEBIH KECIL daripada coran akhir.`;
+          }
+          if (volBox && volText) {
+            const expandPx = ((val - 65) / 35) * 16;
+            volBox.setAttribute('width', String(216 + expandPx));
+            volBox.setAttribute('fill', 'var(--tertiary)');
+            volText.textContent = `MEMUAI! (POLA HARUS KECIL)`;
+            volText.setAttribute('fill', 'var(--on-tertiary)');
+          }
+        } else {
+          if (title) title.textContent = `Suhu Turun ke Suhu Ruang (Ta) — Logam Sudah Kaku`;
+          if (body) body.textContent = `Benda sudah membeku total. Saat suhunya terus turun menuju suhu ruangan (Ta), benda padat tetap menyusut. Di tahap ini Riser tidak lagi bisa menyalurkan cairan!`;
+          if (comp) {
+            comp.className = `status-bad`;
+            comp.textContent = `Penangkal: Riser tak bisa menolong! Wajib dikompensasi oleh UKURAN POLA (Shrinkage Allowance).`;
+          }
+          if (volBox && volText) {
+            const shrinkPx = 32 + ((val - 65) / 35) * 26;
+            volBox.setAttribute('width', String(232 - shrinkPx));
+            volBox.setAttribute('fill', 'var(--primary)');
+            volText.textContent = `PADAT MENYUSUT (POLA YANG MENJAGA)`;
+            volText.setAttribute('fill', 'var(--on-primary)');
+          }
+        }
+      }
+    }
+
+    // Kalkulator Penyusutan Berurutan (Bab 4)
+    function loadShrinkPreset(preset) {
+      const shapeEl = document.getElementById('calc-shape');
+      const sizeEl = document.getElementById('calc-size');
+      const bcEl = document.getElementById('calc-bc');
+      const cdEl = document.getElementById('calc-cd');
+      if (!shapeEl || !sizeEl || !bcEl || !cdEl) return;
+
+      if (preset === 'cube') {
+        shapeEl.value = 'cube';
+        sizeEl.value = '50';
+        bcEl.value = '4';
+        cdEl.value = '6';
+      } else {
+        shapeEl.value = 'sphere';
+        sizeEl.value = '20';
+        bcEl.value = '2';
+        cdEl.value = '4';
+      }
+      calculateShrinkage();
+    }
+
+    function calculateShrinkage() {
+      const shapeEl = document.getElementById('calc-shape');
+      const sizeEl = document.getElementById('calc-size');
+      const bcEl = document.getElementById('calc-bc');
+      const cdEl = document.getElementById('calc-cd');
+      const volOut = document.getElementById('calc-vol-out');
+      const formulaOut = document.getElementById('calc-formula-out');
+      const dimOut = document.getElementById('calc-dim-out');
+      const cmpOut = document.getElementById('calc-compare-out');
+
+      if (!shapeEl || !sizeEl || !bcEl || !cdEl || !volOut || !formulaOut || !dimOut || !cmpOut) return;
+
+      const shape = shapeEl.value;
+      const d = Math.max(1, Number(sizeEl.value) || 0);
+      const pBc = Math.min(50, Math.max(0, Number(bcEl.value) || 0)) / 100;
+      const pCd = Math.min(50, Math.max(0, Number(cdEl.value) || 0)) / 100;
+
+      const vInit = shape === 'cube' ? Math.pow(d, 3) : (4 / 3) * Math.PI * Math.pow(d / 2, 3);
+      const factorTrue = (1 - pBc) * (1 - pCd);
+      const factorWrong = Math.max(0.01, 1 - (pBc + pCd));
+
+      const vFinal = factorTrue * vInit;
+      const dimFinal = d * Math.cbrt(factorTrue);
+      const dimWrong = d * Math.cbrt(factorWrong);
+
+      volOut.textContent = vFinal.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ` mm³`;
+      formulaOut.textContent = `${(1 - pCd).toFixed(2).replace('.', ',')} × ${(1 - pBc).toFixed(2).replace('.', ',')} × V_awal`;
+      dimOut.textContent = dimFinal.toFixed(2).replace('.', ',') + ` mm`;
+      cmpOut.textContent = `Jika salah dijumlah langsung (${((pBc + pCd) * 100).toFixed(1).replace('.', ',')}%): ${dimWrong.toFixed(2).replace('.', ',')} mm`;
+    }
+
+    // 5 Kelonggaran Pola (Bab 5)
+    const ALLOWANCES = [
+      {
+        tag: `Kelonggaran Positif (+) · Tahap C–D`,
+        title: `1. Kelonggaran Penyusutan (Shrinkage / Contraction Allowance)`,
+        desc: `Karena logam padat (tahap C–D) menyusut saat turun ke suhu ruangan sesuai rumus ΔL = L · α · ΔT, ukuran pola harus dibuat lebih besar agar hasil akhir yang menyusut tepat mengenai target desain. (Pengecualian: Besi Cor Kelabu justru negatif!)`,
+        analogy: `Membeli celana berbahan katun satu ukuran lebih panjang karena tahu setelah dicuci bahan akan mengerut pas ke ukuran kaki Anda.`,
+        svg: `
+          <rect x="55" y="30" width="170" height="120" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <rect x="75" y="45" width="130" height="90" fill="var(--background)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4" />
+          <text x="140" y="95" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TARGET CORAN</text>
+          <text x="140" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">POLA DIBUAT LEBIH BESAR</text>
+        `
+      },
+      {
+        tag: `Kelonggaran Bentuk · Kemudahan Cabut`,
+        title: `2. Kelonggaran Kemiringan (Draft / Taper Allowance)`,
+        desc: `Dinding vertikal pola yang tegak lurus 90° akan bergesekan dan merusak dinding pasir saat dicabut. Oleh karena itu, sisi tegak diberi kemiringan tipis (tirus) supaya pola meluncur keluar dengan mulus.`,
+        analogy: `Persis seperti ember plastik atau gelas minum yang bagian atasnya sedikit lebih lebar dari dasarnya agar tidak nyangkut saat ditumpuk dan dilepas.`,
+        svg: `
+          <polygon points="65,35 215,35 195,145 85,145" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="85" y1="35" x2="85" y2="145" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="195" y1="35" x2="195" y2="145" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="140" y="95" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">DINDING MIRING (TAPER)</text>
+          <text x="140" y="24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">TARIK KE ATAS DENGAN MULUS ↑</text>
+        `
+      },
+      {
+        tag: `Kelonggaran Positif Luar / Negatif Lubang`,
+        title: `3. Kelonggaran Pemesinan (Machining / Finish Allowance)`,
+        desc: `Permukaan coran pasir masih kasar, sehingga nanti harus dirapikan dengan mesin bubut, frais, atau gerinda. Dimensi luar pola ditambah agar ada sisa daging untuk dikikis. Ingat: untuk dimensi lubang dalam, pola justru DIKURANGI!`,
+        analogy: `Seperti mengupas kulit nanas atau kentang—pilih buah yang sedikit lebih besar supaya daging bersihnya tidak kekecilan setelah kulitnya dikupas.`,
+        svg: `
+          <rect x="55" y="30" width="170" height="120" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <rect x="70" y="45" width="140" height="90" fill="var(--background)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4" />
+          <circle cx="140" cy="90" r="26" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="140" cy="90" r="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="140" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">LUAR + · LUBANG −</text>
+        `
+      },
+      {
+        tag: `Kelonggaran Negatif (−) · Faktor Keterampilan`,
+        title: `4. Kelonggaran Ketukan / Guncangan (Shake / Rapping Allowance)`,
+        desc: `Sebelum mencabut pola dari pasir yang menjepitnya, pekerja mengetuk atau menggoyangkan pola sedikit agar longgar. Getaran ini membuat rongga pasir sedikit membesar! Karena itu, ukuran pola dikurangi sebagai kompensasi.`,
+        analogy: `Saat mencabut pasak kayu yang tertancap di tanah, Anda menggoyangkannya ke kiri dan kanan. Lubang tanah otomatis jadi lebih lebar daripada pasaknya!`,
+        svg: `
+          <rect x="75" y="35" width="130" height="110" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 4" />
+          <rect x="88" y="45" width="104" height="90" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <text x="140" y="95" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">← POLA DIGOYANG →</text>
+          <text x="140" y="24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">RONGGA PASIR MELEBAR</text>
+        `
+      },
+      {
+        tag: `Kelonggaran Bentuk · Anti-Melengkung`,
+        title: `5. Kelonggaran Distorsi (Distortion / Camber Allowance)`,
+        desc: `Pada benda yang panjang dan tipis (rasio panjang terhadap tebal L/t tinggi, misalnya bentuk huruf U atau L), tegangan sisa pendinginan membuat coran melengkung. Pola sengaja dibuat melengkung ke arah berlawanan agar saat dingin lurus kembali.`,
+        analogy: `Jika sebuah papan kayu tipis cenderung melengkung ke atas saat dijemur, tukang kayu memapas atau melengkungkannya sedikit ke bawah terlebih dahulu.`,
+        svg: `
+          <path d="M 50 110 Q 140 55 230 110" fill="none" stroke="var(--outline)" stroke-width="10" stroke-linecap="square" />
+          <path d="M 50 110 L 230 110" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4" />
+          <text x="140" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">POLA DILENGKUNGKAN BALIK</text>
+          <text x="140" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">HASIL AKHIR MENJADI LURUS</text>
+        `
+      }
+    ];
+
+    function selectAllowance(idx) {
+      const item = ALLOWANCES[idx];
+      if (!item) return;
+
+      for (let i = 0; i < ALLOWANCES.length; i++) {
+        const btn = document.getElementById('tab-allow-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+
+      const tagEl = document.getElementById('allow-sign-tag');
+      const titleEl = document.getElementById('allow-title');
+      const descEl = document.getElementById('allow-desc');
+      const analogyEl = document.getElementById('allow-analogy');
+      const svgEl = document.getElementById('allow-svg');
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (analogyEl) analogyEl.innerHTML = `<strong>Analogi Guru:</strong> ` + item.analogy;
+      if (svgEl) svgEl.innerHTML = item.svg;
+    }
+
+    // Bengkel Dimensi Luar vs Lubang (Bab 5)
+    function updatePatternWorkshop() {
+      const machSlider = document.getElementById('mach-slider');
+      const shakeSlider = document.getElementById('shake-slider');
+      const machLabel = document.getElementById('mach-val-label');
+      const shakeLabel = document.getElementById('shake-val-label');
+      const extOut = document.getElementById('out-ext-dim');
+      const holeOut = document.getElementById('out-hole-dim');
+      const holeSvg = document.getElementById('svg-hole-pattern');
+      const holeText = document.getElementById('svg-hole-text');
+
+      if (!machSlider || !shakeSlider) return;
+
+      const mach = Number(machSlider.value);
+      const shake = Number(shakeSlider.value);
+
+      if (machLabel) machLabel.textContent = mach.toFixed(1).replace('.', ',') + ` mm`;
+      if (shakeLabel) shakeLabel.textContent = shake.toFixed(1).replace('.', ',') + ` mm`;
+
+      // External: +2 * mach (each surface), -shake (negative allowance)
+      const pL = Math.max(50, 100 + 2 * mach - shake);
+      const pW = Math.max(50, 150 + 2 * mach - shake);
+      const pH = Math.max(40, 80 + 2 * mach - shake);
+      // Internal hole: -2 * mach (machining enlarges hole), +shake (shaking enlarges mold cavity so pattern hole shrinks/Wait: outer shakes out; for hole inside, rapping shakes core/hole outward? In lecture, focus on machining: 50 -> 50 - 2*mach = 48)
+      const pHole = Math.max(20, 50 - 2 * mach);
+
+      if (extOut) {
+        extOut.textContent = `${pL.toFixed(1).replace('.0', '').replace('.', ',')} × ${pW.toFixed(1).replace('.0', '').replace('.', ',')} × ${pH.toFixed(1).replace('.0', '').replace('.', ',')} mm`;
+      }
+      if (holeOut) {
+        holeOut.textContent = pHole.toFixed(1).replace('.', ',') + ` mm`;
+      }
+      if (holeText) {
+        holeText.textContent = `Ø ` + pHole.toFixed(1).replace('.', ',') + ` mm`;
+      }
+      if (holeSvg) {
+        const radiusPx = 40 * (pHole / 50);
+        holeSvg.setAttribute('r', String(radiusPx));
+      }
+    }
+
+    // Kuis Kelas (Bab 6)
+    const QUIZ_DATA = [
+      {
+        q: `1. Penyusutan logam selama pendinginan di dalam cetakan mencakup tahap apa saja?`,
+        options: [
+          `Hanya penyusutan fasa padat saja`,
+          `Penyusutan cair dan penyusutan pembekuan saja`,
+          `Penyusutan cair (A–B), pembekuan (B–C), dan padat (C–D)`,
+          `Hanya saat logam menyentuh udara luar`
+        ],
+        answer: 2,
+        explain: `Betul! Selama pendinginan dari suhu tuang (Tp) hingga suhu ruang (Ta), logam melewati tiga tahap penyusutan: cair (A–B), perubahan fasa/pembekuan (B–C), dan padat (C–D).`
+      },
+      {
+        q: `2. Apa keunikan Besi Cor Kelabu (Grey Cast Iron) saat mendingin dari wujud cair ke padat?`,
+        options: [
+          `Tidak menyusut sama sekali sejak suhu tuang`,
+          `Penyusutan cair sebagian terkompensasi oleh pemuaian padat`,
+          `Menyusut dua kali lebih cepat daripada kuningan`,
+          `Harus dibuat dengan ukuran pola lebih besar daripada coran`
+        ],
+        answer: 1,
+        explain: `Tepat! Banyak yang mengira Besi Cor Kelabu tidak menyusut sama sekali—padahal saat masih cair ia tetap menyusut sedikit, lalu sebagian penyusutan itu dikompensasi oleh pemuaian saat membentuk serpihan grafit (BCC ke HCP).`
+      },
+      {
+        q: `3. Dalam pengecoran, siapa yang menanggung penyusutan padat (tahap C–D)?`,
+        options: [
+          `Ukuran Pola yang diperbesar (Shrinkage Allowance)`,
+          `Riser (waduk cadangan cairan)`,
+          `Cawan Tuang (Pouring Cup)`,
+          `Inti pasir (Core)`
+        ],
+        answer: 0,
+        explain: `Benar! Di tahap C–D logam sudah membeku total sehingga Riser tak bisa lagi mengalirkan cairan. Satu-satunya cara menjaga ukuran akhir adalah lewat kelonggaran ukuran Pola. (Riser bertugas di tahap A–B dan B–C).`
+      },
+      {
+        q: `4. Benda coran tipis dan panjang cenderung melengkung (warping) akibat pendinginan tak merata. Kelonggaran apa yang diberikan pada pola?`,
+        options: [
+          `Draft / Taper Allowance`,
+          `Shake / Rapping Allowance`,
+          `Distortion / Camber Allowance`,
+          `Machining Allowance`
+        ],
+        answer: 2,
+        explain: `Mantap! Melengkung (warping/distorsi) pada rasio panjang-tebal (L/t) besar dicegah dengan Distortion atau Camber Allowance—yakni melengkungkan pola ke arah berlawanan.`
+      },
+      {
+        q: `5. Di antara logam teknik berikut, manakah yang membutuhkan kelonggaran ukuran Pola terbesar akibat penyusutan padat tertinggi?`,
+        options: [
+          `Besi Cor (10 mm/m)`,
+          `Aluminium (13 mm/m)`,
+          `Baja (20 mm/m)`,
+          `Kuningan / Brass (24 mm/m)`
+        ],
+        answer: 3,
+        explain: `Benar! Kuningan (Brass) memiliki penyusutan padat terbesar (24 mm/m), sedangkan Aluminium terkenal memiliki penyusutan cair dan pembekuan terbesar sehingga butuh Riser besar.`
+      },
+      {
+        q: `6. Untuk membuat lubang berdiameter akhir 50 mm dengan kelonggaran pemesinan 1 mm per permukaan, berapa diameter lubang yang dibuat pada Pola?`,
+        options: [
+          `52 mm (ditambah 2 mm)`,
+          `50 mm (sama persis)`,
+          `48 mm (dikurangi 2 mm)`,
+          `49 mm (dikurangi 1 mm)`
+        ],
+        answer: 2,
+        explain: `Luar biasa! Pemesinan (pengeboran/bubut dalam) pada lubang akan membuang daging di sekeliling lubang sehingga lubang membesar (+1 mm di sisi kiri dan +1 mm di sisi kanan = +2 mm). Jadi pola lubang harus dibuat lebih kecil: 48 mm!`
+      }
+    ];
+
+    const quizState = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const item = QUIZ_DATA[i];
+        let optsHtml = ``;
+        const letters = [`A`, `B`, `C`, `D`];
+        for (let j = 0; j < item.options.length; j++) {
+          const picked = quizState[i];
+          let cls = `quiz-opt`;
+          if (picked !== undefined) {
+            if (j === item.answer) cls += ` is-correct`;
+            else if (j === picked) cls += ` is-wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz(${i}, ${j})">
+              <span class="step-num">${letters[j]}</span>
+              <span>${item.options[j]}</span>
+            </button>
+          `;
+        }
+
+        const picked = quizState[i];
+        const fbVisible = picked !== undefined ? ` is-visible` : ``;
+        const fbPrefix = picked === item.answer
+          ? `<span class="status-good">Jawaban Tepat! </span>`
+          : `<span class="status-bad">Kurang Tepat. </span>`;
+
+        html += `
+          <article class="quiz-card">
+            <h3>${item.q}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback${fbVisible}" aria-live="polite">
+              ${picked !== undefined ? fbPrefix + item.explain : ``}
+            </div>
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+
+      let score = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (quizState[i] === QUIZ_DATA[i].answer) score++;
+      }
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      quizState[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Semua Soal`;
+      }
+      const keys = Object.keys(quizState);
+      for (let i = 0; i < keys.length; i++) {
+        delete quizState[keys[i]];
+      }
+      renderQuiz();
+    }
+
+    // IntersectionObserver for section reveals
+    function initRevealObserver() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < reveals.length; i++) {
+          reveals[i].classList.add('is-visible');
+        }
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < reveals.length; i++) {
+        obs.observe(reveals[i]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectMoldPart('cup');
+      updateCoolingLab();
+      calculateShrinkage();
+      selectAllowance(0);
+      updatePatternWorkshop();
+      renderQuiz();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

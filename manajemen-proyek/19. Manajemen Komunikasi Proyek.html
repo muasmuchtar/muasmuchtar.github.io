@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Menguasai Manajemen Komunikasi Proyek — Panduan Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Extended semantic & component surface tokens */
+      --positive: #2b6e52;
+      --positive-bg: #ebf4ef;
+      --warning: #785008;
+      --warning-bg: #faf2dc;
+      --error-bg: #fdf0ee;
+      --tag-amber-bg: #f5e6c4;
+      --secondary-tint: #eef5f7;
+      --button-secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* 3. Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing dossier header & section bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Briefing components */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+    .amber-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Hero & Chapter Roadmap */
+    .hero-section {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .syllabus-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .syllabus-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .syllabus-link:hover {
+      background: var(--surface-container);
+      box-shadow: inset 0 -2px 0 var(--secondary);
+    }
+    .syllabus-link .syl-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .syllabus-link .syl-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid--reverse {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid--4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Bab 1: Stat Chart & Checklist */
+    .stat-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .stat-tile {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .stat-tile .value {
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+    }
+    .stat-tile--gold .value {
+      color: var(--tertiary);
+    }
+    .svg-stage {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .benefit-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .benefit-card h4 {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* 6 Questions Accordion */
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .q-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-btn:hover {
+      background: var(--surface-container);
+    }
+    .q-btn[aria-expanded="true"] {
+      background: var(--secondary-tint);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.96875rem;
+    }
+    .q-answer {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+    .q-answer[hidden] { display: none; }
+
+    /* Bab 2: Sender-Receiver Interactive Model & 11 Skills */
+    .model-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .model-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+    }
+    .model-feedback.is-warning {
+      border-left-color: var(--data-4);
+      background: var(--error-bg);
+    }
+    .model-feedback.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .skill-group {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .skill-group-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .skill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .skill-list li {
+      font-size: 0.9375rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+
+    /* Bab 3: 3-Process Stepper & ITTO */
+    .process-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .proc-tab {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .proc-tab:hover {
+      background: var(--surface-container);
+    }
+    .proc-tab[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: 0 2px 0 var(--primary);
+    }
+    .proc-tab[aria-selected="true"] .proc-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .proc-num {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .proc-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.25;
+    }
+    .itto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .itto-col {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .itto-col h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--section-rule);
+      color: var(--secondary);
+    }
+    .itto-col ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Bab 4: Methods & Decision Simulator */
+    .method-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .method-svg-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    select.field-control {
+      padding-right: var(--space-lg);
+    }
+    .recommendation-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--secondary-tint);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Bab 5: Toolbox & Report Anatomy */
+    .report-anatomy {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .anatomy-item {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Bab 6: Matrix Builder & Quiz */
+    .builder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      margin: 0;
+    }
+    .inline-status.is-error {
+      color: var(--error);
+    }
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not([disabled]) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .quiz-feedback[hidden] { display: none; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer.page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .stat-pair { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 760px) {
+      .hero-intro-grid,
+      .split-grid,
+      .split-grid--reverse,
+      .process-selector,
+      .itto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card,
+      .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO & PETA BELAJAR -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Modul Pembelajaran Interaktif</span>
+          <span class="dossier-meta">Manajemen Proyek · 6 Bab Sistematis</span>
+        </div>
+        <span class="dossier-meta">Pendekatan Pengajaran Bertahap</span>
+      </div>
+
+      <h1 class="title">Menguasai Manajemen Komunikasi Proyek: Langkah demi Langkah</h1>
+      <p class="standfirst">
+        Cara sistematis merencanakan, menyalurkan, dan mengendalikan informasi proyek agar setiap pesan tersampaikan kepada orang yang tepat, melalui saluran yang tepat, dan dipahami pada waktu yang tepat.
+      </p>
+
+      <div class="hero-intro-grid">
+        <div class="aside-box">
+          <div class="teacher-badge">
+            <i data-lucide="graduation-cap" aria-hidden="true" width="16" height="16"></i>
+            <span>Catatan Pengantar Pengajar</span>
+          </div>
+          <p class="prose">
+            Banyak proyek gagal bukan karena kekurangan keahlian teknis, melainkan karena informasi penting tersesat di jalan. Dalam modul ini, kita tidak sekadar menghafal definisi—kita akan belajar seperti di ruang kelas: mulai dari memahami mengapa komunikasi menyita hampir seluruh waktu manajer proyek, membedah anatomi pengirim dan penerima pesan, menelusuri tiga proses inti (<strong>Plan</strong>, <strong>Manage</strong>, <strong>Control</strong>), hingga mempraktikkan penyusunan Matriks Rencana Komunikasi Anda sendiri.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="dossier-meta">Target Hasil Belajar</span>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: var(--space-md); display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+            <li>Memahami alasan 90% waktu manajer proyek berpusat pada komunikasi.</li>
+            <li>Mampu membedakan input, alat, dan output dari 3 proses komunikasi.</li>
+            <li>Tepat memilih metode Interaktif, Push, atau Pull sesuai konteks risiko.</li>
+            <li>Mampu menyusun rencana komunikasi berbasis pemangku kepentingan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <nav aria-label="Peta Bab Pembelajaran" class="syllabus-nav">
+        <a class="syllabus-link" href="#bab-1">
+          <span class="syl-num">BAB 01</span>
+          <span class="syl-name">Fondasi, Fakta 90%, &amp; 6 Pertanyaan Wajib</span>
+        </a>
+        <a class="syllabus-link" href="#bab-2">
+          <span class="syl-num">BAB 02</span>
+          <span class="syl-name">Model Pesan &amp; 11 Keterampilan Kunci</span>
+        </a>
+        <a class="syllabus-link" href="#bab-3">
+          <span class="syl-num">BAB 03</span>
+          <span class="syl-name">3 Proses Inti (Plan · Manage · Control)</span>
+        </a>
+        <a class="syllabus-link" href="#bab-4">
+          <span class="syl-num">BAB 04</span>
+          <span class="syl-name">Metode Interaktif, Push, Pull &amp; Teknologi</span>
+        </a>
+        <a class="syllabus-link" href="#bab-5">
+          <span class="syl-num">BAB 05</span>
+          <span class="syl-name">Perangkat Alat &amp; Pelaporan Kinerja</span>
+        </a>
+        <a class="syllabus-link" href="#bab-6">
+          <span class="syl-num">BAB 06</span>
+          <span class="syl-name">Bengkel Matriks Rencana &amp; Kuis Uji</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- BAB 01 -->
+    <section id="bab-1" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 01</span>
+          <span class="dossier-meta">Fondasi &amp; Urgensi</span>
+        </div>
+        <span class="dossier-meta">Langkah 1 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Komunikasi adalah 90% dari pekerjaan nyata seorang manajer proyek</h2>
+
+      <div class="split-grid">
+        <div style="display: grid; gap: var(--space-md);">
+          <p class="prose">
+            <strong>Manajemen Komunikasi Proyek</strong> adalah sekumpulan proses yang memastikan seluruh komunikasi dalam proyek dikirim, diterima, dan benar-benar <em>dipahami</em> oleh anggota tim serta pemangku kepentingan pada waktu yang tepat.
+          </p>
+          <p class="prose">
+            Bayangkan sebuah proyek konstruksi atau pengembangan perangkat lunak: jadwal terbaik dan anggaran terketat sekalipun akan runtuh apabila tim lapangan tidak mengetahui perubahan spesifikasi, atau sponsor eksekutif baru mendengar risiko besar setelah terlambat. Oleh karena itu, rencana komunikasi bukan dokumen sekali jadi—ia harus dipantau dan ditinjau secara berkala untuk meminimalkan kesalahpahaman dan konflik.
+          </p>
+
+          <div class="aside-box">
+            <div class="teacher-badge">
+              <i data-lucide="lightbulb" aria-hidden="true" width="16" height="16"></i>
+              <span>Poin Penekanan Guru</span>
+            </div>
+            <p class="prose" style="font-size: 0.95rem;">
+              Perhatikan dua angka di samping: <strong>90%</strong> dan <strong>55%</strong>. Artinya, hampir seluruh hari kerja manajer proyek dihabiskan untuk berinteraksi—dan lebih dari separuh makna yang ditangkap lawan bicara datang dari bahasa tubuh, nada suara, serta ekspresi non-verbal, bukan sekadar teks di layar.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+            <span class="dossier-meta">Data Empiris Manajemen Proyek</span>
+            <span class="amber-tag">Fakta Kunci</span>
+          </div>
+
+          <div class="stat-pair">
+            <div class="stat-tile">
+              <div class="dossier-meta">Porsi Waktu Manajer Proyek</div>
+              <div class="value">90%</div>
+              <div class="muted-note">Dihabiskan untuk berkomunikasi internal &amp; eksternal</div>
+            </div>
+            <div class="stat-tile stat-tile--gold">
+              <div class="dossier-meta">Komunikasi Non-Verbal</div>
+              <div class="value">55%</div>
+              <div class="muted-note">Sinyal makna berasal dari isyarat non-verbal</div>
+            </div>
+          </div>
+
+          <svg class="svg-stage" viewBox="0 0 520 155" role="img" aria-label="Diagram proporsi 90 persen waktu komunikasi manajer proyek dan 55 persen komunikasi non-verbal">
+            <text x="0" y="16" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">ALOKASI WAKTU KERJA MANAJER PROYEK</text>
+            <rect x="0" y="24" width="468" height="28" rx="3" fill="var(--data-1)"></rect>
+            <rect x="470" y="24" width="50" height="28" rx="3" fill="var(--data-context)"></rect>
+            <text x="12" y="43" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-secondary)">Komunikasi Tim &amp; Stakeholder (90%)</text>
+            <text x="477" y="43" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">10%</text>
+
+            <text x="0" y="88" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">KOMPOSISI SINYAL KOMUNIKASI PROYEK</text>
+            <rect x="0" y="96" width="286" height="28" rx="3" fill="var(--data-2)"></rect>
+            <rect x="288" y="96" width="232" height="28" rx="3" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="12" y="115" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Non-Verbal: Gestur &amp; Nada (55%)</text>
+            <text x="298" y="115" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Verbal &amp; Tertulis (45%)</text>
+
+            <text x="0" y="146" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Sumber: AIMS — Project Communication Management</text>
+          </svg>
+
+          <div class="toggle-row">
+            <button type="button" class="btn btn-secondary is-active" id="btn-impact-good" aria-pressed="true" onclick="setImpactMode('good')">Jika Terkelola Sistematis</button>
+            <button type="button" class="btn btn-secondary" id="btn-impact-bad" aria-pressed="false" onclick="setImpactMode('bad')">Jika Tanpa Perencanaan</button>
+          </div>
+          <div id="impact-readout" class="model-feedback is-positive" style="margin-top: var(--space-sm);">
+            <strong>Dampak Positif:</strong> Tujuan proyek dan peran tiap anggota jernih, risiko terdeteksi dini, keputusan diambil berbasis fakta aktual, dan kepercayaan pemangku kepentingan meningkat.
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Manfaat -->
+      <div>
+        <h3 class="card-title" style="margin-bottom: var(--space-sm);">Delapan manfaat nyata komunikasi proyek yang terencana</h3>
+        <div class="card-grid--4">
+          <article class="benefit-card">
+            <span class="index-num">01</span>
+            <h4>Kejelasan Tujuan &amp; Peran</h4>
+            <p class="muted-note">Memastikan setiap anggota tim dan pemangku kepentingan memahami target serta batas tanggung jawabnya.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">02</span>
+            <h4>Pembaruan Tepat Waktu</h4>
+            <p class="muted-note">Seluruh pemangku kepentingan menerima kabar progres maupun potensi kendala sebelum menjadi krisis.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">03</span>
+            <h4>Keputusan Berbasis Informasi</h4>
+            <p class="muted-note">Menyediakan data relevan kepada pengambil keputusan yang tepat pada momen yang tepat.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">04</span>
+            <h4>Kepercayaan &amp; Keterlibatan</h4>
+            <p class="muted-note">Komunikasi yang terbuka dan transparan menumbuhkan rasa memiliki serta kepercayaan stakeholder.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">05</span>
+            <h4>Resolusi Konflik Dini</h4>
+            <p class="muted-note">Transparansi membantu mengenali gesekan antar tim sejak awal dan menyelesaikannya sebelum melebar.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">06</span>
+            <h4>Koordinasi Sumber Daya</h4>
+            <p class="muted-note">Anggota tim dapat menyinkronkan tenaga, waktu, dan anggaran secara efisien tanpa tumpang tindih.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">07</span>
+            <h4>Visibilitas Tugas Tim</h4>
+            <p class="muted-note">Semua orang mengetahui apa yang sedang dikerjakan rekan lainnya dan ketergantungan antar tugas.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="index-num">08</span>
+            <h4>Manajemen Risiko Cepat</h4>
+            <p class="muted-note">Risiko proyek yang dikomunikasikan segera dapat langsung dimitigasi sebelum merusak jadwal.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6 Pertanyaan Penting -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Daftar Periksa Perencanaan (Klik untuk membuka panduan guru)</span>
+          <span class="amber-tag">6 Pertanyaan Wajib</span>
+        </div>
+        <h3 class="card-title" style="margin-bottom: var(--space-md);">Enam pertanyaan yang harus Anda jawab sebelum mengirim satu pesan pun</h3>
+        <div class="q-grid">
+          <button type="button" class="q-btn" aria-expanded="true" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>1. Siapa butuh informasi apa, dan siapa yang berhak mengaksesnya?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Tidak semua pemangku kepentingan perlu detail teknis harian. Sponsor butuh ringkasan biaya dan risiko; tim teknis butuh spesifikasi rinci. Tetapkan hak akses agar data rahasia tetap aman.
+            </div>
+          </button>
+
+          <button type="button" class="q-btn" aria-expanded="false" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>2. Informasi apa saja yang mungkin dibutuhkan setiap orang dalam proyek?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Petakan kebutuhan spesifik sejak awal lewat Stakeholder Register—mulai dari status capaian, perubahan jadwal, persetujuan anggaran, hingga panduan operasional.
+            </div>
+          </button>
+
+          <button type="button" class="q-btn" aria-expanded="false" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>3. Di mana informasi proyek akan disimpan?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Tentukan satu repositori resmi (seperti portal intranet atau sistem manajemen proyek terpusat) agar dokumen tidak tersebar di obrolan pribadi atau surel yang hilang.
+            </div>
+          </button>
+
+          <button type="button" class="q-btn" aria-expanded="false" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>4. Dalam format apa informasi tersebut akan disimpan?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Tetapkan standar format: dasbor presentasi untuk eksekutif, analisis spreadsheet untuk keuangan, laporan tabel untuk status kerja, atau dokumen PDF untuk arsip formal.
+            </div>
+          </button>
+
+          <button type="button" class="q-btn" aria-expanded="false" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>5. Bagaimana cara informasi tersebut diambil kembali?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Atur penamaan berkas, indeks versi, dan izin folder sehingga siapa pun yang berwenang dapat menemukan dokumen terbaru atau catatan pelajaran (lessons learned) dalam hitungan detik.
+            </div>
+          </button>
+
+          <button type="button" class="q-btn" aria-expanded="false" onclick="toggleQuestion(this)">
+            <div class="q-head">
+              <span>6. Bagaimana mengelola zona waktu, kendala bahasa, dan lintas budaya?</span>
+              <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+            </div>
+            <div class="q-answer">
+              Pada tim global, gunakan ringkasan tertulis setelah rapat suara, pilih jam irisan yang adil, hindari idiom lokal yang membingungkan, dan hormati gaya komunikasi langsung vs tidak langsung antar budaya.
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02 -->
+    <section id="bab-2" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 02</span>
+          <span class="dossier-meta">Anatomi Pesan &amp; Keahlian Manajer</span>
+        </div>
+        <span class="dossier-meta">Langkah 2 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Mengirim pesan itu mudah; memastikan pesan dipahami adalah keterampilan inti</h2>
+
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Simulasi Interaktif: Model Komunikasi Pengirim–Penerima</span>
+          <span class="amber-tag">Uji Skenario</span>
+        </div>
+
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Dalam teori komunikasi proyek, ada pembagian tanggung jawab yang tegas: <strong>Pengirim</strong> wajib membuat informasi jelas dan lengkap, sedangkan <strong>Penerima</strong> wajib memastikan informasi diterima utuh dan dipahami maknanya. Pilih skenario di bawah ini untuk melihat bagaimana aliran pesan bekerja:
+        </p>
+
+        <div class="model-controls">
+          <button type="button" class="btn btn-secondary is-active" id="sim-btn-ideal" aria-pressed="true" onclick="setCommModel('ideal')">Skenario A: Loop Tertutup Ideal</button>
+          <button type="button" class="btn btn-secondary" id="sim-btn-oneway" aria-pressed="false" onclick="setCommModel('oneway')">Skenario B: Asumsi Satu Arah</button>
+          <button type="button" class="btn btn-secondary" id="sim-btn-noise" aria-pressed="false" onclick="setCommModel('noise')">Skenario C: Gangguan Lintas Zona &amp; Bahasa</button>
+        </div>
+
+        <!-- Dynamic SVG Diagram -->
+        <div style="background: var(--background); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-md);">
+          <svg id="comm-model-svg" class="svg-stage" viewBox="0 0 760 210" role="img" aria-label="Diagram alur komunikasi antara Pengirim dan Penerima">
+            <!-- Sender node -->
+            <rect x="20" y="34" width="175" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"></rect>
+            <text x="36" y="60" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">PENGIRIM (SENDER)</text>
+            <text x="36" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Menyusun &amp; Mengenkode</text>
+            <text id="svg-sender-note" x="36" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Pesan jelas, padat, konteks utuh</text>
+            <text x="36" y="124" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--tertiary)">Tanggung jawab: Kelengkapan</text>
+
+            <!-- Forward arrow -->
+            <line x1="195" y1="74" x2="553" y2="74" stroke="var(--data-1)" stroke-width="3"></line>
+            <polygon points="553,68 565,74 553,80" fill="var(--data-1)"></polygon>
+            <rect x="290" y="54" width="180" height="22" rx="3" fill="var(--primary-container)"></rect>
+            <text id="svg-channel-label" x="380" y="69" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">SALURAN + KONTEKS</text>
+
+            <!-- Noise badge -->
+            <rect id="svg-noise-box" x="285" y="92" width="190" height="30" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text id="svg-noise-text" x="380" y="111" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">Gangguan (Noise): Rendah</text>
+
+            <!-- Receiver node -->
+            <rect x="565" y="34" width="175" height="106" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"></rect>
+            <text x="581" y="60" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)">PENERIMA (RECEIVER)</text>
+            <text x="581" y="84" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Menerima &amp; Memaknai</text>
+            <text id="svg-receiver-note" x="581" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Merangkum &amp; verifikasi arti</text>
+            <text x="581" y="124" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--positive)">Tanggung jawab: Pemahaman</text>
+
+            <!-- Feedback loop -->
+            <path id="svg-feedback-path" d="M 652 140 L 652 178 L 108 178 L 108 150" fill="none" stroke="var(--positive)" stroke-width="2.5" stroke-dasharray="none"></path>
+            <polygon id="svg-feedback-arrow" points="102,152 108,140 114,152" fill="var(--positive)"></polygon>
+            <rect id="svg-feedback-pill" x="255" y="164" width="250" height="24" rx="3" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1"></rect>
+            <text id="svg-feedback-label" x="380" y="180" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--positive)">UMPAN BALIK: KONFIRMASI TERJADI</text>
+          </svg>
+        </div>
+
+        <div id="comm-model-explain" class="model-feedback is-positive">
+          <strong>Analisis Guru (Loop Tertutup Ideal):</strong> Pengirim menyertakan konteks, tenggat, dan format yang jelas. Penerima membalas dengan ringkasan singkat untuk mengonfirmasi pemahamannya. Risiko salah tafsir turun drastis.
+        </div>
+      </div>
+
+      <!-- 11 Keterampilan -->
+      <div>
+        <h3 class="card-title" style="margin-bottom: var(--space-xs);">Sebelas keterampilan komunikasi yang wajib dimiliki manajer proyek</h3>
+        <p class="muted-note" style="margin-bottom: var(--space-md);">Agar mudah Anda kuasai, guru mengelompokkan ke-11 keterampilan kunci tersebut menjadi tiga kompetensi inti:</p>
+
+        <div class="skills-columns">
+          <div class="skill-group">
+            <div class="skill-group-header">
+              <strong style="font-size: 1rem;">A. Menggali &amp; Memastikan Fakta</strong>
+              <span class="index-num">01–03</span>
+            </div>
+            <ul class="skill-list">
+              <li><span class="index-num">01</span><span><strong>Mendengarkan aktif &amp; efektif</strong> kepada anggota tim dan pemangku kepentingan tanpa menyela.</span></li>
+              <li><span class="index-num">02</span><span><strong>Bertanya &amp; menggali gagasan</strong> (<em>probing</em>) untuk memastikan pemahaman yang utuh.</span></li>
+              <li><span class="index-num">03</span><span><strong>Pencarian fakta</strong> (<em>fact-finding</em>) untuk mengidentifikasi atau mengonfirmasi kebenaran informasi.</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-header">
+              <strong style="font-size: 1rem;">B. Mengarahkan &amp; Mengembangkan</strong>
+              <span class="index-num">04–08</span>
+            </div>
+            <ul class="skill-list">
+              <li><span class="index-num">04</span><span><strong>Menetapkan &amp; mengelola ekspektasi</strong> sejak awal agar tidak muncul janji yang keliru.</span></li>
+              <li><span class="index-num">05</span><span><strong>Membujuk</strong> (<em>persuade</em>) individu, tim, atau organisasi agar mengambil tindakan yang diperlukan.</span></li>
+              <li><span class="index-num">06</span><span><strong>Memotivasi</strong> untuk memberi dorongan semangat dan kepastian di masa tekanan proyek.</span></li>
+              <li><span class="index-num">07</span><span><strong>Mengedukasi tim</strong> guna meningkatkan pengetahuan sehingga kinerja mereka membaik.</span></li>
+              <li><span class="index-num">08</span><span><strong>Melatih</strong> (<em>coaching</em>) anggota tim secara terarah demi mencapai hasil yang ditargetkan.</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-header">
+              <strong style="font-size: 1rem;">C. Menengahi &amp; Mengunci Kesepakatan</strong>
+              <span class="index-num">09–11</span>
+            </div>
+            <ul class="skill-list">
+              <li><span class="index-num">09</span><span><strong>Bernegosiasi</strong> untuk mencapai kesepakatan yang dapat diterima semua pihak terlibat.</span></li>
+              <li><span class="index-num">10</span><span><strong>Menyelesaikan konflik</strong> sebelum perbedaan pendapat berubah menjadi gangguan proyek.</span></li>
+              <li><span class="index-num">11</span><span><strong>Merangkum, merekapitulasi, &amp; menetapkan langkah lanjut</strong> setiap kali diskusi berakhir.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03 -->
+    <section id="bab-3" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 03</span>
+          <span class="dossier-meta">Peta Jalan Proses Inti</span>
+        </div>
+        <span class="dossier-meta">Langkah 3 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Tiga proses inti manajemen komunikasi proyek: Rencanakan, Kelola, Kendalikan</h2>
+      <p class="prose">
+        Sama seperti membangun rumah yang dimulai dari cetak biru, lalu konstruksi, hingga inspeksi kualitas, komunikasi proyek juga berjalan dalam tiga proses berurutan yang saling memberi umpan balik. Klik salah satu tahapan di bawah untuk membedah <strong>Inputs</strong>, <strong>Tools &amp; Techniques</strong>, dan <strong>Outputs</strong> (ITTO)-nya.
+      </p>
+
+      <div class="figure-card">
+        <!-- SVG Pipeline Illustration -->
+        <div style="margin-bottom: var(--space-md);">
+          <svg class="svg-stage" viewBox="0 0 760 120" role="img" aria-label="Diagram siklus 3 proses manajemen komunikasi proyek: Plan, Manage, dan Control">
+            <!-- Step 1 box -->
+            <rect id="flow-box-plan" x="14" y="18" width="210" height="58" rx="5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text id="flow-txt-plan" x="119" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--primary-container)">PROSES 01 · PLAN</text>
+            <text id="flow-sub-plan" x="119" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-secondary)">Merencanakan Komunikasi</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="224" y1="47" x2="262" y2="47" stroke="var(--outline)" stroke-width="2"></line>
+            <polygon points="262,42 272,47 262,52" fill="var(--outline)"></polygon>
+
+            <!-- Step 2 box -->
+            <rect id="flow-box-manage" x="275" y="18" width="210" height="58" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <text id="flow-txt-manage" x="380" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">PROSES 02 · MANAGE</text>
+            <text id="flow-sub-manage" x="380" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Mengelola Komunikasi</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="485" y1="47" x2="523" y2="47" stroke="var(--outline)" stroke-width="2"></line>
+            <polygon points="523,42 533,47 523,52" fill="var(--outline)"></polygon>
+
+            <!-- Step 3 box -->
+            <rect id="flow-box-control" x="536" y="18" width="210" height="58" rx="5" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <text id="flow-txt-control" x="641" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">PROSES 03 · CONTROL</text>
+            <text id="flow-sub-control" x="641" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Mengendalikan Komunikasi</text>
+
+            <!-- Return loop -->
+            <path d="M 641 76 L 641 104 L 119 104 L 119 85" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"></path>
+            <polygon points="114,87 119,77 124,87" fill="var(--tertiary)"></polygon>
+            <rect x="245" y="92" width="270" height="20" rx="3" fill="var(--tag-amber-bg)"></rect>
+            <text x="380" y="106" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--tertiary)">UMPAN BALIK &amp; CHANGE REQUESTS KE RENCANA</text>
+          </svg>
+        </div>
+
+        <!-- Stepper Controls -->
+        <div class="process-selector" role="tablist" aria-label="Pilih Proses Komunikasi Proyek">
+          <button type="button" class="proc-tab" id="tab-plan" role="tab" aria-selected="true" onclick="selectProcess('plan')">
+            <span class="proc-num">PROSES 01</span>
+            <span class="proc-name">Plan Communication Management</span>
+          </button>
+          <button type="button" class="proc-tab" id="tab-manage" role="tab" aria-selected="false" onclick="selectProcess('manage')">
+            <span class="proc-num">PROSES 02</span>
+            <span class="proc-name">Manage Project Communications</span>
+          </button>
+          <button type="button" class="proc-tab" id="tab-control" role="tab" aria-selected="false" onclick="selectProcess('control')">
+            <span class="proc-num">PROSES 03</span>
+            <span class="proc-name">Control Project Communications</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Process Detail -->
+        <div id="process-detail-panel" style="margin-top: var(--space-lg);">
+          <div class="aside-box" style="margin-bottom: var(--space-md);">
+            <div class="teacher-badge">
+              <i data-lucide="compass" aria-hidden="true" width="16" height="16"></i>
+              <span id="proc-kicker">Penjelasan Guru — Tahap Perencanaan</span>
+            </div>
+            <h3 class="card-title" id="proc-heading">1. Merencanakan Manajemen Komunikasi (Plan Communication Management)</h3>
+            <p class="prose" id="proc-desc" style="margin-top: var(--space-xs);">
+              Menetapkan bagaimana komunikasi mengalir dalam proyek dan bagaimana strategi komunikasi dikelola di seluruh fase proyek berdasarkan kebutuhan informasi pemangku kepentingan serta sumber daya organisasi yang tersedia.
+            </p>
+            <p class="muted-note" id="proc-benefit" style="margin-top: var(--space-xs); color: var(--secondary); font-weight: 600;">
+              Fokus Utama: Menghasilkan cetak biru komunikasi yang disepakati sebelum eksekusi dimulai.
+            </p>
+          </div>
+
+          <div class="itto-grid">
+            <div class="itto-col">
+              <h4>Inputs (Masukan)</h4>
+              <ul id="proc-inputs"></ul>
+            </div>
+            <div class="itto-col">
+              <h4>Tools &amp; Techniques</h4>
+              <ul id="proc-tools"></ul>
+            </div>
+            <div class="itto-col">
+              <h4>Outputs (Keluaran)</h4>
+              <ul id="proc-outputs"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Summary Table visible in scroll flow -->
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Proses</th>
+              <th>Kapan Dilakukan</th>
+              <th>Pertanyaan Kunci Guru</th>
+              <th>Keluaran Paling Krusial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. Plan Communication Management</strong></td>
+              <td>Awal proyek &amp; diperbarui tiap fase baru</td>
+              <td>Siapa butuh info apa, lewat apa, dan seberapa sering?</td>
+              <td>Rencana Manajemen Komunikasi</td>
+            </tr>
+            <tr>
+              <td><strong>02. Manage Project Communications</strong></td>
+              <td>Sepanjang eksekusi harian proyek</td>
+              <td>Apakah info dibuat, disebar, disimpan, dan diakses sesuai rencana?</td>
+              <td>Komunikasi Proyek (Laporan, Memo, Rapat)</td>
+            </tr>
+            <tr>
+              <td><strong>03. Control Project Communications</strong></td>
+              <td>Terus-menerus sepanjang siklus hidup proyek</td>
+              <td>Apakah kebutuhan info stakeholder benar-benar terpenuhi &amp; efektif?</td>
+              <td>Informasi Kinerja Kerja &amp; Change Requests</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BAB 04 -->
+    <section id="bab-4" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 04</span>
+          <span class="dossier-meta">Metode &amp; Pemilihan Teknologi</span>
+        </div>
+        <span class="dossier-meta">Langkah 4 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Memilih metode yang tepat: Interaktif, Dorong (Push), atau Tarik (Pull)</h2>
+      <p class="prose">
+        Kesalahan paling sering dalam komunikasi proyek adalah menyamakan semua pesan—rapat harian dipakai untuk membaca laporan panjang, atau kabar krisis hanya ditaruh di folder intranet. Kenali tiga metode dasar beserta arah aliran informasinya:
+      </p>
+
+      <div class="card-grid">
+        <!-- Interactive -->
+        <article class="method-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">METODE 01</span>
+            <span class="amber-tag">Multi-Arah</span>
+          </div>
+          <h3 class="card-title">Komunikasi Interaktif</h3>
+          <div class="method-svg-box">
+            <svg class="svg-stage" viewBox="0 0 280 90" aria-hidden="true">
+              <circle cx="52" cy="45" r="20" fill="var(--secondary)"></circle>
+              <text x="52" y="49" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-secondary)">A</text>
+              <circle cx="228" cy="45" r="20" fill="var(--secondary)"></circle>
+              <text x="228" y="49" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-secondary)">B</text>
+              <line x1="80" y1="36" x2="196" y2="36" stroke="var(--data-1)" stroke-width="2.5"></line>
+              <polygon points="196,31 204,36 196,41" fill="var(--data-1)"></polygon>
+              <line x1="200" y1="54" x2="84" y2="54" stroke="var(--data-2)" stroke-width="2.5"></line>
+              <polygon points="84,49 76,54 84,59" fill="var(--data-2)"></polygon>
+            </svg>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Pertukaran informasi langsung antara dua pihak atau lebih secara bersamaan untuk memastikan pemahaman yang sama seketika.
+          </p>
+          <p class="muted-note"><strong>Contoh:</strong> Rapat tim, panggilan telepon, pesan instan, konferensi video.</p>
+        </article>
+
+        <!-- Push -->
+        <article class="method-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">METODE 02</span>
+            <span class="amber-tag">Satu Arah Terarah</span>
+          </div>
+          <h3 class="card-title">Komunikasi Dorong (Push)</h3>
+          <div class="method-svg-box">
+            <svg class="svg-stage" viewBox="0 0 280 90" aria-hidden="true">
+              <rect x="24" y="25" width="44" height="40" rx="4" fill="var(--primary)"></rect>
+              <text x="46" y="49" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--on-primary)">PM</text>
+              <line x1="74" y1="45" x2="176" y2="24" stroke="var(--data-2)" stroke-width="2"></line>
+              <line x1="74" y1="45" x2="176" y2="45" stroke="var(--data-2)" stroke-width="2"></line>
+              <line x1="74" y1="45" x2="176" y2="66" stroke="var(--data-2)" stroke-width="2"></line>
+              <circle cx="212" cy="22" r="11" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <circle cx="212" cy="45" r="11" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <circle cx="212" cy="68" r="11" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="240" y="49" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Target</text>
+            </svg>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Dikirim ke penerima tertentu yang wajib menerimanya. Menjamin informasi terkirim, tetapi belum otomatis menjamin telah dibaca atau dipahami.
+          </p>
+          <p class="muted-note"><strong>Contoh:</strong> Surat resmi, memo, laporan status, email, faks, pesan suara.</p>
+        </article>
+
+        <!-- Pull -->
+        <article class="method-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="index-num">METODE 03</span>
+            <span class="amber-tag">Akses Mandiri</span>
+          </div>
+          <h3 class="card-title">Komunikasi Tarik (Pull)</h3>
+          <div class="method-svg-box">
+            <svg class="svg-stage" viewBox="0 0 280 90" aria-hidden="true">
+              <rect x="20" y="18" width="76" height="54" rx="4" fill="var(--data-3)"></rect>
+              <text x="58" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-secondary)">PORTAL /</text>
+              <text x="58" y="55" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="600" fill="var(--on-secondary)">REPOSITORI</text>
+              <line x1="186" y1="24" x2="104" y2="38" stroke="var(--data-3)" stroke-width="2"></line>
+              <polygon points="104,33 97,39 106,42" fill="var(--data-3)"></polygon>
+              <line x1="186" y1="66" x2="104" y2="52" stroke="var(--data-3)" stroke-width="2"></line>
+              <polygon points="106,48 97,51 104,57" fill="var(--data-3)"></polygon>
+              <rect x="192" y="14" width="66" height="22" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)"></rect>
+              <text x="225" y="29" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Tim A</text>
+              <rect x="192" y="54" width="66" height="22" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)"></rect>
+              <text x="225" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface)">Audiens Luas</text>
+            </svg>
+          </div>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Menyediakan akses bersama untuk volume informasi yang sangat besar kepada audiens luas agar mereka mengambilnya sesuai kebutuhan.
+          </p>
+          <p class="muted-note"><strong>Contoh:</strong> Situs intranet, e-learning, basis data lessons-learned, repositori pengetahuan.</p>
+        </article>
+      </div>
+
+      <!-- 6 Communication Theory Factors + Interactive Selector -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Asisten Pemilihan Metode &amp; Teknologi (Berdasarkan 6 Faktor Teori Komunikasi)</span>
+          <span class="amber-tag">Simulasi Keputusan</span>
+        </div>
+
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Menurut teori komunikasi proyek, pemilihan teknologi dipengaruhi oleh 6 faktor: <strong>urgensi informasi</strong>, <strong>ketersediaan &amp; keandalan teknologi</strong>, <strong>kemudahan penggunaan</strong>, <strong>lokasi &amp; lingkungan tim</strong>, <strong>kerahasiaan</strong>, serta <strong>budaya organisasi</strong>. Coba atur kondisi proyek di bawah ini untuk melihat rekomendasi guru:
+        </p>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="sel-urgency">1. Tingkat Urgensi Informasi</label>
+            <select id="sel-urgency" class="field-control" onchange="updateTechRecommendation()">
+              <option value="high">Tinggi / Darurat (Keputusan segera)</option>
+              <option value="medium" selected>Sedang (Laporan rutin / pembaruan)</option>
+              <option value="low">Rendah (Referensi / arsip besar)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-location">2. Lokasi &amp; Kemudahan Teknologi</label>
+            <select id="sel-location" class="field-control" onchange="updateTechRecommendation()">
+              <option value="colocated">Satu Lokasi / Akses Mudah</option>
+              <option value="remote" selected>Lintas Zona Waktu / Jarak Jauh</option>
+              <option value="unfamiliar">Pengguna Kurang Familiar Sistem Baru</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-secret">3. Kerahasiaan &amp; Volume Data</label>
+            <select id="sel-secret" class="field-control" onchange="updateTechRecommendation()">
+              <option value="confidential">Sangat Rahasia / Sensitif</option>
+              <option value="targeted" selected>Tertuju ke Penerima Spesifik</option>
+              <option value="large">Volume Besar untuk Banyak Orang</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tech-rec-output" class="recommendation-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BAB 05 -->
+    <section id="bab-5" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 05</span>
+          <span class="dossier-meta">Kotak Perkakas &amp; Pelaporan</span>
+        </div>
+        <span class="dossier-meta">Langkah 5 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Perangkat komunikasi, manajemen informasi, dan anatomi laporan kinerja</h2>
+
+      <div class="split-grid--reverse">
+        <div class="figure-card">
+          <span class="dossier-meta">Sistem Manajemen Informasi Proyek</span>
+          <h3 class="card-title" style="margin: var(--space-xs) 0 var(--space-md) 0;">Tiga jalur distribusi dokumen &amp; data</h3>
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="anatomy-item">
+              <strong style="color: var(--secondary);">a. Dokumen Cetak (Hard-Copy)</strong>
+              <p class="muted-note">Surat resmi, memo internal, laporan tercetak, dan siaran pers untuk kebutuhan formal atau hukum.</p>
+            </div>
+            <div class="anatomy-item">
+              <strong style="color: var(--secondary);">b. Komunikasi Elektronik</strong>
+              <p class="muted-note">Email, faks, pesan suara, telepon, konferensi web, situs web proyek, serta penerbitan web.</p>
+            </div>
+            <div class="anatomy-item">
+              <strong style="color: var(--secondary);">c. Alat Manajemen Proyek Elektronik</strong>
+              <p class="muted-note">Antarmuka web penjadwalan (seperti Microsoft Project), kantor virtual, portal daring, dan perangkat kerja kolaboratif untuk pelaporan tabel, analisis spreadsheet, maupun presentasi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="dossier-meta">Sumber Informasi Awal</span>
+          <h3 class="card-title" style="margin: var(--space-xs) 0 var(--space-md) 0;">Dari mana kebutuhan komunikasi digali?</h3>
+          <ul style="margin: 0; padding-left: var(--space-md); display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+            <li><strong>Bagan organisasi</strong> dan struktur tanggung jawab stakeholder.</li>
+            <li><strong>Disiplin, departemen, &amp; spesialisasi</strong> yang terlibat di proyek.</li>
+            <li><strong>Logistik &amp; SDM proyek:</strong> berapa banyak personel dan di lokasi mana saja mereka bekerja.</li>
+            <li><strong>Kebutuhan informasi internal</strong> (antar divisi organisasi) vs <strong>eksternal</strong> (media, publik, atau kontraktor).</li>
+            <li><strong>Stakeholder Register:</strong> daftar kebutuhan informasi resmi tiap pemangku kepentingan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Anatomi Laporan Kinerja -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Pelaporan Kinerja (Work Performance Report)</span>
+          <span class="amber-tag">6 Komponen Laporan Lengkap</span>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Pelaporan kinerja membandingkan <strong>pekerjaan aktual</strong> terhadap <strong>pekerjaan yang direncanakan</strong>. Mulai dari status sederhana (persentase selesai) hingga dasbor mendalam, sebuah laporan kinerja yang matang mencakup enam unsur berikut:
+        </p>
+        <div class="report-anatomy">
+          <div class="anatomy-item">
+            <span class="index-num">01</span>
+            <h4 style="margin: var(--space-xs) 0;">Analisis Kinerja Lalu</h4>
+            <p class="muted-note">Evaluasi capaian biaya, jadwal, dan kualitas pada periode sebelumnya.</p>
+          </div>
+          <div class="anatomy-item">
+            <span class="index-num">02</span>
+            <h4 style="margin: var(--space-xs) 0;">Prakiraan Proyek (Forecast)</h4>
+            <p class="muted-note">Proyeksi waktu selesai dan estimasi biaya akhir berdasarkan tren saat ini.</p>
+          </div>
+          <div class="anatomy-item">
+            <span class="index-num">03</span>
+            <h4 style="margin: var(--space-xs) 0;">Status Risiko &amp; Isu</h4>
+            <p class="muted-note">Daftar hambatan aktif dan risiko baru yang memerlukan perhatian atau eskalasi.</p>
+          </div>
+          <div class="anatomy-item">
+            <span class="index-num">04</span>
+            <h4 style="margin: var(--space-xs) 0;">Pekerjaan Selesai</h4>
+            <p class="muted-note">Rincian hasil kerja atau deliverable yang telah tuntas pada periode berjalan.</p>
+          </div>
+          <div class="anatomy-item">
+            <span class="index-num">05</span>
+            <h4 style="margin: var(--space-xs) 0;">Rencana Periode Berikutnya</h4>
+            <p class="muted-note">Target kerja utama yang akan dijalankan pada siklus pelaporan mendatang.</p>
+          </div>
+          <div class="anatomy-item">
+            <span class="index-num">06</span>
+            <h4 style="margin: var(--space-xs) 0;">Ringkasan Perubahan Disetujui</h4>
+            <p class="muted-note">Daftar perubahan ruang lingkup, jadwal, atau anggaran yang telah resmi disahkan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pengendali: Lessons Learned, Expert Judgment, Meetings -->
+      <div class="card-grid">
+        <article class="benefit-card">
+          <span class="index-num">ALAT PENGENDALI A</span>
+          <h4>Lesson Learned Register</h4>
+          <p class="muted-note">Jika terjadi kendala komunikasi, catat dua hal: <strong>bagaimana kendala tersebut bisa dihindari</strong> dan <strong>pendekatan perbaikan mana yang terbukti berhasil</strong> agar tim tidak mengulang kesalahan yang sama.</p>
+        </article>
+        <article class="benefit-card">
+          <span class="index-num">ALAT PENGENDALI B</span>
+          <h4>Expert Judgment (Pertimbangan Ahli)</h4>
+          <p class="muted-note">Menilai dampak komunikasi bersama unit organisasi lain, konsultan, pelanggan/sponsor, asosiasi profesi, pakar subjek (SME), atau Kantor Manajemen Proyek (<strong>PMO</strong>).</p>
+        </article>
+        <article class="benefit-card">
+          <span class="index-num">ALAT PENGENDALI C</span>
+          <h4>Meetings (Rapat Pengendalian)</h4>
+          <p class="muted-note">Diskusi terstruktur dengan tim proyek, pemasok, vendor, dan pemangku kepentingan lain untuk menentukan cara paling tepat memperbarui kinerja dan menyelaraskan komunikasi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BAB 06 -->
+    <section id="bab-6" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Bab 06</span>
+          <span class="dossier-meta">Bengkel Praktik &amp; Evaluasi</span>
+        </div>
+        <span class="dossier-meta">Langkah 6 dari 6</span>
+      </div>
+
+      <h2 class="section-title">Susun Matriks Rencana Komunikasi Anda &amp; uji pemahaman</h2>
+
+      <!-- Interactive Matrix Builder -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-meta">Praktik Langsung: Pembangun Matriks Komunikasi Proyek</span>
+          <span class="amber-tag">Latihan Interaktif</span>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Sekarang giliran Anda berperan sebagai Manajer Proyek. Di bawah ini sudah tersedia contoh awal untuk 3 kelompok pemangku kepentingan. Tambahkan minimal satu baris pemangku kepentingan baru dengan menjawab pertanyaan 5W+1H dari Bab 01:
+        </p>
+
+        <form onsubmit="addMatrixRow(event)" style="background: var(--background); padding: var(--space-md); border: var(--card-border); border-radius: var(--rounded); margin-bottom: var(--space-md);">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="inp-stakeholder">Pemangku Kepentingan (Siapa)</label>
+              <input id="inp-stakeholder" type="text" class="field-control" placeholder="Contoh: Tim QA &amp; Pengujian" maxlength="60">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-info">Informasi Dibutuhkan (Apa)</label>
+              <input id="inp-info" type="text" class="field-control" placeholder="Contoh: Log bug &amp; jadwal rilis" maxlength="80">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-method">Metode Komunikasi</label>
+              <select id="inp-method" class="field-control">
+                <option value="Interaktif">Interaktif (Dua arah)</option>
+                <option value="Push">Push (Kirim spesifik)</option>
+                <option value="Pull">Pull (Repositori bersama)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-channel">Saluran &amp; Format</label>
+              <input id="inp-channel" type="text" class="field-control" placeholder="Contoh: Portal Isu + Rapat Video" maxlength="70">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-cadence">Frekuensi &amp; Penyimpanan</label>
+              <input id="inp-cadence" type="text" class="field-control" placeholder="Contoh: Harian · Intranet Proyek" maxlength="70">
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button type="submit" class="btn btn-primary">Tambahkan ke Matriks</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-matrix" onclick="resetMatrix(this)">Kembalikan ke Contoh Awal</button>
+            <p id="matrix-status" class="inline-status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Pemangku Kepentingan</th>
+                <th>Informasi Dibutuhkan</th>
+                <th>Metode</th>
+                <th>Saluran &amp; Format</th>
+                <th>Frekuensi &amp; Lokasi Simpan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Common mistakes -->
+      <div class="aside-box">
+        <div class="teacher-badge">
+          <i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i>
+          <span>Enam Kesalahan Umum yang Wajib Anda Hindari</span>
+        </div>
+        <div class="card-grid" style="margin-top: var(--space-sm);">
+          <div style="font-size: 0.9375rem;"><strong>1. Audiens tidak jelas:</strong> Mengirim semua informasi ke semua orang hingga pesan penting tenggelam.</div>
+          <div style="font-size: 0.9375rem;"><strong>2. Jadwal tidak konsisten:</strong> Laporan hanya dikirim saat ada masalah, membuat sponsor cemas.</div>
+          <div style="font-size: 0.9375rem;"><strong>3. Kelebihan saluran (Channel Overload):</strong> Memecah diskusi penting ke terlalu banyak aplikasi sekaligus.</div>
+          <div style="font-size: 0.9375rem;"><strong>4. Tidak ada repositori terpusat:</strong> Anggota tim bingung mencari versi dokumen terakhir.</div>
+          <div style="font-size: 0.9375rem;"><strong>5. Rapat tanpa agenda &amp; rekap:</strong> Menguras waktu tanpa menetapkan langkah selanjutnya.</div>
+          <div style="font-size: 0.9375rem;"><strong>6. Abai zona waktu &amp; bahasa:</strong> Menggelar rapat mendadak tanpa catatan tertulis bagi tim lintas wilayah.</div>
+        </div>
+      </div>
+
+      <!-- Mini Quiz -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="card-title">Cek Pemahaman: 4 Soal Studi Kasus Guru</h3>
+            <p class="muted-note">Pilih jawaban terbaik pada setiap kasus untuk menguji pemahaman Anda.</p>
+          </div>
+          <span class="dossier-pill" id="quiz-score-pill">Skor: 0 / 4 Dijawab</span>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+        <strong>Sumber Materi &amp; Landasan Akademis</strong>
+        <span class="dossier-meta">Disusun untuk Pembelajaran Mandiri</span>
+      </div>
+      <p style="margin: 0;">
+        Seluruh kerangka proses, statistik 90% dan 55%, daftar keterampilan, tiga metode komunikasi, teori pemilihan teknologi, serta komponen pelaporan kinerja pada modul interaktif ini diadaptasi dari materi <em>Project Communication Management — Process, Plan, Tools</em> oleh Academy for International Modern Studies (AIMS).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* Safe icon initialization */
+    if (typeof lucide !== 'undefined' && lucide && typeof lucide.createIcons === 'function') {
+      lucide.createIcons();
+    }
+
+    /* Bab 1: Impact toggle */
+    function setImpactMode(mode) {
+      var btnGood = document.getElementById('btn-impact-good');
+      var btnBad = document.getElementById('btn-impact-bad');
+      var readout = document.getElementById('impact-readout');
+      if (!btnGood || !btnBad || !readout) return;
+
+      if (mode === 'good') {
+        btnGood.classList.add('is-active');
+        btnGood.setAttribute('aria-pressed', 'true');
+        btnBad.classList.remove('is-active');
+        btnBad.setAttribute('aria-pressed', 'false');
+        readout.className = 'model-feedback is-positive';
+        readout.innerHTML = `<strong>Dampak Positif:</strong> Tujuan proyek dan peran tiap anggota jernih, risiko terdeteksi dini, keputusan diambil berbasis fakta aktual, dan kepercayaan pemangku kepentingan meningkat.`;
+      } else {
+        btnBad.classList.add('is-active');
+        btnBad.setAttribute('aria-pressed', 'true');
+        btnGood.classList.remove('is-active');
+        btnGood.setAttribute('aria-pressed', 'false');
+        readout.className = 'model-feedback is-warning';
+        readout.innerHTML = `<strong>Risiko Tanpa Rencana:</strong> Pemangku kepentingan menerima kabar terlambat, konflik tim membesar tanpa resolusi, sumber daya tumpang tindih, dan keputusan strategis dibuat dengan data usang.`;
+      }
+    }
+
+    /* Bab 1: 6 Questions Accordion */
+    function toggleQuestion(btn) {
+      if (!btn) return;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var answer = btn.querySelector('.q-answer');
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (answer) {
+        if (expanded) {
+          answer.setAttribute('hidden', '');
+        } else {
+          answer.removeAttribute('hidden');
+        }
+      }
+    }
+
+    /* Bab 2: Sender-Receiver Interactive Model */
+    var commScenarios = {
+      ideal: {
+        senderNote: `Pesan jelas, padat, konteks utuh`,
+        channelLabel: `SALURAN + KONTEKS`,
+        noiseText: `Gangguan (Noise): Rendah`,
+        receiverNote: `Merangkum & verifikasi arti`,
+        feedbackLabel: `UMPAN BALIK: KONFIRMASI TERJADI`,
+        feedbackColor: `var(--positive)`,
+        feedbackBg: `var(--positive-bg)`,
+        dash: `none`,
+        boxClass: `model-feedback is-positive`,
+        explain: `<strong>Analisis Guru (Loop Tertutup Ideal):</strong> Pengirim menyertakan konteks, tenggat, dan format yang jelas. Penerima membalas dengan ringkasan singkat untuk mengonfirmasi pemahamannya. Risiko salah tafsir turun drastis.`
+      },
+      oneway: {
+        senderNote: `Mengirim memo singkat tanpa konteks`,
+        channelLabel: `PUSH EMAIL TANPA KONFIRMASI`,
+        noiseText: `Gangguan: Asumsi sepihak tinggi`,
+        receiverNote: `Membaca sekilas, menafsir beda`,
+        feedbackLabel: `UMPAN BALIK: TIDAK ADA VERIFIKASI`,
+        feedbackColor: `var(--data-4)`,
+        feedbackBg: `var(--error-bg)`,
+        dash: `6 4`,
+        boxClass: `model-feedback is-warning`,
+        explain: `<strong>Analisis Guru (Asumsi Satu Arah):</strong> Pengirim merasa tugasnya selesai begitu tombol kirim ditekan, sementara penerima tidak mengonfirmasi pemahamannya. Inilah sumber paling umum ketidaksesuaian hasil kerja.`
+      },
+      noise: {
+        senderNote: `Istilah teknis & jadwal zona lokal`,
+        channelLabel: `RAPAT SUARA LINTAS WILAYAH`,
+        noiseText: `Gangguan: Zona waktu & kendala bahasa`,
+        receiverNote: `Ragu bertanya karena perbedaan budaya`,
+        feedbackLabel: `SOLUSI: CATATAN TERTULIS + PROBE`,
+        feedbackColor: `var(--secondary)`,
+        feedbackBg: `var(--secondary-tint)`,
+        dash: `4 3`,
+        boxClass: `model-feedback`,
+        explain: `<strong>Analisis Guru (Hambatan Lintas Zona &amp; Bahasa):</strong> Sinyal non-verbal (55%) berkurang saat berbeda zona waktu atau bahasa. Solusinya: gunakan keterampilan bertanya (<em>probing</em>) dan kirim rekap tertulis langkah selanjutnya.`
+      }
+    };
+
+    function setCommModel(key) {
+      var data = commScenarios[key];
+      if (!data) return;
+
+      var ids = ['ideal', 'oneway', 'noise'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById('sim-btn-' + ids[i]);
+        if (b) {
+          var active = ids[i] === key;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+
+      var sNote = document.getElementById('svg-sender-note');
+      var cLabel = document.getElementById('svg-channel-label');
+      var nText = document.getElementById('svg-noise-text');
+      var rNote = document.getElementById('svg-receiver-note');
+      var fPath = document.getElementById('svg-feedback-path');
+      var fArrow = document.getElementById('svg-feedback-arrow');
+      var fPill = document.getElementById('svg-feedback-pill');
+      var fLabel = document.getElementById('svg-feedback-label');
+      var explain = document.getElementById('comm-model-explain');
+
+      if (sNote) sNote.textContent = data.senderNote;
+      if (cLabel) cLabel.textContent = data.channelLabel;
+      if (nText) nText.textContent = data.noiseText;
+      if (rNote) rNote.textContent = data.receiverNote;
+      if (fPath) {
+        fPath.setAttribute('stroke', data.feedbackColor);
+        fPath.setAttribute('stroke-dasharray', data.dash);
+      }
+      if (fArrow) fArrow.setAttribute('fill', data.feedbackColor);
+      if (fPill) {
+        fPill.setAttribute('fill', data.feedbackBg);
+        fPill.setAttribute('stroke', data.feedbackColor);
+      }
+      if (fLabel) {
+        fLabel.textContent = data.feedbackLabel;
+        fLabel.setAttribute('fill', data.feedbackColor);
+      }
+      if (explain) {
+        explain.className = data.boxClass;
+        explain.innerHTML = data.explain;
+      }
+    }
+
+    /* Bab 3: 3 Core Processes ITTO Stepper */
+    var processData = {
+      plan: {
+        kicker: `Penjelasan Guru — Tahap 01: Perencanaan`,
+        heading: `1. Merencanakan Manajemen Komunikasi (Plan Communication Management)`,
+        desc: `Menetapkan bagaimana komunikasi akan mengalir dalam proyek dan bagaimana strategi komunikasi dikelola di seluruh fase proyek, berdasarkan kebutuhan informasi pemangku kepentingan serta sumber daya organisasi yang tersedia.`,
+        benefit: `Fokus Utama: Menghasilkan cetak biru komunikasi yang disepakati sebelum eksekusi dimulai.`,
+        inputs: [
+          `Daftar Pemangku Kepentingan (Stakeholder Register)`,
+          `Strategi Manajemen Pemangku Kepentingan`,
+          `Faktor Lingkungan Perusahaan (Enterprise Environmental Factors)`,
+          `Aset Proses Organisasi (Organizational Process Assets)`
+        ],
+        tools: [
+          `Analisis Kebutuhan Komunikasi (Communication Requirements Analysis)`,
+          `Teknologi Komunikasi (Communication Technology)`,
+          `Model Komunikasi (Communication Models)`,
+          `Metode Komunikasi (Interactive, Push, Pull)`
+        ],
+        outputs: [
+          `Rencana Manajemen Komunikasi (Communication Management Plan)`,
+          `Pembaruan Rencana Manajemen Proyek`,
+          `Pembaruan Dokumen Proyek`
+        ]
+      },
+      manage: {
+        kicker: `Penjelasan Guru — Tahap 02: Pelaksanaan`,
+        heading: `2. Mengelola Komunikasi Proyek (Manage Project Communications)`,
+        desc: `Setelah seluruh pemangku kepentingan menyepakati rencana, proses ini menjalankan penciptaan, pengumpulan, pendistribusian, penyimpanan, pengambilan kembali, hingga pengarsipan informasi proyek sesuai rencana manajemen komunikasi.`,
+        benefit: `Manfaat Kunci: Memungkinkan aliran komunikasi yang efisien dan efektif di antara seluruh pemangku kepentingan.`,
+        inputs: [
+          `Rencana Manajemen Komunikasi Proyek`,
+          `Laporan Kinerja Kerja (Work Performance Reports)`,
+          `Faktor Lingkungan Perusahaan`,
+          `Aset Proses Organisasi`
+        ],
+        tools: [
+          `Teknologi Komunikasi`,
+          `Model Komunikasi`,
+          `Metode Komunikasi`,
+          `Sistem Manajemen Informasi (Hard-Copy, Elektronik, PM Tools)`,
+          `Pelaporan Kinerja (Performance Reporting)`
+        ],
+        outputs: [
+          `Komunikasi Proyek (Project Communications)`,
+          `Pembaruan Rencana Manajemen Laporan / Proyek`,
+          `Pembaruan Dokumen Proyek`,
+          `Pembaruan Aset Proses Organisasi`
+        ]
+      },
+      control: {
+        kicker: `Penjelasan Guru — Tahap 03: Pemantauan & Pengendalian`,
+        heading: `3. Mengendalikan Komunikasi Proyek (Control Project Communications)`,
+        desc: `Memantau dan mengendalikan seluruh aktivitas komunikasi sepanjang siklus hidup proyek untuk memastikan kebutuhan informasi setiap pemangku kepentingan benar-benar terpenuhi tepat waktu.`,
+        benefit: `Manfaat Kunci: Menjamin aliran informasi yang optimal di antara seluruh peserta komunikasi pada setiap waktu.`,
+        inputs: [
+          `Rencana Manajemen Proyek`,
+          `Komunikasi Proyek yang telah berjalan`,
+          `Log Masalah (Issue Log)`,
+          `Data Kinerja Kerja (Work Performance Data)`,
+          `Aset Proses Organisasi`
+        ],
+        tools: [
+          `Sistem Manajemen Informasi`,
+          `Pertimbangan Ahli (Expert Judgment: PMO, Konsultan, SME)`,
+          `Rapat (Meetings bersama tim, pemasok, &amp; vendor)`
+        ],
+        outputs: [
+          `Informasi Kinerja Kerja (Work Performance Information)`,
+          `Permintaan Perubahan (Change Requests)`,
+          `Pembaruan Rencana Manajemen Proyek`,
+          `Pembaruan Dokumen Proyek`,
+          `Pembaruan Aset Proses Organisasi`
+        ]
+      }
+    };
+
+    function selectProcess(procKey) {
+      var data = processData[procKey];
+      if (!data) return;
+
+      var keys = ['plan', 'manage', 'control'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var tab = document.getElementById('tab-' + k);
+        var box = document.getElementById('flow-box-' + k);
+        var txt = document.getElementById('flow-txt-' + k);
+        var sub = document.getElementById('flow-sub-' + k);
+        var isSelected = k === procKey;
+
+        if (tab) tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (box) {
+          box.setAttribute('fill', isSelected ? 'var(--secondary)' : 'var(--surface-container)');
+          box.setAttribute('stroke', isSelected ? 'var(--outline)' : 'var(--outline-variant)');
+        }
+        if (txt) txt.setAttribute('fill', isSelected ? 'var(--primary-container)' : 'var(--secondary)');
+        if (sub) sub.setAttribute('fill', isSelected ? 'var(--on-secondary)' : 'var(--on-surface)');
+      }
+
+      var kickerEl = document.getElementById('proc-kicker');
+      var headEl = document.getElementById('proc-heading');
+      var descEl = document.getElementById('proc-desc');
+      var benEl = document.getElementById('proc-benefit');
+      var inEl = document.getElementById('proc-inputs');
+      var toolEl = document.getElementById('proc-tools');
+      var outEl = document.getElementById('proc-outputs');
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (headEl) headEl.textContent = data.heading;
+      if (descEl) descEl.textContent = data.desc;
+      if (benEl) benEl.textContent = data.benefit;
+
+      if (inEl) inEl.innerHTML = data.inputs.map(function(item) { return `<li>${item}</li>`; }).join('');
+      if (toolEl) toolEl.innerHTML = data.tools.map(function(item) { return `<li>${item}</li>`; }).join('');
+      if (outEl) outEl.innerHTML = data.outputs.map(function(item) { return `<li>${item}</li>`; }).join('');
+    }
+
+    /* Bab 4: Technology & Method Recommendation Engine */
+    function updateTechRecommendation() {
+      var urgencyEl = document.getElementById('sel-urgency');
+      var locationEl = document.getElementById('sel-location');
+      var secretEl = document.getElementById('sel-secret');
+      var outEl = document.getElementById('tech-rec-output');
+      if (!urgencyEl || !locationEl || !secretEl || !outEl) return;
+
+      var urgency = urgencyEl.value;
+      var location = locationEl.value;
+      var secret = secretEl.value;
+
+      var method = '';
+      var channels = '';
+      var reason = '';
+
+      if (urgency === 'high') {
+        method = 'Komunikasi Interaktif (Prioritas Utama)';
+        if (location === 'colocated') {
+          channels = 'Rapat tatap muka langsung atau diskusi cepat meja kerja';
+        } else {
+          channels = 'Panggilan telepon atau konferensi video langsung + ringkasan tertulis via email';
+        }
+        reason = 'Urgensi tinggi menuntut pertukaran dua arah dan konfirmasi pemahaman seketika (memanfaatkan sinyal non-verbal).';
+      } else if (secret === 'large' && urgency === 'low') {
+        method = 'Komunikasi Tarik (Pull Communication)';
+        channels = 'Situs Intranet Proyek, Repositori Pengetahuan, atau Basis Data Lessons-Learned';
+        reason = 'Volume informasi besar bagi audiens luas paling efisien disimpan di satu pusat akses mandiri sehingga mengurangi gangguan email berlebih.';
+      } else if (secret === 'confidential') {
+        method = location === 'unfamiliar' ? 'Komunikasi Interaktif Terbatas atau Hard-Copy Tertutup' : 'Komunikasi Dorong (Push) Terenkripsi / Rapat Tertutup';
+        channels = location === 'unfamiliar' ? 'Pertemuan tatap muka atau dokumen cetak bernomor' : 'Email terenkripsi dengan hak akses terbatas atau memo resmi';
+        reason = 'Faktor kerahasiaan membatasi penggunaan repositori terbuka; informasi harus diarahkan hanya kepada pemegang otoritas.';
+      } else {
+        method = 'Komunikasi Dorong (Push Communication) + Arsip Tarik';
+        channels = location === 'unfamiliar'
+          ? 'Email ringkas berformat sederhana atau memo standar yang sudah dikenal pengguna'
+          : 'Laporan status terstruktur via email dengan tautan ke portal proyek';
+        reason = 'Untuk pembaruan berkala kepada penerima spesifik lintas zona waktu, metode Push menjaga konsistensi jadwal sementara pengguna kurang familiar terbantu oleh alat yang sederhana.';
+      }
+
+      outEl.innerHTML = `
+        <div class="dossier-meta" style="color: var(--secondary);">Rekomendasi Metode &amp; Saluran Guru</div>
+        <strong style="font-size: 1.0625rem;">${method}</strong>
+        <div style="font-size: 0.9375rem;"><strong>Pilihan Teknologi:</strong> ${channels}</div>
+        <div class="muted-note" style="color: var(--on-surface);"><strong>Dasar Teori Komunikasi:</strong> ${reason}</div>
+      `;
+    }
+
+    /* Bab 6: Interactive Communication Matrix Builder */
+    var defaultMatrixRows = [
+      {
+        stakeholder: `Sponsor Eksekutif &amp; Komite Pengarah`,
+        info: `Ringkasan progres vs rencana, prakiraan biaya, &amp; risiko utama`,
+        method: `Push`,
+        channel: `Presentasi Eksekutif &amp; Email Resmi`,
+        cadence: `Bulanan · Repositori Tata Kelola`
+      },
+      {
+        stakeholder: `Tim Inti Proyek (Lintas Zona Waktu)`,
+        info: `Status tugas harian, hambatan teknis, &amp; langkah lanjut`,
+        method: `Interaktif`,
+        channel: `Konferensi Video &amp; Alat Kolaboratif`,
+        cadence: `2x Seminggu · Portal Tim Terpusat`
+      },
+      {
+        stakeholder: `Pemasok, Vendor, &amp; Kontraktor`,
+        info: `Spesifikasi kontrak, jadwal pengiriman, &amp; perubahan disetujui`,
+        method: `Pull`,
+        channel: `Portal Vendor Daring &amp; Memo Konfirmasi`,
+        cadence: `Sesuai Milestone · Arsip Pengadaan`
+      }
+    ];
+
+    var matrixRows = [];
+
+    function cloneDefaults() {
+      return defaultMatrixRows.map(function(row) {
+        return {
+          stakeholder: row.stakeholder,
+          info: row.info,
+          method: row.method,
+          channel: row.channel,
+          cadence: row.cadence
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMatrix() {
+      var tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+      if (matrixRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--on-surface-variant); padding: var(--space-lg);">Belum ada baris rencana komunikasi. Isi formulir di atas atau klik "Kembalikan ke Contoh Awal".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = matrixRows.map(function(row, idx) {
+        return `
+          <tr>
+            <td><strong>${row.stakeholder}</strong></td>
+            <td>${row.info}</td>
+            <td><span class="amber-tag">${row.method}</span></td>
+            <td>${row.channel}</td>
+            <td>${row.cadence}</td>
+            <td><button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.8125rem;" onclick="removeMatrixRow(${idx})">Hapus</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function addMatrixRow(event) {
+      if (event) event.preventDefault();
+      var sEl = document.getElementById('inp-stakeholder');
+      var iEl = document.getElementById('inp-info');
+      var mEl = document.getElementById('inp-method');
+      var cEl = document.getElementById('inp-channel');
+      var kEl = document.getElementById('inp-cadence');
+      var statusEl = document.getElementById('matrix-status');
+      if (!sEl || !iEl || !mEl || !cEl || !kEl || !statusEl) return;
+
+      var sVal = sEl.value.trim();
+      var iVal = iEl.value.trim();
+      var mVal = mEl.value;
+      var cVal = cEl.value.trim();
+      var kVal = kEl.value.trim();
+
+      if (!sVal || !iVal || !cVal || !kVal) {
+        statusEl.className = 'inline-status is-error';
+        statusEl.textContent = 'Lengkapi seluruh kolom pemangku kepentingan, informasi, saluran, dan frekuensi sebelum menambahkan.';
+        return;
+      }
+
+      matrixRows.push({
+        stakeholder: escapeHtml(sVal),
+        info: escapeHtml(iVal),
+        method: escapeHtml(mVal),
+        channel: escapeHtml(cVal),
+        cadence: escapeHtml(kVal)
+      });
+
+      sEl.value = '';
+      iEl.value = '';
+      cEl.value = '';
+      kEl.value = '';
+
+      statusEl.className = 'inline-status';
+      statusEl.textContent = 'Baris rencana komunikasi berhasil ditambahkan ke matriks.';
+      renderMatrix();
+    }
+
+    function removeMatrixRow(index) {
+      if (index < 0 || index >= matrixRows.length) return;
+      matrixRows.splice(index, 1);
+      var statusEl = document.getElementById('matrix-status');
+      if (statusEl) {
+        statusEl.className = 'inline-status';
+        statusEl.textContent = 'Satu baris dihapus dari matriks.';
+      }
+      renderMatrix();
+    }
+
+    function resetMatrix(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk mengembalikan';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Kembalikan ke Contoh Awal';
+      matrixRows = cloneDefaults();
+      var statusEl = document.getElementById('matrix-status');
+      if (statusEl) {
+        statusEl.className = 'inline-status';
+        statusEl.textContent = 'Matriks dikembalikan ke 3 contoh skenario awal.';
+      }
+      renderMatrix();
+    }
+
+    /* Bab 6: Interactive Quiz */
+    var quizQuestions = [
+      {
+        q: `1. Sebagai manajer proyek, Anda ingin mendistribusikan arsip kebijakan keselamatan dan basis data pelajaran terdahulu (lessons learned) berukuran besar kepada 120 staf lintas departemen. Metode mana yang paling tepat?`,
+        options: [
+          `Komunikasi Interaktif lewat rapat video seluruh staf`,
+          `Komunikasi Tarik (Pull) melalui portal intranet atau repositori bersama`,
+          `Komunikasi Dorong (Push) berupa memo cetak ke setiap meja`
+        ],
+        correct: 1,
+        explain: `Tepat sekali. Komunikasi Tarik (Pull) dirancang khusus untuk menyediakan akses bersama atas volume informasi besar kepada audiens yang luas.`
+      },
+      {
+        q: `2. Dalam evaluasi proyek, ditemukan bahwa pesan perubahan jadwal sudah dikirim via surel, tetapi tim lapangan tetap memakai jadwal lama. Menurut Model Komunikasi, kewajiban siapa yang terlewat?`,
+        options: [
+          `Hanya kesalahan pihak teknologi surat elektronik`,
+          `Pengirim gagal memastikan kejelasan/kelengkapan konteks atau tidak ada verifikasi pemahaman dari Penerima`,
+          `Proses Control Communications seharusnya tidak memantau komunikasi`
+        ],
+        correct: 1,
+        explain: `Benar. Dalam model komunikasi proyek, Pengirim bertanggung jawab membuat pesan jelas dan lengkap, sedangkan Penerima bertanggung jawab memastikan seluruh informasi diterima dan dipahami.`
+      },
+      {
+        q: `3. Proses manajemen komunikasi manakah yang secara khusus menghasilkan “Change Requests” (Permintaan Perubahan) dan “Work Performance Information” sebagai keluaran akhirnya?`,
+        options: [
+          `Plan Communication Management`,
+          `Manage Project Communications`,
+          `Control Project Communications`
+        ],
+        correct: 2,
+        explain: `Tepat! Control Project Communications memantau efektivitas aliran informasi sepanjang siklus hidup proyek dan mengeluarkan Change Requests apabila strategi komunikasi perlu disesuaikan.`
+      },
+      {
+        q: `4. Manajer proyek menghabiskan sekitar 90% waktunya untuk berkomunikasi, dan 55% komunikasi tersebut bersifat non-verbal. Apa implikasinya saat memimpin tim jarak jauh lintas zona waktu?`,
+        options: [
+          `Cukup mengandalkan pesan teks singkat karena non-verbal tidak penting`,
+          `Gunakan konferensi video pada momen krusial serta lengkapi dengan rangkuman tertulis yang jelas untuk mencegah salah tafsir`,
+          `Hentikan penggunaan rapat agar semua orang bekerja sendiri-sendiri`
+        ],
+        correct: 1,
+        explain: `Sempurna. Karena porsi sinyal non-verbal sangat besar (55%), diskusi sensitif lintas lokasi terbantu oleh tatap muka daring, lalu dikunci dengan ringkasan tertulis untuk mengatasi perbedaan zona waktu dan bahasa.`
+      }
+    ];
+
+    var quizAnswered = {};
+    var quizCorrectCount = 0;
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = quizQuestions.map(function(item, qIdx) {
+        var optsHtml = item.options.map(function(optText, oIdx) {
+          return `
+            <button type="button" class="quiz-opt" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="index-num">${String.fromCharCode(65 + oIdx)}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="quiz-item">
+            <strong style="font-size: 1rem;">${item.q}</strong>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="q-fb-${qIdx}" hidden></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswered[qIdx]) return;
+      var item = quizQuestions[qIdx];
+      if (!item) return;
+
+      quizAnswered[qIdx] = true;
+      var isRight = oIdx === item.correct;
+      if (isRight) quizCorrectCount += 1;
+
+      for (var i = 0; i < item.options.length; i++) {
+        var btn = document.getElementById('q-' + qIdx + '-opt-' + i);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === item.correct) {
+          btn.classList.add('is-correct');
+        } else if (i === oIdx && !isRight) {
+          btn.classList.add('is-wrong');
+        }
+      }
+
+      var fb = document.getElementById('q-fb-' + qIdx);
+      if (fb) {
+        fb.removeAttribute('hidden');
+        fb.style.borderLeft = isRight ? '4px solid var(--positive)' : '4px solid var(--error)';
+        fb.style.background = isRight ? 'var(--positive-bg)' : 'var(--error-bg)';
+        fb.innerHTML = `<strong>${isRight ? 'Jawaban Benar:' : 'Perlu Koreksi:'}</strong> ${item.explain}`;
+      }
+
+      var answeredTotal = Object.keys(quizAnswered).length;
+      var scorePill = document.getElementById('quiz-score-pill');
+      if (scorePill) {
+        scorePill.textContent = `Skor: ${quizCorrectCount} Benar (${answeredTotal} / ${quizQuestions.length} Dijawab)`;
+      }
+    }
+
+    /* Scroll-triggered reveal */
+    function initReveals() {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries, obs) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var j = 0; j < els.length; j++) {
+        observer.observe(els[j]);
+      }
+    }
+
+    /* Initialize state on load */
+    matrixRows = cloneDefaults();
+    selectProcess('plan');
+    updateTechRecommendation();
+    renderMatrix();
+    renderQuiz();
+    initReveals();
+  </script>
+</body>
+</html>

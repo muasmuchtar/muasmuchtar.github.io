@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Manajemen Proyek Linier — Modul Pembelajaran Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared & Semantic Tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fdeceb;
+      --secondary-bg: #e6eff2;
+      --btn-secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-sm);
+      max-width: 34ch;
+    }
+
+    .subhead-title {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .prose-lead {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-done {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tags & Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--warning-bg);
+      color: var(--tertiary);
+    }
+
+    .chip-positive {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .chip-error {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    .chip-secondary {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+    }
+
+    /* Grids & Layout Sections */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .hero-section {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-layout-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Syllabus Quick-Nav */
+    .syllabus-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .syllabus-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 260px;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--positive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .syllabus-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .syllabus-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .syllabus-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .syllabus-link.is-complete {
+      border-left: 3px solid var(--positive);
+    }
+
+    /* Interactive Selector Lists */
+    .selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .selector-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .selector-item:hover {
+      background-color: var(--surface-container);
+    }
+
+    .selector-item.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .selector-item.active .index-num {
+      color: var(--primary-container);
+    }
+
+    /* SVG Visualizations */
+    .viz-frame {
+      width: 100%;
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+    }
+
+    .viz-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 180px;
+    }
+
+    /* SVG Theme Classes (zero inline hex outside :root) */
+    .svg-bg-panel { fill: var(--background); stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-node { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1.5; cursor: pointer; transition: fill var(--dur-micro) var(--ease-out); }
+    .svg-node:hover { fill: var(--surface-container); }
+    .svg-node-active { fill: var(--secondary); stroke: var(--secondary); stroke-width: 2; cursor: pointer; }
+    .svg-node-badge { fill: var(--primary-container); }
+    .svg-text-dark { fill: var(--on-surface); font-family: var(--font-body); font-weight: 600; font-size: 12px; }
+    .svg-text-light { fill: var(--on-primary); font-family: var(--font-body); font-weight: 600; font-size: 12px; }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+    .svg-text-mono { fill: var(--on-primary-container); font-family: var(--font-label); font-weight: 600; font-size: 11px; }
+    .svg-arrow { stroke: var(--on-surface-variant); stroke-width: 1.5; fill: none; }
+    .svg-arrow-active { stroke: var(--secondary); stroke-width: 2; fill: none; }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-gate-diamond { fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-bar-baseline { fill: var(--data-context); opacity: 0.65; }
+    .svg-bar-normal { fill: var(--data-1); }
+    .svg-bar-critical { fill: var(--data-4); }
+    .svg-bar-recovered { fill: var(--data-3); }
+    .svg-bar-gold { fill: var(--data-2); }
+
+    /* Stepper & Phase Cards */
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .checklist-ul {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .checklist-ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+
+    .bullet-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Controls & Form Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .control-readout {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Control */
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--badge-radius);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn.active {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 0 1px 2px var(--outline-variant);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.briefing-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Pros & Cons Lists */
+    .pro-card {
+      border-top: 3px solid var(--positive);
+    }
+    .con-card {
+      border-top: 3px solid var(--data-4);
+    }
+
+    /* Meter Bar */
+    .meter-bar-bg {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .meter-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background-color: var(--surface-container);
+    }
+
+    .quiz-opt.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background-color: var(--positive-bg);
+      border-left: 3px solid var(--positive);
+    }
+
+    .quiz-feedback.wrong {
+      background-color: var(--error-bg);
+      border-left: 3px solid var(--error);
+    }
+
+    /* FAQ Collapsible */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    details.faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+
+    details.faq-item summary::after {
+      content: '+';
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: '−';
+    }
+
+    details.faq-item p {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .module-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    .viz-container { container-type: inline-size; }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      body { padding: 0; }
+      .figure-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HERO -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">MODUL PEMBELAJARAN</span>
+          <span class="dossier-meta">MANAJEMEN PROYEK LINIER • 7 BAB INTERAKTIF</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-badge">PROGRES: 0 / 7 BAB</span>
+      </div>
+
+      <div>
+        <h1 class="hero-title">Manajemen Proyek Linier: Panduan Langkah demi Langkah</h1>
+        <p class="standfirst">
+          Pelajari bagaimana proyek terencana bergerak secara berurutan dari definisi awal hingga serah terima akhir—lengkap dengan simulasi jadwal ketergantungan, studi kasus konstruksi, serta panduan memilih metodologi yang tepat.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="index-num">01 / PRINSIP INTI</span>
+          <div class="value">Sekuensial</div>
+          <p class="caption">Aktivitas mengikuti urutan terencana; tahap sebelumnya menjadi syarat tahap berikutnya.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 / SIKLUS HIDUP</span>
+          <div class="value">5 Fase</div>
+          <p class="caption">Inisiasi, Perencanaan, Eksekusi, Verifikasi, hingga Penutupan dan Transisi.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 / KEKUATAN UTAMA</span>
+          <div class="value">Prediktabilitas</div>
+          <p class="caption">Cocok ketika persyaratan stabil, dokumentasi ketat, dan biaya perubahan tinggi.</p>
+        </div>
+      </div>
+
+      <!-- Syllabus Navigation Card -->
+      <nav class="syllabus-card" aria-label="Peta Materi Pembelajaran">
+        <div class="syllabus-header">
+          <div>
+            <span class="index-num">PETA BELAJAR KELAS</span>
+            <p class="caption">Ikuti bab secara berurutan dari atas ke bawah, atau lompat ke topik tertentu.</p>
+          </div>
+          <div class="control-group" style="min-width: 210px;">
+            <div class="control-label-row">
+              <span class="dossier-meta">Bab Dipahami</span>
+              <span class="control-readout" id="syllabus-progress-text">0 dari 7</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="syllabus-progress-bar">
+              <div class="progress-fill" id="syllabus-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <ol class="syllabus-links" id="syllabus-nav-list">
+          <li><a class="syllabus-link" href="#bab-1" data-chapter-link="1"><span class="index-num">01</span> Konsep &amp; 7 Karakteristik</a></li>
+          <li><a class="syllabus-link" href="#bab-2" data-chapter-link="2"><span class="index-num">02</span> Cara Kerja (7 Langkah)</a></li>
+          <li><a class="syllabus-link" href="#bab-3" data-chapter-link="3"><span class="index-num">03</span> 5 Fase Siklus Hidup</a></li>
+          <li><a class="syllabus-link" href="#bab-4" data-chapter-link="4"><span class="index-num">04</span> Simulasi Northbridge</a></li>
+          <li><a class="syllabus-link" href="#bab-5" data-chapter-link="5"><span class="index-num">05</span> Untung-Rugi &amp; Perubahan</a></li>
+          <li><a class="syllabus-link" href="#bab-6" data-chapter-link="6"><span class="index-num">06</span> Linier vs Agile vs Prediktif</a></li>
+          <li><a class="syllabus-link" href="#bab-7" data-chapter-link="7"><span class="index-num">07</span> Kapan Dipakai &amp; Kuis</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- BAB 01 -->
+    <section class="chapter-section" id="bab-1">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 01</span>
+          <span class="dossier-meta">KONSEP DASAR &amp; KARAKTERISTIK</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-1" onclick="toggleChapterDone(1)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Satu tahap selesai menjadi syarat mutlak bagi tahap berikutnya</h2>
+
+      <div class="aside-box">
+        <span class="aside-label">Catatan Pengajar</span>
+        <p class="prose" style="margin-bottom: 0;">
+          Bayangkan Anda sedang memimpin pembangunan jembatan. Bisakah tim memasang badan jalan sebelum tiang pancang fondasi selesai dicor dan diuji kekuatannya? Tentu tidak. Di sinilah logika <strong>Manajemen Proyek Linier</strong> bekerja: kita menetapkan tujuan, merencanakan seluruh urutan di awal, lalu mengeksekusinya tahap demi tahap secara terkendali.
+        </p>
+      </div>
+
+      <p class="prose">
+        <strong>Manajemen proyek linier</strong> adalah pendekatan pengelolaan proyek di mana aktivitas dan fase berjalan mengikuti urutan yang sudah direncanakan, bergerak dari satu tahap terdefinisi ke tahap berikutnya. Persyaratan utama diidentifikasi sejak dini, jadwal dan tanggung jawab disusun di awal, dan tim bekerja berdasarkan patokan rencana (<em>baseline</em>) yang telah disepakati.
+      </p>
+      <p class="prose">
+        Pendekatan ini termasuk dalam keluarga besar manajemen proyek tradisional dan berbasis rencana (<em>plan-driven</em>). Banyak orang menyamakannya persis dengan <strong>Waterfall</strong>—padahal keduanya tidak sepenuhnya identik. Waterfall adalah salah satu model linier yang paling terkenal, sementara <em>manajemen proyek prediktif</em> adalah payung konsep yang lebih luas. Kita akan membedah perbedaan ketiganya secara rinci di Bab 06.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <h3 class="subhead-title">7 Karakteristik Inti</h3>
+          <p class="caption" style="margin-bottom: var(--space-sm);">Klik setiap karakteristik untuk melihat ilustrasi dan penjelasan guru:</p>
+          <div class="selector-list" id="char-selector" role="tablist" aria-label="Pilih karakteristik manajemen proyek linier"></div>
+        </div>
+
+        <div class="figure-card" id="char-detail-panel" aria-live="polite">
+          <div class="dossier-left" style="margin-bottom: var(--space-sm);">
+            <span class="chip chip-secondary" id="char-tag">KARAKTERISTIK 01</span>
+          </div>
+          <h3 class="subhead-title" id="char-title">Alur Kerja Berurutan (Sequential Workflow)</h3>
+          <div class="viz-frame" id="char-svg-box"></div>
+          <p class="prose" id="char-desc" style="margin-top: var(--space-sm);"></p>
+          <div class="aside-box" style="margin-top: var(--space-sm);">
+            <span class="aside-label">Contoh di Lapangan</span>
+            <p id="char-example" style="margin: 0; font-size: 0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02 -->
+    <section class="chapter-section" id="bab-2">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 02</span>
+          <span class="dossier-meta">PROSES KERJA OPERASIONAL</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-2" onclick="toggleChapterDone(2)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Tujuh langkah operasional menjaga proyek tetap di jalur baseline</h2>
+
+      <p class="prose">
+        Walaupun tahapan teknis proyek konstruksi, pabrik manufaktur, implementasi sistem informasi, dan proyek kepatuhan regulasi berbeda-beda, prinsip prosesnya sama: proyek mengikuti progresi yang sudah mapan, bukan terus-menerus mengubah arah di tengah jalan.
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-sm);">
+          <span class="index-num">DIAGRAM ALIR 7 LANGKAH • KLIK KOTAK MANA SAJA</span>
+          <span class="chip" id="process-step-counter">Langkah 1 dari 7</span>
+        </div>
+
+        <div class="viz-frame">
+          <svg id="process-svg" class="viz-svg" viewBox="0 0 920 155" role="img" aria-label="Diagram alir 7 langkah proses manajemen proyek linier"></svg>
+        </div>
+
+        <div class="split-layout-equal" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--card-border);" aria-live="polite">
+          <div>
+            <span class="index-num" id="proc-num">LANGKAH 01</span>
+            <h3 class="subhead-title" id="proc-title" style="margin-top: var(--space-xs);">Mendefinisikan Proyek</h3>
+            <p class="prose" id="proc-desc" style="margin-bottom: 0;"></p>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label">Fokus Manajer Proyek &amp; Keluaran</span>
+            <p id="proc-output" style="margin: 0 0 var(--space-sm) 0; font-size: 0.9375rem;"></p>
+            <p class="caption" id="proc-tip" style="margin: 0;"></p>
+          </div>
+        </div>
+
+        <div class="step-controls">
+          <button type="button" class="btn btn-secondary" id="proc-prev-btn" onclick="stepProcess(-1)">Langkah Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="proc-next-btn" onclick="stepProcess(1)">Langkah Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03 -->
+    <section class="chapter-section" id="bab-3">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 03</span>
+          <span class="dossier-meta">SIKLUS HIDUP 5 FASE</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-3" onclick="toggleChapterDone(3)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Lima fase utama membawa gagasan awal menjadi hasil terverifikasi</h2>
+
+      <div class="aside-box">
+        <span class="aside-label">Catatan Pengajar</span>
+        <p class="prose" style="margin-bottom: 0;">
+          Perlu dicatat bahwa tidak ada satu jumlah fase baku yang wajib digunakan semua perusahaan. Organisasi menyesuaikan siklus hidup dengan jenis produk, industri, dan aturan tata kelola. Namun, model <strong>5 fase</strong> di bawah ini adalah kerangka kerja praktis yang paling jelas untuk memahami alur linier.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-sm);">
+          <span class="index-num">MODEL BERTINGKAT 5 FASE &amp; GERBANG PERSETUJUAN (MILESTONE GATE)</span>
+          <span class="chip chip-secondary" id="phase-badge">Fase 1 / 5</span>
+        </div>
+
+        <div class="viz-frame">
+          <svg id="phases-svg" class="viz-svg" viewBox="0 0 920 240" role="img" aria-label="Visualisasi bertingkat 5 fase siklus hidup proyek linier beserta gerbang milestone"></svg>
+        </div>
+
+        <div class="split-layout" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--card-border);" aria-live="polite">
+          <div>
+            <span class="index-num" id="phase-en-label">FASE 01 • INITIATION AND DEFINITION</span>
+            <h3 class="subhead-title" id="phase-title" style="margin-top: var(--space-xs);">1. Inisiasi dan Definisi</h3>
+            <p class="prose" id="phase-desc"></p>
+            <p class="caption" id="phase-note"></p>
+          </div>
+          <div class="aside-box">
+            <span class="aside-label" id="phase-gate-title">Aktivitas &amp; Syarat Gerbang Kelulusan</span>
+            <ul class="checklist-ul" id="phase-activities"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04 -->
+    <section class="chapter-section" id="bab-4">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 04</span>
+          <span class="dossier-meta">KETERGANTUNGAN, ALAT BANTU &amp; STUDI KASUS</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-4" onclick="toggleChapterDone(4)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Keterlambatan satu tugas pendahulu dapat menggeser seluruh jadwal proyek</h2>
+
+      <p class="prose">
+        <strong>Manajemen tugas linier</strong> menyusun aktivitas berdasarkan hubungan antara tugas pendahulu (<em>predecessor</em>) dan tugas penerus (<em>successor</em>). Misalnya di pabrik manufaktur: tim tidak dapat memulai produksi massal sebelum spesifikasi produk disetujui, bahan baku tersedia, dan mesin siap beroperasi. Jika satu pendahulu tersendat, seluruh rantai di belakangnya ikut terdampak—kecuali manajer proyek dapat memulihkan waktu di tahap lain.
+      </p>
+      <p class="prose">
+        Untuk mengelola rantai ini, tim memakai alat bantu jadwal yang menyediakan <strong>Gantt chart</strong>, pemetaan ketergantungan, <em>milestone</em>, perbandingan <em>baseline</em> vs aktual, alokasi sumber daya, serta <strong>analisis jalur kritis (<em>critical path</em>)</strong>. Perangkat lunak seperti <em>Microsoft Project</em> dan <em>Oracle Primavera P6</em> (serta platform seperti <em>Smartsheet</em>, <em>Asana</em>, <em>Wrike</em>, <em>Trello</em>, atau <em>ClickUp</em>) mendukung kerja linier—namun ingat, alatnya tidak menentukan metodologi; cara tim mengatur urutan dan kontrol lah yang menentukannya.
+      </p>
+
+      <!-- Interactive Northbridge Logistics Gantt Case Study -->
+      <div class="figure-card">
+        <div class="dossier-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-sm);">
+          <div>
+            <span class="index-num">STUDI KASUS NYATA • NORTHBRIDGE LOGISTICS</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Simulasi Efek Domino Pembangunan Fasilitas Distribusi</h3>
+          </div>
+          <span class="chip chip-secondary" id="gantt-status-chip">Sesuai Baseline (27 Minggu)</span>
+        </div>
+
+        <p class="caption" style="margin-bottom: var(--space-md);">
+          Ubah slider keterlambatan pada <strong>Tahap 2 (Persetujuan Desain)</strong> di bawah ini untuk melihat langsung bagaimana efek berantai memengaruhi jadwal pengadaan, konstruksi, hingga serah terima fasilitas.
+        </p>
+
+        <div class="split-layout-equal" style="margin-bottom: var(--space-md); padding: var(--space-md); background-color: var(--surface-container); border-radius: var(--rounded-lg);">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="delay-slider">Simulasi Keterlambatan Persetujuan Desain (Tahap 2)</label>
+              <span class="control-readout" id="delay-readout">0 minggu</span>
+            </div>
+            <input type="range" id="delay-slider" min="0" max="6" step="1" value="0" oninput="onDelaySliderChange(this.value)">
+            <span class="caption">Geser dari 0 (tepat waktu) hingga +6 minggu terlambat.</span>
+          </div>
+
+          <div class="control-group" style="justify-content: center;">
+            <span class="control-label" style="margin-bottom: var(--space-xs);">Strategi Pemulihan Manajer Proyek</span>
+            <label class="checkbox-row" for="recovery-toggle">
+              <input type="checkbox" id="recovery-toggle" onchange="onRecoveryToggle(this.checked)">
+              <span style="font-size: 0.9375rem; font-weight: 500;">Terapkan paralelisasi parsial (<em>fast-tracking</em>) pada Instalasi &amp; Inspeksi (-2 minggu)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom: var(--space-md);">
+          <div class="figure-card" style="padding: var(--space-md);">
+            <span class="index-num">BASELINE RENCANA</span>
+            <div class="value" style="font-size: 1.5rem;">27 Minggu</div>
+          </div>
+          <div class="figure-card" style="padding: var(--space-md);">
+            <span class="index-num">PROYEKSI SELESAI</span>
+            <div class="value" style="font-size: 1.5rem;" id="gantt-total-weeks">27 Minggu</div>
+          </div>
+          <div class="figure-card" style="padding: var(--space-md);">
+            <span class="index-num">DEVIASI JADWAL</span>
+            <div class="value" style="font-size: 1.5rem;" id="gantt-delta-weeks">0 Minggu</div>
+          </div>
+        </div>
+
+        <div class="viz-frame">
+          <svg id="gantt-svg" class="viz-svg" viewBox="0 0 920 320" style="min-height: 300px;" role="img" aria-label="Gantt Chart interaktif proyek fasilitas distribusi Northbridge Logistics"></svg>
+        </div>
+
+        <div class="aside-box" id="gantt-teacher-note" style="margin-top: var(--space-md);" aria-live="polite">
+          <span class="aside-label">Analisis Guru</span>
+          <p id="gantt-analysis-text" style="margin: 0; font-size: 0.9375rem;"></p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead-title">Contoh Proyek Lain yang Sering Memakai Pendekatan Linier</h3>
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="index-num">01 / INFRASTRUKTUR</span>
+            <p style="font-weight: 600; margin: var(--space-xs) 0;">Jalan, Utilitas &amp; Pekerjaan Sipil</p>
+            <p class="caption">Memiliki ketergantungan kuat antara desain teknik, perizinan, pengadaan, konstruksi, inspeksi, dan <em>commissioning</em>.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">02 / MANUFAKTUR</span>
+            <p style="font-weight: 600; margin: var(--space-xs) 0;">Lini Produksi &amp; Produk Fisik</p>
+            <p class="caption">Berjalan berurutan dari desain, persetujuan prototipe, pembuatan perkakas (<em>tooling</em>), pengujian, hingga peluncuran.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">03 / KEPATUHAN</span>
+            <p style="font-weight: 600; margin: var(--space-xs) 0;">Proyek Berbasis Regulasi</p>
+            <p class="caption">Proyek dengan persetujuan hukum atau kontrak formal yang mewajibkan bukti dokumentasi selesai tiap tahap.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">04 / INSTALASI</span>
+            <p style="font-weight: 600; margin: var(--space-xs) 0;">Pemasangan Peralatan Berat</p>
+            <p class="caption">Pengadaan, persiapan lokasi, instalasi fisik, pengujian, pelatihan operator, dan serah terima berjalan terkontrol.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 05 -->
+    <section class="chapter-section" id="bab-5">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 05</span>
+          <span class="dossier-meta">KELEBIHAN, KEKURANGAN &amp; KONTROL PERUBAHAN</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-5" onclick="toggleChapterDone(5)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Struktur yang rapi memberi kepastian, namun menuntut evaluasi ketat saat perubahan muncul</h2>
+
+      <p class="prose">
+        Menariknya, kelebihan dan kekurangan manajemen proyek linier berasal dari sumber yang sama: <strong>rencana terstruktur</strong>. Ketika kondisi stabil, struktur ini menciptakan kepastian tinggi. Namun ketika asumsi awal meleset atau ada perubahan besar di akhir proyek, biaya revisinya menjadi jauh lebih tinggi.
+      </p>
+
+      <div class="split-layout-equal">
+        <div class="figure-card pro-card">
+          <span class="chip chip-positive">7 KELEBIHAN UTAMA</span>
+          <ul class="checklist-ul">
+            <li><span class="bullet-marker">01</span><span><strong>Alur kerja jelas:</strong> Tim langsung melihat urutan pekerjaan dan hasil apa yang harus tuntas berikutnya.</span></li>
+            <li><span class="bullet-marker">02</span><span><strong>Milestone terdefinisi:</strong> Titik periksa formal memudahkan pengukuran progres dan kelayakan lanjut fase.</span></li>
+            <li><span class="bullet-marker">03</span><span><strong>Disiplin perencanaan kuat:</strong> Memaksa tim memikirkan ruang lingkup, biaya, jadwal, sumber daya, dan risiko sejak awal.</span></li>
+            <li><span class="bullet-marker">04</span><span><strong>Prediktabilitas lebih baik:</strong> Durasi, anggaran, dan kebutuhan staf lebih mudah diramalkan saat persyaratan stabil.</span></li>
+            <li><span class="bullet-marker">05</span><span><strong>Dokumentasi efektif:</strong> Spesifikasi, persetujuan, dan log perubahan membentuk jejak audit yang rapi.</span></li>
+            <li><span class="bullet-marker">06</span><span><strong>Akuntabilitas jelas:</strong> Tanggung jawab dan kriteria penerimaan ditetapkan sebelum eksekusi dimulai.</span></li>
+            <li><span class="bullet-marker">07</span><span><strong>Tata kelola (governance) kuat:</strong> Tinjauan formal memberi titik kendali pendanaan, mutu, dan kepatuhan.</span></li>
+          </ul>
+        </div>
+
+        <div class="figure-card con-card">
+          <span class="chip chip-error">6 KEKURANGAN UTAMA</span>
+          <ul class="checklist-ul">
+            <li><span class="bullet-marker">01</span><span><strong>Fleksibilitas terbatas:</strong> Perubahan besar dapat mengguncang rencana yang disusun berdasarkan asumsi awal.</span></li>
+            <li><span class="bullet-marker">02</span><span><strong>Efek domino keterlambatan:</strong> Satu tugas pendahulu yang molor memicu penundaan berantai pada tugas penerus.</span></li>
+            <li><span class="bullet-marker">03</span><span><strong>Bergantung pada info awal:</strong> Persyaratan yang keliru di tahap definisi berisiko mahal saat dikoreksi nanti.</span></li>
+            <li><span class="bullet-marker">04</span><span><strong>Risiko penemuan terlambat:</strong> Pengguna baru melihat hasil utuh di akhir proyek, sehingga salah paham baru terdeteksi belakangan.</span></li>
+            <li><span class="bullet-marker">05</span><span><strong>Biaya perencanaan ulang:</strong> Perubahan yang disetujui sering menuntut revisi desain, kontrak, anggaran, dan baseline.</span></li>
+            <li><span class="bullet-marker">06</span><span><strong>Kurang cocok untuk ketidakpastian:</strong> Pekerjaan eksperimental atau kebutuhan pelanggan yang cepat berubah membutuhkan pendekatan adaptif.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Formal Change Control Lab -->
+      <div class="figure-card">
+        <div class="dossier-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-sm);">
+          <div>
+            <span class="index-num">LABORATORIUM KONTROL PERUBAHAN FORMAL</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Bolehkah Mengubah Rencana di Tengah Proyek Linier?</h3>
+          </div>
+          <span class="chip chip-secondary">Jawabannya: Ya, Terkendali</span>
+        </div>
+
+        <p class="prose">
+          Proyek linier bukan berarti anti-perubahan. Perubahan <strong>tetap dapat dilakukan</strong>, tetapi tidak langsung diserap begitu saja ke pekerjaan harian—melainkan dinilai dampaknya terlebih dahulu lewat 6 pertanyaan evaluasi sebelum <em>baseline</em> diubah. Pilih skenario permintaan perubahan berikut untuk melihat cara manajer proyek menilainya:
+        </p>
+
+        <div class="segmented-group" role="tablist" aria-label="Pilih skenario permintaan perubahan">
+          <button type="button" class="seg-btn active" id="chg-btn-0" onclick="selectChangeScenario(0)">Skenario A: Tambah 2 Dermaga Muat</button>
+          <button type="button" class="seg-btn" id="chg-btn-1" onclick="selectChangeScenario(1)">Skenario B: Geser Titik Lampu</button>
+          <button type="button" class="seg-btn" id="chg-btn-2" onclick="selectChangeScenario(2)">Skenario C: Aturan Baru Keselamatan</button>
+        </div>
+
+        <div class="split-layout" style="margin-top: var(--space-md);" aria-live="polite">
+          <div class="aside-box">
+            <span class="aside-label">Konteks Permintaan Perubahan</span>
+            <p id="chg-context" style="margin: 0 0 var(--space-md) 0; font-weight: 600;"></p>
+            <span class="aside-label">Keputusan &amp; Langkah Tindak Lanjut</span>
+            <div style="margin-bottom: var(--space-sm);">
+              <span class="chip" id="chg-verdict-chip">Evaluasi Ketat</span>
+            </div>
+            <p id="chg-verdict-text" style="margin: 0; font-size: 0.9375rem;"></p>
+          </div>
+
+          <div>
+            <span class="index-num">6 ASPEK EVALUASI DAMPAK WAJIB</span>
+            <ul class="checklist-ul" id="chg-impact-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 06 -->
+    <section class="chapter-section" id="bab-6">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 06</span>
+          <span class="dossier-meta">PERBANDINGAN METODOLOGI</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-6" onclick="toggleChapterDone(6)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Linier, Waterfall, dan Prediktif saling terkait—namun tidak identik</h2>
+
+      <div class="aside-box">
+        <span class="aside-label">Catatan Pengajar: Meluruskan Istilah Profesional</span>
+        <p class="prose" style="margin-bottom: 0;">
+          Secara profesional, lebih tepat menyebut <strong>Waterfall adalah salah satu model linier</strong> daripada menganggap setiap proyek linier, Waterfall, dan prediktif itu persis sama. <em>Project Management Institute</em> (PMI) mengakui pendekatan <strong>Prediktif</strong> sebagai salah satu pendekatan pengembangan proyek utama bersama pendekatan <strong>Adaptif (Agile)</strong> dan <strong>Hybrid</strong>.
+        </p>
+      </div>
+
+      <!-- Visual Diagram Comparing 3 Flow Patterns -->
+      <div class="figure-card">
+        <span class="index-num">VISUALISASI POLA ALUR KERJA</span>
+        <h3 class="subhead-title" style="margin-top: var(--space-xs);">Perbedaan Bentuk Aliran Kerja: Linier/Waterfall vs Prediktif vs Agile</h3>
+        <div class="viz-frame">
+          <svg class="viz-svg" viewBox="0 0 920 215" style="min-height: 205px;" role="img" aria-label="Perbandingan visual pola alur Linier Waterfall, Prediktif, dan Agile">
+            <!-- Panel 1: Linear / Waterfall -->
+            <rect x="8" y="8" width="290" height="198" rx="6" class="svg-bg-panel"></rect>
+            <text x="24" y="34" class="svg-text-dark">1. Linier / Waterfall</text>
+            <text x="24" y="52" class="svg-text-muted">Sekuensial ketat satu arah</text>
+            <rect x="28" y="72" width="76" height="24" rx="3" class="svg-bar-normal"></rect>
+            <text x="38" y="88" class="svg-text-light">Definisi</text>
+            <rect x="78" y="106" width="84" height="24" rx="3" class="svg-bar-normal"></rect>
+            <text x="88" y="122" class="svg-text-light">Rencana</text>
+            <rect x="134" y="140" width="84" height="24" rx="3" class="svg-bar-normal"></rect>
+            <text x="144" y="156" class="svg-text-light">Eksekusi</text>
+            <rect x="194" y="172" width="84" height="24" rx="3" class="svg-bar-gold"></rect>
+            <text x="204" y="188" class="svg-text-mono">Serah Terima</text>
+            <path d="M104 84 L120 84 L120 106" class="svg-arrow-active"></path>
+            <path d="M162 118 L176 118 L176 140" class="svg-arrow-active"></path>
+            <path d="M218 152 L232 152 L232 172" class="svg-arrow-active"></path>
+
+            <!-- Panel 2: Predictive -->
+            <rect x="315" y="8" width="290" height="198" rx="6" class="svg-bg-panel"></rect>
+            <text x="331" y="34" class="svg-text-dark">2. Prediktif (Plan-Driven Luas)</text>
+            <text x="331" y="52" class="svg-text-muted">Bisa berurutan atau tumpang tindih terkendali</text>
+            <rect x="335" y="72" width="96" height="24" rx="3" class="svg-bar-normal"></rect>
+            <text x="345" y="88" class="svg-text-light">Rencana Awal</text>
+            <rect x="405" y="106" width="108" height="24" rx="3" class="svg-bar-normal"></rect>
+            <text x="415" y="122" class="svg-text-light">Desain &amp; Detail</text>
+            <rect x="470" y="140" width="112" height="24" rx="3" class="svg-bar-recovered"></rect>
+            <text x="480" y="156" class="svg-text-light">Eksekusi Overlap</text>
+            <rect x="515" y="172" width="76" height="24" rx="3" class="svg-bar-gold"></rect>
+            <text x="526" y="188" class="svg-text-mono">Validasi</text>
+            <line x1="405" y1="68" x2="405" y2="132" class="svg-gridline"></line>
+            <line x1="470" y1="102" x2="470" y2="166" class="svg-gridline"></line>
+
+            <!-- Panel 3: Agile -->
+            <rect x="622" y="8" width="290" height="198" rx="6" class="svg-bg-panel"></rect>
+            <text x="638" y="34" class="svg-text-dark">3. Agile (Iteratif &amp; Adaptif)</text>
+            <text x="638" y="52" class="svg-text-muted">Siklus pendek berulang &amp; umpan balik</text>
+            <circle cx="688" cy="126" r="36" fill="none" stroke="var(--data-1)" stroke-width="4" stroke-dasharray="180 46"></circle>
+            <text x="665" y="130" class="svg-text-dark">Siklus 1</text>
+            <circle cx="770" cy="126" r="36" fill="none" stroke="var(--data-3)" stroke-width="4" stroke-dasharray="180 46"></circle>
+            <text x="747" y="130" class="svg-text-dark">Siklus 2</text>
+            <circle cx="852" cy="126" r="36" fill="none" stroke="var(--data-2)" stroke-width="4" stroke-dasharray="180 46"></circle>
+            <text x="829" y="130" class="svg-text-dark">Siklus 3</text>
+            <path d="M724 126 L734 126" class="svg-arrow-active"></path>
+            <path d="M806 126 L816 126" class="svg-arrow-active"></path>
+            <text x="646" y="188" class="svg-text-muted">Inkremental • Siap menerima perubahan</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Table Switcher -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <h3 class="subhead-title" style="margin: 0;">Tabel Perbandingan Mendalam</h3>
+          <div class="segmented-group" role="tablist" aria-label="Pilih tabel perbandingan">
+            <button type="button" class="seg-btn active" id="cmp-btn-agile" onclick="selectComparisonTable('agile')">Linier vs Agile</button>
+            <button type="button" class="seg-btn" id="cmp-btn-triad" onclick="selectComparisonTable('triad')">Linier vs Waterfall vs Prediktif</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" aria-live="polite">
+          <table class="briefing-table" id="comparison-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 07 -->
+    <section class="chapter-section" id="bab-7">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">BAB 07</span>
+          <span class="dossier-meta">PEMILIHAN METODOLOGI &amp; UJI PEMAHAMAN</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="done-btn-7" onclick="toggleChapterDone(7)">Tandai Bab Selesai</button>
+      </div>
+
+      <h2 class="section-title">Pemilihan metodologi bergantung pada karakteristik proyek, bukan tren semata</h2>
+
+      <p class="prose">
+        Tidak ada metodologi yang mutlak paling unggul untuk semua situasi. Bahkan ketika organisasi menerapkan Agile atau Hybrid, bagian pengadaan barang, izin regulasi, konstruksi fisik, instalasi perangkat keras, atau <em>commissioning</em> tetap memerlukan alur kerja linier.
+      </p>
+
+      <div class="aside-box">
+        <span class="aside-label">Contoh Keputusan: Kasus Meridian Engineering</span>
+        <p style="margin: 0;">
+          Meridian Engineering harus memilih pendekatan untuk dua proyek berbeda: <strong>(1) Perluasan gudang</strong> dengan desain disetujui, regulasi bangunan tetap, dan metode konstruksi mapan → <strong>Pendekatan Linier / Prediktif</strong> sangat tepat. <strong>(2) Layanan digital pelanggan baru</strong> dengan fitur yang belum pasti dan perlu uji coba berulang bersama pengguna → <strong>Pendekatan Adaptif / Hybrid</strong> memberi nilai lebih besar.
+        </p>
+      </div>
+
+      <!-- Interactive Methodology Fit Checker -->
+      <div class="figure-card">
+        <div class="dossier-left" style="justify-content: space-between; width: 100%; margin-bottom: var(--space-sm);">
+          <div>
+            <span class="index-num">ALAT BANTU KEPUTUSAN</span>
+            <h3 class="subhead-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Kalkulator Kecocokan Metodologi Proyek</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="applyFitPreset('warehouse')">Preset: Gudang Meridian</button>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="applyFitPreset('digital')">Preset: Layanan Digital</button>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; font-size: 0.8125rem;" onclick="applyFitPreset('manufacturing')">Preset: Lini Manufaktur</button>
+          </div>
+        </div>
+
+        <div class="split-layout" style="margin-top: var(--space-md);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="fit-stability">1. Stabilitas Persyaratan di Awal</label>
+                <span class="control-readout" id="fit-stability-val">4 / 5</span>
+              </div>
+              <input type="range" id="fit-stability" min="1" max="5" step="1" value="4" oninput="updateFitScore()">
+              <span class="caption">1 = Sering berubah • 5 = Sangat stabil &amp; jelas</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="fit-dependency">2. Kejelasan Ketergantungan Teknis</label>
+                <span class="control-readout" id="fit-dependency-val">4 / 5</span>
+              </div>
+              <input type="range" id="fit-dependency" min="1" max="5" step="1" value="4" oninput="updateFitScore()">
+              <span class="caption">1 = Eksperimental • 5 = Urutan teknis jelas</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="fit-governance">3. Kebutuhan Dokumentasi &amp; Regulasi</label>
+                <span class="control-readout" id="fit-governance-val">4 / 5</span>
+              </div>
+              <input type="range" id="fit-governance" min="1" max="5" step="1" value="4" oninput="updateFitScore()">
+              <span class="caption">1 = Ringan • 5 = Kontrak/audit/izin sangat ketat</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="fit-cost">4. Biaya Perubahan Terlambat</label>
+                <span class="control-readout" id="fit-cost-val">4 / 5</span>
+              </div>
+              <input type="range" id="fit-cost" min="1" max="5" step="1" value="4" oninput="updateFitScore()">
+              <span class="caption">1 = Mudah &amp; murah diubah • 5 = Sangat mahal jika telat</span>
+            </div>
+          </div>
+
+          <div class="aside-box" aria-live="polite">
+            <span class="aside-label">Rekomendasi Metodologi</span>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="subhead-title" id="fit-result-title" style="margin: 0;">Pendekatan Linier / Prediktif</h3>
+              <span class="control-readout" id="fit-result-pct">80% Kecocokan Linier</span>
+            </div>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="fit-meter-fill" style="width: 80%; background-color: var(--data-1);"></div>
+            </div>
+            <p id="fit-result-desc" style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classroom Quiz -->
+      <div style="margin-top: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="index-num">EVALUASI PEMAHAMAN</span>
+            <h3 class="subhead-title" style="margin: var(--space-xs) 0 0 0;">Kuis Singkat Kelas (5 Soal)</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="chip chip-secondary" id="quiz-score-badge">Skor: 0 / 5</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- FAQ & PENUTUP -->
+    <section class="chapter-section" id="faq">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">TANYA JAWAB &amp; RANGKUMAN</span>
+          <span class="dossier-meta">REFERENSI CEPAT (10 PERTANYAAN UMUM)</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Rangkuman dan Pertanyaan yang Sering Diajukan</h2>
+      <p class="prose">
+        Manajemen proyek linier tetap bernilai tinggi ketika proyek membutuhkan progresi terstruktur, persyaratan stabil, ketergantungan jelas, perencanaan rinci, dan pengendalian disiplin. Kuncinya bukanlah melabeli linier sebagai metode kuno atau Agile sebagai solusi terbaik untuk segalanya—melainkan menilai ketidakpastian, ketergantungan teknis, tata kelola, dan biaya perubahan sebelum memilih pendekatan.
+      </p>
+
+      <div class="faq-list" id="faq-container"></div>
+    </section>
+
+    <footer class="module-footer">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="index-num">SUMBER MATERI</span>
+          <p class="caption" style="margin-top: var(--space-xs);">
+            Disusun secara edukatif dari materi “Linear Project Management — Methodology, Tools, Examples” oleh Academy for International Modern Studies (AIMS).
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="resetAllProgress(this)">Reset Semua Progres Belajar</button>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================
+       DATA PEMBELAJARAN (LENGKAP)
+       ============================ */
+    const CHARACTERISTICS = [
+      {
+        id: 0,
+        tag: `KARAKTERISTIK 01`,
+        title: `Alur Kerja Berurutan (Sequential Workflow)`,
+        desc: `Aktivitas atau fase disusun dalam urutan logis. Pekerjaan pendahulu yang penting umumnya harus selesai sebelum pekerjaan penerusnya dapat dimulai.`,
+        example: `Tim konstruksi menyelesaikan pengecoran struktur beton sebelum memulai pemasangan kabel listrik dan peralatan gudang.`,
+        svgType: `seq`
+      },
+      {
+        id: 1,
+        tag: `KARAKTERISTIK 02`,
+        title: `Perencanaan di Awal (Upfront Planning)`,
+        desc: `Manajer proyek menetapkan ruang lingkup, jadwal, sumber daya, hasil serahan, tanggung jawab, serta kendala utama sedini mungkin secara praktis.`,
+        example: `Sebelum alat berat masuk lokasi, gambar desain, estimasi anggaran, dan daftar vendor sudah difinalisasi.`,
+        svgType: `plan`
+      },
+      {
+        id: 2,
+        tag: `KARAKTERISTIK 03`,
+        title: `Milestone Terdefinisi (Defined Milestones)`,
+        desc: `Titik penyelesaian penting menjadi pos pemeriksaan resmi untuk meninjau kemajuan dan memastikan kesiapan proyek melangkah ke tahap berikutnya.`,
+        example: `Persetujuan dokumen spesifikasi teknis menjadi milestone wajib sebelum tender pengadaan material dibuka.`,
+        svgType: `gate`
+      },
+      {
+        id: 3,
+        tag: `KARAKTERISTIK 04`,
+        title: `Ketergantungan Tugas (Task Dependencies)`,
+        desc: `Jadwal memetakan keterkaitan antar aktivitas sehingga tim dapat memprediksi bagaimana keterlambatan satu tugas akan memengaruhi pekerjaan setelahnya.`,
+        example: `Keterlambatan izin pemerintah menunda pengiriman bahan bangunan dan jadwal pemasangan mesin.`,
+        svgType: `dep`
+      },
+      {
+        id: 4,
+        tag: `KARAKTERISTIK 05`,
+        title: `Persyaratan Terdokumentasi (Documented Requirements)`,
+        desc: `Persyaratan, spesifikasi teknis, rencana kerja, persetujuan resmi, hingga permohonan perubahan dicatat secara formal sebagai rujukan dan jejak audit.`,
+        example: `Setiap berita acara inspeksi mutu ditandatangani dan diarsipkan sebagai syarat pembayaran termin kontraktor.`,
+        svgType: `doc`
+      },
+      {
+        id: 5,
+        tag: `KARAKTERISTIK 06`,
+        title: `Perubahan Terkendali (Controlled Change)`,
+        desc: `Perubahan tetap dimungkinkan, tetapi dampaknya terhadap ruang lingkup, waktu, biaya, mutu, dan tujuan proyek dievaluasi secara formal sebelum disetujui.`,
+        example: `Permintaan penambahan ruang pendingin di tengah proyek harus melalui analisis biaya dan revisi jadwal resmi.`,
+        svgType: `chg`
+      },
+      {
+        id: 6,
+        tag: `KARAKTERISTIK 07`,
+        title: `Pengiriman yang Dapat Diprediksi (Predictable Delivery)`,
+        desc: `Selama asumsi awal tetap valid dan persyaratan stabil, rencana terstruktur memberi gambaran yang jelas kepada pemangku kepentingan tentang progres dan tanggal selesai.`,
+        example: `Direksi menerima perkiraan jadwal serah terima fasilitas serta kebutuhan kas bulanan sejak awal proyek.`,
+        svgType: `pred`
+      }
+    ];
+
+    const PROCESS_STEPS = [
+      {
+        num: `01`,
+        short: `Definisi`,
+        title: `1. Mendefinisikan Proyek (Define the Project)`,
+        desc: `Organisasi mengidentifikasi kebutuhan bisnis, tujuan utama, hasil yang diharapkan, daftar pemangku kepentingan, batasan anggaran/waktu, serta persyaratan awal proyek.`,
+        output: `Dokumen Piagam Proyek / Ringkasan Kebutuhan Awal dan daftar pemangku kepentingan.`,
+        tip: `Guru mengingatkan: Jangan terburu-buru mengeksekusi jika alasan keberadaan proyek belum disepakati bersama.`
+      },
+      {
+        num: `02`,
+        short: `Rencana`,
+        title: `2. Menyusun Rencana (Develop the Plan)`,
+        desc: `Manajer proyek menjabarkan ruang lingkup rinci, jadwal kerja, anggaran, kebutuhan sumber daya, standar mutu, daftar risiko, pola komunikasi, dan tata kelola proyek.`,
+        output: `Rencana Manajemen Proyek lengkap beserta baseline ruang lingkup, jadwal, dan biaya.`,
+        tip: `Kualitas perencanaan di langkah ini menentukan kelancaran seluruh fase eksekusi berikutnya.`
+      },
+      {
+        num: `03`,
+        short: `Urutan`,
+        title: `3. Mengurutkan Pekerjaan (Sequence the Work)`,
+        desc: `Semua aktivitas disusun dalam urutan logis sesuai ketergantungan teknis maupun operasional—menentukan mana tugas pendahulu dan mana tugas penerus.`,
+        output: `Diagram jaringan jadwal dan identifikasi Jalur Kritis (Critical Path Method / CPM).`,
+        tip: `Metode Critical Path membantu melihat aktivitas mana yang langsung menggeser tanggal selesai jika terlambat.`
+      },
+      {
+        num: `04`,
+        short: `Eksekusi`,
+        title: `4. Mengeksekusi Tahap Terencana (Execute the Stages)`,
+        desc: `Tim melaksanakan pekerjaan secara bertahap sesuai persyaratan dan spesifikasi yang telah disetujui secara formal pada tahap perencanaan.`,
+        output: `Hasil serahan fisik atau sistem sesuai spesifikasi teknis tiap tahap.`,
+        tip: `Meskipun banyak tugas paralel dalam satu fase, urutan antar fase utama tetap dijaga.`
+      },
+      {
+        num: `05`,
+        short: `Pantau`,
+        title: `5. Memantau Kinerja (Monitor Performance)`,
+        desc: `Kemajuan aktual dibandingkan secara berkala terhadap baseline rencana awal untuk mendeteksi keterlambatan, pembengkakan biaya, risiko baru, maupun masalah mutu.`,
+        output: `Laporan varians jadwal/biaya dan peringatan dini pada tugas di jalur kritis.`,
+        tip: `Membandingkan progres aktual dengan baseline adalah inti kendali proyek linier.`
+      },
+      {
+        num: `06`,
+        short: `Kontrol`,
+        title: `6. Mengendalikan Perubahan (Control Changes)`,
+        desc: `Setiap usulan perubahan ruang lingkup, desain, atau jadwal dievaluasi konsekuensinya terlebih dahulu sebelum baseline proyek dimodifikasi.`,
+        output: `Catatan permintaan perubahan, analisis dampak, dan persetujuan atau penolakan resmi.`,
+        tip: `Proses ini melindungi proyek dari pelebaran ruang lingkup tak terkendali (scope creep).`
+      },
+      {
+        num: `07`,
+        short: `Tutup`,
+        title: `7. Menyelesaikan & Menutup Proyek (Complete & Close)`,
+        desc: `Hasil akhir diverifikasi, diuji, disetujui secara resmi oleh klien, diserahkan ke tim operasional, lalu seluruh kontrak dan dokumen ditutup rapi.`,
+        output: `Berita acara serah terima akhir, arsip dokumen, dan laporan pelajaran (lessons learned).`,
+        tip: `Proyek baru benar-benar selesai setelah hasil diterima dan tim dilepas secara administratif.`
+      }
+    ];
+
+    const LIFECYCLE_PHASES = [
+      {
+        num: `01`,
+        short: `Inisiasi`,
+        en: `FASE 01 • INITIATION AND DEFINITION`,
+        title: `1. Inisiasi dan Definisi`,
+        desc: `Tahap ini menetapkan mengapa proyek perlu ada dan apa yang harus dicapai. Fokusnya bukan merinci setiap tugas kecil, melainkan memastikan gagasan proyek cukup bernilai dan terarah untuk dilanjutkan ke perencanaan.`,
+        note: `Gerbang Kelulusan: Persetujuan konsep proyek, tujuan tingkat tinggi, dan pemangku kepentingan utama.`,
+        activities: [
+          `Menentukan kebutuhan bisnis dan masalah yang ingin diselesaikan`,
+          `Merumuskan tujuan, ruang lingkup tingkat tinggi, dan batasan awal`,
+          `Mengidentifikasi pemangku kepentingan dan pengambil keputusan`,
+          `Mengonfirmasi kelayakan nilai proyek sebelum investasi perencanaan`
+        ]
+      },
+      {
+        num: `02`,
+        short: `Perencanaan`,
+        en: `FASE 02 • PLANNING AND REQUIREMENTS`,
+        title: `2. Perencanaan dan Persyaratan`,
+        desc: `Konsep yang sudah disetujui diterjemahkan menjadi rencana pengiriman terstruktur. Dalam lingkungan plan-driven, fase ini krusial karena kualitas eksekusi sangat bergantung pada ketepatan rencana awal.`,
+        note: `Gerbang Kelulusan: Pengesahan baseline ruang lingkup, jadwal, anggaran, dan rencana mutu.`,
+        activities: [
+          `Mengumpulkan dan mendokumentasikan persyaratan secara rinci`,
+          `Memecah ruang lingkup menjadi daftar aktivitas dan estimasi durasi`,
+          `Menyusun jadwal ketergantungan, anggaran, serta pembagian tanggung jawab`,
+          `Menyiapkan rencana mitigasi risiko dan standar kualitas`
+        ]
+      },
+      {
+        num: `03`,
+        short: `Eksekusi`,
+        en: `FASE 03 • EXECUTION AND DEVELOPMENT`,
+        title: `3. Eksekusi dan Pengembangan`,
+        desc: `Tahap produksi hasil serahan proyek sesuai spesifikasi yang telah disepakati. Meskipun di dalam fase ini beberapa pekerjaan teknis dapat berjalan paralel, urutan tahapan besar tetap dijaga secara terarah.`,
+        note: `Gerbang Kelulusan: Seluruh hasil kerja fisik atau sistem selesai dibangun sesuai spesifikasi.`,
+        activities: [
+          `Menggerakkan tim dan sumber daya menjalankan aktivitas terjadwal`,
+          `Mengelola koordinasi antar vendor serta ketergantungan pekerjaan`,
+          `Mengukur kemajuan pekerjaan secara rutin terhadap baseline`,
+          `Menyaring usulan perubahan melalui proses kontrol formal`
+        ]
+      },
+      {
+        num: `04`,
+        short: `Verifikasi`,
+        en: `FASE 04 • VERIFICATION AND ACCEPTANCE`,
+        title: `4. Verifikasi dan Penerimaan`,
+        desc: `Memastikan hasil yang telah dibuat benar-benar memenuhi seluruh persyaratan teknis dan kriteria penerimaan. Contohnya, instalasi teknik wajib lulus inspeksi resmi sebelum diizinkan beroperasi (commissioning).`,
+        note: `Gerbang Kelulusan: Penandatanganan penerimaan resmi oleh klien atau pengawas kepatuhan.`,
+        activities: [
+          `Melaksanakan pengujian teknis dan pemeriksaan mutu menyeluruh`,
+          `Melakukan inspeksi keselamatan dan uji kepatuhan regulasi`,
+          `Memperbaiki temuan cacat atau ketidaksesuaian sebelum serah terima`,
+          `Memperoleh persetujuan penerimaan formal dari pemangku kepentingan`
+        ]
+      },
+      {
+        num: `05`,
+        short: `Penutupan`,
+        en: `FASE 05 • CLOSURE AND TRANSITION`,
+        title: `5. Penutupan dan Transisi`,
+        desc: `Menyelesaikan proyek secara formal dan memindahkan hasil yang telah diterima kepada pelanggan, pengguna akhir, atau tim operasional yang akan merawatnya sehari-hari.`,
+        note: `Titik Akhir: Proyek ditutup secara legal, finansial, dan administratif.`,
+        activities: [
+          `Serah terima operasional beserta seluruh dokumen teknis dan panduan`,
+          `Penutupan kontrak vendor serta penyelesaian administrasi keuangan`,
+          `Pelepasan sumber daya manusia dan peralatan ke proyek lain`,
+          `Pengarsipan catatan proyek dan dokumentasi pembelajaran (lessons learned)`
+        ]
+      }
+    ];
+
+    const NORTHBRIDGE_TASKS = [
+      { id: 1, name: `1. Definisi Bisnis & Lokasi`, start: 0, dur: 2, critical: false },
+      { id: 2, name: `2. Desain & Spesifikasi Teknis`, start: 2, dur: 4, critical: true },
+      { id: 3, name: `3. Perizinan & Pengadaan`, start: 6, dur: 3, critical: true },
+      { id: 4, name: `4. Persiapan Lahan & Konstruksi`, start: 9, dur: 8, critical: true },
+      { id: 5, name: `5. Instalasi Listrik, Gudang & TI`, start: 17, dur: 5, critical: true },
+      { id: 6, name: `6. Inspeksi, Uji & Kepatuhan`, start: 22, dur: 3, critical: true },
+      { id: 7, name: `7. Persetujuan & Serah Terima`, start: 25, dur: 2, critical: true }
+    ];
+
+    const CHANGE_SCENARIOS = [
+      {
+        context: `Skenario A: Saat struktur baja gudang sudah berdiri (Tahap 4), klien meminta penambahan 2 pintu dermaga muat baru di sisi timur.`,
+        verdict: `Dampak Tinggi — Wajib Evaluasi Ulang Baseline`,
+        chipClass: `chip-error`,
+        verdictText: `Perubahan ini menyentuh struktur yang sudah dibangun dan jalur kritis. Manajer proyek harus menghitung tambahan biaya bongkar-pasang, perpanjangan jadwal konstruksi, dan pengesahan adendum kontrak sebelum memberi persetujuan.`,
+        impacts: [
+          { label: `Persyaratan Berubah`, text: `Desain arsitektur, tata letak dermaga, dan sistem keselamatan area muat berubah.` },
+          { label: `Revisi Pekerjaan Selesai`, text: `Sebagian dinding baja dan pengecoran lantai sisi timur harus dibongkar dan dimodifikasi.` },
+          { label: `Dampak Jadwal & Jalur Kritis`, text: `Menggeser konstruksi (Tahap 4) sehingga menunda instalasi peralatan dan serah terima (+3 s.d. +4 minggu).` },
+          { label: `Sumber Daya & Biaya`, text: `Membutuhkan tambahan material baja, pintu hidrolik, tenaga kerja, dan anggaran ekstra.` },
+          { label: `Kontrak & Persetujuan`, text: `Memerlukan adendum kontrak kontraktor serta pembaruan izin bangunan.` },
+          { label: `Risiko Baru`, text: `Risiko keterlambatan pengiriman pintu hidrolik dari pemasok khusus.` }
+        ]
+      },
+      {
+        context: `Skenario B: Sebelum instalasi kelistrikan dimulai (masih di akhir Tahap 4), tim operasional meminta pergeseran beberapa titik lampu dan sensor gerak di lorong rak.`,
+        verdict: `Dampak Terkendali — Dapat Disetujui dengan Revisi Gambar Kerja`,
+        chipClass: `chip-positive`,
+        verdictText: `Karena pekerjaan kelistrikan (Tahap 5) belum dikerjakan, tidak ada pekerjaan fisik yang perlu dibongkar. Perubahan dapat disetujui secara formal melalui pembaruan gambar teknis tanpa menggeser tanggal selesai proyek.`,
+        impacts: [
+          { label: `Persyaratan Berubah`, text: `Hanya titik koordinat lampu dan sensor pada gambar instalasi listrik.` },
+          { label: `Revisi Pekerjaan Selesai`, text: `Nihil—pekerjaan kelistrikan belum dimulai sehingga tidak ada bongkar ulang.` },
+          { label: `Dampak Jadwal & Jalur Kritis`, text: `Tidak menggeser jalur kritis asalkan gambar revisi terbit sebelum tim listrik masuk.` },
+          { label: `Sumber Daya & Biaya`, text: `Selisih biaya kabel minimal dan masih masuk dalam cadangan anggaran.` },
+          { label: `Kontrak & Persetujuan`, text: `Cukup dicatat dalam Change Log dan ditandatangani manajer proyek serta kepala teknik.` },
+          { label: `Risiko Baru`, text: `Risiko rendah; perlu memastikan teknisi memakai gambar revisi terbaru, bukan versi lama.` }
+        ]
+      },
+      {
+        context: `Skenario C: Di tengah tahap instalasi (Tahap 5), otoritas daerah menerbitkan pembaruan wajib standar detektor asap gudang.`,
+        verdict: `Wajib Dipatuhi — Revisi Baseline & Jadwal Kepatuhan`,
+        chipClass: `chip`,
+        verdictText: `Perubahan regulasi bersifat mengikat dan tidak bisa ditolak jika ingin lulus inspeksi kepatuhan (Tahap 6). Manajer proyek segera mengajukan Change Request formal agar anggaran dan jadwal uji kepatuhan disesuaikan secara resmi.`,
+        impacts: [
+          { label: `Persyaratan Berubah`, text: `Spesifikasi perangkat detektor asap dan sertifikasi sistem keselamatan kebakaran.` },
+          { label: `Revisi Pekerjaan Selesai`, text: `Unit detektor standar lama yang baru terpasang perlu diganti dengan tipe tersertifikasi baru.` },
+          { label: `Dampak Jadwal & Jalur Kritis`, text: `Berpotensi menambah +1 hingga +2 minggu pada pengadaan perangkat dan inspeksi.` },
+          { label: `Sumber Daya & Biaya`, text: `Memerlukan dana pengadaan perangkat baru dan waktu teknisi spesialis keselamatan.` },
+          { label: `Kontrak & Persetujuan`, text: `Wajib memperbarui dokumen kepatuhan regulasi dan daftar periksa uji kelayakan.` },
+          { label: `Risiko Baru`, text: `Jika tidak dilakukan, fasilitas gagal memperoleh izin operasi pada Tahap 6.` }
+        ]
+      }
+    ];
+
+    const COMPARISON_TABLES = {
+      agile: {
+        headers: [`Dimensi`, `Manajemen Proyek Linier`, `Manajemen Proyek Agile`],
+        rows: [
+          [`Alur Kerja`, `Pekerjaan umumnya berjalan melalui tahapan yang sudah ditetapkan dan saling bergantung.`, `Pekerjaan berjalan melalui siklus iteratif atau inkremental yang pendek.`],
+          [`Persyaratan`, `Sebaiknya dipahami dengan jelas dan distabilkan sejak awal proyek.`, `Dapat berkembang seiring tim belajar dan menerima umpan balik pengguna.`],
+          [`Perencanaan`, `Perencanaan rinci dalam porsi besar dilakukan sebelum eksekusi utama dimulai.`, `Perencanaan diulang dan disempurnakan terus-menerus sepanjang pengiriman.`],
+          [`Perubahan`, `Umumnya dinilai dan disaring melalui proses kontrol perubahan formal.`, `Perubahan diantisipasi dan dimasukkan melalui penentuan prioritas serta iterasi.`],
+          [`Umpan Balik`, `Umpan balik terjadi di titik milestone, tinjauan fase, inspeksi, atau penerimaan.`, `Umpan balik berkala dari pemangku kepentingan dan pengguna menjadi inti proses.`],
+          [`Pengiriman Hasil`, `Hasil utuh biasanya diserahkan setelah tahapan berurutan utama selesai.`, `Bagian hasil yang dapat dipakai (inkremen) diserahkan secara berulang.`],
+          [`Kecocokan Terbaik`, `Persyaratan stabil, ketergantungan jelas, tata kelola formal, dan butuh kepastian jadwal/biaya.`, `Persyaratan belum pasti, butuh pembelajaran cepat, umpan balik rutin, dan prioritas berubah.`]
+        ]
+      },
+      triad: {
+        headers: [`Atribut`, `Linier`, `Waterfall`, `Prediktif`],
+        rows: [
+          [`Makna`, `Pendekatan deskriptif di mana pekerjaan mengikuti urutan yang sebagian besar teratur.`, `Model linier terkenal di mana tahap-tahap utama mengalir berurutan menuju penyelesaian.`, `Pendekatan siklus hidup plan-driven lebih luas dengan lingkup, jadwal, dan biaya utama ditentukan di awal.`],
+          [`Perencanaan`, `Penekanan kuat pada perencanaan urutan kerja dan ketergantungan tugas.`, `Perencanaan awal yang ketat dengan keluaran tiap tahap terdefinisi jelas.`, `Perencanaan menyeluruh, meski rincian dapat diperdalam bertahap (progressive elaboration) bila tepat.`],
+          [`Hubungan Antar Fase`, `Umumnya menekankan progresi berurutan.`, `Didominasi hubungan berurutan secara ketat.`, `Dapat memakai fase berurutan atau fase tumpang tindih (overlapping) jika sesuai.`],
+          [`Pengendalian Perubahan`, `Perubahan umumnya dikendalikan untuk melindungi urutan yang sudah direncanakan.`, `Perubahan di tahap akhir sangat mengganggu karena keluaran tahap sebelumnya perlu direvisi.`, `Perubahan biasanya dievaluasi melalui tinjauan dan kontrol perubahan formal.`],
+          [`Hubungan Konseptual`, `Menggambarkan pengiriman proyek secara berurutan secara umum.`, `Contoh paling menonjol dari pendekatan linier.`, `Lebih luas dari Waterfall dan tidak harus berupa urutan linier yang kaku.`]
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Apa ciri utama yang mendefinisikan manajemen proyek linier?`,
+        options: [
+          `Pekerjaan selalu dibagi menjadi sprint dua mingguan tanpa rencana awal`,
+          `Aktivitas dan fase mengikuti urutan terencana, di mana tahap awal menjadi syarat tahap berikutnya`,
+          `Perubahan ruang lingkup langsung dikerjakan tanpa persetujuan baseline`,
+          `Proyek hanya boleh menggunakan perangkat lunak Microsoft Project`
+        ],
+        correct: 1,
+        explain: `Tepat! Inti manajemen proyek linier adalah progresi terencana dan berurutan dengan ketergantungan tugas yang jelas dari definisi hingga penutupan.`
+      },
+      {
+        q: `2. Manakah pernyataan yang paling akurat secara profesional mengenai Linier, Waterfall, dan Prediktif?`,
+        options: [
+          `Ketiganya adalah istilah yang 100% identik dan bisa saling menggantikan`,
+          `Waterfall lebih luas daripada pendekatan Prediktif`,
+          `Waterfall adalah salah satu model linier, sedangkan Prediktif adalah payung plan-driven yang lebih luas`,
+          `Prediktif adalah bagian dari metode Agile`
+        ],
+        correct: 2,
+        explain: `Benar! Waterfall adalah contoh spesifik model linier yang sangat berurutan, sementara Prediktif mencakup siklus hidup plan-driven yang dapat berurutan maupun tumpang tindih terkendali.`
+      },
+      {
+        q: `3. Dalam studi kasus pembangunan fasilitas distribusi Northbridge Logistics, apa dampak jika persetujuan desain (Tahap 2) terlambat?`,
+        options: [
+          `Tidak berdampak karena pengadaan dan konstruksi bebas berjalan duluan`,
+          `Menggeser jadwal pengadaan, konstruksi, dan penyelesaian akhir akibat rantai ketergantungan`,
+          `Otomatis mengubah proyek menjadi metodologi Agile`,
+          `Mempercepat tahap verifikasi dan inspeksi kepatuhan`
+        ],
+        correct: 1,
+        explain: `Tepat sekali! Pada jadwal berbasis ketergantungan (dependency-driven), keterlambatan tugas pendahulu akan menggeser tugas penerus kecuali waktu dapat dipulihkan.`
+      },
+      {
+        q: `4. Apakah perubahan boleh dilakukan di tengah proyek linier?`,
+        options: [
+          `Tidak boleh sama sekali setelah rencana awal ditandatangani`,
+          `Boleh, asalkan dievaluasi dampaknya terhadap lingkup, jadwal, biaya, risiko, dan baseline secara formal`,
+          `Boleh langsung dikerjakan oleh tim lapangan tanpa perlu dicatat`,
+          `Hanya boleh dilakukan setelah fase penutupan selesai`
+        ],
+        correct: 1,
+        explain: `Benar! Proyek linier tetap menerima perubahan yang terjustifikasi melalui proses kontrol perubahan formal agar baseline tetap terjaga.`
+      },
+      {
+        q: `5. Meridian Engineering mengerjakan perluasan gudang dengan desain sudah disetujui dan regulasi bangunan tetap. Pendekatan mana yang paling tepat?`,
+        options: [
+          `Linier / Prediktif karena persyaratan stabil, ketergantungan jelas, dan regulasi ketat`,
+          `Agile murni karena konstruksi beton harus diuji lewat umpan balik mingguan`,
+          `Tanpa perencanaan awal agar lebih hemat waktu`,
+          `Hanya menggunakan papan Kanban tanpa jadwal baseline`
+        ],
+        correct: 0,
+        explain: `Betul! Sebaliknya, jika Meridian membangun layanan digital baru yang fiturnya masih eksperimental, barulah pendekatan Adaptif atau Hybrid lebih sesuai.`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: `Apa itu manajemen proyek linier?`,
+        a: `Manajemen proyek linier adalah pendekatan terstruktur di mana pekerjaan proyek mengikuti urutan aktivitas atau fase yang direncanakan. Pekerjaan lanjutan umumnya bergantung pada penyelesaian, persetujuan, atau keluaran dari tahap sebelumnya.`
+      },
+      {
+        q: `Bagaimana cara kerja manajemen proyek linier?`,
+        a: `Prosesnya bekerja dengan mendefinisikan persyaratan, merencanakan proyek, mengurutkan aktivitas, menyelesaikan tahap utama sesuai ketergantungan, memantau kinerja terhadap baseline, mengendalikan perubahan, dan menutup proyek setelah hasil diterima.`
+      },
+      {
+        q: `Apa saja fase utama manajemen proyek linier?`,
+        a: `Tidak ada satu struktur fase yang mutlak untuk semua industri. Model praktis yang umum digunakan mencakup lima fase: (1) Inisiasi dan Definisi, (2) Perencanaan dan Persyaratan, (3) Eksekusi dan Pengembangan, (4) Verifikasi dan Penerimaan, serta (5) Penutupan dan Transisi.`
+      },
+      {
+        q: `Apa saja karakteristik utama pendekatan linier?`,
+        a: `Ciri khasnya meliputi alur kerja berurutan, perencanaan di awal, persyaratan stabil, milestone terdefinisi, ketergantungan tugas yang jelas, baseline terdokumentasi, persetujuan formal, dan perubahan terkendali.`
+      },
+      {
+        q: `Apa kelebihan dan kekurangan manajemen proyek linier?`,
+        a: `Kelebihannya antara lain struktur kerja jelas, jadwal lebih dapat diprediksi, milestone terukur, dokumentasi kuat, dan tata kelola efektif. Kekurangannya meliputi fleksibilitas lebih rendah, ketergantungan tinggi pada akurasi info awal, efek berantai bila tugas terlambat, serta biaya perubahan akhir yang tinggi.`
+      },
+      {
+        q: `Apakah manajemen proyek linier sama persis dengan Waterfall?`,
+        a: `Tidak persis sama. Waterfall adalah model linier yang paling terkenal karena tahapannya mengalir berurutan. Manajemen proyek linier adalah istilah deskriptif yang lebih luas untuk pengiriman proyek yang teratur dan berbasis fase.`
+      },
+      {
+        q: `Apa perbedaan manajemen proyek linier dan prediktif?`,
+        a: `Linier menggambarkan aliran kerja yang sebagian besar berurutan. Prediktif adalah konsep siklus hidup plan-driven yang lebih luas di mana ruang lingkup, jadwal, dan biaya utama ditentukan sejak awal—dan dapat menggunakan fase berurutan maupun tumpang tindih.`
+      },
+      {
+        q: `Kapan manajemen proyek linier sebaiknya digunakan?`,
+        a: `Pendekatan ini paling tepat ketika persyaratan stabil, hasil akhir terdefinisi jelas, ketergantungan logis dapat dipetakan, dokumentasi dan kepatuhan sangat penting, perubahan perlu dikendalikan ketat, dan pemangku kepentingan butuh perkiraan biaya serta jadwal yang andal.`
+      },
+      {
+        q: `Bisakah perubahan dilakukan selama proyek linier berlangsung?`,
+        a: `Bisa. Perubahan dinilai melalui proses kontrol formal: tim mengevaluasi dampaknya terhadap ruang lingkup, jadwal, jalur kritis, biaya, mutu, sumber daya, risiko, dan pekerjaan yang telah selesai sebelum menyetujui pembaruan baseline.`
+      },
+      {
+        q: `Apa contoh nyata proyek yang menggunakan manajemen linier?`,
+        a: `Proyek konstruksi gedung atau fasilitas distribusi adalah contoh klasik. Tahapan desain, perizinan, pengadaan, konstruksi fisik, inspeksi, commissioning, dan serah terima memiliki ketergantungan logis yang menuntut urutan terkontrol.`
+      }
+    ];
+
+    /* ============================
+       STATE APLIKASI
+       ============================ */
+    let appState = {
+      completedChapters: [],
+      selectedChar: 0,
+      selectedProcess: 0,
+      selectedPhase: 0,
+      delayWeeks: 0,
+      fastTrack: false,
+      selectedChange: 0,
+      selectedCmpTable: `agile`,
+      fitValues: { stability: 4, dependency: 4, governance: 4, cost: 4 },
+      quizAnswers: {}
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    /* ============================
+       RENDER BAB 01: KARAKTERISTIK
+       ============================ */
+    function renderCharSelector() {
+      const container = document.getElementById(`char-selector`);
+      if (!container) return;
+      container.innerHTML = CHARACTERISTICS.map((item, idx) => {
+        const activeClass = idx === appState.selectedChar ? ` active` : ``;
+        const selectedAttr = idx === appState.selectedChar ? `true` : `false`;
+        return `<button type="button" class="selector-item${activeClass}" role="tab" aria-selected="${selectedAttr}" onclick="selectChar(${idx})">
+          <span><span class="index-num" style="margin-right: var(--space-sm);">0${idx + 1}</span>${item.title.split(` (`)[0]}</span>
+          <span aria-hidden="true">&#8250;</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function buildCharMiniSvg(type) {
+      if (type === `seq`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="10" y="20" width="110" height="44" rx="4" class="svg-bar-normal"></rect>
+          <text x="24" y="47" class="svg-text-light">1. Desain</text>
+          <path d="M124 42 L154 42" class="svg-arrow-active"></path>
+          <rect x="158" y="20" width="110" height="44" rx="4" class="svg-bar-normal"></rect>
+          <text x="172" y="47" class="svg-text-light">2. Bangun</text>
+          <path d="M272 42 L302 42" class="svg-arrow-active"></path>
+          <rect x="306" y="20" width="118" height="44" rx="4" class="svg-bar-gold"></rect>
+          <text x="320" y="47" class="svg-text-mono">3. Verifikasi</text>
+        </svg>`;
+      }
+      if (type === `plan`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="10" y="14" width="180" height="58" rx="4" class="svg-bar-normal"></rect>
+          <text x="24" y="39" class="svg-text-light">Baseline Awal Ditetapkan</text>
+          <text x="24" y="57" class="svg-text-light" style="font-size:10px;">Lingkup • Jadwal • Biaya</text>
+          <path d="M196 43 L228 43" class="svg-arrow-active"></path>
+          <rect x="234" y="22" width="192" height="42" rx="4" class="svg-bg-panel"></rect>
+          <text x="250" y="47" class="svg-text-dark">Eksekusi Mengacu Baseline</text>
+        </svg>`;
+      }
+      if (type === `gate`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="10" y="24" width="120" height="36" rx="4" class="svg-bar-normal"></rect>
+          <text x="24" y="46" class="svg-text-light">Fase Selesai</text>
+          <polygon points="180,16 206,42 180,68 154,42" class="svg-gate-diamond"></polygon>
+          <text x="167" y="46" class="svg-text-mono">OK?</text>
+          <path d="M132 42 L152 42" class="svg-arrow-active"></path>
+          <path d="M208 42 L238 42" class="svg-arrow-active"></path>
+          <rect x="242" y="24" width="184" height="36" rx="4" class="svg-bar-recovered"></rect>
+          <text x="256" y="46" class="svg-text-light">Lanjut Fase Berikutnya</text>
+        </svg>`;
+      }
+      if (type === `dep`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="10" y="14" width="160" height="28" rx="3" class="svg-bar-critical"></rect>
+          <text x="22" y="32" class="svg-text-light">Pendahulu (+2 mgg)</text>
+          <path d="M170 28 L195 28 L195 56 L220 56" class="svg-arrow-active"></path>
+          <rect x="222" y="42" width="200" height="28" rx="3" class="svg-bar-critical"></rect>
+          <text x="234" y="60" class="svg-text-light">Penerus Ikut Bergeser (+2 mgg)</text>
+        </svg>`;
+      }
+      if (type === `doc`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="12" y="14" width="125" height="58" rx="4" class="svg-bg-panel"></rect>
+          <text x="26" y="38" class="svg-text-dark">Spesifikasi</text>
+          <text x="26" y="55" class="svg-text-muted">Tercatat Formal</text>
+          <rect x="155" y="14" width="125" height="58" rx="4" class="svg-bg-panel"></rect>
+          <text x="169" y="38" class="svg-text-dark">Persetujuan</text>
+          <text x="169" y="55" class="svg-text-muted">Tanda Tangan</text>
+          <rect x="298" y="14" width="128" height="58" rx="4" class="svg-bar-gold"></rect>
+          <text x="312" y="38" class="svg-text-mono">Jejak Audit</text>
+          <text x="312" y="55" class="svg-text-mono">Siap Diperiksa</text>
+        </svg>`;
+      }
+      if (type === `chg`) {
+        return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+          <rect x="10" y="24" width="110" height="36" rx="4" class="svg-bg-panel"></rect>
+          <text x="22" y="46" class="svg-text-dark">Usulan Ubah</text>
+          <path d="M124 42 L150 42" class="svg-arrow-active"></path>
+          <rect x="154" y="20" width="136" height="44" rx="4" class="svg-bar-gold"></rect>
+          <text x="166" y="46" class="svg-text-mono">Evaluasi Dampak</text>
+          <path d="M294 42 L320 42" class="svg-arrow-active"></path>
+          <rect x="324" y="24" width="106" height="36" rx="4" class="svg-bar-normal"></rect>
+          <text x="336" y="46" class="svg-text-light">Update Plan</text>
+        </svg>`;
+      }
+      return `<svg class="viz-svg" style="min-height: 90px;" viewBox="0 0 440 86" aria-hidden="true">
+        <line x1="20" y1="66" x2="420" y2="66" class="svg-arrow"></line>
+        <path d="M24 60 L120 50 L220 40 L320 30 L410 22" stroke="var(--data-3)" stroke-width="3" fill="none"></path>
+        <circle cx="410" cy="22" r="5" class="svg-bar-gold"></circle>
+        <text x="24" y="28" class="svg-text-dark">Target Selesai &amp; Biaya Terukur</text>
+      </svg>`;
+    }
+
+    function renderCharDetail() {
+      const item = CHARACTERISTICS[appState.selectedChar] || CHARACTERISTICS[0];
+      const tag = document.getElementById(`char-tag`);
+      const title = document.getElementById(`char-title`);
+      const desc = document.getElementById(`char-desc`);
+      const example = document.getElementById(`char-example`);
+      const svgBox = document.getElementById(`char-svg-box`);
+      if (tag) tag.textContent = item.tag;
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (example) example.textContent = item.example;
+      if (svgBox) svgBox.innerHTML = buildCharMiniSvg(item.svgType);
+    }
+
+    function selectChar(idx) {
+      appState.selectedChar = idx;
+      renderCharSelector();
+      renderCharDetail();
+      persistState();
+    }
+
+    /* ============================
+       RENDER BAB 02: PROSES 7 LANGKAH
+       ============================ */
+    function renderProcessSvg() {
+      const svg = document.getElementById(`process-svg`);
+      if (!svg) return;
+      let html = ``;
+      const boxW = 112;
+      const boxH = 74;
+      const gap = 18;
+      const startX = 12;
+      const y = 36;
+
+      PROCESS_STEPS.forEach((step, idx) => {
+        const x = startX + idx * (boxW + gap);
+        const isActive = idx === appState.selectedProcess;
+        const rectClass = isActive ? `svg-node-active` : `svg-node`;
+        const titleClass = isActive ? `svg-text-light` : `svg-text-dark`;
+
+        html += `<g onclick="selectProcess(${idx})" role="button" tabindex="0" aria-label="Pilih ${step.title}">`;
+        html += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="5" class="${rectClass}"></rect>`;
+        html += `<rect x="${x + 10}" y="${y + 10}" width="28" height="18" rx="2" class="svg-node-badge"></rect>`;
+        html += `<text x="${x + 16}" y="${y + 23}" class="svg-text-mono">${step.num}</text>`;
+        html += `<text x="${x + 10}" y="${y + 50}" class="${titleClass}">${step.short}</text>`;
+        html += `</g>`;
+
+        if (idx < PROCESS_STEPS.length - 1) {
+          const ax1 = x + boxW + 2;
+          const ax2 = x + boxW + gap - 4;
+          const ay = y + boxH / 2;
+          html += `<path d="M${ax1} ${ay} L${ax2} ${ay}" class="${isActive ? `svg-arrow-active` : `svg-arrow`}"></path>`;
+          html += `<polygon points="${ax2},${ay} ${ax2 - 6},${ay - 4} ${ax2 - 6},${ay + 4}" fill="var(--on-surface-variant)"></polygon>`;
+        }
+      });
+
+      /* Dependency note under Step 3 & 5 */
+      html += `<text x="12" y="138" class="svg-text-muted">Tips: Langkah 03 (Urutan) &amp; Langkah 05 (Pantau) mengandalkan metode Jalur Kritis (Critical Path) dan Baseline.</text>`;
+      svg.innerHTML = html;
+    }
+
+    function renderProcessDetail() {
+      const idx = appState.selectedProcess;
+      const step = PROCESS_STEPS[idx] || PROCESS_STEPS[0];
+      const counter = document.getElementById(`process-step-counter`);
+      const num = document.getElementById(`proc-num`);
+      const title = document.getElementById(`proc-title`);
+      const desc = document.getElementById(`proc-desc`);
+      const output = document.getElementById(`proc-output`);
+      const tip = document.getElementById(`proc-tip`);
+      const prevBtn = document.getElementById(`proc-prev-btn`);
+      const nextBtn = document.getElementById(`proc-next-btn`);
+
+      if (counter) counter.textContent = `Langkah ${idx + 1} dari ${PROCESS_STEPS.length}`;
+      if (num) num.textContent = `LANGKAH ${step.num}`;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (output) output.textContent = step.output;
+      if (tip) tip.textContent = step.tip;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === PROCESS_STEPS.length - 1;
+    }
+
+    function selectProcess(idx) {
+      appState.selectedProcess = idx;
+      renderProcessSvg();
+      renderProcessDetail();
+      persistState();
+    }
+
+    function stepProcess(delta) {
+      const next = Math.max(0, Math.min(PROCESS_STEPS.length - 1, appState.selectedProcess + delta));
+      selectProcess(next);
+    }
+
+    /* ============================
+       RENDER BAB 03: 5 FASE SIKLUS
+       ============================ */
+    function renderPhasesSvg() {
+      const svg = document.getElementById(`phases-svg`);
+      if (!svg) return;
+      let html = ``;
+      const boxW = 152;
+      const boxH = 54;
+      const stepX = 180;
+      const stepY = 34;
+
+      LIFECYCLE_PHASES.forEach((ph, idx) => {
+        const x = 16 + idx * stepX;
+        const y = 16 + idx * stepY;
+        const isActive = idx === appState.selectedPhase;
+        const rectClass = isActive ? `svg-node-active` : `svg-node`;
+        const textClass = isActive ? `svg-text-light` : `svg-text-dark`;
+
+        html += `<g onclick="selectPhase(${idx})" role="button" tabindex="0" aria-label="${ph.title}">`;
+        html += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="5" class="${rectClass}"></rect>`;
+        html += `<rect x="${x + 10}" y="${y + 10}" width="26" height="17" rx="2" class="svg-node-badge"></rect>`;
+        html += `<text x="${x + 15}" y="${y + 22}" class="svg-text-mono">${ph.num}</text>`;
+        html += `<text x="${x + 44}" y="${y + 23}" class="${textClass}">${ph.short}</text>`;
+        html += `<text x="${x + 10}" y="${y + 42}" class="${isActive ? `svg-text-light` : `svg-text-muted`}" style="font-size:10px;">Klik untuk bedah fase</text>`;
+        html += `</g>`;
+
+        if (idx < LIFECYCLE_PHASES.length - 1) {
+          const x1 = x + boxW;
+          const y1 = y + boxH / 2;
+          const nx = x + stepX;
+          const ny = y + stepY;
+          const gx = x1 + 14;
+          const gy = y1 + 18;
+          html += `<path d="M${x1} ${y1} L${gx} ${y1} L${gx} ${ny + 12} L${nx} ${ny + 12}" class="svg-arrow-active"></path>`;
+          html += `<polygon points="${gx},${gy - 8} ${gx + 8},${gy} ${gx},${gy + 8} ${gx - 8},${gy}" class="svg-gate-diamond"></polygon>`;
+        }
+      });
+
+      html += `<text x="16" y="224" class="svg-text-muted">Belah ketupat emas menandakan Gerbang Milestone (tinjauan persetujuan sebelum lanjut ke fase berikutnya).</text>`;
+      svg.innerHTML = html;
+    }
+
+    function renderPhaseDetail() {
+      const idx = appState.selectedPhase;
+      const ph = LIFECYCLE_PHASES[idx] || LIFECYCLE_PHASES[0];
+      const badge = document.getElementById(`phase-badge`);
+      const en = document.getElementById(`phase-en-label`);
+      const title = document.getElementById(`phase-title`);
+      const desc = document.getElementById(`phase-desc`);
+      const note = document.getElementById(`phase-note`);
+      const list = document.getElementById(`phase-activities`);
+
+      if (badge) badge.textContent = `Fase ${idx + 1} / 5`;
+      if (en) en.textContent = ph.en;
+      if (title) title.textContent = ph.title;
+      if (desc) desc.textContent = ph.desc;
+      if (note) note.textContent = ph.note;
+      if (list) {
+        list.innerHTML = ph.activities.map((act, aIdx) =>
+          `<li><span class="bullet-marker">0${aIdx + 1}</span><span>${act}</span></li>`
+        ).join(``);
+      }
+    }
+
+    function selectPhase(idx) {
+      appState.selectedPhase = idx;
+      renderPhasesSvg();
+      renderPhaseDetail();
+      persistState();
+    }
+
+    /* ============================
+       RENDER BAB 04: GANTT NORTHBRIDGE
+       ============================ */
+    function renderGantt() {
+      const svg = document.getElementById(`gantt-svg`);
+      if (!svg) return;
+
+      const delay = appState.delayWeeks;
+      const recover = appState.fastTrack && delay > 0 ? 2 : 0;
+      const maxTimeline = 34;
+      const labelW = 240;
+      const chartX = labelW + 12;
+      const chartW = 900 - chartX;
+      const weekW = chartW / maxTimeline;
+      const rowH = 34;
+      const topY = 44;
+
+      let html = ``;
+
+      /* Gridlines every 3 weeks */
+      for (let w = 0; w <= maxTimeline; w += 3) {
+        const gx = chartX + w * weekW;
+        html += `<line x1="${gx}" y1="${topY - 12}" x2="${gx}" y2="${topY + NORTHBRIDGE_TASKS.length * rowH}" class="svg-gridline"></line>`;
+        html += `<text x="${gx - 8}" y="${topY - 18}" class="svg-text-muted">M${w}</text>`;
+      }
+
+      /* Baseline completion marker line at week 27 */
+      const baseEndX = chartX + 27 * weekW;
+      html += `<line x1="${baseEndX}" y1="${topY - 14}" x2="${baseEndX}" y2="${topY + NORTHBRIDGE_TASKS.length * rowH + 6}" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3"></line>`;
+      html += `<text x="${baseEndX - 38}" y="${topY + NORTHBRIDGE_TASKS.length * rowH + 22}" class="svg-text-muted">Baseline M27</text>`;
+
+      let actualTotal = 27;
+
+      NORTHBRIDGE_TASKS.forEach((task, idx) => {
+        const ry = topY + idx * rowH;
+        const baseX = chartX + task.start * weekW;
+        const baseW = task.dur * weekW;
+
+        let actStart = task.start;
+        let actDur = task.dur;
+
+        if (task.id === 2) {
+          actDur = task.dur + delay;
+        } else if (task.id >= 3 && task.id <= 5) {
+          actStart = task.start + delay;
+        } else if (task.id === 6) {
+          actStart = Math.max(task.start, task.start + delay - recover);
+        } else if (task.id === 7) {
+          actStart = Math.max(task.start, task.start + delay - recover);
+        }
+
+        if (task.id === 7) {
+          actualTotal = actStart + actDur;
+        }
+
+        const actX = chartX + actStart * weekW;
+        const actW = actDur * weekW;
+        const shifted = actStart > task.start || actDur > task.dur;
+
+        html += `<text x="10" y="${ry + 18}" class="svg-text-dark" style="font-size:11.5px;">${task.name}</text>`;
+
+        /* Baseline shadow bar when shifted */
+        if (shifted) {
+          html += `<rect x="${baseX}" y="${ry + 3}" width="${baseW}" height="10" rx="2" class="svg-bar-baseline"></rect>`;
+        }
+
+        let barClass = `svg-bar-normal`;
+        if (shifted) barClass = recover > 0 && task.id >= 6 ? `svg-bar-recovered` : `svg-bar-critical`;
+        else if (task.id === 7) barClass = `svg-bar-gold`;
+
+        const barY = shifted ? ry + 14 : ry + 6;
+        const barH = shifted ? 14 : 18;
+        html += `<rect x="${actX}" y="${barY}" width="${actW}" height="${barH}" rx="3" class="${barClass}"></rect>`;
+
+        const labelText = `M${actStart + 1}–${actStart + actDur}`;
+        html += `<text x="${actX + actW + 6}" y="${barY + 12}" class="svg-text-muted">${labelText}</text>`;
+
+        /* Dependency connector to next task */
+        if (idx < NORTHBRIDGE_TASKS.length - 1) {
+          const nextRy = topY + (idx + 1) * rowH;
+          const endX = actX + actW;
+          html += `<path d="M${endX} ${barY + barH / 2} L${endX + 4} ${barY + barH / 2} L${endX + 4} ${nextRy + 12}" class="svg-arrow"></path>`;
+        }
+      });
+
+      /* Legend inside SVG bottom */
+      const legY = topY + NORTHBRIDGE_TASKS.length * rowH + 42;
+      html += `<rect x="10" y="${legY - 10}" width="14" height="10" rx="2" class="svg-bar-normal"></rect>`;
+      html += `<text x="30" y="${legY - 1}" class="svg-text-muted">Sesuai Rencana</text>`;
+      html += `<rect x="145" y="${legY - 10}" width="14" height="10" rx="2" class="svg-bar-baseline"></rect>`;
+      html += `<text x="165" y="${legY - 1}" class="svg-text-muted">Baseline Awal</text>`;
+      html += `<rect x="270" y="${legY - 10}" width="14" height="10" rx="2" class="svg-bar-critical"></rect>`;
+      html += `<text x="290" y="${legY - 1}" class="svg-text-muted">Terdampak Efek Domino</text>`;
+      html += `<rect x="455" y="${legY - 10}" width="14" height="10" rx="2" class="svg-bar-recovered"></rect>`;
+      html += `<text x="475" y="${legY - 1}" class="svg-text-muted">Pemulihan Fast-Tracking</text>`;
+
+      svg.innerHTML = html;
+
+      /* Update KPI & Teacher Analysis */
+      const delta = actualTotal - 27;
+      const totalEl = document.getElementById(`gantt-total-weeks`);
+      const deltaEl = document.getElementById(`gantt-delta-weeks`);
+      const chipEl = document.getElementById(`gantt-status-chip`);
+      const noteEl = document.getElementById(`gantt-analysis-text`);
+      const readoutEl = document.getElementById(`delay-readout`);
+
+      if (readoutEl) readoutEl.textContent = `${delay} minggu`;
+      if (totalEl) totalEl.textContent = `${actualTotal} Minggu`;
+      if (deltaEl) deltaEl.textContent = delta > 0 ? `+${delta} Minggu` : `0 Minggu`;
+
+      if (chipEl) {
+        if (delta === 0) {
+          chipEl.className = `chip chip-positive`;
+          chipEl.textContent = `Sesuai Baseline (27 Minggu)`;
+        } else {
+          chipEl.className = `chip chip-error`;
+          chipEl.textContent = `Terlambat +${delta} Minggu`;
+        }
+      }
+
+      if (noteEl) {
+        if (delay === 0) {
+          noteEl.textContent = `Saat persetujuan desain (Tahap 2) selesai tepat waktu dalam 4 minggu, seluruh rantai ketergantungan berjalan mulus dan fasilitas distribusi selesai sesuai baseline di Minggu ke-27.`;
+        } else if (recover === 0) {
+          noteEl.textContent = `Perhatikan efek domino: keterlambatan +${delay} minggu pada persetujuan desain langsung menggeser perizinan, konstruksi, instalasi, inspeksi, hingga serah terima menjadi Minggu ke-${actualTotal}. Tanpa tindakan pemulihan, jadwal mundur +${delay} minggu.`;
+        } else {
+          noteEl.textContent = `Desain terlambat +${delay} minggu, namun manajer proyek melakukan paralelisasi parsial (fast-tracking) dengan memulai inspeksi keamanan bertahap saat instalasi belum 100% rampung. Keterlambatan berhasil ditekan dari +${delay} minggu menjadi +${delta} minggu (selesai Minggu ke-${actualTotal}).`;
+        }
+      }
+    }
+
+    function onDelaySliderChange(val) {
+      appState.delayWeeks = parseInt(val, 10) || 0;
+      renderGantt();
+      persistState();
+    }
+
+    function onRecoveryToggle(checked) {
+      appState.fastTrack = Boolean(checked);
+      renderGantt();
+      persistState();
+    }
+
+    /* ============================
+       RENDER BAB 05: CHANGE CONTROL
+       ============================ */
+    function renderChangeScenario() {
+      const idx = appState.selectedChange;
+      const sc = CHANGE_SCENARIOS[idx] || CHANGE_SCENARIOS[0];
+
+      [0, 1, 2].forEach((i) => {
+        const b = document.getElementById(`chg-btn-${i}`);
+        if (b) {
+          if (i === idx) b.classList.add(`active`);
+          else b.classList.remove(`active`);
+        }
+      });
+
+      const ctx = document.getElementById(`chg-context`);
+      const vChip = document.getElementById(`chg-verdict-chip`);
+      const vText = document.getElementById(`chg-verdict-text`);
+      const list = document.getElementById(`chg-impact-list`);
+
+      if (ctx) ctx.textContent = sc.context;
+      if (vChip) {
+        vChip.className = `chip ${sc.chipClass}`;
+        vChip.textContent = sc.verdict;
+      }
+      if (vText) vText.textContent = sc.verdictText;
+      if (list) {
+        list.innerHTML = sc.impacts.map((imp, k) =>
+          `<li><span class="bullet-marker">0${k + 1}</span><span><strong>${imp.label}:</strong> ${imp.text}</span></li>`
+        ).join(``);
+      }
+    }
+
+    function selectChangeScenario(idx) {
+      appState.selectedChange = idx;
+      renderChangeScenario();
+      persistState();
+    }
+
+    /* ============================
+       RENDER BAB 06: COMPARISON TABLE
+       ============================ */
+    function renderComparisonTable() {
+      const mode = appState.selectedCmpTable;
+      const data = COMPARISON_TABLES[mode] || COMPARISON_TABLES.agile;
+      const table = document.getElementById(`comparison-table`);
+      const btnAgile = document.getElementById(`cmp-btn-agile`);
+      const btnTriad = document.getElementById(`cmp-btn-triad`);
+
+      if (btnAgile) btnAgile.classList.toggle(`active`, mode === `agile`);
+      if (btnTriad) btnTriad.classList.toggle(`active`, mode === `triad`);
+
+      if (!table) return;
+      const headHtml = `<thead><tr>${data.headers.map((h) => `<th>${h}</th>`).join(``)}</tr></thead>`;
+      const bodyHtml = `<tbody>${data.rows.map((row) =>
+        `<tr>${row.map((cell) => `<td>${cell}</td>`).join(``)}</tr>`
+      ).join(``)}</tbody>`;
+      table.innerHTML = headHtml + bodyHtml;
+    }
+
+    function selectComparisonTable(mode) {
+      appState.selectedCmpTable = mode;
+      renderComparisonTable();
+      persistState();
+    }
+
+    /* ============================
+       RENDER BAB 07: FIT CHECKER & KUIS
+       ============================ */
+    function updateFitScore(skipPersist) {
+      const sEl = document.getElementById(`fit-stability`);
+      const dEl = document.getElementById(`fit-dependency`);
+      const gEl = document.getElementById(`fit-governance`);
+      const cEl = document.getElementById(`fit-cost`);
+
+      const s = sEl ? parseInt(sEl.value, 10) : 4;
+      const d = dEl ? parseInt(dEl.value, 10) : 4;
+      const g = gEl ? parseInt(gEl.value, 10) : 4;
+      const c = cEl ? parseInt(cEl.value, 10) : 4;
+
+      appState.fitValues = { stability: s, dependency: d, governance: g, cost: c };
+
+      const sVal = document.getElementById(`fit-stability-val`);
+      const dVal = document.getElementById(`fit-dependency-val`);
+      const gVal = document.getElementById(`fit-governance-val`);
+      const cVal = document.getElementById(`fit-cost-val`);
+      if (sVal) sVal.textContent = `${s} / 5`;
+      if (dVal) dVal.textContent = `${d} / 5`;
+      if (gVal) gVal.textContent = `${g} / 5`;
+      if (cVal) cVal.textContent = `${c} / 5`;
+
+      const pct = Math.round(((s + d + g + c) / 20) * 100);
+      const titleEl = document.getElementById(`fit-result-title`);
+      const pctEl = document.getElementById(`fit-result-pct`);
+      const fillEl = document.getElementById(`fit-meter-fill`);
+      const descEl = document.getElementById(`fit-result-desc`);
+
+      if (pctEl) pctEl.textContent = `${pct}% Kecocokan Linier`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      if (pct >= 70) {
+        if (titleEl) titleEl.textContent = `Pendekatan Linier / Prediktif`;
+        if (fillEl) fillEl.style.backgroundColor = `var(--data-1)`;
+        if (descEl) descEl.textContent = `Karakteristik proyek Anda sangat cocok dengan Manajemen Proyek Linier: persyaratan stabil, ketergantungan jelas, kebutuhan tata kelola kuat, serta biaya perubahan akhir tinggi.`;
+      } else if (pct >= 45) {
+        if (titleEl) titleEl.textContent = `Pendekatan Hybrid (Campuran)`;
+        if (fillEl) fillEl.style.backgroundColor = `var(--data-2)`;
+        if (descEl) descEl.textContent = `Proyek Anda memiliki elemen yang terstruktur sekaligus elemen yang masih berkembang. Gunakan alur Linier untuk bagian pengadaan, regulasi, atau infrastruktur, lalu pakai siklus iteratif untuk fitur yang masih perlu umpan balik.`;
+      } else {
+        if (titleEl) titleEl.textContent = `Pendekatan Agile / Adaptif`;
+        if (fillEl) fillEl.style.backgroundColor = `var(--data-3)`;
+        if (descEl) descEl.textContent = `Dengan ketidakpastian tinggi, persyaratan yang sering berubah, dan biaya penyesuaian rendah, pendekatan Linier berisiko kaku. Gunakan siklus iteratif pendek untuk belajar cepat dari umpan balik pengguna.`;
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    function applyFitPreset(preset) {
+      const presets = {
+        warehouse: { stability: 5, dependency: 5, governance: 5, cost: 5 },
+        digital: { stability: 1, dependency: 2, governance: 2, cost: 2 },
+        manufacturing: { stability: 4, dependency: 5, governance: 4, cost: 4 }
+      };
+      const p = presets[preset];
+      if (!p) return;
+
+      const sEl = document.getElementById(`fit-stability`);
+      const dEl = document.getElementById(`fit-dependency`);
+      const gEl = document.getElementById(`fit-governance`);
+      const cEl = document.getElementById(`fit-cost`);
+      if (sEl) sEl.value = p.stability;
+      if (dEl) dEl.value = p.dependency;
+      if (gEl) gEl.value = p.governance;
+      if (cEl) cEl.value = p.cost;
+
+      updateFitScore(false);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let score = 0;
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        if (hasAnswered && chosen === item.correct) score += 1;
+
+        const optionsHtml = item.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === item.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          const letter = [`A`, `B`, `C`, `D`][oIdx];
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <span class="index-num">${letter}.</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+
+        let fbClass = `quiz-feedback`;
+        let fbText = ``;
+        if (hasAnswered) {
+          if (chosen === item.correct) {
+            fbClass += ` visible correct`;
+            fbText = item.explain;
+          } else {
+            fbClass += ` visible wrong`;
+            fbText = `Belum tepat. ${item.explain}`;
+          }
+        }
+
+        return `<div class="quiz-item">
+          <p style="font-weight: 600; margin: 0;">${item.q}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="${fbClass}" role="status">${fbText}</div>
+        </div>`;
+      }).join(``);
+
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `Skor: ${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* ============================
+       CHAPTER PROGRESS & FAQ
+       ============================ */
+    function renderProgress() {
+      const done = appState.completedChapters;
+      const count = done.length;
+      const pct = Math.round((count / 7) * 100);
+
+      const hBadge = document.getElementById(`header-progress-badge`);
+      const sText = document.getElementById(`syllabus-progress-text`);
+      const sBar = document.getElementById(`syllabus-progress-bar`);
+      const sFill = document.getElementById(`syllabus-progress-fill`);
+
+      if (hBadge) hBadge.textContent = `PROGRES: ${count} / 7 BAB`;
+      if (sText) sText.textContent = `${count} dari 7`;
+      if (sBar) sBar.setAttribute(`aria-valuenow`, String(count));
+      if (sFill) sFill.style.width = `${pct}%`;
+
+      for (let i = 1; i <= 7; i += 1) {
+        const isDone = done.indexOf(i) !== -1;
+        const btn = document.getElementById(`done-btn-${i}`);
+        if (btn) {
+          btn.className = isDone ? `btn btn-done` : `btn btn-secondary`;
+          btn.textContent = isDone ? `Bab Selesai Dipahami` : `Tandai Bab Selesai`;
+        }
+        const link = document.querySelector(`[data-chapter-link="${i}"]`);
+        if (link) link.classList.toggle(`is-complete`, isDone);
+      }
+    }
+
+    function toggleChapterDone(ch) {
+      const idx = appState.completedChapters.indexOf(ch);
+      if (idx === -1) appState.completedChapters.push(ch);
+      else appState.completedChapters.splice(idx, 1);
+      renderProgress();
+      persistState();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById(`faq-container`);
+      if (!container) return;
+      container.innerHTML = FAQ_ITEMS.map((item) =>
+        `<details class="faq-item">
+          <summary>${item.q}</summary>
+          <p>${item.a}</p>
+        </details>`
+      ).join(``);
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk reset semua`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Semua Progres Belajar`;
+      }
+      appState = {
+        completedChapters: [],
+        selectedChar: 0,
+        selectedProcess: 0,
+        selectedPhase: 0,
+        delayWeeks: 0,
+        fastTrack: false,
+        selectedChange: 0,
+        selectedCmpTable: `agile`,
+        fitValues: { stability: 4, dependency: 4, governance: 4, cost: 4 },
+        quizAnswers: {}
+      };
+      syncControlsFromState();
+      renderAll();
+      persistState();
+    }
+
+    function syncControlsFromState() {
+      const dSlider = document.getElementById(`delay-slider`);
+      const rToggle = document.getElementById(`recovery-toggle`);
+      if (dSlider) dSlider.value = appState.delayWeeks;
+      if (rToggle) rToggle.checked = appState.fastTrack;
+
+      const sEl = document.getElementById(`fit-stability`);
+      const dEl = document.getElementById(`fit-dependency`);
+      const gEl = document.getElementById(`fit-governance`);
+      const cEl = document.getElementById(`fit-cost`);
+      if (sEl) sEl.value = appState.fitValues.stability;
+      if (dEl) dEl.value = appState.fitValues.dependency;
+      if (gEl) gEl.value = appState.fitValues.governance;
+      if (cEl) cEl.value = appState.fitValues.cost;
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderCharSelector();
+      renderCharDetail();
+      renderProcessSvg();
+      renderProcessDetail();
+      renderPhasesSvg();
+      renderPhaseDetail();
+      renderGantt();
+      renderChangeScenario();
+      renderComparisonTable();
+      updateFitScore(true);
+      renderQuiz();
+      renderFaq();
+    }
+
+    /* ============================
+       INITIALIZATION
+       ============================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (typeof saved.selectedChar === `number`) appState.selectedChar = saved.selectedChar;
+            if (typeof saved.selectedProcess === `number`) appState.selectedProcess = saved.selectedProcess;
+            if (typeof saved.selectedPhase === `number`) appState.selectedPhase = saved.selectedPhase;
+            if (typeof saved.delayWeeks === `number`) appState.delayWeeks = saved.delayWeeks;
+            if (typeof saved.fastTrack === `boolean`) appState.fastTrack = saved.fastTrack;
+            if (typeof saved.selectedChange === `number`) appState.selectedChange = saved.selectedChange;
+            if (typeof saved.selectedCmpTable === `string`) appState.selectedCmpTable = saved.selectedCmpTable;
+            if (saved.fitValues && typeof saved.fitValues === `object`) appState.fitValues = saved.fitValues;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          /* fallback to default state */
+        }
+      }
+
+      syncControlsFromState();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

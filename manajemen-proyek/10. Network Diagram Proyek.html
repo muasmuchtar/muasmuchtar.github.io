@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Memahami Network Diagram dalam Manajemen Proyek — Panduan Langkah demi Langkah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-thin: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 2. Shared foundation tokens */
+      --positive: #137333;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale - Narrative (Bauhaus pushed display) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.3rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    /* Bauhaus Title & Highlight */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-top: var(--space-sm);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    /* Top Syllabus Map (Static header nav) */
+    .lesson-header {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .syllabus-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-medium);
+    }
+    .syllabus-brand {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .syllabus-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .syllabus-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .syllabus-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Hero asymmetric grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Bauhaus Block (Treatment 1) */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--blue h3,
+    .block--blue p,
+    .block--blue .label-voice {
+      color: var(--on-tertiary);
+    }
+    .block--paper {
+      background: var(--background);
+    }
+
+    /* Teacher Callout */
+    .teacher-note {
+      border: var(--border-thick);
+      border-left-width: var(--space-sm);
+      border-left-color: var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .teacher-note--red-edge {
+      border-left-color: var(--secondary);
+    }
+    .teacher-note__head {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Section Openings (Treatment 3) */
+    .section-block {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+    .section-open--blue { --accent: var(--tertiary); }
+
+    .kicker {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-sm:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-sm:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn-sm:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag--dark {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tag--error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .tag--positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Dividers */
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: 0;
+    }
+
+    /* Card Grid & 4 Elements */
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .element-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .element-card__num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-diagram {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+    }
+
+    /* SVG responsiveness */
+    .viz-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Interactive Lab Frame */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-canvas {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Timeline bars for Lab 1 (Relationships) */
+    .gantt-box {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 95px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .gantt-track {
+      position: relative;
+      height: 36px;
+      background: var(--surface-container);
+      border: var(--border-medium);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .gantt-grid-cell {
+      border-right: 1px solid var(--outline-variant);
+      height: 100%;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border: var(--border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      transition: left var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
+    }
+    .gantt-bar--a {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .gantt-bar--b {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .gantt-axis {
+      display: grid;
+      grid-template-columns: 95px minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .gantt-ticks {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Key Figures row (Module 2 CPM) */
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+    }
+    .figure-tile {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CPM Controls List */
+    .cpm-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .task-control {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .task-control--critical {
+      border-width: 3px;
+      border-left-width: var(--space-sm);
+      border-left-color: var(--secondary);
+    }
+    .task-control__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+    }
+    .task-control__actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--border-thin);
+    }
+    .duration-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comparison Table (ADM vs PDM) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--border-thin);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Dual Grid for ADM vs PDM */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Step Builder (Module 4) */
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .bauhaus-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      background-color: var(--background);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bauhaus-select:focus-visible {
+      border-bottom-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .predecessor-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 0.9fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thin);
+    }
+    .validation-banner {
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    .validation-banner--error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .validation-banner--ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Function & Pros/Cons (Module 5) */
+    .functions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz (Module 6) */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--outline);
+    }
+    .quiz-feedback {
+      border-left: var(--space-sm) solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback--correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback--wrong {
+      border-left-color: var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll entrance animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-item.will-animate {
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .lab-grid,
+      .builder-layout,
+      .pros-cons-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .gantt-row,
+      .gantt-axis {
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+      .predecessor-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / PEMBUKA GURU -->
+    <header class="lesson-header">
+      <nav class="syllabus-strip" aria-label="Peta Pelajaran Network Diagram">
+        <span class="label-voice syllabus-brand">Kelas Manajemen Proyek</span>
+        <ul class="syllabus-nav">
+          <li><a class="syllabus-link" href="#modul-1">1. 4 Elemen</a></li>
+          <li><a class="syllabus-link" href="#modul-2">2. Jalur Kritis</a></li>
+          <li><a class="syllabus-link" href="#modul-3">3. ADM vs PDM</a></li>
+          <li><a class="syllabus-link" href="#modul-4">4. Cara Membuat</a></li>
+          <li><a class="syllabus-link" href="#modul-5">5. Peran &amp; Risiko</a></li>
+          <li><a class="syllabus-link" href="#modul-6">6. Uji Pemahaman</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="kicker kicker--blue">Panduan Interaktif Langkah demi Langkah</span>
+          <h1 class="title">Memahami <mark>Network Diagram</mark> dalam Manajemen Proyek</h1>
+          <p class="hero-lede">
+            <strong>Selamat datang di kelas.</strong> Bayangkan Anda hendak merenovasi sebuah rumah: Anda tidak mungkin mengecat dinding sebelum plesteran kering, bukan? Dalam manajemen proyek, <strong>Network Diagram</strong> adalah ilustrasi grafis yang memetakan hubungan logis dan kronologis antartugas—lengkap dengan urutan kerja, ketergantungan, dan jalur kritis—agar proyek berjalan tepat waktu dari awal hingga selesai.
+          </p>
+          <div class="teacher-note">
+            <span class="label-voice teacher-note__head">
+              <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+              Bimbingan Guru
+            </span>
+            <p>
+              Network diagram adalah inti dari perencanaan proyek karena merangkum seluruh aktivitas yang harus dituntaskan. Coba klik tombol pengenalan di sebelah kanan untuk melihat anatomi diagram pertamamu sebelum kita masuk ke pelajaran inti.
+            </p>
+          </div>
+        </div>
+
+        <!-- HERO INTERACTIVE ANATOMY -->
+        <aside class="block block--paper" aria-label="Anatomi Sekilas Network Diagram">
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="label-voice">Contoh Proyek Mini: Kedai Kopi</span>
+              <span class="tag tag--yellow" id="hero-focus-badge">Mode: Semua Elemen</span>
+            </div>
+
+            <div class="mini-diagram">
+              <svg id="hero-svg" class="viz-svg" viewBox="0 0 460 220" role="img" aria-label="Ilustrasi Network Diagram proyek kedai kopi dengan 4 tugas">
+                <defs>
+                  <marker id="hero-arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                  </marker>
+                  <marker id="hero-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                  </marker>
+                  <marker id="hero-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                  </marker>
+                </defs>
+
+                <!-- Arrows -->
+                <path id="hero-edge-ab" d="M 118 95 L 172 52" stroke="var(--secondary)" stroke-width="3.5" fill="none" marker-end="url(#hero-arrow-red)" />
+                <path id="hero-edge-ac" d="M 118 125 L 172 168" stroke="var(--outline)" stroke-width="2.5" fill="none" marker-end="url(#hero-arrow-black)" />
+                <path id="hero-edge-bd" d="M 294 52 L 344 95" stroke="var(--secondary)" stroke-width="3.5" fill="none" marker-end="url(#hero-arrow-red)" />
+                <path id="hero-edge-cd" d="M 294 168 L 344 125" stroke="var(--outline)" stroke-width="2.5" fill="none" marker-end="url(#hero-arrow-black)" />
+
+                <!-- Node A -->
+                <g id="hero-node-a">
+                  <rect x="14" y="78" width="104" height="64" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+                  <text x="24" y="99" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TUGAS A</text>
+                  <text x="24" y="117" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Sewa Lokasi</text>
+                  <text x="24" y="133" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Durasi: 4 Hari</text>
+                </g>
+
+                <!-- Node B (Critical) -->
+                <g id="hero-node-b">
+                  <rect x="176" y="20" width="118" height="64" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+                  <text x="186" y="41" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TUGAS B</text>
+                  <text x="186" y="59" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Desain Interior</text>
+                  <text x="186" y="75" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Durasi: 6 Hari</text>
+                </g>
+
+                <!-- Node C (Non-Critical) -->
+                <g id="hero-node-c">
+                  <rect x="176" y="136" width="118" height="64" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                  <text x="186" y="157" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TUGAS C</text>
+                  <text x="186" y="175" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Beli Mesin Kopi</text>
+                  <text x="186" y="191" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Durasi: 3 Hari</text>
+                </g>
+
+                <!-- Node D -->
+                <g id="hero-node-d">
+                  <rect x="346" y="78" width="102" height="64" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+                  <text x="356" y="99" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">TUGAS D</text>
+                  <text x="356" y="117" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Uji Coba Menu</text>
+                  <text x="356" y="133" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Durasi: 2 Hari</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Sorot elemen diagram">
+              <button type="button" class="btn is-active" id="hero-btn-all" onclick="setHeroFocus('all')">Semua</button>
+              <button type="button" class="btn" id="hero-btn-nodes" onclick="setHeroFocus('nodes')">Kotak (Node)</button>
+              <button type="button" class="btn" id="hero-btn-arrows" onclick="setHeroFocus('arrows')">Panah</button>
+              <button type="button" class="btn" id="hero-btn-critical" onclick="setHeroFocus('critical')">Jalur Kritis</button>
+            </div>
+
+            <p id="hero-explanation" style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              <strong>Gambaran Lengkap:</strong> Keempat kotak adalah tugas proyek, panah menunjukkan urutan dari kiri ke kanan, dan garis merah menandai jalur terpanjang (A → B → D = 12 hari) yang menentukan kapan kedai bisa dibuka.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- MODUL 1: 4 ELEMEN DASAR & HUBUNGAN -->
+    <section id="modul-1" class="section-block">
+      <div class="section-open section-open--blue reveal-item">
+        <span class="kicker kicker--blue">Pelajaran 1 · Fondasi Visual</span>
+        <h2 class="section-title">Empat Elemen Pembentuk Setiap Network Diagram</h2>
+        <div class="prose-col">
+          <p>
+            Sebelum menggambar proyek yang rumit, mari kenali dulu empat komponen penyusun dasarnya. Jika Anda menguasai keempat batu bata ini—kotak, panah, jenis hubungan, dan jalur kritis—Anda dapat membaca diagram proyek sebesar apa pun.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Cards -->
+      <div class="elements-grid">
+        <article class="block element-card reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="element-card__num">01</span>
+            <span class="tag">Komponen Tugas</span>
+          </div>
+          <h3 class="subhead">Kotak (Nodes)</h3>
+          <p>
+            Setiap kotak merepresentasikan satu aktivitas proyek dan memuat detail penting: <strong>nama tugas</strong>, <strong>durasi</strong>, dan <strong>sumber daya</strong> yang dibutuhkan.
+          </p>
+          <div class="mini-diagram">
+            <svg class="viz-svg" viewBox="0 0 240 86" aria-hidden="true">
+              <rect x="8" y="8" width="224" height="70" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+              <line x1="8" y1="32" x2="232" y2="32" stroke="var(--outline)" stroke-width="2" />
+              <text x="18" y="24" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">KODE: T-02</text>
+              <text x="155" y="24" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">5 HARI</text>
+              <text x="18" y="51" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Desain Antarmuka</text>
+              <text x="18" y="68" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">Sumber daya: 2 Desainer UI</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="block element-card reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="element-card__num">02</span>
+            <span class="tag">Aliran Kerja</span>
+          </div>
+          <h3 class="subhead">Panah (Arrows)</h3>
+          <p>
+            Panah menunjukkan <strong>ketergantungan antartugas</strong> dan urutan logis terjadinya aktivitas. Arah mata panah menegaskan ke mana aliran kerja bergerak.
+          </p>
+          <div class="mini-diagram">
+            <svg class="viz-svg" viewBox="0 0 240 86" aria-hidden="true">
+              <defs>
+                <marker id="mini-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                </marker>
+              </defs>
+              <rect x="8" y="22" width="66" height="42" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="41" y="47" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">A</text>
+              <line x1="74" y1="43" x2="160" y2="43" stroke="var(--tertiary)" stroke-width="3.5" marker-end="url(#mini-arr)" />
+              <text x="117" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">ALIRAN KERJA</text>
+              <rect x="166" y="22" width="66" height="42" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="199" y="47" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">B</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="block element-card reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="element-card__num">03</span>
+            <span class="tag tag--blue">4 Pola Logika</span>
+          </div>
+          <h3 class="subhead">Hubungan (Relationships)</h3>
+          <p>
+            Tidak semua tugas menunggu tugas sebelumnya selesai total. Ada 4 pola hubungan: <strong>Finish-to-Start (FS)</strong>, <strong>Start-to-Start (SS)</strong>, <strong>Finish-to-Finish (FF)</strong>, dan <strong>Start-to-Finish (SF)</strong>.
+          </p>
+          <div class="mini-diagram">
+            <svg class="viz-svg" viewBox="0 0 240 86" aria-hidden="true">
+              <rect x="10" y="14" width="48" height="24" fill="var(--tertiary)" />
+              <text x="34" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-tertiary)">FS</text>
+              <rect x="66" y="14" width="48" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+              <text x="90" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">SS</text>
+              <rect x="124" y="14" width="48" height="24" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <text x="148" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">FF</text>
+              <rect x="180" y="14" width="48" height="24" fill="var(--primary)" />
+              <text x="204" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">SF</text>
+              <text x="10" y="64" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Uji coba keempatnya di lab di bawah ini.</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="block block--yellow element-card reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="element-card__num">04</span>
+            <span class="tag tag--dark">Zero Float Time</span>
+          </div>
+          <h3 class="subhead">Jalur Kritis (Critical Path)</h3>
+          <p>
+            Urutan <strong>terpanjang</strong> dari tugas-tugas yang saling bergantung. Jalur ini menentukan waktu tersingkat penyelesaian proyek. Tugas di sini memiliki <strong>zero float time</strong>—keterlambatan 1 hari menunda seluruh proyek.
+          </p>
+          <div class="mini-diagram">
+            <svg class="viz-svg" viewBox="0 0 240 86" aria-hidden="true">
+              <line x1="16" y1="28" x2="224" y2="28" stroke="var(--secondary)" stroke-width="5" />
+              <circle cx="30" cy="28" r="8" fill="var(--primary)" />
+              <circle cx="120" cy="28" r="8" fill="var(--primary)" />
+              <circle cx="210" cy="28" r="8" fill="var(--primary)" />
+              <line x1="30" y1="28" x2="120" y2="62" stroke="var(--data-context)" stroke-width="2.5" stroke-dasharray="4 3" />
+              <line x1="120" y1="62" x2="210" y2="28" stroke="var(--data-context)" stroke-width="2.5" stroke-dasharray="4 3" />
+              <circle cx="120" cy="62" r="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+              <text x="120" y="79" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">JALUR MERAH = TANPA KELONGGARAN</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: 4 RELATIONSHIPS -->
+      <div class="block reveal-item" id="lab-hubungan">
+        <div style="display: grid; gap: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-md); border-bottom: var(--border-thick); padding-bottom: var(--space-md);">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" style="color: var(--tertiary);">Laboratorium Interaktif 1</span>
+              <h3 class="subhead">Membedah 4 Jenis Hubungan Antar Tugas (FS, SS, FF, SF)</h3>
+            </div>
+            <span class="tag tag--yellow" id="rel-active-tag">Aktif: Finish-to-Start (FS)</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Pilih jenis hubungan tugas">
+            <button type="button" class="btn is-active" id="rel-btn-FS" onclick="setRelationship('FS')">1. Finish-to-Start (FS)</button>
+            <button type="button" class="btn" id="rel-btn-SS" onclick="setRelationship('SS')">2. Start-to-Start (SS)</button>
+            <button type="button" class="btn" id="rel-btn-FF" onclick="setRelationship('FF')">3. Finish-to-Finish (FF)</button>
+            <button type="button" class="btn" id="rel-btn-SF" onclick="setRelationship('SF')">4. Start-to-Finish (SF)</button>
+          </div>
+
+          <div class="lab-grid">
+            <!-- Visual Side -->
+            <div class="lab-canvas">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="label-voice">Diagram Ketergantungan &amp; Linimasa Sinkron</span>
+                <div class="btn-row">
+                  <span class="label-voice" style="color: var(--on-surface-variant);">Geser Tugas A:</span>
+                  <button type="button" class="btn-sm" id="shift-btn-0" onclick="setShiftA(0)">Hari 1</button>
+                  <button type="button" class="btn-sm" id="shift-btn-2" onclick="setShiftA(2)">+2 Hari</button>
+                  <button type="button" class="btn-sm" id="shift-btn-4" onclick="setShiftA(4)">+4 Hari</button>
+                </div>
+              </div>
+
+              <!-- SVG Diagram showing A and B node connection -->
+              <svg id="rel-svg" class="viz-svg" viewBox="0 0 520 140" role="img" aria-label="Diagram panah hubungan Tugas A ke Tugas B">
+                <defs>
+                  <marker id="rel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                  </marker>
+                </defs>
+                <!-- Node A -->
+                <rect x="28" y="34" width="150" height="68" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+                <text x="103" y="61" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-tertiary)">TUGAS A (PENDAHULU)</text>
+                <text x="103" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-tertiary)" id="rel-svg-dur-a">Durasi: 4 Hari</text>
+
+                <!-- Node B -->
+                <rect x="342" y="34" width="150" height="68" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text x="417" y="61" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">TUGAS B (PENERUS)</text>
+                <text x="417" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-primary-container)" id="rel-svg-dur-b">Durasi: 3 Hari</text>
+
+                <!-- Dynamic connector path -->
+                <path id="rel-connector" d="M 178 68 L 336 68" stroke="var(--outline)" stroke-width="3" fill="none" marker-end="url(#rel-arrow)" />
+                <rect id="rel-badge-bg" x="220" y="52" width="80" height="24" fill="var(--primary)" />
+                <text id="rel-badge-text" x="260" y="68" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">FS</text>
+              </svg>
+
+              <!-- Synchronized 12-day Gantt Track -->
+              <div class="gantt-box">
+                <span class="label-voice">Simulasi Jadwal (12 Hari Kerja)</span>
+                <div class="gantt-row">
+                  <span class="label-voice">Tugas A</span>
+                  <div class="gantt-track" id="gantt-track-a">
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-bar gantt-bar--a" id="gantt-bar-a" style="left: 0%; width: 33.33%;">H1–H4</div>
+                  </div>
+                </div>
+                <div class="gantt-row">
+                  <span class="label-voice">Tugas B</span>
+                  <div class="gantt-track" id="gantt-track-b">
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div><div class="gantt-grid-cell"></div>
+                    <div class="gantt-bar gantt-bar--b" id="gantt-bar-b" style="left: 33.33%; width: 25%;">H5–H7</div>
+                  </div>
+                </div>
+                <div class="gantt-axis">
+                  <span></span>
+                  <div class="gantt-ticks" aria-hidden="true">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                    <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explanation Side -->
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="teacher-note">
+                <span class="label-voice">Aturan Logika</span>
+                <p id="rel-rule-text" style="font-weight: 600;">
+                  Tugas B (penerus) tidak dapat dimulai sampai Tugas A (pendahulu) selesai sepenuhnya.
+                </p>
+              </div>
+              <div style="display: grid; gap: var(--space-xs);">
+                <span class="label-voice" style="color: var(--on-surface-variant);">Contoh Nyata dari Guru</span>
+                <p id="rel-example-text">
+                  Memasang keramik lantai (Tugas B) tidak bisa dimulai sebelum pengecoran lantai (Tugas A) benar-benar selesai dan kering. Ini adalah hubungan yang paling umum dipakai.
+                </p>
+              </div>
+              <div style="border-top: var(--border-medium); padding-top: var(--space-sm); display: grid; gap: var(--space-xs);">
+                <span class="label-voice" style="color: var(--on-surface-variant);">Efek Pergeseran Saat Ini</span>
+                <p id="rel-impact-text" style="font-weight: 600;">
+                  Tugas A berjalan Hari 1–4. Karena aturan FS, Tugas B baru boleh mulai di Hari 5 dan selesai Hari 7.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- MODUL 2: SIMULATOR JALUR KRITIS (CRITICAL PATH) -->
+    <section id="modul-2" class="section-block">
+      <div class="section-open section-open--red reveal-item">
+        <span class="kicker">Pelajaran 2 · Inti Penjadwalan</span>
+        <h2 class="section-title">Mengapa Jalur Terpanjang Justru Menentukan Waktu Tercepat?</h2>
+        <div class="prose-col">
+          <p>
+            Ini pertanyaan klasik dari banyak murid: <em>"Bukankah kita ingin proyek cepat selesai? Mengapa jalur kritis justru urutan tugas yang paling panjang?"</em>
+          </p>
+          <p>
+            Jawabannya: karena semua jalur paralel harus tuntas sebelum proyek dinyatakan selesai. Jika satu jalur butuh 16 hari dan jalur lain hanya 10 hari, Anda tetap tidak bisa menyelesaikan proyek dalam 10 hari—Anda harus menunggu jalur 16 hari selesai. Jalur terpanjang itulah yang menjadi <strong>Jalur Kritis (Critical Path)</strong>, dan setiap tugas di atasnya memiliki <strong>zero float time</strong> (nol hari kelonggaran).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2: CPM SIMULATOR -->
+      <div class="block reveal-item">
+        <div style="display: grid; gap: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-md);">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice">Laboratorium Interaktif 2 · Proyek Fitur Aplikasi</span>
+              <h3 class="subhead">Uji Coba Dampak Keterlambatan terhadap Jalur Kritis</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Skenario cepat jalur kritis">
+              <button type="button" class="btn btn--primary" onclick="applyCpmPreset('default')">Reset Awal</button>
+              <button type="button" class="btn" onclick="applyCpmPreset('noncritical')">C +3 Hari (Non-Kritis)</button>
+              <button type="button" class="btn" onclick="applyCpmPreset('shift')">C +8 Hari (Pindah Jalur)</button>
+            </div>
+          </div>
+
+          <!-- Key Figures -->
+          <div class="figures-row">
+            <div class="figure-tile">
+              <span class="label-voice" style="color: var(--on-surface-variant);">Total Durasi Proyek</span>
+              <span class="figure-value" id="cpm-total-days">16 Hari</span>
+              <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Waktu tersingkat yang mungkin</span>
+            </div>
+            <div class="figure-tile">
+              <span class="label-voice" style="color: var(--on-surface-variant);">Jalur Kritis Aktif</span>
+              <span class="figure-value" id="cpm-path-label" style="font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);">A → B → D → F</span>
+              <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Semua tugas di jalur ini memiliki 0 float</span>
+            </div>
+            <div class="figure-tile">
+              <span class="label-voice" style="color: var(--on-surface-variant);">Catatan Pengamatan Guru</span>
+              <p id="cpm-teacher-insight" style="font-weight: 600; font-size: 0.95rem;">
+                Jalur atas (16 hari) lebih panjang dari jalur bawah (10 hari). Tugas C dan E memiliki waktu longgar (float) 6 hari.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Network -->
+          <div class="lab-canvas">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="label-voice">Peta Jaringan Tugas (Garis Merah = Jalur Kritis)</span>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="tag tag--dark">ES / EF = Mulai &amp; Selesai Paling Awal</span>
+                <span class="tag">Float = Kelonggaran Waktu</span>
+              </div>
+            </div>
+
+            <svg id="cpm-svg" class="viz-svg" viewBox="0 0 760 285" role="img" aria-label="Network Diagram interaktif dengan 6 aktivitas A sampai F">
+              <defs>
+                <marker id="cpm-arr-norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                </marker>
+                <marker id="cpm-arr-crit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+              </defs>
+
+              <!-- Edges -->
+              <path id="cpm-edge-AB" d="M 146 122 L 210 70" stroke="var(--secondary)" stroke-width="4" fill="none" marker-end="url(#cpm-arr-crit)" />
+              <path id="cpm-edge-AC" d="M 146 162 L 210 214" stroke="var(--outline)" stroke-width="2.5" fill="none" marker-end="url(#cpm-arr-norm)" />
+              <path id="cpm-edge-BD" d="M 358 64 L 406 64" stroke="var(--secondary)" stroke-width="4" fill="none" marker-end="url(#cpm-arr-crit)" />
+              <path id="cpm-edge-CE" d="M 358 220 L 406 220" stroke="var(--outline)" stroke-width="2.5" fill="none" marker-end="url(#cpm-arr-norm)" />
+              <path id="cpm-edge-DF" d="M 554 70 L 614 122" stroke="var(--secondary)" stroke-width="4" fill="none" marker-end="url(#cpm-arr-crit)" />
+              <path id="cpm-edge-EF" d="M 554 214 L 614 162" stroke="var(--outline)" stroke-width="2.5" fill="none" marker-end="url(#cpm-arr-norm)" />
+
+              <!-- Node A -->
+              <g id="cpm-node-A">
+                <rect x="16" y="102" width="130" height="80" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3.5" />
+                <rect x="16" y="102" width="130" height="22" fill="var(--primary)" />
+                <text x="24" y="117" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">A · ANALISIS</text>
+                <text id="cpm-txt-A-dur" x="24" y="142" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 3h</text>
+                <text id="cpm-txt-A-esef" x="24" y="159" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 0 → 3</text>
+                <text id="cpm-txt-A-float" x="24" y="174" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">FLOAT: 0h</text>
+              </g>
+
+              <!-- Node B -->
+              <g id="cpm-node-B">
+                <rect x="214" y="24" width="144" height="80" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3.5" />
+                <rect x="214" y="24" width="144" height="22" fill="var(--primary)" />
+                <text x="222" y="39" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">B · BACKEND</text>
+                <text id="cpm-txt-B-dur" x="222" y="64" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 5h</text>
+                <text id="cpm-txt-B-esef" x="222" y="81" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 3 → 8</text>
+                <text id="cpm-txt-B-float" x="222" y="96" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">FLOAT: 0h</text>
+              </g>
+
+              <!-- Node C -->
+              <g id="cpm-node-C">
+                <rect x="214" y="180" width="144" height="80" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="214" y="180" width="144" height="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="222" y="195" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">C · DESAIN UI</text>
+                <text id="cpm-txt-C-dur" x="222" y="220" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 3h</text>
+                <text id="cpm-txt-C-esef" x="222" y="237" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 3 → 6</text>
+                <text id="cpm-txt-C-float" x="222" y="252" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">FLOAT: 6h</text>
+              </g>
+
+              <!-- Node D -->
+              <g id="cpm-node-D">
+                <rect x="410" y="24" width="144" height="80" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3.5" />
+                <rect x="410" y="24" width="144" height="22" fill="var(--primary)" />
+                <text x="418" y="39" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">D · INTEGRASI</text>
+                <text id="cpm-txt-D-dur" x="418" y="64" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 6h</text>
+                <text id="cpm-txt-D-esef" x="418" y="81" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 8 → 14</text>
+                <text id="cpm-txt-D-float" x="418" y="96" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">FLOAT: 0h</text>
+              </g>
+
+              <!-- Node E -->
+              <g id="cpm-node-E">
+                <rect x="410" y="180" width="144" height="80" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+                <rect x="410" y="180" width="144" height="22" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+                <text x="418" y="195" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">E · ASET KONTEN</text>
+                <text id="cpm-txt-E-dur" x="418" y="220" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 2h</text>
+                <text id="cpm-txt-E-esef" x="418" y="237" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 6 → 8</text>
+                <text id="cpm-txt-E-float" x="418" y="252" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">FLOAT: 6h</text>
+              </g>
+
+              <!-- Node F -->
+              <g id="cpm-node-F">
+                <rect x="616" y="102" width="130" height="80" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3.5" />
+                <rect x="616" y="102" width="130" height="22" fill="var(--primary)" />
+                <text x="624" y="117" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">F · UJI &amp; RILIS</text>
+                <text id="cpm-txt-F-dur" x="624" y="142" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Durasi: 2h</text>
+                <text id="cpm-txt-F-esef" x="624" y="159" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Hari 14 → 16</text>
+                <text id="cpm-txt-F-float" x="624" y="174" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">FLOAT: 0h</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Duration Controls -->
+          <div style="display: grid; gap: var(--space-sm);">
+            <span class="label-voice">Ubah Durasi Masing-Masing Tugas (1–12 Hari)</span>
+            <div class="cpm-controls-grid" id="cpm-controls">
+              <!-- Populated/bound directly via clean HTML for guaranteed accessibility & zero missing IDs -->
+              <div class="task-control task-control--critical" id="ctrl-card-A">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas A</span>
+                    <div style="font-weight: 600;">Analisis Kebutuhan</div>
+                  </div>
+                  <span class="tag tag--dark" id="ctrl-tag-A">Kritis</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas A" onclick="adjustDuration('A', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-A">3 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas A" onclick="adjustDuration('A', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="task-control task-control--critical" id="ctrl-card-B">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas B</span>
+                    <div style="font-weight: 600;">Arsitektur Backend</div>
+                  </div>
+                  <span class="tag tag--dark" id="ctrl-tag-B">Kritis</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas B" onclick="adjustDuration('B', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-B">5 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas B" onclick="adjustDuration('B', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="task-control" id="ctrl-card-C">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas C</span>
+                    <div style="font-weight: 600;">Desain Antarmuka UI</div>
+                  </div>
+                  <span class="tag" id="ctrl-tag-C">Float 6h</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas C" onclick="adjustDuration('C', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-C">3 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas C" onclick="adjustDuration('C', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="task-control task-control--critical" id="ctrl-card-D">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas D</span>
+                    <div style="font-weight: 600;">Pemrograman &amp; Integrasi</div>
+                  </div>
+                  <span class="tag tag--dark" id="ctrl-tag-D">Kritis</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas D" onclick="adjustDuration('D', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-D">6 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas D" onclick="adjustDuration('D', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="task-control" id="ctrl-card-E">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas E</span>
+                    <div style="font-weight: 600;">Aset &amp; Konten</div>
+                  </div>
+                  <span class="tag" id="ctrl-tag-E">Float 6h</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas E" onclick="adjustDuration('E', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-E">2 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas E" onclick="adjustDuration('E', 1)">+</button>
+                </div>
+              </div>
+
+              <div class="task-control task-control--critical" id="ctrl-card-F">
+                <div class="task-control__top">
+                  <div>
+                    <span class="label-voice">Tugas F</span>
+                    <div style="font-weight: 600;">Pengujian &amp; Rilis</div>
+                  </div>
+                  <span class="tag tag--dark" id="ctrl-tag-F">Kritis</span>
+                </div>
+                <div class="task-control__actions">
+                  <button type="button" class="btn-sm" aria-label="Kurangi durasi Tugas F" onclick="adjustDuration('F', -1)">−</button>
+                  <span class="duration-readout" id="ctrl-dur-F">2 hari</span>
+                  <button type="button" class="btn-sm" aria-label="Tambah durasi Tugas F" onclick="adjustDuration('F', 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- MODUL 3: ADM VS PDM -->
+    <section id="modul-3" class="section-block">
+      <div class="section-open section-open--yellow reveal-item">
+        <span class="kicker kicker--yellow">Pelajaran 3 · Dua Gaya Representasi</span>
+        <h2 class="section-title">Memilih Metode: Arrow Diagramming (ADM) vs. Precedence Diagramming (PDM)</h2>
+        <div class="prose-col">
+          <p>
+            Sekarang Anda tahu elemen dasarnya. Pertanyaan berikutnya: di atas kertas, <strong>di mana kita meletakkan nama tugasnya?</strong> Dalam manajemen proyek ada dua cara utama menggambar network diagram—keduanya memetakan proyek yang sama, tetapi cara membacanya berbeda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Toggle View -->
+      <div class="block reveal-item">
+        <div style="display: grid; gap: var(--space-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+            <span class="label-voice">Bandingkan Proyek yang Sama dalam Dua Metode</span>
+            <div class="btn-row" role="group" aria-label="Pilih tampilan metode ADM atau PDM">
+              <button type="button" class="btn is-active" id="method-btn-both" onclick="setMethodView('both')">Bandingkan Keduanya</button>
+              <button type="button" class="btn" id="method-btn-adm" onclick="setMethodView('adm')">Fokus ADM (Panah = Tugas)</button>
+              <button type="button" class="btn" id="method-btn-pdm" onclick="setMethodView('pdm')">Fokus PDM (Kotak = Tugas)</button>
+            </div>
+          </div>
+
+          <div class="compare-grid" id="method-compare-grid">
+            <!-- ADM Panel -->
+            <article class="lab-canvas" id="panel-adm">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <h3 class="subhead">1. Arrow Diagramming Method (ADM)</h3>
+                <span class="tag">Activity-on-Arrow</span>
+              </div>
+              <p style="font-size: 0.95rem;">
+                Tugas digambar sebagai <strong>panah</strong> di antara dua titik simpul: <em>i-node</em> (awal) dan <em>j-node</em> (akhir). Panjang panah mewakili durasi, dan metode ini <strong>hanya mendukung hubungan Finish-to-Start (FS)</strong>.
+              </p>
+              <svg class="viz-svg" viewBox="0 0 460 155" role="img" aria-label="Diagram ADM dengan tugas pada panah menghubungkan i-node dan j-node">
+                <defs>
+                  <marker id="adm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+                  </marker>
+                </defs>
+                <!-- Arrows representing tasks -->
+                <line x1="48" y1="78" x2="150" y2="78" stroke="var(--outline)" stroke-width="3.5" marker-end="url(#adm-arr)" />
+                <text x="99" y="65" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Riset (3h)</text>
+
+                <line x1="186" y1="78" x2="310" y2="78" stroke="var(--secondary)" stroke-width="4" marker-end="url(#adm-arr)" />
+                <text x="248" y="65" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Produksi (6h)</text>
+
+                <line x1="346" y1="78" x2="416" y2="78" stroke="var(--outline)" stroke-width="3.5" marker-end="url(#adm-arr)" />
+                <text x="381" y="65" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Kirim (2h)</text>
+
+                <!-- Nodes (i-node -> j-node) -->
+                <circle cx="32" cy="78" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text x="32" y="82" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">1</text>
+                <text x="32" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">i-node</text>
+
+                <circle cx="170" cy="78" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text x="170" y="82" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">2</text>
+                <text x="170" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">j-node / i-node</text>
+
+                <circle cx="330" cy="78" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+                <text x="330" y="82" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">3</text>
+
+                <circle cx="434" cy="78" r="16" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+                <text x="434" y="82" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">4</text>
+                <text x="434" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">j-node akhir</text>
+
+                <text x="230" y="140" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">EKOR PANAH = MULAI · KEPALA PANAH = SELESAI · HANYA FS</text>
+              </svg>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                <strong>Keunggulan ADM:</strong> Sederhana dibuat dan dipahami, efektif melacak jadwal, serta mendukung simulasi analisis <em>"what-if"</em> untuk mengevaluasi berbagai skenario.
+              </div>
+            </article>
+
+            <!-- PDM Panel -->
+            <article class="lab-canvas" id="panel-pdm">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <h3 class="subhead">2. Precedence Diagramming Method (PDM)</h3>
+                <span class="tag tag--blue">Activity-on-Node</span>
+              </div>
+              <p style="font-size: 0.95rem;">
+                Dipakai pada proyek yang lebih kompleks. Setiap <strong>kotak (node)</strong> adalah tugas, sedangkan panah menampilkan hubungan—mendukung <strong>FS, SS, FF, SF</strong> serta waktu tunggu (<em>lag time</em>) atau percepatan (<em>lead time</em>).
+              </p>
+              <svg class="viz-svg" viewBox="0 0 460 155" role="img" aria-label="Diagram PDM dengan tugas di dalam kotak dan label lag time 15 hari pada panah">
+                <defs>
+                  <marker id="pdm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+                  </marker>
+                </defs>
+                <!-- Boxes representing tasks -->
+                <rect x="12" y="48" width="96" height="56" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                <text x="60" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Riset</text>
+                <text x="60" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">3 Hari</text>
+
+                <line x1="108" y1="76" x2="156" y2="76" stroke="var(--tertiary)" stroke-width="3" marker-end="url(#pdm-arr)" />
+                <text x="132" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--tertiary)">FS</text>
+
+                <rect x="160" y="48" width="96" height="56" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+                <text x="208" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Pengecoran</text>
+                <text x="208" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">6 Hari</text>
+
+                <!-- Arrow with Lag Time example from source -->
+                <line x1="256" y1="76" x2="346" y2="76" stroke="var(--tertiary)" stroke-width="3" marker-end="url(#pdm-arr)" />
+                <rect x="266" y="40" width="72" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="302" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">+15 hari</text>
+                <text x="302" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--tertiary)">Lag Time (FS)</text>
+
+                <rect x="350" y="48" width="96" height="56" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3" />
+                <text x="398" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Pemasangan</text>
+                <text x="398" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">2 Hari</text>
+
+                <text x="230" y="140" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">MENDUKUNG FS, SS, FF, SF + LAG / LEAD TIME</text>
+              </svg>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                <strong>Keunggulan PDM:</strong> Membantu mendeteksi aktivitas yang terlewat, memprioritaskan tugas kritis, mengevaluasi alternatif, serta memudahkan berbagi linimasa ke tim dan pemangku kepentingan.
+              </div>
+            </article>
+          </div>
+
+          <!-- Summary Table -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Aspek Pembeda</th>
+                  <th scope="col">ADM (Activity-on-Arrow)</th>
+                  <th scope="col">PDM (Activity-on-Node)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simbol Tugas</strong></td>
+                  <td>Panah (ekor = mulai, kepala = selesai; panjang panah = durasi).</td>
+                  <td>Kotak (node) berisi nama, durasi, dan detail tugas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Simbol Koneksi</strong></td>
+                  <td>Lingkaran simpul <em>i-node</em> (awal) ke <em>j-node</em> (akhir).</td>
+                  <td>Panah yang menghubungkan antarkotak.</td>
+                </tr>
+                <tr>
+                  <td><strong>Jenis Hubungan</strong></td>
+                  <td>Hanya <strong>Finish-to-Start (FS)</strong>.</td>
+                  <td>Semua: <strong>FS, SS, FF, dan SF</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Jeda (Lag / Lead)</strong></td>
+                  <td>Tidak didukung langsung pada panah.</td>
+                  <td>Dapat ditulis langsung di atas panah (mis. <em>15 hari</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Kecocokan Proyek</strong></td>
+                  <td>Proyek sederhana, cepat dibuat, analisis <em>"what-if"</em>.</td>
+                  <td>Proyek kompleks, terspesialisasi, prioritas tugas kritis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- MODUL 4: 3 LANGKAH MEMBUAT NETWORK DIAGRAM -->
+    <section id="modul-4" class="section-block">
+      <div class="section-open section-open--black reveal-item">
+        <span class="kicker">Pelajaran 4 · Bengkel Praktik</span>
+        <h2 class="section-title">Tiga Langkah Menyusun Network Diagram dari Nol</h2>
+        <div class="prose-col">
+          <p>
+            Jangan langsung menggambar kotak dan panah secara acak. Ikuti urutan tiga langkah terstruktur ini agar tidak ada ketergantungan yang terlewat dan jalur kritis langsung terlihat jernih.
+          </p>
+        </div>
+      </div>
+
+      <div class="block reveal-item">
+        <div style="display: grid; gap: var(--space-lg);">
+          <div class="step-tabs" role="tablist" aria-label="Langkah pembuatan network diagram">
+            <button type="button" class="btn is-active" id="step-tab-1" onclick="setBuilderStep(1)">Langkah 1: Bagan Pendahulu</button>
+            <button type="button" class="btn" id="step-tab-2" onclick="setBuilderStep(2)">Langkah 2: Identifikasi Tugas (WBS)</button>
+            <button type="button" class="btn" id="step-tab-3" onclick="setBuilderStep(3)">Langkah 3: Draf Kasar &amp; Rapikan</button>
+          </div>
+
+          <div class="builder-layout">
+            <!-- Left Interactive Control / Explanation -->
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="teacher-note">
+                <span class="label-voice" id="builder-step-kicker">Langkah 1 dari 3</span>
+                <h3 class="subhead" id="builder-step-title">Rancang Bagan Pendahulu (Predecessor Chart)</h3>
+                <p id="builder-step-desc">
+                  Mulailah dengan mendaftar semua aktivitas dan menentukan tugas mana yang harus selesai sebelum tugas berikutnya bisa dimulai. Coba atur pendahulu untuk proyek <strong>Seminar Kampus</strong> di bawah ini dan lihat dampaknya!
+                </p>
+              </div>
+
+              <!-- Step 1 Interactive Predecessor Chart -->
+              <div id="builder-panel-1" style="display: grid; gap: var(--space-sm);">
+                <div class="predecessor-row">
+                  <div>
+                    <span class="label-voice">Tugas A (2 hari)</span>
+                    <div style="font-weight: 600;">Tentukan Tema &amp; Anggaran</div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pred-A">Pendahulu A</label>
+                    <select class="bauhaus-select" id="pred-A" onchange="updateBuilderPredecessors()">
+                      <option value="none" selected>Tidak ada (Tugas Awal)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="predecessor-row">
+                  <div>
+                    <span class="label-voice">Tugas B (4 hari)</span>
+                    <div style="font-weight: 600;">Undang Pembicara</div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pred-B">Pendahulu B</label>
+                    <select class="bauhaus-select" id="pred-B" onchange="updateBuilderPredecessors()">
+                      <option value="A" selected>Tugas A (Tema)</option>
+                      <option value="none">Tidak ada (Paralel)</option>
+                      <option value="C">Tugas C (Ruangan)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="predecessor-row">
+                  <div>
+                    <span class="label-voice">Tugas C (2 hari)</span>
+                    <div style="font-weight: 600;">Pesan Ruangan &amp; Alat</div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pred-C">Pendahulu C</label>
+                    <select class="bauhaus-select" id="pred-C" onchange="updateBuilderPredecessors()">
+                      <option value="A" selected>Tugas A (Tema)</option>
+                      <option value="B">Tugas B (Pembicara)</option>
+                      <option value="none">Tidak ada (Paralel)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="predecessor-row">
+                  <div>
+                    <span class="label-voice">Tugas D (3 hari)</span>
+                    <div style="font-weight: 600;">Promosi &amp; Pendaftaran</div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pred-D">Pendahulu D</label>
+                    <select class="bauhaus-select" id="pred-D" onchange="updateBuilderPredecessors()">
+                      <option value="B" selected>Tugas B (Pembicara)</option>
+                      <option value="BC">Tugas B &amp; C</option>
+                      <option value="C">Tugas C (Ruangan)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="builder-validation" class="validation-banner validation-banner--ok">
+                  Susunan logis valid: A memicu B dan C secara paralel, lalu B (4 hari) menentukan kesiapan promosi D sebelum E (Pelaksanaan).
+                </div>
+              </div>
+
+              <!-- Step 2 WBS Panel -->
+              <div id="builder-panel-2" style="display: none; gap: var(--space-md);">
+                <div class="mini-diagram" style="padding: var(--space-md); display: grid; gap: var(--space-sm);">
+                  <span class="label-voice">Pemecahan Work Breakdown Structure (WBS)</span>
+                  <div style="display: grid; gap: var(--space-xs);">
+                    <div class="tag tag--yellow">Fase 1 · Perencanaan</div>
+                    <p style="font-size: 0.92rem;"><strong>A:</strong> Tentukan Tema &amp; Anggaran (2 hari)</p>
+                  </div>
+                  <div style="display: grid; gap: var(--space-xs);">
+                    <div class="tag tag--blue">Fase 2 · Persiapan Logistik &amp; Konten</div>
+                    <p style="font-size: 0.92rem;"><strong>B:</strong> Undang Pembicara (4 hari) · <strong>C:</strong> Pesan Ruangan (2 hari) · <strong>D:</strong> Promosi (3 hari)</p>
+                  </div>
+                  <div style="display: grid; gap: var(--space-xs);">
+                    <div class="tag tag--dark">Fase 3 · Eksekusi Acara</div>
+                    <p style="font-size: 0.92rem;"><strong>E:</strong> Pelaksanaan Seminar (1 hari) — menunggu D &amp; C siap</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3 Tidy Toggle Panel -->
+              <div id="builder-panel-3" style="display: none; gap: var(--space-md);">
+                <p style="font-size: 0.95rem;">
+                  Pada draf pertama, garis panah sering bersilangan atau memuat catatan berlebih. Tugas Anda di langkah akhir adalah <strong>menata ulang posisi kotak dan menghapus elemen yang tidak perlu</strong> agar diagram terbaca sekali pandang.
+                </p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn--primary" id="btn-toggle-tidy" onclick="toggleRoughDraft()">Rapikan Draf Kasar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Dynamic Canvas -->
+            <div class="lab-canvas">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="label-voice" id="builder-canvas-label">Pratinjau Konstruksi Diagram</span>
+                <span class="tag tag--yellow" id="builder-duration-tag">Estimasi: 10 Hari</span>
+              </div>
+              <svg id="builder-svg" class="viz-svg" viewBox="0 0 500 240" role="img" aria-label="Visualisasi konstruksi langkah demi langkah Network Diagram Seminar Kampus">
+                <!-- Rendered dynamically by JS -->
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- MODUL 5: PERAN MANAJER PROYEK, MANFAAT & KETERBATASAN -->
+    <section id="modul-5" class="section-block">
+      <div class="section-open section-open--blue reveal-item">
+        <span class="kicker kicker--blue">Pelajaran 5 · Perspektif Praktis</span>
+        <h2 class="section-title">Bagaimana Network Diagram Membantu Manajer Proyek (dan Batasannya)</h2>
+        <div class="prose-col">
+          <p>
+            Setelah diagram selesai digambar, pekerjaan manajer proyek baru saja dimulai. Alat ini dipakai sepanjang siklus proyek—dari perencanaan awal hingga pemantauan risiko—namun tetap perlu digunakan secara bijak.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Serving Functions -->
+      <div style="display: grid; gap: var(--space-md);">
+        <span class="label-voice">5 Fungsi Utama bagi Manajer Proyek</span>
+        <div class="functions-grid">
+          <div class="block reveal-item" style="display: grid; gap: var(--space-xs); align-content: start;">
+            <span class="tag tag--dark">Fungsi 01</span>
+            <h3 class="subhead">Identifikasi Urutan Aktivitas</h3>
+            <p style="font-size: 0.95rem;">Memberi gambaran jelas tugas mana yang harus mengalir mulus dari satu tahap ke tahap berikutnya.</p>
+          </div>
+          <div class="block reveal-item" style="display: grid; gap: var(--space-xs); align-content: start;">
+            <span class="tag tag--dark">Fungsi 02</span>
+            <h3 class="subhead">Identifikasi Ketergantungan</h3>
+            <p style="font-size: 0.95rem;">Memastikan seluruh tim mengeksekusi tugas dalam urutan yang benar tanpa saling tabrak.</p>
+          </div>
+          <div class="block reveal-item" style="display: grid; gap: var(--space-xs); align-content: start;">
+            <span class="tag tag--dark">Fungsi 03</span>
+            <h3 class="subhead">Tetapkan Jalur Kritis</h3>
+            <p style="font-size: 0.95rem;">Memvisualisasikan tugas kritis agar manajemen waktu proyek terjaga ketat.</p>
+          </div>
+          <div class="block reveal-item" style="display: grid; gap: var(--space-xs); align-content: start;">
+            <span class="tag tag--dark">Fungsi 04</span>
+            <h3 class="subhead">Tentukan Linimasa Proyek</h3>
+            <p style="font-size: 0.95rem;">Memperkirakan total durasi proyek dan potensi titik keterlambatan secara akurat.</p>
+          </div>
+          <div class="block reveal-item" style="display: grid; gap: var(--space-xs); align-content: start;">
+            <span class="tag tag--dark">Fungsi 05</span>
+            <h3 class="subhead">Alokasikan Sumber Daya</h3>
+            <p style="font-size: 0.95rem;">Memastikan tenaga kerja, alat, dan anggaran tersedia tepat saat aliran tugas membutuhkannya.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pros vs Cons -->
+      <div class="pros-cons-grid">
+        <article class="block block--paper reveal-item" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="subhead">7 Keunggulan Utama</h3>
+            <span class="tag tag--positive">Kekuatan Metode</span>
+          </div>
+          <ol class="clean-list">
+            <li><strong>Visualisasi tugas yang jelas:</strong> Menampilkan tugas, ketergantungan, dan jalur kritis agar seluruh tim memahami struktur kerja.</li>
+            <li><strong>Perencanaan urutan aktivitas:</strong> Membantu menyusun aktivitas secara tepat guna menekan penundaan dan meningkatkan efisiensi.</li>
+            <li><strong>Pendefinisian ketergantungan:</strong> Meminimalkan kemacetan kerja (<em>bottleneck</em>) dan keterlambatan berantai.</li>
+            <li><strong>Analisis jalur kritis:</strong> Memfokuskan pengawasan pada tugas tanpa kelonggaran waktu.</li>
+            <li><strong>Alokasi sumber daya:</strong> Memetakan kebutuhan sumber daya berdasarkan alur jadwal.</li>
+            <li><strong>Identifikasi risiko:</strong> Menyoroti titik rawan di sepanjang jalur kritis dan ketergantungan.</li>
+            <li><strong>Alat komunikasi:</strong> Memudahkan manajer proyek berbagi rencana dan jadwal kepada tim, pemangku kepentingan, serta klien.</li>
+          </ol>
+        </article>
+
+        <article class="block block--yellow reveal-item" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h3 class="subhead">5 Keterbatasan yang Perlu Diwaspadai</h3>
+            <span class="tag tag--error">Titik Kritis</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Biaya penerapan:</strong> Bisa menjadi metode yang mahal untuk diterapkan pada beberapa proyek.</li>
+            <li><strong>Terlalu rumit saat tugas membludak:</strong> Ketika jumlah aktivitas terlalu banyak, diagram menjadi sulit dibaca dan dipahami.</li>
+            <li><strong>Risiko kesalahan pembuatan:</strong> Keliru memetakan satu ketergantungan saja bisa merusak jadwal.</li>
+            <li><strong>Risiko salah tafsir:</strong> Diagram yang disalahpahami tim dapat memicu kesalahan eksekusi yang signifikan.</li>
+            <li><strong>Sensitif terhadap faktor eksternal:</strong> Perubahan mendadak dari luar proyek dapat memengaruhi akurasi diagram.</li>
+          </ul>
+          <div class="teacher-note teacher-note--red-edge" style="background: var(--background);">
+            <span class="label-voice">Tips Praktis dari Guru</span>
+            <p style="font-size: 0.92rem;">
+              Jika proyek Anda memiliki ratusan tugas, pecah diagram per sub-tahapan WBS agar tidak terlalu padat dan mudah ditinjau oleh tim.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- MODUL 6: UJI PEMAHAMAN BERSAMA GURU -->
+    <section id="modul-6" class="section-block">
+      <div class="section-open section-open--red reveal-item">
+        <span class="kicker">Pelajaran 6 · Evaluasi Mandiri</span>
+        <h2 class="section-title">Uji Pemahaman Bersama Guru</h2>
+        <div class="prose-col">
+          <p>
+            Mari kita periksa apakah keempat elemen dan logika dasar Network Diagram sudah benar-benar melekat. Pilih satu jawaban di setiap skenario untuk melihat penjelasan langsung dari guru.
+          </p>
+        </div>
+      </div>
+
+      <div class="block block--paper reveal-item" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); border-bottom: var(--border-thick); padding-bottom: var(--space-md);">
+          <div style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+            <span class="label-voice">Skor Pemahaman:</span>
+            <span class="tag tag--yellow" id="quiz-score-tag">0 / 4 Terjawab</span>
+          </div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz()">Ulangi Latihan</button>
+        </div>
+
+        <div class="quiz-grid" id="quiz-container">
+          <!-- Q1 -->
+          <article class="quiz-card" id="quiz-card-0">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" style="color: var(--tertiary);">Pertanyaan 1 · Jenis Hubungan</span>
+              <h3 class="subhead">Tim pengembang tidak bisa mengakhiri proses penyuntingan dokumen (Tugas B) sebelum penulisan draf utama (Tugas A) resmi selesai. Hubungan apakah ini?</h3>
+            </div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-q="0" data-opt="0" onclick="answerQuiz(0, 0)">A. Finish-to-Start (FS)</button>
+              <button type="button" class="quiz-opt" data-q="0" data-opt="1" onclick="answerQuiz(0, 1)">B. Start-to-Start (SS)</button>
+              <button type="button" class="quiz-opt" data-q="0" data-opt="2" onclick="answerQuiz(0, 2)">C. Finish-to-Finish (FF)</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-0" style="display: none;"></div>
+          </article>
+
+          <!-- Q2 -->
+          <article class="quiz-card" id="quiz-card-1">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" style="color: var(--tertiary);">Pertanyaan 2 · Jalur Kritis &amp; Float</span>
+              <h3 class="subhead">Sebuah tugas berada tepat di Jalur Kritis dan mengalami keterlambatan selama 2 hari. Apa dampaknya terhadap jadwal proyek?</h3>
+            </div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-q="1" data-opt="0" onclick="answerQuiz(1, 0)">A. Seluruh proyek ikut tertunda 2 hari karena tugas kritis memiliki zero float time.</button>
+              <button type="button" class="quiz-opt" data-q="1" data-opt="1" onclick="answerQuiz(1, 1)">B. Proyek tetap tepat waktu karena masih ada cadangan waktu di jalur kritis.</button>
+              <button type="button" class="quiz-opt" data-q="1" data-opt="2" onclick="answerQuiz(1, 2)">C. Hanya tugas paralel lain yang tertunda, bukan tanggal akhir proyek.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-1" style="display: none;"></div>
+          </article>
+
+          <!-- Q3 -->
+          <article class="quiz-card" id="quiz-card-2">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" style="color: var(--tertiary);">Pertanyaan 3 · ADM vs PDM</span>
+              <h3 class="subhead">Anda menangani proyek kompleks yang membutuhkan hubungan Start-to-Start (SS) dan jeda waktu (lag time) 15 hari di atas panah. Metode mana yang harus dipilih?</h3>
+            </div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-q="2" data-opt="0" onclick="answerQuiz(2, 0)">A. Arrow Diagramming Method (ADM)</button>
+              <button type="button" class="quiz-opt" data-q="2" data-opt="1" onclick="answerQuiz(2, 1)">B. Precedence Diagramming Method (PDM)</button>
+              <button type="button" class="quiz-opt" data-q="2" data-opt="2" onclick="answerQuiz(2, 2)">C. Keduanya mendukung SS, FF, SF, dan lag time secara identik.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-2" style="display: none;"></div>
+          </article>
+
+          <!-- Q4 -->
+          <article class="quiz-card" id="quiz-card-3">
+            <div style="display: grid; gap: var(--space-xs);">
+              <span class="label-voice" style="color: var(--tertiary);">Pertanyaan 4 · Langkah Konstruksi</span>
+              <h3 class="subhead">Sebelum mulai menggambar draf kasar Network Diagram, dokumen apa yang paling tepat disusun terlebih dahulu untuk memetakan urutan aktivitas?</h3>
+            </div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-q="3" data-opt="0" onclick="answerQuiz(3, 0)">A. Laporan penutupan proyek dan evaluasi anggaran akhir.</button>
+              <button type="button" class="quiz-opt" data-q="3" data-opt="1" onclick="answerQuiz(3, 1)">B. Bagan Pendahulu (Predecessor Chart) dan daftar tugas berbasis WBS.</button>
+              <button type="button" class="quiz-opt" data-q="3" data-opt="2" onclick="answerQuiz(3, 2)">C. Langsung menggambar panah akhir sebelum menentukan tugas pendahulu.</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-fb-3" style="display: none;"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER -->
+    <footer class="page-footer">
+      <span class="label-voice" style="color: var(--on-surface);">Catatan Sumber Pembelajaran</span>
+      <p style="font-size: 0.92rem;">
+        Materi konsep, elemen dasar, perbandingan metode ADM &amp; PDM, langkah penyusunan, serta fungsi manajemen proyek pada panduan interaktif ini diadaptasi dari artikel edukatif <em>"Network Diagram Project Management - 4 Elements &amp; Function"</em> oleh AIMS Education.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================
+       HERO INTERACTIVE FOCUS
+       ============================ */
+    var heroExplanations = {
+      all: `<strong>Gambaran Lengkap:</strong> Keempat kotak adalah tugas proyek, panah menunjukkan urutan dari kiri ke kanan, dan garis merah menandai jalur terpanjang (A → B → D = 12 hari) yang menentukan kapan kedai bisa dibuka.`,
+      nodes: `<strong>Kotak (Nodes):</strong> Setiap kotak menyimpan identitas satu aktivitas proyek—seperti nama tugas (Sewa Lokasi, Desain Interior) dan estimasi durasinya.`,
+      arrows: `<strong>Panah (Arrows):</strong> Panah menghubungkan tugas pendahulu ke penerus. Arah mata panah dari kiri ke kanan menunjukkan urutan logis aliran kerja.`,
+      critical: `<strong>Jalur Kritis (A → B → D):</strong> Total durasinya 4 + 6 + 2 = 12 hari, lebih panjang dari jalur bawah (4 + 3 + 2 = 9 hari). Jika Tugas B mundur 1 hari, pembukaan kedai ikut mundur!`
+    };
+
+    var heroFocusBadges = {
+      all: `Mode: Semua Elemen`,
+      nodes: `Sorotan: Kotak (Nodes)`,
+      arrows: `Sorotan: Panah (Arrows)`,
+      critical: `Sorotan: Jalur Kritis (12 Hari)`
+    };
+
+    function setHeroFocus(mode) {
+      var keys = ['all', 'nodes', 'arrows', 'critical'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('hero-btn-' + keys[i]);
+        if (btn) {
+          if (keys[i] === mode) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      var badge = document.getElementById('hero-focus-badge');
+      if (badge) badge.textContent = heroFocusBadges[mode] || heroFocusBadges.all;
+
+      var expl = document.getElementById('hero-explanation');
+      if (expl) expl.innerHTML = heroExplanations[mode] || heroExplanations.all;
+
+      var nodeIds = ['hero-node-a', 'hero-node-b', 'hero-node-c', 'hero-node-d'];
+      var edgeIds = ['hero-edge-ab', 'hero-edge-ac', 'hero-edge-bd', 'hero-edge-cd'];
+
+      for (var n = 0; n < nodeIds.length; n++) {
+        var g = document.getElementById(nodeIds[n]);
+        if (!g) continue;
+        var rect = g.querySelector('rect');
+        if (mode === 'arrows') {
+          g.style.opacity = '0.35';
+          if (rect) rect.setAttribute('fill', 'var(--surface-container-low)');
+        } else if (mode === 'critical') {
+          var isCritNode = nodeIds[n] !== 'hero-node-c';
+          g.style.opacity = isCritNode ? '1' : '0.3';
+          if (rect) rect.setAttribute('fill', isCritNode ? 'var(--primary-container)' : 'var(--surface-container-low)');
+        } else if (mode === 'nodes') {
+          g.style.opacity = '1';
+          if (rect) rect.setAttribute('fill', 'var(--primary-container)');
+        } else {
+          g.style.opacity = '1';
+          if (rect) rect.setAttribute('fill', 'var(--surface-container-low)');
+        }
+      }
+
+      for (var e = 0; e < edgeIds.length; e++) {
+        var p = document.getElementById(edgeIds[e]);
+        if (!p) continue;
+        var isCritEdge = edgeIds[e] === 'hero-edge-ab' || edgeIds[e] === 'hero-edge-bd';
+        if (mode === 'nodes') {
+          p.style.opacity = '0.25';
+        } else if (mode === 'critical') {
+          p.style.opacity = isCritEdge ? '1' : '0.2';
+          p.setAttribute('stroke', isCritEdge ? 'var(--secondary)' : 'var(--outline)');
+        } else if (mode === 'arrows') {
+          p.style.opacity = '1';
+          p.setAttribute('stroke', 'var(--tertiary)');
+          p.setAttribute('marker-end', 'url(#hero-arrow-blue)');
+        } else {
+          p.style.opacity = '1';
+          p.setAttribute('stroke', isCritEdge ? 'var(--secondary)' : 'var(--outline)');
+          p.setAttribute('marker-end', isCritEdge ? 'url(#hero-arrow-red)' : 'url(#hero-arrow-black)');
+        }
+      }
+    }
+
+    /* ============================
+       LAB 1: 4 RELATIONSHIPS (FS, SS, FF, SF)
+       ============================ */
+    var relData = {
+      FS: {
+        tag: `Aktif: Finish-to-Start (FS)`,
+        rule: `Tugas B (penerus) tidak dapat dimulai sampai Tugas A (pendahulu) selesai sepenuhnya.`,
+        example: `Memasang keramik lantai (Tugas B) tidak bisa dimulai sebelum pengecoran lantai (Tugas A) benar-benar selesai dan kering. Ini hubungan yang paling umum digunakan.`,
+        path: `M 178 68 L 336 68`,
+        badgeX: 220,
+        badgeY: 54
+      },
+      SS: {
+        tag: `Aktif: Start-to-Start (SS)`,
+        rule: `Tugas B (penerus) tidak dapat dimulai sampai Tugas A (pendahulu) sudah dimulai.`,
+        example: `Tim desainer grafis (Tugas B) boleh mulai merancang ilustrasi setelah penulis naskah (Tugas A) mulai menulis bab awal—tidak perlu menunggu seluruh buku selesai.`,
+        path: `M 28 50 C 4 50, 4 16, 260 16 C 342 16, 342 50, 336 50`,
+        badgeX: 220,
+        badgeY: 4
+      },
+      FF: {
+        tag: `Aktif: Finish-to-Finish (FF)`,
+        rule: `Tugas B (penerus) tidak dapat diselesaikan sampai Tugas A (pendahulu) selesai terlebih dahulu.`,
+        example: `Proses penyuntingan akhir buku (Tugas B) tidak bisa dinyatakan selesai sebelum penulisan isi buku (Tugas A) rampung sepenuhnya.`,
+        path: `M 178 50 C 178 16, 514 16, 514 50 L 498 50`,
+        badgeX: 300,
+        badgeY: 4
+      },
+      SF: {
+        tag: `Aktif: Start-to-Finish (SF)`,
+        rule: `Tugas B (penerus) tidak dapat selesai sampai Tugas A (pendahulu) dimulai. Hubungan ini paling jarang dipakai.`,
+        example: `Petugas keamanan shift malam (Tugas B) tidak boleh mengakhiri tugas dan pulang sampai petugas shift pagi penggantinya (Tugas A) mulai bertugas.`,
+        path: `M 28 84 C 28 122, 512 122, 512 84 L 498 84`,
+        badgeX: 220,
+        badgeY: 108
+      }
+    };
+
+    var currentRel = 'FS';
+    var currentShiftA = 0;
+
+    function setRelationship(rel) {
+      currentRel = rel;
+      renderRelationshipLab();
+    }
+
+    function setShiftA(shift) {
+      currentShiftA = shift;
+      renderRelationshipLab();
+    }
+
+    function renderRelationshipLab() {
+      var types = ['FS', 'SS', 'FF', 'SF'];
+      for (var i = 0; i < types.length; i++) {
+        var b = document.getElementById('rel-btn-' + types[i]);
+        if (b) {
+          if (types[i] === currentRel) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+
+      var shifts = [0, 2, 4];
+      for (var s = 0; s < shifts.length; s++) {
+        var sb = document.getElementById('shift-btn-' + shifts[s]);
+        if (sb) {
+          if (shifts[s] === currentShiftA) sb.classList.add('is-active');
+          else sb.classList.remove('is-active');
+        }
+      }
+
+      var info = relData[currentRel];
+      var tagEl = document.getElementById('rel-active-tag');
+      if (tagEl) tagEl.textContent = info.tag;
+
+      var ruleEl = document.getElementById('rel-rule-text');
+      if (ruleEl) ruleEl.textContent = info.rule;
+
+      var exEl = document.getElementById('rel-example-text');
+      if (exEl) exEl.textContent = info.example;
+
+      var conn = document.getElementById('rel-connector');
+      if (conn) conn.setAttribute('d', info.path);
+
+      var bBg = document.getElementById('rel-badge-bg');
+      var bTxt = document.getElementById('rel-badge-text');
+      if (bBg && bTxt) {
+        bBg.setAttribute('x', String(info.badgeX));
+        bBg.setAttribute('y', String(info.badgeY));
+        bTxt.setAttribute('x', String(info.badgeX + 40));
+        bTxt.setAttribute('y', String(info.badgeY + 16));
+        bTxt.textContent = currentRel;
+      }
+
+      // Calculate 12-day timeline positions (1-indexed days)
+      var durA = 4;
+      var durB = 3;
+      var startA = 1 + currentShiftA; // 1, 3, or 5
+      var endA = startA + durA - 1;   // 4, 6, or 8
+
+      var startB = 1;
+      var endB = 3;
+
+      if (currentRel === 'FS') {
+        startB = endA + 1;
+        endB = startB + durB - 1;
+      } else if (currentRel === 'SS') {
+        startB = startA;
+        endB = startB + durB - 1;
+      } else if (currentRel === 'FF') {
+        endB = endA;
+        startB = endB - durB + 1;
+      } else if (currentRel === 'SF') {
+        // B cannot finish until A starts: B finishes at startA (or >= startA)
+        // Show B running up to startA (shifted right so it ends on startA + durB - 1 or min day 3)
+        endB = Math.max(3, startA + 1);
+        startB = endB - durB + 1;
+      }
+
+      var barA = document.getElementById('gantt-bar-a');
+      var barB = document.getElementById('gantt-bar-b');
+      if (barA) {
+        barA.style.left = (((startA - 1) / 12) * 100).toFixed(2) + '%';
+        barA.style.width = ((durA / 12) * 100).toFixed(2) + '%';
+        barA.textContent = `H` + startA + `–H` + endA;
+      }
+      if (barB) {
+        barB.style.left = (((startB - 1) / 12) * 100).toFixed(2) + '%';
+        barB.style.width = ((durB / 12) * 100).toFixed(2) + '%';
+        barB.textContent = `H` + startB + `–H` + endB;
+      }
+
+      var impEl = document.getElementById('rel-impact-text');
+      if (impEl) {
+        if (currentRel === 'FS') {
+          impEl.textContent = `Tugas A berjalan Hari ${startA}–${endA}. Karena aturan FS, Tugas B baru boleh mulai di Hari ${startB} dan selesai Hari ${endB}.`;
+        } else if (currentRel === 'SS') {
+          impEl.textContent = `Begitu Tugas A dimulai pada Hari ${startA}, Tugas B langsung dapat dimulai di Hari ${startB} dan berjalan paralel hingga Hari ${endB}.`;
+        } else if (currentRel === 'FF') {
+          impEl.textContent = `Tugas A selesai di Hari ${endA}, sehingga Tugas B paling cepat baru dapat menuntaskan pekerjaannya pada Hari ${endB} (mulai Hari ${startB}).`;
+        } else {
+          impEl.textContent = `Tugas B (mulai Hari ${startB}) tetap menunggu hingga Tugas A dimulai pada Hari ${startA} sebelum Tugas B dapat diakhiri di Hari ${endB}.`;
+        }
+      }
+    }
+
+    /* ============================
+       LAB 2: CRITICAL PATH SIMULATOR
+       ============================ */
+    var cpmDurations = { A: 3, B: 5, C: 3, D: 6, E: 2, F: 2 };
+
+    function adjustDuration(task, delta) {
+      var next = cpmDurations[task] + delta;
+      if (next < 1) next = 1;
+      if (next > 12) next = 12;
+      cpmDurations[task] = next;
+      renderCpm();
+    }
+
+    function applyCpmPreset(preset) {
+      if (preset === 'default') {
+        cpmDurations = { A: 3, B: 5, C: 3, D: 6, E: 2, F: 2 };
+      } else if (preset === 'noncritical') {
+        cpmDurations = { A: 3, B: 5, C: 6, D: 6, E: 2, F: 2 };
+      } else if (preset === 'shift') {
+        cpmDurations = { A: 3, B: 5, C: 11, D: 6, E: 2, F: 2 };
+      }
+      renderCpm();
+    }
+
+    function renderCpm() {
+      var d = cpmDurations;
+
+      // Forward Pass
+      var es = {}, ef = {};
+      es.A = 0; ef.A = d.A;
+      es.B = ef.A; ef.B = es.B + d.B;
+      es.C = ef.A; ef.C = es.C + d.C;
+      es.D = ef.B; ef.D = es.D + d.D;
+      es.E = ef.C; ef.E = es.E + d.E;
+      es.F = Math.max(ef.D, ef.E); ef.F = es.F + d.F;
+
+      var total = ef.F;
+
+      // Backward Pass
+      var ls = {}, lf = {}, fl = {};
+      lf.F = total; ls.F = lf.F - d.F;
+      lf.D = ls.F; ls.D = lf.D - d.D;
+      lf.E = ls.F; ls.E = lf.E - d.E;
+      lf.B = ls.D; ls.B = lf.B - d.B;
+      lf.C = ls.E; ls.C = lf.C - d.C;
+      lf.A = Math.min(ls.B, ls.C); ls.A = lf.A - d.A;
+
+      var tasks = ['A', 'B', 'C', 'D', 'E', 'F'];
+      for (var i = 0; i < tasks.length; i++) {
+        var t = tasks[i];
+        fl[t] = ls[t] - es[t];
+      }
+
+      var topLen = d.A + d.B + d.D + d.F;
+      var botLen = d.A + d.C + d.E + d.F;
+
+      // Update key figures
+      var totalEl = document.getElementById('cpm-total-days');
+      if (totalEl) totalEl.textContent = total + ` Hari`;
+
+      var pathEl = document.getElementById('cpm-path-label');
+      var insightEl = document.getElementById('cpm-teacher-insight');
+      if (topLen > botLen) {
+        if (pathEl) pathEl.textContent = `A → B → D → F`;
+        if (insightEl) {
+          insightEl.textContent = `Jalur atas (${topLen} hari) lebih panjang daripada jalur bawah (${botLen} hari). Tugas C dan E punya kelonggaran (float) ${topLen - botLen} hari.`;
+        }
+      } else if (botLen > topLen) {
+        if (pathEl) pathEl.textContent = `A → C → E → F`;
+        if (insightEl) {
+          insightEl.textContent = `Perhatian! Jalur bawah (${botLen} hari) kini melampaui jalur atas (${topLen} hari) sehingga menjadi Jalur Kritis baru!`;
+        }
+      } else {
+        if (pathEl) pathEl.textContent = `Dua Jalur Kritis!`;
+        if (insightEl) {
+          insightEl.textContent = `Kedua jalur sama panjang (${topLen} hari). Tidak ada tugas yang punya kelonggaran—keterlambatan di jalur mana pun menunda proyek.`;
+        }
+      }
+
+      // Update SVG nodes & control cards
+      for (var j = 0; j < tasks.length; j++) {
+        var id = tasks[j];
+        var isCrit = fl[id] === 0;
+
+        var durTxt = document.getElementById('cpm-txt-' + id + '-dur');
+        var esefTxt = document.getElementById('cpm-txt-' + id + '-esef');
+        var flTxt = document.getElementById('cpm-txt-' + id + '-float');
+        if (durTxt) durTxt.textContent = `Durasi: ${d[id]}h`;
+        if (esefTxt) esefTxt.textContent = `Hari ${es[id]} → ${ef[id]}`;
+        if (flTxt) {
+          flTxt.textContent = isCrit ? `FLOAT: 0h (KRITIS)` : `FLOAT: ${fl[id]}h`;
+          flTxt.setAttribute('fill', isCrit ? 'var(--error)' : 'var(--tertiary)');
+        }
+
+        var gNode = document.getElementById('cpm-node-' + id);
+        if (gNode) {
+          var rects = gNode.querySelectorAll('rect');
+          var hdrText = gNode.querySelector('text');
+          if (rects.length >= 2) {
+            rects[0].setAttribute('stroke', isCrit ? 'var(--secondary)' : 'var(--outline)');
+            rects[0].setAttribute('stroke-width', isCrit ? '3.5' : '2.5');
+            rects[1].setAttribute('fill', isCrit ? 'var(--primary)' : 'var(--surface-container-high)');
+          }
+          if (hdrText) {
+            hdrText.setAttribute('fill', isCrit ? 'var(--on-primary)' : 'var(--on-surface)');
+          }
+        }
+
+        var ctrlCard = document.getElementById('ctrl-card-' + id);
+        var ctrlTag = document.getElementById('ctrl-tag-' + id);
+        var ctrlDur = document.getElementById('ctrl-dur-' + id);
+        if (ctrlDur) ctrlDur.textContent = `${d[id]} hari`;
+        if (ctrlCard) {
+          if (isCrit) ctrlCard.classList.add('task-control--critical');
+          else ctrlCard.classList.remove('task-control--critical');
+        }
+        if (ctrlTag) {
+          ctrlTag.textContent = isCrit ? `Kritis (0h)` : `Float ${fl[id]}h`;
+          ctrlTag.className = isCrit ? 'tag tag--dark' : 'tag';
+        }
+      }
+
+      // Update SVG Edges
+      var topCrit = fl.B === 0 && fl.D === 0;
+      var botCrit = fl.C === 0 && fl.E === 0;
+      setCpmEdge('cpm-edge-AB', topCrit);
+      setCpmEdge('cpm-edge-BD', topCrit);
+      setCpmEdge('cpm-edge-DF', topCrit);
+      setCpmEdge('cpm-edge-AC', botCrit);
+      setCpmEdge('cpm-edge-CE', botCrit);
+      setCpmEdge('cpm-edge-EF', botCrit);
+    }
+
+    function setCpmEdge(edgeId, isCrit) {
+      var el = document.getElementById(edgeId);
+      if (!el) return;
+      el.setAttribute('stroke', isCrit ? 'var(--secondary)' : 'var(--outline)');
+      el.setAttribute('stroke-width', isCrit ? '4' : '2.5');
+      el.setAttribute('marker-end', isCrit ? 'url(#cpm-arr-crit)' : 'url(#cpm-arr-norm)');
+    }
+
+    /* ============================
+       MODUL 3: ADM VS PDM VIEW
+       ============================ */
+    function setMethodView(mode) {
+      var btns = ['both', 'adm', 'pdm'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById('method-btn-' + btns[i]);
+        if (b) {
+          if (btns[i] === mode) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      var pAdm = document.getElementById('panel-adm');
+      var pPdm = document.getElementById('panel-pdm');
+      if (pAdm && pPdm) {
+        if (mode === 'both') {
+          pAdm.style.display = 'grid';
+          pPdm.style.display = 'grid';
+        } else if (mode === 'adm') {
+          pAdm.style.display = 'grid';
+          pPdm.style.display = 'none';
+        } else {
+          pAdm.style.display = 'none';
+          pPdm.style.display = 'grid';
+        }
+      }
+    }
+
+    /* ============================
+       MODUL 4: 3-STEP BUILDER
+       ============================ */
+    var builderStep = 1;
+    var isRoughTidy = false;
+
+    var stepMeta = {
+      1: {
+        kicker: `Langkah 1 dari 3`,
+        title: `Rancang Bagan Pendahulu (Predecessor Chart)`,
+        desc: `Mulailah dengan mendaftar semua aktivitas dan menentukan tugas mana yang harus selesai sebelum tugas berikutnya bisa dimulai. Coba atur pendahulu untuk proyek Seminar Kampus di bawah ini dan lihat dampaknya!`
+      },
+      2: {
+        kicker: `Langkah 2 dari 3`,
+        title: `Identifikasi Tugas Melalui WBS`,
+        desc: `Sebelum menggambar penuh, pastikan semua tugas penting dan ketergantungannya sudah tercatat. Work Breakdown Structure (WBS) membantu memecah proyek menjadi tahapan kerja yang terukur.`
+      },
+      3: {
+        kicker: `Langkah 3 dari 3`,
+        title: `Buat Draf Kasar lalu Rapikan`,
+        desc: `Gambar draf jaringan dari bagan pendahulu, lalu susun ulang tata letaknya dan buang garis atau elemen yang membingungkan agar jalur kritis tampil jelas dan sederhana.`
+      }
+    };
+
+    function setBuilderStep(step) {
+      builderStep = step;
+      for (var i = 1; i <= 3; i++) {
+        var tab = document.getElementById('step-tab-' + i);
+        var panel = document.getElementById('builder-panel-' + i);
+        if (tab) {
+          if (i === step) tab.classList.add('is-active');
+          else tab.classList.remove('is-active');
+        }
+        if (panel) {
+          panel.style.display = i === step ? 'grid' : 'none';
+        }
+      }
+      var m = stepMeta[step];
+      var kEl = document.getElementById('builder-step-kicker');
+      var tEl = document.getElementById('builder-step-title');
+      var dEl = document.getElementById('builder-step-desc');
+      if (kEl) kEl.textContent = m.kicker;
+      if (tEl) tEl.textContent = m.title;
+      if (dEl) dEl.textContent = m.desc;
+
+      renderBuilderSvg();
+    }
+
+    function toggleRoughDraft() {
+      isRoughTidy = !isRoughTidy;
+      var btn = document.getElementById('btn-toggle-tidy');
+      if (btn) {
+        btn.textContent = isRoughTidy ? `Lihat Kembali Draf Kasar` : `Rapikan Draf Kasar`;
+      }
+      renderBuilderSvg();
+    }
+
+    function updateBuilderPredecessors() {
+      renderBuilderSvg();
+    }
+
+    function renderBuilderSvg() {
+      var predBEl = document.getElementById('pred-B');
+      var predCEl = document.getElementById('pred-C');
+      var predDEl = document.getElementById('pred-D');
+
+      var pB = predBEl ? predBEl.value : 'A';
+      var pC = predCEl ? predCEl.value : 'A';
+      var pD = predDEl ? predDEl.value : 'B';
+
+      // Check circular dependency between B and C
+      var hasCycle = (pB === 'C' && pC === 'B');
+      var valEl = document.getElementById('builder-validation');
+      if (valEl) {
+        if (hasCycle) {
+          valEl.className = 'validation-banner validation-banner--error';
+          valEl.textContent = `Ketergantungan melingkar terdeteksi! Tugas B menunggu C, sementara C menunggu B—proyek tidak akan pernah berjalan. Ubah salah satu pendahulu.`;
+        } else {
+          valEl.className = 'validation-banner validation-banner--ok';
+          valEl.textContent = `Susunan logis valid! Bagan pendahulu siap diturunkan ke dalam Network Diagram.`;
+        }
+      }
+
+      // Compute duration for Seminar Kampus (A=2, B=4, C=2, D=3, E=1)
+      var dur = { A: 2, B: 4, C: 2, D: 3, E: 1 };
+      var ef = { A: dur.A };
+      if (hasCycle) {
+        ef.B = 99; ef.C = 99; ef.D = 99; ef.E = 99;
+      } else {
+        if (pB === 'none') ef.B = dur.B;
+        else if (pB === 'A') ef.B = ef.A + dur.B;
+
+        if (pC === 'none') ef.C = dur.C;
+        else if (pC === 'A') ef.C = ef.A + dur.C;
+        else if (pC === 'B') ef.C = ef.B + dur.C;
+
+        if (pB === 'C') ef.B = ef.C + dur.B;
+
+        if (pD === 'B') ef.D = ef.B + dur.D;
+        else if (pD === 'C') ef.D = ef.C + dur.D;
+        else ef.D = Math.max(ef.B, ef.C) + dur.D;
+
+        ef.E = Math.max(ef.C, ef.D) + dur.E;
+      }
+
+      var durTag = document.getElementById('builder-duration-tag');
+      if (durTag) {
+        durTag.textContent = hasCycle ? `Kesalahan Logika` : `Estimasi: ${ef.E} Hari`;
+        durTag.className = hasCycle ? 'tag tag--error' : 'tag tag--yellow';
+      }
+
+      var svg = document.getElementById('builder-svg');
+      var canvasLabel = document.getElementById('builder-canvas-label');
+      if (!svg) return;
+
+      if (builderStep === 3 && !isRoughTidy) {
+        if (canvasLabel) canvasLabel.textContent = `Langkah 3 · Draf Kasar (Sebelum Dirapikan)`;
+        svg.innerHTML = `
+          <defs>
+            <marker id="b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+            </marker>
+          </defs>
+          <path d="M 96 66 C 145 160, 220 175, 290 70" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#b-arr)" />
+          <path d="M 96 66 L 146 168" stroke="var(--outline)" stroke-width="2" fill="none" marker-end="url(#b-arr)" />
+          <path d="M 226 178 C 250 100, 175 110, 290 70" stroke="var(--outline)" stroke-width="2" fill="none" marker-end="url(#b-arr)" />
+          <path d="M 380 56 L 402 150" stroke="var(--outline)" stroke-width="2" fill="none" marker-end="url(#b-arr)" />
+          <path d="M 226 184 L 398 176" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#b-arr)" />
+
+          <rect x="16" y="34" width="80" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="56" y="55" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">A: Tema</text>
+          <text x="56" y="71" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">(2h)</text>
+
+          <rect x="148" y="150" width="82" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="189" y="171" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">B: Pembicara</text>
+          <text x="189" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">(4h)</text>
+
+          <rect x="198" y="24" width="76" height="44" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+          <text x="236" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">C: Ruang</text>
+          <text x="236" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="var(--on-surface-variant)">(Catatan)</text>
+
+          <rect x="292" y="32" width="90" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="337" y="53" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">D: Promosi</text>
+          <text x="337" y="69" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">(3h)</text>
+
+          <rect x="402" y="148" width="82" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+          <text x="443" y="169" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">E: Acara</text>
+          <text x="443" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">(1h)</text>
+
+          <text x="250" y="228" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--error)">DRAF KASAR: GARIS BERSILANGAN — KLIK "RAPIKAN DRAF KASAR"</text>
+        `;
+        return;
+      }
+
+      if (builderStep === 3 && isRoughTidy) {
+        if (canvasLabel) canvasLabel.textContent = `Langkah 3 · Diagram Bersih & Jalur Kritis Jelas`;
+      } else if (builderStep === 2) {
+        if (canvasLabel) canvasLabel.textContent = `Langkah 2 · Pemetaan Tugas WBS ke Diagram`;
+      } else {
+        if (canvasLabel) canvasLabel.textContent = `Langkah 1 · Konstruksi dari Bagan Pendahulu`;
+      }
+
+      if (hasCycle) {
+        svg.innerHTML = `
+          <rect x="30" y="40" width="440" height="160" fill="var(--surface-container-high)" stroke="var(--error)" stroke-width="3" />
+          <text x="250" y="110" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="var(--error)">KONFLIK LOGIKA: B ↔ C SALING MENUNGGU</text>
+          <text x="250" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface)">Ubah pendahulu Tugas B atau C agar alur proyek dapat berjalan maju.</text>
+        `;
+        return;
+      }
+
+      // Clean network layout responding to predecessors
+      var edgesHtml = '';
+      if (pB === 'A') edgesHtml += `<line x1="94" y1="108" x2="146" y2="62" stroke="var(--secondary)" stroke-width="3.5" marker-end="url(#b-arr-crit)" />`;
+      if (pC === 'A') edgesHtml += `<line x1="94" y1="132" x2="146" y2="174" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#b-arr-norm)" />`;
+      if (pC === 'B') edgesHtml += `<line x1="194" y1="88" x2="194" y2="142" stroke="var(--secondary)" stroke-width="3.5" marker-end="url(#b-arr-crit)" />`;
+      if (pB === 'C') edgesHtml += `<line x1="194" y1="146" x2="194" y2="92" stroke="var(--secondary)" stroke-width="3.5" marker-end="url(#b-arr-crit)" />`;
+
+      if (pD === 'B' || pD === 'BC') {
+        edgesHtml += `<line x1="242" y1="62" x2="294" y2="62" stroke="var(--secondary)" stroke-width="3.5" marker-end="url(#b-arr-crit)" />`;
+      }
+      if (pD === 'C' || pD === 'BC') {
+        edgesHtml += `<line x1="242" y1="170" x2="296" y2="86" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#b-arr-norm)" />`;
+      }
+      edgesHtml += `<line x1="378" y1="74" x2="404" y2="108" stroke="var(--secondary)" stroke-width="3.5" marker-end="url(#b-arr-crit)" />`;
+      edgesHtml += `<line x1="242" y1="174" x2="402" y2="132" stroke="var(--outline)" stroke-width="2.5" marker-end="url(#b-arr-norm)" />`;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="b-arr-norm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+          </marker>
+          <marker id="b-arr-crit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+          </marker>
+        </defs>
+        ${edgesHtml}
+
+        <rect x="14" y="92" width="80" height="54" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+        <text x="54" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">A: Tema</text>
+        <text x="54" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">2 Hari</text>
+
+        <rect x="150" y="34" width="92" height="54" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="3" />
+        <text x="196" y="56" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">B: Pembicara</text>
+        <text x="196" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface)">4 Hari</text>
+
+        <rect x="150" y="148" width="92" height="54" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+        <text x="196" y="170" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">C: Ruangan</text>
+        <text x="196" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">2 Hari</text>
+
+        <rect x="296" y="34" width="84" height="54" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="3" />
+        <text x="338" y="56" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">D: Promosi</text>
+        <text x="338" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface)">3 Hari</text>
+
+        <rect x="406" y="92" width="80" height="54" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3" />
+        <text x="446" y="114" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">E: Acara</text>
+        <text x="446" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">1 Hari</text>
+
+        <text x="250" y="228" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">DIAGRAM BERSIH · GARIS MERAH MENANDAI JALUR TERPANJANG (${ef.E} HARI)</text>
+      `;
+    }
+
+    /* ============================
+       MODUL 6: QUIZ WITH TEACHER FEEDBACK
+       ============================ */
+    var quizAnswers = [2, 0, 1, 1];
+    var quizFeedbacks = [
+      {
+        correct: `Tepat sekali! Pada Finish-to-Finish (FF), tugas penerus (penyuntingan) tidak dapat selesai sebelum tugas pendahulu (penulisan draf) selesai.`,
+        wrong: `Belum tepat. Perhatikan kata kuncinya: tidak bisa "mengakhiri" sebelum tugas lain "selesai". Hubungan selesai-ke-selesai disebut Finish-to-Finish (FF).`
+      },
+      {
+        correct: `Benar! Tugas di jalur kritis memiliki zero float time (nol hari kelonggaran), sehingga keterlambatan 2 hari langsung menggeser penyelesaian seluruh proyek sebesar 2 hari.`,
+        wrong: `Kurang tepat. Jalur kritis tidak memiliki cadangan kelonggaran (zero float time). Setiap keterlambatan pada tugas kritis pasti menunda keseluruhan proyek.`
+      },
+      {
+        correct: `Bagus! Precedence Diagramming Method (PDM / Activity-on-Node) mendukung keempat hubungan (FS, SS, FF, SF) serta penambahan lag atau lead time pada panah.`,
+        wrong: `Belum tepat. ADM hanya mendukung Finish-to-Start (FS). Untuk proyek kompleks yang memakai SS/FF/SF dan lag time (misalnya 15 hari), gunakan PDM.`
+      },
+      {
+        correct: `Tepat! Langkah pertama adalah menyusun Bagan Pendahulu (Predecessor Chart) dan mengidentifikasi tugas melalui WBS sebelum menggambar draf kasar diagram.`,
+        wrong: `Kurang tepat. Sebelum menggambar diagram, manajer proyek harus menyusun Bagan Pendahulu (Predecessor Chart) dan memecah daftar tugas memakai WBS.`
+      }
+    ];
+    var quizState = [null, null, null, null];
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizState[qIdx] !== null) return;
+      var isCorrect = optIdx === quizAnswers[qIdx];
+      quizState[qIdx] = isCorrect;
+
+      var buttons = document.querySelectorAll('.quiz-opt[data-q="' + qIdx + '"]');
+      for (var i = 0; i < buttons.length; i++) {
+        var btn = buttons[i];
+        var bOpt = parseInt(btn.getAttribute('data-opt'), 10);
+        btn.disabled = true;
+        if (bOpt === quizAnswers[qIdx]) {
+          btn.classList.add('is-correct');
+        } else if (bOpt === optIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        }
+      }
+
+      var fb = document.getElementById('quiz-fb-' + qIdx);
+      if (fb) {
+        fb.style.display = 'grid';
+        fb.className = isCorrect ? 'quiz-feedback quiz-feedback--correct' : 'quiz-feedback quiz-feedback--wrong';
+        fb.innerHTML = `
+          <span class="label-voice">${isCorrect ? 'Jawaban Tepat' : 'Catatan Guru'}</span>
+          <p style="font-size: 0.95rem;">${isCorrect ? quizFeedbacks[qIdx].correct : quizFeedbacks[qIdx].wrong}</p>
+        `;
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      var answered = 0;
+      var correct = 0;
+      for (var i = 0; i < quizState.length; i++) {
+        if (quizState[i] !== null) {
+          answered++;
+          if (quizState[i]) correct++;
+        }
+      }
+      var tag = document.getElementById('quiz-score-tag');
+      if (tag) {
+        tag.textContent = `${correct} Benar · ${answered} / 4 Terjawab`;
+      }
+    }
+
+    function resetQuiz() {
+      quizState = [null, null, null, null];
+      for (var q = 0; q < 4; q++) {
+        var buttons = document.querySelectorAll('.quiz-opt[data-q="' + q + '"]');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].disabled = false;
+          buttons[i].classList.remove('is-correct', 'is-wrong');
+        }
+        var fb = document.getElementById('quiz-fb-' + q);
+        if (fb) {
+          fb.style.display = 'none';
+          fb.innerHTML = '';
+        }
+      }
+      updateQuizScore();
+    }
+
+    /* ============================
+       INIT & SCROLL REVEAL
+       ============================ */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      setHeroFocus('all');
+      renderRelationshipLab();
+      renderCpm();
+      setBuilderStep(1);
+      updateQuizScore();
+
+      if ('IntersectionObserver' in window) {
+        var items = document.querySelectorAll('.reveal-item');
+        var observer = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              entries[i].target.classList.remove('will-animate');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (var j = 0; j < items.length; j++) {
+          var rect = items[j].getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            items[j].classList.add('will-animate');
+          }
+          observer.observe(items[j]);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

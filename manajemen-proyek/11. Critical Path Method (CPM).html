@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Belajar Metode Jalur Kritis (CPM) Langkah demi Langkah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-paper: #ffffff;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-critical: 3px solid var(--secondary);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --offset-shadow-lg: 7px 7px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+      --rule-light: 1px solid var(--outline-variant);
+
+      /* Semantic */
+      --positive: #116633;
+      --positive-surface: #e6f2ea;
+      --warning: #7a5a00;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-heavy);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: var(--space-lg);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .lede-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 56ch;
+    }
+    .teacher-badge-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+    }
+    .teacher-badge-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .teacher-badge-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Quick Index Navigation */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .nav-chip:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Sections (One-Accent Section Openings) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--black { --accent: var(--primary); }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      max-width: 28ch;
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Bauhaus Block Cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--paper {
+      background: var(--surface-paper);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--blue p, .block--blue h3, .block--blue .teacher-note-title {
+      color: var(--on-tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Teacher Callout */
+    .teacher-note {
+      border-left: 6px solid var(--outline);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .teacher-note--yellow {
+      border-left-color: var(--outline);
+      background: var(--primary-container);
+    }
+    .teacher-note-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 1: 3-Building Parallel Simulator */
+    .asymmetric-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .slider-group {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    .val-badge {
+      min-height: 44px;
+      min-width: 96px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .parallel-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .pbar-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pbar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pbar-track {
+      position: relative;
+      height: 36px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      display: flex;
+      align-items: stretch;
+    }
+    .pbar-fill {
+      height: 100%;
+      background: var(--data-2);
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .pbar-fill--critical {
+      background: var(--data-1);
+    }
+    .pbar-float {
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-container-low),
+        var(--surface-container-low) 6px,
+        var(--outline-variant) 6px,
+        var(--outline-variant) 10px
+      );
+      border-right: 2px dashed var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .pbar-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .pbar-status--critical {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* Section 2: Node Anatomy Inspector */
+    .node-inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .aon-big {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-paper);
+    }
+    .aon-cell {
+      min-height: 92px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .aon-cell:hover {
+      background: var(--surface-container-high);
+    }
+    .aon-cell.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .aon-cell-key {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .aon-cell.is-selected .aon-cell-key {
+      color: var(--on-surface);
+    }
+    .aon-cell-val {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .aon-cell-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .steps-8-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .step-mini-card {
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .step-mini-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px 8px;
+      margin-bottom: var(--space-xs);
+    }
+    .step-mini-card h4 {
+      font-size: 1rem;
+      margin-bottom: var(--space-xs);
+    }
+    .step-mini-card p {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      box-shadow: var(--offset-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-light);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.row-critical {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+    }
+    .tag--critical {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tag--normal {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Section 4: Interactive Walkthrough & Network Diagram */
+    .walkthrough-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+    .walkthrough-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-pill {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .step-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .walkthrough-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .diagram-frame {
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+    }
+    .diagram-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--border-medium);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--outline);
+      display: inline-block;
+    }
+    .diagram-scroll {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .cpm-svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+    }
+    .scroll-hint {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .formula-box {
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      margin-block: var(--space-md);
+    }
+
+    /* Path Bar Comparison */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .path-bar-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 74px;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-block: var(--space-xs);
+    }
+    .path-bar-track {
+      height: 24px;
+      background: var(--surface-container-high);
+      border: 2px solid var(--outline);
+    }
+    .path-bar-fill {
+      height: 100%;
+      background: var(--data-context);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .path-bar-fill--critical {
+      background: var(--data-1);
+    }
+
+    /* Section 5: Dynamic Simulator */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .sim-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-card {
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+    }
+    .kpi-card--highlight {
+      background: var(--primary-container);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-card--highlight .kpi-label {
+      color: var(--on-surface);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .dur-controls-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .dur-control-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-paper);
+    }
+    .dur-control-row.is-critical {
+      border-left: 6px solid var(--secondary);
+    }
+    .dur-id {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-align: center;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      padding: 2px 0;
+    }
+    .dur-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .step-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dur-num-input {
+      width: 54px;
+      height: 44px;
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Gantt Chart */
+    .gantt-wrap {
+      border: var(--border-thick);
+      background: var(--surface-paper);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .gantt-scroll {
+      overflow-x: auto;
+    }
+    .gantt-grid {
+      min-width: 640px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) 86px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .gantt-track {
+      position: relative;
+      height: 28px;
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 3px;
+      height: 20px;
+      background: var(--data-2);
+      border: 2px solid var(--outline);
+      transition: left var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
+    }
+    .gantt-bar--critical {
+      background: var(--data-1);
+    }
+    .gantt-slack {
+      position: absolute;
+      top: 7px;
+      height: 12px;
+      border: 2px dashed var(--outline);
+      border-left: none;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-paper),
+        var(--surface-paper) 4px,
+        var(--outline-variant) 4px,
+        var(--outline-variant) 8px
+      );
+    }
+
+    /* Section 6: PERT Calculator & Strategy */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pert-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      border-bottom: 3px solid var(--outline);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .text-input:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Section 7: Quiz */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border: var(--border-medium);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background: var(--surface-container-high);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      border-width: 3px;
+    }
+    .quiz-option.is-wrong {
+      background: var(--surface-container-high);
+      border-color: var(--error);
+      border-width: 3px;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--outline);
+      background: var(--surface-container);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-surface);
+    }
+    .quiz-feedback--err {
+      border-left-color: var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-block: var(--space-xl);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .lede-grid,
+      .asymmetric-2-1,
+      .node-inspector-grid,
+      .walkthrough-stage,
+      .paths-grid,
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scroll-hint { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+      .pert-inputs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .path-bar-row {
+        grid-template-columns: 96px minmax(0, 1fr) 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span class="kicker">Modul Interaktif · Manajemen Proyek</span>
+        <span class="kicker kicker--yellow">Panduan Langkah demi Langkah</span>
+      </div>
+      <h1 class="title">Belajar Metode Jalur Kritis <mark>CPM</mark> dari Nol hingga Mahir</h1>
+      <div class="lede-grid">
+        <div>
+          <p class="lede">Bayangkan Anda memandu proyek dengan banyak pekerjaan yang saling menunggu. Pekerjaan mana yang boleh sedikit santai, dan pekerjaan mana yang jika molor sehari saja akan menunda seluruh proyek? Mari kita pelajari cara menghitungnya dengan sabar, visual, dan terstruktur.</p>
+          <nav class="lesson-nav" aria-label="Navigasi bab pembelajaran">
+            <a class="nav-chip" href="#sec-intuisi">01 Intuisi Dasar</a>
+            <a class="nav-chip" href="#sec-anatomi">02 Kartu Aktivitas</a>
+            <a class="nav-chip" href="#sec-kasus">03 Studi Kasus</a>
+            <a class="nav-chip" href="#sec-kalkulasi">04 Bengkel Hitung</a>
+            <a class="nav-chip" href="#sec-simulator">05 Simulator</a>
+            <a class="nav-chip" href="#sec-strategi">06 Strategi & PERT</a>
+            <a class="nav-chip" href="#sec-latihan">07 Latihan</a>
+          </nav>
+        </div>
+        <aside class="teacher-badge-card" aria-label="Ringkasan target belajar">
+          <div class="teacher-badge-label">Target Belajar Anda</div>
+          <div class="teacher-badge-value">4 Konsep Kunci CPM</div>
+          <p>Forward Pass, Backward Pass, Total &amp; Free Float, serta identifikasi Jalur Kritis pada jaringan nyata.</p>
+        </aside>
+      </div>
+    </header>
+
+    <!-- BAGIAN 1: INTUISI DASAR -->
+    <section id="sec-intuisi" class="section-open section-open--blue">
+      <div class="section-header">
+        <span class="kicker kicker--blue">Bagian 01 · Intuisi Dasar</span>
+        <h2 class="section-title">Mengapa jalur <em>terpanjang</em> justru menentukan waktu <em>tercepat</em>?</h2>
+        <p class="section-intro">Sebelum menyentuh rumus, mari luruskan satu kesalahpahaman paling umum. Banyak orang mengira jalur kritis adalah jalur terpendek. Sebaliknya, jalur kritis adalah jalur <strong>berdurasi paling panjang</strong> dalam jaringan proyek.</p>
+      </div>
+
+      <div class="asymmetric-2-1">
+        <div class="block block--paper">
+          <h3>Eksperimen Mini: Proyek Pembangunan 3 Gedung Paralel</h3>
+          <p>Misalkan organisasi Anda membangun 3 gedung secara bersamaan dalam satu proyek. Ketiga gedung harus selesai sebelum proyek resmi ditutup. Coba geser durasi masing-masing gedung di bawah ini:</p>
+
+          <div class="slider-group">
+            <div>
+              <label class="field-label" for="bldg-a">Durasi Gedung A (Bulan)</label>
+              <div class="slider-row">
+                <input type="range" id="bldg-a" min="5" max="45" value="31" oninput="updateBuildingDemo()">
+                <span class="val-badge" id="bldg-a-val">31 bln</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="bldg-b">Durasi Gedung B (Bulan)</label>
+              <div class="slider-row">
+                <input type="range" id="bldg-b" min="5" max="45" value="18" oninput="updateBuildingDemo()">
+                <span class="val-badge" id="bldg-b-val">18 bln</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="bldg-c">Durasi Gedung C (Bulan)</label>
+              <div class="slider-row">
+                <input type="range" id="bldg-c" min="5" max="45" value="13" oninput="updateBuildingDemo()">
+                <span class="val-badge" id="bldg-c-val">13 bln</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="parallel-bars" id="bldg-bars" aria-live="polite"></div>
+        </div>
+
+        <div class="block">
+          <div class="kicker">Catatan Guru</div>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Pelajaran dari 3 Gedung</h3>
+          <div id="bldg-teacher-msg"></div>
+          <div class="teacher-note teacher-note--yellow" style="margin-top: var(--space-md);">
+            <div class="teacher-note-title">Aturan Emas #1</div>
+            <p>Proyek tidak bisa dinyatakan selesai sebelum pekerjaan terlama tuntas. Maka durasi lintasan terpanjang adalah <strong>waktu tercepat yang mungkin</strong> untuk menuntaskan seluruh proyek.</p>
+          </div>
+          <button type="button" class="btn" onclick="resetBuildingDemo()">Kembalikan ke Angka Awal (31, 18, 13)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: ANATOMI NODE -->
+    <section id="sec-anatomi" class="section-open section-open--yellow">
+      <div class="section-header">
+        <span class="kicker kicker--yellow">Bagian 02 · Persiapan Alat</span>
+        <h2 class="section-title">Cara membaca &ldquo;Kartu Aktivitas&rdquo; (Node AoN)</h2>
+        <p class="section-intro">Dalam diagram jaringan <em>Activity-on-Node</em> (AoN), setiap tugas digambarkan sebagai satu kotak berisi 6 informasi jadwal. Kita menggunakan <strong>konvensi hari nol</strong> (aktivitas pertama mulai pada Hari ke-0).</p>
+      </div>
+
+      <div class="node-inspector-grid">
+        <div class="block block--paper">
+          <p class="field-label" style="margin-bottom: var(--space-sm);">Klik salah satu kotak di bawah ini untuk melihat penjelasan guru:</p>
+          <div class="aon-big" role="group" aria-label="Inspektur kompartemen kartu aktivitas">
+            <button type="button" class="aon-cell is-selected" data-field="es" onclick="selectAnatomyField('es', this)">
+              <span class="aon-cell-key">ES</span>
+              <span class="aon-cell-val">0</span>
+              <span class="aon-cell-sub">Early Start</span>
+            </button>
+            <button type="button" class="aon-cell" data-field="id" onclick="selectAnatomyField('id', this)">
+              <span class="aon-cell-key">AKTIVITAS</span>
+              <span class="aon-cell-val">D</span>
+              <span class="aon-cell-sub">Durasi: 5 hari</span>
+            </button>
+            <button type="button" class="aon-cell" data-field="ef" onclick="selectAnatomyField('ef', this)">
+              <span class="aon-cell-key">EF</span>
+              <span class="aon-cell-val">5</span>
+              <span class="aon-cell-sub">Early Finish</span>
+            </button>
+            <button type="button" class="aon-cell" data-field="ls" onclick="selectAnatomyField('ls', this)">
+              <span class="aon-cell-key">LS</span>
+              <span class="aon-cell-val">5</span>
+              <span class="aon-cell-sub">Late Start</span>
+            </button>
+            <button type="button" class="aon-cell" data-field="tf" onclick="selectAnatomyField('tf', this)">
+              <span class="aon-cell-key">TF / Slack</span>
+              <span class="aon-cell-val">5</span>
+              <span class="aon-cell-sub">Total Float</span>
+            </button>
+            <button type="button" class="aon-cell" data-field="lf" onclick="selectAnatomyField('lf', this)">
+              <span class="aon-cell-key">LF</span>
+              <span class="aon-cell-val">10</span>
+              <span class="aon-cell-sub">Late Finish</span>
+            </button>
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);">
+            Baris atas dihitung saat bergerak <strong>maju</strong> (<em>Forward Pass</em>). Baris bawah dihitung saat bergerak <strong>mundur</strong> (<em>Backward Pass</em>).
+          </p>
+        </div>
+
+        <div class="block" id="anatomy-detail" aria-live="polite">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <h3>8 Langkah Standar Menemukan Jalur Kritis</h3>
+        <div class="steps-8-grid">
+          <div class="step-mini-card"><span class="step-mini-num">01</span><h4>Identifikasi Aktivitas</h4><p>Pecah lingkup proyek menjadi daftar pekerjaan terukur (misalnya lewat WBS).</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">02</span><h4>Estimasi Durasi</h4><p>Tentukan lama pengerjaan tiap tugas memakai data historis atau pertimbangan ahli.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">03</span><h4>Tentukan Ketergantungan</h4><p>Catat aktivitas mana yang harus selesai lebih dulu (<em>predecessor</em>) sebelum tugas lain mulai.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">04</span><h4>Susun Jaringan Kerja</h4><p>Hubungkan kotak aktivitas dengan panah logis dari awal hingga akhir proyek.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">05</span><h4>Forward Pass (Hitung Maju)</h4><p>Hitung ES dan EF dari kiri ke kanan untuk mengetahui durasi tercepat proyek.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">06</span><h4>Backward Pass (Hitung Mundur)</h4><p>Hitung LF dan LS dari kanan ke kiri untuk mengetahui batas paling telat tiap tugas.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">07</span><h4>Hitung Total Float</h4><p>Kurangkan LS dengan ES (atau LF dengan EF) untuk mengukur ruang kelonggaran.</p></div>
+          <div class="step-mini-card"><span class="step-mini-num">08</span><h4>Tandai Jalur Kritis</h4><p>Rangkaian aktivitas berkesinambungan dengan Total Float = 0 adalah Jalur Kritis.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: STUDI KASUS APLIKATIF -->
+    <section id="sec-kasus" class="section-open section-open--red">
+      <div class="section-header">
+        <span class="kicker">Bagian 03 · Studi Kasus Aplikatif</span>
+        <h2 class="section-title">Proyek Peluncuran Aplikasi Toko Modern (9 Aktivitas)</h2>
+        <p class="section-intro">Agar tidak terasa abstrak, mari kita terapkan jaringan 9 aktivitas klasik CPM pada kasus nyata: tim Anda diminta merilis sistem aplikasi kasir dan katalog toko. Perhatikan tabel ketergantungan di bawah ini.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Aktivitas Proyek</th>
+              <th>Pendahulu (Predecessor)</th>
+              <th class="num-col">Durasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>A</strong></td>
+              <td>Desain Arsitektur &amp; Backend API</td>
+              <td>Tidak ada (Mulai Hari 0)</td>
+              <td class="num-col">10 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>D</strong></td>
+              <td>Desain Antarmuka UI/UX</td>
+              <td>Tidak ada (Mulai Hari 0)</td>
+              <td class="num-col">5 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>G</strong></td>
+              <td>Penyusunan Konten &amp; Aset Grafis</td>
+              <td>Tidak ada (Mulai Hari 0)</td>
+              <td class="num-col">3 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>B</strong></td>
+              <td>Pengembangan Fitur Inti &amp; Integrasi Sistem</td>
+              <td><strong>A dan D</strong></td>
+              <td class="num-col">12 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>E</strong></td>
+              <td>Pembuatan Halaman Frontend &amp; Katalog</td>
+              <td><strong>D dan G</strong></td>
+              <td class="num-col">7 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>H</strong></td>
+              <td>Penyusunan Materi Panduan &amp; Dokumentasi</td>
+              <td><strong>G</strong></td>
+              <td class="num-col">4 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>C</strong></td>
+              <td>Pengujian Keamanan &amp; Rilis Produksi</td>
+              <td><strong>B</strong></td>
+              <td class="num-col">9 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>F</strong></td>
+              <td>Uji Coba Pengguna (UAT) Tampilan</td>
+              <td><strong>E</strong></td>
+              <td class="num-col">6 hari</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>I</strong></td>
+              <td>Pelatihan Tim Operasional &amp; Publikasi</td>
+              <td><strong>H</strong></td>
+              <td class="num-col">6 hari</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="teacher-note" style="margin-top: var(--space-lg);">
+        <div class="teacher-note-title">Cara Membaca Tabel Sebelum Menghitung</div>
+        <p>Perhatikan <strong>Aktivitas B</strong> (Pengembangan Fitur Inti). Ia bergantung pada <strong>A dan D</strong> sekaligus. Artinya, meskipun desain UI/UX (D) selesai dalam 5 hari, tim pengembangan B tetap harus menunggu arsitektur backend (A) rampung di hari ke-10 sebelum bisa mulai bekerja!</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: BENGKEL PERHITUNGAN STEP-BY-STEP -->
+    <section id="sec-kalkulasi" class="section-open section-open--blue">
+      <div class="section-header">
+        <span class="kicker kicker--blue">Bagian 04 · Bengkel Perhitungan Interaktif</span>
+        <h2 class="section-title">Hitung Maju, Hitung Mundur, lalu Temukan Jalur Kritis</h2>
+        <p class="section-intro">Ikuti setiap langkah perhitungan secara berurutan. Perhatikan bagaimana kotak-kotak di peta jaringan terisi perlahan—tanda tanya (<span class="mono">?</span>) menandakan angka yang belum kita hitung pada tahap tersebut.</p>
+      </div>
+
+      <div class="walkthrough-toolbar">
+        <div class="walkthrough-controls">
+          <button type="button" class="btn" id="wt-prev" onclick="prevWalkthroughStep()">← Sebelumnya</button>
+          <button type="button" class="btn btn--primary" id="wt-next" onclick="nextWalkthroughStep()">Langkah Berikutnya →</button>
+          <button type="button" class="btn btn--blue" onclick="jumpToWalkthroughEnd()">Lihat Hasil Akhir</button>
+          <button type="button" class="btn" onclick="setWalkthroughStep(0)">Ulangi dari Awal</button>
+        </div>
+        <div class="mono" id="wt-counter" style="font-weight: 700;">Langkah 1 dari 8</div>
+      </div>
+
+      <div class="step-pills" id="wt-pills" role="group" aria-label="Pilih langkah perhitungan"></div>
+
+      <div class="walkthrough-stage">
+        <div class="diagram-frame">
+          <div class="diagram-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--primary-container);"></span> Sedang Dihitung</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--tertiary);"></span> Sumber Angka / Referensi</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--secondary);"></span> Jalur Kritis (TF = 0)</span>
+          </div>
+          <div class="diagram-scroll">
+            <svg id="walkthrough-svg" class="cpm-svg" viewBox="0 0 920 470" role="img" aria-label="Diagram jaringan CPM 9 aktivitas A sampai I"></svg>
+          </div>
+          <div class="scroll-hint">Geser diagram ke kanan/kiri pada layar sempit untuk melihat seluruh jaringan.</div>
+        </div>
+
+        <aside class="block" id="wt-panel" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+
+      <!-- Complete Table + 5 Paths + Total vs Free Float -->
+      <div class="paths-grid">
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">Rekapitulasi Hasil Akhir (A–I)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Akt.</th>
+                  <th class="num-col">Dur</th>
+                  <th class="num-col">ES</th>
+                  <th class="num-col">EF</th>
+                  <th class="num-col">LS</th>
+                  <th class="num-col">LF</th>
+                  <th class="num-col">TF</th>
+                  <th class="num-col">FF</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="summary-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block block--paper">
+          <h3>Perbandingan 5 Lintasan Lengkap</h3>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">Untuk jaringan kecil, kita juga dapat mendaftar seluruh lintasan dari awal ke akhir dan menjumlahkan durasinya:</p>
+          <div id="paths-bars"></div>
+
+          <div class="teacher-note teacher-note--yellow" style="margin-top: var(--space-lg);">
+            <div class="teacher-note-title">Total Float vs Free Float (Perhatikan Aktivitas D!)</div>
+            <p><strong>Total Float (TF)</strong> milik D adalah <strong>5 hari</strong> (<span class="mono">LS − ES = 5 − 0</span>): D boleh molor hingga 5 hari tanpa menggeser hari selesai proyek (31 hari).</p>
+            <p>Namun <strong>Free Float (FF)</strong> milik D adalah <strong>0 hari</strong>! Mengapa? Karena penerusnya, yaitu E, punya <span class="mono">ES = 5</span> dan D selesai di <span class="mono">EF = 5</span> (<span class="mono">5 − 5 = 0</span>). Jika D terlambat 1 hari saja, jadwal mulai E langsung bergeser dari hari ke-5 ke hari ke-6, meski proyek keseluruhan masih aman di hari ke-31.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: SIMULATOR DINAMIS WHAT-IF -->
+    <section id="sec-simulator" class="section-open section-open--yellow">
+      <div class="section-header">
+        <span class="kicker kicker--yellow">Bagian 05 · Laboratorium Interaktif</span>
+        <h2 class="section-title">Simulator &ldquo;Bagaimana Jika?&rdquo;: Uji Perubahan Durasi secara Langsung</h2>
+        <p class="section-intro">Jalur kritis bukanlah garis mati yang ditetapkan sekali saja. Ubah durasi aktivitas apa pun atau pilih skenario di bawah untuk melihat bagaimana Forward Pass, Backward Pass, Float, Gantt Chart, dan Jalur Kritis ikut bergeser seketika.</p>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Skenario simulasi cepat">
+        <button type="button" class="btn btn--primary" onclick="applySimPreset('baseline')">Skenario Normal (31 Hari)</button>
+        <button type="button" class="btn" onclick="applySimPreset('delay_d')">D Molor Jadi 12 Hari (Jalur Berpindah!)</button>
+        <button type="button" class="btn" onclick="applySimPreset('crash_a')">Percepat A Jadi 5 Hari (2 Jalur Kritis!)</button>
+        <button type="button" class="btn" onclick="applySimPreset('surge_ef')">Jalur Tengah Melonjak (E=17, F=10)</button>
+      </div>
+
+      <div class="sim-kpi-row" aria-live="polite">
+        <div class="kpi-card kpi-card--highlight">
+          <div class="kpi-label">Durasi Total Proyek</div>
+          <div class="kpi-value" id="sim-total-dur">31 Hari</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Jalur Kritis Aktif</div>
+          <div class="kpi-value" id="sim-crit-paths" style="font-size: 1.45rem;">A → B → C</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aktivitas Tanpa Float</div>
+          <div class="kpi-value" id="sim-crit-count">3 dari 9</div>
+        </div>
+      </div>
+
+      <div class="teacher-note" id="sim-diagnosis" aria-live="polite"></div>
+
+      <div class="sim-layout">
+        <div class="block">
+          <h3 style="margin-bottom: var(--space-sm);">Atur Durasi Tiap Aktivitas (Hari)</h3>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">Gunakan tombol <strong>− / +</strong> atau ketik angka 1–30. Aktivitas bertepi merah saat ini berada di Jalur Kritis.</p>
+          <div class="dur-controls-grid" id="sim-controls"></div>
+        </div>
+
+        <div>
+          <div class="diagram-frame">
+            <div class="diagram-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--secondary);"></span> Jalur Kritis Aktif</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-container-low);"></span> Non-Kritis (Punya Float)</span>
+            </div>
+            <div class="diagram-scroll">
+              <svg id="sim-svg" class="cpm-svg" viewBox="0 0 920 470" role="img" aria-label="Diagram jaringan dinamis hasil simulasi"></svg>
+            </div>
+            <div class="scroll-hint">Geser diagram ke kanan/kiri pada layar sempit.</div>
+          </div>
+
+          <div class="gantt-wrap">
+            <h3 style="margin-bottom: var(--space-xs);">Visualisasi Garis Waktu (Gantt Chart &amp; Ruang Float)</h3>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">Batang padat menunjukkan jadwal tercepat (<span class="mono">ES → EF</span>). Kotak arsir di kanannya adalah ruang <strong>Total Float</strong> hingga batas <span class="mono">LF</span>.</p>
+            <div class="gantt-scroll">
+              <div class="gantt-grid" id="sim-gantt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: STRATEGI, PERT & PRAKTIK TERBAIK -->
+    <section id="sec-strategi" class="section-open section-open--black">
+      <div class="section-header">
+        <span class="kicker">Bagian 06 · Strategi Manajer Proyek</span>
+        <h2 class="section-title">Mengendalikan Jadwal: Kritis vs Non-Kritis, Crashing &amp; PERT</h2>
+        <p class="section-intro">Menghitung Jalur Kritis hanyalah awal. Tugas manajer proyek adalah mengambil keputusan cerdas saat tenggat terancam atau estimasi penuh ketidakpastian.</p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Aktivitas Kritis</th>
+              <th>Aktivitas Non-Kritis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Total Float</strong></td>
+              <td>Nol (<span class="mono">0 hari</span>) pada jaringan dasar tanpa kendala tambahan.</td>
+              <td>Lebih besar dari nol (<span class="mono">&gt; 0 hari</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Dampak Keterlambatan</strong></td>
+              <td>Menunda tanggal selesai proyek dengan jumlah hari yang sama, kecuali segera dikejar.</td>
+              <td>Menggerus stok float terlebih dahulu sebelum memengaruhi tanggal selesai proyek.</td>
+            </tr>
+            <tr>
+              <td><strong>Arti Kata &ldquo;Kritis&rdquo;</strong></td>
+              <td>Kritis berarti <strong>menentukan jadwal selesai</strong>—bukan selalu tugas paling penting secara bisnis.</td>
+              <td>Bisa tetap sangat vital secara finansial atau operasional meski punya kelonggaran waktu.</td>
+            </tr>
+            <tr>
+              <td><strong>Prioritas Pemantauan</strong></td>
+              <td>Pantau paling ketat; respons cepat jika terjadi deviasi atau hambatan.</td>
+              <td>Tetap pantau jalur <em>near-critical</em> (sisa float 1–2 hari) karena mudah berubah menjadi kritis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="block block--paper">
+          <span class="kicker kicker--blue">Kompresi Jadwal</span>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Jika Terlambat: Fast-Tracking vs Crashing</h3>
+          <p><strong>Fast-Tracking</strong> menjalankan aktivitas yang semula berurutan menjadi tumpang tindih (paralel). Hemat biaya, tetapi meningkatkan risiko koordinasi dan pengerjaan ulang (<em>rework</em>).</p>
+          <p><strong>Crashing</strong> menambah tenaga kerja, lembur, atau biaya ekstra untuk memangkas durasi tugas tertentu secara teknis.</p>
+          <div class="teacher-note teacher-note--yellow">
+            <div class="teacher-note-title">Jangan Salah Sasaran!</div>
+            <p>Mempercepat aktivitas ber-float tinggi (misal Aktivitas I yang punya float 18 hari) <strong>tidak akan mempercepat proyek</strong>. Selalu arahkan kompresi ke Jalur Kritis!</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="kicker">CPM vs PERT</span>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Bagaimana Jika Durasi Masih Tidak Pasti?</h3>
+          <p><strong>CPM</strong> memakai satu angka durasi pasti, sedangkan <strong>PERT</strong> (<em>Program Evaluation and Review Technique</em>) menghitung waktu harapan dari 3 estimasi: Optimis (<span class="mono">O</span>), Paling Mungkin (<span class="mono">M</span>), dan Pesimis (<span class="mono">P</span>).</p>
+          <div class="pert-inputs">
+            <div>
+              <label class="field-label" for="pert-o">Optimis (O)</label>
+              <input type="number" id="pert-o" class="text-input" min="1" max="100" value="6" oninput="updatePertCalc()">
+            </div>
+            <div>
+              <label class="field-label" for="pert-m">Paling Mungkin (M)</label>
+              <input type="number" id="pert-m" class="text-input" min="1" max="100" value="10" oninput="updatePertCalc()">
+            </div>
+            <div>
+              <label class="field-label" for="pert-p">Pesimis (P)</label>
+              <input type="number" id="pert-p" class="text-input" min="1" max="100" value="20" oninput="updatePertCalc()">
+            </div>
+          </div>
+          <div class="formula-box" id="pert-result" aria-live="polite">
+            Te = (6 + 4 × 10 + 20) ÷ 6 = <strong>11,00 hari</strong>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Angka <strong>Te</strong> dari PERT kemudian dapat dimasukkan ke jaringan CPM. Catatan penting: CPM dasar belum memperhitungkan keterbatasan sumber daya bersama (misal 1 teknisi dipakai dua tugas paralel); untuk itu gunakan metode lanjutan seperti <em>Critical Chain Project Management</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 7: UJI PEMAHAMAN -->
+    <section id="sec-latihan" class="section-open section-open--blue">
+      <div class="section-header">
+        <span class="kicker kicker--blue">Bagian 07 · Cek Pemahaman</span>
+        <h2 class="section-title">Latihan Singkat Bersama Guru</h2>
+        <p class="section-intro">Uji intuisi Anda dengan 3 pertanyaan kasus berikut. Pilih jawaban Anda dan lihat penjelasan guru secara langsung.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg);">
+        <div class="mono" id="quiz-score-banner" style="font-weight: 700;">Belum ada soal terjawab (0 / 3 benar)</div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Latihan</button>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p><strong>Sumber &amp; Landasan Materi:</strong> Disusun dan diadaptasi ke dalam pengalaman belajar interaktif berbahasa Indonesia berdasarkan materi edukasi <em>Critical Path Method (CPM): How to Calculate It with Example</em> oleh Academy for International Modern Studies (AIMS).</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODEL & CORE CPM ENGINE
+    // =========================================================================
+    const BASELINE_ACTIVITIES = [
+      { id: `A`, name: `Desain Arsitektur & Backend API`, preds: [], succs: [`B`], defaultDur: 10 },
+      { id: `D`, name: `Desain Antarmuka UI/UX`, preds: [], succs: [`B`, `E`], defaultDur: 5 },
+      { id: `G`, name: `Penyusunan Konten & Aset Grafis`, preds: [], succs: [`E`, `H`], defaultDur: 3 },
+      { id: `B`, name: `Pengembangan Fitur Inti & Integrasi`, preds: [`A`, `D`], succs: [`C`], defaultDur: 12 },
+      { id: `E`, name: `Pembuatan Frontend & Katalog`, preds: [`D`, `G`], succs: [`F`], defaultDur: 7 },
+      { id: `H`, name: `Materi Panduan & Dokumentasi`, preds: [`G`], succs: [`I`], defaultDur: 4 },
+      { id: `C`, name: `Pengujian Keamanan & Rilis`, preds: [`B`], succs: [], defaultDur: 9 },
+      { id: `F`, name: `Uji Coba Pengguna (UAT)`, preds: [`E`], succs: [], defaultDur: 6 },
+      { id: `I`, name: `Pelatihan Tim & Publikasi`, preds: [`H`], succs: [], defaultDur: 6 }
+    ];
+
+    const TOPO_ORDER = [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`];
+    const REV_TOPO_ORDER = [`I`, `F`, `C`, `H`, `E`, `B`, `G`, `D`, `A`];
+    const COMPLETE_PATHS = [
+      [`A`, `B`, `C`],
+      [`D`, `B`, `C`],
+      [`D`, `E`, `F`],
+      [`G`, `E`, `F`],
+      [`G`, `H`, `I`]
+    ];
+
+    const NODE_POS = {
+      A: { x: 24, y: 24 },
+      D: { x: 24, y: 180 },
+      G: { x: 24, y: 336 },
+      B: { x: 362, y: 24 },
+      E: { x: 362, y: 180 },
+      H: { x: 362, y: 336 },
+      C: { x: 700, y: 24 },
+      F: { x: 700, y: 180 },
+      I: { x: 700, y: 336 }
+    };
+
+    const EDGES = [
+      { from: `A`, to: `B`, x1: 220, y1: 78, x2: 362, y2: 78 },
+      { from: `D`, to: `B`, x1: 220, y1: 218, x2: 362, y2: 96 },
+      { from: `D`, to: `E`, x1: 220, y1: 234, x2: 362, y2: 234 },
+      { from: `G`, to: `E`, x1: 220, y1: 374, x2: 362, y2: 252 },
+      { from: `G`, to: `H`, x1: 220, y1: 390, x2: 362, y2: 390 },
+      { from: `B`, to: `C`, x1: 558, y1: 78, x2: 700, y2: 78 },
+      { from: `E`, to: `F`, x1: 558, y1: 234, x2: 700, y2: 234 },
+      { from: `H`, to: `I`, x1: 558, y1: 390, x2: 700, y2: 390 }
+    ];
+
+    function solveCPM(durations) {
+      const byId = {};
+      BASELINE_ACTIVITIES.forEach(a => {
+        byId[a.id] = {
+          id: a.id,
+          name: a.name,
+          preds: a.preds,
+          succs: a.succs,
+          dur: durations[a.id] !== undefined ? durations[a.id] : a.defaultDur,
+          es: 0, ef: 0, ls: 0, lf: 0, tf: 0, ff: 0, critical: false
+        };
+      });
+
+      // Forward pass
+      TOPO_ORDER.forEach(id => {
+        const node = byId[id];
+        if (node.preds.length === 0) {
+          node.es = 0;
+        } else {
+          node.es = Math.max.apply(null, node.preds.map(p => byId[p].ef));
+        }
+        node.ef = node.es + node.dur;
+      });
+
+      const projectDuration = Math.max.apply(null, TOPO_ORDER.map(id => byId[id].ef));
+
+      // Backward pass
+      REV_TOPO_ORDER.forEach(id => {
+        const node = byId[id];
+        if (node.succs.length === 0) {
+          node.lf = projectDuration;
+        } else {
+          node.lf = Math.min.apply(null, node.succs.map(s => byId[s].ls));
+        }
+        node.ls = node.lf - node.dur;
+        node.tf = node.ls - node.es;
+        node.critical = node.tf === 0;
+      });
+
+      // Free Float
+      TOPO_ORDER.forEach(id => {
+        const node = byId[id];
+        if (node.succs.length === 0) {
+          node.ff = projectDuration - node.ef;
+        } else {
+          node.ff = Math.min.apply(null, node.succs.map(s => byId[s].es - node.ef));
+        }
+      });
+
+      // Paths
+      const paths = COMPLETE_PATHS.map(p => {
+        const total = p.reduce((acc, id) => acc + byId[id].dur, 0);
+        return {
+          nodes: p,
+          label: p.join(` → `),
+          duration: total,
+          isCritical: total === projectDuration
+        };
+      });
+
+      const criticalEdges = {};
+      EDGES.forEach(e => {
+        const u = byId[e.from];
+        const v = byId[e.to];
+        criticalEdges[`${e.from}-${e.to}`] = u.critical && v.critical && u.ef === v.es;
+      });
+
+      return { byId, projectDuration, paths, criticalEdges };
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const appState = {
+      walkthroughStep: 0,
+      simDurations: { A: 10, D: 5, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 },
+      quizAnswers: {},
+      anatomyField: `es`
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            walkthroughStep: appState.walkthroughStep,
+            simDurations: appState.simDurations,
+            quizAnswers: appState.quizAnswers,
+            anatomyField: appState.anatomyField
+          });
+        } catch (e) {
+          // Ignore persistence errors silently in standalone previews
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: 3-BUILDING PARALLEL SIMULATOR
+    // =========================================================================
+    function updateBuildingDemo() {
+      const aEl = document.getElementById(`bldg-a`);
+      const bEl = document.getElementById(`bldg-b`);
+      const cEl = document.getElementById(`bldg-c`);
+      if (!aEl || !bEl || !cEl) return;
+
+      const a = Number(aEl.value);
+      const b = Number(bEl.value);
+      const c = Number(cEl.value);
+
+      const aVal = document.getElementById(`bldg-a-val`);
+      const bVal = document.getElementById(`bldg-b-val`);
+      const cVal = document.getElementById(`bldg-c-val`);
+      if (aVal) aVal.textContent = `${a} bln`;
+      if (bVal) bVal.textContent = `${b} bln`;
+      if (cVal) cVal.textContent = `${c} bln`;
+
+      const maxDur = Math.max(a, b, c);
+      const items = [
+        { label: `Gedung A`, dur: a },
+        { label: `Gedung B`, dur: b },
+        { label: `Gedung C`, dur: c }
+      ];
+
+      const barsEl = document.getElementById(`bldg-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = items.map(item => {
+          const isCrit = item.dur === maxDur;
+          const floatMonths = maxDur - item.dur;
+          const fillPct = (item.dur / 45) * 100;
+          const floatPct = (floatMonths / 45) * 100;
+          return `
+            <div class="pbar-item">
+              <div class="pbar-head">
+                <span>${item.label} (${item.dur} bulan)</span>
+                <span class="pbar-status ${isCrit ? `pbar-status--critical` : ``}">
+                  ${isCrit ? `JALUR KRITIS · Float 0 bln` : `Non-Kritis · Kelonggaran ${floatMonths} bln`}
+                </span>
+              </div>
+              <div class="pbar-track">
+                <div class="pbar-fill ${isCrit ? `pbar-fill--critical` : ``}" style="width: ${fillPct}%;"></div>
+                ${floatMonths > 0 ? `<div class="pbar-float" style="width: ${floatPct}%;" title="Kelonggaran ${floatMonths} bulan"></div>` : ``}
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const critList = items.filter(i => i.dur === maxDur).map(i => i.label);
+      const msgEl = document.getElementById(`bldg-teacher-msg`);
+      if (msgEl) {
+        const critText = critList.length > 1
+          ? `Ada <strong>${critList.length} jalur kritis sekaligus</strong> (${critList.join(` &amp; `)}) karena durasi tertingginya sama-sama <strong>${maxDur} bulan</strong>.`
+          : `<strong>${critList[0]}</strong> mengendalikan tanggal selesai karena paling lama (<strong>${maxDur} bulan</strong>).`;
+        const flexLines = items
+          .filter(i => i.dur < maxDur)
+          .map(i => `${i.label} punya ruang kelonggaran <strong>${maxDur - i.dur} bulan</strong>`)
+          .join(` dan `);
+        msgEl.innerHTML = `
+          <p>Proyek paling cepat selesai pada bulan ke-<strong>${maxDur}</strong>.</p>
+          <p>${critText}</p>
+          ${flexLines ? `<p>${flexLines} sebelum menghambat penutupan proyek.</p>` : `<p>Semua gedung sama panjangnya, sehingga tidak ada gedung yang punya kelonggaran sama sekali!</p>`}
+        `;
+      }
+    }
+
+    function resetBuildingDemo() {
+      const aEl = document.getElementById(`bldg-a`);
+      const bEl = document.getElementById(`bldg-b`);
+      const cEl = document.getElementById(`bldg-c`);
+      if (aEl) aEl.value = 31;
+      if (bEl) bEl.value = 18;
+      if (cEl) cEl.value = 13;
+      updateBuildingDemo();
+    }
+
+    // =========================================================================
+    // SECTION 2: NODE ANATOMY INSPECTOR
+    // =========================================================================
+    const ANATOMY_INFO = {
+      es: {
+        badge: `FORWARD PASS`,
+        title: `ES — Early Start (Mulai Tercepat)`,
+        formula: `ES = max(EF semua pendahulu)  [atau 0 jika di awal]`,
+        desc: `Waktu paling awal sebuah aktivitas dapat dimulai setelah seluruh pekerjaan pendahulunya benar-benar tuntas. Pada contoh Aktivitas D yang tidak punya pendahulu, ES = 0.`
+      },
+      id: {
+        badge: `IDENTITAS TUGAS`,
+        title: `Kode Aktivitas & Estimasi Durasi`,
+        formula: `Diambil dari daftar WBS & estimasi tim`,
+        desc: `Kode unik (A–I) memudahkan kita melacak jaringan, sedangkan durasi (misalnya 5 hari untuk Aktivitas D) menjadi bahan dasar penjumlahan saat Forward dan Backward Pass.`
+      },
+      ef: {
+        badge: `FORWARD PASS`,
+        title: `EF — Early Finish (Selesai Tercepat)`,
+        formula: `EF = ES + Durasi`,
+        desc: `Waktu paling awal aktivitas ini bisa selesai jika dimulai tepat pada ES. Untuk Aktivitas D: 0 + 5 = 5 hari.`
+      },
+      ls: {
+        badge: `BACKWARD PASS`,
+        title: `LS — Late Start (Mulai Terlambat)`,
+        formula: `LS = LF − Durasi`,
+        desc: `Batas waktu paling lambat aktivitas boleh dimulai tanpa menunda tanggal selesai proyek (hari ke-31). Untuk D: 10 − 5 = 5 hari.`
+      },
+      tf: {
+        badge: `RUANG KELONGGARAN`,
+        title: `TF — Total Float / Slack`,
+        formula: `TF = LS − ES   atau   TF = LF − EF`,
+        desc: `Seberapa lama aktivitas boleh bergeser tanpa membuat proyek molor. Jika TF = 0, aktivitas tidak punya ruang tunda dan masuk Jalur Kritis. Aktivitas D punya TF = 5 − 0 = 5 hari.`
+      },
+      lf: {
+        badge: `BACKWARD PASS`,
+        title: `LF — Late Finish (Selesai Terlambat)`,
+        formula: `LF = min(LS semua penerus)  [atau Durasi Proyek jika di ujung]`,
+        desc: `Waktu paling lambat aktivitas harus selesai agar proyek tidak molor. Pada contoh D, penerusnya adalah B (LS = 10) dan E (LS = 18), maka LF(D) = min(10, 18) = 10.`
+      }
+    };
+
+    function selectAnatomyField(fieldKey, btnEl) {
+      appState.anatomyField = fieldKey;
+      const cells = document.querySelectorAll(`.aon-cell`);
+      cells.forEach(c => c.classList.remove(`is-selected`));
+      if (btnEl) {
+        btnEl.classList.add(`is-selected`);
+      } else {
+        const target = document.querySelector(`.aon-cell[data-field="${fieldKey}"]`);
+        if (target) target.classList.add(`is-selected`);
+      }
+
+      const info = ANATOMY_INFO[fieldKey] || ANATOMY_INFO.es;
+      const detailEl = document.getElementById(`anatomy-detail`);
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <span class="kicker">${info.badge}</span>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${info.title}</h3>
+          <div class="formula-box">${info.formula}</div>
+          <p>${info.desc}</p>
+        `;
+      }
+      persistState();
+    }
+
+    // =========================================================================
+    // SECTION 4: STEP-BY-STEP WALKTHROUGH
+    // =========================================================================
+    const WALKTHROUGH_STEPS = [
+      {
+        pill: `0 · Peta`,
+        phase: `FASE 0 · MEMBACA JARINGAN`,
+        title: `Susun Jaringan dari Kiri ke Kanan`,
+        focusNodes: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        refNodes: [],
+        activeEdges: [],
+        revealTop: [],
+        revealBottom: [],
+        revealFloat: [],
+        showCritical: false,
+        formula: `A, D, G (awal)  →  B, E, H (tengah)  →  C, F, I (akhir)`,
+        body: `Sebelum menghitung, pastikan seluruh panah ketergantungan sudah benar. Kolom kiri (A, D, G) tidak punya pendahulu sehingga dapat dikerjakan serentak mulai Hari ke-0. Tugas di tengah menunggu panah masuk dari kolom kiri.`,
+        tip: `Perhatikan Aktivitas B: ada dua panah masuk (dari A dan D). Ingat baik-baik, nanti B harus menunggu keduanya selesai!`
+      },
+      {
+        pill: `1 · Maju Awal`,
+        phase: `FORWARD PASS · LANGKAH 1`,
+        title: `Hitung Aktivitas Awal (A, D, G)`,
+        focusNodes: [`A`, `D`, `G`],
+        refNodes: [],
+        activeEdges: [],
+        revealTop: [`A`, `D`, `G`],
+        revealBottom: [],
+        revealFloat: [],
+        showCritical: false,
+        formula: `EF = ES + Durasi\n• A: ES = 0, EF = 0 + 10 = 10\n• D: ES = 0, EF = 0 + 5 = 5\n• G: ES = 0, EF = 0 + 3 = 3`,
+        body: `Dengan konvensi hari nol, semua tugas tanpa pendahulu memiliki Early Start (ES) = 0. Lalu kita tambahkan durasinya masing-masing untuk memperoleh Early Finish (EF).`,
+        tip: `Cara bacanya: Aktivitas A selesai paling cepat hari ke-10, D hari ke-5, dan G hari ke-3.`
+      },
+      {
+        pill: `2 · Aturan MAX`,
+        phase: `FORWARD PASS · LANGKAH 2`,
+        title: `Dua Panah Bertemu di B & E: Pilih Nilai TERBESAR (MAX)`,
+        focusNodes: [`B`, `E`, `H`],
+        refNodes: [`A`, `D`, `G`],
+        activeEdges: [`A-B`, `D-B`, `D-E`, `G-E`, `G-H`],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`],
+        revealBottom: [],
+        revealFloat: [],
+        showCritical: false,
+        formula: `• B (menunggu A=10 & D=5) → ES = max(10, 5) = 10 → EF = 10 + 12 = 22\n• E (menunggu D=5 & G=3) → ES = max(5, 3) = 5 → EF = 5 + 7 = 12\n• H (menunggu G=3) → ES = 3 → EF = 3 + 4 = 7`,
+        body: `Mengapa memilih nilai TERBESAR? Karena Aktivitas B tidak dapat mulai jika hanya D yang beres di hari ke-5; ia wajib menunggu A rampung di hari ke-10. Logika yang sama berlaku untuk E yang menunggu D (5) dan G (3).`,
+        tip: `Aturan emas Forward Pass: setiap kali beberapa panah masuk ke satu kotak, ambil angka EF yang paling besar.`
+      },
+      {
+        pill: `3 · Selesai Maju`,
+        phase: `FORWARD PASS · LANGKAH 3`,
+        title: `Lanjutkan ke Ujung Jaringan (C, F, I) & Temukan Durasi Proyek`,
+        focusNodes: [`C`, `F`, `I`],
+        refNodes: [`B`, `E`, `H`],
+        activeEdges: [`B-C`, `E-F`, `H-I`],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        revealBottom: [],
+        revealFloat: [],
+        showCritical: false,
+        formula: `• C: ES = 22, EF = 22 + 9 = 31 hari\n• F: ES = 12, EF = 12 + 6 = 18 hari\n• I: ES = 7, EF = 7 + 6 = 13 hari\nDurasi Proyek = max(31, 18, 13) = 31 hari`,
+        body: `Aktivitas C, F, dan I masing-masing hanya punya satu pendahulu, jadi ES mereka langsung menyalin EF pendahulunya. Karena proyek baru tutup setelah C, F, dan I selesai semua, durasi total proyek adalah 31 hari!`,
+        tip: `Sampai di sini kita sudah tahu target selesai proyek: Hari ke-31. Sekarang kita berbalik arah untuk Backward Pass.`
+      },
+      {
+        pill: `4 · Mundur Ujung`,
+        phase: `BACKWARD PASS · LANGKAH 4`,
+        title: `Tentukan Batas Akhir Proyek di Ujung Kanan (C, F, I)`,
+        focusNodes: [`C`, `F`, `I`],
+        refNodes: [],
+        activeEdges: [],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        revealBottom: [`C`, `F`, `I`],
+        revealFloat: [],
+        showCritical: false,
+        formula: `LS = LF − Durasi (Mulai dari LF = 31)\n• C: LF = 31, LS = 31 − 9 = 22\n• F: LF = 31, LS = 31 − 6 = 25\n• I: LF = 31, LS = 31 − 6 = 25`,
+        body: `Untuk menghitung mundur, kita tanyakan: "Paling telat kapan C, F, dan I harus beres agar proyek tetap tutup di hari ke-31?" Jawabannya: sama-sama hari ke-31 (LF = 31). Lalu kurangkan dengan durasinya masing-masing untuk mencari LS.`,
+        tip: `Perhatikan F dan I: mereka selesai paling cepat di hari ke-18 dan 13, tetapi boleh molor sampai hari ke-31!`
+      },
+      {
+        pill: `5 · Tengah Mundur`,
+        phase: `BACKWARD PASS · LANGKAH 5`,
+        title: `Hitung Mundur Kolom Tengah (B, E, H)`,
+        focusNodes: [`B`, `E`, `H`],
+        refNodes: [`C`, `F`, `I`],
+        activeEdges: [`B-C`, `E-F`, `H-I`],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        revealBottom: [`C`, `F`, `I`, `B`, `E`, `H`],
+        revealFloat: [],
+        showCritical: false,
+        formula: `• B (diikuti C, LS=22) → LF = 22, LS = 22 − 12 = 10\n• E (diikuti F, LS=25) → LF = 25, LS = 25 − 7 = 18\n• H (diikuti I, LS=25) → LF = 25, LS = 25 − 4 = 21`,
+        body: `B, E, dan H masing-masing hanya diikuti oleh satu aktivitas, sehingga Late Finish (LF) mereka langsung menyalin Late Start (LS) dari aktivitas di kanannya.`,
+        tip: `Angka LS milik B (= 10) dan E (= 18) ini sangat penting pada langkah berikutnya ketika mereka bertemu di Aktivitas D!`
+      },
+      {
+        pill: `6 · Aturan MIN`,
+        phase: `BACKWARD PASS · LANGKAH 6`,
+        title: `Dua Panah Keluar dari D & G: Pilih Nilai TERKECIL (MIN)`,
+        focusNodes: [`A`, `D`, `G`],
+        refNodes: [`B`, `E`, `H`],
+        activeEdges: [`A-B`, `D-B`, `D-E`, `G-E`, `G-H`],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        revealBottom: [`C`, `F`, `I`, `B`, `E`, `H`, `A`, `D`, `G`],
+        revealFloat: [],
+        showCritical: false,
+        formula: `• A (diikuti B, LS=10) → LF = 10, LS = 10 − 10 = 0\n• D (diikuti B=10 & E=18) → LF = min(10, 18) = 10 → LS = 10 − 5 = 5\n• G (diikuti E=18 & H=21) → LF = min(18, 21) = 18 → LS = 18 − 3 = 15`,
+        body: `Mengapa kita memilih nilai TERKECIL saat bergerak mundur? Lihat Aktivitas D: penerusnya B wajib mulai paling lambat hari ke-10, sedangkan E paling lambat hari ke-18. Jika D baru selesai hari ke-18, maka B ikut telat 8 hari dan proyek molor! Jadi D wajib tunduk pada batas paling ketat: hari ke-10.`,
+        tip: `Hafalkan pasangan ini: Maju = MAX (menunggu yang paling lama), Mundur = MIN (mengejar batas yang paling ketat).`
+      },
+      {
+        pill: `7 · Jalur Kritis`,
+        phase: `HASIL AKHIR · FLOAT & JALUR KRITIS`,
+        title: `Hitung Total Float & Nyalakan Jalur Kritis A → B → C`,
+        focusNodes: [],
+        refNodes: [],
+        activeEdges: [],
+        revealTop: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        revealBottom: [`C`, `F`, `I`, `B`, `E`, `H`, `A`, `D`, `G`],
+        revealFloat: [`A`, `D`, `G`, `B`, `E`, `H`, `C`, `F`, `I`],
+        showCritical: true,
+        formula: `Total Float (TF) = LS − ES\n• A: 0−0 = 0  |  B: 10−10 = 0  |  C: 22−22 = 0  → KRITIS!\n• D: 5  |  E: 13  |  F: 13  |  G: 15  |  H: 18  |  I: 18`,
+        body: `Seluruh angka ES, EF, LS, dan LF sudah lengkap! Sekarang kurangkan LS dengan ES pada setiap kotak. Aktivitas A, B, dan C memiliki Total Float = 0 hari. Rangkaian A → B → C adalah Jalur Kritis kita dengan total durasi 31 hari.`,
+        tip: `Cobalah geser ke Bagian 05 (Simulator) di bawah untuk menguji apa yang terjadi jika Aktivitas D atau E mengalami keterlambatan!`
+      }
+    ];
+
+    function renderNetworkSVG(svgEl, solution, opts) {
+      if (!svgEl) return;
+      const focusSet = new Set(opts.focusNodes || []);
+      const refSet = new Set(opts.refNodes || []);
+      const activeEdgeSet = new Set(opts.activeEdges || []);
+      const topSet = new Set(opts.revealTop || TOPO_ORDER);
+      const botSet = new Set(opts.revealBottom || TOPO_ORDER);
+      const floatSet = new Set(opts.revealFloat || TOPO_ORDER);
+      const showCrit = opts.showCritical !== false;
+
+      const markerId = `${svgEl.id}-arrow`;
+      const markerCritId = `${svgEl.id}-arrow-crit`;
+      const markerActiveId = `${svgEl.id}-arrow-active`;
+
+      let svg = `
+        <defs>
+          <marker id="${markerId}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 Z" fill="var(--outline)"></path>
+          </marker>
+          <marker id="${markerCritId}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 Z" fill="var(--secondary)"></path>
+          </marker>
+          <marker id="${markerActiveId}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M0,1 L9,5 L0,9 Z" fill="var(--tertiary)"></path>
+          </marker>
+        </defs>
+      `;
+
+      // Draw edges
+      EDGES.forEach(e => {
+        const key = `${e.from}-${e.to}`;
+        const isCritEdge = showCrit && solution.criticalEdges[key];
+        const isActiveEdge = activeEdgeSet.has(key);
+        let stroke = `var(--outline)`;
+        let sw = `2.2`;
+        let marker = markerId;
+        if (isCritEdge) {
+          stroke = `var(--secondary)`;
+          sw = `4.5`;
+          marker = markerCritId;
+        } else if (isActiveEdge) {
+          stroke = `var(--tertiary)`;
+          sw = `3.5`;
+          marker = markerActiveId;
+        }
+        svg += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${stroke}" stroke-width="${sw}" marker-end="url(#${marker})" />`;
+      });
+
+      // Draw nodes
+      TOPO_ORDER.forEach(id => {
+        const n = solution.byId[id];
+        const pos = NODE_POS[id];
+        const x = pos.x;
+        const y = pos.y;
+        const w = 196;
+        const h = 108;
+
+        const isCrit = showCrit && n.critical;
+        const isFocus = focusSet.has(id);
+        const isRef = refSet.has(id);
+
+        let fill = `var(--surface-paper)`;
+        let borderColor = `var(--outline)`;
+        let borderWidth = `3`;
+
+        if (isFocus) {
+          fill = `var(--primary-container)`;
+        } else if (isRef) {
+          borderColor = `var(--tertiary)`;
+          borderWidth = `4`;
+          fill = `var(--surface-container-low)`;
+        } else if (isCrit) {
+          borderColor = `var(--secondary)`;
+          borderWidth = `3.5`;
+          fill = `var(--surface-paper)`;
+        }
+
+        const esTxt = topSet.has(id) ? String(n.es) : `?`;
+        const efTxt = topSet.has(id) ? String(n.ef) : `?`;
+        const lsTxt = botSet.has(id) ? String(n.ls) : `?`;
+        const lfTxt = botSet.has(id) ? String(n.lf) : `?`;
+        const tfTxt = floatSet.has(id) ? `${n.tf}h` : `?`;
+
+        svg += `
+          <g>
+            <rect x="${x + 5}" y="${y + 5}" width="${w}" height="${h}" fill="var(--outline)" />
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${borderColor}" stroke-width="${borderWidth}" />
+            ${isCrit ? `<rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="8" fill="var(--secondary)" />` : ``}
+            <line x1="${x}" y1="${y + 58}" x2="${x + w}" y2="${y + 58}" stroke="var(--outline)" stroke-width="2" />
+            <line x1="${x + 56}" y1="${y + (isCrit ? 10 : 0)}" x2="${x + 56}" y2="${y + h}" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="${x + 140}" y1="${y + (isCrit ? 10 : 0)}" x2="${x + 140}" y2="${y + h}" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Top Row -->
+            <text x="${x + 28}" y="${y + 26}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">ES</text>
+            <text x="${x + 28}" y="${y + 46}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--on-surface)">${esTxt}</text>
+
+            <text x="${x + 98}" y="${y + 33}" text-anchor="middle" font-family="var(--font-headline)" font-size="21" font-weight="700" fill="var(--on-surface)">${n.id}</text>
+            <text x="${x + 98}" y="${y + 49}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="500" fill="var(--on-surface-variant)">${n.dur} hari</text>
+
+            <text x="${x + 168}" y="${y + 26}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">EF</text>
+            <text x="${x + 168}" y="${y + 46}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--on-surface)">${efTxt}</text>
+
+            <!-- Bottom Row -->
+            <text x="${x + 28}" y="${y + 75}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LS</text>
+            <text x="${x + 28}" y="${y + 96}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--on-surface)">${lsTxt}</text>
+
+            <text x="${x + 98}" y="${y + 75}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">TOTAL FLOAT</text>
+            <text x="${x + 98}" y="${y + 96}" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="${isCrit ? `var(--error)` : `var(--on-surface)`}">${tfTxt}</text>
+
+            <text x="${x + 168}" y="${y + 75}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--on-surface-variant)">LF</text>
+            <text x="${x + 168}" y="${y + 96}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--on-surface)">${lfTxt}</text>
+          </g>
+        `;
+      });
+
+      svgEl.innerHTML = svg;
+    }
+
+    function renderWalkthrough() {
+      const idx = appState.walkthroughStep;
+      const step = WALKTHROUGH_STEPS[idx] || WALKTHROUGH_STEPS[0];
+      const baseSolution = solveCPM({ A: 10, D: 5, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 });
+
+      const svgEl = document.getElementById(`walkthrough-svg`);
+      renderNetworkSVG(svgEl, baseSolution, step);
+
+      const pillsEl = document.getElementById(`wt-pills`);
+      if (pillsEl) {
+        pillsEl.innerHTML = WALKTHROUGH_STEPS.map((s, i) => `
+          <button type="button" class="step-pill ${i === idx ? `is-active` : ``}" onclick="setWalkthroughStep(${i})">${s.pill}</button>
+        `).join(``);
+      }
+
+      const counterEl = document.getElementById(`wt-counter`);
+      if (counterEl) counterEl.textContent = `Langkah ${idx + 1} dari ${WALKTHROUGH_STEPS.length}`;
+
+      const prevBtn = document.getElementById(`wt-prev`);
+      const nextBtn = document.getElementById(`wt-next`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === WALKTHROUGH_STEPS.length - 1;
+
+      const panelEl = document.getElementById(`wt-panel`);
+      if (panelEl) {
+        panelEl.innerHTML = `
+          <span class="kicker">${step.phase}</span>
+          <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">${step.title}</h3>
+          <p>${step.body}</p>
+          <div class="formula-box" style="white-space: pre-line;">${step.formula}</div>
+          <div class="teacher-note teacher-note--yellow">
+            <div class="teacher-note-title">Tips Guru</div>
+            <p>${step.tip}</p>
+          </div>
+        `;
+      }
+    }
+
+    function setWalkthroughStep(i) {
+      appState.walkthroughStep = Math.max(0, Math.min(WALKTHROUGH_STEPS.length - 1, i));
+      renderWalkthrough();
+      persistState();
+    }
+
+    function nextWalkthroughStep() {
+      setWalkthroughStep(appState.walkthroughStep + 1);
+    }
+
+    function prevWalkthroughStep() {
+      setWalkthroughStep(appState.walkthroughStep - 1);
+    }
+
+    function jumpToWalkthroughEnd() {
+      setWalkthroughStep(WALKTHROUGH_STEPS.length - 1);
+    }
+
+    function renderBaselineSummary() {
+      const baseSolution = solveCPM({ A: 10, D: 5, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 });
+      const tbody = document.getElementById(`summary-tbody`);
+      if (tbody) {
+        tbody.innerHTML = TOPO_ORDER.map(id => {
+          const n = baseSolution.byId[id];
+          return `
+            <tr class="${n.critical ? `row-critical` : ``}">
+              <td class="mono"><strong>${n.id}</strong></td>
+              <td class="num-col">${n.dur}</td>
+              <td class="num-col">${n.es}</td>
+              <td class="num-col">${n.ef}</td>
+              <td class="num-col">${n.ls}</td>
+              <td class="num-col">${n.lf}</td>
+              <td class="num-col"><strong>${n.tf}</strong></td>
+              <td class="num-col">${n.ff}</td>
+              <td><span class="tag ${n.critical ? `tag--critical` : `tag--normal`}">${n.critical ? `Kritis` : `Non-Kritis`}</span></td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      const pathsEl = document.getElementById(`paths-bars`);
+      if (pathsEl) {
+        pathsEl.innerHTML = baseSolution.paths.map(p => {
+          const pct = (p.duration / baseSolution.projectDuration) * 100;
+          return `
+            <div class="path-bar-row">
+              <span class="mono" style="font-size: 0.85rem; font-weight: ${p.isCritical ? `700` : `500`};">${p.label}</span>
+              <div class="path-bar-track">
+                <div class="path-bar-fill ${p.isCritical ? `path-bar-fill--critical` : ``}" style="width: ${pct}%;"></div>
+              </div>
+              <span class="mono" style="text-align: right; font-weight: ${p.isCritical ? `700` : `500`};">${p.duration} hari</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: DYNAMIC WHAT-IF SIMULATOR
+    // =========================================================================
+    const SIM_PRESETS = {
+      baseline: { A: 10, D: 5, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 },
+      delay_d:  { A: 10, D: 12, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 },
+      crash_a:  { A: 5, D: 5, G: 3, B: 12, E: 7, H: 4, C: 9, F: 6, I: 6 },
+      surge_ef: { A: 10, D: 5, G: 3, B: 12, E: 17, H: 4, C: 9, F: 10, I: 6 }
+    };
+
+    function renderSimulator() {
+      const sol = solveCPM(appState.simDurations);
+      const critPaths = sol.paths.filter(p => p.isCritical);
+      const critNodesCount = TOPO_ORDER.filter(id => sol.byId[id].critical).length;
+
+      const durEl = document.getElementById(`sim-total-dur`);
+      const pathsEl = document.getElementById(`sim-crit-paths`);
+      const countEl = document.getElementById(`sim-crit-count`);
+      if (durEl) durEl.textContent = `${sol.projectDuration} Hari`;
+      if (pathsEl) pathsEl.textContent = critPaths.map(p => p.label).join(`  &  `);
+      if (countEl) countEl.textContent = `${critNodesCount} dari 9`;
+
+      // Teacher diagnosis
+      const diagEl = document.getElementById(`sim-diagnosis`);
+      if (diagEl) {
+        let diagMsg = ``;
+        if (critPaths.length > 1) {
+          diagMsg = `<strong>Perhatian: Ada ${critPaths.length} Jalur Kritis bersamaan!</strong> Ketika beberapa lintasan sama-sama kritis (${critPaths.map(p => p.label).join(` dan `)}), risiko keterlambatan meningkat karena gangguan pada salah satu jalur saja langsung menunda tanggal selesai proyek.`;
+        } else if (critPaths[0].label === `A → B → C` && sol.projectDuration === 31) {
+          diagMsg = `<strong>Kondisi Normal (Baseline):</strong> Jalur Kritis berada di <strong>A → B → C (31 hari)</strong>. Aktivitas non-kritis masih memiliki ruang kelonggaran aman.`;
+        } else {
+          diagMsg = `<strong>Jalur Kritis Berubah!</strong> Saat ini lintasan pengendali proyek adalah <strong>${critPaths[0].label}</strong> dengan durasi total <strong>${sol.projectDuration} hari</strong>. Semua aktivitas di jalur ini memiliki Total Float = 0 hari.`;
+        }
+        const nearCrit = TOPO_ORDER.filter(id => sol.byId[id].tf > 0 && sol.byId[id].tf <= 2);
+        if (nearCrit.length > 0) {
+          diagMsg += ` Waspadai juga aktivitas <em>near-critical</em> (sisa float 1–2 hari): <strong>${nearCrit.join(`, `)}</strong>.`;
+        }
+        diagEl.innerHTML = `<div class="teacher-note-title">Analisis Guru Real-Time</div><p>${diagMsg}</p>`;
+      }
+
+      // Duration controls
+      const controlsEl = document.getElementById(`sim-controls`);
+      if (controlsEl) {
+        controlsEl.innerHTML = TOPO_ORDER.map(id => {
+          const n = sol.byId[id];
+          return `
+            <div class="dur-control-row ${n.critical ? `is-critical` : ``}">
+              <div class="dur-id">${n.id}</div>
+              <div>
+                <label class="field-label" for="sim-in-${n.id}" style="margin-bottom: 0; font-size: 0.72rem;">${n.name}</label>
+                <span class="mono" style="font-size: 0.78rem; color: var(--on-surface-variant);">TF: ${n.tf}h · ${n.critical ? `KRITIS` : `Aman`}</span>
+              </div>
+              <div class="dur-stepper">
+                <button type="button" class="step-btn" aria-label="Kurangi durasi ${n.id}" onclick="adjustSimDur('${n.id}', -1)">−</button>
+                <input type="number" id="sim-in-${n.id}" class="dur-num-input" min="1" max="30" value="${n.dur}" onchange="setSimDur('${n.id}', this.value)">
+                <button type="button" class="step-btn" aria-label="Tambah durasi ${n.id}" onclick="adjustSimDur('${n.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Live Network SVG
+      const svgEl = document.getElementById(`sim-svg`);
+      renderNetworkSVG(svgEl, sol, {
+        focusNodes: [],
+        refNodes: [],
+        activeEdges: [],
+        revealTop: TOPO_ORDER,
+        revealBottom: TOPO_ORDER,
+        revealFloat: TOPO_ORDER,
+        showCritical: true
+      });
+
+      // Live Gantt Chart
+      const ganttEl = document.getElementById(`sim-gantt`);
+      if (ganttEl) {
+        const scaleMax = Math.max(sol.projectDuration, 1);
+        const headerRow = `
+          <div class="gantt-row" style="border-bottom: 2px solid var(--outline); padding-bottom: 6px; margin-bottom: 4px;">
+            <span class="field-label" style="margin: 0;">Aktivitas</span>
+            <div style="display: flex; justify-content: space-between;" class="mono">
+              <span style="font-size: 0.75rem;">Hari 0</span>
+              <span style="font-size: 0.75rem;">Hari ${Math.round(scaleMax / 2)}</span>
+              <span style="font-size: 0.75rem;"><strong>Hari ${scaleMax}</strong></span>
+            </div>
+            <span class="field-label" style="margin: 0; text-align: right;">Float</span>
+          </div>
+        `;
+        const rows = TOPO_ORDER.map(id => {
+          const n = sol.byId[id];
+          const leftPct = (n.es / scaleMax) * 100;
+          const widthPct = (n.dur / scaleMax) * 100;
+          const slackLeftPct = (n.ef / scaleMax) * 100;
+          const slackWidthPct = (n.tf / scaleMax) * 100;
+          return `
+            <div class="gantt-row">
+              <span class="mono" style="font-size: 0.85rem;"><strong>${n.id}</strong> (${n.es}–${n.ef})</span>
+              <div class="gantt-track">
+                <div class="gantt-bar ${n.critical ? `gantt-bar--critical` : ``}" style="left: ${leftPct}%; width: ${widthPct}%;"></div>
+                ${n.tf > 0 ? `<div class="gantt-slack" style="left: ${slackLeftPct}%; width: ${slackWidthPct}%;"></div>` : ``}
+              </div>
+              <span class="mono" style="font-size: 0.82rem; text-align: right; color: ${n.critical ? `var(--error)` : `var(--on-surface-variant)`}; font-weight: ${n.critical ? `700` : `400`};">
+                ${n.critical ? `0h (Kritis)` : `+${n.tf}h`}
+              </span>
+            </div>
+          `;
+        }).join(``);
+        ganttEl.innerHTML = headerRow + rows;
+      }
+    }
+
+    function adjustSimDur(id, delta) {
+      const cur = Number(appState.simDurations[id] || 1);
+      appState.simDurations[id] = Math.max(1, Math.min(30, cur + delta));
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimDur(id, rawVal) {
+      const parsed = parseInt(rawVal, 10);
+      const val = isNaN(parsed) ? 1 : Math.max(1, Math.min(30, parsed));
+      appState.simDurations[id] = val;
+      renderSimulator();
+      persistState();
+    }
+
+    function applySimPreset(presetKey) {
+      const preset = SIM_PRESETS[presetKey];
+      if (!preset) return;
+      appState.simDurations = Object.assign({}, preset);
+      renderSimulator();
+      persistState();
+    }
+
+    // =========================================================================
+    // SECTION 6: PERT MINI CALCULATOR
+    // =========================================================================
+    function updatePertCalc() {
+      const oEl = document.getElementById(`pert-o`);
+      const mEl = document.getElementById(`pert-m`);
+      const pEl = document.getElementById(`pert-p`);
+      const outEl = document.getElementById(`pert-result`);
+      if (!oEl || !mEl || !pEl || !outEl) return;
+
+      const o = Math.max(0, Number(oEl.value) || 0);
+      const m = Math.max(0, Number(mEl.value) || 0);
+      const p = Math.max(0, Number(pEl.value) || 0);
+      const te = (o + 4 * m + p) / 6;
+      const teFormatted = te.toFixed(2).replace(`.`, `,`);
+      outEl.innerHTML = `Te = (${o} + 4 × ${m} + ${p}) ÷ 6 = <strong>${teFormatted} hari</strong>`;
+    }
+
+    // =========================================================================
+    // SECTION 7: INTERACTIVE QUIZ
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Saat melakukan Forward Pass, Aktivitas B menunggu selesainya A (EF = 10) dan D (EF = 5). Berapakah Early Start (ES) untuk Aktivitas B, dan mengapa?`,
+        options: [
+          `5 hari, karena kita harus mulai secepat salah satu pendahulu selesai.`,
+          `10 hari, karena B wajib menunggu seluruh pendahulunya rampung (aturan MAX).`,
+          `7,5 hari, sebagai rata-rata waktu antara A dan D.`
+        ],
+        correctIdx: 1,
+        explainCorrect: `Tepat sekali! Pada Forward Pass kita menggunakan aturan MAX. Meskipun D sudah siap di hari ke-5, B tidak dapat dikerjakan sebelum A selesai pada hari ke-10.`,
+        explainWrong: `Belum tepat. Ingat prinsip ketergantungan: B baru bisa mulai jika A dan D KEDUANYA sudah selesai. Maka ambil nilai EF terbesar: max(10, 5) = 10 hari.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Pada studi kasus awal kita, Aktivitas D memiliki Total Float = 5 hari dan Free Float = 0 hari. Apa akibatnya jika Aktivitas D terlambat 2 hari?`,
+        options: [
+          `Tanggal selesai proyek mundur 2 hari menjadi 33 hari.`,
+          `Proyek tetap selesai di hari ke-31, tetapi jadwal mulai Aktivitas E ikut terdorong mundur 2 hari.`,
+          `Tidak ada aktivitas lain yang terdampak sama sekali.`
+        ],
+        correctIdx: 1,
+        explainCorrect: `Brilian! Anda memahami perbedaan Total Float dan Free Float. Keterlambatan 2 hari pada D masih di bawah Total Float (5 hari) sehingga proyek aman di hari ke-31, namun karena Free Float = 0, penerus langsungnya (E) terdampak.`,
+        explainWrong: `Coba periksa lagi tabel di Bagian 04: karena Total Float = 5 hari, keterlambatan 2 hari belum menunda proyek (31 hari). Tetapi karena Free Float = 0 hari, E (yang berbatasan langsung di hari ke-5) langsung ikut bergeser!`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Manajer proyek ingin mempercepat penyelesaian proyek dari 31 hari menjadi 28 hari. Tugas mana yang paling efektif untuk dipercepat (crashing)?`,
+        options: [
+          `Aktivitas I (Pelatihan Tim), karena durasinya pendek dan mudah ditambah instruktur.`,
+          `Aktivitas F (UAT), karena letaknya di akhir proyek.`,
+          `Aktivitas pada Jalur Kritis (A, B, atau C) karena ketiganya memiliki Total Float = 0.`
+        ],
+        correctIdx: 2,
+        explainCorrect: `Benar! Mempercepat aktivitas yang punya kelonggaran (I punya float 18 hari, F punya float 13 hari) tidak akan menggeser durasi total 31 hari. Fokuskan kompresi pada Jalur Kritis A → B → C.`,
+        explainWrong: `Hati-hati! Aktivitas F dan I punya Total Float belasan hari, jadi mempercepat keduanya tidak akan mengurangi durasi jalur terpanjang (A → B → C = 31 hari). Selalu percepat aktivitas di Jalur Kritis.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = chosen !== undefined;
+        if (hasAnswered) {
+          answeredCount++;
+          if (chosen === q.correctIdx) correctCount++;
+        }
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (idx === q.correctIdx) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          const letter = [`A`, `B`, `C`][idx];
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">
+              <span class="mono" style="font-weight: 700;">${letter}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (hasAnswered) {
+          const isOk = chosen === q.correctIdx;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isOk ? `quiz-feedback--ok` : `quiz-feedback--err`}">
+              <strong>${isOk ? `Jawaban Benar:` : `Penjelasan Guru:`}</strong> ${isOk ? q.explainCorrect : q.explainWrong}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="block block--paper">
+            <h3 style="font-size: 1.15rem; line-height: 1.35;">${q.prompt}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      const banner = document.getElementById(`quiz-score-banner`);
+      if (banner) {
+        if (answeredCount === 0) {
+          banner.textContent = `Belum ada soal terjawab (0 / ${QUIZ_QUESTIONS.length} benar)`;
+        } else {
+          banner.textContent = `Terjawab ${answeredCount} dari ${QUIZ_QUESTIONS.length} soal (${correctCount} benar)`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Latihan`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.walkthroughStep === `number`) {
+              appState.walkthroughStep = Math.max(0, Math.min(WALKTHROUGH_STEPS.length - 1, saved.walkthroughStep));
+            }
+            if (saved.simDurations && typeof saved.simDurations === `object`) {
+              TOPO_ORDER.forEach(id => {
+                const v = Number(saved.simDurations[id]);
+                if (!isNaN(v) && v >= 1 && v <= 30) appState.simDurations[id] = v;
+              });
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+            if (typeof saved.anatomyField === `string` && ANATOMY_INFO[saved.anatomyField]) {
+              appState.anatomyField = saved.anatomyField;
+            }
+          }
+        } catch (e) {
+          // Ignore restore error and fall back to defaults
+        }
+      }
+
+      updateBuildingDemo();
+      selectAnatomyField(appState.anatomyField, null);
+      renderWalkthrough();
+      renderBaselineSummary();
+      renderSimulator();
+      updatePertCalc();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Perbandingan Sistem ASA vs ORS pada Single Point Cutting Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e7f3ed;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --error-soft: #fdecea;
+      --secondary-soft: #e6eff2;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-header {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    /* Quick Orientation Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Chapter Navigation Jump Links */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+
+    /* Section Architecture */
+    .chapter {
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Asymmetric Two-Column Section Splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout--balanced {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Lecturer Aside / Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Interactive Controls & Segmented Buttons */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn[aria-pressed="true"],
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn[aria-pressed="true"]:hover,
+    .btn--active:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn--accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--accent:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Diagram Containers */
+    .viz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .viz-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .svg-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px;
+    }
+
+    /* Analogy Grid */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .analogy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .analogy-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .analogy-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--warning-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+    .analogy-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .analogy-tech {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Readout Metrics & Sliders */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+    }
+    .metric-box--gold {
+      border-left-color: var(--data-2);
+    }
+    .metric-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-box-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 110px;
+    }
+
+    /* Tool Signature Interactive Table */
+    .sig-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.sig-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .sig-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .sig-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .sig-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sig-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .sig-table tbody tr.sig-row-active {
+      background: var(--secondary-soft);
+    }
+    .sig-table tbody tr.sig-row-key td:first-child {
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Signature Pill Strip */
+    .sig-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+    }
+    .sig-token {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sig-token--highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Status Callout Banners */
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .status-banner--gold {
+      border-left-color: var(--data-2);
+      background: var(--warning-soft);
+    }
+    .status-banner--green {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .status-banner--red {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+    .status-banner h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .status-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Quiz Styling */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q {
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .quiz-opt--correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt--wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .metrics-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout--balanced {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .viz-panel {
+        padding: var(--space-md);
+      }
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER / DOSSIER HERO -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kuliah Interaktif</span>
+          <span class="dossier-meta">Teknologi Produksi 03 · Single Point Cutting Tool</span>
+        </div>
+        <span class="dossier-meta">ASA vs ORS · Panduan Langkah demi Langkah</span>
+      </div>
+
+      <h1 class="title">Memahami Sistem ASA vs ORS pada Pahat Mata Tunggal</h1>
+      <p class="standfirst">
+        Mengapa dunia pemesinan terbagi antara Sistem Amerika (ASA) dan Sistem Ortogonal (ORS)? Ikuti alur kuliah langkah demi langkah—mulai dari gaya potong, analogi bidang referensi dan sudut pahat, transformasi koordinat, aturan cepat ujian, hingga empat jenis geram.
+      </p>
+
+      <div class="summary-strip" aria-label="Ringkasan inti kuliah">
+        <article class="figure-card">
+          <span class="index-num">01 · Akar Masalah</span>
+          <p class="value">Bukan Beda Pahat, Beda Sudut Pandang</p>
+          <p>ASA mengacu pada sumbu gagang pahat; ORS memutar bidang referensi agar tegak lurus mata potong tempat gaya bekerja.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · Transformasi Kunci</span>
+          <p class="value">ψ = 90° − C<sub>s</sub></p>
+          <p><em>Approach Angle</em> (ORS) dan <em>Side Cutting Edge Angle</em> (ASA) saling melengkapi membentuk sudut siku-siku pada tampak atas.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · Trik Cepat Ujian</span>
+          <p class="value">Angka ke-6: &lt; 30° vs &gt; 40°</p>
+          <p>Jika sistem tidak ditulis di soal <em>Tool Signature</em>, nilai kedua dari terakhir &lt; 30° menandakan ASA dan &gt; 40° menandakan ORS.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- NAVIGATION JUMP LINKS -->
+    <nav class="toc-nav" aria-label="Daftar Bab Kuliah">
+      <a class="toc-link" href="#bab-1">01 · Gaya Potong &amp; Alasan ASA vs ORS</a>
+      <a class="toc-link" href="#bab-2">02 · Analogi &amp; Simulator Bidang Referensi</a>
+      <a class="toc-link" href="#bab-3">03 · Tool Signature &amp; Aturan Ujian</a>
+      <a class="toc-link" href="#bab-4">04 · Empat Jenis Geram &amp; Efek BUE</a>
+      <a class="toc-link" href="#bab-5">05 · Kuis Pemahaman</a>
+    </nav>
+
+    <!-- BAB 01 -->
+    <section id="bab-1" class="chapter" aria-labelledby="bab-1-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 01</span>
+          <span class="dossier-meta">Latar Belakang Gaya Pemesinan</span>
+        </div>
+        <span class="dossier-meta">Laboratorium vs Produksi Massal</span>
+      </div>
+
+      <h2 id="bab-1-title" class="chapter-heading">Sebelum Memilih ASA atau ORS, Lihat di Mana Gaya Pemotongan Bekerja</h2>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Di dua pertemuan awal, Anda mungkin hanya mengenal Sistem Amerika (<strong>ASA</strong>), lalu tiba-tiba mendengar pengajar lain menegaskan bahwa analisis pemesinan harus memakai <strong>ORS (Orthogonal Rake System)</strong>. Agar kebingungan ini tuntas, jangan langsung menghafal tabel sudut—kita harus bertanya dulu: <em>untuk apa sudut-sudut itu dipakai?</em>
+          </p>
+          <p>
+            Saat pahat menyayat logam—meskipun analisis Lingkaran Merchant nantinya memuat enam komponen gaya—sejatinya hanya ada <strong>dua gaya primer</strong> dalam pemesinan:
+          </p>
+          <p>
+            <strong>1. Gaya Potong (<em>F<sub>c</sub></em> — Cutting Force):</strong> Gaya ini selalu muncul tepat pada <strong>arah pemotongan</strong> (misalnya arah vertikal ke bawah saat pembubutan). Gaya inilah yang bertugas memecah struktur kristal benda kerja dan membuang material.
+          </p>
+          <p>
+            <strong>2. Gaya Dorong (<em>F<sub>t</sub></em> — Thrust Force):</strong> Tegak lurus terhadap gaya potong. Fungsinya sangat vital: menjaga pahat tetap menekan dan menempel pada benda kerja. Jika <em>F<sub>t</sub></em> kurang, pahat akan menempel lalu terlepas berulang kali (bergetar/<em>chatter</em>) sehingga pemotongan tidak stabil.
+          </p>
+          <p>
+            Gabungan <em>F<sub>c</sub></em> dan <em>F<sub>t</sub></em> menghasilkan gaya resultan <em>F<sub>r</sub></em>. Pertanyaan krusial dosen: <strong>pada bidang mana <em>F<sub>c</sub></em>, <em>F<sub>t</sub></em>, dan <em>F<sub>r</sub></em> berada?</strong> Ketiganya berada pada <strong>bidang yang tegak lurus terhadap mata potong (<em>cutting edge</em>)</strong>, <em>bukan</em> bidang yang tegak lurus terhadap sumbu gagang pahat!
+          </p>
+
+          <div class="aside-box">
+            <span class="aside-label">Catatan Dosen · Mengapa Dinamometer Tidak Cukup?</span>
+            <p>
+              Di laboratorium, kita bisa mengukur <em>F<sub>c</sub></em> dan <em>F<sub>t</sub></em> dengan <strong>dinamometer</strong>—dua pelat yang mengapit <em>strain gauge</em> di bawah <em>tool post</em> (beban mengubah panjang &rarr; hambatan listrik <em>R</em> berubah &rarr; terbaca sebagai arus). Namun dalam <strong>produksi massal</strong>, memasang dinamometer di setiap mesin akan menghancurkan produktivitas. Kita butuh model matematis (rumus Merchant) yang memprediksi gaya dari <strong>sudut rake</strong>. Di sinilah ASA (memasukkan <em>Back Rake</em>) dan ORS (memasukkan <em>Orthogonal/Normal Rake</em> agar prediksi gaya lebih akurat) berbeda pendapat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Visualizer 1 -->
+        <div class="viz-panel card-wrapper">
+          <div class="viz-header">
+            <h3 class="viz-title">Simulator Gaya Primer &amp; Metode Pengukuran</h3>
+            <span class="viz-tag" id="viz1-mode-badge">Mode: Produksi Massal</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Pilih Skenario Pengukuran</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-meas-lab" aria-pressed="false" onclick="setForceScenario('lab')">Skala Lab (Dinamometer)</button>
+              <button type="button" class="btn" id="btn-meas-mass" aria-pressed="true" onclick="setForceScenario('mass')">Produksi Massal (Rumus Sudut Rake)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Uji Kecukupan Gaya Dorong (F<sub>t</sub>)</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-ft-ok" aria-pressed="true" onclick="setThrustState('stable')">F<sub>t</sub> Cukup (Potong Stabil)</button>
+              <button type="button" class="btn" id="btn-ft-low" aria-pressed="false" onclick="setThrustState('chatter')">F<sub>t</sub> Kurang (Menempel-Lepas)</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-forces" viewBox="0 0 460 270" role="img" aria-label="Diagram gaya pemotongan F_c, F_t, dan dinamometer vs model matematis">
+              <!-- Workpiece -->
+              <rect x="24" y="34" width="140" height="190" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="94" y="60" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">BENDA KERJA</text>
+              <text x="94" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">(Pecah Kristal)</text>
+
+              <!-- Cutting Direction Arrow -->
+              <line x1="184" y1="54" x2="184" y2="112" stroke="var(--data-1)" stroke-width="2.5"/>
+              <polygon points="184,120 179,108 189,108" fill="var(--data-1)"/>
+              <text x="194" y="78" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">Arah Potong (F_c)</text>
+
+              <!-- Tool Body -->
+              <g id="svg-tool-group">
+                <polygon points="164,132 340,104 340,164 180,174" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Chip ribbon -->
+                <path id="svg-chip-path" d="M 164,132 Q 190,88 232,74 Q 254,66 266,82" fill="none" stroke="var(--data-2)" stroke-width="4" stroke-linecap="round"/>
+                <!-- Tool tip marker -->
+                <circle cx="164" cy="132" r="4.5" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Force Vectors at Tip -->
+              <g id="svg-force-vectors">
+                <!-- Fc vertical -->
+                <line x1="164" y1="132" x2="164" y2="218" stroke="var(--data-1)" stroke-width="3"/>
+                <polygon points="164,226 159,214 169,214" fill="var(--data-1)"/>
+                <text x="172" y="216" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-1)">F_c</text>
+
+                <!-- Ft horizontal -->
+                <line id="svg-ft-line" x1="164" y1="132" x2="254" y2="132" stroke="var(--data-3)" stroke-width="3"/>
+                <polygon id="svg-ft-arrow" points="262,132 250,127 250,137" fill="var(--data-3)"/>
+                <text id="svg-ft-label" x="268" y="136" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-3)">F_t (Thrust)</text>
+
+                <!-- Fr resultant -->
+                <line x1="164" y1="132" x2="246" y2="208" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3"/>
+                <polygon points="252,214 240,210 247,202" fill="var(--data-4)"/>
+                <text x="256" y="216" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">F_r (Resultan)</text>
+              </g>
+
+              <!-- Dynamometer Sandwich Layer (hidden in mass mode) -->
+              <g id="svg-dynamometer-group" opacity="0.25">
+                <rect x="270" y="176" width="166" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+                <rect x="278" y="190" width="150" height="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+                <text x="353" y="203" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-primary-container)">STRAIN GAUGE (&Delta;L &rarr; &Delta;R &rarr; I)</text>
+                <rect x="270" y="208" width="166" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+                <text x="353" y="238" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Dinamometer di bawah Tool Post</text>
+              </g>
+
+              <!-- Plane Callout Badge -->
+              <rect x="24" y="236" width="248" height="24" rx="3" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="34" y="252" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--secondary)">Bidang gaya: Tegak lurus Cutting Edge</text>
+            </svg>
+          </div>
+
+          <div id="force-readout" class="status-banner">
+            <h4>Produksi Massal: Mengapa Sudut Rake Menentukan Akurasi</h4>
+            <p>
+              Tanpa dinamometer di lini produksi, rumus Merchant menghitung <em>F<sub>c</sub></em> dan <em>F<sub>t</sub></em> dari sudut rake. ORS memilih <strong>Orthogonal/Normal Rake</strong> karena diukur tepat pada bidang gaya (tegak lurus <em>cutting edge</em>), sedangkan ASA memakai <strong>Back Rake</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 02 -->
+    <section id="bab-2" class="chapter" aria-labelledby="bab-2-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 02</span>
+          <span class="dossier-meta">Analogi Intuitif &amp; Transformasi Koordinat</span>
+        </div>
+        <span class="dossier-meta">Bidang Referensi · Rake · Relief</span>
+      </div>
+
+      <h2 id="bab-2-title" class="chapter-heading">Analogi Ruang Kuliah untuk Istilah Teknis yang Sering Membingungkan</h2>
+
+      <div class="prose-col">
+        <p>
+          Dalam kuliah aslinya, bagian geometri tiga dimensi—membedakan bidang referensi, garis normal terhadap <em>cutting edge</em>, sudut rake, sudut relief, serta transformasi koordinat—sering terasa seperti "suntikan yang menyakitkan" jika hanya dilihat sebagai garis-garis kaku. Mari kita terjemahkan keempat istilah inti tersebut dengan analogi sehari-hari sebelum memutar pahatnya secara langsung.
+        </p>
+      </div>
+
+      <!-- 4 Intuitive Analogy Cards -->
+      <div class="analogy-grid">
+        <article class="analogy-card">
+          <span class="analogy-tag">Analogi 1 · Bidang Referensi</span>
+          <h3>Posisi Kamera Fotografer</h3>
+          <p>
+            Pahat fisiknya tetap satu benda yang sama. <strong>ASA</strong> ibarat fotografer yang berdiri sejajar ubin lantai dan sumbu gagang pahat (<em>tool axis</em>). Sementara <strong>ORS</strong> ibarat fotografer yang memutar kameranya agar tepat tegak lurus menghadap bilah mata potong (<em>cutting edge</em>).
+          </p>
+          <div class="analogy-tech">
+            <strong>Makna Teknis:</strong> Pada bidang horizontal, ASA memakai sumbu memanjang dan melintang pahat, sedangkan ORS memakai bidang yang tegak lurus terhadap sisi pemotong (<em>cutting edge</em>).
+          </div>
+        </article>
+
+        <article class="analogy-card">
+          <span class="analogy-tag">Analogi 2 · Sudut Rake</span>
+          <h3>Kemiringan Seluncuran Geram</h3>
+          <p>
+            Permukaan atas pahat (<em>rake face</em>) adalah "perosotan" tempat geram meluncur pergi. Kemiringan seluncuran ini berbeda tergantung arah jalan Anda: sejajar gagang disebut <strong>Back Rake</strong>, tegak lurus mata potong pada bidang horizontal disebut <strong>Orthogonal/Normal Rake</strong>, dan berputar mengelilingi ujung tip pahat menghasilkan kemiringan maksimum bernama <strong>British Rake</strong>.
+          </p>
+          <div class="analogy-tech">
+            <strong>Makna Teknis:</strong> Bila Anda menarik beberapa garis yang normal terhadap <em>side cutting edge</em> pada bidang horizontal, garis yang membentuk sudut terbesar dengan <em>rake face</em> itulah sudut rake ortogonal/normal.
+          </div>
+        </article>
+
+        <article class="analogy-card">
+          <span class="analogy-tag">Analogi 3 · Sudut Relief</span>
+          <h3>Tumit Sepatu yang Tidak Menyeret</h3>
+          <p>
+            Bayangkan Anda mengiris permukaan kayu atau berjalan dengan ujung sepatu menyentuh lantai—bagian tumit belakang harus sedikit terangkat agar tidak menggesek permukaan yang baru saja dilewati. Itulah fungsi <strong>End Relief</strong> dan <strong>Side Relief</strong> pada sisi samping (<em>flank</em>) pahat.
+          </p>
+          <div class="analogy-tech">
+            <strong>Makna Teknis:</strong> Sudut celah (<em>clearance</em>) antara bidang samping pahat dan permukaan benda kerja agar tidak terjadi gesekan berlebih di belakang mata potong.
+          </div>
+        </article>
+
+        <article class="analogy-card">
+          <span class="analogy-tag">Analogi 4 · Transformasi Koordinat</span>
+          <h3>Memutar Kompas di Peta yang Sama</h3>
+          <p>
+            Mengubah sistem ASA menjadi ORS bukan berarti menggerinda ulang pahat Anda—yang diputar hanyalah <strong>sistem kompas koordinatnya</strong>! Pada tampak atas, sudut mata potong samping yang diukur dari sisi gagang (<em>C<sub>s</sub></em>) dan sudut pendekatan dari sumbu benda kerja (<em>&psi;</em>) saling melengkapi menjadi 90&deg;.
+          </p>
+          <div class="analogy-tech">
+            <strong>Makna Teknis:</strong> Transformasi orientasi paling langsung antara tampak atas ASA dan ORS adalah hubungan komplementer <strong><em>&psi;</em> = 90&deg; &minus; <em>C<sub>s</sub></em></strong>.
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Geometry & Coordinate Transformation Workbench -->
+      <div class="split-layout--balanced split-layout">
+        <!-- Left Interactive SVG: Top View / Coordinate Transformation -->
+        <div class="viz-panel card-wrapper">
+          <div class="viz-header">
+            <h3 class="viz-title">Simulator Transformasi Koordinat (Tampak Atas)</h3>
+            <span class="viz-tag">Plan View · ASA &harr; ORS</span>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-head">
+              <label for="slider-cs" class="control-label">Ubah Side Cutting Edge Angle (C<sub>s</sub> — ASA)</label>
+              <span class="slider-val" id="cs-slider-label">15°</span>
+            </div>
+            <input type="range" id="slider-cs" min="5" max="35" step="1" value="15" oninput="updateCsFromSlider(this.value)">
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-plan-view" viewBox="0 0 420 280" role="img" aria-label="Tampak atas pahat menunjukkan rotasi bidang referensi ASA vs ORS dan hubungan psi = 90 - Cs">
+              <!-- Workpiece Cylinder / Feed Axis -->
+              <rect x="20" y="24" width="380" height="58" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="20" y1="53" x2="400" y2="53" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="32" y="42" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">SUMBU BENDA KERJA / ARAH FEED</text>
+
+              <!-- ASA Reference Axes (fixed to tool shank) -->
+              <line x1="210" y1="86" x2="210" y2="262" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="216" y="256" font-family="var(--font-label)" font-size="10" fill="var(--data-1)">Sumbu Pahat (Acuan ASA)</text>
+
+              <!-- Dynamic Tool Geometry Group -->
+              <g id="plan-tool-dynamic">
+                <!-- Shank Base -->
+                <path id="plan-tool-body" d="M 150,260 L 150,150 L 210,110 L 270,150 L 270,260 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Side Cutting Edge Highlight -->
+                <line id="plan-sce-line" x1="150" y1="150" x2="210" y2="110" stroke="var(--data-2)" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- ORS Orthogonal Plane (perpendicular to Side Cutting Edge) -->
+                <line id="plan-ors-plane" x1="125" y1="90" x2="235" y2="170" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3"/>
+                <!-- Tip dot -->
+                <circle id="plan-tip-dot" cx="210" cy="110" r="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Labels Updated by JS -->
+              <text id="plan-cs-text" x="108" y="182" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">C_s = 15°</text>
+              <text id="plan-psi-text" x="260" y="106" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">ψ = 75°</text>
+              <text id="plan-ors-label" x="242" y="188" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)">Bidang ORS (⊥ Cutting Edge)</text>
+            </svg>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-box-label">Side Cutting Edge (C<sub>s</sub> · ASA)</span>
+              <span class="metric-box-val" id="out-cs">15°</span>
+            </div>
+            <div class="metric-box metric-box--gold">
+              <span class="metric-box-label">Approach Angle (ψ = 90° − C<sub>s</sub> · ORS)</span>
+              <span class="metric-box-val" id="out-psi">75°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive SVG: Rake & Relief Cross-Section Explorer -->
+        <div class="viz-panel card-wrapper">
+          <div class="viz-header">
+            <h3 class="viz-title">Arah Pengukuran Sudut Rake &amp; Relief</h3>
+            <span class="viz-tag" id="rake-mode-tag">Orthogonal Rake (ORS)</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Pilih Arah Pengukuran di Atas Pahat</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-rake-back" aria-pressed="false" onclick="setRakeMode('back')">Back Rake (ASA)</button>
+              <button type="button" class="btn" id="btn-rake-ors" aria-pressed="true" onclick="setRakeMode('ors')">Orthogonal Rake (ORS)</button>
+              <button type="button" class="btn" id="btn-rake-brit" aria-pressed="false" onclick="setRakeMode('british')">British Rake</button>
+              <button type="button" class="btn" id="btn-rake-rel" aria-pressed="false" onclick="setRakeMode('relief')">Sudut Relief</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-rake-view" viewBox="0 0 420 240" role="img" aria-label="Penampang sudut rake dan sudut relief terhadap bidang referensi horizontal">
+              <!-- Horizontal Reference Plane -->
+              <line x1="40" y1="90" x2="360" y2="90" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="44" y="80" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-1)">BIDANG REFERENSI HORIZONTAL</text>
+
+              <!-- Vertical Plane (Workpiece surface line) -->
+              <line x1="120" y1="30" x2="120" y2="215" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="48" y="198" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Permukaan Kerja</text>
+
+              <!-- Tool Cross Section -->
+              <polygon id="rake-tool-poly" points="120,90 320,126 320,205 144,205" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+
+              <!-- Rake Face Highlight -->
+              <line id="rake-face-line" x1="120" y1="90" x2="320" y2="126" stroke="var(--data-2)" stroke-width="3.5"/>
+
+              <!-- Flank / Relief Highlight -->
+              <line id="relief-face-line" x1="120" y1="90" x2="144" y2="205" stroke="var(--data-3)" stroke-width="2.5"/>
+
+              <!-- Arc for Angle -->
+              <path id="rake-angle-arc" d="M 215,90 A 95,95 0 0,1 213,107" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path id="relief-angle-arc" d="M 120,165 A 75,75 0 0,0 135,163" fill="none" stroke="var(--data-3)" stroke-width="2.5" opacity="0.25"/>
+
+              <!-- Labels -->
+              <text id="rake-arc-text" x="225" y="106" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">α_o (Kemiringan Maks. ⊥ Cutting Edge)</text>
+              <text id="relief-arc-text" x="148" y="176" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--data-3)" opacity="0.4">θ (Clearance Flank)</text>
+              <circle cx="120" cy="90" r="4.5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div id="rake-explanation" class="status-banner status-banner--gold">
+            <h4>Orthogonal / Normal Rake (ORS)</h4>
+            <p>
+              Bayangkan menarik garis-garis pada bidang horizontal yang semuanya <strong>tegak lurus terhadap cutting edge</strong>. Sudut terbesar yang dibentuk garis tersebut terhadap <em>rake face</em> adalah Normal/Orthogonal Rake. Karena searah dengan bidang gaya, nilainya memberi prediksi gaya Merchant yang lebih akurat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 03 -->
+    <section id="bab-3" class="chapter" aria-labelledby="bab-3-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 03</span>
+          <span class="dossier-meta">Komparator Tool Signature &amp; Aturan Ujian</span>
+        </div>
+        <span class="dossier-meta">GATE · ESE · Analisis Merchant</span>
+      </div>
+
+      <h2 id="bab-3-title" class="chapter-heading">7 Angka Tool Signature: Posisi yang Berubah &amp; Trik Ujian dalam 5 Detik</h2>
+
+      <div class="prose-col">
+        <p>
+          Setiap pahat mata tunggal diringkas dalam <strong>7 angka berurutan</strong> (<em>Tool Signature</em>). Perhatikan bahwa urutan <strong>ORS</strong> sedikit terbalik dibandingkan <strong>ASA</strong>—terutama pada dua posisi awal dan posisi keenam (angka kedua dari terakhir). Klik baris mana saja di tabel bawah ini untuk memahami perbedaannya.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left: 7-Element Interactive Comparison Table -->
+        <div class="sig-table-wrap">
+          <table class="sig-table" aria-label="Perbandingan 7 elemen Tool Signature ASA vs ORS">
+            <thead>
+              <tr>
+                <th>Urutan</th>
+                <th>Sistem ASA</th>
+                <th>Sistem ORS</th>
+              </tr>
+            </thead>
+            <tbody id="sig-table-body">
+              <tr class="sig-row-active" tabindex="0" onclick="selectSigRow(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(0);}">
+                <td class="mono-num">01</td>
+                <td>Back Rake Angle (<em>α<sub>b</sub></em>)</td>
+                <td>Inclination Angle (<em>λ</em>)</td>
+              </tr>
+              <tr tabindex="0" onclick="selectSigRow(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(1);}">
+                <td class="mono-num">02</td>
+                <td>Side Rake Angle (<em>α<sub>s</sub></em>)</td>
+                <td>Orthogonal / Normal Rake (<em>α</em>)</td>
+              </tr>
+              <tr tabindex="0" onclick="selectSigRow(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(2);}">
+                <td class="mono-num">03</td>
+                <td>End Relief Angle (<em>θ<sub>e</sub></em>)</td>
+                <td>Orthogonal / Side Relief</td>
+              </tr>
+              <tr tabindex="0" onclick="selectSigRow(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(3);}">
+                <td class="mono-num">04</td>
+                <td>Side Relief Angle (<em>θ<sub>s</sub></em>)</td>
+                <td>End Relief Angle</td>
+              </tr>
+              <tr tabindex="0" onclick="selectSigRow(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(4);}">
+                <td class="mono-num">05</td>
+                <td>End Cutting Edge Angle (<em>C<sub>e</sub></em>)</td>
+                <td>End Cutting Edge Angle (<em>C<sub>e</sub></em>)</td>
+              </tr>
+              <tr class="sig-row-key" tabindex="0" onclick="selectSigRow(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(5);}">
+                <td class="mono-num">06 ★</td>
+                <td>Side Cutting Edge Angle (<em>C<sub>s</sub></em>)</td>
+                <td>Approach Angle (<em>ψ</em> = 90° − <em>C<sub>s</sub></em>)</td>
+              </tr>
+              <tr tabindex="0" onclick="selectSigRow(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSigRow(6);}">
+                <td class="mono-num">07</td>
+                <td>Nose Radius (<em>R</em>)</td>
+                <td>Nose Radius (<em>R</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="sig-row-detail" class="aside-box">
+            <span class="aside-label">Detail Posisi 01</span>
+            <p>
+              <strong>ASA memulai dengan Back Rake</strong> (diukur sejajar sumbu pahat), sedangkan <strong>ORS memulai dengan Angle of Inclination (<em>λ</em>)</strong> yang menggambarkan kemiringan mata potong terhadap bidang referensi. Pada pemotongan ortogonal murni di ORS, nilai <em>λ</em> = 0°.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Exam Rule Simulator -->
+        <div class="viz-panel card-wrapper">
+          <div class="viz-header">
+            <h3 class="viz-title">Detektor Cepat &amp; Keputusan Ujian Dosen</h3>
+            <span class="viz-tag">Aturan Poin 1 &amp; Poin 2</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Muat Contoh Soal Tool Signature</span>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="loadExamPreset(15, 'complete')">Soal A (8-14-6-6-10-15-0.8)</button>
+              <button type="button" class="btn" onclick="loadExamPreset(75, 'complete')">Soal B (0-12-6-6-15-75-0.8)</button>
+              <button type="button" class="btn" onclick="loadExamPreset(20, 'incomplete')">Soal C (Data Tidak Lengkap)</button>
+            </div>
+          </div>
+
+          <div class="sig-strip" aria-label="Visualisasi 7 angka tool signature">
+            <span class="sig-token" id="tok-1">8°</span>
+            <span>−</span>
+            <span class="sig-token" id="tok-2">14°</span>
+            <span>−</span>
+            <span class="sig-token">6°</span>
+            <span>−</span>
+            <span class="sig-token">6°</span>
+            <span>−</span>
+            <span class="sig-token">10°</span>
+            <span>−</span>
+            <span class="sig-token sig-token--highlight" id="tok-6">15°</span>
+            <span>−</span>
+            <span class="sig-token">0.8</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:end;">
+            <div class="control-group">
+              <label for="input-pos6" class="control-label">Nilai ke-6 (Kedua Terakhir, °)</label>
+              <input type="number" id="input-pos6" min="0" max="89" value="15" oninput="updateExamDetector(this.value)">
+            </div>
+            <div class="control-group">
+              <span class="control-label">Kelengkapan Data Soal Merchant</span>
+              <div class="btn-row">
+                <button type="button" class="btn" id="btn-data-full" aria-pressed="true" onclick="setExamDataState('complete')">Data Lengkap</button>
+                <button type="button" class="btn" id="btn-data-part" aria-pressed="false" onclick="setExamDataState('incomplete')">Data Tidak Lengkap</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="exam-rule-1" class="status-banner">
+            <h4>Poin Ujian 1 · Identifikasi Sistem: ASA (Angka ke-6 &lt; 30°)</h4>
+            <p>
+              Karena nilai kedua dari terakhir adalah <strong>15° (&lt; 30°)</strong>, soal ini pasti menggunakan <strong>Sistem ASA</strong>. Nilai 15° adalah <em>Side Cutting Edge Angle</em> (<em>C<sub>s</sub></em>), sehingga <em>Approach Angle</em>-nya adalah <em>ψ</em> = 90° − 15° = <strong>75°</strong>.
+            </p>
+          </div>
+
+          <div id="exam-rule-2" class="status-banner status-banner--green">
+            <h4>Poin Ujian 2 · Sudut Rake untuk Rumus Merchant</h4>
+            <p>
+              Karena <strong>data lengkap tersedia</strong>, jangan langsung memakai Back Rake ASA begitu saja—hitunglah <strong>Normal / Orthogonal Rake Angle</strong> dan gunakan nilai tersebut di seluruh analisis Lingkaran Merchant.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 04 -->
+    <section id="bab-4" class="chapter" aria-labelledby="bab-4-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 04</span>
+          <span class="dossier-meta">Penutup Kuliah · Pembentukan Geram</span>
+        </div>
+        <span class="dossier-meta">4 Jenis Chips &amp; Perubahan Tool Signature</span>
+      </div>
+
+      <h2 id="bab-4-title" class="chapter-heading">Mengapa Mahasiswa Perlu Mengenal 4 Jenis Geram—dan Dampak BUE pada Pahat</h2>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Di penghujung kuliah, banyak mahasiswa mengira jenis geram (<em>chips</em>) hanya ada dua atau tiga. Untuk membangun fundamental yang kuat—termasuk bagi yang membidik ujian teknik maupun riset manufaktur—kita membaginya secara luas menjadi <strong>empat jenis geram</strong>.
+          </p>
+          <p>
+            Pilih kombinasi <strong>jenis material</strong> dan <strong>kecepatan potong</strong> di panel kanan untuk mengamati bagaimana kondisi pemotongan melahirkan empat jenis geram berbeda, serta bagaimana fenomena <strong>Built-Up Edge (BUE)</strong> secara langsung mengubah geometri <em>Tool Signature</em> pahat Anda di lapangan!
+          </p>
+
+          <div class="aside-box">
+            <span class="aside-label">Jebakan Klasik · Bagaimana BUE Merusak Tool Signature?</span>
+            <p>
+              Saat memotong material ulet (<em>ductile</em>) pada <strong>kecepatan rendah</strong>, panas maksimum belum cukup berkembang untuk membuat geram mengalir licin. Akibatnya, material benda kerja yang mengalami pemecahan kristal justru <strong>terlas (<em>welded</em>) menempel di ujung mata potong</strong>. Gumpalan las inilah yang disebut <strong>Built-Up Edge (BUE)</strong>. BUE menghalangi aliran geram, <strong>mengubah Tool Signature efektif pahat</strong>, dan sesekali patah terbawa permukaan benda kerja atau geram—merusak kehalusan permukaan sekaligus mengikis material pahat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Chip Formation Explorer -->
+        <div class="viz-panel card-wrapper">
+          <div class="viz-header">
+            <h3 class="viz-title">Eksplorator 4 Jenis Geram (Chip Formation)</h3>
+            <span class="viz-tag" id="chip-type-badge">Jenis 1 · Continuous</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">1. Material Benda Kerja</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-mat-ductile" aria-pressed="true" onclick="setChipMaterial('ductile')">Ulet (Ductile)</button>
+              <button type="button" class="btn" id="btn-mat-brittle" aria-pressed="false" onclick="setChipMaterial('brittle')">Getas (Brittle)</button>
+              <button type="button" class="btn" id="btn-mat-ti" aria-pressed="false" onclick="setChipMaterial('titanium')">Konduktivitas Termal Rendah (Titanium)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Kecepatan Potong (Cutting Speed)</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-spd-high" aria-pressed="true" onclick="setChipSpeed('high')">Kecepatan Tinggi</button>
+              <button type="button" class="btn" id="btn-spd-low" aria-pressed="false" onclick="setChipSpeed('low')">Kecepatan Rendah</button>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg id="svg-chips" viewBox="0 0 440 210" role="img" aria-label="Ilustrasi pembentukan 4 jenis geram saat pemotongan">
+              <!-- Workpiece -->
+              <rect x="20" y="95" width="400" height="88" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="20" y="95" width="160" height="32" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="32" y="168" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">BENDA KERJA</text>
+
+              <!-- Tool -->
+              <polygon points="180,127 290,82 328,127" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="276" y="118" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">PAHAT</text>
+
+              <!-- Dynamic Chip Graphic -->
+              <g id="chip-graphic-layer">
+                <path d="M 180,127 Q 210,74 265,50 Q 310,32 346,56 Q 372,74 352,98" fill="none" stroke="var(--data-1)" stroke-width="7" stroke-linecap="round"/>
+              </g>
+
+              <!-- BUE Blob (visible only for ductile + low) -->
+              <path id="chip-bue-blob" d="M 172,127 Q 182,110 198,120 L 188,132 Z" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.2" opacity="0"/>
+
+              <text id="chip-svg-caption" x="20" y="28" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">Pita geram panjang &amp; kontinu (perlu chip breaker pada operasi presisi)</text>
+            </svg>
+          </div>
+
+          <div id="chip-diagnosis" class="status-banner">
+            <h4>1. Continuous Chips (Geram Kontinu)</h4>
+            <p>
+              Terbentuk saat memotong <strong>material ulet pada kecepatan tinggi</strong>. Pita panjang ini berbahaya (tajam dan dapat melukai operator) serta merusak kehalusan permukaan. Di operasi presisi, kita mematahkannya menggunakan <strong>chip breaker</strong> dengan mengontrol panjang kontak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB 05 -->
+    <section id="bab-5" class="chapter" aria-labelledby="bab-5-title">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bab 05</span>
+          <span class="dossier-meta">Evaluasi Pemahaman Kelas</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-label">Skor: 0 / 4 Dijawab</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <h2 id="bab-5-title" class="chapter-heading" style="margin:0;">Cek 4 Jebakan Klasik Kuliah Hari Ini</h2>
+        <button type="button" class="btn" id="btn-quiz-reset" onclick="resetQuiz(this)">Ulangi Kuis</button>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container">
+        <!-- Q1 -->
+        <article class="quiz-card" data-q="0">
+          <p class="quiz-q">1. Pada bidang apakah gaya primer F<sub>c</sub>, F<sub>t</sub>, dan F<sub>r</sub> benar-benar bekerja selama pemesinan?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 0, this)">A. Bidang yang tegak lurus terhadap sumbu gagang pahat (tool axis)</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 1, this)">B. Bidang yang tegak lurus terhadap mata potong (cutting edge)</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(0, 2, this)">C. Selalu sejajar permukaan dasar tool post dinamometer</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-0"></div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="quiz-card" data-q="1">
+          <p class="quiz-q">2. Apa konsekuensi utama jika Gaya Dorong (F<sub>t</sub>) terlalu kecil saat pemotongan?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 0, this)">A. Pahat menempel lalu terlepas berulang kali (getaran / tidak stabil)</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 1, this)">B. Geram otomatis berubah menjadi geram kontinu yang lebih halus</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(1, 2, this)">C. Sudut rake ortogonal berubah menjadi nol derajat</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1"></div>
+        </article>
+
+        <!-- Q3 -->
+        <article class="quiz-card" data-q="2">
+          <p class="quiz-q">3. Soal ujian menuliskan Tool Signature: 0 − 12 − 6 − 6 − 15 − 72 − 0.8 tanpa keterangan sistem. Sistem apakah ini dan berapa C<sub>s</sub>-nya?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 0, this)">A. Sistem ASA, karena nilai ke-6 adalah 72° dan C<sub>s</sub> = 72°</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 1, this)">B. Sistem ORS (karena 72° &gt; 40°), sehingga ψ = 72° dan C<sub>s</sub> = 90° − 72° = 18°</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(2, 2, this)">C. Tidak dapat ditentukan tanpa mengetahui jari-jari hidung pahat</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2"></div>
+        </article>
+
+        <!-- Q4 -->
+        <article class="quiz-card" data-q="3">
+          <p class="quiz-q">4. Mengapa Built-Up Edge (BUE) berbahaya bagi geometri pahat yang telah dirancang?</p>
+          <div class="quiz-options">
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 0, this)">A. Karena hanya muncul pada material getas dan mendinginkan mata potong</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 1, this)">B. Karena material terlas di mata potong mengubah Tool Signature efektif dan merusak permukaan saat terlepas</button>
+            <button type="button" class="btn quiz-opt" onclick="answerQuiz(3, 2, this)">C. Karena BUE menurunkan hambatan listrik strain gauge pada dinamometer</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-3"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+      <div>
+        <strong>Sumber Materi:</strong> Transkrip kuliah <em>Production Technology 03 | ASA Vs ORS | Mechanical Engineering | GATE 2024 Series</em> (GATE Wallah). Seluruh definisi, aturan ujian, hubungan sudut, dan klasifikasi empat jenis geram disusun ketat mengacu pada materi tersebut.
+      </div>
+      <div class="dossier-meta">Single Point Cutting Tool · Panduan Interaktif Mahasiswa</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Application State
+    const appState = {
+      forceScenario: 'mass',
+      thrustState: 'stable',
+      csAngle: 15,
+      rakeMode: 'ors',
+      sigRow: 0,
+      pos6: 15,
+      examData: 'complete',
+      chipMat: 'ductile',
+      chipSpeed: 'high',
+      quizAnswers: [null, null, null, null]
+    };
+
+    const sigRowDetails = [
+      {
+        label: `Detail Posisi 01 · Back Rake (ASA) vs Inclination Angle (ORS)`,
+        text: `<strong>ASA memulai dengan Back Rake Angle (<em>α<sub>b</sub></em>)</strong> yang diukur sejajar sumbu pahat. Sebaliknya, <strong>ORS memulai dengan Angle of Inclination (<em>λ</em>)</strong> yang menggambarkan kemiringan mata potong terhadap bidang referensi. Pada pemotongan ortogonal murni dalam ORS, <em>λ</em> = 0°.`
+      },
+      {
+        label: `Detail Posisi 02 · Side Rake (ASA) vs Orthogonal/Normal Rake (ORS)`,
+        text: `<strong>ASA menempatkan Side Rake Angle (<em>α<sub>s</sub></em>)</strong> di posisi kedua. <strong>ORS menempatkan Orthogonal/Normal Rake Angle (<em>α</em>)</strong> di posisi kedua—sudut rake yang diukur tegak lurus terhadap <em>cutting edge</em> dan dipakai di rumus Lingkaran Merchant bila data lengkap.`
+      },
+      {
+        label: `Detail Posisi 03 · End Relief (ASA) vs Orthogonal/Side Relief (ORS)`,
+        text: `<strong>ASA</strong> menuliskan <em>End Relief Angle</em> lebih dulu, sedangkan <strong>ORS</strong> menuliskan sudut relief sisi/ortogonal lebih dulu. Keduanya menjaga agar punggung pahat (<em>flank</em>) tidak menyeret benda kerja.`
+      },
+      {
+        label: `Detail Posisi 04 · Side Relief (ASA) vs End Relief (ORS)`,
+        text: `Urutan relief di posisi 03 dan 04 pada ORS bertukar tempat dibanding ASA: di sini <strong>ASA</strong> menuliskan <em>Side Relief Angle</em>, sedangkan <strong>ORS</strong> menuliskan <em>End Relief Angle</em>.`
+      },
+      {
+        label: `Detail Posisi 05 · End Cutting Edge Angle`,
+        text: `Posisi kelima sama pada kedua sistem: <strong>End Cutting Edge Angle (<em>C<sub>e</sub></em>)</strong>, yang menjaga sisi belakang mata potong tidak menggesek permukaan hasil pembubutan.`
+      },
+      {
+        label: `Detail Posisi 06 ★ · Kunci Pembeda ASA vs ORS`,
+        text: `Ini adalah angka kedua dari terakhir yang menjadi kunci identifikasi ujian! <strong>ASA</strong> memakai <em>Side Cutting Edge Angle</em> (<em>C<sub>s</sub></em>, umumnya &lt; 30°). <strong>ORS</strong> memakai <em>Approach Angle</em> (<em>ψ</em> = 90° − <em>C<sub>s</sub></em>, umumnya &gt; 40°).`
+      },
+      {
+        label: `Detail Posisi 07 · Nose Radius`,
+        text: `Posisi terakhir pada kedua sistem sama-sama menyatakan <strong>Nose Radius (<em>R</em>)</strong>—radius lengkungan pada ujung titik potong pahat.`
+      }
+    ];
+
+    const quizMeta = [
+      {
+        correct: 1,
+        explain: `Tepat! Dalam kuliah ditegaskan bahwa F_c, F_t, dan F_r berada pada bidang yang tegak lurus terhadap cutting edge (bukan normal terhadap sumbu pahat). Itulah alasan mengapa ORS memakai Normal/Orthogonal Rake.`
+      },
+      {
+        correct: 0,
+        explain: `Benar! Gaya dorong (F_t) berfungsi menekan pahat agar terus menempel pada benda kerja. Jika kurang, pahat akan menempel lalu lepas berulang kali sehingga bergetar.`
+      },
+      {
+        correct: 1,
+        explain: `Benar sekali! Angka ke-6 adalah 72° (> 40°), sehingga sistemnya pasti ORS dan 72° adalah Approach Angle (ψ). Maka C_s = 90° − 72° = 18°.`
+      },
+      {
+        correct: 1,
+        explain: `Tepat! Pada material ulet dengan kecepatan rendah, material terlas di mata potong menjadi BUE. Ini langsung mengubah Tool Signature efektif pahat dan merusak benda kerja serta pahat saat sebagian BUE terbawa.`
+      }
+    ];
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors outside sandbox
+      }
+    }
+
+    function setForceScenario(mode) {
+      appState.forceScenario = mode;
+      renderForceViz();
+      persistState();
+    }
+
+    function setThrustState(state) {
+      appState.thrustState = state;
+      renderForceViz();
+      persistState();
+    }
+
+    function renderForceViz() {
+      const btnLab = document.getElementById('btn-meas-lab');
+      const btnMass = document.getElementById('btn-meas-mass');
+      const btnOk = document.getElementById('btn-ft-ok');
+      const btnLow = document.getElementById('btn-ft-low');
+      const badge = document.getElementById('viz1-mode-badge');
+      const dyna = document.getElementById('svg-dynamometer-group');
+      const toolGrp = document.getElementById('svg-tool-group');
+      const ftLine = document.getElementById('svg-ft-line');
+      const ftLabel = document.getElementById('svg-ft-label');
+      const readout = document.getElementById('force-readout');
+
+      const isLab = appState.forceScenario === 'lab';
+      const isChatter = appState.thrustState === 'chatter';
+
+      if (btnLab) btnLab.setAttribute('aria-pressed', isLab ? 'true' : 'false');
+      if (btnMass) btnMass.setAttribute('aria-pressed', !isLab ? 'true' : 'false');
+      if (btnOk) btnOk.setAttribute('aria-pressed', !isChatter ? 'true' : 'false');
+      if (btnLow) btnLow.setAttribute('aria-pressed', isChatter ? 'true' : 'false');
+
+      if (badge) {
+        badge.textContent = isLab ? `Mode: Skala Lab (Dinamometer)` : `Mode: Produksi Massal (Rumus)`;
+      }
+      if (dyna) {
+        dyna.setAttribute('opacity', isLab ? '1' : '0.2');
+      }
+      if (toolGrp) {
+        toolGrp.setAttribute('transform', isChatter ? 'translate(8, -4)' : 'translate(0, 0)');
+      }
+      if (ftLine) {
+        ftLine.setAttribute('stroke-dasharray', isChatter ? '4 4' : 'none');
+        ftLine.setAttribute('stroke', isChatter ? 'var(--error)' : 'var(--data-3)');
+      }
+      if (ftLabel) {
+        ftLabel.textContent = isChatter ? `F_t Kurang (Menempel-Lepas)` : `F_t (Thrust Cukup)`;
+        ftLabel.setAttribute('fill', isChatter ? 'var(--error)' : 'var(--data-3)');
+      }
+
+      if (readout) {
+        if (isChatter) {
+          readout.className = 'status-banner status-banner--red';
+          readout.innerHTML = `<h4>Peringatan Gaya Dorong: Pahat Menempel lalu Terlepas</h4><p>Jika <em>F<sub>t</sub></em> tidak cukup kuat menahan pahat terhadap benda kerja, mata potong tidak dapat memotong stabil—ia menempel, terlepas, dan bergetar. Gaya dorong sama pentingnya dengan gaya potong!</p>`;
+        } else if (isLab) {
+          readout.className = 'status-banner status-banner--gold';
+          readout.innerHTML = `<h4>Skala Laboratorium: Dinamometer Dua Pelat + Strain Gauge</h4><p>Dua pelat mengapit <em>strain gauge</em> di bawah <em>tool post</em>. Saat beban potong bekerja, panjang berubah &rarr; hambatan <em>R</em> berubah &rarr; dikonversi menjadi arus listrik sehingga <em>F<sub>c</sub></em> dan <em>F<sub>t</sub></em> terbaca. Namun alat ini tidak praktis dipasang di pabrik produksi massal.</p>`;
+        } else {
+          readout.className = 'status-banner';
+          readout.innerHTML = `<h4>Produksi Massal: Mengapa Sudut Rake Menentukan Akurasi</h4><p>Tanpa dinamometer di lini produksi, rumus Merchant menghitung <em>F<sub>c</sub></em> dan <em>F<sub>t</sub></em> dari sudut rake. <strong>ORS</strong> memilih <em>Orthogonal/Normal Rake</em> karena diukur tepat pada bidang gaya (tegak lurus <em>cutting edge</em>), sedangkan <strong>ASA</strong> memakai <em>Back Rake</em>.</p>`;
+        }
+      }
+    }
+
+    function updateCsFromSlider(val) {
+      appState.csAngle = parseInt(val, 10) || 15;
+      renderPlanView();
+      persistState();
+    }
+
+    function renderPlanView() {
+      const cs = appState.csAngle;
+      const psi = 90 - cs;
+      const slider = document.getElementById('slider-cs');
+      const sliderLabel = document.getElementById('cs-slider-label');
+      const outCs = document.getElementById('out-cs');
+      const outPsi = document.getElementById('out-psi');
+      const sceLine = document.getElementById('plan-sce-line');
+      const orsPlane = document.getElementById('plan-ors-plane');
+      const toolBody = document.getElementById('plan-tool-body');
+      const csText = document.getElementById('plan-cs-text');
+      const psiText = document.getElementById('plan-psi-text');
+      const orsLabel = document.getElementById('plan-ors-label');
+
+      if (slider && slider.value !== String(cs)) slider.value = String(cs);
+      if (sliderLabel) sliderLabel.textContent = `${cs}°`;
+      if (outCs) outCs.textContent = `${cs}°`;
+      if (outPsi) outPsi.textContent = `${psi}°`;
+
+      // Tip fixed at (210, 110). Side cutting edge goes down-left at angle cs from vertical-ish shank edge.
+      // Let's compute exact coordinates so rotation is visually faithful:
+      // In top view, shank side runs vertically down (angle 0 from vertical = x=150).
+      // Wait: side cutting edge angle Cs is measured between side cutting edge and side of shank (vertical line).
+      // Let tip be (220, 110). Edge length L = 76.
+      // Direction from tip going down-left at angle Cs from vertical? Wait:
+      // If Cs = 0, edge goes straight along x=220? No, if tip is at (220, 110) and shank left face is at x=165:
+      // Let's place corner at (165, 165), and rotate the cutting edge tip around or place tip at (215, 105) and shoulder at (215 - 75*sin(cs), 105 + 75*cos(cs))?
+      // Better: Let shoulder be on left edge at (155, 175). Tip moves horizontally/upward! Wait:
+      // If cutting edge angle from vertical shank is Cs: dx = L * sin(cs), dy = L * cos(cs). Wait: at Cs=15°, dx=20, dy=72. That's very steep!
+      // Actually in turning top view, tool shank is vertical (feed is horizontal along workpiece).
+      // Side cutting edge angle Cs is measured from the side (vertical) line! So when Cs = 15°, the cutting edge makes 15° with the vertical line, and Approach angle ψ = 90° - 15° = 75° with the horizontal workpiece axis!
+      const rad = (cs * Math.PI) / 180;
+      const tipX = 215;
+      const tipY = 105;
+      const edgeLen = 78;
+      // Going down-left at angle Cs from vertical (down = +y, left = -x)
+      const shX = tipX - edgeLen * Math.sin(rad);
+      const shY = tipY + edgeLen * Math.cos(rad);
+      // End cutting edge going down-right (fixed Ce = 10 deg from horizontal -> angle 10 deg below +x)
+      const ceRad = (12 * Math.PI) / 180;
+      const endX = tipX + 60 * Math.cos(ceRad);
+      const endY = tipY + 60 * Math.sin(ceRad);
+
+      if (toolBody) {
+        toolBody.setAttribute('d', `M ${shX.toFixed(1)},258 L ${shX.toFixed(1)},${shY.toFixed(1)} L ${tipX},${tipY} L ${endX.toFixed(1)},${endY.toFixed(1)} L ${endX.toFixed(1)},258 Z`);
+      }
+      if (sceLine) {
+        sceLine.setAttribute('x1', shX.toFixed(1));
+        sceLine.setAttribute('y1', shY.toFixed(1));
+        sceLine.setAttribute('x2', String(tipX));
+        sceLine.setAttribute('y2', String(tipY));
+      }
+      if (orsPlane) {
+        // Perpendicular to side cutting edge at midpoint of edge
+        const midX = (tipX + shX) / 2;
+        const midY = (tipY + shY) / 2;
+        // Edge unit vector u = (-sin(cs), cos(cs)); normal unit vector n = (cos(cs), sin(cs))
+        const nx = Math.cos(rad);
+        const ny = Math.sin(rad);
+        const halfP = 68;
+        orsPlane.setAttribute('x1', (midX - halfP * nx).toFixed(1));
+        orsPlane.setAttribute('y1', (midY - halfP * ny).toFixed(1));
+        orsPlane.setAttribute('x2', (midX + halfP * nx).toFixed(1));
+        orsPlane.setAttribute('y2', (midY + halfP * ny).toFixed(1));
+
+        if (orsLabel) {
+          orsLabel.setAttribute('x', (midX + halfP * nx + 6).toFixed(1));
+          orsLabel.setAttribute('y', (midY + halfP * ny + 4).toFixed(1));
+        }
+      }
+      if (csText) {
+        csText.textContent = `C_s = ${cs}° (ASA)`;
+        csText.setAttribute('x', (shX - 78).toFixed(1));
+        csText.setAttribute('y', (shY - 12).toFixed(1));
+      }
+      if (psiText) {
+        psiText.textContent = `ψ = ${psi}° (ORS)`;
+      }
+    }
+
+    function setRakeMode(mode) {
+      appState.rakeMode = mode;
+      renderRakeView();
+      persistState();
+    }
+
+    function renderRakeView() {
+      const modes = ['back', 'ors', 'british', 'relief'];
+      const btnIds = {
+        back: 'btn-rake-back',
+        ors: 'btn-rake-ors',
+        british: 'btn-rake-brit',
+        relief: 'btn-rake-rel'
+      };
+      modes.forEach(function(m) {
+        const el = document.getElementById(btnIds[m]);
+        if (el) el.setAttribute('aria-pressed', appState.rakeMode === m ? 'true' : 'false');
+      });
+
+      const tag = document.getElementById('rake-mode-tag');
+      const rakeLine = document.getElementById('rake-face-line');
+      const relLine = document.getElementById('relief-face-line');
+      const rakeArc = document.getElementById('rake-angle-arc');
+      const relArc = document.getElementById('relief-angle-arc');
+      const rakeText = document.getElementById('rake-arc-text');
+      const relText = document.getElementById('relief-arc-text');
+      const toolPoly = document.getElementById('rake-tool-poly');
+      const exp = document.getElementById('rake-explanation');
+
+      const config = {
+        back: {
+          tag: `Back Rake (ASA)`,
+          slopeY: 112,
+          rakeOpacity: '1',
+          relOpacity: '0.25',
+          arcD: `M 215,90 A 95,95 0 0,1 214,100`,
+          rakeLabel: `α_b (Sejajar Sumbu Gagang Pahat)`,
+          bannerClass: `status-banner`,
+          title: `Back Rake Angle (Sistem ASA)`,
+          body: `Diukur pada arah sejajar sumbu gagang pahat terhadap bidang referensi horizontal. ASA memasukkan sudut ini ke rumus Lingkaran Merchant—lebih mudah diukur di gagang, tetapi tidak tepat searah bidang gaya jika mata potong miring.`
+        },
+        ors: {
+          tag: `Orthogonal Rake (ORS)`,
+          slopeY: 126,
+          rakeOpacity: '1',
+          relOpacity: '0.25',
+          arcD: `M 215,90 A 95,95 0 0,1 213,107`,
+          rakeLabel: `α_o (Kemiringan Maks. ⊥ Cutting Edge)`,
+          bannerClass: `status-banner status-banner--gold`,
+          title: `Orthogonal / Normal Rake (Sistem ORS)`,
+          body: `Bayangkan menarik beberapa garis pada bidang horizontal yang semuanya <strong>tegak lurus terhadap cutting edge</strong>. Sudut terbesar yang dibentuk garis tersebut terhadap <em>rake face</em> adalah Orthogonal/Normal Rake. Karena berada di bidang gaya, prediksi gaya potong lebih akurat.`
+        },
+        british: {
+          tag: `British Rake (Maksimum)`,
+          slopeY: 138,
+          rakeOpacity: '1',
+          relOpacity: '0.25',
+          arcD: `M 215,90 A 95,95 0 0,1 212,113`,
+          rakeLabel: `British Rake (Menyapu Radial dari Tip)`,
+          bannerClass: `status-banner`,
+          title: `British Rake (Maximum Rake dari Tool Tip)`,
+          body: `Untuk memperoleh British Rake, bayangkan Anda memutar garis ukur mengelilingi titik ujung tip pahat ke segala arah. Nilai kemiringan maksimum dengan <em>rake face</em> saat arah garis diputar dari tip disebut British Rake.`
+        },
+        relief: {
+          tag: `Sudut Relief / Clearance`,
+          slopeY: 122,
+          rakeOpacity: '0.35',
+          relOpacity: '1',
+          arcD: `M 215,90 A 95,95 0 0,1 213,105`,
+          rakeLabel: `Rake Face (Seluncuran Geram)`,
+          bannerClass: `status-banner status-banner--green`,
+          title: `End Relief & Side Relief (Ruang Napas Flank)`,
+          body: `Seperti tumit sepatu yang terangkat agar tidak menyeret lantai, sudut relief memiringkan sisi flank menjauhi permukaan benda kerja yang baru terpotong. Baik ASA maupun ORS mencantumkan kedua sudut relief ini (hanya urutannya yang bertukar).`
+        }
+      };
+
+      const c = config[appState.rakeMode] || config.ors;
+      if (tag) tag.textContent = c.tag;
+      if (toolPoly) toolPoly.setAttribute('points', `120,90 320,${c.slopeY} 320,205 144,205`);
+      if (rakeLine) {
+        rakeLine.setAttribute('y2', String(c.slopeY));
+        rakeLine.setAttribute('opacity', c.rakeOpacity);
+      }
+      if (rakeArc) {
+        rakeArc.setAttribute('d', c.arcD);
+        rakeArc.setAttribute('opacity', c.rakeOpacity);
+      }
+      if (rakeText) {
+        rakeText.textContent = c.rakeLabel;
+        rakeText.setAttribute('opacity', c.rakeOpacity);
+      }
+      if (relLine) relLine.setAttribute('stroke-width', appState.rakeMode === 'relief' ? '4' : '2.5');
+      if (relArc) relArc.setAttribute('opacity', c.relOpacity);
+      if (relText) relText.setAttribute('opacity', c.relOpacity);
+      if (exp) {
+        exp.className = c.bannerClass;
+        exp.innerHTML = `<h4>${c.title}</h4><p>${c.body}</p>`;
+      }
+    }
+
+    function selectSigRow(index) {
+      appState.sigRow = index;
+      renderSigTable();
+      persistState();
+    }
+
+    function renderSigTable() {
+      const tbody = document.getElementById('sig-table-body');
+      const detail = document.getElementById('sig-row-detail');
+      if (tbody) {
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(function(tr, idx) {
+          if (idx === appState.sigRow) {
+            tr.classList.add('sig-row-active');
+          } else {
+            tr.classList.remove('sig-row-active');
+          }
+        });
+      }
+      const item = sigRowDetails[appState.sigRow] || sigRowDetails[0];
+      if (detail) {
+        detail.innerHTML = `<span class="aside-label">${item.label}</span><p>${item.text}</p>`;
+      }
+    }
+
+    function loadExamPreset(pos6Val, dataState) {
+      appState.pos6 = pos6Val;
+      appState.examData = dataState;
+      const inp = document.getElementById('input-pos6');
+      if (inp) inp.value = String(pos6Val);
+      renderExamDetector();
+      persistState();
+    }
+
+    function updateExamDetector(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) num = 0;
+      if (num < 0) num = 0;
+      if (num > 89) num = 89;
+      appState.pos6 = num;
+      renderExamDetector();
+      persistState();
+    }
+
+    function setExamDataState(state) {
+      appState.examData = state;
+      renderExamDetector();
+      persistState();
+    }
+
+    function renderExamDetector() {
+      const pos6 = appState.pos6;
+      const isComplete = appState.examData === 'complete';
+      const btnFull = document.getElementById('btn-data-full');
+      const btnPart = document.getElementById('btn-data-part');
+      const tok1 = document.getElementById('tok-1');
+      const tok2 = document.getElementById('tok-2');
+      const tok6 = document.getElementById('tok-6');
+      const r1 = document.getElementById('exam-rule-1');
+      const r2 = document.getElementById('exam-rule-2');
+      const inp = document.getElementById('input-pos6');
+
+      if (inp && inp.value !== String(pos6)) inp.value = String(pos6);
+      if (btnFull) btnFull.setAttribute('aria-pressed', isComplete ? 'true' : 'false');
+      if (btnPart) btnPart.setAttribute('aria-pressed', !isComplete ? 'true' : 'false');
+
+      if (tok6) tok6.textContent = `${pos6}°`;
+
+      if (pos6 < 30) {
+        if (tok1) tok1.textContent = `8°`;
+        if (tok2) tok2.textContent = `14°`;
+        if (r1) {
+          r1.className = 'status-banner';
+          r1.innerHTML = `<h4>Poin Ujian 1 · Identifikasi Sistem: ASA (Angka ke-6 &lt; 30°)</h4><p>Nilai kedua dari terakhir adalah <strong>${pos6}° (&lt; 30°)</strong>. Soal ini menggunakan <strong>Sistem ASA</strong>: nilai tersebut adalah <em>Side Cutting Edge Angle</em> (<em>C<sub>s</sub></em>), sehingga <em>Approach Angle</em> (ORS) adalah <em>ψ</em> = 90° − ${pos6}° = <strong>${90 - pos6}°</strong>.</p>`;
+        }
+      } else if (pos6 > 40) {
+        if (tok1) tok1.textContent = `0°`;
+        if (tok2) tok2.textContent = `12°`;
+        if (r1) {
+          r1.className = 'status-banner status-banner--gold';
+          r1.innerHTML = `<h4>Poin Ujian 1 · Identifikasi Sistem: ORS (Angka ke-6 &gt; 40°)</h4><p>Nilai kedua dari terakhir adalah <strong>${pos6}° (&gt; 40°)</strong>. Soal ini pasti menggunakan <strong>Sistem ORS</strong>: nilai tersebut adalah <em>Approach Angle</em> (<em>ψ</em>), sehingga <em>Side Cutting Edge Angle</em> (ASA) adalah <em>C<sub>s</sub></em> = 90° − ${pos6}° = <strong>${90 - pos6}°</strong>.</p>`;
+        }
+      } else {
+        if (r1) {
+          r1.className = 'status-banner status-banner--red';
+          r1.innerHTML = `<h4>Zona Tengah (30° – 40°) · Periksa Keterangan Soal</h4><p>Angka ke-6 sebesar <strong>${pos6}°</strong> berada di rentang antara batas praktis (&lt; 30° untuk ASA dan &gt; 40° untuk ORS). Pastikan membaca keterangan sistem pada teks soal atau nilai sudut lain seperti adanya sudut inklinasi <em>λ</em> = 0°.</p>`;
+        }
+      }
+
+      if (r2) {
+        if (isComplete) {
+          r2.className = 'status-banner status-banner--green';
+          r2.innerHTML = `<h4>Poin Ujian 2 · Data Lengkap &rarr; Hitung Normal / Orthogonal Rake</h4><p>Sesuai aturan kuliah: jika data sudut pada soal <strong>lengkap</strong>, hitunglah <strong>Normal / Orthogonal Rake Angle</strong> dan gunakan di seluruh rumus Lingkaran Merchant untuk memperoleh prediksi gaya yang lebih akurat.</p>`;
+        } else {
+          r2.className = 'status-banner';
+          r2.innerHTML = `<h4>Poin Ujian 2 · Data Tidak Lengkap &rarr; Pakai Sudut Rake yang Tersedia</h4><p>Jika soal <strong>tidak memberi data lengkap</strong> untuk konversi ke Normal Rake, gunakan langsung nilai sudut rake yang diberikan di soal (misalnya <em>Back Rake</em> dari ASA) agar perhitungan tetap dapat diselesaikan.</p>`;
+        }
+      }
+    }
+
+    function setChipMaterial(mat) {
+      appState.chipMat = mat;
+      renderChipViz();
+      persistState();
+    }
+
+    function setChipSpeed(spd) {
+      appState.chipSpeed = spd;
+      renderChipViz();
+      persistState();
+    }
+
+    function renderChipViz() {
+      const matBtns = {
+        ductile: 'btn-mat-ductile',
+        brittle: 'btn-mat-brittle',
+        titanium: 'btn-mat-ti'
+      };
+      Object.keys(matBtns).forEach(function(k) {
+        const b = document.getElementById(matBtns[k]);
+        if (b) b.setAttribute('aria-pressed', appState.chipMat === k ? 'true' : 'false');
+      });
+
+      const spdHigh = document.getElementById('btn-spd-high');
+      const spdLow = document.getElementById('btn-spd-low');
+      if (spdHigh) spdHigh.setAttribute('aria-pressed', appState.chipSpeed === 'high' ? 'true' : 'false');
+      if (spdLow) spdLow.setAttribute('aria-pressed', appState.chipSpeed === 'low' ? 'true' : 'false');
+
+      const badge = document.getElementById('chip-type-badge');
+      const graphic = document.getElementById('chip-graphic-layer');
+      const bueBlob = document.getElementById('chip-bue-blob');
+      const caption = document.getElementById('chip-svg-caption');
+      const diag = document.getElementById('chip-diagnosis');
+
+      let typeKey = 'continuous';
+      if (appState.chipMat === 'titanium') {
+        typeKey = 'serrated';
+      } else if (appState.chipMat === 'brittle') {
+        typeKey = 'discontinuous';
+      } else if (appState.chipMat === 'ductile' && appState.chipSpeed === 'low') {
+        typeKey = 'bue';
+      } else {
+        typeKey = 'continuous';
+      }
+
+      const views = {
+        continuous: {
+          badge: `Jenis 1 · Continuous Chips`,
+          bueOp: '0',
+          svg: `<path d="M 180,127 Q 210,74 265,50 Q 310,32 346,56 Q 372,74 352,98" fill="none" stroke="var(--data-1)" stroke-width="7" stroke-linecap="round"/>`,
+          cap: `Pita geram panjang & kontinu (perlu chip breaker pada operasi presisi)`,
+          capColor: `var(--data-1)`,
+          banner: `status-banner`,
+          title: `1. Continuous Chips (Geram Kontinu)`,
+          text: `Terbentuk pada <strong>material ulet (ductile)</strong> dengan <strong>kecepatan potong tinggi</strong>. Pita geram panjang ini berbahaya karena sangat tajam (bisa melukai operator hingga berdarah) dan merusak <em>surface finish</em>. Solusinya: pasang <strong>chip breaker</strong> untuk mengontrol panjang kontak dan mematahkan geram.`
+        },
+        discontinuous: {
+          badge: `Jenis 2 · Discontinuous / Segmental`,
+          bueOp: '0',
+          svg: `<rect x="182" y="98" width="20" height="10" rx="2" transform="rotate(-35 192 103)" fill="var(--data-2)"/><rect x="210" y="72" width="20" height="10" rx="2" transform="rotate(-15 220 77)" fill="var(--data-2)"/><rect x="242" y="56" width="20" height="10" rx="2" transform="rotate(10 252 61)" fill="var(--data-2)"/><rect x="276" y="64" width="20" height="10" rx="2" transform="rotate(35 286 69)" fill="var(--data-2)"/>`,
+          cap: `Pecahan segmen terpisah (kebalikan kondisi geram kontinu)`,
+          capColor: `var(--tertiary)`,
+          banner: `status-banner status-banner--gold`,
+          title: `2. Discontinuous / Segmental Chips (Geram Terputus-putus)`,
+          text: `Kebalikan persis dari geram kontinu: terjadi ketika memotong <strong>material getas (brittle)</strong> pada kondisi kecepatan rendah (${appState.chipSpeed === 'high' ? 'meski kecepatan dinaikkan, sifat getas material cenderung patah bersegmen' : 'kecepatan rendah mempertegas pematahan segmen'}).`
+        },
+        bue: {
+          badge: `Jenis 3 · Continuous with BUE`,
+          bueOp: '1',
+          svg: `<path d="M 188,120 Q 218,74 268,54 Q 312,38 342,60" fill="none" stroke="var(--data-1)" stroke-width="7" stroke-linecap="round"/><circle cx="176" cy="129" r="3" fill="var(--data-4)"/><circle cx="152" cy="129" r="2.5" fill="var(--data-4)"/>`,
+          cap: `Material ulet terlas di mata potong (BUE) & mengubah Tool Signature`,
+          capColor: `var(--error)`,
+          banner: `status-banner status-banner--red`,
+          title: `3. Continuous Chips with Built-Up Edge (BUE)`,
+          text: `Terbentuk pada <strong>material ulet</strong> di <strong>kecepatan rendah</strong>. Panas maksimum belum berkembang untuk aliran mulus, sehingga material kerja terlas pada mata potong! Akibatnya: menghalangi aliran geram, <strong>mengubah Tool Signature efektif pahat</strong>, dan saat terlepas merusak benda jadi maupun material pahat.`
+        },
+        serrated: {
+          badge: `Jenis 4 · Serrated / Non-Homogeneous`,
+          bueOp: '0',
+          svg: `<path d="M 180,127 L 195,104 L 208,112 L 222,86 L 236,96 L 252,70 L 268,82 L 286,58 L 302,72" fill="none" stroke="var(--data-3)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
+          cap: `Geram bergerigi menumpuk di area potong (konsumsi energi tinggi)`,
+          capColor: `var(--data-3)`,
+          banner: `status-banner status-banner--green`,
+          title: `4. Serrated / Non-Homogeneous Chips (cth. Titanium)`,
+          text: `Material seperti <strong>Titanium</strong> memiliki <strong>konduktivitas termal sangat rendah</strong>. Panas terperangkap dan geram menumpuk di area pemesinan membentuk geram bergerigi yang tidak homogen, sehingga pemesinan mengonsumsi energi sangat besar.`
+        }
+      };
+
+      const v = views[typeKey];
+      if (badge) badge.textContent = v.badge;
+      if (bueBlob) bueBlob.setAttribute('opacity', v.bueOp);
+      if (graphic) graphic.innerHTML = v.svg;
+      if (caption) {
+        caption.textContent = v.cap;
+        caption.setAttribute('fill', v.capColor);
+      }
+      if (diag) {
+        diag.className = v.banner;
+        diag.innerHTML = `<h4>${v.title}</h4><p>${v.text}</p>`;
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx, btnEl) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik sekali lagi untuk reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = [null, null, null, null];
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      quizMeta.forEach(function(meta, qIdx) {
+        const card = container.querySelector(`.quiz-card[data-q="${qIdx}"]`);
+        const fb = document.getElementById(`quiz-fb-${qIdx}`);
+        const chosen = appState.quizAnswers[qIdx];
+
+        if (card) {
+          const opts = card.querySelectorAll('.quiz-opt');
+          opts.forEach(function(btn, oIdx) {
+            btn.classList.remove('quiz-opt--correct', 'quiz-opt--wrong');
+            if (chosen !== null) {
+              if (oIdx === meta.correct) {
+                btn.classList.add('quiz-opt--correct');
+              } else if (oIdx === chosen) {
+                btn.classList.add('quiz-opt--wrong');
+              }
+            }
+          });
+        }
+
+        if (fb) {
+          if (chosen !== null) {
+            answeredCount += 1;
+            const isRight = chosen === meta.correct;
+            if (isRight) correctCount += 1;
+            fb.classList.add('is-visible');
+            fb.style.borderLeftColor = isRight ? 'var(--positive)' : 'var(--error)';
+            fb.innerHTML = `<strong>${isRight ? 'Benar!' : 'Kurang tepat.'}</strong> ${meta.explain}`;
+          } else {
+            fb.classList.remove('is-visible');
+            fb.innerHTML = ``;
+          }
+        }
+      });
+
+      if (scoreLabel) {
+        scoreLabel.textContent = `Skor: ${correctCount} / ${quizMeta.length} Benar (${answeredCount} Dijawab)`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.forceScenario) appState.forceScenario = saved.forceScenario;
+            if (saved.thrustState) appState.thrustState = saved.thrustState;
+            if (typeof saved.csAngle === 'number') appState.csAngle = saved.csAngle;
+            if (saved.rakeMode) appState.rakeMode = saved.rakeMode;
+            if (typeof saved.sigRow === 'number') appState.sigRow = saved.sigRow;
+            if (typeof saved.pos6 === 'number') appState.pos6 = saved.pos6;
+            if (saved.examData) appState.examData = saved.examData;
+            if (saved.chipMat) appState.chipMat = saved.chipMat;
+            if (saved.chipSpeed) appState.chipSpeed = saved.chipSpeed;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 4) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to defaults
+      }
+
+      renderForceViz();
+      renderPlanView();
+      renderRakeView();
+      renderSigTable();
+      renderExamDetector();
+      renderChipViz();
+      renderQuiz();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

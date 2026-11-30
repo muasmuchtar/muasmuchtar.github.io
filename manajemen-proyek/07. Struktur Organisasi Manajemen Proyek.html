@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>Memahami Struktur Organisasi Manajemen Proyek — Panduan Interaktif Bertahap</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Fonts */
+      --font-headline: 'DM Serif Display', serif;
+      --font-body: 'Lexend', sans-serif;
+      --font-label: 'Lexend', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --orb-r: 2.25rem;
+      --orb-r-small: 1.75rem;
+      --orb-clearance: 10rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.5rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.25rem) 3.625rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 8.75rem) 4.375rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Shared Foundation Tokens */
+      --positive: #1b6553;
+      --warning: #875c06;
+      --focus: var(--primary);
+
+      /* Derived tints */
+      --mustard-wash: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --sage-wash: var(--primary-container);
+      --orange-wash: color-mix(in srgb, var(--secondary) 14%, var(--surface-container-low));
+      --teal-wash: color-mix(in srgb, var(--primary) 12%, var(--surface-container-low));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      max-width: 17ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 64ch;
+    }
+    .accent-word {
+      color: var(--secondary);
+      font-style: italic;
+    }
+    .kicker-stamp {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .north-star {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      font-weight: 500;
+      color: var(--primary);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+      border-left: 4px solid var(--secondary);
+      padding-left: var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 50ch;
+    }
+
+    /* Moderne Components */
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--mustard-wash);
+      color: var(--on-surface);
+    }
+    .leaf.is-sage {
+      border-radius: var(--leaf-mirror);
+      background: var(--sage-wash);
+    }
+    .leaf.is-cream {
+      background: var(--surface-container-low);
+    }
+    .leaf.is-mirror {
+      border-radius: var(--leaf-mirror);
+    }
+
+    .panel-ink {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: var(--ink-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background: var(--on-surface); border-color: var(--on-surface); }
+    .btn-tertiary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tertiary:hover { background: var(--surface-container-high); }
+    .btn-pill-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-pill-tab:hover { background: var(--surface-container); }
+    .btn-pill-tab[aria-pressed="true"],
+    .btn-pill-tab.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Title block with Multiplied Orbs (Treatment #2) */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .title-block > .title-inner {
+      padding-inline-end: var(--orb-clearance);
+    }
+    .roadmap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      align-items: center;
+    }
+    .roadmap-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .roadmap-link:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    /* Section spacing & dividers */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Teacher note callout */
+    .teacher-note {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .teacher-note-title {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Step 1: Interactive Spectrum */
+    .spectrum-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .spectrum-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .slider-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .balance-meter {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-track {
+      display: flex;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--ink-border);
+      background: var(--surface-container);
+    }
+    .meter-func {
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .meter-proj {
+      background: var(--data-2);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .spectrum-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-leaf-val {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+
+    /* ══ PIN CORE (Scrollytelling — verbatim sticky mechanism) ══════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 20vh 0 28vh;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 52vh;
+        top: 0;
+        background: var(--background);
+        z-index: 5;
+        padding: var(--space-sm) 0;
+        border-bottom: 2px solid var(--outline-variant);
+      }
+      .steps { padding: 4vh 0 10vh; }
+      .step { min-height: 54vh; }
+    }
+    /* ══ end PIN CORE ═══════════════════════════════════════════════════════════ */
+
+    /* Scrolly Graphic Visual Stage */
+    .org-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .org-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .org-svg-wrap {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .org-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 58vh;
+      display: block;
+    }
+    .org-node-group {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .org-edge-layer {
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .org-node-box {
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-in-out), stroke var(--dur-short) var(--ease-in-out);
+    }
+    .org-node-group:hover .org-node-box,
+    .org-node-group:focus-visible .org-node-box {
+      stroke-width: 3.5;
+    }
+    .matrix-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .node-inspector {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--surface-container-low);
+    }
+    .step-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .step-takeaway {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--mustard-wash);
+      border-left: 3px solid var(--outline);
+      font-size: 0.9375rem;
+    }
+    .step-nav-inline {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Comparison Table & Pros/Cons Cards */
+    .table-scroll {
+      overflow-x: auto;
+      border-top: 2px solid var(--outline);
+      border-bottom: 2px solid var(--outline);
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+    table.moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .moderne-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+    }
+    .moderne-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    .moderne-table tr.is-highlighted td {
+      background: var(--mustard-wash);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .pro-con-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pro-con-block {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .pro-con-block.is-hidden { display: none; }
+    .badge-pro {
+      color: var(--positive);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-con {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Step 5: Decision Laboratory */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .factor-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md);
+    }
+    .factor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .factor-val {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .factor-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .lab-chart-container {
+      min-height: 260px;
+      margin: var(--space-md) 0;
+    }
+
+    /* Step 6: Quiz & FAQ */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container); }
+    .quiz-opt.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--orange-wash);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--leaf-mirror);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback.is-try {
+      background: var(--orange-wash);
+      color: var(--on-surface);
+      border-left: 3px solid var(--error);
+    }
+
+    /* FAQ Disclosures */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    details.faq-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] summary {
+      margin-bottom: var(--space-sm);
+      color: var(--primary);
+    }
+    .faq-plus {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .spectrum-grid, .lab-grid, .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-block {
+        background-position: right -2rem top -1rem;
+      }
+      .title-block > .title-inner {
+        padding-inline-end: 0;
+        padding-top: 5.5rem;
+      }
+      .wrap { padding: 0 var(--space-md); }
+      .section-block { padding: var(--space-xl) 0; }
+      .teacher-note { grid-template-columns: 1fr; }
+    }
+
+    /* Reduced motion — keep sticky pin, drop tweens */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-block">
+    <div class="wrap title-inner">
+      <span class="kicker-stamp">Kelas Interaktif Manajemen Proyek</span>
+      <h1>Memahami Struktur Organisasi <span class="accent-word">Proyek</span> Langkah demi Langkah</h1>
+      <p class="north-star">
+        Bayangkan organisasi sebagai panggung kerja: siapa yang memegang anggaran, kepada siapa tim melapor, dan seberapa cepat keputusan diambil? Mari kita pelajari bersama secara bertahap.
+      </p>
+      <div class="teacher-note">
+        <div class="teacher-badge" aria-hidden="true">G</div>
+        <div>
+          <div class="teacher-note-title">Catatan Guru Sebelum Memulai</div>
+          <p style="margin-bottom: 0;">
+            Selamat datang di kelas visual ini! Struktur organisasi proyek adalah <strong>faktor lingkungan perusahaan</strong> (<em>enterprise environmental factor</em>) yang menentukan bagaimana proyek dijalankan. Rahasia paling mudah untuk memahaminya bukan dengan menghafal istilah, melainkan mengamati <strong>satu hal sederhana: seberapa besar wewenang yang didelegasikan pimpinan puncak kepada Manajer Proyek</strong>.
+          </p>
+        </div>
+      </div>
+      <nav class="roadmap-row" aria-label="Peta langkah pembelajaran">
+        <a class="roadmap-link" href="#langkah-1">1. Kunci Wewenang</a>
+        <a class="roadmap-link" href="#langkah-2-4">2. Peta Visual 3 Struktur</a>
+        <a class="roadmap-link" href="#langkah-perbandingan">3. Tabel &amp; Pro-Kontra</a>
+        <a class="roadmap-link" href="#langkah-5">4. Lab Pemilih Struktur</a>
+        <a class="roadmap-link" href="#langkah-6">5. Kuis &amp; Tanya Jawab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- LANGKAH 1: KONSEP DASAR & SPEKTRUM WEWENANG -->
+    <section id="langkah-1" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label-voice">Langkah 1 · Pondasi Dasar</div>
+          <h2>Siapa Sebenarnya yang Memegang <span class="accent-word">Kendali</span>?</h2>
+          <p>
+            Setiap perusahaan memiliki budaya dan cara kerja yang berbeda. Secara umum, tim proyek diorganisasikan melalui tiga kerangka utama: <strong>Fungsional</strong>, <strong>Projectized</strong>, atau <strong>Matriks</strong> (yang terbagi lagi menjadi Lemah, Seimbang, dan Kuat).
+          </p>
+        </div>
+
+        <div class="spectrum-grid">
+          <div class="spectrum-controls">
+            <div class="panel-ink">
+              <div class="slider-field">
+                <label class="slider-label" for="spectrum-slider">
+                  Geser atau pilih posisi pada Spektrum Wewenang untuk melihat pergeseran peran:
+                </label>
+                <input type="range" id="spectrum-slider" min="0" max="4" step="1" value="2" oninput="setSpectrumFromSlider(this.value)">
+              </div>
+              <div class="pill-group" role="group" aria-label="Pilih tipe struktur pada spektrum" style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-pill-tab" data-spec="0" onclick="setSpectrum(0)">Fungsional</button>
+                <button type="button" class="btn btn-pill-tab" data-spec="1" onclick="setSpectrum(1)">Matriks Lemah</button>
+                <button type="button" class="btn btn-pill-tab is-active" data-spec="2" onclick="setSpectrum(2)">Matriks Seimbang</button>
+                <button type="button" class="btn btn-pill-tab" data-spec="3" onclick="setSpectrum(3)">Matriks Kuat</button>
+                <button type="button" class="btn btn-pill-tab" data-spec="4" onclick="setSpectrum(4)">Projectized</button>
+              </div>
+            </div>
+
+            <div class="balance-meter" aria-live="polite">
+              <div class="meter-labels">
+                <span id="meter-func-label">Manajer Fungsional: 50%</span>
+                <span id="meter-proj-label">Manajer Proyek: 50%</span>
+              </div>
+              <div class="meter-track" role="img" aria-label="Perbandingan proporsi wewenang antara Manajer Fungsional dan Manajer Proyek">
+                <div class="meter-func" id="meter-func-bar" style="width: 50%;"></div>
+                <div class="meter-proj" id="meter-proj-bar" style="width: 50%;"></div>
+              </div>
+              <p id="spectrum-teacher-tip" style="margin-top: var(--space-md); margin-bottom: 0; font-size: 0.95rem;"></p>
+            </div>
+          </div>
+
+          <div class="spectrum-readout">
+            <div class="leaf">
+              <div class="label-voice">Sebutan Peran PM</div>
+              <div class="stat-leaf-val" id="spec-title">Manajer Proyek</div>
+              <p id="spec-title-desc" style="margin-bottom: 0; font-size: 0.92rem;"></p>
+            </div>
+            <div class="leaf is-sage">
+              <div class="label-voice">Pemegang Anggaran &amp; Keputusan</div>
+              <div class="stat-leaf-val" id="spec-budget">Berbagi Setara</div>
+              <p id="spec-budget-desc" style="margin-bottom: 0; font-size: 0.92rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2-4: STICKY SCROLLYTELLING INTERACTIVE ORG CHART -->
+    <section id="langkah-2-4" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label-voice">Langkah 2 hingga 4 · Visualisasi Bertahap</div>
+          <h2>Melihat Cara Kerja Tiga Struktur Secara <span class="accent-word">Langsung</span></h2>
+          <p>
+            Gulir kartu penjelasan di sebelah kanan (atau di bawah pada layar kecil) untuk menyaksikan bagaimana garis pelaporan, posisi Manajer Proyek, dan jalur komunikasi berubah bentuk dari satu struktur ke struktur berikutnya. Anda juga dapat mengeklik kotak peran mana saja pada bagan untuk membaca catatan khususnya.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <!-- STICKY GRAPHIC -->
+          <figure class="scrolly-graphic">
+            <div class="org-stage">
+              <div class="org-stage-bar">
+                <div>
+                  <span class="chip" id="org-step-chip">Tahap 1 / 6</span>
+                  <strong id="org-stage-title" style="margin-left: var(--space-sm); font-size: 1rem;">Struktur Fungsional</strong>
+                </div>
+                <div class="pill-group" aria-label="Loncat cepat ke tahap visualisasi">
+                  <button type="button" class="btn btn-pill-tab" data-jump="0" onclick="jumpToStep(0)">Fungsional</button>
+                  <button type="button" class="btn btn-pill-tab" data-jump="2" onclick="jumpToStep(2)">Projectized</button>
+                  <button type="button" class="btn btn-pill-tab" data-jump="4" onclick="jumpToStep(4)">Matriks</button>
+                </div>
+              </div>
+
+              <!-- Matrix Sub-type interactive bar (visible on beat 5) -->
+              <div class="matrix-subbar" id="matrix-subbar" style="display: none;">
+                <span class="label-voice">Uji Variasi Matriks:</span>
+                <div class="pill-group">
+                  <button type="button" class="btn btn-pill-tab" data-msub="weak" onclick="setMatrixSub('weak')">Lemah</button>
+                  <button type="button" class="btn btn-pill-tab is-active" data-msub="balanced" onclick="setMatrixSub('balanced')">Seimbang</button>
+                  <button type="button" class="btn btn-pill-tab" data-msub="strong" onclick="setMatrixSub('strong')">Kuat</button>
+                </div>
+              </div>
+
+              <div class="org-svg-wrap">
+                <svg id="org-svg" viewBox="0 0 640 420" role="img" aria-label="Diagram interaktif struktur organisasi manajemen proyek">
+                  <defs>
+                    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                    </marker>
+                    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"></path>
+                    </marker>
+                    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Silo boxes (Beats 0 & 1) -->
+                  <g id="layer-silos" class="org-edge-layer">
+                    <rect x="30" y="95" width="170" height="275" rx="14" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                    <text x="115" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">Departemen SDM</text>
+
+                    <rect x="235" y="95" width="170" height="275" rx="14" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                    <text x="320" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">Departemen Keuangan</text>
+
+                    <rect x="440" y="95" width="170" height="275" rx="14" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                    <text x="525" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">Departemen Operasi</text>
+                  </g>
+
+                  <!-- Silo Barriers (Beat 1) -->
+                  <g id="layer-silo-walls" class="org-edge-layer" opacity="0">
+                    <line x1="217" y1="108" x2="217" y2="345" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="8 5"></line>
+                    <rect x="172" y="210" width="90" height="24" rx="12" fill="var(--secondary)"></rect>
+                    <text x="217" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-primary)">Sekat Divisi</text>
+
+                    <line x1="422" y1="108" x2="422" y2="345" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="8 5"></line>
+                    <rect x="377" y="210" width="90" height="24" rx="12" fill="var(--secondary)"></rect>
+                    <text x="422" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-primary)">Sekat Divisi</text>
+                  </g>
+
+                  <!-- Projectized Team Boxes (Beats 2 & 3) -->
+                  <g id="layer-proj-boxes" class="org-edge-layer" opacity="0">
+                    <rect x="45" y="95" width="255" height="275" rx="14" fill="var(--orange-wash)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                    <text x="172" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">Tim Khusus Proyek A (Kendali Penuh PM)</text>
+
+                    <rect x="340" y="95" width="255" height="275" rx="14" fill="var(--orange-wash)" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+                    <text x="467" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="var(--secondary)">Tim Khusus Proyek B (Kendali Penuh PM)</text>
+                  </g>
+
+                  <!-- Edges: Functional (Beats 0, 1, 4, 5) -->
+                  <g id="layer-edges-func" class="org-edge-layer">
+                    <!-- CEO to MFs -->
+                    <path id="edge-ceo-mf1" d="M 320 62 L 320 82 L 115 82 L 115 104" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></path>
+                    <path id="edge-ceo-mf2" d="M 320 62 L 320 104" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></path>
+                    <path id="edge-ceo-mf3" d="M 320 62 L 320 82 L 525 82 L 525 104" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></path>
+                    <!-- MFs to Staff -->
+                    <line id="ef1" x1="115" y1="158" x2="115" y2="195" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+                    <line id="ef2" x1="115" y1="242" x2="115" y2="276" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+
+                    <line id="ef3" x1="320" y1="158" x2="320" y2="195" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+                    <line id="ef4" x1="320" y1="242" x2="320" y2="276" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+
+                    <line id="ef5" x1="525" y1="158" x2="525" y2="195" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+                    <line id="ef6" x1="525" y1="242" x2="525" y2="276" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-teal)"></line>
+                  </g>
+
+                  <!-- Edges: Coordinator inquiry in Functional (Beat 0) -->
+                  <g id="layer-edges-coord" class="org-edge-layer">
+                    <path d="M 555 58 C 585 88, 585 112, 575 122" fill="none" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"></path>
+                    <text x="530" y="79" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Koordinasi Terbatas</text>
+                  </g>
+
+                  <!-- Edges: Projectized (Beats 2 & 3) -->
+                  <g id="layer-edges-proj" class="org-edge-layer" opacity="0">
+                    <path d="M 320 62 L 320 82 L 172 82 L 172 104" fill="none" stroke="var(--secondary)" stroke-width="3" marker-end="url(#arrow-orange)"></path>
+                    <path d="M 320 62 L 320 82 L 467 82 L 467 104" fill="none" stroke="var(--secondary)" stroke-width="3" marker-end="url(#arrow-orange)"></path>
+
+                    <!-- PM1 to its 3 staff -->
+                    <path d="M 172 158 L 172 178 L 105 178 L 105 195" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></path>
+                    <line x1="172" y1="158" x2="172" y2="275" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></line>
+                    <path d="M 172 158 L 172 178 L 240 178 L 240 195" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></path>
+
+                    <!-- PM2 to its 3 staff -->
+                    <path d="M 467 158 L 467 178 L 400 178 L 400 195" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></path>
+                    <line x1="467" y1="158" x2="467" y2="275" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></line>
+                    <path d="M 467 158 L 467 178 L 535 178 L 535 195" fill="none" stroke="var(--secondary)" stroke-width="2.5" marker-end="url(#arrow-orange)"></path>
+                  </g>
+
+                  <!-- Edges: Matrix Vertical + Horizontal (Beats 4 & 5) -->
+                  <g id="layer-edges-matrix" class="org-edge-layer" opacity="0">
+                    <!-- Vertical Functional lines (aligned to Matrix columns: 235, 390, 545) -->
+                    <path d="M 390 62 L 390 80 L 235 80 L 235 104" fill="none" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></path>
+                    <line x1="390" y1="62" x2="390" y2="104" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></line>
+                    <path d="M 390 62 L 390 80 L 545 80 L 545 104" fill="none" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></path>
+
+                    <line x1="235" y1="158" x2="235" y2="292" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></line>
+                    <line x1="390" y1="158" x2="390" y2="292" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></line>
+                    <line x1="545" y1="158" x2="545" y2="292" stroke="var(--primary)" stroke-width="2.5" class="m-vert" marker-end="url(#arrow-teal)"></line>
+
+                    <!-- Horizontal Project Manager lines (sideways) -->
+                    <line x1="152" y1="220" x2="540" y2="220" stroke="var(--secondary)" stroke-width="2.5" class="m-horiz" marker-end="url(#arrow-orange)"></line>
+                    <line x1="156" y1="312" x2="540" y2="312" stroke="var(--secondary)" stroke-width="2.5" class="m-horiz" marker-end="url(#arrow-orange)"></line>
+                  </g>
+
+                  <!-- Projectized Risk Callout (Beat 3) -->
+                  <g id="layer-proj-risk" class="org-edge-layer" opacity="0">
+                    <rect x="140" y="376" width="360" height="32" rx="16" fill="var(--mustard-wash)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                    <text x="320" y="396" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">Keputusan Kilat — namun tim cemas setelah proyek selesai</text>
+                  </g>
+
+                  <!-- Matrix Legend Callout (Beats 4 & 5) -->
+                  <g id="layer-matrix-legend" class="org-edge-layer" opacity="0">
+                    <rect x="95" y="376" width="480" height="32" rx="16" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                    <text id="matrix-legend-text" x="335" y="396" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">Vertikal (Teal): Manajer Fungsional · Horizontal (Oranye): Manajer Proyek</text>
+                  </g>
+
+                  <!-- PERSISTENT NODES (repositioned by transform) -->
+                  <!-- CEO -->
+                  <g id="node-ceo" class="org-node-group" role="button" tabindex="0" transform="translate(245, 14)" onclick="inspectNode('ceo')" onkeydown="handleNodeKey(event, 'ceo')">
+                    <rect class="org-node-box" width="150" height="46" rx="23" fill="var(--on-surface)"></rect>
+                    <text x="75" y="21" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--background)">Pimpinan Puncak</text>
+                    <text x="75" y="36" text-anchor="middle" font-size="9.5" fill="var(--surface-container)">Direksi / CEO</text>
+                  </g>
+
+                  <!-- Functional Managers -->
+                  <g id="node-mf1" class="org-node-group" role="button" tabindex="0" transform="translate(45, 110)" onclick="inspectNode('mf')" onkeydown="handleNodeKey(event, 'mf')">
+                    <rect class="org-node-box" width="140" height="48" rx="12" fill="var(--primary)"></rect>
+                    <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary)">Manajer SDM</text>
+                    <text x="70" y="37" text-anchor="middle" font-size="9.5" fill="var(--primary-container)">Manajer Fungsional</text>
+                  </g>
+
+                  <g id="node-mf2" class="org-node-group" role="button" tabindex="0" transform="translate(250, 110)" onclick="inspectNode('mf')" onkeydown="handleNodeKey(event, 'mf')">
+                    <rect class="org-node-box" width="140" height="48" rx="12" fill="var(--primary)"></rect>
+                    <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary)">Manajer Keuangan</text>
+                    <text x="70" y="37" text-anchor="middle" font-size="9.5" fill="var(--primary-container)">Manajer Fungsional</text>
+                  </g>
+
+                  <g id="node-mf3" class="org-node-group" role="button" tabindex="0" transform="translate(455, 110)" onclick="inspectNode('mf')" onkeydown="handleNodeKey(event, 'mf')">
+                    <rect class="org-node-box" width="140" height="48" rx="12" fill="var(--primary)"></rect>
+                    <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary)">Manajer Operasi</text>
+                    <text x="70" y="37" text-anchor="middle" font-size="9.5" fill="var(--primary-container)">Manajer Fungsional</text>
+                  </g>
+
+                  <!-- Project Managers -->
+                  <g id="node-pm1" class="org-node-group" role="button" tabindex="0" transform="translate(465, 16)" onclick="inspectNode('pm')" onkeydown="handleNodeKey(event, 'pm')">
+                    <rect id="pm1-rect" class="org-node-box" width="136" height="46" rx="12" fill="var(--surface-container)" stroke-dasharray="4 3"></rect>
+                    <text id="pm1-title" x="68" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">Koordinator Proyek</text>
+                    <text id="pm1-sub" x="68" y="36" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Wewenang Terbatas</text>
+                  </g>
+
+                  <g id="node-pm2" class="org-node-group" role="button" tabindex="0" transform="translate(395, 110)" opacity="0" onclick="inspectNode('pm')" onkeydown="handleNodeKey(event, 'pm')">
+                    <rect id="pm2-rect" class="org-node-box" width="140" height="46" rx="12" fill="var(--secondary)"></rect>
+                    <text id="pm2-title" x="70" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary)">Manajer Proyek B</text>
+                    <text id="pm2-sub" x="70" y="36" text-anchor="middle" font-size="9.5" fill="var(--surface-container-low)">Kendali Proyek B</text>
+                  </g>
+
+                  <!-- Staff Nodes (6 specialists) -->
+                  <g id="node-s1" class="org-node-group" role="button" tabindex="0" transform="translate(55, 200)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf SDM 1</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+                  <g id="node-s2" class="org-node-group" role="button" tabindex="0" transform="translate(55, 282)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf SDM 2</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+
+                  <g id="node-s3" class="org-node-group" role="button" tabindex="0" transform="translate(260, 200)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf Keuangan 1</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+                  <g id="node-s4" class="org-node-group" role="button" tabindex="0" transform="translate(260, 282)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf Keuangan 2</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+
+                  <g id="node-s5" class="org-node-group" role="button" tabindex="0" transform="translate(465, 200)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf Operasi 1</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+                  <g id="node-s6" class="org-node-group" role="button" tabindex="0" transform="translate(465, 282)" onclick="inspectNode('staff')" onkeydown="handleNodeKey(event, 'staff')">
+                    <rect class="org-node-box" width="120" height="40" rx="20" fill="var(--surface-container-low)"></rect>
+                    <text x="60" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">Staf Operasi 2</text>
+                    <text x="60" y="32" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Spesialis</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="node-inspector" id="node-inspector" aria-live="polite">
+                <strong>Petunjuk Interaktif:</strong> Klik salah satu kotak peran pada bagan di atas (Pimpinan Puncak, Manajer Fungsional, Manajer Proyek, atau Staf) untuk melihat tugasnya pada tahap ini.
+              </div>
+            </div>
+          </figure>
+
+          <!-- SCROLL STEPS -->
+          <div class="steps" id="steps"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: PERBANDINGAN MENDALAM & PRO-KONTRA -->
+    <section id="langkah-perbandingan" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label-voice">Langkah 4+ · Rangkuman Perbandingan</div>
+          <h2>Menimbang Kelebihan dan <span class="accent-word">Tantangan</span> Tiap Struktur</h2>
+          <p>
+            Tidak ada struktur yang sempurna untuk segala situasi. Setiap pilihan membawa konsekuensi pada wewenang Manajer Proyek, kejelasan jalur pelaporan, serta kelancaran komunikasi lintas tim.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="moderne-table" aria-label="Perbandingan lima variasi struktur organisasi proyek">
+            <thead>
+              <tr>
+                <th>Tipe Struktur</th>
+                <th>Wewenang Manajer Proyek</th>
+                <th>Pengendali Anggaran</th>
+                <th>Peran Manajer Fungsional</th>
+                <th>Sifat Komunikasi &amp; Keputusan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fungsional</strong></td>
+                <td>Sangat terbatas (Koordinator / Ekspeditor)</td>
+                <td>Manajer Fungsional</td>
+                <td>Penuh di tiap departemen</td>
+                <td>Sangat baik di dalam divisi, lambat antar-divisi</td>
+              </tr>
+              <tr>
+                <td><strong>Matriks Lemah</strong></td>
+                <td>Rendah (cenderung koordinator)</td>
+                <td>Manajer Fungsional</td>
+                <td>Dominan atas proyek</td>
+                <td>Rentan tertunda jika kepentingan divisi mendominasi</td>
+              </tr>
+              <tr class="is-highlighted">
+                <td><strong>Matriks Seimbang</strong></td>
+                <td>Sedang hingga setara</td>
+                <td>Dibagi antara PM &amp; MF</td>
+                <td>Berbagi kuasa secara seimbang</td>
+                <td>Perlu keselarasan erat untuk mencegah konflik dua bos</td>
+              </tr>
+              <tr>
+                <td><strong>Matriks Kuat</strong></td>
+                <td>Tinggi hingga dominan</td>
+                <td>Manajer Proyek</td>
+                <td>Menyediakan staf spesialis</td>
+                <td>Eksekusi cepat dan fleksibel tanpa birokrasi berlebih</td>
+              </tr>
+              <tr>
+                <td><strong>Projectized</strong></td>
+                <td>Penuh / Total</td>
+                <td>Manajer Proyek</td>
+                <td>Tidak ada atau sangat terbatas</td>
+                <td>Pelaporan tunggal, komunikasi tajam, keputusan kilat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-xl);">
+          <h3 style="margin: 0;">Bedah Kelebihan &amp; Kekurangan Utama</h3>
+          <div class="pill-group" role="group" aria-label="Saring tampilan kelebihan dan kekurangan">
+            <button type="button" class="btn btn-pill-tab is-active" data-pcfilter="all" onclick="filterProCon('all')">Tampilkan Semua</button>
+            <button type="button" class="btn btn-pill-tab" data-pcfilter="pro" onclick="filterProCon('pro')">Fokus Kelebihan</button>
+            <button type="button" class="btn btn-pill-tab" data-pcfilter="con" onclick="filterProCon('con')">Fokus Tantangan</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="procon-grid">
+          <article class="leaf">
+            <span class="chip">1 · Fungsional</span>
+            <h3 style="margin-top: var(--space-sm);">Rumah Para Spesialis</h3>
+            <p style="font-size: 0.92rem; margin-bottom: 0;">Cocok untuk operasi rutin berkelanjutan seperti manufaktur dan produksi.</p>
+            <div class="pro-con-block" data-kind="pro">
+              <div class="badge-pro">Kelebihan</div>
+              <ul class="pro-con-list">
+                <li>Karyawan dikelompokkan sesuai pengetahuan &amp; keahliannya.</li>
+                <li>Tanggung jawab dan jalur pelaporan jelas menuju kepala divisi.</li>
+                <li>Jenjang karier di dalam bidang keahliannya terarah jelas.</li>
+                <li>Komunikasi dan kerja sama di dalam departemen sangat baik.</li>
+              </ul>
+            </div>
+            <div class="pro-con-block" data-kind="con">
+              <div class="badge-con">Tantangan</div>
+              <ul class="pro-con-list">
+                <li>Pekerjaan berulang berisiko menimbulkan kejenuhan atau kemalasan.</li>
+                <li>Konflik internal bisa muncul saat promosi jabatan antar-rekan.</li>
+                <li>Manajer fungsional cenderung hanya fokus pada departemennya sendiri.</li>
+                <li>Komunikasi antar-departemen lemah dan keputusan terhambat birokrasi.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="leaf is-sage">
+            <span class="chip">2 · Projectized</span>
+            <h3 style="margin-top: var(--space-sm);">Satu Tim, Satu Misi</h3>
+            <p style="font-size: 0.92rem; margin-bottom: 0;">Loyalitas dibangun untuk proyek itu sendiri, bukan pada divisi fungsional.</p>
+            <div class="pro-con-block" data-kind="pro">
+              <div class="badge-pro">Kelebihan</div>
+              <ul class="pro-con-list">
+                <li>Garis wewenang jelas dan tegas di bawah Manajer Proyek.</li>
+                <li>Komunikasi kuat berkat sistem pelaporan tunggal (satu komando).</li>
+                <li>Fleksibel dalam mengambil kompromi (<em>trade-off</em>) dan keputusan cepat.</li>
+              </ul>
+            </div>
+            <div class="pro-con-block" data-kind="con">
+              <div class="badge-con">Tantangan</div>
+              <ul class="pro-con-list">
+                <li>Kekuasaan besar berisiko membuat Manajer Proyek bersikap arogan.</li>
+                <li>Lingkungan kerja penuh tekanan karena selalu diburu tenggat (<em>milestone</em>).</li>
+                <li>Rasa tidak aman kerja (<em>job insecurity</em>) saat proyek berakhir.</li>
+                <li>Biaya gaji staf dan peralatan membengkak jika durasi proyek molor.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="leaf">
+            <span class="chip">3 · Matriks</span>
+            <h3 style="margin-top: var(--space-sm);">Gabungan Dua Kekuatan</h3>
+            <p style="font-size: 0.92rem; margin-bottom: 0;">Berbagi keahlian spesialis lintas proyek sembari menjaga struktur departemen.</p>
+            <div class="pro-con-block" data-kind="pro">
+              <div class="badge-pro">Kelebihan</div>
+              <ul class="pro-con-list">
+                <li>Komunikasi lintas fungsi meningkat signifikan.</li>
+                <li>Pemanfaatan sumber daya ahli jauh lebih efisien dan optimal.</li>
+                <li>Mudah beradaptasi saat prioritas di dalam proyek berubah.</li>
+              </ul>
+            </div>
+            <div class="pro-con-block" data-kind="con">
+              <div class="badge-con">Tantangan</div>
+              <ul class="pro-con-list">
+                <li>Kebingungan peran, tanggung jawab, dan garis pelaporan ganda.</li>
+                <li>Potensi konflik antara Manajer Proyek dan Manajer Fungsional.</li>
+                <li>Tingkat birokrasi tinggi dapat memperlambat pengambilan keputusan.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 5: LABORATORIUM MEMILIH STRUKTUR -->
+    <section id="langkah-5" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label-voice">Langkah 5 · Simulasi Praktik</div>
+          <h2>Laboratorium <span class="accent-word">Pemilihan</span> Struktur Proyek</h2>
+          <p>
+            Bagaimana cara perusahaan menentukan struktur mana yang paling tepat? Sesuaikan enam faktor penentu di bawah ini—atau pilih skenario contoh—untuk melihat rekomendasi struktur dan alasan di baliknya.
+          </p>
+        </div>
+
+        <div style="margin-bottom: var(--space-lg);">
+          <div class="label-voice" style="margin-bottom: var(--space-xs);">Coba Skenario Nyata:</div>
+          <div class="pill-group">
+            <button type="button" class="btn btn-tertiary" onclick="applyLabPreset('manufacturing')">Pabrik Manufaktur Rutin</button>
+            <button type="button" class="btn btn-tertiary" onclick="applyLabPreset('crossdiv')">Proyek Transformasi Lintas Divisi</button>
+            <button type="button" class="btn btn-tertiary" onclick="applyLabPreset('rapid')">Peluncuran Produk Cepat &amp; Terfokus</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-sliders">
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-complexity">1. Kompleksitas Lintas Fungsi</label>
+                <span class="factor-val" id="val-complexity">3</span>
+              </div>
+              <input type="range" id="fac-complexity" min="1" max="5" step="1" value="3" oninput="updateLabFactor('complexity', this.value)">
+              <div class="factor-hints"><span>1 · Rutin Satu Divisi</span><span>5 · Sangat Lintas Divisi</span></div>
+            </div>
+
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-spec">2. Spesialisasi Keahlian Tim</label>
+                <span class="factor-val" id="val-spec">3</span>
+              </div>
+              <input type="range" id="fac-spec" min="1" max="5" step="1" value="3" oninput="updateLabFactor('spec', this.value)">
+              <div class="factor-hints"><span>1 · Generalis / Proyek</span><span>5 · Spesialis Mendalam</span></div>
+            </div>
+
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-resource">3. Ketersediaan Sumber Daya</label>
+                <span class="factor-val" id="val-resource">3</span>
+              </div>
+              <input type="range" id="fac-resource" min="1" max="5" step="1" value="3" oninput="updateLabFactor('resource', this.value)">
+              <div class="factor-hints"><span>1 · Harus Berbagi Tim</span><span>5 · Tim Khusus Tersedia</span></div>
+            </div>
+
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-culture">4. Budaya Organisasi</label>
+                <span class="factor-val" id="val-culture">3</span>
+              </div>
+              <input type="range" id="fac-culture" min="1" max="5" step="1" value="3" oninput="updateLabFactor('culture', this.value)">
+              <div class="factor-hints"><span>1 · Hierarkis Tradisional</span><span>5 · Otonom &amp; Gesit</span></div>
+            </div>
+
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-duration">5. Fokus Durasi &amp; Tenggat</label>
+                <span class="factor-val" id="val-duration">3</span>
+              </div>
+              <input type="range" id="fac-duration" min="1" max="5" step="1" value="3" oninput="updateLabFactor('duration', this.value)">
+              <div class="factor-hints"><span>1 · Operasi Berkelanjutan</span><span>5 · Proyek Berbatas Waktu</span></div>
+            </div>
+
+            <div class="factor-box">
+              <div class="factor-top">
+                <label class="slider-label" for="fac-stakeholder">6. Ekspektasi Pemangku Kepentingan</label>
+                <span class="factor-val" id="val-stakeholder">3</span>
+              </div>
+              <input type="range" id="fac-stakeholder" min="1" max="5" step="1" value="3" oninput="updateLabFactor('stakeholder', this.value)">
+              <div class="factor-hints"><span>1 · Stabilitas &amp; Standar</span><span>5 · Kecepatan Eksekusi</span></div>
+            </div>
+          </div>
+
+          <div class="panel-ink" aria-live="polite">
+            <div class="label-voice">Hasil Analisis Laboratorium</div>
+            <h3 id="lab-winner-title" style="font-family: var(--font-headline); font-size: 1.9rem; color: var(--primary); margin-top: var(--space-xs);">Matriks Seimbang</h3>
+            <p id="lab-winner-summary" style="font-size: 0.95rem; margin-bottom: var(--space-sm);"></p>
+
+            <div class="lab-chart-container">
+              <svg id="lab-chart-svg" viewBox="0 0 460 230" role="img" aria-label="Grafik batang tingkat kecocokan lima struktur organisasi"></svg>
+            </div>
+
+            <div class="leaf is-sage" style="padding: var(--space-md);">
+              <div class="label-voice" style="color: var(--on-primary-container);">Nasihat Guru untuk Pilihan Ini</div>
+              <p id="lab-teacher-advice" style="margin: var(--space-xs) 0 0; font-size: 0.93rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 6: KUIS PEMAHAMAN & TANYA JAWAB -->
+    <section id="langkah-6" class="section-block" style="border-bottom: none;">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="label-voice">Langkah 6 · Cek Pemahaman &amp; Tanya Jawab</div>
+          <h2>Uji Pemahaman Bersama <span class="accent-word">Guru</span></h2>
+          <p>
+            Sebelum menutup sesi belajar, mari uji intuisi Anda lewat empat kasus singkat berikut, lalu simak rangkuman tanya jawab untuk memperkuat ingatan.
+          </p>
+        </div>
+
+        <div class="quiz-grid">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+              <span class="chip" id="quiz-score-badge">Skor Anda: 0 / 4</span>
+              <button type="button" class="btn btn-tertiary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+            </div>
+            <div id="quiz-container"></div>
+          </div>
+
+          <aside>
+            <div class="panel-ink" style="margin-bottom: var(--space-lg);">
+              <div class="label-voice">Pertanyaan yang Sering Diajukan (FAQ)</div>
+              <h3 style="margin-top: var(--space-xs);">Ringkasan Cepat</h3>
+              <div class="faq-list" style="margin-top: var(--space-md);">
+                <details class="faq-item" open>
+                  <summary>Apa inti perbedaan Fungsional, Projectized, dan Matriks? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                  <p style="margin-bottom: 0; font-size: 0.93rem;">Fungsional memusatkan wewenang pada Manajer Fungsional; Projectized memberikan wewenang penuh kepada Manajer Proyek; sedangkan Matriks menggabungkan keduanya melalui sistem pelaporan ganda (dua atasan).</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Kapan struktur Fungsional paling tepat digunakan? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                  <p style="margin-bottom: 0; font-size: 0.93rem;">Saat perusahaan mengutamakan spesialisasi keahlian, proses yang terstandarisasi, dan pengendalian mutu yang seragam—misalnya pada operasi manufaktur dan produksi berkelanjutan.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Mengapa struktur Matriks sering disebut memiliki “dua bos”? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                  <p style="margin-bottom: 0; font-size: 0.93rem;">Karena wewenang Manajer Fungsional mengalir vertikal ke bawah (mengatur bidang keahlian &amp; karier), sementara wewenang Manajer Proyek mengalir horizontal ke samping (mengatur tugas proyek).</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Bagaimana dampak Matriks Kuat vs. Matriks Lemah pada proyek? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                  <p style="margin-bottom: 0; font-size: 0.93rem;">Pada Matriks Kuat, proyek berjalan lebih cepat dan fleksibel karena PM berwenang mengambil keputusan tanpa konsultasi panjang. Pada Matriks Lemah, kepentingan departemen sering mendominasi sehingga memicu keterlambatan atau konflik prioritas.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Mengapa ekspektasi pemangku kepentingan memengaruhi struktur? <span class="faq-plus" aria-hidden="true">+</span></summary>
+                  <p style="margin-bottom: 0; font-size: 0.93rem;">Penyelarasan struktur dengan tata kelola dan norma keputusan yang diharapkan pemangku kepentingan akan mengurangi gesekan birokrasi dan meningkatkan peluang keberhasilan proyek.</p>
+                </details>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" style="border-top: 2px solid var(--outline); padding-top: var(--space-lg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+      <div>
+        <strong>Panduan Pembelajaran Interaktif Struktur Organisasi Proyek</strong><br>
+        Disusun dalam Bahasa Indonesia untuk membantu pemahaman bertahap mengenai tipe Fungsional, Projectized, dan Matriks.
+      </div>
+      <div>
+        Sumber materi: <em>Project Management Structure &amp; Organizational Types</em> oleh Academy for International Modern Studies (AIMS).
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA MODEL (backtick template literals for safety)
+    // ═══════════════════════════════════════════════════════════════════════════
+    const SPECTRUM_DATA = [
+      {
+        name: `Struktur Fungsional`,
+        funcPct: 95,
+        projPct: 5,
+        pmTitle: `Koordinator / Ekspeditor`,
+        pmTitleDesc: `PM tidak memiliki peran formal atau hanya berstatus koordinator yang harus meminta izin kepala divisi.`,
+        budget: `Manajer Fungsional`,
+        budgetDesc: `Seluruh wewenang, alokasi anggaran, dan pengambilan keputusan berada di tangan kepala departemen.`,
+        tip: `Guru: “Bayangkan pabrik manufaktur yang stabil. Semua bekerja rapi di dalam departemennya masing-masing, tetapi proyek lintas divisi terasa berat karena koordinator tidak punya kuasa penuh.”`
+      },
+      {
+        name: `Matriks Lemah`,
+        funcPct: 75,
+        projPct: 25,
+        pmTitle: `Koordinator Proyek`,
+        pmTitleDesc: `PM mulai hadir dalam tim lintas divisi, namun kekuasaannya masih jauh di bawah Manajer Fungsional.`,
+        budget: `Dominan Fungsional`,
+        budgetDesc: `Kepala departemen tetap memegang kendali utama atas anggaran serta prioritas tugas karyawan.`,
+        tip: `Guru: “Di Matriks Lemah, perusahaan mencoba bekerja lintas divisi tanpa melepas kendali kepala bagian. Hati-hati, proyek bisa tertunda jika kepentingan departemen mengalahkan target proyek!”`
+      },
+      {
+        name: `Matriks Seimbang`,
+        funcPct: 50,
+        projPct: 50,
+        pmTitle: `Manajer Proyek`,
+        pmTitleDesc: `Peran Manajer Proyek diakui setara dengan Manajer Fungsional dalam mengatur alur kerja tim proyek.`,
+        budget: `Berbagi Setara`,
+        budgetDesc: `Kekuasaan, pengawasan, dan alokasi sumber daya dibagi secara seimbang antara PM dan kepala divisi.`,
+        tip: `Guru: “Inilah titik temu paling adil: spesialis tidak kehilangan rumah departemennya, sementara proyek tetap punya pemimpin. Kuncinya adalah komunikasi yang jernih agar tidak terjadi kebingungan dua bos.”`
+      },
+      {
+        name: `Matriks Kuat`,
+        funcPct: 25,
+        projPct: 75,
+        pmTitle: `Manajer Proyek Penuh`,
+        pmTitleDesc: `Keseimbangan kekuasaan condong ke arah tanggung jawab Manajer Proyek sebagai penggerak utama hasil.`,
+        budget: `Manajer Proyek`,
+        budgetDesc: `PM memegang anggaran proyek dan berwenang mengambil keputusan cepat tanpa konsultasi berbelit.`,
+        tip: `Guru: “Pada Matriks Kuat, proyek bergerak jauh lebih gesit! Manajer Fungsional berperan sebagai penyedia tenaga ahli, sementara PM leluasa menavigasi prioritas harian proyek.”`
+      },
+      {
+        name: `Struktur Projectized`,
+        funcPct: 5,
+        projPct: 95,
+        pmTitle: `Manajer Proyek (Otoritas Penuh)`,
+        pmTitleDesc: `Setiap anggota tim melapor langsung kepada Manajer Proyek; loyalitas tertuju pada proyek itu sendiri.`,
+        budget: `Manajer Proyek Penuh`,
+        budgetDesc: `Manajer Proyek mengendalikan seluruh anggaran, kompromi teknis, dan jadwal; manajer fungsional hampir tidak berperan.`,
+        tip: `Guru: “Ini seperti tim ekspedisi khusus! Keputusan bisa diambil dalam hitungan menit. Namun setelah misi proyek selesai, anggota tim sering cemas karena belum tentu punya divisi asal untuk kembali.”`
+      }
+    ];
+
+    const STEPS = [
+      {
+        stageTitle: `Fungsional · Rumah Para Spesialis`,
+        badge: `Tahap 1 · Fungsional`,
+        title: `1. Struktur Fungsional: Karyawan Berkumpul Berdasarkan Keahlian`,
+        body: `Mari kita mulai dari bentuk paling klasik. Di struktur Fungsional, perusahaan dibagi ke dalam departemen khusus seperti SDM, Keuangan, dan Operasi. Setiap departemen dipimpin oleh seorang Manajer Fungsional yang ahli di bidang yang sama. Semua staf melapor lurus ke atas kepada kepala divisinya, sementara Koordinator Proyek hanya berada di pinggir dengan wewenang terbatas.`,
+        takeaway: `Inti Pelajaran: Kualitas dan keseragaman kinerja sangat terjaga, sehingga ideal untuk operasi rutin seperti manufaktur dan produksi.`
+      },
+      {
+        stageTitle: `Fungsional · Tantangan Sekat Divisi`,
+        badge: `Tahap 2 · Dinamika Fungsional`,
+        title: `2. Kuat di Dalam, Lambat Saat Lintas Departemen`,
+        body: `Perhatikan garis putus-putus oranye di antara ketiga departemen pada bagan. Komunikasi dan kerja sama di dalam satu divisi memang luar biasa solid. Namun karena Manajer Fungsional cenderung hanya memperhatikan departemennya sendiri, koordinasi antar-tim menjadi lemah dan pengambilan keputusan proyek sering tersendat birokrasi hierarki.`,
+        takeaway: `Inti Pelajaran: Pengulangan tugas yang sama juga dapat memicu kejenuhan staf serta konflik internal saat ada promosi jabatan.`
+      },
+      {
+        stageTitle: `Projectized · Fokus Penuh pada Proyek`,
+        badge: `Tahap 3 · Projectized`,
+        title: `3. Struktur Projectized: Semua Melapor ke Manajer Proyek`,
+        body: `Sekarang lihat perubahan dramatis di bagan! Struktur Projectized adalah kebalikan dari Fungsional. Sekat departemen menghilang; para spesialis dari SDM, Keuangan, dan Operasi ditarik masuk ke dalam tim khusus Proyek A dan Proyek B. Seluruh wewenang, anggaran, dan keputusan kini dipegang Manajer Proyek dengan sistem pelaporan tunggal.`,
+        takeaway: `Inti Pelajaran: Tujuan utamanya adalah menumbuhkan loyalitas penuh terhadap proyek, menghasilkan keputusan cepat dan fleksibel.`
+      },
+      {
+        stageTitle: `Projectized · Kecepatan vs. Ketegangan`,
+        badge: `Tahap 4 · Realitas Projectized`,
+        title: `4. Keputusan Kilat, Namun Waspadai Risiko Pasca-Proyek`,
+        body: `Dengan jalur komando tunggal, tidak ada lagi perselisihan antar-divisi. Akan tetapi, kekuasaan besar dapat memicu sikap arogan pada pemimpin, dan tenggat waktu (milestone) yang ketat menciptakan tekanan kerja tinggi. Ketika proyek berakhir, anggota tim rentan merasa tidak aman akan kelanjutan kariernya, dan biaya staf bisa membengkak jika proyek molor.`,
+        takeaway: `Inti Pelajaran: Kecepatan tinggi membutuhkan manajemen beban stres serta perencanaan penempatan tim setelah proyek usai.`
+      },
+      {
+        stageTitle: `Matriks · Dua Atasan, Satu Tim`,
+        badge: `Tahap 5 · Matriks`,
+        title: `5. Struktur Matriks: Menggabungkan Kelebihan Keduanya`,
+        body: `Bagaimana jika kita ingin keahlian spesialis tetap terawat di departemen, namun proyek juga berjalan lincah? Lahirlah struktur Matriks! Pada bagan, wewenang Manajer Fungsional mengalir vertikal ke bawah (panah teal), sementara wewenang Manajer Proyek mengalir horizontal ke samping (panah oranye). Karyawan berbakat dibagikan lintas proyek sesuai kebutuhan.`,
+        takeaway: `Inti Pelajaran: Karyawan memiliki “dua bos”. Komunikasi lintas fungsi membaik dan sumber daya lebih hemat, walau peran harus didefinisikan jelas agar tidak membingungkan.`
+      },
+      {
+        stageTitle: `Matriks · Lemah, Seimbang, dan Kuat`,
+        badge: `Tahap 6 · Tiga Variasi Matriks`,
+        title: `6. Siapa Bos yang Lebih Berkuasa di Dalam Matriks?`,
+        body: `Dalam struktur Matriks, bos mana yang lebih dominan bergantung pada jenis matriksnya. Coba klik tombol “Lemah”, “Seimbang”, atau “Kuat” di bagian atas bagan! Amati bagaimana ketebalan panah vertikal (Manajer Fungsional) dan panah horizontal (Manajer Proyek) berubah sesuai pembagian kekuasaannya.`,
+        takeaway: `Inti Pelajaran: Matriks Kuat memberi kecepatan eksekusi tinggi bagi PM, sedangkan Matriks Lemah rentan tertunda bila kepentingan divisi mendominasi.`
+      }
+    ];
+
+    const NODE_INFO = {
+      ceo: `Pimpinan Puncak (Direksi/CEO): Menentukan budaya organisasi dan seberapa besar wewenang yang rela didelegasikan kepada Manajer Proyek.`,
+      mf: `Manajer Fungsional: Ahli bidang tertentu (SDM, Keuangan, Operasi). Mengatur keahlian, jenjang karier, dan standar mutu—kekuasaannya penuh di struktur Fungsional dan berbagi di Matriks.`,
+      pm: `Manajer Proyek: Pemimpin pencapaian target proyek. Hanya berstatus koordinator di Fungsional, berbagi kendali di Matriks, dan memegang otoritas penuh di Projectized.`,
+      staff: `Anggota Tim Spesialis: Di Fungsional melapor ke 1 kepala divisi; di Projectized melapor ke 1 Manajer Proyek; di Matriks melapor ke 2 atasan sekaligus (vertikal & horizontal).`
+    };
+
+    const LAB_PRESETS = {
+      manufacturing: { complexity: 1, spec: 5, resource: 2, culture: 1, duration: 1, stakeholder: 1 },
+      crossdiv:      { complexity: 4, spec: 4, resource: 2, culture: 3, duration: 3, stakeholder: 3 },
+      rapid:         { complexity: 5, spec: 2, resource: 5, culture: 5, duration: 5, stakeholder: 5 }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: `1. Di sebuah perusahaan manufaktur, seorang koordinator proyek tidak boleh memindahkan staf atau mengubah anggaran tanpa izin Kepala Divisi Produksi. Struktur apakah ini?`,
+        options: [
+          `Struktur Projectized`,
+          `Struktur Fungsional`,
+          `Matriks Kuat`,
+          `Matriks Seimbang`
+        ],
+        correct: 1,
+        okMsg: `Tepat sekali! Dalam struktur Fungsional, seluruh wewenang dan anggaran dipegang Manajer Fungsional, sedangkan peran proyek hanya sebatas koordinator atau ekspeditor.`,
+        errMsg: `Belum tepat. Petunjuk utamanya adalah tidak adanya kendali anggaran/staf pada koordinator proyek dan dominasi penuh Kepala Divisi—itu ciri khas Struktur Fungsional.`
+      },
+      {
+        q: `2. Sebuah tim proyek merasakan tekanan tenggat waktu yang sangat tinggi, namun seluruh keputusan teknis bisa diambil dalam hitungan jam karena semua anggota melapor langsung ke Manajer Proyek. Apa risiko utama struktur ini?`,
+        options: [
+          `Komunikasi antar-departemen terlalu lambat karena sekat birokrasi`,
+          `Karyawan bingung karena memiliki dua atasan sekaligus`,
+          `Tim merasa cemas kehilangan pekerjaan ketika proyek berakhir dan biaya membengkak bila proyek molor`,
+          `Manajer Fungsional terlalu mendominasi anggaran proyek`
+        ],
+        correct: 2,
+        okMsg: `Benar! Itu adalah struktur Projectized—keputusannya cepat dan pelaporannya tunggal, tetapi anggota tim rentan mengalami ketidakpastian karier saat proyek selesai.`,
+        errMsg: `Kurang tepat. Situasi pelaporan tunggal ke Manajer Proyek adalah ciri Projectized, sehingga risikonya adalah stres tenggat waktu, pembengkakan biaya jika molor, dan kecemasan pasca-proyek.`
+      },
+      {
+        q: `3. Mengapa struktur Matriks digambarkan memiliki aliran wewenang vertikal dan horizontal?`,
+        options: [
+          `Karena wewenang Manajer Fungsional mengalir vertikal ke bawah, sedangkan wewenang Manajer Proyek mengalir horizontal ke samping`,
+          `Karena CEO melapor langsung kepada staf spesialis di lapangan`,
+          `Karena seluruh departemen dibubarkan setiap enam bulan sekali`,
+          `Karena hanya proyek berbiaya rendah yang menggunakan struktur matriks`
+        ],
+        correct: 0,
+        okMsg: `Hebat! Garis vertikal berasal dari Manajer Fungsional di atas, sedangkan garis horizontal mengalir dari Manajer Proyek di samping—sehingga karyawan memiliki dua atasan.`,
+        errMsg: `Coba perhatikan lagi diagram Matriks: atasan fungsional memberi arahan vertikal dari atas, dan Manajer Proyek memberi arahan horizontal dari samping.`
+      },
+      {
+        q: `4. Perusahaan ingin menggabungkan efisiensi berbagi tenaga ahli lintas departemen, tetapi tetap memberi Manajer Proyek kelincahan dan otoritas utama untuk eksekusi cepat. Pilihan terbaik adalah…`,
+        options: [
+          `Struktur Fungsional`,
+          `Matriks Lemah`,
+          `Matriks Kuat`,
+          `Operasi Birokrasi Vertikal`
+        ],
+        correct: 2,
+        okMsg: `Sempurna! Matriks Kuat menjaga tenaga ahli tetap terhubung dengan departemennya sambil mencondongkan kekuasaan kepada Manajer Proyek agar eksekusi proyek lebih cepat dan fleksibel.`,
+        errMsg: `Hampir! Jika ingin berbagi spesialis lintas divisi (Matriks) namun tetap memberi wewenang utama dan kecepatan keputusan kepada PM, pilihannya adalah Matriks Kuat.`
+      }
+    ];
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STATE & PERSISTENCE
+    // ═══════════════════════════════════════════════════════════════════════════
+    let appState = {
+      spectrumIdx: 2,
+      currentStep: 0,
+      matrixSub: `balanced`,
+      proConFilter: `all`,
+      lab: { complexity: 3, spec: 3, resource: 3, culture: 3, duration: 3, stakeholder: 3 },
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 1: SPECTRUM LOGIC (dedicated handlers for slider & buttons)
+    // ═══════════════════════════════════════════════════════════════════════════
+    function applySpectrumUI(idx) {
+      const i = Math.max(0, Math.min(4, Number(idx) || 0));
+      appState.spectrumIdx = i;
+      const d = SPECTRUM_DATA[i];
+
+      const slider = document.getElementById('spectrum-slider');
+      if (slider) slider.value = String(i);
+
+      document.querySelectorAll('[data-spec]').forEach(function(btn) {
+        const active = Number(btn.dataset.spec) === i;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const fBar = document.getElementById('meter-func-bar');
+      const pBar = document.getElementById('meter-proj-bar');
+      if (fBar) fBar.style.width = d.funcPct + '%';
+      if (pBar) pBar.style.width = d.projPct + '%';
+
+      const fLbl = document.getElementById('meter-func-label');
+      const pLbl = document.getElementById('meter-proj-label');
+      if (fLbl) fLbl.textContent = 'Manajer Fungsional: ' + d.funcPct + '%';
+      if (pLbl) pLbl.textContent = 'Manajer Proyek: ' + d.projPct + '%';
+
+      const tip = document.getElementById('spectrum-teacher-tip');
+      if (tip) tip.textContent = d.tip;
+
+      const tEl = document.getElementById('spec-title');
+      const tdEl = document.getElementById('spec-title-desc');
+      const bEl = document.getElementById('spec-budget');
+      const bdEl = document.getElementById('spec-budget-desc');
+      if (tEl) tEl.textContent = d.pmTitle;
+      if (tdEl) tdEl.textContent = d.pmTitleDesc;
+      if (bEl) bEl.textContent = d.budget;
+      if (bdEl) bdEl.textContent = d.budgetDesc;
+    }
+
+    function setSpectrum(idx) {
+      applySpectrumUI(idx);
+      persistState();
+    }
+
+    function setSpectrumFromSlider(val) {
+      applySpectrumUI(val);
+      persistState();
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2-4: PERSISTENT SVG ORG CHART + SCROLLYTELLING
+    // ═══════════════════════════════════════════════════════════════════════════
+    function setElAttr(id, attr, val) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute(attr, val);
+    }
+
+    function setOpacity(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.style.opacity = String(val);
+    }
+
+    function buildGraphic() {
+      // Initial SVG structure is declared in HTML; ensure initial transforms/states
+      updateMatrixLinesStyle();
+    }
+
+    function updateMatrixLinesStyle() {
+      const sub = appState.matrixSub;
+      const verts = document.querySelectorAll('.m-vert');
+      const horizs = document.querySelectorAll('.m-horiz');
+      const legend = document.getElementById('matrix-legend-text');
+      const pm1Sub = document.getElementById('pm1-sub');
+
+      document.querySelectorAll('[data-msub]').forEach(function(b) {
+        const active = b.dataset.msub === sub;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      let vWidth = '2.5', hWidth = '2.5', vDash = 'none', hDash = 'none';
+      let legendTxt = 'Matriks Seimbang: Wewenang Vertikal & Horizontal sama kuat';
+      let pmTxt = 'Kuasa Setara (50/50)';
+
+      if (sub === 'weak') {
+        vWidth = '4'; hWidth = '1.5'; hDash = '5 4';
+        legendTxt = 'Matriks Lemah: Manajer Fungsional (Vertikal) lebih dominan';
+        pmTxt = 'Koordinator (25%)';
+      } else if (sub === 'strong') {
+        vWidth = '1.5'; hWidth = '4'; vDash = '5 4';
+        legendTxt = 'Matriks Kuat: Manajer Proyek (Horizontal) memimpin eksekusi';
+        pmTxt = 'Otoritas Utama (75%)';
+      }
+
+      verts.forEach(function(p) {
+        p.setAttribute('stroke-width', vWidth);
+        p.setAttribute('stroke-dasharray', vDash);
+      });
+      horizs.forEach(function(p) {
+        p.setAttribute('stroke-width', hWidth);
+        p.setAttribute('stroke-dasharray', hDash);
+      });
+      if (legend && appState.currentStep === 5) legend.textContent = legendTxt;
+      if (pm1Sub && appState.currentStep === 5) pm1Sub.textContent = pmTxt;
+    }
+
+    function setMatrixSub(sub) {
+      appState.matrixSub = sub;
+      updateMatrixLinesStyle();
+      persistState();
+    }
+
+    function renderGraphic(i) {
+      appState.currentStep = i;
+      const s = STEPS[i];
+      const chip = document.getElementById('org-step-chip');
+      const stageTitle = document.getElementById('org-stage-title');
+      if (chip) chip.textContent = 'Tahap ' + (i + 1) + ' / ' + STEPS.length;
+      if (stageTitle) stageTitle.textContent = s.stageTitle;
+
+      const mSubBar = document.getElementById('matrix-subbar');
+      if (mSubBar) mSubBar.style.display = (i === 5) ? 'flex' : 'none';
+
+      // Jump button highlight
+      let jumpKey = 0;
+      if (i === 2 || i === 3) jumpKey = 2;
+      if (i === 4 || i === 5) jumpKey = 4;
+      document.querySelectorAll('[data-jump]').forEach(function(btn) {
+        btn.classList.toggle('is-active', Number(btn.dataset.jump) === jumpKey);
+      });
+
+      // Mode 1: Functional (i === 0 or 1)
+      if (i === 0 || i === 1) {
+        setOpacity('layer-silos', 1);
+        setOpacity('layer-silo-walls', i === 1 ? 1 : 0);
+        setOpacity('layer-proj-boxes', 0);
+        setOpacity('layer-edges-func', 1);
+        setOpacity('layer-edges-coord', 1);
+        setOpacity('layer-edges-proj', 0);
+        setOpacity('layer-edges-matrix', 0);
+        setOpacity('layer-proj-risk', 0);
+        setOpacity('layer-matrix-legend', 0);
+
+        setElAttr('node-ceo', 'transform', 'translate(245, 14)');
+        setElAttr('node-mf1', 'transform', 'translate(45, 110)');
+        setElAttr('node-mf2', 'transform', 'translate(250, 110)');
+        setElAttr('node-mf3', 'transform', 'translate(455, 110)');
+        setOpacity('node-mf1', 1); setOpacity('node-mf2', 1); setOpacity('node-mf3', 1);
+
+        setElAttr('node-pm1', 'transform', 'translate(465, 16)');
+        setElAttr('pm1-rect', 'fill', 'var(--surface-container)');
+        setElAttr('pm1-rect', 'stroke-dasharray', '4 3');
+        setElAttr('pm1-title', 'fill', 'var(--on-surface)');
+        setElAttr('pm1-sub', 'fill', 'var(--on-surface-variant)');
+        const pm1Title = document.getElementById('pm1-title');
+        const pm1Sub = document.getElementById('pm1-sub');
+        if (pm1Title) pm1Title.textContent = 'Koordinator Proyek';
+        if (pm1Sub) pm1Sub.textContent = 'Wewenang Terbatas';
+
+        setOpacity('node-pm2', 0);
+        setElAttr('node-pm2', 'transform', 'translate(395, 110)');
+
+        setElAttr('node-s1', 'transform', 'translate(55, 200)');
+        setElAttr('node-s2', 'transform', 'translate(55, 282)');
+        setElAttr('node-s3', 'transform', 'translate(260, 200)');
+        setElAttr('node-s4', 'transform', 'translate(260, 282)');
+        setElAttr('node-s5', 'transform', 'translate(465, 200)');
+        setElAttr('node-s6', 'transform', 'translate(465, 282)');
+      }
+
+      // Mode 2: Projectized (i === 2 or 3)
+      if (i === 2 || i === 3) {
+        setOpacity('layer-silos', 0);
+        setOpacity('layer-silo-walls', 0);
+        setOpacity('layer-proj-boxes', 1);
+        setOpacity('layer-edges-func', 0);
+        setOpacity('layer-edges-coord', 0);
+        setOpacity('layer-edges-proj', 1);
+        setOpacity('layer-edges-matrix', 0);
+        setOpacity('layer-proj-risk', i === 3 ? 1 : 0);
+        setOpacity('layer-matrix-legend', 0);
+
+        setElAttr('node-ceo', 'transform', 'translate(245, 14)');
+        setOpacity('node-mf1', 0.14); setOpacity('node-mf2', 0.14); setOpacity('node-mf3', 0.14);
+        setElAttr('node-mf1', 'transform', 'translate(15, 16)');
+        setElAttr('node-mf2', 'transform', 'translate(485, 16)');
+        setElAttr('node-mf3', 'transform', 'translate(485, 16)');
+
+        setElAttr('node-pm1', 'transform', 'translate(102, 110)');
+        setElAttr('pm1-rect', 'fill', 'var(--secondary)');
+        setElAttr('pm1-rect', 'stroke-dasharray', 'none');
+        setElAttr('pm1-title', 'fill', 'var(--on-primary)');
+        setElAttr('pm1-sub', 'fill', 'var(--surface-container-low)');
+        const pm1Title = document.getElementById('pm1-title');
+        const pm1Sub = document.getElementById('pm1-sub');
+        if (pm1Title) pm1Title.textContent = 'Manajer Proyek A';
+        if (pm1Sub) pm1Sub.textContent = 'Otoritas Penuh';
+
+        setOpacity('node-pm2', 1);
+        setElAttr('node-pm2', 'transform', 'translate(397, 110)');
+
+        // Team A (s1, s3, s5) and Team B (s2, s4, s6)
+        setElAttr('node-s1', 'transform', 'translate(48, 200)');
+        setElAttr('node-s3', 'transform', 'translate(112, 280)');
+        setElAttr('node-s5', 'transform', 'translate(178, 200)');
+
+        setElAttr('node-s2', 'transform', 'translate(344, 200)');
+        setElAttr('node-s4', 'transform', 'translate(407, 280)');
+        setElAttr('node-s6', 'transform', 'translate(472, 200)');
+      }
+
+      // Mode 3: Matrix (i === 4 or 5)
+      if (i === 4 || i === 5) {
+        setOpacity('layer-silos', 0);
+        setOpacity('layer-silo-walls', 0);
+        setOpacity('layer-proj-boxes', 0);
+        setOpacity('layer-edges-func', 0);
+        setOpacity('layer-edges-coord', 0);
+        setOpacity('layer-edges-proj', 0);
+        setOpacity('layer-edges-matrix', 1);
+        setOpacity('layer-proj-risk', 0);
+        setOpacity('layer-matrix-legend', 1);
+
+        setElAttr('node-ceo', 'transform', 'translate(315, 14)');
+        setElAttr('node-mf1', 'transform', 'translate(165, 110)');
+        setElAttr('node-mf2', 'transform', 'translate(320, 110)');
+        setElAttr('node-mf3', 'transform', 'translate(475, 110)');
+        setOpacity('node-mf1', 1); setOpacity('node-mf2', 1); setOpacity('node-mf3', 1);
+
+        setElAttr('node-pm1', 'transform', 'translate(16, 198)');
+        setElAttr('pm1-rect', 'fill', 'var(--secondary)');
+        setElAttr('pm1-rect', 'stroke-dasharray', 'none');
+        setElAttr('pm1-title', 'fill', 'var(--on-primary)');
+        setElAttr('pm1-sub', 'fill', 'var(--surface-container-low)');
+        const pm1Title = document.getElementById('pm1-title');
+        const pm1Sub = document.getElementById('pm1-sub');
+        if (pm1Title) pm1Title.textContent = 'Manajer Proyek A';
+        if (pm1Sub) pm1Sub.textContent = 'Wewenang Horizontal';
+
+        setOpacity('node-pm2', 1);
+        setElAttr('node-pm2', 'transform', 'translate(16, 290)');
+
+        // Matrix 3x2 grid aligned to 235, 390, 545
+        setElAttr('node-s1', 'transform', 'translate(175, 200)');
+        setElAttr('node-s2', 'transform', 'translate(175, 292)');
+        setElAttr('node-s3', 'transform', 'translate(330, 200)');
+        setElAttr('node-s4', 'transform', 'translate(330, 292)');
+        setElAttr('node-s5', 'transform', 'translate(485, 200)');
+        setElAttr('node-s6', 'transform', 'translate(485, 292)');
+
+        if (i === 4) {
+          const verts = document.querySelectorAll('.m-vert');
+          const horizs = document.querySelectorAll('.m-horiz');
+          verts.forEach(function(p) { p.setAttribute('stroke-width', '2.5'); p.setAttribute('stroke-dasharray', 'none'); });
+          horizs.forEach(function(p) { p.setAttribute('stroke-width', '2.5'); p.setAttribute('stroke-dasharray', 'none'); });
+          const legend = document.getElementById('matrix-legend-text');
+          if (legend) legend.textContent = 'Vertikal (Teal): Manajer Fungsional · Horizontal (Oranye): Manajer Proyek';
+        } else {
+          updateMatrixLinesStyle();
+        }
+      }
+    }
+
+    function jumpToStep(stepIdx) {
+      const target = document.querySelector('.step[data-step="' + stepIdx + '"]');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function inspectNode(roleKey) {
+      const box = document.getElementById('node-inspector');
+      if (!box) return;
+      const text = NODE_INFO[roleKey] || '';
+      box.innerHTML = '<strong>Penjelasan Peran:</strong> ' + text;
+    }
+
+    function handleNodeKey(e, roleKey) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        inspectNode(roleKey);
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 3: PRO/CON FILTER
+    // ═══════════════════════════════════════════════════════════════════════════
+    function filterProCon(mode) {
+      appState.proConFilter = mode;
+      document.querySelectorAll('[data-pcfilter]').forEach(function(btn) {
+        const active = btn.dataset.pcfilter === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('#procon-grid .pro-con-block').forEach(function(blk) {
+        const kind = blk.dataset.kind;
+        const hide = (mode === 'pro' && kind === 'con') || (mode === 'con' && kind === 'pro');
+        blk.classList.toggle('is-hidden', hide);
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 5: DECISION LABORATORY (6 Factors + SVG Bar Chart)
+    // ═══════════════════════════════════════════════════════════════════════════
+    function computeLabScores() {
+      const f = appState.lab;
+      // Score each structure from 0..100 based on the 6 AIMS criteria
+      const c = f.complexity;   // 1 low (func), 5 high (proj/strong matrix)
+      const s = f.spec;         // 5 high specialization (func/matrix), 1 generalist (proj)
+      const r = f.resource;     // 1 shared resources (matrix), 5 dedicated (proj)
+      const cu = f.culture;     // 1 hierarchical (func), 5 agile (proj)
+      const d = f.duration;     // 1 ongoing ops (func), 5 finite urgent project (proj)
+      const st = f.stakeholder; // 1 stability/uniformity (func), 5 speed (proj)
+
+      const funcRaw = (6 - c) * 1.2 + s * 1.3 + (6 - cu) * 1.2 + (6 - d) * 1.3 + (6 - st) * 1.0;
+      const weakRaw = (3.5 - Math.abs(c - 2.5)) * 1.1 + s * 1.1 + (6 - r) * 1.0 + (6 - cu) * 0.9 + (6 - d) * 0.8 + (6 - st) * 0.7;
+      const balRaw  = (4 - Math.abs(c - 3.5)) * 1.2 + s * 1.0 + (6 - r) * 1.3 + (4 - Math.abs(cu - 3)) * 1.1 + (4 - Math.abs(d - 3)) * 1.0 + (4 - Math.abs(st - 3)) * 1.0;
+      const strRaw  = c * 1.2 + s * 0.9 + (6 - r) * 1.2 + cu * 0.9 + d * 1.0 + st * 1.1;
+      const projRaw = c * 1.2 + (6 - s) * 0.8 + r * 1.4 + cu * 1.2 + d * 1.3 + st * 1.2;
+
+      const entries = [
+        { key: 'func', label: 'Fungsional', raw: funcRaw },
+        { key: 'weak', label: 'Matriks Lemah', raw: weakRaw },
+        { key: 'bal',  label: 'Matriks Seimbang', raw: balRaw },
+        { key: 'str',  label: 'Matriks Kuat', raw: strRaw },
+        { key: 'proj', label: 'Projectized', raw: projRaw }
+      ];
+
+      const maxRaw = Math.max.apply(null, entries.map(function(e) { return e.raw; }));
+      return entries.map(function(e) {
+        return {
+          key: e.key,
+          label: e.label,
+          pct: Math.max(15, Math.min(98, Math.round((e.raw / maxRaw) * 95)))
+        };
+      });
+    }
+
+    function renderLab() {
+      const f = appState.lab;
+      const mapIds = [
+        ['complexity', 'fac-complexity', 'val-complexity'],
+        ['spec', 'fac-spec', 'val-spec'],
+        ['resource', 'fac-resource', 'val-resource'],
+        ['culture', 'fac-culture', 'val-culture'],
+        ['duration', 'fac-duration', 'val-duration'],
+        ['stakeholder', 'fac-stakeholder', 'val-stakeholder']
+      ];
+      mapIds.forEach(function(item) {
+        const sl = document.getElementById(item[1]);
+        const vl = document.getElementById(item[2]);
+        if (sl) sl.value = String(f[item[0]]);
+        if (vl) vl.textContent = String(f[item[0]]);
+      });
+
+      const scores = computeLabScores();
+      let winner = scores[0];
+      scores.forEach(function(s) {
+        if (s.pct > winner.pct) winner = s;
+      });
+
+      const advices = {
+        func: {
+          sum: `Kebutuhan operasi berkelanjutan, spesialisasi mendalam, serta budaya hierarkis membuat kontrol penuh di departemen menjadi pilihan paling stabil.`,
+          adv: `Manfaatkan kejelasan karier dan standar mutu di tiap divisi, tetapi waspadai potensi keterlambatan jika sewaktu-waktu muncul proyek lintas departemen.`
+        },
+        weak: {
+          sum: `Anda membutuhkan sedikit koordinasi proyek, tetapi kendali anggaran dan budaya masih berpusat kuat di departemen fungsional.`,
+          adv: `Pastikan kepala divisi memahami prioritas proyek agar kepentingan departemen tidak menghambat jadwal proyek.`
+        },
+        bal: {
+          sum: `Kebutuhan berbagi spesialis cukup tinggi dan terdapat keseimbangan antara stabilitas divisi serta target proyek.`,
+          adv: `Tetapkan pembagian peran tertulis antara Manajer Proyek dan Manajer Fungsional agar anggota tim tidak bingung menghadapi dua atasan.`
+        },
+        str: {
+          sum: `Kompleksitas lintas fungsi tinggi dan sumber daya spesialis tetap perlu dibagi lintas proyek, namun eksekusi menuntut kecepatan.`,
+          adv: `Berikan wewenang anggaran dan keputusan harian kepada Manajer Proyek agar tim bisa bergerak lincah tanpa konsultasi berbelit.`
+        },
+        proj: {
+          sum: `Proyek bersifat mendesak, berbatas waktu tegas, dengan dukungan sumber daya khusus dan budaya kerja otonom.`,
+          adv: `Manfaatkan jalur pelaporan tunggal untuk keputusan kilat, sambil menyiapkan rencana penempatan tim setelah proyek selesai agar moral tetap terjaga.`
+        }
+      };
+
+      const wTitle = document.getElementById('lab-winner-title');
+      const wSum = document.getElementById('lab-winner-summary');
+      const wAdv = document.getElementById('lab-teacher-advice');
+      if (wTitle) wTitle.textContent = winner.label;
+      if (wSum) wSum.textContent = advices[winner.key].sum;
+      if (wAdv) wAdv.textContent = advices[winner.key].adv;
+
+      // Render SVG Bar Chart (Moderne spot inks, 2px baseline, direct labels)
+      const svg = document.getElementById('lab-chart-svg');
+      if (!svg) return;
+      let html = '';
+      const barH = 26;
+      const gap = 14;
+      const startX = 145;
+      const maxW = 255;
+
+      // Baseline
+      html += '<line x1="' + startX + '" y1="10" x2="' + startX + '" y2="210" stroke="var(--outline)" stroke-width="2"></line>';
+
+      scores.forEach(function(item, idx) {
+        const y = 18 + idx * (barH + gap);
+        const w = Math.round((item.pct / 100) * maxW);
+        const isWin = item.key === winner.key;
+        const fill = isWin ? 'var(--data-1)' : 'var(--data-context)';
+        const txtWeight = isWin ? '700' : '500';
+        const txtColor = isWin ? 'var(--primary)' : 'var(--on-surface-variant)';
+
+        html += '<text x="' + (startX - 10) + '" y="' + (y + 17) + '" text-anchor="end" font-size="12" font-weight="' + txtWeight + '" fill="' + txtColor + '">' + item.label + '</text>';
+        html += '<rect x="' + startX + '" y="' + y + '" width="' + w + '" height="' + barH + '" rx="13" fill="' + fill + '"></rect>';
+        html += '<text x="' + (startX + w + 8) + '" y="' + (y + 17) + '" font-size="12" font-weight="600" fill="var(--on-surface)">' + item.pct + '%</text>';
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function updateLabFactor(key, val) {
+      appState.lab[key] = Number(val);
+      renderLab();
+      persistState();
+    }
+
+    function applyLabPreset(presetKey) {
+      const p = LAB_PRESETS[presetKey];
+      if (!p) return;
+      appState.lab = Object.assign({}, p);
+      renderLab();
+      persistState();
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 6: INTERACTIVE QUIZ (No alert/confirm, inline two-step reset)
+    // ═══════════════════════════════════════════════════════════════════════════
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      let html = '';
+      let score = 0;
+
+      QUIZ_DATA.forEach(function(qObj, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasChosen = typeof chosen === 'number';
+        const isRight = hasChosen && chosen === qObj.correct;
+        if (isRight) score++;
+
+        html += '<div class="quiz-card">';
+        html += '<p style="font-weight: 600; margin-bottom: var(--space-sm);">' + qObj.q + '</p>';
+        html += '<div class="quiz-options">';
+        qObj.options.forEach(function(opt, oIdx) {
+          let cls = 'quiz-opt';
+          if (hasChosen) {
+            if (oIdx === qObj.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          html += '<button type="button" class="' + cls + '" onclick="answerQuiz(' + qIdx + ',' + oIdx + ')">' + opt + '</button>';
+        });
+        html += '</div>';
+        if (hasChosen) {
+          const fbCls = isRight ? 'quiz-feedback is-visible is-ok' : 'quiz-feedback is-visible is-try';
+          const fbText = isRight ? qObj.okMsg : qObj.errMsg;
+          html += '<div class="' + fbCls + '">' + fbText + '</div>';
+        }
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) badge.textContent = 'Skor Anda: ' + score + ' / ' + QUIZ_DATA.length;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      const resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = 'Ulangi Kuis';
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik lagi untuk mengulang';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Ulangi Kuis';
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // ENGINE: SCROLLYTELLING + STARTUP HYDRATION
+    // ═══════════════════════════════════════════════════════════════════════════
+    function initScrolly() {
+      const stepsEl = document.getElementById('steps');
+      if (!stepsEl) return;
+
+      let stepsHtml = '';
+      STEPS.forEach(function(s, i) {
+        const prevBtn = i > 0 ? '<button type="button" class="btn btn-tertiary" onclick="jumpToStep(' + (i - 1) + ')">Sebelumnya</button>' : '';
+        const nextBtn = i < STEPS.length - 1 ? '<button type="button" class="btn btn-primary" onclick="jumpToStep(' + (i + 1) + ')">Langkah Berikutnya</button>' : '';
+        stepsHtml +=
+          '<div class="step" data-step="' + i + '">' +
+            '<div class="step-card">' +
+              '<div class="step-card-header">' +
+                '<span class="label-voice">' + s.badge + '</span>' +
+                '<span class="label-voice">' + (i + 1) + ' / ' + STEPS.length + '</span>' +
+              '</div>' +
+              '<h3>' + s.title + '</h3>' +
+              '<p style="margin-bottom: 0;">' + s.body + '</p>' +
+              '<div class="step-takeaway">' + s.takeaway + '</div>' +
+              '<div class="step-nav-inline">' + prevBtn + nextBtn + '</div>' +
+            '</div>' +
+          '</div>';
+      });
+      stepsEl.innerHTML = stepsHtml;
+
+      buildGraphic();
+      renderGraphic(0);
+
+      const nodes = document.querySelectorAll('.scrolly .step');
+      function activate(i) {
+        nodes.forEach(function(n) { n.classList.remove('is-active'); });
+        if (nodes[i]) nodes[i].classList.add('is-active');
+        renderGraphic(i);
+      }
+      activate(0);
+
+      if (window.scrollama) {
+        const sc = window.scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.55 }).onStepEnter(function(res) {
+          activate(res.index);
+        });
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver(function(es) {
+          es.forEach(function(e) {
+            if (e.isIntersecting) activate(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        nodes.forEach(function(n) { io.observe(n); });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.spectrumIdx === 'number') appState.spectrumIdx = saved.spectrumIdx;
+            if (typeof saved.matrixSub === 'string') appState.matrixSub = saved.matrixSub;
+            if (saved.lab && typeof saved.lab === 'object') appState.lab = Object.assign(appState.lab, saved.lab);
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Graceful fallback if state load fails
+        }
+      }
+
+      applySpectrumUI(appState.spectrumIdx);
+      initScrolly();
+      filterProCon(appState.proConFilter);
+      renderLab();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
